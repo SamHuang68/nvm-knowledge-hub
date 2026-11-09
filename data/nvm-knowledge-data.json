@@ -16739,7 +16739,96 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 789541
                 },
-                "filingDate": "2003-07-02"
+                "filingDate": "2003-07-02",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6914842B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 13,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/d5/24/6f/b6eb93cf3d5782/US6914842.pdf",
+                    "pdfSHA256": "708bdc35eec79b14564a641a46f521ca83793644e96cc4f894665070970930cc",
+                    "date": "2005-07-05",
+                    "dateKind": "published",
+                    "page": 12,
+                    "printedColumn": 6
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch36-audit.json#US6914842B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6914842B2 請求項 1 界定一種以單層多晶矽 CMOS 製程製造之選項熔絲電路，包含：用於在資料程式化狀態下儲存邏輯位元之非揮發性記憶體模組；電性連接至非揮發性記憶體模組、用於控制選項熔絲電路操作之資料控制電路；以及電性連接至資料控制電路、用於在資料讀取狀態下輸出儲存於非揮發性記憶體模組之邏輯位元之輸出電路；其中當選項熔絲電路處於資料程式化狀態且邏輯位元等於第一二進位值時，非揮發性記憶體模組處於 ERASE 狀態。",
+                      "limitations": [
+                        "前言：一種以單層多晶矽 CMOS 製程製造之選項熔絲電路。",
+                        "用於在資料程式化狀態下儲存邏輯位元之非揮發性記憶體模組。",
+                        "電性連接至非揮發性記憶體模組、用於控制選項熔絲電路操作之資料控制電路。",
+                        "電性連接至資料控制電路、用於在資料讀取狀態下輸出儲存於非揮發性記憶體模組之邏輯位元之輸出電路。",
+                        "其中當選項熔絲電路處於資料程式化狀態且邏輯位元等於第一二進位值時，非揮發性記憶體模組處於 ERASE 狀態。"
+                      ],
+                      "dependentClaimBoundary": "全部 17 項請求項印於 PDF 第 12–13 頁（印刷第 6–8 欄）；請求項 1 在第 6 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–4 依附請求項 1，請求項 5 依附請求項 4，請求項 15 依附請求項 3；請求項 6 為獨立之方法請求項，請求項 7–9 依附之，請求項 16 依附請求項 7；請求項 10 為另一獨立之選項熔絲電路請求項（單層多晶矽非揮發性記憶胞、兩個 PMOS 電晶體、反相器與兩個 NMOS 電晶體），請求項 11、12、14 依附之，請求項 13 與 17 依附請求項 12。請求項 2 將輸出電路界定為一個反相器、兩個 PMOS 與兩個 NMOS 電晶體，請求項 4–5 將模組界定為嵌入式 OTP 記憶胞；請求項 8 依原文印作「floating-gaze PMOS」。上述請求項之實質範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 11 頁，印刷第 4 欄）將第 1 圖列為先前技術之選項熔絲電路示意圖，第 2 圖為第 1 圖選項熔絲之佈局圖，第 3 圖為第 2 圖選項熔絲已被雷射切斷之示意圖，第 4 圖為另一先前技術電路，第 5 圖為本發明之選項熔絲電路，第 6 圖為第 5 圖電路之實施例，第 7 圖為較佳實施例，第 8 圖為第 7 圖各節點於資料程式化狀態之電壓值列表。第 1–3 圖皆為先前技術，在 PDF 第 10 頁第 1–2 欄說明：選項熔絲電路 10 由 PMOS 電晶體 P1、P2、NMOS 電晶體 N1 與選項熔絲 12 組成，P2、N1 構成反相器 14，P1 汲極與熔絲一端接反相器輸入，P1 閘極接反相器輸出 Vout；熔絲未切斷時 Vout 為邏輯「1」，切斷後為「0」；第 2 圖為熔絲 12 之佈局（金屬或多晶矽線段），第 3 圖為其於產品測試時被雷射切斷，熔絲周圍需保留 5 μm×5 μm 區域。本發明之電路（第 5 圖之非揮發性記憶體模組 32、資料控制電路 36 與輸出電路 38）自 PDF 第 11 頁第 4 欄起說明；第 4–8 圖未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖皆為先前技術，未圖示請求項 1 之電路；第 4–8 圖及其段落，以及請求項 2–17 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6914842B2 claims an option fuse circuit manufactured with a single-poly CMOS manufacturing process, comprising: a non-volatile memory module for storing a logic bit in a data program status; a data control circuit electrically connected to the non-volatile memory module for controlling operations of the option fuse circuit; and an output circuit electrically connected to the data control circuit for outputting the logic bit stored in the non-volatile memory module in a data read status; wherein when the option fuse circuit is in the data program status and the logic bit is equal to a first binary value, the non-volatile memory module is in an ERASE state.",
+                      "limitations": [
+                        "Preamble: an option fuse circuit manufactured with a single-poly CMOS manufacturing process.",
+                        "A non-volatile memory module for storing a logic bit in a data program status.",
+                        "A data control circuit electrically connected to the non-volatile memory module for controlling operations of the option fuse circuit.",
+                        "An output circuit electrically connected to the data control circuit for outputting the logic bit stored in the non-volatile memory module in a data read status.",
+                        "Wherein when the option fuse circuit is in the data program status and the logic bit is equal to a first binary value, the non-volatile memory module is in an ERASE state."
+                      ],
+                      "dependentClaimBoundary": "All 17 claims are printed on PDF pages 12-13 (printed columns 6-8); Claim 1 is in column 6. Root read their numbering and dependency from the original page images: Claims 2-4 depend on claim 1, Claim 5 on claim 4 and Claim 15 on claim 3; Claim 6 is an independent method claim, with Claims 7-9 depending on it and Claim 16 on claim 7; Claim 10 is another independent option fuse circuit claim (a single-poly non-volatile memory cell, two PMOS transistors, an inverter and two NMOS transistors), with Claims 11, 12 and 14 depending on it and Claims 13 and 17 on claim 12. Claim 2 makes the output circuit an inverter, two PMOS and two NMOS transistors, and Claims 4-5 make the module an embedded OTP memory cell; Claim 8 prints \"floating-gaze PMOS\", recorded as printed. The substantive scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 11, printed column 4) describes FIG. 1 as a prior-art option fuse circuit, FIG. 2 as a layout of the option fuse of FIG. 1, FIG. 3 as that option fuse cut by a laser, FIG. 4 as another prior-art circuit, FIG. 5 as an option fuse circuit of the invention, FIG. 6 as an embodiment of the FIG. 5 circuit, FIG. 7 as a preferred embodiment, and FIG. 8 as a list chart of node voltages of FIG. 7 in the data program status. FIGS. 1-3 are all prior art and are discussed on PDF page 10, columns 1-2: option fuse circuit 10 has PMOS transistors P1 and P2, NMOS transistor N1 and option fuse 12; P2 and N1 form inverter 14; the drain of P1 and one end of the fuse connect to the inverter input and the gate of P1 to the inverter output Vout; Vout is logical \"1\" with the fuse intact and \"0\" after it is cut; FIG. 2 is the layout of fuse 12 (a metal or poly line segment) and FIG. 3 shows it cut by a laser during product testing, with a 5 μm x 5 μm area kept around the fuse. The circuit of the invention (non-volatile memory module 32, data control circuit 36 and output circuit 38, FIG. 5) is described from PDF page 11, column 4; FIGS. 4-8 are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 1-3 are prior art and do not show the circuit of Claim 1; FIGS. 4-8 and their passages, and the scope of Claims 2-17, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 10,
+                      "discussionColumn": 1,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/8 張，圖面旋轉，圖說印作「Fig. 1 Prior Art」）描述為先前技術之選項熔絲電路示意圖（圖式簡單說明，PDF 第 11 頁第 4 欄）。PDF 第 10 頁第 1–2 欄說明選項熔絲電路 10：PMOS 電晶體 P1、P2、NMOS 電晶體 N1 與選項熔絲 12；P2、N1 構成反相器 14，P1 汲極與熔絲一端接反相器輸入，P1 閘極接反相器輸出 Vout，熔絲另一端與 N1 源極接地 Vss。root 檢視此圖見 10、12、14 與 Vdd、Vss、Vout、P1、P2、N1，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 8, drawn rotated, captioned \"Fig. 1 Prior Art\") is described as a prior-art option fuse circuit (brief description, PDF page 11, column 4). PDF page 10, columns 1-2 describe option fuse circuit 10: PMOS transistors P1 and P2, NMOS transistor N1 and option fuse 12; P2 and N1 form inverter 14, the drain of P1 and one end of the fuse connect to the inverter input, the gate of P1 to the inverter output Vout, and the other end of the fuse and the source of N1 to ground Vss. Root found 10, 12 and 14 and the names Vdd, Vss, Vout, P1, P2 and N1 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 10,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/8 張，圖面旋轉，圖說印作「Fig. 2 Prior Art」）描述為第 1 圖選項熔絲之佈局圖（圖式簡單說明）。PDF 第 10 頁第 2 欄說明熔絲 12 通常為金屬或多晶矽線段，且其周圍需保留約 5 μm×5 μm 區域。root 檢視此圖見標示 12、兩端接點之斜線條與標示 5 μm 之虛線方框，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 8, drawn rotated, captioned \"Fig. 2 Prior Art\") is described as a layout of the option fuse of FIG. 1 (brief description). PDF page 10, column 2 states that fuse 12 is usually a metal or poly line segment with an area of about 5 μm x 5 μm kept around it. Root found label 12, a hatched strip with contacts at both ends and a dashed square marked 5 μm in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 10,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/8 張，圖面旋轉，圖說印作「Fig. 3 Prior Art」）描述為第 2 圖選項熔絲已被雷射切斷之示意圖（圖式簡單說明）。PDF 第 10 頁第 2 欄說明於產品測試時以雷射切斷熔絲 12。root 檢視此圖見標示 12，虛線方框內之斜線條中段斷開，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 8, drawn rotated, captioned \"Fig. 3 Prior Art\") is described as the option fuse of FIG. 2 cut by a laser (brief description). PDF page 10, column 2 states that fuse 12 is cut by a laser during product testing. Root found label 12 and the hatched strip broken inside the dashed square, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US6975545B2",
@@ -16816,7 +16905,100 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 567122
                 },
-                "filingDate": "2004-01-05"
+                "filingDate": "2004-01-05",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6975545B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 11,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/5d/d9/e5/e21246ae6ef602/US6975545.pdf",
+                    "pdfSHA256": "554460d4717415857595a3b786862df3a6164259fb46d5efd8026a42b86dac19",
+                    "date": "2005-12-13",
+                    "dateKind": "published",
+                    "page": 11,
+                    "printedColumn": 5
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch36-audit.json#US6975545B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6975545B2 請求項 1 界定一種寫入記憶胞之方法，包含：提供一記憶胞，其具有 N 型井、形成於 N 型井上之三個 P 型摻雜區、形成於 N 型井上且位於第一與第二摻雜區之間之第一堆疊介電層、形成於其上之第一閘極、形成於 N 型井上且位於第二與第三摻雜區之間之第二堆疊介電層，以及形成於其上之第二閘極；對 N 型井、第一摻雜區與第二閘極施加共同電壓；對第一閘極施加低於共同電壓之電壓，以抹除儲存於第一堆疊介電層之電荷；對第一閘極施加第一電壓、對第二閘極施加大於第一電壓之第二電壓，以分別導通第一與第二摻雜區之間及第二與第三摻雜區之間之 P 型通道；對 N 型井與第一摻雜區施加大於第二電壓之電壓；以及對第三摻雜區施加低於第二電壓之電壓，以將通道熱電洞誘發熱電子注入形成於 N 型井上、位於第二摻雜區與第三摻雜區之間之第二堆疊介電層。",
+                      "limitations": [
+                        "前言：一種寫入記憶胞之方法。",
+                        "提供一記憶胞，其包含 N 型井、形成於 N 型井上之三個 P 型摻雜區、形成於 N 型井上且位於三個 P 型摻雜區中第一摻雜區與第二摻雜區之間之第一堆疊介電層、形成於第一堆疊介電層上之第一閘極、形成於 N 型井上且位於三個 P 型摻雜區中第二摻雜區與第三摻雜區之間之第二堆疊介電層，以及形成於第二堆疊介電層上之第二閘極。",
+                        "對 N 型井、第一摻雜區與第二閘極施加共同電壓。",
+                        "對第一閘極施加低於共同電壓之電壓，以抹除儲存於第一堆疊介電層之電荷。",
+                        "對第一閘極施加第一電壓、對第二閘極施加大於第一電壓之第二電壓，以分別導通第一摻雜區與第二摻雜區之間、以及第二摻雜區與第三摻雜區之間之 P 型通道。",
+                        "對 N 型井與第一摻雜區施加大於第二電壓之電壓。",
+                        "對第三摻雜區施加低於第二電壓之電壓，以將通道熱電洞誘發熱電子注入形成於 N 型井上、位於第二摻雜區與第三摻雜區之間之第二堆疊介電層。"
+                      ],
+                      "dependentClaimBoundary": "全部 4 項請求項印於 PDF 第 11 頁（印刷第 5–6 欄）；請求項 1 始於第 5 欄。root 從原頁影像讀取其編號與依附關係：請求項 2 依附請求項 1，將各堆疊介電層界定為第一二氧化矽層、電荷儲存層與第二二氧化矽層；請求項 3、4 依附請求項 2，分別將電荷儲存層界定為氮化矽（Si3N4）與氮氧化矽（SixNyOz）。請求項 1 本身未限定堆疊介電層之組成。上述請求項之實質範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 9 頁，印刷第 2 欄）將第 1 圖列為傳統記憶胞，第 2 圖為本發明之記憶胞，第 3 圖為由第 2 圖記憶胞組成之記憶體模組，第 4、5 圖分別為記憶胞與記憶體模組之寫入操作，第 6、7 圖分別為記憶胞與記憶體模組之重置操作。第 1 圖（先前技術）在 PDF 第 9 頁第 1 欄說明，其結構與編號同 US7190623B2 之第 1 圖。第 2、3 圖自 PDF 第 9 頁第 2 欄起至 PDF 第 10 頁第 3 欄說明：記憶胞 40 具 P 型基板 42、N 型井 44、P 型摻雜區 46、48、50，第一閘極 54 下之第一堆疊介電層 52（522、524、526）與第二閘極 58 下之第二堆疊介電層 56（562、564、566），電荷儲存層 524、564 可為氮化矽或氮氧化矽；54、52、46、48 構成選擇電晶體 62，58、56、48、50 構成儲存電晶體 64；第 3 圖記憶體模組 60 為 NOR 陣列，第一閘極接選擇閘極線 SG0–SG2、第二閘極接字元線 WL0–WL2、第三摻雜區接位元線、第一摻雜區接源極線 SL（說明書列出 BL0、BL1、BL2，圖中為 BL0–BL3，依原文記錄）。第 4–7 圖（寫入與重置操作）及其段落未在此對齊或審查。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–7 圖之寫入與重置操作及其段落，以及請求項 2–4 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6975545B2 claims a method for writing a memory cell comprising: providing a memory cell with an N-type well, three P-type doped regions formed on the N-type well, a first stacked dielectric layer formed on the N-type well between the first and second doped regions, a first gate formed on it, a second stacked dielectric layer formed on the N-type well between the second and third doped regions, and a second gate formed on it; applying a common voltage to the N-type well, the first doped region and the second gate; applying a voltage less than the common voltage to the first gate in order to erase charges stored in the first stacked dielectric layer; applying a first voltage to the first gate and a second voltage larger than the first voltage to the second gate, in order to conduct respectively P-type channels between the first and second doped regions and between the second and third doped regions; applying a voltage larger than the second voltage to the N-type well and the first doped region; and applying a voltage less than the second voltage to the third doped region in order to inject channel hot hole induced hot electrons into the second stacked dielectric layer formed on the N-type well and between the second doped region and the third doped region.",
+                      "limitations": [
+                        "Preamble: a method for writing a memory cell.",
+                        "Providing a memory cell comprising an N-type well, three P-type doped regions formed on the N-type well, a first stacked dielectric layer formed on the N-type well and between a first doped region and a second doped region from among the three P-type doped regions, a first gate formed on the first stacked dielectric layer, a second stacked dielectric layer formed on the N-type well and between a second doped region and a third doped region from among the three P-type doped regions, and a second gate formed on the second stacked dielectric layer.",
+                        "Applying a common voltage to the N-type well, the first doped region and the second gate.",
+                        "Applying a voltage less than the common voltage to the first gate in order to erase charges stored in the first stacked dielectric layer.",
+                        "Applying a first voltage to the first gate and a second voltage larger than the first voltage to the second gate, in order to conduct respectively P-type channels between the first doped region and the second doped region and the second doped region and the third doped region.",
+                        "Applying a voltage larger than the second voltage to the N-type well and the first doped region.",
+                        "Applying a voltage less than the second voltage to the third doped region in order to inject channel hot hole induced hot electrons into the second stacked dielectric layer formed on the N-type well and between the second doped region and the third doped region."
+                      ],
+                      "dependentClaimBoundary": "All 4 claims are printed on PDF page 11 (printed columns 5-6); Claim 1 begins in column 5. Root read their numbering and dependency from the original page images: Claim 2 depends on claim 1 and recites each stacked dielectric layer as a first silicon dioxide layer, a charge storage layer and a second silicon dioxide layer; Claims 3 and 4 depend on claim 2 and make the charge storage layer silicon nitride (Si3N4) and silicon oxynitride (SixNyOz), respectively. Claim 1 itself does not limit the composition of the stacked dielectric layers. The substantive scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 9, printed column 2) describes FIG. 1 as a conventional memory cell, FIG. 2 as a memory cell according to the invention, FIG. 3 as a memory module composed of the memory cells of FIG. 2, FIGS. 4 and 5 as the writing operation of the memory cell and of the memory module, and FIGS. 6 and 7 as the reset operation of the memory cell and of the memory module. FIG. 1 (prior art) is discussed on PDF page 9, column 1, with the same structure and numerals as FIG. 1 of US7190623B2. FIGS. 2 and 3 are discussed from PDF page 9, column 2 to PDF page 10, column 3: memory cell 40 has a P-type substrate 42, N-type well 44, P-type doped regions 46, 48 and 50, a first stacked dielectric layer 52 (522, 524, 526) under first gate 54 and a second stacked dielectric layer 56 (562, 564, 566) under second gate 58, with charge storage layers 524 and 564 of silicon nitride or silicon oxynitride; 54, 52, 46 and 48 form select transistor 62, and 58, 56, 48 and 50 form storage transistor 64; memory module 60 of FIG. 3 is a NOR array in which first gates connect to select gate lines SG0-SG2, second gates to word lines WL0-WL2, third doped regions to bit lines and first doped regions to source line SL (the text lists BL0, BL1, BL2 while the figure shows BL0-BL3, recorded as printed). FIGS. 4-7 (writing and reset operations) and their passages are not aligned or reviewed here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nThe writing and reset operations of FIGS. 4-7 and their passages, and the scope of Claims 2-4, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 9,
+                      "discussionColumn": 1,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/7 張，圖說印作「Fig. 1 Prior Art」）描述為傳統記憶胞（圖式簡單說明，PDF 第 9 頁第 2 欄）。PDF 第 9 頁第 1 欄之說明與 US7190623B2 第 1 圖相同：NMOS 電晶體 28 與 PMOS 電晶體 30 以場氧化層 24 分隔，浮動閘極 32、34 以導線 36 相連。root 檢視此圖見標示 10、12、14、16、18、20、22、24、28、30、32、34、36、38，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 7, captioned \"Fig. 1 Prior Art\") is described as a conventional memory cell (brief description, PDF page 9, column 2). The PDF page 9, column 1 passage matches FIG. 1 of US7190623B2: NMOS transistor 28 and PMOS transistor 30 separated by field oxide 24, with floating gates 32 and 34 joined by conductive line 36. Root found labels 10, 12, 14, 16, 18, 20, 22, 24, 28, 30, 32, 34, 36 and 38 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 9,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/7 張）描述為本發明之記憶胞（圖式簡單說明）。PDF 第 9 頁第 2 欄至 PDF 第 10 頁第 3 欄說明記憶胞 40：P 型基板 42、N 型井 44、P 型摻雜區 46、48、50；第一閘極 54 位於第一堆疊介電層 52（522、524、526）上構成選擇電晶體 62，第二閘極 58 位於第二堆疊介電層 56（562、564、566）上構成儲存電晶體 64。root 檢視此圖見標示 40、42、44、46、48、50、52、54、56、58、62、64、522、524、526、562、564、566，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 7) is described as a memory cell according to the invention (brief description). PDF page 9, column 2 to PDF page 10, column 3 describe memory cell 40: P-type substrate 42, N-type well 44 and P-type doped regions 46, 48 and 50; first gate 54 on first stacked dielectric layer 52 (522, 524, 526) forms select transistor 62, and second gate 58 on second stacked dielectric layer 56 (562, 564, 566) forms storage transistor 64. Root found labels 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 522, 524, 526, 562, 564 and 566 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 10,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/7 張）描述為由第 2 圖記憶胞組成之記憶體模組（圖式簡單說明）。PDF 第 10 頁第 3 欄說明記憶體模組 60 為 NOR 陣列：同一行之第一閘極接選擇閘極線 SG0–SG2，第二閘極接字元線 WL0–WL2，同一列之第三摻雜區接位元線，第一摻雜區接源極線 SL；說明書列出 BL0、BL1、BL2，root 檢視此圖則見 BL0–BL3 四條位元線，依原文記錄。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 7) is described as a memory module composed of the memory cells of FIG. 2 (brief description). PDF page 10, column 3 describes memory module 60 as a NOR array: first gates on a column connect to select gate lines SG0-SG2, second gates to word lines WL0-WL2, third doped regions on a row to bit lines, and first doped regions to source line SL; the text lists BL0, BL1, BL2 while root found four bit lines BL0-BL3 in the drawing, recorded as printed."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7172940B1",
@@ -16893,7 +17075,108 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 654763
                 },
-                "filingDate": "2005-09-15"
+                "filingDate": "2005-09-15",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US7172940B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 16,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/c5/7e/f5/66f645347629c7/US7172940.pdf",
+                    "pdfSHA256": "d5681026be4e6964cf9de8a544130ff59207048dc09bfb936541885d433bfe50",
+                    "date": "2007-02-06",
+                    "dateKind": "published",
+                    "page": 16,
+                    "printedColumn": 5
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch36-audit.json#US7172940B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US7172940B1 請求項 1 界定一種製造單層多晶矽非揮發性記憶體之方法，包含：提供其上具有記憶體陣列區與周邊區之半導體基板；形成元件隔離結構，於周邊區內隔離第一與第二主動區；形成電荷儲存結構並自周邊區移除；於第一、第二主動區分別形成第一、第二閘極氧化層；同時於周邊區之第一閘極氧化層上形成第一閘極、於（依原文）「said second oxide layer」上形成第二閘極，並於記憶體陣列區之電荷儲存結構上形成第三閘極；形成遮蔽周邊區但露出整個記憶體陣列區之光阻圖案；以第三閘極與光阻圖案共同作為蝕刻硬遮罩，蝕刻去除記憶體陣列區內未被第三閘極覆蓋之電荷儲存結構；以光阻圖案與第三閘極作為植入遮罩植入記憶體陣列區，於第三閘極旁之基板形成輕摻雜汲極區；以及剝除光阻圖案。",
+                      "limitations": [
+                        "前言：一種製造單層多晶矽非揮發性記憶體之方法。",
+                        "提供其上具有記憶體陣列區與周邊區之半導體基板。",
+                        "於半導體基板上形成元件隔離結構，該元件隔離結構於周邊區內隔離第一主動區與第二主動區。",
+                        "於半導體基板上形成電荷儲存結構。",
+                        "自周邊區移除電荷儲存結構。",
+                        "於周邊區內之第一主動區形成第一閘極氧化層、於第二主動區形成第二閘極氧化層。",
+                        "同時於周邊區內之第一閘極氧化層上形成第一閘極、於（依原文）「said second oxide layer」上形成第二閘極，並於記憶體陣列區內之電荷儲存結構上形成第三閘極。",
+                        "形成遮蔽周邊區但露出整個記憶體陣列區之光阻圖案。",
+                        "蝕刻去除記憶體陣列區內未被第三閘極覆蓋之電荷儲存結構，其中第三閘極與光阻圖案共同作為蝕刻硬遮罩。",
+                        "以光阻圖案與第三閘極作為植入遮罩植入記憶體陣列區，於半導體基板中鄰接第三閘極處形成輕摻雜汲極區。",
+                        "剝除光阻圖案。"
+                      ],
+                      "dependentClaimBoundary": "全部 7 項請求項印於 PDF 第 16 頁（印刷第 5–6 欄）；請求項 1 始於第 5 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–7 皆依附請求項 1。請求項 2–4 分別將電荷儲存結構界定為 ONO 疊層、NO 疊層與氧化層加奈米晶層，請求項 5、6 分別要求第一閘極氧化層厚於或等於第二閘極氧化層，請求項 7 要求記憶體陣列區包含具與不具電荷儲存結構之電晶體；請求項 1 本身未限定電荷儲存結構之組成。上述請求項之實質範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 14 頁，印刷第 2 欄）只有一則：第 1 至第 12 圖為製造 SONOS 型嵌入式非揮發性記憶體元件製程之剖面示意圖。第 1 圖之說明在 PDF 第 14 頁第 2 欄：P 型矽基板 100 分為記憶體陣列區 101 與周邊區 102，形成 N 型胞井 110 與 N 型離子井 120 及淺溝槽隔離等元件隔離結構 130，周邊區之主動區 141–144 分別供高壓 NMOS、低壓 NMOS、高壓 PMOS 與低壓 PMOS 電晶體。第 2 圖在同欄：ONO 疊層 150 由下氧化矽層 151（約 20–35 埃）、氮化矽捕陷層 152（約 50–100 埃）與上氧化矽層 153（約 45–100 埃）構成，亦可用 NO 疊層或氧化層加奈米晶層（該段有一處依原文印作「strapping layer」）。第 3 圖在 PDF 第 15 頁第 3 欄：光阻遮罩 160 露出周邊區 102、遮蔽記憶體陣列區 101，以乾蝕刻移除露出之 ONO 疊層後去除遮罩。PDF 第 15 頁第 4 欄稱本發明特徵為記憶體陣列區剩餘 ONO 之蝕刻與 P 型輕摻雜汲極結構 315 共用同一光阻圖案 220（第 9 圖）。第 4–12 圖及其段落未在此對齊或審查。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–12 圖（閘極氧化層、閘極定義、各道植入與光阻圖案）及其段落，以及請求項 2–7 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US7172940B1 claims a method of fabricating a single-poly non-volatile memory, comprising: providing a semiconductor substrate having thereon a memory array region and a peripheral region; forming a device isolation structure that isolates a first and a second active area within the peripheral region; forming a charge storage structure and removing it from the peripheral region; forming first and second gate oxide layers on the first and second active areas; concurrently forming a first gate on the first gate oxide layer and a second gate on \"said second oxide layer\" (as printed) within the peripheral region and a third gate on the charge storage structure within the memory array region; forming a photoresist pattern masking the peripheral region but exposing the entire memory array region; etching away the charge storage structure not covered by the third gate in the memory array region, with the third gate and the photoresist pattern together acting as an etching hard mask; implanting the memory array region using the photoresist pattern and the third gate as an implant mask to form lightly doped drain regions adjacent to the third gate; and stripping the photoresist pattern.",
+                      "limitations": [
+                        "Preamble: a method of fabricating a single-poly non-volatile memory.",
+                        "Providing a semiconductor substrate having thereon a memory array region and a peripheral region.",
+                        "Forming a device isolation structure on said semiconductor substrate, said device isolation structure isolating a first active area and a second active area within said peripheral region.",
+                        "Forming a charge storage structure on said semiconductor substrate.",
+                        "Removing said charge storage structure from said peripheral region.",
+                        "Forming a first gate oxide layer on said first active area and a second gate oxide layer on said second active area within said peripheral region.",
+                        "Forming a first gate on said first gate oxide layer and a second gate on \"said second oxide layer\" (as printed) within said peripheral region, and a third gate on said charge storage structure within said memory array region, concurrently.",
+                        "Forming a photoresist pattern masking said peripheral region but exposing entire said memory array region.",
+                        "Etching away said charge storage structure not covered by said third gate within said memory array region, wherein said third gate and said photoresist pattern together act as an etching hard mask.",
+                        "Implanting said memory array region by using said photoresist pattern and said third gate as an implant mask to form lightly doped drain regions in said semiconductor substrate adjacent to said third gate.",
+                        "Stripping said photoresist pattern."
+                      ],
+                      "dependentClaimBoundary": "All 7 claims are printed on PDF page 16 (printed columns 5-6); Claim 1 begins in column 5. Root read their numbering and dependency from the original page images: Claims 2-7 all depend on claim 1. Claims 2-4 make the charge storage structure an ONO stack, an NO stack and an oxide layer plus a nanocrystal layer; Claims 5 and 6 make the first gate oxide layer thicker than or equal to the second; Claim 7 requires transistors with and without the charge storage structure in the memory array region; Claim 1 itself does not limit the composition of the charge storage structure. The substantive scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 14, printed column 2) has one entry: FIGS. 1 to 12 are schematic cross-sectional diagrams of the process of manufacturing an SONOS type embedded non-volatile memory device. FIG. 1 is discussed on PDF page 14, column 2: P type silicon substrate 100 is divided into memory array region 101 and peripheral region 102, with N type cell well 110, N type ion well 120 and device isolation structures 130 (for example shallow trench isolation), and active areas 141-144 for a high-voltage NMOS, low-voltage NMOS, high-voltage PMOS and low-voltage PMOS transistor. FIG. 2 is discussed in the same column: ONO stack 150 of a lower silicon oxide layer 151 (about 20-35 angstroms), a silicon nitride trapping layer 152 (about 50-100 angstroms) and an upper silicon oxide layer 153 (about 45-100 angstroms); an NO stack or an oxide plus nanocrystal layer may be used instead (the passage once prints \"strapping layer\", recorded as printed). FIG. 3 is discussed on PDF page 15, column 3: photoresist mask 160 exposes peripheral region 102 and masks memory array region 101, the exposed ONO stack is dry-etched away and the mask removed. PDF page 15, column 4 calls the salient feature that the etching of the remaining ONO stack and the P type lightly doped drain structures 315 in the memory array use the same photoresist pattern 220 (FIG. 9). FIGS. 4-12 and their passages are not aligned or reviewed here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-12 (gate oxides, gate definition, the implants and photoresist patterns) and their passages, and the scope of Claims 2-7, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 14,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/12 張，圖面旋轉）屬圖式簡單說明所列第 1 至 12 圖之製程剖面圖（PDF 第 14 頁第 2 欄）。同欄說明 P 型矽基板 100 分為記憶體陣列區 101 與周邊區 102，形成 N 型胞井 110、N 型離子井 120 與元件隔離結構 130，周邊區之主動區 141–144。root 檢視此圖見 100、101、102、110、120、130、141–144，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 12, drawn rotated) is one of the process cross-sections FIGS. 1-12 listed in the brief description (PDF page 14, column 2). The same column describes P type silicon substrate 100 divided into memory array region 101 and peripheral region 102, with N type cell well 110, N type ion well 120, device isolation structures 130 and active areas 141-144 in the peripheral region. Root found 100, 101, 102, 110, 120, 130 and 141-144 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 14,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/12 張，圖面旋轉）屬同一組製程剖面圖。PDF 第 14 頁第 2 欄說明於基板上形成 ONO 疊層 150，由下氧化矽層 151、氮化矽捕陷層 152 與上氧化矽層 153 構成。root 檢視此圖見 150、151、152、153 覆蓋兩區，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 12, drawn rotated) belongs to the same set of process cross-sections. PDF page 14, column 2 describes ONO stack 150 over the substrate, made of lower silicon oxide layer 151, silicon nitride trapping layer 152 and upper silicon oxide layer 153. Root found 150, 151, 152 and 153 over both regions in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 15,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/12 張，圖面旋轉）屬同一組製程剖面圖。PDF 第 15 頁第 3 欄說明光阻遮罩 160 形成於 ONO 疊層上，露出周邊區 102、遮蔽記憶體陣列區 101，以其為蝕刻硬遮罩乾蝕刻移除露出之 ONO 疊層後去除遮罩。root 檢視此圖見 ONO 疊層 150 只留於區 101 且其上有 160，周邊區 102 裸露，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 12, drawn rotated) belongs to the same set of process cross-sections. PDF page 15, column 3 describes photoresist mask 160 formed on the ONO stack, exposing peripheral region 102 and masking memory array region 101; the exposed ONO stack is dry-etched away using it as an etching hard mask and the mask is then removed. Root found ONO stack 150 remaining only over region 101 with 160 on top and region 102 bare in the drawing, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7190623B2",
@@ -16970,7 +17253,102 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1290428
                 },
-                "filingDate": "2005-08-23"
+                "filingDate": "2005-08-23",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US7190623B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 23,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/56/ad/72/24df20f390a233/US7190623.pdf",
+                    "pdfSHA256": "a59d20d3e70c7ef66b845b5b9509ceefdfed93e039101cb665bcca86b5d03895",
+                    "date": "2007-03-13",
+                    "dateKind": "published",
+                    "page": 21,
+                    "printedColumn": 9
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch36-audit.json#US7190623B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US7190623B2 請求項 1 界定一種記憶胞，包含：N 型井；形成於 N 型井上之三個 P 型摻雜區；包含二氧化矽之介電層，形成於 N 型井上、位於三個 P 型摻雜區中之第一與第二摻雜區之間；形成於介電層上之第一閘極；形成於 N 型井上、位於三個 P 型摻雜區中之第二與第三摻雜區之間之電荷儲存結構，其儲存電荷而改變導通第二與第三摻雜區間 P 型通道所需之臨界電壓，並包含形成於 N 型井上之第一二氧化矽層、形成於第一二氧化矽層上且包含氮化矽（Si3N4）或氮氧化矽（SixNyOz）之電荷儲存層，以及形成於電荷儲存層上之第二二氧化矽層；以及形成於電荷儲存結構上之第二閘極。",
+                      "limitations": [
+                        "前言：一種記憶胞。",
+                        "N 型井。",
+                        "形成於 N 型井上之三個 P 型摻雜區。",
+                        "包含二氧化矽之介電層，形成於 N 型井上，且位於三個 P 型摻雜區中之第一與第二摻雜區之間。",
+                        "形成於介電層上之第一閘極。",
+                        "電荷儲存結構，形成於 N 型井上，且位於三個 P 型摻雜區中之第二與第三摻雜區之間；電荷儲存結構儲存電荷，從而改變導通第二與第三摻雜區間 P 型通道所需之臨界電壓。",
+                        "電荷儲存結構包含：形成於 N 型井上之第一二氧化矽層；形成於第一二氧化矽層上、且包含氮化矽（Si3N4）或氮氧化矽（SixNyOz）之電荷儲存層；以及形成於電荷儲存層上之第二二氧化矽層。",
+                        "形成於電荷儲存結構上之第二閘極。"
+                      ],
+                      "dependentClaimBoundary": "全部 29 項請求項印於 PDF 第 21–22 頁（印刷第 9–12 欄）；請求項 1 在第 9 欄。root 從原頁影像讀取其編號與依附關係：請求項 1 為獨立之記憶胞請求項，無附屬項；請求項 2 為獨立之寫入方法請求項，請求項 3–8 依附之，請求項 9 依附請求項 8；請求項 10 為另一獨立寫入方法，請求項 11–13 依附之，請求項 14 依附請求項 13；請求項 15 為第三個獨立寫入方法，請求項 16–18 依附之，請求項 19 依附請求項 18；請求項 20 為獨立之抹除方法，請求項 21–24 依附之，請求項 25 依附請求項 24；請求項 26 為獨立之讀取方法，請求項 27–28 依附之，請求項 29 依附請求項 28。三個寫入方法分別以通道熱電洞誘發熱電子注入（請求項 2）、能帶間穿隧（請求項 10）與 Fowler-Nordheim 穿隧（請求項 15）寫入。PDF 第 23 頁為更正標題頁受讓人名稱之更正證明書，不在本次審查範圍。上述請求項之實質範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 18 頁，印刷第 3–4 欄）將第 1 圖列為傳統記憶胞，第 2 圖為本發明之記憶胞，第 3 圖為包含第 2 圖記憶胞之記憶體模組，第 4、5、7、8、10 圖為寫入方法示意圖（第 7 圖為記憶體模組），第 12 圖為抹除方法，第 14 圖為讀取方法，第 6、9、11、13、15 圖為操作電壓表。第 1 圖（先前技術）在 PDF 第 17 頁第 1 欄說明：傳統記憶胞 10 以場氧化層 24 分隔 NMOS 電晶體 28 與 PMOS 電晶體 30，兩者之浮動閘極 32、34 以導線 36 相連。第 2、3 圖自 PDF 第 18 頁第 4 欄起說明：記憶胞 40 具有 P 型基板 42、N 型井 44、P 型摻雜區 46、48、50，第一閘極 54 下之介電層 52，以及第二閘極 58 下之電荷儲存結構 56（二氧化矽層 562、566 夾住氮化矽或氮氧化矽之電荷儲存層 564）；54、52、46、48 構成選擇電晶體 62，58、56、48、50 構成儲存電晶體 64；第 3 圖為排列記憶胞 40 而成之記憶體模組 60（段落續於 PDF 第 19 頁，root 未讀）。第 4–15 圖及其段落未在此對齊或審查。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–15 圖（寫入、抹除、讀取實施例與電壓表）及其段落、第 3 圖段落於 PDF 第 19 頁之後續，以及請求項 2–29 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US7190623B2 claims a memory cell comprising: an N-type well; three P-type doped regions formed on the N-type well; a dielectric layer comprising silicon dioxide, formed on the N-type well between the first and second doped regions of the three P-type doped regions; a first gate formed on the dielectric layer; a charge storage structure formed on the N-type well between the second and third doped regions of the three P-type doped regions, which stores charges and thereby changes a threshold voltage required for conducting a P-type channel between the second and third doped regions, and which comprises a first silicon dioxide layer formed on the N-type well, a charge storage layer formed on the first silicon dioxide layer and comprising silicon nitride (Si3N4) or silicon oxynitride (SixNyOz), and a second silicon dioxide layer formed on the charge storage layer; and a second gate formed on the charge storage structure.",
+                      "limitations": [
+                        "Preamble: a memory cell.",
+                        "An N-type well.",
+                        "Three P-type doped regions formed on the N-type well.",
+                        "A dielectric layer comprising silicon dioxide, formed on the N-type well and between first and second doped regions of the three P-type doped regions.",
+                        "A first gate formed on the dielectric layer.",
+                        "A charge storage structure formed on the N-type well and between the second and third doped regions of the three P-type doped regions, wherein the charge storage structure stores charges and thereby changes a threshold voltage required for conducting a P-type channel between the second and third doped regions.",
+                        "The charge storage structure comprises: a first silicon dioxide layer formed on the N-type well; a charge storage layer formed on the first silicon dioxide layer and comprising silicon nitride (Si3N4) or silicon oxynitride (SixNyOz); and a second silicon dioxide layer formed on the charge storage layer.",
+                        "A second gate formed on the charge storage structure."
+                      ],
+                      "dependentClaimBoundary": "All 29 claims are printed on PDF pages 21-22 (printed columns 9-12); Claim 1 is in column 9. Root read their numbering and dependency from the original page images: Claim 1 is an independent memory cell claim with no dependent claim; Claim 2 is an independent method claim for writing to a memory cell, with Claims 3-8 depending on it and Claim 9 on claim 8; Claim 10 is another independent writing method, with Claims 11-13 depending on it and Claim 14 on claim 13; Claim 15 is a third independent writing method, with Claims 16-18 depending on it and Claim 19 on claim 18; Claim 20 is an independent erasing method, with Claims 21-24 depending on it and Claim 25 on claim 24; Claim 26 is an independent reading method, with Claims 27-28 depending on it and Claim 29 on claim 28. The writing methods use channel-hot-hole induced hot-electron injection (Claim 2), band-to-band tunneling (Claim 10) and Fowler-Nordheim tunneling (Claim 15). PDF page 23 is a certificate of correction of the assignee name on the title page and is outside this review. The substantive scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 18, printed columns 3-4) describes FIG. 1 as a conventional memory cell, FIG. 2 as a memory cell according to the invention, FIG. 3 as a memory module comprising the memory cell of FIG. 2, FIGS. 4, 5, 7, 8 and 10 as diagrams of writing methods (FIG. 7 for a memory module), FIG. 12 as an erasing method, FIG. 14 as a reading method, and FIGS. 6, 9, 11, 13 and 15 as tables of operating voltages. FIG. 1 (prior art) is discussed on PDF page 17, column 1: conventional cell 10 has an NMOS transistor 28 and a PMOS transistor 30 separated by field oxide 24, whose floating gates 32 and 34 are joined by conductive line 36. FIGS. 2 and 3 are discussed from PDF page 18, column 4: memory cell 40 has a P-type substrate 42, N-type well 44, P-type doped regions 46, 48 and 50, dielectric layer 52 under first gate 54, and charge storage structure 56 (silicon dioxide layers 562 and 566 around charge storage layer 564 of silicon nitride or silicon oxynitride) under second gate 58; 54, 52, 46 and 48 form select transistor 62, and 58, 56, 48 and 50 form storage transistor 64; FIG. 3 is memory module 60 of aligned cells 40 (the passage continues on PDF page 19, not read by root). FIGS. 4-15 and their passages are not aligned or reviewed here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-15 (writing, erasing and reading embodiments and voltage tables) and their passages, the continuation of the FIG. 3 passage on PDF page 19, and the scope of Claims 2-29 are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 17,
+                      "discussionColumn": 1,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/15 張，圖面旋轉，圖說印作「Fig. 1 Prior art」）描述為傳統記憶胞（圖式簡單說明，PDF 第 18 頁第 3 欄）。PDF 第 17 頁第 1 欄說明傳統記憶胞 10：P 型基板 12 上之 NMOS 電晶體 28（浮動閘極 32、N+ 區 14、16）與 位於（依原文）「N-type substrate 18」之 PMOS 電晶體 30（浮動閘極 34、P+ 區 20、22；圖面於區 18 標示「n」）以場氧化層 24 分隔，浮動閘極 32、34 以導線 36 相連，38 為 N 型通道阻止區。root 檢視此圖見標示 10、12、14、16、18、20、22、24、28、30、32、34、36、38，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 15, drawn rotated, captioned \"Fig. 1 Prior art\") is described as a conventional memory cell (brief description, PDF page 18, column 3). PDF page 17, column 1 describes conventional cell 10: NMOS transistor 28 on P-type substrate 12 (floating gate 32, N+ regions 14 and 16) and PMOS transistor 30 on \"N-type substrate 18\" (as printed; the drawing marks region 18 \"n\") (floating gate 34, P+ regions 20 and 22), separated by field oxide 24, with floating gates 32 and 34 joined by conductive line 36 and N-type channel stop region 38. Root found labels 10, 12, 14, 16, 18, 20, 22, 24, 28, 30, 32, 34, 36 and 38 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 18,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/15 張，圖面旋轉）描述為本發明之記憶胞（圖式簡單說明）。PDF 第 18 頁第 4 欄說明記憶胞 40：P 型基板 42、N 型井 44、P 型摻雜區 46、48、50；第一閘極 54 位於介電層 52 上，構成選擇電晶體 62；第二閘極 58 位於由二氧化矽層 562、566 與電荷儲存層 564 組成之電荷儲存結構 56 上，構成儲存電晶體 64。root 檢視此圖見標示 40、42、44、46、48、50、52、54、56、58、62、64 與 562、564、566，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 15, drawn rotated) is described as a memory cell according to the invention (brief description). PDF page 18, column 4 describes memory cell 40: P-type substrate 42, N-type well 44 and P-type doped regions 46, 48 and 50; first gate 54 on dielectric layer 52 forms select transistor 62, and second gate 58 on charge storage structure 56 (silicon dioxide layers 562 and 566 around charge storage layer 564) forms storage transistor 64. Root found labels 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 62, 64, 562, 564 and 566 in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 18,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/15 張，圖面旋轉）描述為包含第 2 圖記憶胞之記憶體模組（圖式簡單說明）。PDF 第 18 頁第 4 欄稱記憶體模組 60 由排列之記憶胞 40 構成（段落續於 PDF 第 19 頁，root 未讀）。root 檢視此圖見標示 60 與 BL0–BL3、SG0–SG2、WL0–WL2 訊號名與三條 SL 線，每一記憶胞為選擇電晶體與儲存電晶體串聯於位元線與 SL 之間。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 15, drawn rotated) is described as a memory module comprising the memory cell of FIG. 2 (brief description). PDF page 18, column 4 states that memory module 60 is formed of aligned memory cells 40 (the passage continues on PDF page 19, not read by root). Root found label 60 and signal names BL0-BL3, SG0-SG2 and WL0-WL2 and three SL lines in the drawing, each cell being a select transistor in series with a storage transistor between a bit line and SL."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7209392B2",
@@ -17047,7 +17425,96 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 760191
                 },
-                "filingDate": "2005-01-19"
+                "filingDate": "2005-01-19",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US7209392B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 14,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/34/97/2f/c9f31bfdb7d577/US7209392.pdf",
+                    "pdfSHA256": "89588b423e9bb70a9e37e4251f40e523d9c52a24ab00a8e4a7f57d7578d4b1f8",
+                    "date": "2007-04-24",
+                    "dateKind": "published",
+                    "page": 13,
+                    "printedColumn": 6
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch36-audit.json#US7209392B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US7209392B2 請求項 1 界定一種可抹除可程式化非揮發性記憶胞，包含：第一選擇電晶體，具選擇閘極、源極／汲極及形成於其源極與汲極間之第一通道區，源極線電性連接至其源極；第一浮動閘極電晶體，具汲極、耦接第一選擇電晶體汲極之源極、形成於其汲極與源極間之第二通道區，以及覆蓋第二通道區之浮動閘極；第二選擇電晶體，具（依原文）「the said select gate」、源極／汲極及形成於其源極與汲極間之第三通道區，其源極耦接源極線；以及第二浮動閘極電晶體，具汲極、耦接（依原文）「the is second select transistor」汲極之源極、形成於其汲極與源極間之第四通道區，且該浮動閘極覆蓋第四通道區。",
+                      "limitations": [
+                        "前言：一種可抹除可程式化非揮發性記憶胞。",
+                        "第一選擇電晶體，包含選擇閘極、源極／汲極，以及形成於其源極與汲極之間的第一通道區，其中源極線電性連接至其源極。",
+                        "第一浮動閘極電晶體，具有汲極、耦接至第一選擇電晶體汲極之源極、形成於其汲極與源極之間的第二通道區，以及覆蓋第二通道區之浮動閘極。",
+                        "第二選擇電晶體，包含（依原文）「the said select gate」、源極／汲極，以及形成於其源極與汲極之間的第三通道區，其中第二選擇電晶體之源極耦接至源極線。",
+                        "第二浮動閘極電晶體，具有汲極、耦接至（依原文）「the is second select transistor」汲極之源極、形成於其汲極與源極之間的第四通道區，且該浮動閘極覆蓋第四通道區。"
+                      ],
+                      "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 13–14 頁（印刷第 6–8 欄）；請求項 1 在第 6 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、4–9、11、12 依附請求項 1；請求項 3 與 10 依附請求項 2；請求項 13 依附請求項 9，請求項 14–15 依附請求項 13；請求項 16 為獨立之非揮發性記憶胞請求項（共用一條浮動閘極條之兩個電晶體與四個獨立端子），請求項 17–19 依附之。請求項 2–3 將記憶胞界定於離子井（N 型），請求項 4–8 界定電晶體類型（請求項 7 依原文印作「arc PMOS transistors」），請求項 13 依原文印作「a first lit line voltage」；請求項 1 本身未限定電晶體類型，也未記載說明書所述之不同浮動閘極通道寬度。上述請求項之實質範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 12 頁，印刷第 3 欄）將第 1 圖列為 4-T 記憶胞單元佈局之放大俯視圖，第 2、3 圖分別為沿 I—I 與 II—II 線之剖面圖，第 4 圖為等效電路，第 5 圖為程式化性能曲線，第 6 圖為 VBL2 對程式化速度之影響，第 7–9 圖為其他實施例電路圖。第 1–3 圖自 PDF 第 12 頁第 3 欄起至第 4 欄說明：4-T 記憶胞單元 10 由第一選擇電晶體 T1、與其串聯之第一浮動閘極電晶體 T2、第二選擇電晶體 T3 與與其串聯之第二浮動閘極電晶體 T4 組成，位於半導體 200 之共用 N 型井 600 並以淺溝槽隔離 300 隔開；T1 之選擇閘極 102、P 型源極 110 與汲極 120（亦為 T2 之源極），T2 之浮動閘極 104 與汲極 130；T3 之選擇閘極 102、源極 210、汲極 220，T4 之汲極 230 與自 T2 延伸之浮動閘極 104；源極 110、210 接源極線 320，T4 汲極 230 接位元線 BL1，T2 汲極 130 接 BL2；T2 之浮動閘極通道寬度 WFG2 較佳大於 T4 之 WFG1，通道長度 LFG 實質相同。第 4–9 圖及表 1 之操作條件未在此對齊或審查。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–9 圖（等效電路、程式化性能與其他實施例）與表 1 及其段落，以及請求項 2–19 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US7209392B2 claims an erasable programmable non-volatile memory cell comprising: a first select transistor including a select gate, source/drain and a first channel region formed between its source and drain, with a source line electrically connected to its source; a first floating gate transistor having a drain, a source coupled to the drain of the first select transistor, a second channel region formed between its drain and source, and a floating gate overlying the second channel region; a second select transistor including \"the said select gate\" (as printed), source/drain and a third channel region formed between its source and drain, with its source coupled to the source line; and a second floating gate transistor having a drain, a source coupled to the drain of \"the is second select transistor\" (as printed), a fourth channel region formed between its drain and source, and said floating gate overlying the fourth channel region.",
+                      "limitations": [
+                        "Preamble: an erasable programmable non-volatile memory cell.",
+                        "A first select transistor including a select gate, source/drain, and a first channel region formed between its source and drain, wherein a source line is electrically connected to its source.",
+                        "A first floating gate transistor having a drain, a source coupled to the drain of the first select transistor, a second channel region formed between its drain and source, and a floating gate overlying the second channel region.",
+                        "A second select transistor including \"the said select gate\" (as printed), source/drain, and a third channel region formed between its source and drain, wherein the source of the second select transistor is coupled to the source line.",
+                        "A second floating gate transistor having a drain, a source coupled to the drain of \"the is second select transistor\" (as printed), a fourth channel region formed between its drain and source, and said floating gate overlying the fourth channel region."
+                      ],
+                      "dependentClaimBoundary": "All 19 claims are printed on PDF pages 13-14 (printed columns 6-8); Claim 1 is in column 6. Root read their numbering and dependency from the original page images: Claims 2, 4-9, 11 and 12 depend on claim 1; Claims 3 and 10 on claim 2; Claim 13 on claim 9 and Claims 14-15 on claim 13; Claim 16 is an independent non-volatile memory cell claim (two transistors sharing one floating gate strip with four independent terminals), with Claims 17-19 depending on it. Claims 2-3 place the cell in an (N type) ion well, Claims 4-8 recite transistor types (Claim 7 prints \"arc PMOS transistors\"), and Claim 13 prints \"a first lit line voltage\", both recorded as printed; Claim 1 itself does not limit transistor types and does not recite the unequal floating gate channel widths described in the specification. The substantive scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 12, printed column 3) describes FIG. 1 as an enlarged top view of the 4-T cell unit layout, FIGS. 2 and 3 as cross-sections along lines I—I and II—II, FIG. 4 as an equivalent circuit, FIG. 5 as a programming performance graph, FIG. 6 as the effect of VBL2 on programming speed, and FIGS. 7-9 as circuit diagrams of other embodiments. FIGS. 1-3 are discussed from PDF page 12, column 3 to column 4: 4-T cell unit 10 consists of first select transistor T1, first floating gate transistor T2 in series with it, second select transistor T3 and second floating gate transistor T4 in series with it, on common N-type well 600 of semiconductor 200 and isolated by shallow trench isolation 300; T1 has select gate 102, P-type source 110 and drain 120 (also the source of T2), T2 has floating gate 104 and drain 130; T3 has select gate 102, source 210 and drain 220, and T4 has drain 230 and floating gate 104 extended from T2; sources 110 and 210 connect to source line 320, drain 230 of T4 to bit line BL1 and drain 130 of T2 to BL2; floating gate channel width WFG2 of T2 is preferably larger than WFG1 of T4, with substantially equal channel lengths LFG. FIGS. 4-9 and the operating conditions of Table 1 are not aligned or reviewed here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-9 (equivalent circuit, programming performance and other embodiments), Table 1 and their passages, and the scope of Claims 2-19, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 12,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/9 張，圖面旋轉）描述為 4-T 記憶胞單元佈局之放大俯視圖（圖式簡單說明，PDF 第 12 頁第 3 欄）。PDF 第 12 頁第 3–4 欄說明記憶胞單元 10 之 T1–T4、選擇閘極 102、浮動閘極 104、源極／汲極區 110、120、130、210、220、230、淺溝槽隔離 300、源極線 320、位元線 BL1（410）、BL2（420）與參考線 500，以及通道寬度 WFG1、WFG2 與長度 LFG。root 檢視此圖見上述各標示與 I-I、II-II 剖面線，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 9, drawn rotated) is described as an enlarged top view of the 4-T cell unit layout (brief description, PDF page 12, column 3). PDF page 12, columns 3-4 describe cell unit 10 with transistors T1-T4, select gate 102, floating gate 104, source/drain regions 110, 120, 130, 210, 220 and 230, shallow trench isolation 300, source line 320, bit lines BL1 (410) and BL2 (420), reference line 500, channel widths WFG1 and WFG2 and length LFG. Root found these labels and section lines I-I and II-II in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 12,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/9 張，圖面旋轉）描述為沿 I—I 線之剖面圖（圖式簡單說明）。PDF 第 12 頁第 3–4 欄說明 T3、T4 位於半導體 200 之 N 型井 600，以淺溝槽隔離 300 分隔，區 210、220、230、選擇閘極 102 與浮動閘極 104，汲極 230 接位元線 BL1。root 檢視此圖見 102、104、200、210、220、230、300、320、410、600 ，並如 root 圖面觀察紀錄所載標示 SG 102（T3）、FG 104（T4）、BL1 410 與 N Well 600，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 9, drawn rotated) is described as a cross-section along line I—I (brief description). PDF page 12, columns 3-4 describe T3 and T4 in N-type well 600 of semiconductor 200, isolated by shallow trench isolation 300, with regions 210, 220 and 230, select gate 102 and floating gate 104, drain 230 connecting to bit line BL1. Root found 102, 104, 200, 210, 220, 230, 300, 320, 410 and 600 in the drawing, with SG 102 (T3), FG 104 (T4), BL1 410 and N Well 600 marked as recorded in the root figure observation, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 12,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/9 張，圖面旋轉）描述為沿 II—II 線之剖面圖（圖式簡單說明）。PDF 第 12 頁第 3–4 欄說明浮動閘極 104 跨越兩個主動區（通道寬度見第 4 欄），T2 之通道寬度 WFG2 較佳大於 T4 之 WFG1。root 檢視此圖見浮動閘極 104 跨越三個隔離區 300 之間的兩段主動區，並標示 WFG1、WFG2、200、600 與 N Well，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 9, drawn rotated) is described as a cross-section along line II—II (brief description). PDF page 12, columns 3-4 describe floating gate 104 crossing the two active areas (the channel widths in column 4), the channel width WFG2 of T2 being preferably larger than WFG1 of T4. Root found floating gate 104 crossing the two active areas between three isolation blocks 300, with WFG1, WFG2, 200, 600 and N Well marked, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7244985B2",
@@ -68349,7 +68816,98 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1769404
                 },
-                "filingDate": "2011-03-18"
+                "filingDate": "2011-03-18",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8320160B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 20,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/d2/ab/50/9f869877d1b27c/US8320160.pdf",
+                    "pdfSHA256": "1f1bf36d271ca64119e13d61af66ed5aecf89ae8eb8b6a05c3874447044c0d45",
+                    "date": "2012-11-27",
+                    "dateKind": "published",
+                    "page": 19,
+                    "printedColumn": 15
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch37-audit.json#US8320160B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8320160B2 請求項 1 界定一種非揮發性記憶體裝置，包含：第一選擇電晶體；第二選擇電晶體；設於第一與第二選擇電晶體之間之第一記憶胞串，每一第一記憶胞具有第一電阻式記憶胞與第一電晶體，且第一電阻式記憶胞與第一電晶體之閘極串聯；耦接至第一選擇電晶體之汲極之第一位元線；以及多條字元線，每一字元線耦接至該等第一記憶胞之一。",
+                      "limitations": [
+                        "前言：一種非揮發性記憶體裝置。",
+                        "第一選擇電晶體。",
+                        "第二選擇電晶體。",
+                        "設於第一與第二選擇電晶體之間之第一記憶胞串，每一第一記憶胞具有第一電阻式記憶胞與第一電晶體，且第一電阻式記憶胞與第一電晶體之閘極串聯。",
+                        "耦接至第一選擇電晶體之汲極之第一位元線。",
+                        "多條字元線，每一字元線耦接至該等第一記憶胞之一。"
+                      ],
+                      "dependentClaimBoundary": "全部 26 項請求項印於 PDF 第 19–20 頁（印刷第 15–18 欄）；請求項 1 在第 15 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、3、6、8、17、18、20 依附請求項 1；請求項 4 依附請求項 3，請求項 5 依附請求項 4；請求項 7 依附請求項 6；請求項 9 及 12–16 依附請求項 8，請求項 10–11 依附請求項 9；請求項 19 依附請求項 18；請求項 21 依附請求項 20，請求項 22 依附請求項 21；請求項 23 為另一獨立之非揮發性記憶體裝置請求項（第一與第二記憶胞串、第一與第二位元線及共用字元線），請求項 24–26 依附之（請求項 24、26 依原文印作「The non-volatile memory device 23」，未印「of claim」）。請求項 3 將電阻式記憶胞界定為雙端切換元件，請求項 7 將裝置界定為 NAND 快閃記憶體裝置，請求項 13–16 界定閘極氧化層厚度，請求項 21–22 界定銀、非晶矽與 P+ 多晶矽或 P+SiGe 電極；請求項 4 依原文印作「therebeteeen」，請求項 23 依原文印作「the second sting」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 12 頁印刷第 2 欄，續於 PDF 第 13 頁第 3 欄）將第 1 圖列為包含具底電極、切換介質與頂電極之記憶胞的非揮發性記憶體裝置，第 2A、2B 圖為電阻式記憶胞之電阻切換特性，第 3A 圖為對頂電極施加程式化電壓 Vpth 而置於 ON 狀態之雙端記憶胞，第 3B 圖為施加抹除電壓 Veth 而置於 OFF 狀態者，第 4A–11 圖為等效電路、傳統非揮發性記憶體裝置（第 5 圖）、剖面圖、OFF／ON 狀態、系統方塊圖、NAND 記憶體陣列與寫入時序圖。第 1 圖自 PDF 第 13 頁第 3 欄起說明：記憶胞 100 具底電極 102、切換介質 104 與頂電極 106，為用於 NAND 架構記憶胞之雙端電阻式記憶元件（RRAM）；切換介質 104 為非晶矽，頂電極 106 為含銀導電層，底電極 102 為 p 型多晶矽。第 2A、2B 圖自 PDF 第 13 頁第 4 欄起說明：雙極切換，程式化臨界電壓 Vpth（某實施例為 2 至 5 伏特）與抹除臨界電壓 Veth（-2 至 -5 伏特）；第 2A 圖為非整流特性，第 2B 圖為整流（類二極體）特性。第 3A、3B 圖自 PDF 第 14 頁第 5 欄起說明：以電鑄與程式化電壓形成金屬區 302、連續導電路徑 303、絲狀區 304 與由金屬粒子構成之絲 305，金屬粒子 306 最接近底電極；抹除電壓收回至少部分絲 305，此時最接近底電極者為金屬粒子 308。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4A–11 圖（等效電路、NAND 陣列、寫入時序與其他實施例）及其段落，以及請求項 2–26 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8320160B2 claims a non-volatile memory device comprising: a first select transistor; a second select transistor; a first string of first memory cells provided between the first and second select transistors, each first memory cell having a first resistive memory cell and a first transistor, the first resistive memory cell being in series with a gate of the first transistor; a first bit line coupled to a drain of the first select transistor; and a plurality of word lines, each word line being coupled to one of the first memory cells.",
+                      "limitations": [
+                        "Preamble: a non-volatile memory device.",
+                        "A first select transistor.",
+                        "A second select transistor.",
+                        "A first string of first memory cells provided between the first and second select transistors, each first memory cell having a first resistive memory cell and a first transistor, the first resistive memory cell being in series with a gate of the first transistor.",
+                        "A first bit line coupled to a drain of the first select transistor.",
+                        "A plurality of word lines, each word line being coupled to one of the first memory cells."
+                      ],
+                      "dependentClaimBoundary": "All 26 claims are printed on PDF pages 19-20 (printed columns 15-18); Claim 1 is in column 15. Root read their numbering and dependency from the original page images: Claims 2, 3, 6, 8, 17, 18 and 20 depend on Claim 1; Claim 4 depends on Claim 3 and Claim 5 on Claim 4; Claim 7 depends on Claim 6; Claims 9 and 12-16 depend on Claim 8, and Claims 10-11 on Claim 9; Claim 19 depends on Claim 18; Claim 21 depends on Claim 20 and Claim 22 on Claim 21; Claim 23 is a second independent non-volatile memory device claim (first and second strings of memory cells, first and second bit lines and shared word lines), with Claims 24-26 depending on it (Claims 24 and 26 print \"The non-volatile memory device 23\" without \"of claim\"). Claim 3 makes the resistive memory cell a two-terminal switching device, Claim 7 makes the device a NAND flash memory device, Claims 13-16 recite gate oxide thicknesses and Claims 21-22 recite silver, amorphous silicon and P+ polysilicon or P+SiGe electrodes; Claim 4 prints \"therebeteeen\" and Claim 23 prints \"the second sting\", both as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 12, printed column 2, continuing on PDF page 13, column 3) describes FIG. 1 as a non-volatile memory device including a memory cell that has a bottom electrode, a switching medium and a top electrode, FIGS. 2A and 2B as resistance switching characteristics of a resistive memory cell, FIG. 3A as a two-terminal memory cell placed in an ON state by applying a program voltage Vpth to the top electrode, FIG. 3B as placed in an OFF state by applying an erase voltage Veth, and FIGS. 4A-11 as equivalent circuits, a conventional non-volatile memory device (FIG. 5), cross-sections, OFF and ON states, a system block diagram, a NAND memory array and write timing diagrams. FIG. 1 is discussed from PDF page 13, column 3: memory cell 100 has a bottom electrode 102, a switching medium 104 and a top electrode 106 and is a two-terminal resistive memory device (RRAM) used as part of a memory cell in a NAND architecture; the switching medium 104 is amorphous silicon, the top electrode 106 a silver-containing conductive layer and the bottom electrode 102 p-type polysilicon. FIGS. 2A and 2B are discussed from PDF page 13, column 4: bipolar switching with a program threshold voltage Vpth (2 to 5 volts in an embodiment) and an erase threshold voltage Veth (-2 to -5 volts); FIG. 2A shows non-rectifying and FIG. 2B rectifying (diode-like) characteristics. FIGS. 3A and 3B are discussed from PDF page 14, column 5: electroforming and the program voltage form a metallic region 302, a continuous conductive path 303, a filament region 304 and a filament 305 of metal particles, with metal particle 306 closest to the bottom electrode; the erase voltage retrieves at least part of filament 305, after which metal particle 308 is the one closest to the bottom electrode. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4A-11 (equivalent circuits, the NAND array, write timing and other embodiments) and their passages, and the scope of Claims 2-26, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/10 張）描述為包含具底電極、切換介質與頂電極之記憶胞的非揮發性記憶體裝置（圖式簡單說明，PDF 第 12 頁第 2 欄）。PDF 第 13 頁第 3–4 欄說明記憶胞 100 具底電極 102、切換介質 104 與頂電極 106，為用於 NAND 架構之雙端電阻式記憶元件。root 檢視此圖見標示 100、102、104、106（下方條狀 102、上方條狀 106、交叉處之元件 104），與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 10) is described as a non-volatile memory device including a memory cell that has a bottom electrode, a switching medium and a top electrode (brief description, PDF page 12, column 2). PDF page 13, columns 3-4 describe memory cell 100 with bottom electrode 102, switching medium 104 and top electrode 106, a two-terminal resistive memory device used in a NAND architecture. Root found labels 100, 102, 104 and 106 in the drawing (a lower bar 102, an upper bar 106 and an element 104 at their crossing), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2A 圖（PDF 第 2 頁，第 1/10 張）與第 2B 圖（PDF 第 3 頁，第 2/10 張）描述為電阻式記憶胞之電阻切換特性（圖式簡單說明，PDF 第 13 頁第 3 欄）。PDF 第 13 頁第 4 欄說明於程式化臨界電壓 Vpth 與抹除臨界電壓 Veth 間之雙極切換，第 2A 圖為非整流特性，第 2B 圖為整流特性。root 檢視兩圖見以 I、V 為軸之電流－電壓圖及 Vpth、Veth 標記，第 2A 圖另標 on、off、off → on、on → off，兩圖皆無數字標號，與上述說明一致。",
+                        "en": "FIGS. 2A (PDF page 2, sheet 1 of 10) and 2B (PDF page 3, sheet 2 of 10) are described as resistance switching characteristics of a resistive memory cell (brief description, PDF page 13, column 3). PDF page 13, column 4 describes bipolar switching at the program threshold voltage Vpth and the erase threshold voltage Veth, with non-rectifying characteristics in FIG. 2A and rectifying characteristics in FIG. 2B. Root found current-voltage plots with I and V axes and Vpth and Veth marks, FIG. 2A also marked on, off, off → on and on → off, and no numerals in either figure, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 14,
+                      "discussionColumn": 5,
+                      "note": {
+                        "zh": "第 3A、3B 圖（PDF 第 4 頁，第 3/10 張）描述為對頂電極施加程式化電壓 Vpth 而置於 ON 狀態、及施加抹除電壓 Veth 而置於 OFF 狀態之雙端記憶胞（圖式簡單說明，PDF 第 13 頁第 3 欄）。PDF 第 14 頁第 5 欄說明絲狀機制：ON 狀態之金屬區 302、導電路徑 303、絲狀區 304、絲 305 與金屬粒子 306，抹除後最接近底電極者為金屬粒子 308。root 檢視此頁見第 3A 圖標示 100、102、104、106、302、303、304、305、306，第 3B 圖標示 100、102、106、308，與上述說明一致。",
+                        "en": "FIGS. 3A and 3B (PDF page 4, sheet 3 of 10) are described as a two-terminal memory cell placed in an ON state by applying a program voltage Vpth to the top electrode and in an OFF state by applying an erase voltage Veth (brief description, PDF page 13, column 3). PDF page 14, column 5 describes the filament mechanism: metallic region 302, conductive path 303, filament region 304, filament 305 and metal particle 306 in the ON state, and metal particle 308 as the one closest to the bottom electrode after erase. Root found labels 100, 102, 104, 106, 302, 303, 304, 305 and 306 in FIG. 3A and 100, 102, 106 and 308 in FIG. 3B, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8426306B1",
@@ -68426,7 +68984,108 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1293926
                 },
-                "filingDate": "2011-12-30"
+                "filingDate": "2011-12-30",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8426306B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 20,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/32/b3/09/4fb57d69450287/US8426306.pdf",
+                    "pdfSHA256": "03ef1b965673371871ccec8a70d22bec0ad76a692498c6e5a7bd921338985afb",
+                    "date": "2013-04-23",
+                    "dateKind": "published",
+                    "page": 19,
+                    "printedColumn": 8
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch37-audit.json#US8426306B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8426306B1 請求項 1 界定一種形成非揮發性記憶體裝置之方法，包含：提供具表面區之基板；形成覆蓋基板表面區之第一介電材料；形成覆蓋第一介電材料、包含第一多晶矽材料之第一導體材料；沉積覆蓋第一多晶矽材料之第二介電材料；形成覆蓋第二介電材料、包含第二多晶矽材料之第二導體材料；形成覆蓋第二導體材料之第三介電材料；形成覆蓋第三介電材料之遮罩層；對第三介電材料、第二導體材料、第二介電材料與第一導體材料進行第一圖案化與蝕刻製程，以由第一導體材料形成至少與第一切換元件相關之第一字元線及與第二切換元件相關之第二字元線，由第二導體材料形成（依原文）「a third wordline and associated with a third switching device」及與第四切換元件相關之第四字元線，並形成分隔第一字元線與第二字元線、且分隔第三字元線與第四字元線之通孔開口；於通孔開口之第一部分形成順應覆蓋通孔開口、包含實質上不含摻雜物之未摻雜非晶矽材料之電阻切換材料；以及於通孔開口之第二部分形成覆蓋未摻雜非晶矽材料並實質上填滿通孔開口之金屬材料，該金屬材料連接至第一切換元件、（依原文）「the second device」、第三切換元件與第四切換元件各自共用之位元線。",
+                      "limitations": [
+                        "前言：一種形成非揮發性記憶體裝置之方法。",
+                        "提供具表面區之基板。",
+                        "形成覆蓋基板表面區之第一介電材料。",
+                        "形成覆蓋第一介電材料之第一導體材料，第一導體材料包含第一多晶矽材料。",
+                        "沉積覆蓋第一多晶矽材料之第二介電材料。",
+                        "形成覆蓋第二介電材料之第二導體材料，第二導體材料包含第二多晶矽材料。",
+                        "形成覆蓋第二導體材料之第三介電材料。",
+                        "形成覆蓋第三介電材料之遮罩層。",
+                        "對第三介電材料、第二導體材料、第二介電材料與第一導體材料進行第一圖案化與蝕刻製程，以由第一導體材料形成至少與第一切換元件相關之第一字元線及與第二切換元件相關之第二字元線，由第二導體材料形成（依原文）「a third wordline and associated with a third switching device」及與第四切換元件相關之第四字元線，並形成分隔第一字元線與第二字元線、且分隔第三字元線與第四字元線之通孔開口。",
+                        "於通孔開口之第一部分形成順應覆蓋通孔開口之電阻切換材料，其包含實質上不含摻雜物之未摻雜非晶矽材料。",
+                        "於通孔開口之第二部分形成覆蓋未摻雜非晶矽材料並實質上填滿通孔開口之金屬材料，該金屬材料連接至第一切換元件、（依原文）「the second device」、第三切換元件與第四切換元件各自共用之位元線。"
+                      ],
+                      "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 19–20 頁（印刷第 8–10 欄）；請求項 1 在第 8 欄並續至第 9 欄。root 從原頁影像讀取其編號與依附關係：請求項 1 為唯一獨立項；請求項 2–7、9、10、12、14–16 依附請求項 1，請求項 8 依附請求項 7，請求項 11 依附請求項 10，請求項 13 依附請求項 2（但其所稱「the metal region」首見於請求項 12，依原文記錄）。請求項 9–11 界定金屬材料（含銀），請求項 14 界定四層記憶胞結構，請求項 16 界定未摻雜非晶矽。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 17 頁，印刷第 3 欄）以一項記載第 1–9、9a、10–17 圖說明形成非揮發性記憶體裝置之方法，第 18 圖為非揮發性記憶體裝置陣列之俯視圖（後續各項未讀）。第 1–3 圖於 PDF 第 17 頁第 4 欄說明：如第 1 圖，提供具表面區 104 之半導體基板 102（單晶矽、矽鍺或絕緣層上矽，可含作為控制電路之電晶體元件）；第 2 圖（依原文印作「Referring to in FIG. 2」）於基板表面區上形成第一介電材料 202（氧化矽、氮化矽、ONO、低 K 或高 K，例如以氮化矽覆蓋之氧化矽）；第 3 圖於第一介電材料上沉積第一導體材料 302，可為具 p+ 雜質特性（硼或鋁）之第一多晶矽材料，以 LPCVD 或 PECVD 沉積，或改用沉積溫度較低、具 p+ 雜質特性之矽鍺材料。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–22 圖（後續製程、陣列、替代位元線結構、I-V 特性與互連）及其段落、自第 19 圖起之圖式簡單說明各項，以及請求項 2–16 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8426306B1 claims a method of forming a non-volatile memory device comprising: providing a substrate having a surface region; forming a first dielectric material overlying the surface region of the substrate; forming a first conductor material overlying the first dielectric material, the first conductor material comprising a first polysilicon material; depositing a second dielectric material overlying the first polysilicon material; forming a second conductor material overlying the second dielectric material, the second conductor material comprising a second polysilicon material; forming a third dielectric material overlying the second conductor material; forming a masking layer overlying the third dielectric material; subjecting the third dielectric material, the second conductor material, the second dielectric material, and the first conductor material to a first pattern and etch process to form at least a first wordline associated with a first switching device and a second wordline associated with a second switching device from the first conductor material, \"a third wordline and associated with a third switching device\" (as printed), a fourth wordline associated with a fourth switching device from the second conductor material, and a via opening separating the first wordline from the second wordline and separating the third wordline from the fourth wordline; forming a resistive switching material comprising an undoped amorphous silicon material substantially free of dopants, in a first portion of the via opening conformably overlying the via opening; and forming a metal material in a second portion of the via opening overlying the undoped amorphous silicon material and substantially filling the via opening, the metal material being connected to a common bitline for each of the first switching device, \"the second device\" (as printed), the third switching device and the fourth switching device.",
+                      "limitations": [
+                        "Preamble: a method of forming a non-volatile memory device.",
+                        "Providing a substrate having a surface region.",
+                        "Forming a first dielectric material overlying the surface region of the substrate.",
+                        "Forming a first conductor material overlying the first dielectric material, the first conductor material comprising a first polysilicon material.",
+                        "Depositing a second dielectric material overlying the first polysilicon material.",
+                        "Forming a second conductor material overlying the second dielectric material, the second conductor material comprising a second polysilicon material.",
+                        "Forming a third dielectric material overlying the second conductor material.",
+                        "Forming a masking layer overlying the third dielectric material.",
+                        "Subjecting the third dielectric material, the second conductor material, the second dielectric material, and the first conductor material to a first pattern and etch process to form at least a first wordline associated with a first switching device and a second wordline associated with a second switching device from the first conductor material, \"a third wordline and associated with a third switching device\" (as printed), a fourth wordline associated with a fourth switching device from the second conductor material, and a via opening separating the first wordline from the second wordline and separating the third wordline from the fourth wordline.",
+                        "Forming a resistive switching material comprising an undoped amorphous silicon material substantially free of dopants, in a first portion of the via opening conformably overlying the via opening.",
+                        "Forming a metal material in a second portion of the via opening overlying the undoped amorphous silicon material and substantially filling the via opening, the metal material being connected to a common bitline for each of the first switching device, \"the second device\" (as printed), the third switching device, and the fourth switching device."
+                      ],
+                      "dependentClaimBoundary": "All 16 claims are printed on PDF pages 19-20 (printed columns 8-10); Claim 1 begins in column 8 and continues in column 9. Root read their numbering and dependency from the original page images: Claim 1 is the only independent claim; Claims 2-7, 9, 10, 12 and 14-16 depend on Claim 1, Claim 8 on Claim 7, Claim 11 on Claim 10, and Claim 13 on Claim 2 (although the \"metal region\" it recites is introduced in Claim 12; recorded as printed). Claims 9-11 recite the metal material (including silver), Claim 14 a four-layer memory cell structure and Claim 16 the undoped amorphous silicon. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 17, printed column 3) has one entry for FIGS. 1-9, 9a and 10-17, which illustrate a method of forming a non-volatile memory device, and describes FIG. 18 as a top view of an array of non-volatile memory devices (later entries were not read). FIGS. 1-3 are discussed on PDF page 17, column 4: as shown in FIG. 1, a semiconductor substrate 102 having a surface region 104 is provided (single crystal silicon, silicon germanium or silicon on insulator, possibly with transistor devices as control circuits); in FIG. 2 (printed \"Referring to in FIG. 2\") a first dielectric material 202 is formed overlying the surface region (silicon oxide, silicon nitride, ONO, low K or high K, for example silicon oxide capped with silicon nitride); in FIG. 3 a first conductor material 302 is deposited overlying the first dielectric material, for example a first polysilicon material with a p+ impurity characteristic (boron or aluminum species) deposited by LPCVD or PECVD, or alternatively a silicon germanium material with a p+ impurity characteristic and a lower deposition temperature. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-22 (later process steps, the array, the alternative bitline configuration, the I-V plot and the interconnects) and their passages, the brief-description entries from FIG. 19 on, and the scope of Claims 2-16 are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 17,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/13 張，圖說印作「Fig. 1」）屬圖式簡單說明以一項記載之第 1–9、9a、10–17 圖製程（PDF 第 17 頁第 3 欄）。PDF 第 17 頁第 4 欄說明提供具表面區 104 之半導體基板 102。root 檢視此圖見單層 102 與指向其上表面之 104，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 13, captioned \"Fig. 1\") belongs to the method of FIGS. 1-9, 9a and 10-17 described in one brief-description entry (PDF page 17, column 3). PDF page 17, column 4 describes providing a semiconductor substrate 102 having a surface region 104. Root found a single layer 102 and label 104 pointing to its top surface, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 17,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 1/13 張，圖說印作「Fig. 2」）屬同一製程。PDF 第 17 頁第 4 欄說明於基板表面區上形成第一介電材料 202。root 檢視此圖見層 102 上之層 202，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 1 of 13, captioned \"Fig. 2\") belongs to the same method. PDF page 17, column 4 describes forming a first dielectric material 202 overlying the surface region of the substrate. Root found layer 202 on layer 102, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 3,
+                      "discussionPage": 17,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 3 頁，第 1/13 張，圖說印作「Fig. 3」）屬同一製程。PDF 第 17 頁第 4 欄說明於第一介電材料上沉積第一導體材料 302（例如具 p+ 雜質特性之第一多晶矽材料）。root 檢視此圖見斜線層 302 位於層 202 上、層 202 位於層 102 上，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 3, sheet 1 of 13, captioned \"Fig. 3\") belongs to the same method. PDF page 17, column 4 describes depositing a first conductor material 302 overlying the first dielectric material (for example a first polysilicon material with a p+ impurity characteristic). Root found a hatched layer 302 on layer 202 on layer 102, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8658476B1",
@@ -68503,7 +69162,102 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 2030555
                 },
-                "filingDate": "2012-04-20"
+                "filingDate": "2012-04-20",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8658476B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 20,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/7d/ad/2d/cb70aa19df3afa/US8658476.pdf",
+                    "pdfSHA256": "80b2ba05e32e5e951649c5557d9d917cef5e08f586a015844d667d4e4b616436",
+                    "date": "2014-02-25",
+                    "dateKind": "published",
+                    "page": 19,
+                    "printedColumn": 11
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch38-audit.json#US8658476B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8658476B1 請求項 1 界定一種形成非揮發性記憶體裝置之方法，包含：提供具表面區之基板；形成覆蓋基板表面區之第一介電材料；形成覆蓋第一介電材料之第一電極結構；形成覆蓋第一電極結構、具第一 p+ 雜質特性之多晶矽鍺材料；以多晶矽鍺材料為晶種層，形成覆蓋第一電極結構之多晶矽材料，該多晶矽材料於約 430 攝氏度至約 475 攝氏度之沉積溫度下形成，且具第二 p+ 雜質特性；形成覆蓋多晶矽材料之電阻切換材料；以及形成覆蓋電阻切換材料之第二電極結構，第二電極結構包含至少一部分，該部分包含覆蓋電阻切換材料之主動導電材料。",
+                      "limitations": [
+                        "前言：一種形成非揮發性記憶體裝置之方法。",
+                        "提供具表面區之基板。",
+                        "形成覆蓋基板表面區之第一介電材料。",
+                        "形成覆蓋第一介電材料之第一電極結構。",
+                        "形成覆蓋第一電極結構之多晶矽鍺材料，多晶矽鍺材料具第一 p+ 雜質特性。",
+                        "以多晶矽鍺材料為晶種層，形成覆蓋第一電極結構之多晶矽材料，該多晶矽材料於約 430 攝氏度至約 475 攝氏度之沉積溫度下形成，且具第二 p+ 雜質特性。",
+                        "形成覆蓋多晶矽材料之電阻切換材料。",
+                        "形成覆蓋電阻切換材料之第二電極結構，第二電極結構包含至少一部分，該部分包含覆蓋電阻切換材料之主動導電材料。"
+                      ],
+                      "dependentClaimBoundary": "全部 22 項請求項印於 PDF 第 19–20 頁（印刷第 11–13 欄）；請求項 1 在第 11 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、3、5–12 依附請求項 1，請求項 4 依附請求項 3；請求項 13 為另一獨立之形成方法請求項（形成於含 CMOS 元件之基板上之雙層緩衝材料），請求項 14、16、19、20、22 依附之，請求項 15 依附請求項 14，請求項 17–18 依附請求項 16，請求項 21 依附請求項 20。請求項 9–10 界定電阻切換材料（金屬氧化物、氧化鋅、非晶矽鍺或非晶矽），請求項 12 界定薄阻障層，請求項 14–15 界定於同一真空中形成兩緩衝層；請求項 8 依原文印作「selected selected」，請求項 13 印作「a a second p+」，請求項 20 印作「consisting: a metal oxide」，請求項 22 印作「andaluminum」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（標題在 PDF 第 14 頁第 2 欄末，條目在 PDF 第 15 頁第 3 欄）以一項記載第 1–11 圖說明形成用於非揮發性記憶體裝置之電阻切換元件之方法（依原文印作「simplified diagram」），第 12 圖為緩衝層之掃描式電子顯微鏡影像，第 13 圖為緩衝層之二次離子質譜圖，第 14 圖為電阻切換元件，第 15–16 圖為其操作。第 1–3 圖於 PDF 第 15 頁第 4 欄說明：如第 1 圖，提供具表面區 104 之半導體基板 102（單晶矽晶圓、矽鍺或 SOI，可含作為控制電路之 MOS 元件）；第 2 圖（依原文印作「As illustrate in FIG. 2」）於基板上沉積第一介電材料 202（氧化矽、氮化矽、ONO 堆疊、低 K 或高 K）；第 3 圖於第一介電材料上沉積第一佈線材料 302（鎢、鋁、銅或銀等金屬，或適當摻雜之半導體），其前可形成第一黏著材料 304，其上可形成擴散阻障材料 306（可省略）。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–16 圖（後續製程、緩衝層影像與質譜、元件結構與操作）及其段落，以及請求項 2–22 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8658476B1 claims a method of forming a non-volatile memory device comprising: providing a substrate having a surface region; forming a first dielectric material overlying the surface region of the substrate; forming a first electrode structure overlying the first dielectric material; forming a polycrystalline silicon germanium material overlying the first electrode structure, the polycrystalline silicon germanium material having a first p+ impurity characteristic; forming a polycrystalline silicon material overlying the first electrode structure using the polycrystalline silicon germanium material as a seed layer, the polycrystalline silicon material being formed at a deposition temperature ranging from about 430 Degree Celsius to about 475 Degree Celsius, the polycrystalline silicon material being characterized by a second p+ impurity characteristic; forming a resistive switching material overlying the polycrystalline silicon material; and forming a second electrode structure overlying the resistive switching material, the second electrode structure comprising at least a portion comprising an active conductive material overlying the resistive switching material.",
+                      "limitations": [
+                        "Preamble: a method of forming a non-volatile memory device.",
+                        "Providing a substrate having a surface region.",
+                        "Forming a first dielectric material overlying the surface region of the substrate.",
+                        "Forming a first electrode structure overlying the first dielectric material.",
+                        "Forming a polycrystalline silicon germanium material overlying the first electrode structure, the polycrystalline silicon germanium material having a first p+ impurity characteristic.",
+                        "Forming a polycrystalline silicon material overlying the first electrode structure using the polycrystalline silicon germanium material as a seed layer, the polycrystalline silicon material being formed at a deposition temperature ranging from about 430 Degree Celsius to about 475 Degree Celsius, the polycrystalline silicon material being characterized by a second p+ impurity characteristic.",
+                        "Forming a resistive switching material overlying the polycrystalline silicon material.",
+                        "Forming a second electrode structure overlying the resistive switching material, the second electrode structure comprising at least a portion comprising an active conductive material overlying the resistive switching material."
+                      ],
+                      "dependentClaimBoundary": "All 22 claims are printed on PDF pages 19-20 (printed columns 11-13); Claim 1 is in column 11. Root read their numbering and dependency from the original page images: Claims 2, 3 and 5-12 depend on Claim 1 and Claim 4 on Claim 3; Claim 13 is a second independent method claim (a two-layer buffer material formed over a substrate with CMOS devices), with Claims 14, 16, 19, 20 and 22 depending on it, Claim 15 on Claim 14, Claims 17-18 on Claim 16 and Claim 21 on Claim 20. Claims 9-10 recite the resistive switching material (metal oxide, zinc oxide, amorphous silicon germanium or amorphous silicon), Claim 12 a thin barrier layer and Claims 14-15 forming both buffer layers in one vacuum; Claim 8 prints \"selected selected\", Claim 13 \"a a second p+\", Claim 20 \"consisting: a metal oxide\" and Claim 22 \"andaluminum\", all as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (heading at the foot of PDF page 14, column 2; entries on PDF page 15, column 3) has one entry for FIGS. 1-11, which illustrate a method of forming a resistive switching device for a non-volatile memory device (printed \"simplified diagram\"), and describes FIG. 12 as a scanning electron microscope image of a buffer layer, FIG. 13 as a secondary ion mass spectrometry plot of the buffer layer, FIG. 14 as a resistive switching device and FIGS. 15-16 as its operations. FIGS. 1-3 are discussed on PDF page 15, column 4: as shown in FIG. 1, a semiconductor substrate 102 having a surface region 104 is provided (single crystal silicon wafer, silicon germanium or SOI, possibly with MOS devices as controlling circuitry); in FIG. 2 (printed \"As illustrate in FIG. 2\") a first dielectric material 202 is deposited overlying the substrate (silicon oxide, silicon nitride, an ONO stack, low K or high K); in FIG. 3 a first wiring material 302 is deposited overlying the first dielectric material (a metal such as tungsten, aluminum, copper or silver, or a suitably doped semiconductor), with a first adhesion material 304 formed before it and a diffusion barrier material 306 that may be formed overlying it (optional). Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-16 (later process steps, the buffer-layer image and spectrometry plot, the device structure and its operations) and their passages, and the scope of Claims 2-22, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 5,
+                      "discussionPage": 15,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 5 頁，第 1/9 張，圖說印作「Fig. 1」）屬圖式簡單說明以一項記載之第 1–11 圖製程（PDF 第 15 頁第 3 欄）。PDF 第 15 頁第 4 欄說明提供具表面區 104 之半導體基板 102。root 檢視此圖見單層 102 與指向其上表面之箭頭 104，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 5, sheet 1 of 9, captioned \"Fig. 1\") belongs to the method of FIGS. 1-11 described in one brief-description entry (PDF page 15, column 3). PDF page 15, column 4 describes providing a semiconductor substrate 102 having a surface region 104. Root found a single layer 102 and arrow 104 pointing to its top surface, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 5,
+                      "discussionPage": 15,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 5 頁，第 1/9 張，圖說印作「Fig. 2」）屬同一製程。PDF 第 15 頁第 4 欄說明於基板上沉積第一介電材料 202。root 檢視此圖見層 102 上之層 202，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 5, sheet 1 of 9, captioned \"Fig. 2\") belongs to the same method. PDF page 15, column 4 describes depositing a first dielectric material 202 overlying the substrate. Root found layer 202 on layer 102, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 15,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 5 頁，第 1/9 張，圖說印作「Fig. 3」）屬同一製程。PDF 第 15 頁第 4 欄說明於第一介電材料上沉積第一佈線材料 302，其前可形成第一黏著材料 304，其上可形成擴散阻障材料 306。root 檢視此圖見由下而上之 102、202、薄層 304、斜線層 302 與頂部薄層 306，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 5, sheet 1 of 9, captioned \"Fig. 3\") belongs to the same method. PDF page 15, column 4 describes depositing a first wiring material 302 overlying the first dielectric material, with a first adhesion material 304 formed before it and a diffusion barrier material 306 that may be formed overlying it. Root found, from the bottom, 102, 202, a thin layer 304, a hatched layer 302 and a thin top layer 306, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8716098B1",
@@ -68580,7 +69334,106 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1697520
                 },
-                "filingDate": "2012-03-09"
+                "filingDate": "2012-03-09",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8716098B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 17,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/5f/e2/f5/ebda9685fc922d/US8716098.pdf",
+                    "pdfSHA256": "8c0ad9a11c22e46e7d4acbd98944e9cf8f65d90d093c503b2818764fef84cdf3",
+                    "date": "2014-05-06",
+                    "dateKind": "published",
+                    "page": 16,
+                    "printedColumn": 8
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch38-audit.json#US8716098B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8716098B1 請求項 1 界定一種形成配置有電阻切換元件之非揮發性記憶體裝置之方法，包含：提供具表面區之基板；沉積覆蓋表面區之第一介電材料；形成覆蓋第一介電材料之第一佈線結構；沉積覆蓋第一佈線結構之第二介電材料；於第二介電材料形成通孔開口以露出第一佈線結構之一部分，同時保留第二介電材料之一部分；於通孔開口內形成包含非晶矽材料之電阻切換材料結構；沉積包含銀材料之金屬材料，其中金屬材料之第一部分覆蓋電阻切換材料結構，金屬材料之第二部分至少覆蓋（依原文）「the portion of the dielectric material」，且金屬材料之第一部分接觸電阻切換材料結構；形成覆蓋金屬材料之擴散阻障層，擴散阻障層之第一部分接觸金屬材料之第一部分；以及於預定溫度下使用溶液選擇性移除金屬材料之第二部分及覆蓋金屬材料第二部分之擴散阻障層第二部分以形成第二佈線結構，同時保留通孔開口內之（依原文）「the portion of the diffusion barrier material」與金屬材料之第一部分，其中溶液選自由磷酸、乙酸、硝酸、水及其組合所組成之群組。",
+                      "limitations": [
+                        "前言：一種形成配置有電阻切換元件之非揮發性記憶體裝置之方法。",
+                        "提供具表面區之基板。",
+                        "沉積覆蓋表面區之第一介電材料。",
+                        "形成覆蓋第一介電材料之第一佈線結構。",
+                        "沉積覆蓋第一佈線結構之第二介電材料。",
+                        "於第二介電材料形成通孔開口以露出第一佈線結構之一部分，同時保留第二介電材料之一部分。",
+                        "於通孔開口內形成包含非晶矽材料之電阻切換材料結構。",
+                        "沉積包含銀材料之金屬材料，其中金屬材料之第一部分覆蓋電阻切換材料結構，金屬材料之第二部分至少覆蓋（依原文）「the portion of the dielectric material」，且金屬材料之第一部分接觸電阻切換材料結構。",
+                        "形成覆蓋金屬材料之擴散阻障層，其中擴散阻障層之第一部分接觸金屬材料之第一部分。",
+                        "於預定溫度下使用溶液選擇性移除金屬材料之第二部分及覆蓋金屬材料第二部分之擴散阻障層第二部分，以形成第二佈線結構，同時保留通孔開口內之（依原文）「the portion of the diffusion barrier material」與金屬材料之第一部分，其中溶液選自由磷酸、乙酸、硝酸、水及其組合所組成之群組。"
+                      ],
+                      "dependentClaimBoundary": "全部 21 項請求項印於 PDF 第 16–17 頁（印刷第 8–10 欄）；請求項 1 在第 8 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–4、6–14 依附請求項 1，請求項 5 依附請求項 3；請求項 15 為另一獨立之形成銀主動金屬方法請求項（以乙酸、磷酸與硝酸溶液濕蝕刻），請求項 16–19 依附之；請求項 20 為第三個獨立之形成銀主動金屬方法請求項（兩層未摻雜非晶矽夾阻障層），請求項 21 依附之。請求項 9 界定預定溫度約 25 至 80 攝氏度，請求項 11 與 18 界定約 80% 磷酸、5% 乙酸、5% 硝酸與 10% 水之溶液，請求項 19 界定無圖案濕蝕刻；請求項 21 依原文印作「selective removing」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 14 頁，印刷第 3 欄）以一項記載第 1–12 圖說明製造非揮發性記憶體裝置之方法，第 13 圖為部分製成元件之掃描式電子顯微鏡影像。第 1–3 圖於 PDF 第 14 頁第 4 欄說明（該段依原文印作「FIG. 1—area simplified diagrams」）：如第 1 圖，提供具表面區 104 之半導體基板 102（單晶矽晶圓、矽鍺或 SOI，可含作為控制電路之 CMOS 元件）；第 2 圖（依原文印作「As illustrate in FIG. 2」）於基板上沉積第一介電材料 202（氧化矽、氮化矽、ONO 堆疊、低 K 或高 K）；第 3 圖於第一介電材料上沉積第一佈線材料（該句未標號；鎢、鋁、銅或銀，或適當摻雜之半導體），其前可形成第一黏著材料 304，其上可形成擴散阻障材料 306。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–13 圖（後續製程與掃描式電子顯微鏡影像）及其段落，以及請求項 2–21 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8716098B1 claims a method for forming a non-volatile memory device configured with a resistive switching element comprising: providing a substrate having a surface region; depositing a first dielectric material overlying the surface region; forming a first wiring structure overlying the first dielectric material; depositing a second dielectric material overlying the first wiring structure; forming a via opening in the second dielectric material to expose a portion of the first wiring structure, while maintaining a portion of the second dielectric material; forming a resistive switching material structure comprising an amorphous silicon material within the via opening; depositing a metal material comprising a silver material, wherein a first portion of the metal material overlies the resistive switching material structure, a second portion of the metal material overlies at least \"the portion of the dielectric material\" (as printed), and the first portion of the metal material contacts the resistive switching material structure; forming a diffusion barrier layer overlying the metal material, wherein a first portion of the diffusion barrier layer contacts the first portion of the metal material; and selectively removing the second portion of the metal material and a second portion of the diffusion barrier layer overlying the second portion of the metal material to form a second wiring structure using a solution at a predetermined temperature while maintaining \"the portion of the diffusion barrier material\" (as printed) and the first portion of the metal material within the via opening, wherein the solution is selected from a group consisting of: phosphoric acid, acetic acid, nitric acid, water, and combinations thereof.",
+                      "limitations": [
+                        "Preamble: a method for forming a non-volatile memory device configured with a resistive switching element.",
+                        "Providing a substrate having a surface region.",
+                        "Depositing a first dielectric material overlying the surface region.",
+                        "Forming a first wiring structure overlying the first dielectric material.",
+                        "Depositing a second dielectric material overlying the first wiring structure.",
+                        "Forming a via opening in the second dielectric material to expose a portion of the first wiring structure, while maintaining a portion of the second dielectric material.",
+                        "Forming a resistive switching material structure comprising an amorphous silicon material within the via opening.",
+                        "Depositing a metal material comprising a silver material, wherein a first portion of the metal material overlies the resistive switching material structure, and wherein a second portion of the metal material overlies at least \"the portion of the dielectric material\" (as printed), wherein the first portion of the metal material contacts the resistive switching material structure.",
+                        "Forming a diffusion barrier layer overlying the metal material, wherein a first portion of the diffusion barrier layer contacts the first portion of the metal material.",
+                        "Selectively removing the second portion of the metal material and a second portion of the diffusion barrier layer overlying the second portion of the metal material to form a second wiring structure using a solution at a predetermined temperature while maintaining \"the portion of the diffusion barrier material\" (as printed) and the first portion of the metal material within the via opening, wherein the solution is selected from a group consisting of: phosphoric acid, acetic acid, nitric acid, water, and combinations thereof."
+                      ],
+                      "dependentClaimBoundary": "All 21 claims are printed on PDF pages 16-17 (printed columns 8-10); Claim 1 is in column 8. Root read their numbering and dependency from the original page images: Claims 2-4 and 6-14 depend on Claim 1 and Claim 5 on Claim 3; Claim 15 is a second independent method claim for forming a silver active metal (wet etch with a solution of acetic, phosphoric and nitric acid), with Claims 16-19 depending on it; Claim 20 is a third independent method claim for forming a silver active metal (two undoped amorphous silicon layers with a barrier layer between them), with Claim 21 depending on it. Claim 9 sets the predetermined temperature at about 25 to 80 Degree Celsius, Claims 11 and 18 recite a solution of about 80% phosphoric acid, 5% acetic acid, 5% nitric acid and 10% water and Claim 19 a patternless wet etch; Claim 21 prints \"selective removing\", as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 14, printed column 3) has one entry for FIGS. 1-12, which illustrate a method of fabricating a non-volatile memory device, and describes FIG. 13 as scanning electron microscope images of a partially fabricated device. FIGS. 1-3 are discussed on PDF page 14, column 4 (the passage prints \"FIG. 1—area simplified diagrams\"): as shown in FIG. 1, a semiconductor substrate 102 having a surface region 104 is provided (single crystal silicon wafer, silicon germanium or SOI, possibly with CMOS devices as controlling circuitry); in FIG. 2 (printed \"As illustrate in FIG. 2\") a first dielectric material 202 is deposited overlying the substrate (silicon oxide, silicon nitride, an ONO stack, low K or high K); in FIG. 3 a first wiring material is deposited overlying the first dielectric material (no numeral in that sentence; tungsten, aluminum, copper or silver, or a suitably doped semiconductor), with a first adhesion material 304 that may be formed before it and a diffusion barrier material 306 that may be formed overlying it. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-13 (later process steps and the scanning electron microscope images) and their passages, and the scope of Claims 2-21, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 6,
+                      "discussionPage": 14,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 6 頁，第 1/7 張，圖說印作「Fig. 1」）屬圖式簡單說明以一項記載之第 1–12 圖製程（PDF 第 14 頁第 3 欄）。PDF 第 14 頁第 4 欄說明提供具表面區 104 之半導體基板 102。root 檢視此圖見單層 102 與指向其上表面之箭頭 104，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 6, sheet 1 of 7, captioned \"Fig. 1\") belongs to the method of FIGS. 1-12 described in one brief-description entry (PDF page 14, column 3). PDF page 14, column 4 describes providing a semiconductor substrate 102 having a surface region 104. Root found a single layer 102 and arrow 104 pointing to its top surface, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 6,
+                      "discussionPage": 14,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 6 頁，第 1/7 張，圖說印作「Fig. 2」）屬同一製程。PDF 第 14 頁第 4 欄說明於基板上沉積第一介電材料 202。root 檢視此圖見位於未標號下層上之層 202（此圖未標 102），與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 6, sheet 1 of 7, captioned \"Fig. 2\") belongs to the same method. PDF page 14, column 4 describes depositing a first dielectric material 202 overlying the substrate. Root found layer 202 on an unlabeled lower layer (102 is not labeled in this figure), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 6,
+                      "discussionPage": 14,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 6 頁，第 1/7 張，圖說印作「Fig. 3」）屬同一製程。PDF 第 14 頁第 4 欄說明於第一介電材料上沉積第一佈線材料（該句未標號），其前可形成第一黏著材料 304，其上可形成擴散阻障材料 306。root 檢視此圖見兩層未標號下層之上依序為薄層 304、斜線層 302 與頂部薄層 306（此圖未標 102、202），與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 6, sheet 1 of 7, captioned \"Fig. 3\") belongs to the same method. PDF page 14, column 4 describes depositing a first wiring material overlying the first dielectric material (no numeral in that sentence), with a first adhesion material 304 that may be formed before it and a diffusion barrier material 306 that may be formed overlying it. Root found, above two unlabeled lower layers, a thin layer 304, a hatched layer 302 and a thin top layer 306 (102 and 202 are not labeled in this figure), consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8754671B2",
@@ -68657,7 +69510,98 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 2814901
                 },
-                "filingDate": "2011-07-29"
+                "filingDate": "2011-07-29",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8754671B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 29,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/1b/d4/96/b04ecc6c134395/US8754671.pdf",
+                    "pdfSHA256": "67659026ce1ae21e8777157e456bffce681237c6de72b019d254ef06629b01e8",
+                    "date": "2014-06-17",
+                    "dateKind": "published",
+                    "page": 28,
+                    "printedColumn": 24
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch37-audit.json#US8754671B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8754671B2 請求項 1 界定一種現場可程式閘陣列（FPGA），包含：由一組訊號輸入與一組訊號輸出構成之切換區塊繞線陣列；電晶體元件，其第一端子連接至該組訊號輸入之一、第二端子連接至該組訊號輸出之一；多個電阻元件，包含配置為可動態程式化以啟動或停用電晶體元件之第一電阻元件與第二電阻元件；共用節點，連接至第一電阻元件之第二端子、第二電阻元件之第一端子與電晶體元件之閘極；以及程式化電路，其具有專屬於第一電阻元件與第二電阻元件之共用節點之輸出接點，並經由獨立於第一電阻元件與第二電阻元件之路徑電性連接至共用節點，其中輸出接點於共用節點施加之電壓促成第一電阻元件或第二電阻元件之動態程式化。",
+                      "limitations": [
+                        "前言：一種現場可程式閘陣列（FPGA）。",
+                        "由一組訊號輸入與一組訊號輸出構成之切換區塊繞線陣列。",
+                        "電晶體元件，具有連接至該組訊號輸入之一之第一端子，以及連接至該組訊號輸出之一之第二端子。",
+                        "多個電阻元件，包含第一電阻元件與第二電阻元件，配置為可動態程式化以啟動或停用電晶體元件。",
+                        "共用節點，連接至第一電阻元件之第二端子、連接至第二電阻元件之第一端子，並連接至電晶體元件之閘極。",
+                        "程式化電路，具有專屬於第一電阻元件與第二電阻元件之共用節點之輸出接點，並經由獨立於第一電阻元件與第二電阻元件之路徑電性連接至共用節點，其中輸出接點於共用節點施加之電壓促成第一電阻元件或第二電阻元件之動態程式化。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 28–29 頁（印刷第 24–26 欄）；請求項 1 在第 24 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–4、15、16、18 依附請求項 1；請求項 5–6 依附請求項 4，請求項 7 與 14 依附請求項 6，請求項 8 依附請求項 7，請求項 9–13 依附請求項 8；請求項 17 依附請求項 16；請求項 19 為獨立之 FPGA 製造方法請求項，請求項 20 為獨立之電子組態記憶體裝置請求項（切換區塊互連與構成可程式分壓器之 RRAM 組態單元）。請求項 4 將電阻元件界定為分壓器，請求項 6–7 界定上拉與下拉電阻，請求項 11–13 界定至少約 100、1000 與 10000 倍之電阻比，請求項 15 界定約 11F² 之面積，請求項 16–17 界定雙向訊號電流；請求項 19 依原文印作「the one or more transistor elements physically connects」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 18 頁，印刷第 3–4 欄）將第 1 圖列為電阻式隨機存取記憶體（RRAM）單元之示意圖，第 2 圖為第 1 圖 RRAM 單元所用分壓器之示意圖，第 3 圖為第 1 圖 RRAM 單元之分壓器與電晶體元件之示意圖（圖面分為第 3A、3B 圖），第 4–14 圖為程式化電路、切換區塊互連、二乘二互連之程式化、抹除與讀取操作、製造流程與電子操作環境。第 1 圖自 PDF 第 20 頁第 8 欄起說明：用於 FPGA 可程式切換區塊之 RRAM 組態單元 100，電晶體元件 102（約 11F²）為具高截止比之閘極驅動傳遞閘電晶體，連接訊號輸入線 110 與訊號輸出線 108，其閘極由分壓器 104（可程式電阻元件 104A、104B，約 8F²）之共用節點驅動；程式化電路 106（約 12F²）獨立於訊號線，以互補方式程式化 104A、104B；單元約 24F²，相較同類 SRAM 單元約 120F² 以上。第 2 圖自 PDF 第 21 頁第 9 欄起說明：與分壓器 104 相似之分壓電路 200，電阻元件1 202（上拉電阻）與電阻元件2 204（下拉電阻）串聯，截止比至少 10^3；程式接點 206、上拉接點 208 與下拉接點 210 以互補方式程式化，胞閘接點 212 將所得電壓提供給傳遞閘電晶體。第 3A、3B 圖自 PDF 第 22 頁第 11 欄起說明雙電阻單電晶體記憶胞之兩種程式狀態：第 3A 圖為閉合（導通）電晶體，第 3B 圖為斷開（不導通）電晶體；電路 300A 包含第一電阻元件 302A 與第二電阻元件 304A（該段續於第 12 欄；root 僅讀該欄第 26–31 行，其中電晶體 306A 之閘極先印作「308B」、後印作「308A」）。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–14 圖（程式化電路、切換區塊互連、二乘二互連之操作、製造流程與操作環境）及其段落、第 3A、3B 圖段落於第 12 欄之其餘部分（第 26–31 行以外），以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8754671B2 claims a field programmable gate array (FPGA) comprising: a switching block routing array comprised of a set of signal inputs and a set of signal outputs; a transistor element having a first terminal connected to one of the set of signal inputs and a second terminal connected to one of the set of signal outputs; a plurality of resistive elements comprising a first resistive element and a second resistive element configured to be dynamically programmed to activate or deactivate the transistor element; a shared node connected to a second terminal of the first resistive element, connected to a first terminal of the second resistive element, and connected to a gate of the transistor element; and a programming circuit having an output contact exclusive to the shared node of the first resistive element and the second resistive element and electrically connected to the shared node via a path that is independent of the first resistive element and the second resistive element, wherein a voltage applied by the output contact at the shared node facilitates dynamic programming of the first resistive element or the second resistive element.",
+                      "limitations": [
+                        "Preamble: a field programmable gate array (FPGA).",
+                        "A switching block routing array comprised of a set of signal inputs and a set of signal outputs.",
+                        "A transistor element having a first terminal connected to one of the set of signal inputs and a second terminal connected to one of the set of signal outputs.",
+                        "A plurality of resistive elements comprising a first resistive element and a second resistive element configured to be dynamically programmed to activate or deactivate the transistor element.",
+                        "A shared node connected to a second terminal of the first resistive element, connected to a first terminal of the second resistive element, and connected to a gate of the transistor element.",
+                        "A programming circuit having an output contact exclusive to the shared node of the first resistive element and the second resistive element and electrically connected to the shared node via a path that is independent of the first resistive element and the second resistive element, wherein a voltage applied by the output contact at the shared node facilitates dynamic programming of the first resistive element or the second resistive element."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 28-29 (printed columns 24-26); Claim 1 is in column 24. Root read their numbering and dependency from the original page images: Claims 2-4, 15, 16 and 18 depend on Claim 1; Claims 5-6 depend on Claim 4, Claims 7 and 14 on Claim 6, Claim 8 on Claim 7 and Claims 9-13 on Claim 8; Claim 17 depends on Claim 16; Claim 19 is an independent method claim for fabricating an FPGA and Claim 20 an independent electronic configuration memory device claim (a switching block interconnect and RRAM configuration cells forming a programmable voltage divider). Claim 4 makes the resistive elements a voltage divider, Claims 6-7 recite pull up and pull down resistors, Claims 11-13 resistance ratios of at least about one hundred, one thousand and ten thousand, Claim 15 about 11F² in area and Claims 16-17 a bidirectional signal current; Claim 19 prints \"the one or more transistor elements physically connects\", as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 18, printed columns 3-4) describes FIG. 1 as a schematic diagram of an example resistive random access memory (RRAM) cell, FIG. 2 as a voltage divider utilized for the RRAM cell of FIG. 1, FIG. 3 as a voltage divider and transistor element of that cell (the drawing sheet shows FIGS. 3A and 3B), and FIGS. 4-14 as a programming circuit, a switching block interconnect, programming, erase and read operations of a two-by-two interconnect, fabrication flowcharts and an electronic operating environment. FIG. 1 is discussed from PDF page 20, column 8: RRAM configuration cell 100 for an FPGA programmable switching block, in which transistor element 102 (about 11F²) is a gate-driven pass gate transistor with a high cutoff ratio connecting signal input line 110 and signal output line 108, its gate driven by the common node of voltage divider 104 (programmable resistive elements 104A and 104B, about 8F²); programming circuit 106 (about 12F²) is independent of the signal lines and programs 104A and 104B in a complementary fashion; the cell is about 24F² versus about 120F² or more for a comparable SRAM cell. FIG. 2 is discussed from PDF page 21, column 9: voltage divider circuit 200, similar to voltage divider 104, has resistive element1 202 (pull up resistor) and resistive element2 204 (pull down resistor) in series with cutoff ratios of at least 10^3; program contact 206, pull up contact 208 and pull down contact 210 program them complementarily, and cell gate contact 212 passes the resulting voltage to the pass gate transistor. FIGS. 3A and 3B are discussed from PDF page 22, column 11 as alternate program states of a two-resistor, single transistor memory cell: FIG. 3A a closed (conducting) transistor and FIG. 3B an open (non-conducting) transistor; circuit 300A comprises a first resistive element 302A and a second resistive element 304A (the passage continues in column 12; root read only lines 26-31 there, which print the gate of transistor 306A first as \"308B\" and then as \"308A\"). Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-14 (the programming circuit, the switching block interconnect, two-by-two interconnect operations, fabrication flowcharts and the operating environment) and their passages, the rest of the FIGS. 3A-3B passage in column 12 (beyond lines 26-31), and the scope of Claims 2-20 are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 20,
+                      "discussionColumn": 8,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/14 張）描述為電阻式隨機存取記憶體（RRAM）單元之示意圖（圖式簡單說明，PDF 第 18 頁第 3 欄）。PDF 第 20 頁第 8 欄至第 21 頁第 9 欄說明 RRAM 組態單元 100：電晶體元件 102 連接訊號輸入線 110 與訊號輸出線 108，其閘極由分壓器 104（電阻元件 104A、104B）之共用節點驅動，程式化電路 106 以互補方式程式化 104A、104B。root 檢視此圖見標示 100、102、104、104A、104B、106、108、110 及 PROGRAMMING CIRCUIT、VOLTAGE DIVIDER、TRANSISTOR ELEMENT、SIGNAL INPUT、SIGNAL OUTPUT、VCC、VSS等文字，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 14) is described as a schematic diagram of an example resistive random access memory (RRAM) cell (brief description, PDF page 18, column 3). PDF page 20, column 8 to PDF page 21, column 9 describe RRAM configuration cell 100: transistor element 102 connects signal input line 110 and signal output line 108, its gate is driven by the common node of voltage divider 104 (resistive elements 104A and 104B), and programming circuit 106 programs 104A and 104B in a complementary fashion. Root found labels 100, 102, 104, 104A, 104B, 106, 108 and 110 and the words PROGRAMMING CIRCUIT, VOLTAGE DIVIDER, TRANSISTOR ELEMENT, SIGNAL INPUT, SIGNAL OUTPUT, VCC and VSS in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 4,
+                      "discussionPage": 21,
+                      "discussionColumn": 9,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 4 頁，第 2/14 張）描述為第 1 圖 RRAM 單元所用分壓器之示意圖（圖式簡單說明）。PDF 第 21 頁第 9–10 欄說明分壓電路 200：串聯之電阻元件1 202（上拉電阻）與電阻元件2 204（下拉電阻），以及程式接點 206、上拉接點 208、下拉接點 210 與胞閘接點 212。root 檢視此圖見標示 200、202、204、206、208、210、212 及對應之 VOLTAGE DIVIDER、RESISTIVE ELEMENT1、RESISTIVE ELEMENT2、PULL UP CONTACT、PROGRAM CONTACT、PULL DOWN CONTACT、CELL GATE CONTACT 文字，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 4, sheet 2 of 14) is described as a schematic diagram of a voltage divider utilized for the RRAM cell of FIG. 1 (brief description). PDF page 21, columns 9-10 describe voltage divider circuit 200: resistive element1 202 (pull up resistor) and resistive element2 204 (pull down resistor) in series, with program contact 206, pull up contact 208, pull down contact 210 and cell gate contact 212. Root found labels 200, 202, 204, 206, 208, 210 and 212 with the corresponding words VOLTAGE DIVIDER, RESISTIVE ELEMENT1 and RESISTIVE ELEMENT2, PULL UP CONTACT, PROGRAM CONTACT, PULL DOWN CONTACT and CELL GATE CONTACT in the drawing, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 22,
+                      "discussionColumn": 11,
+                      "note": {
+                        "zh": "第 3A、3B 圖（PDF 第 5 頁，第 3/14 張）對應圖式簡單說明之第 3 圖（分壓器與電晶體元件之示意圖）。PDF 第 22 頁第 11 欄說明雙電阻單電晶體記憶胞之兩種程式狀態：第 3A 圖為閉合（導通）電晶體，第 3B 圖為斷開（不導通）電晶體，電路 300A 包含第一電阻元件 302A 與第二電阻元件 304A。root 檢視此頁見第 3A 圖標示 300A、302A、304A、306A、310A、312A、314A 與閘極標示（依原文印作「308B」；說明書 PDF 第 22 頁第 12 欄第 27 行與第 30 行對電晶體 306A 之閘極先印作 308B、後印作 308A），第 3B 圖標示 300B、302B、304B、306B、308B、310B、312B、314B，以及 HIGH RESISTANCE、LOW RESISTANCE、LV、HV 等文字，與上述說明一致。",
+                        "en": "FIGS. 3A and 3B (PDF page 5, sheet 3 of 14) correspond to FIG. 3 of the brief description (a voltage divider and transistor element). PDF page 22, column 11 describes two program states of a two-resistor, single transistor memory cell: FIG. 3A a closed (conducting) transistor and FIG. 3B an open (non-conducting) transistor, with circuit 300A comprising a first resistive element 302A and a second resistive element 304A. Root found labels 300A, 302A, 304A, 306A, 310A, 312A and 314A and a gate label printed \"308B\" in FIG. 3A (as printed; the specification, PDF page 22, column 12, lines 27 and 30, prints the gate of transistor 306A first as 308B and then as 308A), labels 300B, 302B, 304B, 306B, 308B, 310B, 312B and 314B in FIG. 3B, and the words HIGH RESISTANCE, LOW RESISTANCE, LV and HV, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8787069B2",
@@ -68734,7 +69678,94 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1305957
                 },
-                "filingDate": "2012-08-22"
+                "filingDate": "2012-08-22",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8787069B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-09",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 15,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/ca/9d/94/8f67fc90b5287d/US8787069.pdf",
+                    "pdfSHA256": "0b982331e2f64b90b7053c8d5d798f6f31216be29f450915acbf6d6f4b833d6d",
+                    "date": "2014-07-22",
+                    "dateKind": "published",
+                    "page": 15,
+                    "printedColumn": 11
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch38-audit.json#US8787069B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8787069B2 請求項 1 界定一種程式化雙端電阻式記憶體裝置之方法，包含：對該裝置之電阻式記憶胞之第一電極施加偏壓；藉由偵測電流變化相對於（依原文）「the bias voltage across」之變化之速率，量測流經該記憶胞之電流；以及於電流變化相對於偏壓變化之速率等於或大於預定值後，啟動終止程序（依原文）「to stop applying of the bias voltage」。",
+                      "limitations": [
+                        "前言：一種程式化雙端電阻式記憶體裝置之方法。",
+                        "對該裝置之電阻式記憶胞之第一電極施加偏壓。",
+                        "藉由偵測電流變化相對於（依原文）「the bias voltage across」之變化之速率，量測流經該記憶胞之電流。",
+                        "於電流變化相對於偏壓變化之速率等於或大於預定值後，啟動終止程序（依原文）「to stop applying of the bias voltage」。"
+                      ],
+                      "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 15 頁（印刷第 11–12 欄）；請求項 1 在第 11 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–6 依附請求項 1；請求項 7 為另一獨立之程式化雙端電阻式記憶體裝置方法請求項（具頂電極、切換元件與底電極，終止絲狀物形成），請求項 8–15 依附之；請求項 16 為獨立之程式化雙端電阻式記憶體裝置電路請求項（施加、量測與終止之手段），請求項 17–19 依附之。請求項 3、10、12、18 界定電壓遞增之脈衝，請求項 4–5 與 13–14 界定電流相對於時間之變化，請求項 6 與 15 界定以量測電阻決定速率；請求項 16 為手段功能用語請求項。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 11 頁，印刷第 3 欄）將第 1 圖列為包含底電極、切換介質與頂電極之非揮發性記憶體裝置（依原文印作「according an embodiment」），第 2 圖為該裝置之電阻切換特性，第 3A 圖為對頂電極施加程式化電壓 Vpth 而置於 ON 狀態之雙端裝置，第 3B 圖為施加抹除電壓 Veth 而置於 OFF 狀態者，第 4–8 圖為非晶矽（a-Si）交叉陣列記憶體 400、含控制電路與記憶胞陣列之方塊圖、程式化循環之電流－電壓曲線（第 6A 圖）與程式化及抹除循環之電流－電壓曲線（第 6B 圖）、程式化電路（第 7 圖）及其波形圖（第 8 圖）。第 1 圖自 PDF 第 11 頁第 3 欄起說明：非揮發性記憶體裝置 100 具底電極 102、切換介質 104 與頂電極 106，為雙端電阻式隨機存取記憶體（RRAM），亦可作為可程式化可變電容；切換介質 104 為非晶矽，頂電極 106 為含銀層，底電極 102 為摻硼或其他 p 型多晶矽。第 2 圖自 PDF 第 11 頁第 4 欄起說明：雙極切換，施加等於或高於程式化臨界電壓 Vpth（某實施例為 2 至 5 伏特）之電壓時為 ON（低電阻），施加等於或超過抹除臨界電壓 Veth（-2 至 -5 伏特）之電壓時為 OFF（高電阻），兩臨界電壓間以低電壓讀取，且不需電力即可保存狀態。第 3A、3B 圖自 PDF 第 11 頁第 4 欄起說明，續於 PDF 第 12 頁第 5 欄：第 3A 圖之 ON 狀態，以電鑄（約 3～5 V）形成自頂電極延伸至底電極上方約 10 nm 之金屬區 302、連續導電路徑 303、絲狀區 304 及由受捕獲金屬粒子構成之絲 305（約 2–10 nm），金屬粒子 306 最接近底電極；第 3B 圖之 OFF 狀態，抹除電壓 Veth 收回至少部分絲，金屬粒子 308 與底電極之距離大於金屬粒子 306，ON／OFF 電阻比為 10E3 至 10E7。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 4–8 圖（交叉陣列、控制方塊圖、電流－電壓曲線、程式化電路及其波形）及其段落，以及請求項 2–19 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8787069B2 claims a method for programming a two terminal resistive memory device comprising: applying a bias voltage to a first electrode of a resistive memory cell of the device; measuring a current flowing through the cell by detecting a rate of a current change with respect to a change in \"the bias voltage across\" (as printed); and initiating a termination process \"to stop applying of the bias voltage\" (as printed) after the rate of the current change with respect to the change in the bias voltage is equal to or greater than a predetermined value.",
+                      "limitations": [
+                        "Preamble: a method for programming a two terminal resistive memory device.",
+                        "Applying a bias voltage to a first electrode of a resistive memory cell of the device.",
+                        "Measuring a current flowing through the cell by detecting a rate of a current change with respect to a change in \"the bias voltage across\" (as printed).",
+                        "Initiating a termination process \"to stop applying of the bias voltage\" (as printed) after the rate of the current change with respect to the change in the bias voltage is equal to or greater than a predetermined value."
+                      ],
+                      "dependentClaimBoundary": "All 19 claims are printed on PDF page 15 (printed columns 11-12); Claim 1 is in column 11. Root read their numbering and dependency from the original page image: Claims 2-6 depend on Claim 1; Claim 7 is a second independent method claim for programming a two terminal resistive memory device having a top electrode, a switching element and a bottom electrode (terminating filament formation), with Claims 8-15 depending on it; Claim 16 is an independent circuit claim for programming a two terminal resistive memory device (means for applying, measuring and terminating), with Claims 17-19 depending on it. Claims 3, 10, 12 and 18 recite pulses of increasing voltage, Claims 4-5 and 13-14 a current change with respect to time, and Claims 6 and 15 a rate determined by measuring a resistance; Claim 16 is a means-plus-function claim. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 11, printed column 3) describes FIG. 1 as a non-volatile memory device including a bottom electrode, a switching medium and a top electrode (printed \"according an embodiment\"), FIG. 2 as resistance switching characteristics of the device, FIG. 3A as a two-terminal device placed in an ON state by applying a program voltage Vpth to the top electrode, FIG. 3B as placed in an OFF state by applying an erase voltage Veth, and FIGS. 4-8 as an amorphous silicon (a-Si) based crossbar memory array 400, a block diagram with a control circuit and a cell array, current-voltage curves for a program cycle (FIG. 6A) and for program and erase cycles (FIG. 6B), a programming circuit (FIG. 7) and its waveform diagram (FIG. 8). FIG. 1 is discussed from PDF page 11, column 3: non-volatile memory device 100 has a bottom electrode 102, a switching medium 104 and a top electrode 106 and is a two-terminal resistive random-access memory (RRAM), also usable as a programmable variable capacitor; the switching medium 104 is amorphous silicon, the top electrode 106 a silver-containing layer and the bottom electrode 102 boron-doped or other p-type polysilicon. FIG. 2 is discussed from PDF page 11, column 4: bipolar switching, ON (low resistance) at or above the program threshold voltage Vpth (2 to 5 volts in an embodiment) and OFF (high resistance) at or beyond the erase threshold voltage Veth (-2 to -5 volts), with a low-voltage read between the thresholds and retention without power. FIGS. 3A and 3B are discussed from PDF page 11, column 4, continuing on PDF page 12, column 5: in the ON state of FIG. 3A, electroforming (about 3 to 5 V) forms a metallic region 302 from the top electrode to about 10 nm above the bottom electrode, a continuous conductive path 303, a filament region 304 and a filament 305 (about 2-10 nm) of trapped metal particles, with metal particle 306 closest to the bottom electrode; in the OFF state of FIG. 3B the erase voltage Veth retrieves at least part of the filament, metal particle 308 is farther from the bottom electrode than particle 306, and the ON/OFF resistance ratio ranges from 10E3 to 10E7. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFIGS. 4-8 (the crossbar array, the control block diagram, current-voltage curves, the programming circuit and its waveforms) and their passages, and the scope of Claims 2-19, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 11,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/7 張）描述為包含底電極、切換介質與頂電極之非揮發性記憶體裝置（圖式簡單說明，PDF 第 11 頁第 3 欄）。PDF 第 11 頁第 3–4 欄說明非揮發性記憶體裝置 100 具底電極 102、切換介質 104 與頂電極 106，為雙端電阻式隨機存取記憶體。root 檢視此圖見標示 100、102、104、106（下方條狀 102、其上交叉之條狀 106、交叉處之元件 104），與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 7) is described as a non-volatile memory device including a bottom electrode, a switching medium and a top electrode (brief description, PDF page 11, column 3). PDF page 11, columns 3-4 describe non-volatile memory device 100 with bottom electrode 102, switching medium 104 and top electrode 106, a two-terminal resistive random-access memory. Root found labels 100, 102, 104 and 106 in the drawing (a lower bar 102, an upper bar 106 crossing above it and an element 104 at their crossing), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 11,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 1/7 張）描述為該裝置之電阻切換特性（圖式簡單說明，PDF 第 11 頁第 3 欄）。PDF 第 11 頁第 4 欄說明於程式化臨界電壓 Vpth 與抹除臨界電壓 Veth 間之雙極切換。root 檢視此圖見以 I、V 為軸之電流－電壓圖，標有 on、off、off → on（於 Vpth）與 on → off（於 Veth），無數字標號，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 1 of 7) is described as resistance switching characteristics of the device (brief description, PDF page 11, column 3). PDF page 11, column 4 describes bipolar switching at the program threshold voltage Vpth and the erase threshold voltage Veth. Root found a current-voltage plot with I and V axes, marked on, off, off → on (at Vpth) and on → off (at Veth), and no numerals, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 11,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 3A、3B 圖（PDF 第 4 頁，第 2/7 張）描述為對頂電極施加程式化電壓 Vpth 而置於 ON 狀態、及施加抹除電壓 Veth 而置於 OFF 狀態之雙端裝置（圖式簡單說明，PDF 第 11 頁第 3 欄）。PDF 第 11 頁第 4 欄至第 12 頁第 5 欄說明絲狀機制：ON 狀態之金屬區 302、導電路徑 303、絲狀區 304、絲 305 與金屬粒子 306，OFF 狀態下金屬粒子 308 與底電極之距離較大。root 檢視此頁見第 3A 圖標示 100、102、104、106、302、303、304、305、306，第 3B 圖標示 100、102、106、308，與上述說明一致。",
+                        "en": "FIGS. 3A and 3B (PDF page 4, sheet 2 of 7) are described as a two-terminal device placed in an ON state by applying a program voltage Vpth to the top electrode and in an OFF state by applying an erase voltage Veth (brief description, PDF page 11, column 3). PDF page 11, column 4 to PDF page 12, column 5 describe the filament mechanism: metallic region 302, conductive path 303, filament region 304, filament 305 and metal particle 306 in the ON state, and metal particle 308 farther from the bottom electrode in the OFF state. Root found labels 100, 102, 104, 106, 302, 303, 304, 305 and 306 in FIG. 3A and 100, 102, 106 and 308 in FIG. 3B, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US8569172B1",

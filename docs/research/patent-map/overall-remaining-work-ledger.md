@@ -1,3 +1,57 @@
+Claim38 實際進度 — 2026-11-09T19:43:24.512Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Crossbar 公報 US8658476B1、US8716098B1、US8787069B2（index-batch15 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 174 增為 177；沒有新增公報或 metadata 紀錄。其餘 206 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim37 實際套用的 builder 衍生（改案號、批次名稱與 Claim37 基準收據）；衍生前 Claim37 腳本經唯讀隔離審查，同意的修正只放進 Claim38 版（guard 寫入前比對 README 與帳冊、Claim 1 僅 API 觀察時的欄位與覆蓋檢查、案件限制改取定稿文字）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 174 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim38-20261109T194312Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+三案的接受範圍：Claim 1 文字的觀察方式與先前批次不同。這三案在 Claim37 時，AGY 的 Claim 1 轉寫被 Gemini 內容安全過濾器擋下（判為近似既有著作），依主控 2026-11-10 決定不重試、不改提示，改以第 4 輪 API（OpenAI）原圖轉寫作為獨立觀察者；root 先自讀同一組原頁影像，再與 API 逐字比對，三案完全一致（頁面：US8658476B1 PDF 第 19 頁、US8716098B1 第 16 頁、US8787069B2 第 15 頁）。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次最多兩頁，連同圖式簡單說明頁）讀取，AGY 讀圖未被擋；root 先記下自己的讀法再逐頁比對，圖號與數字標號全部一致，US8716098B1 圖式說明條目的 AGY 轉寫漏了開頭印出的「FIGS. 1-12」，以原圖為準記錄。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；AGY 文字審查未被過濾器擋下。r1：Required 0；Optional 4，全部採納。r2 覆核：US8787069B2 Required 0，以 r2 定稿（與 r1 位元組相同）；US8716098B1 的 Required 2 項指出 r2 新增的「SUMMARY OF THE DRAWINGS」標題敘述不在送審的 root 紀錄中，r3 改回 r1 寫法；US8658476B1 因 r2 改字多留一個空格，一併改為 r3。r3 覆核後兩案定稿。各案第 1–3 圖以外的圖式未對齊；印刷錯字依原文記錄（US8658476B1 請求項 8「selected selected」等；US8716098B1 請求項 1「the portion of the dielectric material」等；US8787069B2 請求項 1「the bias voltage across」「to stop applying of the bias voltage」）。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：三案即 Claim37 因 AGY Claim 1 轉寫被擋而移出的案件（index-batch15 Crossbar payload，eligible 皆為 true），依主控指示放入 Claim38。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim38-apply-receipt.json（SHA256 3a95a1feba174b07e014dceb5c3dee3f41ae651cbe9371789e83f8457dac151f）；claim38-post-apply-check.json（SHA256 f44006c44ca91cee648336daab04482f7b177b15a5f8c3fd8b3e1ea98b525e71）；claim-review-batch38/local-test-receipt.json（SHA256 5ff7dccd24e94795b9c30ecac2a9f70a9c43647ab21fd85d4118488196b2f3f6）；claim-review-batch38/manifest.json（SHA256 4c89119f83bd18cff7b29b8852e4b04114ac3fa3d76449c201a59276b8a7107a）；claim38-integration/candidate/apply-manifest.json（SHA256 847d1d6752aa4fa65b0607d4334d8d7624a4ef3fec871064f236561120e549df）；claim38-root-verification.json。
+
+---
+
+Claim37 實際進度 — 2026-11-09T18:19:51.778Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Crossbar 公報 US8320160B2、US8426306B1、US8754671B2（index-batch15 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 171 增為 174；沒有新增公報或 metadata 紀錄。其餘 209 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim36 實際套用的 builder 衍生（改案號、批次名稱、Claim36 基準收據與來源資料夾）；衍生前 Claim36 腳本經唯讀隔離審查，同意的修正只放進 Claim37 版（guard 前檢查候選 gate 與 postcheck gate 結果、前批其餘套用檔案不變、跨頁 Claim 1 斷言、定稿設定一致性與逐頁觀察者覆蓋）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 171 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim37-20261109T181930Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+三案的接受範圍：Claim 1 文字（root 先自讀第 4 輪 API 送審的同一組原頁影像，再與 API 第一觀察與 AGY 第二觀察逐字比對，三案三方完全一致；頁面：US8320160B2 PDF 第 19 頁、US8426306B1 第 19–20 頁（跨頁）、US8754671B2 第 28 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次最多兩頁，連同圖式簡單說明頁）讀取，root 先記下自己的讀法再逐頁比對，圖號、數字標號與圖式簡單說明全部一致。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。r1 經 AGY 獨立覆核：Required 0；Optional 6，採納 5、部分採納 1。r2 覆核：US8320160B2 Required 0，以 r2 定稿（與 r1 位元組相同）；US8426306B1 中文待辦把「自第 19 圖起」寫成「第 19 項以後」，改為 r3；US8754671B2 的 Required 3 項源於審查包未含 root 後補讀的說明書第 12 欄原文，r3 把該 root 紀錄作為證據提供並對齊行號。r3 覆核：US8426306B1 Required 0，以 r3 定稿；US8754671B2 的 Required 2 項是因 root 圖頁紀錄「下標轉寫為一般字」被讀成印刷形式（原圖確為下標），r4 刪去兩處括號說明，r4 覆核 Required 0 定稿。各案第 1–3 圖以外的圖式未對齊；印刷錯字依原文記錄（US8320160B2 請求項 4「therebeteeen」、請求項 23「the second sting」；US8426306B1 請求項 1「a third wordline and associated with」「the second device」；US8754671B2 第 3A 圖閘極標示「308B」，說明書同一閘極先印 308B、後印 308A）。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依第 4 輪清單順序，取 index-batch15 Crossbar payload（六案 eligible 皆為 true）的前五案；US8658476B1、US8716098B1 與替補的 US8787069B2，其 AGY Claim 1 轉寫被 Gemini 內容安全過濾器擋下（判為近似既有著作），依 Claim35 先例移出本批並回到待辦，紀錄保留，未重跑。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim37-apply-receipt.json（SHA256 139d7f140009c8265f0619ab9e7266cf93875719c761ff0af6771a056bd3a18e）；claim37-post-apply-check.json（SHA256 929489df0a9267c2f211421a02281fd5f39cbe79b94785dd58bb6a99ee4395e9）；claim-review-batch37/local-test-receipt.json（SHA256 0687488704b933e04fb5221ecb5559050da7559f8cd8c54efe9352d57cda5a2a）；claim-review-batch37/manifest.json（SHA256 8094440cbcf2dd10ccf4815d4e0fb57f215da4c334fa851f2b13ecea26eff3fa）；claim37-integration/candidate/apply-manifest.json（SHA256 83aeb5d009910b4a97300d5121a738ca32de6f612ddabafbb18f4316ccbac5c5）；claim37-root-verification.json。
+
+---
+
+Claim36 實際進度 — 2026-11-09T16:21:14.387Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 eMemory 公報 US7190623B2、US6914842B2、US6975545B2、US7172940B1、US7209392B2（index-batch14 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 166 增為 171；沒有新增公報或 metadata 紀錄。其餘 212 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim35 實際套用的 builder 衍生（改案號、批次名稱、Claim35 基準收據與來源資料夾，並納入 Claim35 腳本唯讀隔離審查同意的 9 項修正），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 166 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim36-20261109T162055Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+五案的接受範圍：Claim 1 文字（root 先自讀第 4 輪 API 送審的同一組原頁影像，再與 API 第一觀察與 AGY 第二觀察逐字比對：AGY 五案與 root 完全一致；API 四案一致，其中 US7190623B2 的 API 以 Unicode 下標與 <sub> 標記寫化學式，還原後一致；US7209392B2 的 API 漏讀原文印出的「is」（"the drain of the is second select transistor"），依原圖以 root 與 AGY 的讀法為準並記錄差異。頁面：US7190623B2 PDF 第 21 頁、US6914842B2 第 12 頁（第 13 頁只確認請求項 2 起點）、US6975545B2 第 11 頁、US7172940B1 第 16 頁、US7209392B2 第 13 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 4／5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次兩頁：PDF 第 2–3 頁；第 4 頁與圖式簡單說明頁，事先拆分以避免 Claim35 的輸出上限問題）讀取，root 先記下自己的讀法再逐頁比對，圖號、數字標號與圖式簡單說明全部一致。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 9 項，採納 7 項、2 項以原圖證據不採納；Optional 11 項，採納 9 項）；r2 由 AGY 覆核，三案 Required 為 0 即以 r2 定稿，US7190623B2（Required 4）與 US7209392B2（Required 2）經 root 查證後全部修正為 r3，再由 AGY 對 r3 最終位元組覆核，Required 皆為 0。各案第 1–3 圖以外的圖式未對齊；印刷錯字（US7209392B2 請求項 1「the said select gate」「the is second select transistor」、US7172940B1 請求項 1「said second oxide layer」等）依原文記錄。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依清單順序優先低相似度案，但低相似度清單中只有 US7190623B2 具備現行流程可直接使用的 builder payload；其餘低相似度案的來源格式不同（缺 builderInput 或 eligible 欄），需另行決定資格檢查後再處理，本批改以同一 index-batch14 payload 的其餘四案補足。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim36-apply-receipt.json（SHA256 71e8ba8aaa3fcc0530d360e6051ceb71e30f703d09e764d4c4da05977051f71f）；claim36-post-apply-check.json（SHA256 aee633d51f314a990f1a06da0f5f7b088c7070e9db56d172619a664fb5c626e3）；claim-review-batch36/local-test-receipt.json（SHA256 530767ed545cf4d54a11954322fbdd470e4e35f963adbcc8fc45c62143db0a4f）；claim-review-batch36/manifest.json（SHA256 e64b91ed2f04e2fec123ad4cbd3756668876be972c36d92ecdb86d7c680a761d）；claim36-integration/candidate/apply-manifest.json（SHA256 fa9f7b93c221d7658d2a486fa32644812e39b36ce01ecb46e31550e5b2b9b0fe）；claim36-root-verification.json。
+
+---
+
 Claim35 實際進度 — 2026-11-09T12:08:49.779Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US10249364B2、US10255216B1、US9870812B2、US9911481B1、US9997239B1（Metadata13 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 161 增為 166；沒有新增公報或 metadata 紀錄。其餘 217 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
