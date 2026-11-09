@@ -1,3 +1,11 @@
+import {isReissueGrant, reissueBibliographyRows} from './nvm-reissue-bibliography.mjs';
+import {historicalAttributionRows} from './nvm-historical-attribution.mjs';
+import {renderPatentDiscovery, patentDiscoveryMarkdown} from './nvm-patent-discovery-ui.mjs';
+import {publicationBibliographyRows} from './nvm-publication-bibliography.mjs';
+import {validateFamilyTopology, renderFamilyTopology, familyTopologyMarkdown} from './nvm-patent-family-topology.mjs';
+import { validateMetadataRecord, rejectSyntheticPublicationEvidence, validateDossierSourceContract } from './patent-builder-helper.mjs';
+import { validateCandidateAdjudication, renderCandidateAdjudication, candidateAdjudicationMarkdown } from './nvm-candidate-adjudication.mjs';
+
 /**
  * @fileoverview NVM 廠商核心專利地圖 UI 渲染器 (Vendor Patent Maps UI Renderer)
  * 嚴格遵循 Patent Map 定義：以專利申請機構 (By Filing Company / Assignee) 為主體展開分析，
@@ -7,16 +15,308 @@
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paragraphs = value => (Array.isArray(value) ? value : [value]).filter(Boolean).flatMap(text => String(text).split(/\n\s*\n/u)).map(text => `<p>${esc(text)}</p>`).join('');
+// Candidate text is never interpreted as Markdown, HTML or source links.
+const plainMarkdown = value => esc(value).replace(/[\\`*_\[\]{}()#!|+~.\-]/gu, character => `&#${character.codePointAt(0)};`).replace(/\r?\n/gu, ' ');
+const recordKey = p => `${p.jurisdiction || p.id.slice(0, 2)}:${p.id}`;
+const metadataOnly = p => p.recordStatus === 'source-verified' && p.tier === 2;
+const metadataVendorOnly = vendor => vendor.recordScope === 'publication-metadata';
+const metadataFamilyOnly = family => family.recordScope === 'publication-metadata';
+const neutralPublicationFamilies = {
+  'macronix-nvm-publications-family': {vendorId:'macronix', technologyType:'NVM'},
+  'impinj-nvm-publications-family': {vendorId:'impinj-aeon', technologyType:'NVM'},
+  'adesto-nvm-publications-family': {vendorId:'adesto', technologyType:'NVM'},
+  'everspin-mram-publications-family': {vendorId:'everspin', technologyType:'MRAM'},
+  'everspin-nvm-publications-family': {vendorId:'everspin', technologyType:'NVM'},
+  'ememory-nvm-publications-family': {vendorId:'ememory', technologyType:'NVM'},
+  'attopsemi-nvm-publications-family': {vendorId:'attopsemi', technologyType:'NVM'},
+  'floadia-nvm-publications-family': {vendorId:'floadia', technologyType:'NVM'},
+  'crossbar-reram-publications-family': {vendorId:'crossbar', technologyType:'ReRAM'},
+  'nantero-nram-publications-family': {vendorId:'nantero', technologyType:'NRAM'},
+  'nantero-nvm-publications-family': {vendorId:'nantero', technologyType:'NVM'},
+  'kilopass-nvm-publications-family': {vendorId:'kilopass', technologyType:'NVM'},
+  'sidense-nvm-publications-family': {vendorId:'sidense', technologyType:'NVM'},
+  'sst-nvm-publications-family': {vendorId:'sst', technologyType:'NVM'}
+};
+const knownOrUnknown = (value,en) => typeof value === 'string' && value.trim() ? value : (en ? 'Unknown / not reviewed' : '未知／未核對');
+const sourceStateLabel = (p, en) => p.recordStatus === 'source-verified'
+  ? (en ? 'Source-verified publication metadata · Tier 2' : '公報 metadata 來源已核對・Tier 2')
+  : (en ? 'Legacy record · not reverified' : '歷史紀錄・未重新核實');
+const historicalStatsNote = en => en
+  ? 'Company statistics and profile notes are historical entries awaiting a new source review. Publication metadata verification does not verify company totals or present ownership.'
+  : '公司統計與背景筆記為歷史收錄，待重新核對來源。公報 metadata 核對不代表公司總量或目前所有權已核實。';
+
+function disclosureText(value, field) {
+  if (typeof value !== 'string' || !value.trim()) throw new Error(`Company disclosure text missing: ${field}`);
+}
+function disclosureDate(value, field, nullable = false, partial = false) {
+  if (nullable && value === null) return;
+  if (typeof value !== 'string' || !(partial ? /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/u : /^\d{4}-\d{2}-\d{2}$/u).test(value)) throw new Error(`Invalid disclosure date: ${field}`);
+  const full = value.length === 4 ? `${value}-01-01` : value.length === 7 ? `${value}-01` : value;
+  const parsed = new Date(`${full}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0,10) !== full) throw new Error(`Invalid disclosure calendar date: ${field}`);
+}
+function disclosureHref(value) {
+  if (typeof value !== 'string' || /[\u0000-\u0020\u007f]/u.test(value)) throw new Error('Disclosure URL contains whitespace or controls');
+  let url;
+  try { url = new URL(value); } catch { throw new Error('Invalid company disclosure URL'); }
+  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Company disclosure URL must use HTTPS without credentials');
+  // Encode Markdown link delimiters as well as escaping the HTML attribute.
+  return url.href.replace(/[()<>"'`\\]/gu, character=>`%${character.codePointAt(0).toString(16).toUpperCase()}`);
+}
+function validateCompanyDisclosures(manifest) {
+  if (manifest == null) return;
+  if (manifest.schemaVersion !== '1.0' || manifest.aggregationAllowed !== false || manifest.coverageDenominator !== null || !Array.isArray(manifest.companies) || !manifest.companies.length) throw new Error('Invalid company disclosure manifest or aggregation policy');
+  disclosureDate(manifest.reviewedOn,'reviewedOn');
+  disclosureText(manifest.purpose,'purpose');
+  disclosureText(manifest.countPolicy?.textZh,'countPolicy.textZh');
+  disclosureText(manifest.countPolicy?.textEn,'countPolicy.textEn');
+  const ids = new Set();
+  const metric = (item,field) => {
+    if (item === null) return;
+    if (!item || !Number.isSafeInteger(item.value) || item.value < 0 || !['eq','gt','plus'].includes(item.operator)) throw new Error(`Invalid disclosure count: ${field}`);
+    disclosureText(item.unit,`${field}.unit`);
+  };
+  for (const company of manifest.companies) {
+    if (!/^[a-z][a-z0-9-]*$/u.test(company.companyId || '') || ids.has(company.companyId)) throw new Error('Missing or duplicate company disclosure ID');
+    ids.add(company.companyId);
+    for (const key of ['name','sourceTitle','countBasis','textZh','textEn']) disclosureText(company[key],key);
+    disclosureText(company.qualification?.zh,'qualification.zh');
+    disclosureText(company.qualification?.en,'qualification.en');
+    disclosureHref(company.sourceUrl);
+    disclosureDate(company.accessedOn,'accessedOn');
+    disclosureDate(company.sourcePublishedOn,'sourcePublishedOn',true,true);
+    disclosureDate(company.asOf,'asOf',true,true);
+    if (company.accessedOn > manifest.reviewedOn) throw new Error('Disclosure access date is later than the manifest review');
+    if (typeof company.historical !== 'boolean' || !['company-reported','company-reported-undefined-scope','company-reported-qualitative','no-supported-total-located','historical-transaction-disclosure'].includes(company.status)) throw new Error('Invalid disclosure status');
+    if (company.jurisdiction !== null) disclosureText(company.jurisdiction,'jurisdiction');
+    for (const key of ['issued','pending','combined']) metric(company[key],key);
+    if (company.evidenceBasis != null) disclosureText(company.evidenceBasis,'evidenceBasis');
+    if (company.reportPeriod != null) disclosureDate(company.reportPeriod,'reportPeriod',false,true);
+    if (company.jurisdictionBreakdown != null) {
+      if (!Array.isArray(company.jurisdictionBreakdown)) throw new Error('Invalid disclosure jurisdiction breakdown');
+      const jurisdictions = new Set();
+      for (const item of company.jurisdictionBreakdown) {
+        if (!/^[A-Z]{2}$/u.test(item.jurisdiction || '') || jurisdictions.has(item.jurisdiction)) throw new Error('Invalid or duplicate disclosure jurisdiction');
+        jurisdictions.add(item.jurisdiction);
+        metric(item.issued,'jurisdictionBreakdown.issued');
+      }
+    }
+  }
+}
+function disclosureDates(company,en) {
+  const unknown = en ? 'Not disclosed' : '未揭露';
+  return [
+    `${en ? 'Source published' : '來源發布'}: ${company.sourcePublishedOn ?? unknown}`,
+    `${en ? 'Statistical cutoff' : '統計截止'}: ${company.asOf ?? unknown}`,
+    `${en ? 'Accessed' : '查閱'}: ${company.accessedOn}`
+  ];
+}
+function companyDisclosuresHtml(data,en) {
+  const manifest = data.companyDisclosures;
+  if (!manifest) return '';
+  const headings = en ? ['Company / disclosed scope','Company disclosure','Source dates','Qualification','Source'] : ['公司／揭露範圍','公司揭露內容','來源日期','口徑與限制','來源'];
+  return `<section id="nvm-company-disclosures" class="nvm-map-evidence"><h3>${en ? 'Company Disclosures · Definitions and Dates' : '公司官方資料揭露・口徑與日期對照'}</h3><p>${esc(en ? manifest.countPolicy.textEn : manifest.countPolicy.textZh)}</p><p>${en ? 'Reviewed' : '本輪核對日期'}: ${esc(manifest.reviewedOn)}</p><div class="nvm-map-matrix-wrap" role="region" tabindex="0" aria-label="${headings.join(' / ')}"><table class="nvm-map-matrix"><caption>${en ? 'Source-dated disclosures, separate from the publication inventory' : '有來源日期的公司揭露，與本站公報收錄分開呈現'}</caption><thead><tr>${headings.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${manifest.companies.map(company=>`<tr><th scope="row">${esc(company.name)}${company.historical ? `<br><small>${en ? 'Historical disclosure' : '歷史揭露'}</small>` : ''}</th><td>${esc(en ? company.textEn : company.textZh)}</td><td>${disclosureDates(company,en).map(esc).join('<br>')}</td><td>${esc(en ? company.qualification.en : company.qualification.zh)}${company.evidenceBasis ? `<p>${esc(company.evidenceBasis)}</p>` : ''}</td><td><a href="${esc(disclosureHref(company.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(company.sourceTitle)}</a></td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function companyDisclosuresMarkdown(data,en) {
+  const manifest = data.companyDisclosures;
+  if (!manifest) return '';
+  const headings = en ? ['Company / disclosed scope','Company disclosure','Source dates','Qualification','Source'] : ['公司／揭露範圍','公司揭露內容','來源日期','口徑與限制','來源'];
+  return `### ${en ? 'Company Disclosures · Definitions and Dates' : '公司官方資料揭露・口徑與日期對照'}\n\n${plainMarkdown(en ? manifest.countPolicy.textEn : manifest.countPolicy.textZh)}\n\n${en ? 'Reviewed' : '本輪核對日期'}: ${manifest.reviewedOn}\n\n| ${headings.join(' | ')} |\n|---|---|---|---|---|\n${manifest.companies.map(company=>`| ${plainMarkdown(company.name)}${company.historical ? `<br>${en ? 'Historical disclosure' : '歷史揭露'}` : ''} | ${plainMarkdown(en ? company.textEn : company.textZh)} | ${disclosureDates(company,en).map(plainMarkdown).join('<br>')} | ${plainMarkdown(en ? company.qualification.en : company.qualification.zh)}${company.evidenceBasis ? '<br>'+plainMarkdown(company.evidenceBasis) : ''} | [${plainMarkdown(company.sourceTitle)}](${disclosureHref(company.sourceUrl)}) |`).join('\n')}\n\n`;
+}
+
+export function patentMapSourceCounts(data) {
+  const records = [...new Map(data.vendors.flatMap(v => v.families.flatMap(f => f.patents)).map(p => [recordKey(p), p])).values()];
+  return {
+    legacy: records.filter(p => p.recordStatus !== 'source-verified').length,
+    verifiedGrants: records.filter(p => p.recordStatus === 'source-verified' && p.publicationType === 'grant').length,
+    verifiedApplications: records.filter(p => p.recordStatus === 'source-verified' && p.publicationType === 'application').length,
+    candidates: (data.candidateRecords || []).filter(c => c.resolution == null).length,
+    publications: records.length
+  };
+}
+
+// Shared by the full atlas build and its bounded patent-map artifact update.
+// Candidates contribute only an aggregate count, never draft IDs or evidence.
+export function patentMapSearchEntries(zh, en) {
+  validateVendorPatentMaps(zh);
+  validateVendorPatentMaps(en);
+  const localeShape = data => data.vendors.map(v => ({id:v.id, recordScope:v.recordScope, families:v.families.map(f => ({id:f.id, patents:f.patents.map(p => ({id:p.id, recordStatus:p.recordStatus, tier:p.tier, publicationType:p.publicationType})).sort((a,b)=>a.id.localeCompare(b.id))})).sort((a,b)=>a.id.localeCompare(b.id))})).sort((a,b)=>a.id.localeCompare(b.id));
+  if (JSON.stringify(localeShape(zh)) !== JSON.stringify(localeShape(en)) || JSON.stringify(patentMapSourceCounts(zh)) !== JSON.stringify(patentMapSourceCounts(en))) throw new Error('Patent-map search requires matching bilingual publication states');
+  const base = 'nvm-technology-atlas.html#';
+  const counts = patentMapSourceCounts(en);
+  const summary = `歷史紀錄 ${counts.legacy} legacy records; 已核對授權公報 ${counts.verifiedGrants} source-verified grant publications; 已核對申請公開公報 ${counts.verifiedApplications} source-verified application publications; 隔離原候選 ${counts.candidates} quarantined original candidates`;
+  const recordTags = records => records.flatMap(p => [p.id,p.applicationNumber,p.originalTitle,p.title,p.assignee,p.recordStatus || 'baseline-legacy']).filter(Boolean).join(' ');
+  const countRecords = records => new Set(records.map(recordKey)).size;
+  const entries = [
+    {title_zh:'NVM 廠商公報收錄矩陣・來源狀態分列',title_en:'NVM Company Publication Inventory · Source States',url:base+'vendor-patent-matrix',tags:`專利矩陣 patent matrix ${summary}`},
+    {title_zh:'具名機構專利地圖・歷史案卷與已核對公報',title_en:'NVM Patent Maps · Legacy Records and Verified Publications',url:base+'patent-maps',tags:`專利地圖 patent map company IP lineage ${summary}`}
+  ];
+  for (const vendor of en.vendors) {
+    const zhVendor = zh.vendors.find(v => v.id === vendor.id);
+    const records = vendor.families.flatMap(f => f.patents);
+    const zhRecords = zhVendor.families.flatMap(f => f.patents);
+    const count = countRecords(records);
+    entries.push({
+      title_zh:`${zhVendor.name} (${zhVendor.shortName}) · ${count} 份收錄公報`,
+      title_en:`${vendor.name} (${vendor.shortName}) · ${count} Publication Records`,
+      url:base+'vendor-'+vendor.id,
+      tags:[zhVendor.name,zhVendor.shortName,vendor.name,vendor.shortName,'歷史技術沿革 historical IP lineage; current ownership unverified',...sourceCountEntries({vendors:[vendor],candidateRecords:[]},true).map(([label,value])=>`${label} ${value}`),recordTags(records),recordTags(zhRecords)].join(' ')
+    });
+  }
+  for (const vendor of en.vendors) {
+    const zhVendor = zh.vendors.find(v => v.id === vendor.id);
+    for (const family of vendor.families) {
+      const zhFamily = zhVendor.families.find(f => f.id === family.id);
+      const count = countRecords(family.patents);
+      entries.push({
+        title_zh:`${zhFamily.name} · ${count} 份收錄公報`,
+        title_en:`${family.name} · ${count} Publication Records`,
+        url:base+'family-'+family.id,
+        tags:[zhFamily.name,family.name,zhFamily.technologyType,family.technologyType,vendor.shortName,'技術分組 technology grouping; not a legal patent family',recordTags(family.patents),recordTags(zhFamily.patents)].join(' ')
+      });
+    }
+  }
+  if (new Set(entries.map(entry=>entry.url)).size !== entries.length) throw new Error('Duplicate patent-map search URL');
+  return entries;
+}
+function sourceCountEntries(data, en) {
+  const counts = patentMapSourceCounts(data);
+  return [
+    [en ? 'Legacy records · not reverified' : '歷史紀錄・未重新核實', counts.legacy],
+    [en ? 'Source-verified grant publications' : '來源已核對的授權公報', counts.verifiedGrants],
+    [en ? 'Source-verified application publications' : '來源已核對的申請公開公報', counts.verifiedApplications],
+    [en ? 'Quarantined original candidates' : '隔離原候選', counts.candidates]
+  ];
+}
+function sourceCountsHtml(data, en) {
+  return `<section class="nvm-map-evidence" data-map-source-counts><h3>${en ? 'Publication Sources and Coverage' : '公報來源與收錄範圍'}</h3><dl>${sourceCountEntries(data,en).map(([label,count])=>`<div><dt>${label}</dt><dd>${count}</dd></div>`).join('')}</dl><p>${en ? 'Counts use distinct publication numbers. They are not active rights, pending applications or patent families. Candidate material is excluded from the map and source-verified totals.' : '按不同公報號去重；不是有效權利數、待審申請案數或專利家族數。候選內容不列入正式地圖與已核實數量。'}</p><p>${historicalStatsNote(en)}</p></section>`;
+}
+function candidateSummaryHtml(data, en) {
+  if (data.candidateAdjudication != null) return renderCandidateAdjudication(data, en ? 'en' : 'zh');
+  const candidates = (data.candidateRecords || []).filter(c => c.resolution == null);
+  if (!candidates.length) return '';
+  return `<section class="nvm-map-evidence" id="nvm-map-candidates"><h3>${en ? 'Quarantined Candidate Inventory · Classification Unavailable' : '隔離候選清單・尚未提供判定分類'} (${candidates.length})</h3><p>${en ? 'Original grouping is retained for research; it does not establish ownership. Original claims and source links are quarantined.' : '保留原分組供研究追查，不代表所有權；原始分析與來源連結已隔離。'}</p><details><summary>${en ? 'Show publication numbers and original groups' : '查看公報號與原分組'}</summary><ul>${candidates.map(c=>`<li>${esc(c.originalRecord.id)} · ${esc(c.vendorId)} / ${esc(c.familyId)} · ${en ? 'Quarantined · classification unavailable' : '隔離・尚未提供判定分類'}</li>`).join('')}</ul></details></section>`;
+}
+function candidateSummaryMarkdown(data, en) {
+  if (data.candidateAdjudication != null) return candidateAdjudicationMarkdown(data, en ? 'en' : 'zh');
+  const candidates = (data.candidateRecords || []).filter(c => c.resolution == null);
+  if (!candidates.length) return '';
+  return `### ${en ? 'Quarantined Candidate Inventory · Classification Unavailable' : '隔離候選清單・尚未提供判定分類'} (${candidates.length})\n\n${en ? 'Original grouping only; ownership, claims and source links are not verified.' : '僅保留原分組；所有權、權利項與來源連結尚未核實。'}\n\n${candidates.map(c=>`- ${plainMarkdown(c.originalRecord.id)} · ${plainMarkdown(c.vendorId)} / ${plainMarkdown(c.familyId)} · ${en ? 'Quarantined · classification unavailable' : '隔離・尚未提供判定分類'}`).join('\n')}\n\n`;
+}
+
+function validateTieredRecords(data) {
+  if (!Array.isArray(data.candidateRecords)) throw new Error('schema 2.0 requires candidateRecords');
+  const records = new Map();
+  const groups = new Set();
+  for (const vendor of data.vendors) for (const family of vendor.families || []) {
+    groups.add(`${vendor.id}/${family.id}`);
+    for (const p of family.patents || []) {
+      if (!p.id || !['baseline-legacy', 'source-verified'].includes(p.recordStatus) || !p.origin?.cohort || !p.origin.sourceRef) throw new Error('Formal records need explicit source state and origin');
+      if (p.recordStatus === 'baseline-legacy' && ![1,2].includes(p.tier)) throw new Error('Legacy tier is missing');
+      const previous = records.get(p.id);
+      if (previous && JSON.stringify(previous) !== JSON.stringify(p)) throw new Error(`Conflicting duplicate publication: ${p.id}`);
+      records.set(p.id, p);
+    }
+  }
+  const candidates = new Set();
+  for (const c of data.candidateRecords) {
+    const id = c.originalRecord?.id;
+    if (c.recordStatus !== 'unverified-candidate' || c.tier !== 2 || typeof id !== 'string' || !/^[A-Z]{2}\d+[A-Z]\d?$/u.test(id) || !c.origin?.cohort || !c.origin.sourceRef || !c.reason || !groups.has(`${c.vendorId}/${c.familyId}`)) throw new Error('Candidate wrapper or original grouping is incomplete');
+    if (candidates.has(id)) throw new Error(`Duplicate candidate: ${id}`);
+    candidates.add(id);
+    if (c.resolution == null) {
+      if (records.has(id)) throw new Error(`Unresolved candidate also appears in formal records: ${id}`);
+    } else {
+      const resolvedId = c.resolution.publishedId;
+      const resolved =
+        typeof resolvedId === 'string' &&
+        /^[A-Z]{2}\d+[A-Z]\d?$/u.test(resolvedId) &&
+        resolvedId.replace(/[A-Z]\d?$/u, '') === id.replace(/[A-Z]\d?$/u, '')
+          ? records.get(resolvedId)
+          : null;
+      if ((resolvedId !== id && records.has(id)) || resolved?.recordStatus !== 'source-verified' || c.resolution.artifactSha256 !== resolved.frontPageSource?.pdfSHA256 || c.resolution.reviewedOn !== resolved.metadataReview?.reviewedOn) {
+        throw new Error(`Candidate resolution does not match a source-verified record: ${id}`);
+      }
+    }
+  }
+}
+
+function metadataRows(p, en) {
+  const unknown = en ? 'Unknown / not checked' : '未知／未核對';
+  return [
+    [en ? 'Application number' : '申請號', p.applicationNumber],
+    [en ? 'Original publication title' : '公報原文標題', p.originalTitle],
+    [en ? 'Jurisdiction / kind code' : '法域／種類碼', `${p.jurisdiction} / ${p.kindCode}`],
+    [en ? 'Publication type / date' : '公報種類／日期', `${isReissueGrant(p) ? (en ? 'Reissue grant' : '重發授權公報') : p.publicationType === 'grant' ? (en ? 'Grant' : '授權公報') : (en ? 'Application publication' : '申請公開公報')} / ${p.publicationDate}`],
+    [p.identityRole === 'applicant' ? (en ? 'Applicant on publication' : '公報列載申請人') : (en ? 'Assignee on publication' : '公報列載受讓人'), p.identityRole === 'inventor' ? (en ? 'Not listed; front page identifies inventors under (76)' : '未列受讓人；首頁以 (76) 列出發明人') : p.assignee],
+    [en ? 'Inventors' : '發明人', p.inventors ?? unknown],
+    [en ? 'Earliest stated priority date' : '最早列載優先權日', p.priorityDate ?? unknown],
+    ...publicationBibliographyRows(p,en),
+    ...reissueBibliographyRows(p,en),
+    ...historicalAttributionRows(p,en),
+    [en ? 'Legal status / term / international family' : '法律狀態／期限／國際同族', unknown],
+    [en ? 'PDF fetched / metadata reviewed' : 'PDF 取得日／metadata 核對日', `${p.sourceIntegrity.fetchedOn} / ${p.metadataReview.reviewedOn}`],
+    [en ? 'PDF SHA256' : 'PDF SHA256', p.frontPageSource.pdfSHA256],
+    ...(p.attributionNote ? [[en ? 'Historical grouping note' : '歷史分組說明', p.attributionNote]] : [])
+  ];
+}
+
+function metadataScopeNote(p,en,markdown=false) {
+  if (p.claimReview) return en ? 'Publication metadata checked; a separate Claim 1 text review follows. Current ownership remains unverified.' : '公報書目已核對；下列另附 Claim 1 原文導讀。現有所有權仍未核實。';
+  return en ? (markdown ? 'Publication metadata only; claim analysis and current ownership are not established.' : 'Publication metadata only. Claim analysis and current ownership have not been established.') : '僅核對公報 metadata；尚未完成權利項分析與現有所有權核對。';
+}
+function claimReviewHtml(p,en) {
+  const r=p.claimReview;
+  if (!r) return '';
+  const language=en?'en':'zh', c=r.content[language], s=r.source;
+  const sections=[[en?'Dependent claims':'從屬權利項',c.dependentClaimBoundary],[en?'Specification boundary':'說明書證據界線',c.specificationBoundary],[en?'Not established':'尚未核實',c.unknowns]];
+  return `<section class="nvm-map-status-note" data-claim-review><h6>${en?'Claim 1 · Printed-Text Review':'Claim 1・公報原文導讀'}</h6><p>${esc(c.summary)}</p><ol>${c.limitations.map(text=>`<li>${esc(text)}</li>`).join('')}</ol><p><a href="${esc(s.url)}#page=${s.page}" target="_blank" rel="noopener noreferrer">${en?'Official PDF':'官方公報 PDF'} · ${en?'page':'頁'} ${s.page}, ${en?'printed column':'印刷欄'} ${s.printedColumn}</a> · ${en?'Reviewed':'核對日'} ${esc(r.reviewedOn)}</p><h6>${en?'Figure alignment':'附圖對照'}</h6><ul>${r.figureAlignment.map(f=>`<li><a href="${esc(s.url)}#page=${f.page}" target="_blank" rel="noopener noreferrer">Fig. ${f.figure} · ${en?'page':'頁'} ${f.page}</a> — ${esc(f.note[language])} (${en?'discussion':'說明'}: ${en?'page':'頁'} ${f.discussionPage}, ${en?'column':'欄'} ${f.discussionColumn})</li>`).join('')}</ul><dl>${sections.map(([label,text])=>`<div><dt>${label}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl></section>`;
+}
+function claimReviewMarkdown(p,en) {
+  const r=p.claimReview;
+  if (!r) return '';
+  const language=en?'en':'zh', c=r.content[language], s=r.source;
+  let md=`**${en?'Claim 1 · Printed-Text Review':'Claim 1・公報原文導讀'}**\n\n${plainMarkdown(c.summary)}\n\n`;
+  md+=c.limitations.map((text,index)=>`${index+1}. ${plainMarkdown(text)}`).join('\n')+'\n\n';
+  md+=`[${en?'Official PDF':'官方公報 PDF'} · ${en?'page':'頁'} ${s.page}, ${en?'printed column':'印刷欄'} ${s.printedColumn}](${s.url}#page=${s.page}) · ${en?'Reviewed':'核對日'} ${r.reviewedOn}\n\n`;
+  md+=r.figureAlignment.map(f=>`- [Fig. ${f.figure} · ${en?'page':'頁'} ${f.page}](${s.url}#page=${f.page}) — ${plainMarkdown(f.note[language])} (${en?'discussion':'說明'}: ${en?'page':'頁'} ${f.discussionPage}, ${en?'column':'欄'} ${f.discussionColumn})`).join('\n')+'\n\n';
+  for (const [label,text] of [[en?'Dependent claims':'從屬權利項',c.dependentClaimBoundary],[en?'Specification boundary':'說明書證據界線',c.specificationBoundary],[en?'Not established':'尚未核實',c.unknowns]]) md+=`- **${label}**: ${plainMarkdown(text)}\n\n`;
+  return md;
+}
+
+function renderMetadataRecord(p, family, vendor, en) {
+  const search = [vendor.name,vendor.shortName,family.name,p.id,p.applicationNumber,p.title,p.originalTitle,p.assignee].join(' ').normalize('NFKC').toLocaleLowerCase();
+  return `<div data-map-record data-map-status="unverified" data-map-source-state="source-verified" data-map-search="${esc(search)}" class="nvm-vendor-patent-card nvm-card-unverified" id="vendor-patent-${esc(family.id)}-${esc(p.id)}"><div class="nvm-patent-card-head"><h6 class="nvm-patent-card-title" tabindex="-1"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.id)}</a> · ${esc(p.title)}</h6></div><p>${sourceStateLabel(p,en)}</p><p>${metadataScopeNote(p,en)}</p><dl class="nvm-patent-card-body">${metadataRows(p,en).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>${correctionHtml(p,en,family.id)}${attributionHtml(p,en)}${claimReviewHtml(p,en)}<div class="nvm-map-record-actions"><a data-map-return href="#nvm-map-heading">${en ? 'Back to map search' : '返回地圖搜尋'}</a></div></div>`;
+}
+function metadataMarkdown(p, en) {
+  return `##### [${p.id}](${p.url}) · ${plainMarkdown(p.title)}\n\n${sourceStateLabel(p,en)}\n\n${metadataScopeNote(p,en,true)}\n\n${metadataRows(p,en).map(([label,value])=>`- **${label}**: ${plainMarkdown(value)}`).join('\n')}\n\n${correctionMarkdown(p,en)}\n\n${p.attributionReview ? sourcedNoteMarkdown(p.attributionReview,en,Boolean(p.historicalAttribution))+'\n\n' : ''}${claimReviewMarkdown(p,en)}`;
+}
+
+function metadataVendorHtml(vendor,en) {
+  return `<section id="vendor-${esc(vendor.id)}" data-map-vendor="${esc(vendor.id)}" class="nvm-vendor-study nvm-patent-dossier" tabindex="-1"><header class="nvm-vendor-profile-header"><h3>${esc(vendor.name)} (${esc(vendor.shortName)})</h3><p>${en ? 'Publication metadata collection. Company history, personnel, portfolio totals and current ownership have not been reviewed.' : '公報書目收錄；公司沿革、人員、資產總量與現有所有權尚未核對。'}</p><p>${en ? 'Headquarters / business model' : '總部／商業模式'}: ${esc(knownOrUnknown(vendor.headquarters,en))} / ${esc(knownOrUnknown(vendor.businessModel,en))}</p>${vendor.attributionNote ? `<p>${esc(vendor.attributionNote)}</p>` : ''}</header>${vendor.families.map(family=>metadataFamilyOnly(family) ? metadataFamilyHtml(family,vendor,en) : `<section class="nvm-patent-portfolio-group" id="family-${esc(family.id)}" data-map-family data-map-technology="${patentMapTechnology(family)}"><header class="nvm-portfolio-group-header"><h4>${esc(family.name)} (${esc(family.technologyType)})</h4></header><p>${esc(family.summary)}</p><div class="nvm-patent-cards-stack">${family.patents.map(p=>renderMetadataRecord(p,family,vendor,en)).join('')}</div></section>`).join('')}</section>`;
+}
+function metadataVendorMarkdown(vendor,en) {
+  let md = `### ${plainMarkdown(vendor.name)} (${plainMarkdown(vendor.shortName)})\n\n${en ? 'Publication metadata collection. Company history, personnel, portfolio totals and current ownership have not been reviewed.' : '公報書目收錄；公司沿革、人員、資產總量與現有所有權尚未核對。'}\n\n`;
+  md += `- **${en ? 'Headquarters / business model' : '總部／商業模式'}**: ${plainMarkdown(knownOrUnknown(vendor.headquarters,en))} / ${plainMarkdown(knownOrUnknown(vendor.businessModel,en))}\n\n`;
+  if (vendor.attributionNote) md += `${plainMarkdown(vendor.attributionNote)}\n\n`;
+  for (const family of vendor.families) {
+    if (metadataFamilyOnly(family)) { md += metadataFamilyMarkdown(family,en); continue; }
+    md += `#### ${plainMarkdown(family.name)} (${plainMarkdown(family.technologyType)})\n\n${plainMarkdown(family.summary)}\n\n`;
+    for (const p of family.patents) md += metadataMarkdown(p,en);
+  }
+  return md;
+}
 
 // 分類只引用既有技術組合 ID；新增組合必須明確分類，不能靜默猜測。
 export const patentMapTechnologies = {
   otp: {label: 'OTP', families: ['neobit-family', 'neofuse-family', 'kilopass-xpm-family', 'kilopass-secretcode-family', 'sidense-1tfuse-family', 'attopsemi-ifuse-family']},
   mtp: {label: 'MTP', families: ['neoee-family', 'neomtp-family', 'ymc-mtp-family', 'aeon-fnfn-family', 'nscore-spacer-family', 'floadia-zt-family']},
-  eflash: {label: 'eFlash', families: ['floadia-g1g2-family', 'sst-superflash-family']},
-  mram: {label: 'MRAM', families: ['everspin-toggle-family', 'everspin-stt-family']},
-  reram: {label: 'ReRAM', families: ['weebit-oxram-family', 'crossbar-reram-family']},
-  nram: {label: 'NRAM', families: ['nantero-nram-family']},
-  security: {label: 'PUF / RoT', families: ['neopuf-family', 'pufsecurity-rot-family']}
+  eflash: {label: 'eFlash', families: ['floadia-g1g2-family', 'sst-superflash-family', 'macronix-flash-family']},
+  mram: {label: 'MRAM', families: ['everspin-toggle-family', 'everspin-stt-family', 'spinmem-mram-family', 'everspin-mram-publications-family']},
+  reram: {label: 'ReRAM', families: ['weebit-oxram-family', 'crossbar-reram-family', 'adesto-cbram-family', 'crossbar-reram-publications-family']},
+  nram: {label: 'NRAM', families: ['nantero-nram-family', 'nantero-nram-publications-family']},
+  security: {label: 'PUF / RoT', families: ['neopuf-family', 'pufsecurity-rot-family']},
+  nvm: {label: 'NVM (general)', families: ['ememory-nvm-publications-family', 'everspin-nvm-publications-family', 'nantero-nvm-publications-family', 'sst-nvm-publications-family', 'attopsemi-nvm-publications-family', 'floadia-nvm-publications-family', 'kilopass-nvm-publications-family', 'sidense-nvm-publications-family', 'adesto-nvm-publications-family', 'macronix-nvm-publications-family', 'impinj-nvm-publications-family']}
 };
 export function patentMapTechnology(family) {
   const key = Object.keys(patentMapTechnologies).find(key => patentMapTechnologies[key].families.includes(family.id));
@@ -32,7 +332,7 @@ const evidenceNote = en => en
 const evidenceLinks = en => `<a href="https://www.uspto.gov/patents/basics/essentials" target="_blank" rel="noopener noreferrer">${en ? 'USPTO: scope of patent rights' : 'USPTO：專利權範圍'}</a> · <a href="https://www.uspto.gov/patents/laws/patent-term-calculator" target="_blank" rel="noopener noreferrer">${en ? 'Patent term calculation' : '專利期間計算'}</a>`;
 
 function renderMapExplorer(data, en) {
-  const entries = Object.entries(patentMapTechnologies);
+  const entries = Object.entries(patentMapTechnologies).filter(([key]) => key !== 'nvm' || data.vendors.some(v => v.families.some(f => patentMapTechnology(f) === key)));
   return `<section class="nvm-map-explorer" aria-labelledby="nvm-map-heading">
     <header><p class="nvm-kicker">${en ? '01 · FIND → COMPARE → READ' : '01 · 查找 → 比較 → 讀案卷'}</p><h3 id="nvm-map-heading">${en ? 'Explore the Patent Map' : '探索專利地圖'}</h3><p>${en ? 'Search a publication number, company, product or mechanism. Combine filters to narrow the dossiers below.' : '以公報號、廠商、產品或物理機制查找，搭配篩選縮小下方案卷範圍。'}</p></header>
     <form class="nvm-map-controls" role="search" aria-label="${en ? 'Search patent map' : '搜尋專利地圖'}" data-map-controls hidden>
@@ -49,16 +349,16 @@ function renderMapExplorer(data, en) {
       return `<td data-map-cell="${key}" data-label="${esc(value.label)}">${count ? `<a href="#family-${esc(families[0].id)}" aria-label="${esc(v.shortName)} · ${value.label} · ${count} ${en?'records':'筆紀錄'}">${count}</a>` : '<span aria-label="'+(en?'Not covered':'未收錄')+'">—</span>'}</td>`;
     }).join('')}<td data-map-row-total data-label="${en ? 'Total Records' : '總收錄'}">${v.families.reduce((sum,f)=>sum+f.patents.length,0)}</td></tr>`).join('')}</tbody></table></div>
     
-    <div class="nvm-map-summary-matrix-wrap" id="vendor-patent-matrix" role="region" tabindex="0" aria-label="${en ? '14 Global NVM Pioneer Vendors Patent Coverage Matrix' : '全球 14 家 NVM 先鋒廠商專利收錄矩陣'}">
+    <div class="nvm-map-summary-matrix-wrap" id="vendor-patent-matrix" role="region" tabindex="0" aria-label="${en ? 'NVM Company Publication Inventory' : 'NVM 廠商公報收錄矩陣'}">
       <table class="nvm-map-summary-table">
-        <caption>${en ? 'Global NVM Pioneer Vendors Coverage Matrix · 14 Vendors · 477 Curated Grants (100% Primary Sources)' : '全球 14 家非揮發性記憶體先鋒廠商專利全景矩陣 · 14 家先鋒 · 477 件獲准公報（100% 原件引證）'}</caption>
+        <caption>${en ? 'NVM Publication Inventory · source states shown separately' : 'NVM 公報收錄矩陣・來源狀態分列'}</caption>
         <thead>
           <tr>
             <th scope="col">${en ? 'Company / IP Lineage' : '廠商／IP 沿革'}</th>
             <th scope="col">${en ? 'Headquarters' : '總部／區域'}</th>
             <th scope="col">${en ? 'Core Technology Domain' : '核心技術領域'}</th>
-            <th scope="col">${en ? 'Curated Grants' : '最新收錄'}</th>
-            <th scope="col">${en ? 'Technology Families' : '涵蓋技術家族'}</th>
+            <th scope="col">${en ? 'Publication Records' : '公報紀錄'}</th>
+            <th scope="col">${en ? 'Technology Groups' : '技術分組'}</th>
           </tr>
         </thead>
         <tbody>
@@ -66,27 +366,27 @@ function renderMapExplorer(data, en) {
             const total = v.families.reduce((sum, f) => sum + f.patents.length, 0);
             return `<tr data-map-vendor-summary-row="${esc(v.id)}">
               <th scope="row"><a href="#vendor-${esc(v.id)}"><strong>${esc(v.name)}</strong> <span class="nvm-vendor-alias">(${esc(v.shortName)})</span></a></th>
-              <td data-label="${en ? 'Headquarters' : '總部／區域'}">${esc(v.headquarters)}</td>
-              <td data-label="${en ? 'Core Technology' : '核心技術領域'}">${esc(v.businessModel || v.strategy)}</td>
-              <td data-label="${en ? 'Curated Grants' : '最新收錄'}" class="nvm-map-grant-cell"><span class="nvm-map-grant-badge" data-map-summary-count>${total} ${en ? 'Grants' : '件'}</span></td>
-              <td data-label="${en ? 'Families' : '涵蓋技術家族'}" class="nvm-map-families-cell"><ul class="nvm-map-fam-list">${v.families.map(f => `<li><a href="#family-${esc(f.id)}">${esc(f.name)}</a> <span class="nvm-fam-count">(${f.patents.length})</span></li>`).join('')}</ul></td>
+              <td data-label="${en ? 'Headquarters' : '總部／區域'}">${esc(knownOrUnknown(v.headquarters,en))}</td>
+              <td data-label="${en ? 'Core Technology' : '核心技術領域'}">${esc(knownOrUnknown(v.businessModel || v.strategy,en))}</td>
+              <td data-label="${en ? 'Publication Records' : '公報紀錄'}" class="nvm-map-grant-cell"><span class="nvm-map-grant-badge" data-map-summary-count>${total} ${en ? 'Publications' : '份公報'}</span></td>
+              <td data-label="${en ? 'Technology Groups' : '技術分組'}" class="nvm-map-families-cell"><ul class="nvm-map-fam-list">${v.families.map(f => `<li><a href="#family-${esc(f.id)}">${esc(f.name)}</a> <span class="nvm-fam-count">(${f.patents.length})</span></li>`).join('')}</ul></td>
             </tr>`;
           }).join('')}
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row">${en ? 'Total: 14 Pioneers' : '全庫總計：14 家先鋒'}</th>
+            <th scope="row">${en ? 'All Companies / Lineages' : '全部廠商／沿革'}</th>
             <td>${en ? 'Global Multi-Jurisdiction' : '全球半導體重鎮'}</td>
             <td>${en ? 'Full-Spectrum OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF' : '全譜系 OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF'}</td>
-            <td class="nvm-map-grant-cell"><strong class="nvm-map-grant-total">${data.vendors.reduce((acc, v) => acc + v.families.reduce((s, f) => s + f.patents.length, 0), 0)} ${en ? 'Grants' : '件'}</strong></td>
-            <td>${data.vendors.reduce((acc, v) => acc + v.families.length, 0)} ${en ? 'Technology Families' : '個技術家族'}</td>
+            <td class="nvm-map-grant-cell"><strong class="nvm-map-grant-total">${data.vendors.reduce((acc, v) => acc + v.families.reduce((s, f) => s + f.patents.length, 0), 0)} ${en ? 'Publications' : '份公報'}</strong></td>
+            <td>${data.vendors.reduce((acc, v) => acc + v.families.length, 0)} ${en ? 'Technology Groups' : '個技術分組'}</td>
           </tr>
         </tfoot>
       </table>
     </div>
     <p class="nvm-map-empty" id="nvm-map-empty" hidden>${en ? 'No matching records. Try a shorter search or reset the filters.' : '沒有符合的紀錄。請縮短關鍵字或清除篩選。'} <button type="button" class="nvm-map-reset-btn" data-map-reset>${en ? 'Clear all filters' : '清除所有篩選'}</button></p>
     <div id="nvm-map-results" hidden><h4>${en ? 'Matching Publications' : '符合的公報紀錄'}</h4><ul>${data.vendors.flatMap(v=>v.families.flatMap(f=>f.patents.map(p=>`<li data-map-result="vendor-patent-${esc(f.id)}-${esc(p.id)}"><a href="#vendor-patent-${esc(f.id)}-${esc(p.id)}"><strong>${esc(p.id)}</strong> · ${esc(v.shortName)} · ${esc(f.name)}</a><span>${esc(p.title)}</span></li>`))).join('')}</ul></div>
-    <nav class="nvm-map-reading-links" aria-label="${en ? 'Map reading paths' : '專利地圖閱讀路徑'}"><a href="#nvm-map-dossiers">${en ? 'Read all company dossiers' : '閱讀廠商案卷'}</a><a href="#vendor-patent-matrix">${en ? '14 Vendors Coverage Matrix' : '14 家廠商收錄矩陣'}</a><a href="#vendor-patent-landscape-overview">${en ? 'Business comparison appendix' : '商業比較附錄'}</a><a href="#nvm-map-evidence">${en ? 'Sources and reading boundaries' : '來源與判讀界線'}</a></nav>
+    <nav class="nvm-map-reading-links" aria-label="${en ? 'Map reading paths' : '專利地圖閱讀路徑'}"><a href="#nvm-map-dossiers">${en ? 'Read all company dossiers' : '閱讀廠商案卷'}</a><a href="#vendor-patent-matrix">${en ? 'Company Publication Inventory' : '廠商公報收錄矩陣'}</a><a href="#vendor-patent-landscape-overview">${en ? 'Business comparison appendix' : '商業比較附錄'}</a><a href="#nvm-map-evidence">${en ? 'Sources and reading boundaries' : '來源與判讀界線'}</a></nav>
   </section>`;
 }
 
@@ -98,14 +398,47 @@ function validateResearchSource(source){
   if(!source?.title||!source.note||!/^https:\/\//u.test(source.url||'')||!/^\d{4}-\d{2}-\d{2}$/u.test(source.date||'')||!['published','checked'].includes(source.dateKind))throw new Error('研究來源不完整');
   for(const reference of source.references||[])validateResearchSource(reference);
 }
+function publicationPdfUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      (url.hostname === 'patentimages.storage.googleapis.com' || url.hostname === 'uspto.gov' || url.hostname.endsWith('.uspto.gov'));
+  } catch { return false; }
+}
+
+// Known recipe checks are shared with the builders; candidate payloads stay isolated.
+function rejectSyntheticEvidence(data) {
+  for (const vendor of data.vendors || []) for (const family of vendor.families || []) for (const patent of family.patents || []) rejectSyntheticPublicationEvidence(patent);
+}
+function dossierSources(patent) {
+  return [...patent.researchSources, ...(patent.correctedFrom?.source ? [patent.correctedFrom.source] : []), ...(patent.frontPageSource ? [patent.frontPageSource] : [])];
+}
+
 export function validateVendorPatentMaps(data) {
   if (!data || !Array.isArray(data.vendors) || !data.vendors.length) {
     throw new Error('廠商專利地圖缺少 vendors 陣列');
   }
+  if (data.schemaVersion != null && !['1.0', '2.0'].includes(data.schemaVersion)) throw new Error('Unsupported patent map schema version');
+  validateCandidateAdjudication(data.candidateAdjudication, data);
+  validateCompanyDisclosures(data.companyDisclosures);
+  validateFamilyTopology(data.familyTopology);
+  for (const family of data.familyTopology?.families || []) if (!data.vendors.some(v=>v.id===family.vendorId && v.families.some(f=>f.patents.some(p=>p.id===family.rootPublicationId && p.recordStatus==='source-verified')))) throw new Error('Topology root must match a source-verified publication in its vendor');
+  const tiered = data.schemaVersion === '2.0';
+  if (tiered) validateTieredRecords(data);
+  else if (data.candidateRecords?.length) throw new Error('Candidate records require schema 2.0');
+  rejectSyntheticEvidence(data);
   const ids = new Set();
   for (const vendor of data.vendors) {
     if (ids.has(vendor.id)) throw new Error(`重複廠商 ID：${vendor.id}`);
     ids.add(vendor.id);
+    const metadataVendor = metadataVendorOnly(vendor);
+    if (vendor.recordScope != null && !metadataVendor) throw new Error('Unknown vendor recordScope');
+    if (metadataVendor) {
+      if (!tiered) throw new Error('Publication-metadata vendors require schema 2.0');
+      for (const key of ['id','name','shortName']) {
+        if (typeof vendor[key] !== 'string' || !vendor[key].trim()) throw new Error(`Metadata vendor field missing: ${key}`);
+      }
+    } else {
     if(vendor.id==='attopsemi'){
       const source=vendor.nameSource;
       if(!source?.note||!source.title||!source.url?.startsWith('https://www.attopsemi.com/')||!source.date||source.dateKind!=='checked'||!vendor.attributionNote)throw new Error('上峰科技名稱來源不完整');
@@ -133,6 +466,7 @@ export function validateVendorPatentMaps(data) {
         }
       }
     }
+    }
     if (!Array.isArray(vendor.families) || !vendor.families.length) {
       throw new Error(`廠商 ${vendor.id} 缺少 families 專利家族`);
     }
@@ -141,32 +475,49 @@ export function validateVendorPatentMaps(data) {
       if (ids.has(family.id)) throw new Error(`重複技術組合 ID：${family.id}`);
       ids.add(family.id);
       const patentIds = new Set();
-      for (const fkey of ['id', 'name', 'tagline', 'technologyType', 'cellTopology', 'physicalMechanism', 'processNode', 'summary']) {
+      const explicitMetadataFamily = metadataFamilyOnly(family);
+      const metadataFamily = metadataVendor || explicitMetadataFamily;
+      if (family.recordScope != null && !explicitMetadataFamily) throw new Error('Unknown family recordScope');
+      if (explicitMetadataFamily && !tiered) throw new Error('Publication-metadata family requires schema 2.0');
+      const neutral = neutralPublicationFamilies[family.id];
+      if (neutral && (!explicitMetadataFamily || vendor.id !== neutral.vendorId || family.technologyType !== neutral.technologyType)) throw new Error('Neutral publication family requires its declared vendor, topic and metadata scope');
+      if (explicitMetadataFamily && ['tagline','cellTopology','physicalMechanism','processNode'].some(key => family[key] != null)) throw new Error('Publication-metadata family must not carry unreviewed technical specifications');
+      for (const fkey of metadataFamily ? ['id','name','technologyType','summary'] : ['id', 'name', 'tagline', 'technologyType', 'cellTopology', 'physicalMechanism', 'processNode', 'summary']) {
         if (!family[fkey]) throw new Error(`專利家族 ${family.id || '未知'} 缺少必要欄位：${fkey}`);
+        if (metadataFamily && (typeof family[fkey] !== 'string' || !family[fkey].trim())) throw new Error(`Metadata family field invalid: ${fkey}`);
       }
       if (!Array.isArray(family.patents) || !family.patents.length) {
         throw new Error(`專利家族 ${family.id} 缺少 patents 列表`);
       }
       for (const patent of family.patents) {
+        if (metadataFamily && !metadataOnly(patent)) throw new Error('Publication-metadata group may only contain source-verified Tier 2 publications');
+        if (tiered && patent.recordStatus === 'source-verified') {
+          validateMetadataRecord(patent);
+          if (patentIds.has(patent.id)) throw new Error(`同組合重複公報：${patent.id}`);
+          patentIds.add(patent.id);
+          for (const source of [...patent.researchSources, patent.frontPageSource, ...(patent.attributionReview ? [patent.attributionReview] : [])]) validateResearchSource(source);
+          continue;
+        }
+        validateDossierSourceContract(patent);
         if(vendor.id==='attopsemi'){
           const pairs={US9711237B2:['US9165979B2',86],US10923204B2:['US9613943B2',104]},expected=pairs[patent.id];
           if(expected){
             if(patent.correctedFrom?.id!==expected[0]||patent.correctedFrom.url!==`https://patents.google.com/patent/${expected[0]}/en`||!patent.correctedFrom.note)throw new Error('上峰案卷公報或更正對應不正確');
             if(!patent.assignee.includes('Attopsemi Technology Co., Ltd.')||patent.inventors!=='Shine C. Chung')throw new Error('上峰案卷首頁身分不正確');
             if(patent.researchSources?.length!==3||patent.researchSources[0].page!==expected[1]||!patent.researchSources[0].url.startsWith('https://patentimages.storage.googleapis.com/'))throw new Error('上峰案卷權利項來源不完整');
-            for(const source of [...patent.researchSources,patent.correctedFrom.source])validateResearchSource(source);
+            for(const source of dossierSources(patent))validateResearchSource(source);
           } else {
             const first=patent.researchSources?.[0];
-            if(patent.reviewedOn!=='2026-10-15'||!first?.url?.startsWith('https://patentimages.storage.googleapis.com/')||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!patent.correctedFrom?.id||!patent.correctedFrom.note)throw new Error('案卷原件與更正來源不完整');
-            for(const source of [...patent.researchSources,patent.correctedFrom.source])validateResearchSource(source);
+            if(!/^\d{4}-\d{2}-\d{2}$/u.test(patent.reviewedOn||'')||!publicationPdfUrl(first?.url)||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!(patent.correctedFrom?.id&&patent.correctedFrom.note||patent.frontPageSource?.url&&patent.sourceIntegrity?.status==='bytes-fingerprinted'))throw new Error('案卷原件與更正來源不完整');
+            for(const source of dossierSources(patent))validateResearchSource(source);
             if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!['assignee','applicant'].includes(patent.identityRole))throw new Error('公報種類或首頁身分不完整');
             if(patent.id.endsWith('A1')!==(patent.publicationType==='application')||(patent.publicationType==='application'&&(patent.grantDate!=='—'||patent.legalStatus!=='unverified')))throw new Error('申請公開案不得視為已核准');
           }
         }
         if(vendor.id!=='attopsemi'){
           const first=patent.researchSources?.[0];
-          if(patent.reviewedOn!=='2026-10-15'||!first?.url?.startsWith('https://patentimages.storage.googleapis.com/')||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!patent.correctedFrom?.id||!patent.correctedFrom.note)throw new Error('案卷原件與更正來源不完整');
-          for(const source of [...patent.researchSources,patent.correctedFrom.source])validateResearchSource(source);
+          if(!/^\d{4}-\d{2}-\d{2}$/u.test(patent.reviewedOn||'')||!publicationPdfUrl(first?.url)||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!(patent.correctedFrom?.id&&patent.correctedFrom.note||patent.frontPageSource?.url&&patent.sourceIntegrity?.status==='bytes-fingerprinted'))throw new Error('案卷原件與更正來源不完整');
+          for(const source of dossierSources(patent))validateResearchSource(source);
           if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!['assignee','applicant'].includes(patent.identityRole))throw new Error('公報種類或首頁身分不完整');
           if(patent.id.endsWith('A1')!==(patent.publicationType==='application')||(patent.publicationType==='application'&&(patent.grantDate!=='—'||patent.legalStatus!=='unverified')))throw new Error('申請公開案不得視為已核准');
         }
@@ -179,7 +530,7 @@ export function validateVendorPatentMaps(data) {
         }
       }
     }
-    if (!Array.isArray(vendor.milestones) || !vendor.milestones.length) {
+    if (!metadataVendor && (!Array.isArray(vendor.milestones) || !vendor.milestones.length)) {
       throw new Error(`廠商 ${vendor.id} 缺少 milestones 演進里程碑`);
     }
   }
@@ -199,6 +550,7 @@ function editorialHeader(data, en) {
  * 渲染單一專利分析卡片（扁平化直接呈現，包含法律狀態與詳細分類）
  */
 function renderPatentRecord(patent, family, vendor, en) {
+  if (metadataOnly(patent)) return renderMetadataRecord(patent, family, vendor, en);
   const labels = en
     ? {
         problem: 'Technical & Physical Problem Addressed',
@@ -238,13 +590,25 @@ function renderPatentRecord(patent, family, vendor, en) {
   const categoryBadge = `<span class="nvm-patent-badge-pill nvm-badge-cat" title="${en ? 'Claim Scope Type' : '權利項範疇類型'}">${esc(en ? patent.patentCategoryEn : patent.patentCategory)}</span>`;
   const genBadge = `<span class="nvm-patent-badge-pill nvm-badge-gen" title="${en ? 'Technology Generation' : '技術世代分類'}">${esc(en ? patent.generationEn : patent.generation)}</span>`;
 
-  return `<div data-map-record data-map-status="${esc(patent.legalStatus)}" data-map-search="${esc(searchText)}" class="nvm-vendor-patent-card ${patent.legalStatus==='unverified'?'nvm-card-unverified':isActive ? 'nvm-card-active' : 'nvm-card-expired'}" id="vendor-patent-${esc(familyId)}-${esc(patent.id)}"><div class="nvm-patent-card-head"><div class="nvm-patent-card-identity"><a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer" class="nvm-patent-id-badge">${esc(patent.id)} <span aria-hidden="true">↗</span></a><h6 class="nvm-patent-card-title" tabindex="-1">${esc(patent.title)}</h6></div><div class="nvm-patent-card-badges">${statusBadge}<span class="nvm-patent-expiry-tag">${expiryText}</span>${categoryBadge}${genBadge}</div></div>${attributionHtml(patent,en)}${correctionHtml(patent,en,familyId)}<div class="nvm-map-record-actions"><a data-map-return href="#nvm-map-heading">${en ? 'Back to map search' : '返回地圖搜尋'}</a></div><dl class="nvm-patent-card-body"><div class="nvm-patent-grid-row nvm-patent-claim-row"><dt>${labels.claim}</dt><dd class="nvm-patent-claim-text">${esc(patent.claimFocus)}${researchHtml(patent.researchSources,en)}</dd></div><div class="nvm-patent-grid-row nvm-patent-fto-row"><dt>${labels.fto}</dt><dd class="nvm-patent-fto-text"><p>${esc(en ? patent.ftoStatusEn : patent.ftoStatus)}</p></dd></div><div class="nvm-patent-grid-row"><dt>${labels.mechanism}</dt><dd>${esc(patent.mechanism)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.problem}</dt><dd>${esc(patent.coreProblem)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.product}</dt><dd><strong>${esc(patent.productLink)}</strong></dd></div><div class="nvm-patent-footer-meta"><dt>${labels.assignee}</dt><dd>${esc(patent.assignee)}</dd><dt>${labels.inventors}</dt><dd>${esc(patent.inventors)} · ${labels.priority}: ${esc(patent.priorityDate)} · ${labels.grant}: ${esc(patent.publicationDate||patent.grantDate)} · <a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer">${labels.viewFull} <span aria-hidden="true">↗</span></a></dd></div></dl></div>`;
+  return `<div data-map-record data-map-status="${esc(patent.legalStatus)}" data-map-search="${esc(searchText)}" class="nvm-vendor-patent-card ${patent.legalStatus==='unverified'?'nvm-card-unverified':isActive ? 'nvm-card-active' : 'nvm-card-expired'}" id="vendor-patent-${esc(familyId)}-${esc(patent.id)}"><div class="nvm-patent-card-head"><div class="nvm-patent-card-identity"><a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer" class="nvm-patent-id-badge">${esc(patent.id)} <span aria-hidden="true">↗</span></a><h6 class="nvm-patent-card-title" tabindex="-1">${esc(patent.title)}</h6></div><div class="nvm-patent-card-badges">${statusBadge}<span class="nvm-patent-expiry-tag">${expiryText}</span>${categoryBadge}${genBadge}</div></div>${patent.recordStatus ? `<p data-map-source-state="${esc(patent.recordStatus)}">${sourceStateLabel(patent,en)}</p>` : ''}${attributionHtml(patent,en)}${correctionHtml(patent,en,familyId)}<div class="nvm-map-record-actions"><a data-map-return href="#nvm-map-heading">${en ? 'Back to map search' : '返回地圖搜尋'}</a></div><dl class="nvm-patent-card-body"><div class="nvm-patent-grid-row nvm-patent-claim-row"><dt>${labels.claim}</dt><dd class="nvm-patent-claim-text">${esc(patent.claimFocus)}${researchHtml(patent.researchSources,en)}</dd></div><div class="nvm-patent-grid-row nvm-patent-fto-row"><dt>${labels.fto}</dt><dd class="nvm-patent-fto-text"><p>${esc(en ? patent.ftoStatusEn : patent.ftoStatus)}</p></dd></div><div class="nvm-patent-grid-row"><dt>${labels.mechanism}</dt><dd>${esc(patent.mechanism)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.problem}</dt><dd>${esc(patent.coreProblem)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.product}</dt><dd><strong>${esc(patent.productLink)}</strong></dd></div><div class="nvm-patent-footer-meta"><dt>${labels.assignee}</dt><dd>${esc(patent.assignee)}</dd><dt>${labels.inventors}</dt><dd>${esc(patent.inventors)} · ${labels.priority}: ${esc(patent.priorityDate)} · ${labels.grant}: ${esc(patent.publicationDate||patent.grantDate)} · <a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer">${labels.viewFull} <span aria-hidden="true">↗</span></a></dd></div></dl></div>`;
 }
 
 /**
  * 渲染單一專利組合群組 (Patent Portfolio Group)
  */
+
+function metadataFamilyScope(en) {
+  return en ? 'Publication metadata grouping. It does not establish a product mapping, a shared cell mechanism or a statutory patent family.' : '公報書目分組；不表示已建立產品對應、共同單元機制或法定專利同族。';
+}
+function metadataFamilyHtml(family,vendor,en) {
+  return `<section class="nvm-patent-portfolio-group" id="family-${esc(family.id)}" data-map-family data-map-technology="${patentMapTechnology(family)}" data-family-record-scope="publication-metadata"><header class="nvm-portfolio-group-header"><h4>${esc(family.name)} (${esc(family.technologyType)})</h4></header><p>${metadataFamilyScope(en)}</p><p>${esc(family.summary)}</p><div class="nvm-patent-cards-stack">${family.patents.map(p=>renderMetadataRecord(p,family,vendor,en)).join('')}</div></section>`;
+}
+function metadataFamilyMarkdown(family,en) {
+  return `#### ${plainMarkdown(family.name)} (${plainMarkdown(family.technologyType)})\n\n${metadataFamilyScope(en)}\n\n${plainMarkdown(family.summary)}\n\n${family.patents.map(p=>metadataMarkdown(p,en)).join('')}`;
+}
+
 function renderPatentFamily(family, vendor, en) {
+  if (metadataFamilyOnly(family)) return metadataFamilyHtml(family,vendor,en);
   const specs = en
     ? [
         { label: 'Technology Type', value: family.technologyType },
@@ -310,7 +674,8 @@ function metricSourceMarkdown(stats, key, en) {
 function sourcedNoteHtml(source,en){
   return source ? metricSourceHtml({metricSources:{note:source}},'note',en) : '';
 }
-function sourcedNoteMarkdown(source,en){
+function sourcedNoteMarkdown(source,en,escapeText=false){
+  if (source && escapeText) return [source,...(source.references||[])].map(item=>`[${plainMarkdown(metricCitation(item,en))}](${metricUrl(item)}) — ${plainMarkdown(item.note)}`).join(' / ');
   return source ? metricSourceMarkdown({metricSources:{note:source}},'note',en) : '';
 }
 function researchHtml(sources,en){
@@ -318,18 +683,22 @@ function researchHtml(sources,en){
 }
 function correctionHtml(p,en,familyId){
   const c=p.correctedFrom;
-  if(!c)return '';
+  const front=p.frontPageSource?`<aside class="nvm-map-status-note" data-patent-front-page><strong>${en?'Publication Front Page':'公報首頁來源'}</strong>${sourcedNoteHtml(p.frontPageSource,en)}</aside>`:'';
+  if(!c)return front;
   const anchor=familyId&&c.id!==p.id?` id="vendor-patent-${esc(familyId)}-${esc(c.id)}" tabindex="-1"`:'';
-  return `<aside class="nvm-map-status-note" data-patent-correction${anchor}><strong>${en?'Correction History':'案卷更正紀錄'} · <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.id)}</a></strong><p>${esc(c.note)}</p>${sourcedNoteHtml(c.source,en)}</aside>`;
+  return `${front}<aside class="nvm-map-status-note" data-patent-correction${anchor}><strong>${en?'Correction History':'案卷更正紀錄'} · <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.id)}</a></strong><p>${esc(c.note)}</p>${sourcedNoteHtml(c.source,en)}</aside>`;
 }
 function correctionMarkdown(p,en){
   const c=p.correctedFrom;
-  return c?`${en?'Correction History':'案卷更正紀錄'} · [${c.id}](${c.url}) — ${c.note} ${sourcedNoteMarkdown(c.source,en)}`:'';
+  const front=p.frontPageSource?`${en?'Publication Front Page':'公報首頁來源'} — ${sourcedNoteMarkdown(p.frontPageSource,en)}`:'';
+  const correction=c?`${en?'Correction History':'案卷更正紀錄'} · [${c.id}](${c.url}) — ${c.note} ${sourcedNoteMarkdown(c.source,en)}`:'';
+  return [front,correction].filter(Boolean).join('<br>');
 }
 function attributionHtml(p,en){
-  return p.attributionReview ? `<aside class="nvm-map-status-note" data-attribution-review><strong>${en?'Attribution Conflict':'歸屬衝突'}</strong>${sourcedNoteHtml(p.attributionReview,en)}</aside>` : '';
+  return p.attributionReview ? `<aside class="nvm-map-status-note" data-attribution-review><strong>${p.historicalAttribution ? (en?'Historical Transfer Evidence':'歷史轉讓證據') : (en?'Attribution Conflict':'歸屬衝突')}</strong>${sourcedNoteHtml(p.attributionReview,en)}</aside>` : '';
 }
 function renderVendorStudy(vendor, en, cite) {
+  if (metadataVendorOnly(vendor)) return metadataVendorHtml(vendor,en);
   const stats = vendor.patentStats;
   const source=stats.grantedSource;
   const sourceText=source ? (en?`Company briefing · ${source.date} · p. ${source.page}`:`公司簡報・${source.date}・第 ${source.page} 頁`) : '';
@@ -377,7 +746,7 @@ function renderVendorStudy(vendor, en, cite) {
   const unverifiedCount=allPatents.filter(p=>p.legalStatus==='unverified').length;
   if(vendor.dossierReview)metaLabels.founders=en?'Inventors in Selected Publications':'所選公報發明人';
 
-  return `<section id="vendor-${esc(vendor.id)}" data-map-vendor="${esc(vendor.id)}" class="nvm-vendor-study nvm-patent-dossier" tabindex="-1"><header class="nvm-vendor-profile-header"><div class="nvm-dossier-kicker-strip"><span class="nvm-dossier-kicker">${en ? 'COMPANY / IP LINEAGE DOSSIER' : '廠商／IP 沿革案卷'}</span><span class="nvm-dossier-model">${esc(vendor.businessModel)}</span></div><h3 class="nvm-dossier-title">${esc(vendor.name)} <small>(${esc(vendor.shortName)})</small></h3>${sourcedNoteHtml(vendor.nameSource,en)}${sourcedNoteHtml(vendor.personnelSource,en)}${vendor.attributionNote?`<p class="nvm-map-status-note">${esc(vendor.attributionNote)}</p>`:""}<div class="nvm-vendor-meta-strip"><span><strong>${metaLabels.headquarters}:</strong> ${esc(vendor.headquarters)}</span><span><strong>${metaLabels.founded}:</strong> ${esc(vendor.founded)}</span><span><strong>${metaLabels.founders}:</strong> ${esc(vendor.founders)}</span><span class="nvm-meta-status-pill"><strong>${en ? 'Recorded Status:' : '收錄狀態：'}</strong> <span class="nvm-meta-active">${activeCount} ${en ? 'Recorded active' : '筆標示有效'}</span> · <span class="nvm-meta-expired">${expiredCount} ${en ? 'Recorded expired' : '筆標示屆滿'}</span>${unverifiedCount?` · <span>${unverifiedCount} ${en?'Needs verification':'筆待核對'}</span>`:''}</span></div></header><dl class="nvm-vendor-stats-grid">${statLabels.map(item => `<div class="nvm-vendor-stat-card"><dt>${esc(item.label)}</dt><dd>${esc(item.value)}${item.sourceNote||''}</dd></div>`).join('')}</dl><div class="nvm-vendor-strategy"><h4>${metaLabels.strategy}</h4><p>${esc(vendor.strategy)}</p>${researchHtml(vendor.researchSources,en)}</div><nav class="nvm-family-jump-nav" aria-label="${metaLabels.portfoliosNav}"><span class="nvm-family-jump-title">${metaLabels.portfoliosNav}：</span>${vendor.families.map(f => `<a href="#family-${esc(f.id)}">${esc(f.name.split(' ')[0])} (${f.patents.length})</a>`).join('')}</nav><div class="nvm-patent-families">${vendor.families.map(f => renderPatentFamily(f, vendor, en)).join('')}</div>${renderLitigationDefense(vendor.litigationDefense, en)}${renderMilestones(vendor.milestones, en, Boolean(vendor.dossierReview))}</section>`;
+  return `<section id="vendor-${esc(vendor.id)}" data-map-vendor="${esc(vendor.id)}" class="nvm-vendor-study nvm-patent-dossier" tabindex="-1"><header class="nvm-vendor-profile-header"><div class="nvm-dossier-kicker-strip"><span class="nvm-dossier-kicker">${en ? 'COMPANY / IP LINEAGE DOSSIER' : '廠商／IP 沿革案卷'}</span><span class="nvm-dossier-model">${esc(knownOrUnknown(vendor.businessModel,en))}</span></div><h3 class="nvm-dossier-title">${esc(vendor.name)} <small>(${esc(vendor.shortName)})</small></h3>${sourcedNoteHtml(vendor.nameSource,en)}${sourcedNoteHtml(vendor.personnelSource,en)}${vendor.attributionNote?`<p class="nvm-map-status-note">${esc(vendor.attributionNote)}</p>`:""}<div class="nvm-vendor-meta-strip"><span><strong>${metaLabels.headquarters}:</strong> ${esc(vendor.headquarters)}</span><span><strong>${metaLabels.founded}:</strong> ${esc(vendor.founded)}</span><span><strong>${metaLabels.founders}:</strong> ${esc(vendor.founders)}</span><span class="nvm-meta-status-pill"><strong>${en ? 'Recorded Status:' : '收錄狀態：'}</strong> <span class="nvm-meta-active">${activeCount} ${en ? 'Recorded active' : '筆標示有效'}</span> · <span class="nvm-meta-expired">${expiredCount} ${en ? 'Recorded expired' : '筆標示屆滿'}</span>${unverifiedCount?` · <span>${unverifiedCount} ${en?'Needs verification':'筆待核對'}</span>`:''}</span></div></header><details class="nvm-map-historical-stats"><summary>${en ? 'Historical Company Statistics · Not Reverified' : '歷史公司統計・未重新核實'}</summary><p class="nvm-map-status-note">${historicalStatsNote(en)}</p><dl class="nvm-vendor-stats-grid">${statLabels.map(item => `<div class="nvm-vendor-stat-card"><dt>${esc(item.label)}</dt><dd>${esc(item.value)}${item.sourceNote||''}</dd></div>`).join('')}</dl></details><div class="nvm-vendor-strategy"><h4>${metaLabels.strategy}</h4><p>${esc(vendor.strategy)}</p>${researchHtml(vendor.researchSources,en)}</div><nav class="nvm-family-jump-nav" aria-label="${metaLabels.portfoliosNav}"><span class="nvm-family-jump-title">${metaLabels.portfoliosNav}：</span>${vendor.families.map(f => `<a href="#family-${esc(f.id)}">${esc(f.name.split(' ')[0])} (${f.patents.length})</a>`).join('')}</nav><div class="nvm-patent-families">${vendor.families.map(f => renderPatentFamily(f, vendor, en)).join('')}</div>${renderLitigationDefense(vendor.litigationDefense, en)}${renderMilestones(vendor.milestones, en, Boolean(vendor.dossierReview))}</section>`;
 }
 
 /**
@@ -410,16 +779,16 @@ function renderCompetitiveMatrix(data, en) {
   const rows = data.vendors.map((vendor, index) => {
     const no = String(index + 1).padStart(2, '0');
     const familiesSummary = vendor.families.map(f => `<span class="nvm-landscape-family-item"><strong>${esc(f.name.split(' ')[0])}</strong> <small>(${esc(f.technologyType)})</small></span>`).join('<br>');
-    const physicsSummary = vendor.families.map(f => `<p class="nvm-landscape-physics-p"><strong>${esc(f.name.split(' ')[0])}：</strong>${esc(f.physicalMechanism)}</p>`).join('');
+    const physicsSummary = vendor.families.map(f => `<p class="nvm-landscape-physics-p"><strong>${esc(f.name.split(' ')[0])}：</strong>${esc(knownOrUnknown(f.physicalMechanism,en))}</p>`).join('');
     const patentsSummary = vendor.families.flatMap(f => f.patents).map(p => {
       const isActive = p.legalStatus === 'active';
       const statusClass = p.legalStatus==='unverified'?'nvm-patent-tag-unverified':isActive ? 'nvm-patent-tag-active' : 'nvm-patent-tag-expired';
       const tooltip = `${esc(p.title)} · ${recordedStatus(p.legalStatus,en)}`;
-      return `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="nvm-landscape-patent-badge ${statusClass}" title="${tooltip}"><span class="nvm-status-dot" aria-hidden="true">${p.legalStatus==='unverified'?'?':isActive ? '●' : '○'}</span> ${esc(p.id)} <span aria-hidden="true">↗</span></a>${attributionHtml(p,en)}${p.researchSources?`<p>${esc(p.title)}</p>`:""}${researchHtml(p.researchSources,en)}${correctionHtml(p,en)}`;
+      return `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="nvm-landscape-patent-badge ${statusClass}" title="${tooltip}"><span class="nvm-status-dot" aria-hidden="true">${p.legalStatus==='unverified'?'?':isActive ? '●' : '○'}</span> ${esc(p.id)} <span aria-hidden="true">↗</span></a>${p.recordStatus ? `<p>${sourceStateLabel(p,en)}</p>` : ''}${attributionHtml(p,en)}${p.researchSources?`<p>${esc(p.title)}</p>`:""}${researchHtml(p.researchSources,en)}${correctionHtml(p,en)}`;
     }).join(' ');
-    const foundrySummary = `<p class="nvm-landscape-foundry-p"><strong>${en ? 'Foundries:' : '代工平台：'}</strong>${esc(vendor.patentStats.foundryCoverage)}</p>${metricSourceHtml(vendor.patentStats,'foundryCoverage',en)}<p class="nvm-landscape-foundry-p"><strong>${en ? 'Shipment:' : '量產實績：'}</strong>${esc(vendor.patentStats.waferShipment)}</p>${metricSourceHtml(vendor.patentStats,'waferShipment',en)}`;
+    const foundrySummary = metadataVendorOnly(vendor) ? `<p>${en ? 'Foundry platform and shipment scale: unknown / not reviewed.' : '代工平台與出貨規模：未知／未核對。'}</p>` : `<p class="nvm-landscape-foundry-p"><strong>${en ? 'Foundries:' : '代工平台：'}</strong>${esc(vendor.patentStats.foundryCoverage)}</p>${metricSourceHtml(vendor.patentStats,'foundryCoverage',en)}<p class="nvm-landscape-foundry-p"><strong>${en ? 'Shipment:' : '量產實績：'}</strong>${esc(vendor.patentStats.waferShipment)}</p>${metricSourceHtml(vendor.patentStats,'waferShipment',en)}`;
 
-    return `<tr><td data-label="${colLabels[0]}"><span class="nvm-landscape-vendor-no">${no}</span><a href="#vendor-${esc(vendor.id)}" class="nvm-landscape-vendor-link"><strong>${esc(vendor.shortName)}</strong></a><p class="nvm-landscape-vendor-sub">${esc(vendor.name)}</p>${sourcedNoteHtml(vendor.nameSource,en)}${sourcedNoteHtml(vendor.personnelSource,en)}${vendor.attributionNote?`<p class="nvm-map-status-note">${esc(vendor.attributionNote)}</p>`:""}<small class="nvm-landscape-model">${esc(vendor.businessModel)}</small></td><td data-label="${colLabels[1]}">${familiesSummary}</td><td data-label="${colLabels[2]}">${physicsSummary}</td><td data-label="${colLabels[3]}"><div class="nvm-landscape-patents">${patentsSummary}</div></td><td data-label="${colLabels[4]}">${foundrySummary}</td></tr>`;
+    return `<tr><td data-label="${colLabels[0]}"><span class="nvm-landscape-vendor-no">${no}</span><a href="#vendor-${esc(vendor.id)}" class="nvm-landscape-vendor-link"><strong>${esc(vendor.shortName)}</strong></a><p class="nvm-landscape-vendor-sub">${esc(vendor.name)}</p>${sourcedNoteHtml(vendor.nameSource,en)}${sourcedNoteHtml(vendor.personnelSource,en)}${vendor.attributionNote?`<p class="nvm-map-status-note">${esc(vendor.attributionNote)}</p>`:""}<small class="nvm-landscape-model">${esc(knownOrUnknown(vendor.businessModel,en))}</small></td><td data-label="${colLabels[1]}">${familiesSummary}</td><td data-label="${colLabels[2]}">${physicsSummary}</td><td data-label="${colLabels[3]}"><div class="nvm-landscape-patents">${patentsSummary}</div></td><td data-label="${colLabels[4]}">${foundrySummary}</td></tr>`;
   }).join('');
 
   const legend = `<p class="nvm-map-status-note">${esc(evidenceNote(en))}</p>`;
@@ -434,13 +803,13 @@ function renderCompetitiveMatrix(data, en) {
  * @param {string} language 語系 ('zh' | 'en')
  * @param {function} cite 引用輔助函式
  */
-export function renderVendorPatentMaps(data, language, cite) {
+export function renderVendorPatentMaps(data, language, cite, discoveryCatalog = null) {
   const en = language === 'en';
   validateVendorPatentMaps(data);
 
   const vendorNavTitle = en ? 'Company dossier shortcuts:' : '廠商案卷快速連結：';
 
-  return `<article id="patent-maps" class="nvm-panel nvm-patent-maps-editorial" data-nvm-panel>${editorialHeader(data, en)}${renderMapExplorer(data,en)}<section id="nvm-map-evidence" class="nvm-map-evidence" tabindex="-1"><h3>${en?'How to Read This Map':'如何判讀這張地圖'}</h3><p>${esc(evidenceNote(en))} ${evidenceLinks(en)}</p><p>${en?'Technology portfolios are editorial groupings, not legal patent families. One publication may appear in several portfolios. Company headings follow product lineage; the assignee on each record remains separate.':'技術組合是編輯分類，不等於法律上的專利家族；同一公報可能跨組合收錄。廠商標題沿產品承接脈絡整理，各筆公報的受讓人另行列示。'}</p></section>${renderPriorityTimeline(data,en)}<nav class="nvm-vendor-nav nvm-entity-nav" aria-label="${en ? 'Company Dossiers' : '廠商案卷選單'}"><span class="nvm-vendor-nav-title">${vendorNavTitle}</span><div class="nvm-entity-pills">${data.vendors.map(v => {
+  return `<article id="patent-maps" class="nvm-panel nvm-patent-maps-editorial" data-nvm-panel>${editorialHeader(data, en)}${sourceCountsHtml(data,en)}${renderMapExplorer(data,en)}${candidateSummaryHtml(data,en)}${companyDisclosuresHtml(data,en)}${discoveryCatalog ? renderPatentDiscovery(discoveryCatalog,data,language) : ''}${renderFamilyTopology(data.familyTopology,language)}<section id="nvm-map-evidence" class="nvm-map-evidence" tabindex="-1"><h3>${en?'How to Read This Map':'如何判讀這張地圖'}</h3><p>${esc(evidenceNote(en))} ${evidenceLinks(en)}</p><p>${en?'Technology portfolios are editorial groupings, not legal patent families. One publication may appear in several portfolios. Company headings follow product lineage; the assignee on each record remains separate.':'技術組合是編輯分類，不等於法律上的專利家族；同一公報可能跨組合收錄。廠商標題沿產品承接脈絡整理，各筆公報的受讓人另行列示。'}</p></section>${renderPriorityTimeline(data,en)}<nav class="nvm-vendor-nav nvm-entity-nav" aria-label="${en ? 'Company Dossiers' : '廠商案卷選單'}"><span class="nvm-vendor-nav-title">${vendorNavTitle}</span><div class="nvm-entity-pills">${data.vendors.map(v => {
     const vPatents = v.families.flatMap(f => f.patents);
     return `<a href="#vendor-${esc(v.id)}" class="nvm-entity-pill"><strong>${esc(v.shortName)}</strong><span>(${vPatents.length} ${en ? 'records' : '筆'})</span></a>`;
   }).join('')}</div></nav><div class="nvm-vendor-studies" id="nvm-map-dossiers" tabindex="-1">${data.vendors.map(v => renderVendorStudy(v, en, cite)).join('')}</div>${renderCompetitiveMatrix(data, en)}<nav class="nvm-bottom-nav" aria-label="${en ? 'Patent Maps Navigation' : '專利地圖章節導覽'}"><a href="#panorama">${en ? 'Return to the Atlas Overview' : '回到技術全景目錄'}</a><a href="#ip-directory">${en ? 'Continue to IP Cells Directory' : '接著讀：IP 單元與操作原理'}</a></nav></article>`;
@@ -450,7 +819,11 @@ export function renderVendorPatentMaps(data, language, cite) {
 // 只讀既有的 priorityDate 與 legalStatus；期滿日多數未核定，所以不推算到期年。
 // 建置時輸出靜態 SVG，不需要 JavaScript，也能列印；表格版列出同一份統計。
 function renderPriorityTimeline(data, en) {
-  const records = data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents.map(patent => ({vendor, patent, year: Number(patent.priorityDate.slice(0, 4))}))));
+  const allRecords = data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents.map(patent => ({vendor, patent}))));
+  const records = allRecords.filter(({patent}) => typeof patent.priorityDate === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(patent.priorityDate)).map(record => ({...record, year: Number(record.patent.priorityDate.slice(0, 4))}));
+  const unknownCount = allRecords.length - records.length;
+  const unknownNote = en ? `${unknownCount} records with unknown priority dates are excluded from the timeline.` : `${unknownCount} 筆優先權日未知，未列入時間軸。`;
+  if (!records.length) return `<section class="nvm-priority-timeline" id="nvm-priority-timeline"><h3>${en ? 'Priority-Date Timeline' : '優先權日時間軸'}</h3><p>${unknownNote}</p></section>`;
   const years = records.map(record => record.year);
   const first = Math.floor(Math.min(...years) / 5) * 5;
   const last = Math.ceil((Math.max(...years) + 1) / 5) * 5;
@@ -483,33 +856,39 @@ function renderPriorityTimeline(data, en) {
   const rowsHtml = data.vendors.map(vendor => {
     const own = records.filter(record => record.vendor === vendor);
     const ownYears = own.map(record => record.year);
-    return `<tr><th scope="row">${esc(vendor.shortName)}</th><td>${own.length}</td>${statuses.map(status => `<td>${count(own, status)}</td>`).join('')}<td>${Math.min(...ownYears)}</td><td>${Math.max(...ownYears)}</td></tr>`;
+    return `<tr><th scope="row">${esc(vendor.shortName)}</th><td>${own.length}</td>${statuses.map(status => `<td>${count(own, status)}</td>`).join('')}<td>${ownYears.length ? Math.min(...ownYears) : '—'}</td><td>${ownYears.length ? Math.max(...ownYears) : '—'}</td></tr>`;
   }).join('');
-  return `<section class="nvm-priority-timeline" id="nvm-priority-timeline" aria-labelledby="nvm-priority-timeline-heading"><h3 id="nvm-priority-timeline-heading">${en ? 'Priority-Date Timeline' : '優先權日時間軸'}</h3><p>${en ? `Each dot is one record, placed by its priority year and coloured by recorded status. Most term dates are not determined in this dataset, so the timeline does not project expiry years; recorded status is not a current legal determination.` : `每一點是一筆收錄，依優先權年排列、依收錄狀態上色。本資料多數期滿日未核定，所以時間軸不推算到期年；收錄狀態也不是即時法律判定。`}</p><ul class="nvm-timeline-legend">${statuses.map(status => `<li><span class="nvm-timeline-key" data-status="${status}" aria-hidden="true"></span>${recordedStatus(status, en)} ${count(records, status)}</li>`).join('')}</ul><p class="nvm-timeline-hint">${en ? 'Scroll the timeline sideways to see every year.' : '請左右捲動時間軸，查看所有年份。'}</p><div class="nvm-timeline-wrap" role="region" tabindex="0" aria-label="${en ? 'Priority-date timeline; scroll horizontally on small screens' : '優先權日時間軸；窄螢幕可橫向捲動'}"><svg viewBox="0 0 1000 ${height}" role="img" aria-labelledby="nvm-priority-timeline-title nvm-priority-timeline-desc"><title id="nvm-priority-timeline-title">${en ? 'Patent records by company and priority year' : '各廠商收錄的優先權年分布'}</title><desc id="nvm-priority-timeline-desc">${esc(summary)}</desc>${ticks.join('')}${lanes}</svg></div><details class="nvm-timeline-table"><summary>${en ? 'Show the timeline as a table' : '以表格檢視時間軸'}</summary><table><caption>${esc(summary)}</caption><thead><tr><th scope="col">${en ? 'Company / IP lineage' : '廠商／IP 沿革'}</th><th scope="col">${en ? 'Records' : '收錄'}</th>${statuses.map(status => `<th scope="col">${recordedStatus(status, en)}</th>`).join('')}<th scope="col">${en ? 'Earliest priority year' : '最早優先權年'}</th><th scope="col">${en ? 'Latest priority year' : '最晚優先權年'}</th></tr></thead><tbody>${rowsHtml}</tbody></table></details></section>`;
+  return `<section class="nvm-priority-timeline" id="nvm-priority-timeline" aria-labelledby="nvm-priority-timeline-heading"><h3 id="nvm-priority-timeline-heading">${en ? 'Priority-Date Timeline' : '優先權日時間軸'}</h3><p>${unknownNote}</p><p>${en ? `Each dot is one record, placed by its priority year and coloured by recorded status. Most term dates are not determined in this dataset, so the timeline does not project expiry years; recorded status is not a current legal determination.` : `每一點是一筆收錄，依優先權年排列、依收錄狀態上色。本資料多數期滿日未核定，所以時間軸不推算到期年；收錄狀態也不是即時法律判定。`}</p><ul class="nvm-timeline-legend">${statuses.map(status => `<li><span class="nvm-timeline-key" data-status="${status}" aria-hidden="true"></span>${recordedStatus(status, en)} ${count(records, status)}</li>`).join('')}</ul><p class="nvm-timeline-hint">${en ? 'Scroll the timeline sideways to see every year.' : '請左右捲動時間軸，查看所有年份。'}</p><div class="nvm-timeline-wrap" role="region" tabindex="0" aria-label="${en ? 'Priority-date timeline; scroll horizontally on small screens' : '優先權日時間軸；窄螢幕可橫向捲動'}"><svg viewBox="0 0 1000 ${height}" role="img" aria-labelledby="nvm-priority-timeline-title nvm-priority-timeline-desc"><title id="nvm-priority-timeline-title">${en ? 'Patent records by company and priority year' : '各廠商收錄的優先權年分布'}</title><desc id="nvm-priority-timeline-desc">${esc(summary)}</desc>${ticks.join('')}${lanes}</svg></div><details class="nvm-timeline-table"><summary>${en ? 'Show the timeline as a table' : '以表格檢視時間軸'}</summary><table><caption>${esc(summary)}</caption><thead><tr><th scope="col">${en ? 'Company / IP lineage' : '廠商／IP 沿革'}</th><th scope="col">${en ? 'Records' : '收錄'}</th>${statuses.map(status => `<th scope="col">${recordedStatus(status, en)}</th>`).join('')}<th scope="col">${en ? 'Earliest priority year' : '最早優先權年'}</th><th scope="col">${en ? 'Latest priority year' : '最晚優先權年'}</th></tr></thead><tbody>${rowsHtml}</tbody></table></details></section>`;
 }
 
 /**
  * 匯出專利地圖為 Markdown 格式
  */
-export function vendorPatentMapsMarkdown(data, sourceMarkdown, language) {
+export function vendorPatentMapsMarkdown(data, sourceMarkdown, language, discoveryCatalog = null) {
+  validateVendorPatentMaps(data);
   const en = language === 'en';
   let md = `\n\n## ${en ? 'NVM Patent Maps · By Filing Company' : '具名機構核心專利地圖（By Filing Company 分析）'}\n\n`;
+  md += `${sourceCountEntries(data,en).map(([label,count])=>`- **${label}**: ${count}`).join('\n')}\n\n${en ? 'Distinct publication counts; not active rights, pending applications or patent families.' : '按不同公報號計數，不是有效權利、待審申請案或專利家族數。'}\n\n${historicalStatsNote(en)}\n\n${candidateSummaryMarkdown(data,en)}`;
+  if (discoveryCatalog) md += patentDiscoveryMarkdown(discoveryCatalog,data,language).replaceAll('(data/nvm-patent-discovery-catalog.json)','(nvm-patent-discovery-catalog.json)');
+  md += companyDisclosuresMarkdown(data,en);
+  md += familyTopologyMarkdown(data.familyTopology,language);
   md += `${en?'Dataset date':'資料日期'}: ${data.asOf}\n\n${evidenceNote(en)}\n\n[USPTO](https://www.uspto.gov/patents/basics/essentials) · [${en?'Patent term':'專利期間'}](https://www.uspto.gov/patents/laws/patent-term-calculator)\n\n`;
 
-  md += `### ${en ? '14 Global NVM Pioneer Vendors Patent Coverage Matrix (477 Grants)' : '全球 14 家非揮發性記憶體先鋒廠商專利全景矩陣 (477 件獲准專利)'}\n\n`;
-  md += `| ${en ? 'Vendor' : '廠商 (Vendor)'} | ${en ? 'Headquarters' : '總部／區域'} | ${en ? 'Core Technology Domain' : '核心技術領域'} | ${en ? 'Curated Grants' : '收錄件數'} | ${en ? 'Technology Families' : '涵蓋技術家族'} |\n`;
+  md += `### ${en ? 'NVM Company Publication Inventory' : 'NVM 廠商公報收錄矩陣'}\n\n`;
+  md += `| ${en ? 'Vendor' : '廠商 (Vendor)'} | ${en ? 'Headquarters' : '總部／區域'} | ${en ? 'Core Technology Domain' : '核心技術領域'} | ${en ? 'Publication Records' : '公報紀錄數'} | ${en ? 'Technology Groups' : '技術分組'} |\n`;
   md += `|---|---|---|:---:|---|\n`;
   for (const v of data.vendors) {
     const total = v.families.reduce((sum, f) => sum + f.patents.length, 0);
     const fams = v.families.map(f => `${f.name} (${f.patents.length})`).join('; ');
-    md += `| **${v.name}** (${v.shortName}) | ${v.headquarters} | ${v.businessModel || v.strategy} | **${total}** | ${fams} |\n`;
+    md += `| **${v.name}** (${v.shortName}) | ${plainMarkdown(knownOrUnknown(v.headquarters,en))} | ${plainMarkdown(knownOrUnknown(v.businessModel || v.strategy,en))} | **${total}** | ${fams} |\n`;
   }
   const allTotal = data.vendors.reduce((acc, v) => acc + v.families.reduce((s, f) => s + f.patents.length, 0), 0);
   const allFams = data.vendors.reduce((acc, v) => acc + v.families.length, 0);
-  md += `| **${en ? 'Total: 14 Pioneers' : '全庫總計：14 家先鋒'}** | ${en ? 'Global Multi-Jurisdiction' : '全球半導體重鎮'} | ${en ? 'Full-Spectrum OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF' : '全譜系 OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF'} | **${allTotal}** | ${allFams} ${en ? 'Families' : '個家族'} |\n\n`;
+  md += `| **${en ? 'All Companies / Lineages' : '全部廠商／沿革'}** | ${en ? 'Global Multi-Jurisdiction' : '全球半導體重鎮'} | ${en ? 'Full-Spectrum OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF' : '全譜系 OTP / MTP / Flash / MRAM / ReRAM / NRAM / PUF'} | **${allTotal}** | ${allFams} ${en ? 'Technology Groups' : '個技術分組'} |\n\n`;
 
   for (const v of data.vendors) {
     const vPatents = v.families.flatMap(f => f.patents);
+    if (metadataVendorOnly(v)) { md += metadataVendorMarkdown(v,en); continue; }
     const vActive = vPatents.filter(p => p.legalStatus === 'active').length;
     const vExpired = vPatents.filter(p => p.legalStatus === 'expired').length;
     const vUnverified=vPatents.filter(p=>p.legalStatus==='unverified').length;
@@ -523,6 +902,7 @@ export function vendorPatentMapsMarkdown(data, sourceMarkdown, language) {
     md += `- **${v.dossierReview?(en?'Inventors in Selected Publications':'所選公報發明人'):(en ? 'Leadership' : '核心研發/發明人')}**: ${v.founders}\n`;
     md += `- **${en ? 'Business Model' : '商業模式'}**: ${v.businessModel}\n`;
     md += `- **${en ? 'Recorded Portfolio Status' : '組合收錄狀態'}**: ${en ? `${vActive} Recorded active · ${vExpired} Recorded expired${vUnverified?' · '+vUnverified+' Needs verification':''}` : `資料標示有效 ${vActive} 筆 · 資料標示屆滿 ${vExpired} 筆${vUnverified?' · 待核對 '+vUnverified+' 筆':''}`}\n`;
+    md += `\n#### ${en ? 'Historical Company Statistics · Not Reverified' : '歷史公司統計・未重新核實'}\n\n${historicalStatsNote(en)}\n\n`;
     if(!v.patentStats.metricSources?.totalGrantedWorldwide) md += `- **${en ? 'Global Patents' : '全球核准專利'}**: ${v.patentStats.totalGrantedWorldwide}\n`;
     if(v.patentStats.grantedSource){
       const s=v.patentStats.grantedSource;
@@ -536,6 +916,7 @@ export function vendorPatentMapsMarkdown(data, sourceMarkdown, language) {
 
     for(const source of v.researchSources||[])md+=`${sourcedNoteMarkdown(source,en)}\n\n`;
     for (const f of v.families) {
+      if (metadataFamilyOnly(f)) { md += metadataFamilyMarkdown(f,en); continue; }
       md += `#### ${f.name} (${f.technologyType})\n\n`;
       md += `*${f.tagline}*\n\n`;
       md += `- **${en ? 'Cell Topology' : '單元拓撲'}**: ${f.cellTopology}\n`;
@@ -543,10 +924,12 @@ export function vendorPatentMapsMarkdown(data, sourceMarkdown, language) {
       md += `- **${en ? 'Process Node' : '製程節點'}**: ${f.processNode}\n\n${f.summary}\n\n`;
 
       for (const p of f.patents) {
+        if (metadataOnly(p)) { md += metadataMarkdown(p,en); continue; }
         md += `##### [${p.id}](${p.url}) · ${p.title}\n\n`;
-        if(p.correctedFrom)md+=`> ${correctionMarkdown(p,en)}\n\n`;
+        if (p.recordStatus) md += `${sourceStateLabel(p,en)}\n\n`;
+        if(p.correctedFrom||p.frontPageSource)md+=`> ${correctionMarkdown(p,en)}\n\n`;
         for(const source of p.researchSources||[])md+=`${sourcedNoteMarkdown(source,en)}\n\n`;
-        if(p.attributionReview)md+=`> ${sourcedNoteMarkdown(p.attributionReview,en)}\n\n`;
+        if(p.attributionReview)md+=`> ${sourcedNoteMarkdown(p.attributionReview,en,Boolean(p.historicalAttribution))}\n\n`;
         md += `- **${en ? 'Recorded Status' : '收錄狀態'}**: ${recordedStatus(p.legalStatus,en)} (${en ? 'Recorded term date:' : '收錄期滿日:'} ${p.expirationDate})\n`;
         md += `- **${en ? 'Category & Generation' : '分類與世代'}**: ${en ? p.patentCategoryEn : p.patentCategory} · ${en ? p.generationEn : p.generation}\n`;
         md += `- **${p.publicationType==='application'?(en?'Priority / Application Publication':'優先權日 / 申請公開日'):(en ? 'Priority / Grant' : '優先權日 / 核准日')}**: ${p.priorityDate} / ${p.publicationDate||p.grantDate}\n`;
@@ -581,9 +964,9 @@ export function vendorPatentMapsMarkdown(data, sourceMarkdown, language) {
     const v = data.vendors[i];
     const no = String(i + 1).padStart(2, '0');
     const fam = v.families.map(f => `${f.name.split(' ')[0]} (${f.technologyType})`).join('；');
-    const phy = v.families.map(f => `${f.name.split(' ')[0]}: ${f.physicalMechanism}`).join('；');
-    const pat = v.families.flatMap(f => f.patents).map(p => `[${p.id} (${recordedStatus(p.legalStatus,en)})](${p.url})${p.attributionReview?" — "+sourcedNoteMarkdown(p.attributionReview,en):""}${p.researchSources?"<br>"+p.title+"<br>"+p.researchSources.map(source=>sourcedNoteMarkdown(source,en)).join("<br>"):""}${p.correctedFrom?"<br>"+correctionMarkdown(p,en):""}`).join(', ');
-    const fnd = `${v.patentStats.foundryCoverage} (${v.patentStats.waferShipment})${v.patentStats.metricSources ? '<br>'+['foundryCoverage','waferShipment'].map(key=>metricSourceMarkdown(v.patentStats,key,en)).join('<br>') : ''}`;
+    const phy = v.families.map(f => `${f.name.split(' ')[0]}: ${knownOrUnknown(f.physicalMechanism,en)}`).join('；');
+    const pat = v.families.flatMap(f => f.patents).map(p => `[${p.id} (${recordedStatus(p.legalStatus,en)})](${p.url})${p.recordStatus ? ' — '+sourceStateLabel(p,en) : ''}${p.attributionReview?" — "+sourcedNoteMarkdown(p.attributionReview,en,Boolean(p.historicalAttribution)):""}${p.researchSources?"<br>"+p.title+"<br>"+p.researchSources.map(source=>sourcedNoteMarkdown(source,en)).join("<br>"):""}${p.correctedFrom||p.frontPageSource?"<br>"+correctionMarkdown(p,en):""}`).join(', ');
+    const fnd = metadataVendorOnly(v) ? (en ? 'Unknown / not reviewed' : '未知／未核對') : `${v.patentStats.foundryCoverage} (${v.patentStats.waferShipment})${v.patentStats.metricSources ? '<br>'+['foundryCoverage','waferShipment'].map(key=>metricSourceMarkdown(v.patentStats,key,en)).join('<br>') : ''}`;
     md += `| ${no}. ${v.shortName}${v.nameSource?"<br>"+v.name+"<br>"+sourcedNoteMarkdown(v.nameSource,en):""}${v.attributionNote?"<br>"+v.attributionNote:""}${v.personnelSource?"<br>"+sourcedNoteMarkdown(v.personnelSource,en):""} | ${fam} | ${phy} | ${pat} | ${fnd} |\n`;
   }
   md += '\n\n';

@@ -1,0 +1,3151 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch07",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch07-audit.json",
+  "selection": [
+    {
+      "publicationId": "US6489202B1",
+      "selectedBeforeClaimExtraction": true,
+      "selectedAtUtc": "2026-11-07T16:36:05.370487+00:00",
+      "reason": "Root-selected eMemory embedded channel write/erase flash fabrication/structure disclosure adds process and well-integration coverage to earlier cell reviews. Selection does not depend on claim length, presumed brand, current ownership, or performance."
+    },
+    {
+      "publicationId": "US6246634B1",
+      "selectionSource": "Parent delegation before source extraction",
+      "reason": "Integrated nonvolatile/volatile arrays and internal address/data transfer provide a circuit-architecture contrast to cell-level reviews. Selection was not based on short claim length.",
+      "recordedAtUtc": "2026-11-07T16:43:58.902821+00:00",
+      "recordCreatedAfterSourceInspection": true,
+      "limits": "The title mentions Flash/SRAM, but the claim wording controls this technical transcription; no brand or commercial implementation is presumed."
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US6489202B1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T16:43:51.896312+00:00",
+      "reviewLevel": "claim1-text-reviewed",
+      "source": {
+        "publicationId": "US6489202B1",
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\US6489202B1.pdf",
+        "bytes": 968061,
+        "sha256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd",
+        "originalSavedSource": {
+          "path": "C:\\Users\\Sam\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\index-batch11-ememory\\US6489202B1.pdf",
+          "bytes": 968061,
+          "sha256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd"
+        },
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\US6489202B1.pdf",
+        "url": "https://patentimages.storage.googleapis.com/ff/9a/3d/07564c2fae27bb/US6489202.pdf",
+        "publicationDate": "2002-12-03",
+        "pdfPageCount": 20,
+        "origin": "Exact bytes copied from archived batch11 Google-hosted original USPTO publication PDF; no new network.",
+        "sourceUnchangedAtReview": true,
+        "originalReviewPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\US6489202B1.pdf"
+      },
+      "selectionEvidence": {
+        "receipt": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\selection-rationale.json",
+          "bytes": 406,
+          "sha256": "2c5c993e125761b1e15d26df3cc8eb4accc257f4617d703e0fe1be143b9a7fdf"
+        },
+        "selectedBeforeClaimExtraction": true
+      },
+      "claim1": {
+        "publicationId": "US6489202B1",
+        "claimNumber": 1,
+        "claimType": "fabrication-method",
+        "text": "1. A fabricating method of an embedded channel write/erase flash memory on an N-substrate, the N-substrate comprising at least a flash memory cell array region, a first complementary metal oxide semiconductor (CMOS) region, and a second CMOS region, which are isolated from one another by isolation layers, the method comprising:\nforming a deep P-well in said N-substrate of each of said flash memory cell array region, said first CMOS region, and said second CMOS region;\nforming a N-well in each of said deep P-wells;\nforming a P-well in said N-substrate of each of said first CMOS region and said second CMOS region;\nforming a shallow P-type region on a portion of the surface of said N-well in said flash memory cell array region;\ngrowing a tunnel oxide layer on said N-substrate of said flash memory cell array region, said first CMOS region, and said second CMOS region, and depositing a first polysilicon layer on said tunnel oxide layer;\nremoving portions of said tunnel oxide layer and said first polysilicon layer, which are positioned in said first CMOS region and in said second CMOS region;\nforming an oxide-nitride-oxide (ONO) film on said first polysilicon layer, which is positioned in said flash memory cell array region;\ngrowing a thick oxide layer on said N-well and said P-well of said first CMOS region;\ngrowing a thin oxide layer on said N-well and said P-well of said second CMOS region;\ndepositing a second polysilicon layer on said ONO film, said thick oxide layer, and said thin oxide layer;\nremoving portions of said second polysilicon layer, said ONO film, said first polysilicon layer, and said tunnel oxide layer within said flash memory cell region, so as to form a rectangular stacked structure comprising said tunnel oxide layer, said first polysilicon layer, said ONO film, and said second polysilicon layer;\nperforming an oxidation process to form a smiling effect oxide layer between said rectangular stacked structure and the surface of said N-well in said flash memory cell array region;\nforming a deep P-type region in said N-well adjacent to one sidewall of said rectangular stacked structure;\nforming two N-type regions in said N-well adjacent to both sidewalls of said rectangular stacked structure;\nremoving portions of said second polysilicon layer and said thick oxide layer, which are positioned in said first CMOS region, to form a first stacked structure on each of said N-well and said P-well of said first CMOS region, each of said first stacked structures having said second polysilicon layer and said thick oxide layer;\nremoving portions of said second polysilicon layer and said thin oxide layer, which are positioned in said second CMOS region, to form a second stacked structure on each of said N-well and said P-well of said second CMOS region, each of said second stacked structures having said second polysilicon layer and said thin oxide layer;\nforming two first lightly doped N-type regions in said P-well adjacent to both sidewalls of said second stacked structure on said P-well of said second CMOS region;\nforming two first lightly doped P-type regions in said N-well adjacent to both sidewalls of said second stacked structure on said N-well of said second CMOS region;\nforming two second lightly doped N-type regions in said P-well adjacent to both sidewalls of slid first stacked structure on said P-well of said first CMOS region;\nforming two second lightly doped P-type regions in said N-well adjacent to both sidewalls of said first stacked structure on said N-well of said first CMOS region;\ndepositing a first insulating layer on said flash memory cell array region, said first CMOS region, and said second CMOS region;\netching the first insulating layer so as to form a pair of spacers on both sidewalls of each of said rectangular stacked structure, said first stacked structures, and said second stacked structures;\nforming two heavily doped N-type regions in said P-well adjacent to both sidewalls of each of said first stacked structure on the P-well of the first CMOS region and said second stacked structure on the P-well of the second CMOS region;\nforming two heavily doped P-type regions in said N-well adjacent to both sidewalls of each of said first stacked structure on said N-well of said first CMOS region and said second stacked structure on said N-well of said second CMOS region;\nforming a second insulating layer on said flash memory cell array region, said first CMOS region, and said second CMOS region;\nforming a plurality of contact holes beside one sidewall of said rectangular stacked structure and beside both sidewalls of each of said first stacked structures and said second stacked structures; and\ndepositing a first metal layer on said second insulating layer and in each of said contact holes, and locally etching said first metal layer to let each of said contact holes have a first metal interconnect.",
+        "sourceSegments": [
+          {
+            "page": 18,
+            "printedColumn": 4,
+            "description": "Preamble and first fourteen complete steps, plus beginning of first-CMOS stack-patterning step."
+          },
+          {
+            "page": 19,
+            "printedColumn": 5,
+            "description": "Continuation of first-CMOS stack step through final first-metal-interconnect step; ends immediately before Claim 2."
+          }
+        ],
+        "normalization": "Only line wrapping and line-end hyphenation normalized. Printed slid in step 19 and a N-well in step 2 are retained. Claim text was manually compared against rendered original PDF pages 18 and 19; OCR capitalization was not treated as authoritative.",
+        "pdfSHA256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd",
+        "transcriptFile": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\claim1-transcript.txt",
+          "bytes": 4905,
+          "sha256": "d56e0731c516629dc98ef72973af218c5d0b9f26b7f2579f1d6e97bc8d7ba1f8"
+        },
+        "limitationCountIncludingPreamble": 28,
+        "methodSteps": 27
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "visualReviewDepth": {
+        "fullPageImages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "statement": "All 20 supplied pages were visually inspected. Claim 1, its dependent-claim boundary, drawing inventory, Figures 1A–1Z and 2, and the process discussion were read. This is not a prosecution-history or complete legal review."
+      },
+      "textExtractionPages": [
+        {
+          "page": 1,
+          "extractedCharacters": 1917
+        },
+        {
+          "page": 2,
+          "extractedCharacters": 235
+        },
+        {
+          "page": 3,
+          "extractedCharacters": 223
+        },
+        {
+          "page": 4,
+          "extractedCharacters": 154
+        },
+        {
+          "page": 5,
+          "extractedCharacters": 305
+        },
+        {
+          "page": 6,
+          "extractedCharacters": 281
+        },
+        {
+          "page": 7,
+          "extractedCharacters": 62
+        },
+        {
+          "page": 8,
+          "extractedCharacters": 62
+        },
+        {
+          "page": 9,
+          "extractedCharacters": 117
+        },
+        {
+          "page": 10,
+          "extractedCharacters": 62
+        },
+        {
+          "page": 11,
+          "extractedCharacters": 263
+        },
+        {
+          "page": 12,
+          "extractedCharacters": 106
+        },
+        {
+          "page": 13,
+          "extractedCharacters": 73
+        },
+        {
+          "page": 14,
+          "extractedCharacters": 144
+        },
+        {
+          "page": 15,
+          "extractedCharacters": 119
+        },
+        {
+          "page": 16,
+          "extractedCharacters": 76
+        },
+        {
+          "page": 17,
+          "extractedCharacters": 6296
+        },
+        {
+          "page": 18,
+          "extractedCharacters": 6530
+        },
+        {
+          "page": 19,
+          "extractedCharacters": 6572
+        },
+        {
+          "page": 20,
+          "extractedCharacters": 4895
+        }
+      ],
+      "figureInventoryEvidence": {
+        "numberedFigures": [
+          1,
+          2
+        ],
+        "numberedFigure3Present": false,
+        "drawingSheetCount": 15,
+        "frontPageCountSource": {
+          "page": 1,
+          "observation": "20 Claims, 15 Drawing Sheets"
+        },
+        "briefDescriptionSource": {
+          "page": 17,
+          "printedColumn": 1,
+          "observation": "Brief description enumerates only FIG. 1 cross-sectional process flow and FIG. 2 circuit diagram."
+        },
+        "allDrawingPagesVisuallyInspected": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "panels": [
+          {
+            "figure": "1A",
+            "page": 2
+          },
+          {
+            "figure": "1B",
+            "page": 2
+          },
+          {
+            "figure": "1C",
+            "page": 3
+          },
+          {
+            "figure": "1D",
+            "page": 3
+          },
+          {
+            "figure": "1E",
+            "page": 4
+          },
+          {
+            "figure": "1F",
+            "page": 4
+          },
+          {
+            "figure": "1G",
+            "page": 5
+          },
+          {
+            "figure": "1H",
+            "page": 5
+          },
+          {
+            "figure": "1I",
+            "page": 6
+          },
+          {
+            "figure": "1J",
+            "page": 6
+          },
+          {
+            "figure": "1K",
+            "page": 7
+          },
+          {
+            "figure": "1L",
+            "page": 7
+          },
+          {
+            "figure": "1M",
+            "page": 8
+          },
+          {
+            "figure": "1N",
+            "page": 8
+          },
+          {
+            "figure": "1O",
+            "page": 9
+          },
+          {
+            "figure": "1P",
+            "page": 9
+          },
+          {
+            "figure": "1Q",
+            "page": 10
+          },
+          {
+            "figure": "1R",
+            "page": 10
+          },
+          {
+            "figure": "1S",
+            "page": 11
+          },
+          {
+            "figure": "1T",
+            "page": 11
+          },
+          {
+            "figure": "1U",
+            "page": 12
+          },
+          {
+            "figure": "1V",
+            "page": 12
+          },
+          {
+            "figure": "1W",
+            "page": 13
+          },
+          {
+            "figure": "1X",
+            "page": 13
+          },
+          {
+            "figure": "1Y",
+            "page": 14
+          },
+          {
+            "figure": "1Z",
+            "page": 15
+          },
+          {
+            "figure": "2",
+            "page": 16
+          }
+        ]
+      },
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 17,
+          "discussionColumn": 2,
+          "note": {
+            "zh": "圖 1A–1Z 跨 p2–15：1A/B 深 P 井／N 井、1C/D CMOS P 井／淺 P 型區、1E–1K 層形成與 smiling effect、1L–1R 植入與 CMOS 堆疊、1S–1W 間隔物／重摻雜／接觸孔／第一金屬；1X–1Z 另為多層互連和封裝。精確分圖頁碼及每步對照在 audit。圖 1J、1V、1X–1Z 含附屬項或實施例的額外步驟；圖 1S 僅畫出間隔物形成後結果，不單獨證明第一絕緣層沉積的中間狀態。",
+            "en": "Figures 1A–1Z span p2–15: 1A/B show deep P-wells/N-wells; 1C/D CMOS P-wells/shallow P-type region; 1E–1K layer formation and smiling effect; 1L–1R implants/CMOS stacks; 1S–1W spacers, heavy doping, contacts and first metal; 1X–1Z add later interconnects/encapsulation. Exact panel pages and per-step mappings are in the audit. Panels 1J, 1V and 1X–1Z include dependent-claim or embodiment additions. Figure 1S shows the post-spacer result, not a separate first-insulator deposition intermediate."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 16,
+          "discussionPage": 17,
+          "discussionColumn": 1,
+          "note": {
+            "zh": "圖 2 為 p17 欄 1 簡圖說所列的電路圖，標有 Main Bit line、SBL、WL0–WL7 與 SL。它提供快閃陣列連線情境，未顯示 Claim 1 的完整井區、薄厚氧化層、各植入步驟或互連製程，不能補足這些限制的圖示證據。原公報僅有編號圖 1、2；沒有圖 3。",
+            "en": "Figure 2 is the circuit diagram identified by the p17 column 1 drawing description, labelled Main Bit line, SBL, WL0–WL7 and SL. It supplies array-connection context, not the complete Claim 1 well arrangement, thick/thin oxides, individual implants or interconnect fabrication. It cannot supply drawing evidence for those limitations. The publication has numbered Figures 1 and 2 only; no Figure 3 exists."
+          }
+        }
+      ],
+      "figureInventory": {
+        "schemaVersion": "1.0",
+        "status": "all-drawing-sheets-visually-reviewed",
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/ff/9a/3d/07564c2fae27bb/US6489202.pdf",
+          "pdfSHA256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd",
+          "date": "2002-12-03",
+          "dateKind": "published",
+          "page": 1
+        },
+        "frontPageImageSHA256": "51631d57ef3fe05181d2830b0d9d2e80588dd71efbbfe4929122d10c6e7fb7ae",
+        "printedDrawingSheetCount": 15,
+        "figureNumbers": [
+          1,
+          2
+        ],
+        "absentStandardFigures": [
+          3
+        ],
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "page": 2,
+            "figureLabels": [
+              "1A",
+              "1B"
+            ],
+            "pageImageSHA256": "2e2cd8126b82a1b8fbc949c8c3a9bcaa358b0310ae7a73180aed0fba66bdee75",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 2,
+            "page": 3,
+            "figureLabels": [
+              "1C",
+              "1D"
+            ],
+            "pageImageSHA256": "d9a0afba105b32b7560c81794c770f6e01ac83bd2a4bc1ac05822a74ccc2c112",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 3,
+            "page": 4,
+            "figureLabels": [
+              "1E",
+              "1F"
+            ],
+            "pageImageSHA256": "c3eec4fd494beb34dedb35b305c4840a5cb24c40f544010b4f9130589752ef95",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 4,
+            "page": 5,
+            "figureLabels": [
+              "1G",
+              "1H"
+            ],
+            "pageImageSHA256": "b5daebe39c584ad65685e77ae7406bea555f580069bdb62429d7f7447fef519e",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 5,
+            "page": 6,
+            "figureLabels": [
+              "1I",
+              "1J"
+            ],
+            "pageImageSHA256": "ed836477b00fd31a8e3b074d27fddbf11a3bca1402c80824f5f3937fb840f459",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 6,
+            "page": 7,
+            "figureLabels": [
+              "1K",
+              "1L"
+            ],
+            "pageImageSHA256": "fe54efa9733e36caa667a19ea67980aa205d53bd5aad330ac6d520a2302b1954",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 7,
+            "page": 8,
+            "figureLabels": [
+              "1M",
+              "1N"
+            ],
+            "pageImageSHA256": "9f5df653b31b5b5aaed73bb828b514126f4fde75dd57c218742b9d6364d1b2f0",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 8,
+            "page": 9,
+            "figureLabels": [
+              "1O",
+              "1P"
+            ],
+            "pageImageSHA256": "f6fe2b07ec976f2b15c9c624c64914f4faeaf8dc8e6dbe4ea86edbc3cdbf12e5",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 9,
+            "page": 10,
+            "figureLabels": [
+              "1Q",
+              "1R"
+            ],
+            "pageImageSHA256": "e18e0346669927c4c1300bca404f3cbe8477826d17791c994b62d2a2d8a74790",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 10,
+            "page": 11,
+            "figureLabels": [
+              "1S",
+              "1T"
+            ],
+            "pageImageSHA256": "6d6785060a6c941dcdd6f5e444c768c0e234ab943d86e999214ab667c3fe87b3",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 11,
+            "page": 12,
+            "figureLabels": [
+              "1U",
+              "1V"
+            ],
+            "pageImageSHA256": "f30b297b402952054d32b0fd347833c1a2682dd6cde28df1bc3ddadf7a2d26a3",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 12,
+            "page": 13,
+            "figureLabels": [
+              "1W",
+              "1X"
+            ],
+            "pageImageSHA256": "d1e790f97ee4ce16ba41b1fccd1ca5835382c1275f9fc341a267731544942748",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 13,
+            "page": 14,
+            "figureLabels": [
+              "1Y"
+            ],
+            "pageImageSHA256": "6596e45d1ef7bbeff8b472cd045750d43e974e80d5f9edc96cdb4bcdb83cf6a1",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 14,
+            "page": 15,
+            "figureLabels": [
+              "1Z"
+            ],
+            "pageImageSHA256": "ed523f8d7c554825aba39cdcea593b2fd1da22088704ba9155a5be88229f741f",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 15,
+            "page": 16,
+            "figureLabels": [
+              "2"
+            ],
+            "pageImageSHA256": "b713e9c3903f55195c4b0b03640b992a6bc94de6ccf435b0536a217611394b34",
+            "visuallyReviewed": true
+          }
+        ],
+        "briefDescription": {
+          "page": 17,
+          "printedColumn": 1,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "text": "FIG. 1 is a cross-sectional view showing the process flow according to a preferred embodiment of the present invention; and\nFIG. 2 is a circuit diagram according to a preferred embodiment of the present invention.",
+          "pageImageSHA256": "20f913fa5b7479e3ee29883994e15569ec534730dc109264b03d6df538a6e706",
+          "visuallyReviewed": true
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6489202B1",
+        "note": {
+          "zh": "已視讀原件全部 15 張附圖頁：圖 1 含 1A–1Z 分圖，圖 2 為電路圖。首頁張數與簡圖說一致，沒有圖 3；不補造缺圖。完整圖目錄不代表所有圖中細節都是 Claim 1 必要條件。",
+          "en": "All 15 drawing sheets were visually inspected: Figure 1 contains panels 1A–1Z and Figure 2 is a circuit diagram. Front-page sheet count and brief description agree; there is no Figure 3 and none is invented. A complete drawing inventory does not make every depicted detail a Claim 1 requirement."
+        }
+      },
+      "limitations": [
+        {
+          "id": "P0",
+          "claimText": "1. A fabricating method of an embedded channel write/erase flash memory on an N-substrate, the N-substrate comprising at least a flash memory cell array region, a first complementary metal oxide semiconductor (CMOS) region, and a second CMOS region, which are isolated from one another by isolation layers, the method comprising:",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "前言：在 N 型基板上製作嵌入式通道寫入／抹除快閃記憶體；基板至少包含快閃陣列、第一 CMOS 與第二 CMOS 三區，彼此由隔離層隔開。",
+            "en": "Preamble: fabricate an embedded channel write/erase flash memory on an N-substrate having at least flash-array, first-CMOS and second-CMOS regions isolated from one another by isolation layers."
+          },
+          "figureSources": [
+            {
+              "figure": "1A",
+              "page": 2
+            },
+            {
+              "figure": "1B",
+              "page": 2
+            },
+            {
+              "figure": "1C",
+              "page": 3
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "partial-context",
+          "boundary": "Isolation layers are express in the claim preamble; the unlabeled isolation shapes in the cross-section do not establish their material, dimensions or fabrication process."
+        },
+        {
+          "id": "L1",
+          "claimText": "forming a deep P-well in said N-substrate of each of said flash memory cell array region, said first CMOS region, and said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在快閃陣列、第一 CMOS 與第二 CMOS 各區的 N 型基板形成深 P 井。",
+            "en": "Form a deep P-well in the N-substrate of each of the three regions."
+          },
+          "figureSources": [
+            {
+              "figure": "1A",
+              "page": 2
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L2",
+          "claimText": "forming a N-well in each of said deep P-wells;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在各深 P 井中形成 N 井。",
+            "en": "Form an N-well in each deep P-well."
+          },
+          "figureSources": [
+            {
+              "figure": "1B",
+              "page": 2
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L3",
+          "claimText": "forming a P-well in said N-substrate of each of said first CMOS region and said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在第一、第二 CMOS 各區的 N 型基板形成 P 井。",
+            "en": "Form a P-well in the N-substrate of each of the first and second CMOS regions."
+          },
+          "figureSources": [
+            {
+              "figure": "1C",
+              "page": 3
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L4",
+          "claimText": "forming a shallow P-type region on a portion of the surface of said N-well in said flash memory cell array region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在快閃陣列區的 N 井部分表面形成淺 P 型區。",
+            "en": "Form a shallow P-type region on part of the flash-array N-well surface."
+          },
+          "figureSources": [
+            {
+              "figure": "1D",
+              "page": 3
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L5",
+          "claimText": "growing a tunnel oxide layer on said N-substrate of said flash memory cell array region, said first CMOS region, and said second CMOS region, and depositing a first polysilicon layer on said tunnel oxide layer;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在三區的 N 型基板生長穿隧氧化層，並在該層沉積第一多晶矽層。",
+            "en": "Grow tunnel oxide on the N-substrate of all three regions and deposit first polysilicon on that oxide."
+          },
+          "figureSources": [
+            {
+              "figure": "1E",
+              "page": 4
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L6",
+          "claimText": "removing portions of said tunnel oxide layer and said first polysilicon layer, which are positioned in said first CMOS region and in said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "移除位於第一、第二 CMOS 區的部分穿隧氧化層與第一多晶矽層。",
+            "en": "Remove portions of tunnel oxide and first polysilicon positioned in the two CMOS regions."
+          },
+          "figureSources": [
+            {
+              "figure": "1F",
+              "page": 4
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L7",
+          "claimText": "forming an oxide-nitride-oxide (ONO) film on said first polysilicon layer, which is positioned in said flash memory cell array region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在快閃陣列區的第一多晶矽層上形成氧化物－氮化物－氧化物（ONO）膜。",
+            "en": "Form an oxide-nitride-oxide (ONO) film on first polysilicon in the flash-array region."
+          },
+          "figureSources": [
+            {
+              "figure": "1G",
+              "page": 5
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L8",
+          "claimText": "growing a thick oxide layer on said N-well and said P-well of said first CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在第一 CMOS 區的 N 井與 P 井上生長厚氧化層。",
+            "en": "Grow thick oxide on both the N-well and P-well of the first CMOS region."
+          },
+          "figureSources": [
+            {
+              "figure": "1H",
+              "page": 5
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L9",
+          "claimText": "growing a thin oxide layer on said N-well and said P-well of said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在第二 CMOS 區的 N 井與 P 井上生長薄氧化層。",
+            "en": "Grow thin oxide on both the N-well and P-well of the second CMOS region."
+          },
+          "figureSources": [
+            {
+              "figure": "1I",
+              "page": 6
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L10",
+          "claimText": "depositing a second polysilicon layer on said ONO film, said thick oxide layer, and said thin oxide layer;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在 ONO 膜、厚氧化層與薄氧化層上沉積第二多晶矽層。",
+            "en": "Deposit second polysilicon on the ONO film, thick oxide and thin oxide."
+          },
+          "figureSources": [
+            {
+              "figure": "1J",
+              "page": 6
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L11",
+          "claimText": "removing portions of said second polysilicon layer, said ONO film, said first polysilicon layer, and said tunnel oxide layer within said flash memory cell region, so as to form a rectangular stacked structure comprising said tunnel oxide layer, said first polysilicon layer, said ONO film, and said second polysilicon layer;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "移除快閃記憶單元區內部分第二多晶矽、ONO、第一多晶矽及穿隧氧化層，形成包含這四層的矩形堆疊結構。",
+            "en": "Remove portions of second polysilicon, ONO, first polysilicon and tunnel oxide in the flash-memory-cell region to form a rectangular stack comprising those four layers."
+          },
+          "figureSources": [
+            {
+              "figure": "1K",
+              "page": 7
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L12",
+          "claimText": "performing an oxidation process to form a smiling effect oxide layer between said rectangular stacked structure and the surface of said N-well in said flash memory cell array region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "執行氧化製程，在矩形堆疊與快閃陣列區 N 井表面之間形成原文所稱 smiling effect oxide layer；此為 Claim 1 明文步驟。",
+            "en": "Perform oxidation to form the expressly recited smiling effect oxide layer between the rectangular stack and the flash-array N-well surface."
+          },
+          "figureSources": [
+            {
+              "figure": "1K",
+              "page": 7
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L13",
+          "claimText": "forming a deep P-type region in said N-well adjacent to one sidewall of said rectangular stacked structure;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在 N 井中、鄰接矩形堆疊一側壁處形成深 P 型區。",
+            "en": "Form a deep P-type region in the N-well adjacent to one sidewall of the rectangular stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1L",
+              "page": 7
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L14",
+          "claimText": "forming two N-type regions in said N-well adjacent to both sidewalls of said rectangular stacked structure;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            }
+          ],
+          "summary": {
+            "zh": "在 N 井中、鄰接矩形堆疊兩側壁處形成兩個 N 型區。",
+            "en": "Form two N-type regions in the N-well adjacent to both sidewalls of the rectangular stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1M",
+              "page": 8
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L15",
+          "claimText": "removing portions of said second polysilicon layer and said thick oxide layer, which are positioned in said first CMOS region, to form a first stacked structure on each of said N-well and said P-well of said first CMOS region, each of said first stacked structures having said second polysilicon layer and said thick oxide layer;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 18,
+              "printedColumn": 4
+            },
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "移除第一 CMOS 區部分第二多晶矽及厚氧化層，在其 N 井、P 井上各形成第一堆疊，每個包含第二多晶矽與厚氧化層。",
+            "en": "Pattern second polysilicon and thick oxide in the first CMOS region into a first stack on each N-well and P-well, each containing those two layers."
+          },
+          "figureSources": [
+            {
+              "figure": "1N",
+              "page": 8
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L16",
+          "claimText": "removing portions of said second polysilicon layer and said thin oxide layer, which are positioned in said second CMOS region, to form a second stacked structure on each of said N-well and said P-well of said second CMOS region, each of said second stacked structures having said second polysilicon layer and said thin oxide layer;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "移除第二 CMOS 區部分第二多晶矽及薄氧化層，在其 N 井、P 井上各形成第二堆疊，每個包含第二多晶矽與薄氧化層。",
+            "en": "Pattern second polysilicon and thin oxide in the second CMOS region into a second stack on each N-well and P-well, each containing those two layers."
+          },
+          "figureSources": [
+            {
+              "figure": "1N",
+              "page": 8
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L17",
+          "claimText": "forming two first lightly doped N-type regions in said P-well adjacent to both sidewalls of said second stacked structure on said P-well of said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在第二 CMOS 區 P 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 N 型區。",
+            "en": "Form two first lightly doped N-type regions in the second-CMOS P-well next to both sidewalls of its second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1O",
+              "page": 9
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L18",
+          "claimText": "forming two first lightly doped P-type regions in said N-well adjacent to both sidewalls of said second stacked structure on said N-well of said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在第二 CMOS 區 N 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 P 型區。",
+            "en": "Form two first lightly doped P-type regions in the second-CMOS N-well next to both sidewalls of its second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1P",
+              "page": 9
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L19",
+          "claimText": "forming two second lightly doped N-type regions in said P-well adjacent to both sidewalls of slid first stacked structure on said P-well of said first CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在第一 CMOS 區 P 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 N 型區；原文印為 slid first stacked，逐字稿保留 slid，不擅改文字。",
+            "en": "Form two second lightly doped N-type regions in the first-CMOS P-well next to both sidewalls of its first stack. The printed wording slid first stacked is retained in the transcript without silently correcting slid."
+          },
+          "figureSources": [
+            {
+              "figure": "1Q",
+              "page": 10
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Printed slid is retained in the full transcript; no replacement by said and no legal correction is made."
+        },
+        {
+          "id": "L20",
+          "claimText": "forming two second lightly doped P-type regions in said N-well adjacent to both sidewalls of said first stacked structure on said N-well of said first CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在第一 CMOS 區 N 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 P 型區。",
+            "en": "Form two second lightly doped P-type regions in the first-CMOS N-well next to both sidewalls of its first stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1R",
+              "page": 10
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 17,
+              "printedColumn": 2
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L21",
+          "claimText": "depositing a first insulating layer on said flash memory cell array region, said first CMOS region, and said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在快閃陣列、第一 CMOS 與第二 CMOS 三區沉積第一絕緣層。",
+            "en": "Deposit a first insulating layer on all three regions."
+          },
+          "figureSources": [
+            {
+              "figure": "1S",
+              "page": 11
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "partial-context",
+          "boundary": "Step S text expressly describes deposition; Figure 1S shows the later spacer result and does not separately draw the unetched insulating-layer intermediate."
+        },
+        {
+          "id": "L22",
+          "claimText": "etching the first insulating layer so as to form a pair of spacers on both sidewalls of each of said rectangular stacked structure, said first stacked structures, and said second stacked structures;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "蝕刻第一絕緣層，在矩形堆疊、各第一堆疊及各第二堆疊的兩側壁形成一對側牆間隔物。",
+            "en": "Etch that first insulating layer to form paired sidewall spacers on the rectangular stack and each first and second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1S",
+              "page": 11
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L23",
+          "claimText": "forming two heavily doped N-type regions in said P-well adjacent to both sidewalls of each of said first stacked structure on the P-well of the first CMOS region and said second stacked structure on the P-well of the second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在 P 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 N 型區。",
+            "en": "Form two heavily doped N-type regions in the P-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1S",
+              "page": 11
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L24",
+          "claimText": "forming two heavily doped P-type regions in said N-well adjacent to both sidewalls of each of said first stacked structure on said N-well of said first CMOS region and said second stacked structure on said N-well of said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在 N 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 P 型區。",
+            "en": "Form two heavily doped P-type regions in the N-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1T",
+              "page": 11
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L25",
+          "claimText": "forming a second insulating layer on said flash memory cell array region, said first CMOS region, and said second CMOS region;",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在快閃陣列、第一 CMOS 與第二 CMOS 三區形成第二絕緣層。",
+            "en": "Form a second insulating layer on all three regions."
+          },
+          "figureSources": [
+            {
+              "figure": "1U",
+              "page": 12
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L26",
+          "claimText": "forming a plurality of contact holes beside one sidewall of said rectangular stacked structure and beside both sidewalls of each of said first stacked structures and said second stacked structures; and",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在矩形堆疊的一側壁旁，以及各第一、第二堆疊的兩側壁旁形成多個接觸孔。",
+            "en": "Form multiple contact holes beside one sidewall of the rectangular stack and both sidewalls of each first and second stack."
+          },
+          "figureSources": [
+            {
+              "figure": "1V",
+              "page": 12
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        },
+        {
+          "id": "L27",
+          "claimText": "depositing a first metal layer on said second insulating layer and in each of said contact holes, and locally etching said first metal layer to let each of said contact holes have a first metal interconnect.",
+          "claimSourceSegments": [
+            {
+              "pdfPage": 19,
+              "printedColumn": 5
+            }
+          ],
+          "summary": {
+            "zh": "在第二絕緣層與各接觸孔內沉積第一金屬層，再局部蝕刻，使各接觸孔具有第一金屬互連。",
+            "en": "Deposit first metal on the second insulating layer and into each contact hole, then locally etch it so every hole has a first metal interconnect."
+          },
+          "figureSources": [
+            {
+              "figure": "1W",
+              "page": 13
+            }
+          ],
+          "specificationSources": [
+            {
+              "page": 18,
+              "printedColumn": 3
+            }
+          ],
+          "drawingSupport": "positive-disclosure-correspondence",
+          "boundary": "Panel correspondence illustrates the disclosed process. Claim wording controls the technical transcription; depicted optional silicide, later interconnect levels and operation voltages are not added to Claim 1."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是在 N 型基板上共同製作嵌入式通道寫入／抹除快閃記憶體與兩類 CMOS 區的製造方法項，含前言及 27 個步驟。它明列深 P 井／N 井與 CMOS P 井、淺 P 型通道區、穿隧氧化層／第一多晶矽／ONO／第二多晶矽堆疊、厚薄 CMOS 氧化層、smiling effect oxide、不同摻雜區、側牆間隔物、接觸孔及第一金屬互連。這是具體製程的技術文字核對，不是僅憑題名推定的記憶單元結構，也不作法律權利範圍判定。",
+          "limitations": [
+            "前言：在 N 型基板上製作嵌入式通道寫入／抹除快閃記憶體；基板至少包含快閃陣列、第一 CMOS 與第二 CMOS 三區，彼此由隔離層隔開。",
+            "在快閃陣列、第一 CMOS 與第二 CMOS 各區的 N 型基板形成深 P 井。",
+            "在各深 P 井中形成 N 井。",
+            "在第一、第二 CMOS 各區的 N 型基板形成 P 井。",
+            "在快閃陣列區的 N 井部分表面形成淺 P 型區。",
+            "在三區的 N 型基板生長穿隧氧化層，並在該層沉積第一多晶矽層。",
+            "移除位於第一、第二 CMOS 區的部分穿隧氧化層與第一多晶矽層。",
+            "在快閃陣列區的第一多晶矽層上形成氧化物－氮化物－氧化物（ONO）膜。",
+            "在第一 CMOS 區的 N 井與 P 井上生長厚氧化層。",
+            "在第二 CMOS 區的 N 井與 P 井上生長薄氧化層。",
+            "在 ONO 膜、厚氧化層與薄氧化層上沉積第二多晶矽層。",
+            "移除快閃記憶單元區內部分第二多晶矽、ONO、第一多晶矽及穿隧氧化層，形成包含這四層的矩形堆疊結構。",
+            "執行氧化製程，在矩形堆疊與快閃陣列區 N 井表面之間形成原文所稱 smiling effect oxide layer；此為 Claim 1 明文步驟。",
+            "在 N 井中、鄰接矩形堆疊一側壁處形成深 P 型區。",
+            "在 N 井中、鄰接矩形堆疊兩側壁處形成兩個 N 型區。",
+            "移除第一 CMOS 區部分第二多晶矽及厚氧化層，在其 N 井、P 井上各形成第一堆疊，每個包含第二多晶矽與厚氧化層。",
+            "移除第二 CMOS 區部分第二多晶矽及薄氧化層，在其 N 井、P 井上各形成第二堆疊，每個包含第二多晶矽與薄氧化層。",
+            "在第二 CMOS 區 P 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 N 型區。",
+            "在第二 CMOS 區 N 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 P 型區。",
+            "在第一 CMOS 區 P 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 N 型區；原文印為 slid first stacked，逐字稿保留 slid，不擅改文字。",
+            "在第一 CMOS 區 N 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 P 型區。",
+            "在快閃陣列、第一 CMOS 與第二 CMOS 三區沉積第一絕緣層。",
+            "蝕刻第一絕緣層，在矩形堆疊、各第一堆疊及各第二堆疊的兩側壁形成一對側牆間隔物。",
+            "在 P 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 N 型區。",
+            "在 N 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 P 型區。",
+            "在快閃陣列、第一 CMOS 與第二 CMOS 三區形成第二絕緣層。",
+            "在矩形堆疊的一側壁旁，以及各第一、第二堆疊的兩側壁旁形成多個接觸孔。",
+            "在第二絕緣層與各接觸孔內沉積第一金屬層，再局部蝕刻，使各接觸孔具有第一金屬互連。"
+          ],
+          "dependentClaimBoundary": "Claims 2–6 是 Claim 1 支系：Claim 2 增加後續介電層、接觸通孔、第二金屬、多層重複與封裝；Claim 3 增加 CMOS 區 ONO 移除；Claim 4 增加第二多晶矽上的鎢矽化物；Claim 5 增加接觸孔下方矽化物；Claim 6 依 Claim 5 增加重摻雜區加深以避免接面被穿透。這些附加步驟不回填 Claim 1。Claim 7 是另一獨立方法項，Claims 8–20 屬其支系；例如 Claim 10 的 smiling effect 條件在該支系是附加內容，但 Claim 1 已自行明列，不能刪除。",
+          "specificationBoundary": "圖 1A–1W 及 p17 欄 2、p18 欄 3 的 Steps A–W 支持製程對照；圖 1X–1Z 為後續多層互連／封裝，對應 Claim 2 的附加內容。圖 1J 的鎢矽化物與圖 1V 的矽化物／接面處理不能全部併入 Claim 1。圖 2 是字線、位元線及源線的陣列示意，不能證明每一製程限制或首／次 CMOS 的井區配置。p18 欄 3 Table 1 的電壓是操作揭露，未成為 Claim 1 的定量限制；未由穿隧氧化層名稱自行推定 FN 或 CHE 機制。p18 欄 4 的 P/N 型可互換敘述亦不刪除 Claim 1 原文的 N 型基板與特定摻雜極性。 原公報只有圖 1（1A–1Z 分圖）及圖 2，完整視讀清單另附；沒有圖 3，故不創造第三張圖。",
+          "unknowns": "現行所有權、法律狀態、有效性、各請求項優先權、完整全球同族、審查歷程、產品映射與自由實施均未核定；面積、成本、速度、寫入效率、耐久度與保存時間未獨立量測。完整 20 頁所存 PDF 視讀未見附加更正證書；未查另行發布的更正或後續程序。slid 等原文異常與其法律解釋保持未決。"
+        },
+        "en": {
+          "summary": "Claim 1 is a fabrication-method claim for an embedded channel write/erase flash memory and two CMOS regions on an N-substrate, comprising a preamble and 27 steps. It expressly specifies deep P-wells/N-wells and CMOS P-wells, a shallow P-type region, tunnel-oxide/first-polysilicon/ONO/second-polysilicon stacking, thick and thin CMOS oxides, smiling-effect oxide, differentiated doped regions, spacers, contact holes and first-metal interconnects. This is a technical textual review of the recited process, not a title-derived cell description or legal claim construction.",
+          "limitations": [
+            "Preamble: fabricate an embedded channel write/erase flash memory on an N-substrate having at least flash-array, first-CMOS and second-CMOS regions isolated from one another by isolation layers.",
+            "Form a deep P-well in the N-substrate of each of the three regions.",
+            "Form an N-well in each deep P-well.",
+            "Form a P-well in the N-substrate of each of the first and second CMOS regions.",
+            "Form a shallow P-type region on part of the flash-array N-well surface.",
+            "Grow tunnel oxide on the N-substrate of all three regions and deposit first polysilicon on that oxide.",
+            "Remove portions of tunnel oxide and first polysilicon positioned in the two CMOS regions.",
+            "Form an oxide-nitride-oxide (ONO) film on first polysilicon in the flash-array region.",
+            "Grow thick oxide on both the N-well and P-well of the first CMOS region.",
+            "Grow thin oxide on both the N-well and P-well of the second CMOS region.",
+            "Deposit second polysilicon on the ONO film, thick oxide and thin oxide.",
+            "Remove portions of second polysilicon, ONO, first polysilicon and tunnel oxide in the flash-memory-cell region to form a rectangular stack comprising those four layers.",
+            "Perform oxidation to form the expressly recited smiling effect oxide layer between the rectangular stack and the flash-array N-well surface.",
+            "Form a deep P-type region in the N-well adjacent to one sidewall of the rectangular stack.",
+            "Form two N-type regions in the N-well adjacent to both sidewalls of the rectangular stack.",
+            "Pattern second polysilicon and thick oxide in the first CMOS region into a first stack on each N-well and P-well, each containing those two layers.",
+            "Pattern second polysilicon and thin oxide in the second CMOS region into a second stack on each N-well and P-well, each containing those two layers.",
+            "Form two first lightly doped N-type regions in the second-CMOS P-well next to both sidewalls of its second stack.",
+            "Form two first lightly doped P-type regions in the second-CMOS N-well next to both sidewalls of its second stack.",
+            "Form two second lightly doped N-type regions in the first-CMOS P-well next to both sidewalls of its first stack. The printed wording slid first stacked is retained in the transcript without silently correcting slid.",
+            "Form two second lightly doped P-type regions in the first-CMOS N-well next to both sidewalls of its first stack.",
+            "Deposit a first insulating layer on all three regions.",
+            "Etch that first insulating layer to form paired sidewall spacers on the rectangular stack and each first and second stack.",
+            "Form two heavily doped N-type regions in the P-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack.",
+            "Form two heavily doped P-type regions in the N-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack.",
+            "Form a second insulating layer on all three regions.",
+            "Form multiple contact holes beside one sidewall of the rectangular stack and both sidewalls of each first and second stack.",
+            "Deposit first metal on the second insulating layer and into each contact hole, then locally etch it so every hole has a first metal interconnect."
+          ],
+          "dependentClaimBoundary": "Claims 2–6 belong to the Claim 1 branch: Claim 2 adds dielectric/via/second-metal levels, repeated levels and encapsulation; Claim 3 adds CMOS-region ONO removal; Claim 4 adds tungsten silicide on second polysilicon; Claim 5 adds silicide under contact holes; Claim 6 depends on Claim 5 and adds deepening heavily doped regions to avoid junction penetration. Those additions are not imported into Claim 1. Claim 7 is a separate independent method and Claims 8–20 belong to that branch. Although Claim 10 adds smiling-effect oxide in that branch, Claim 1 already expressly requires it and that step cannot be omitted.",
+          "specificationBoundary": "Figures 1A–1W and Steps A–W in p17 column 2/p18 column 3 support the process correspondence. Figures 1X–1Z concern later interconnect levels/encapsulation and align Claim 2 additions. Figure 1J tungsten silicide and Figure 1V silicide/junction processing are not wholly imported into Claim 1. Figure 2 is a word-line/bit-line/source-line array schematic; it does not establish every process limitation or the first/second CMOS well allocation. Table 1 in p18 column 3 discloses operating voltages, not Claim 1 numerical limits; FN or CHE mechanisms are not inferred merely from the tunnel-oxide name. The P/N interchange disclosure in p18 column 4 does not erase the claim-specific N-substrate and doping polarities. The publication has only Figure 1 (panels 1A–1Z) and Figure 2, with a complete visual inventory; no Figure 3 is invented.",
+          "unknowns": "Current ownership, legal status, validity, per-claim priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. Area, cost, speed, programming efficiency, endurance and retention were not independently measured. Visual inspection of all 20 pages of this saved PDF found no appended correction certificate; separately published corrections or subsequent proceedings were not searched. Printed anomalies such as slid and their legal interpretation remain unresolved."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6489202B1",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 20,
+        "source": {
+          "title": "US6489202B1 · Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/ff/9a/3d/07564c2fae27bb/US6489202.pdf",
+          "date": "2002-12-03",
+          "dateKind": "published",
+          "page": 18,
+          "printedColumn": 4,
+          "pdfSHA256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6489202B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "available-figures-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是在 N 型基板上共同製作嵌入式通道寫入／抹除快閃記憶體與兩類 CMOS 區的製造方法項，含前言及 27 個步驟。它明列深 P 井／N 井與 CMOS P 井、淺 P 型通道區、穿隧氧化層／第一多晶矽／ONO／第二多晶矽堆疊、厚薄 CMOS 氧化層、smiling effect oxide、不同摻雜區、側牆間隔物、接觸孔及第一金屬互連。這是具體製程的技術文字核對，不是僅憑題名推定的記憶單元結構，也不作法律權利範圍判定。",
+            "limitations": [
+              "前言：在 N 型基板上製作嵌入式通道寫入／抹除快閃記憶體；基板至少包含快閃陣列、第一 CMOS 與第二 CMOS 三區，彼此由隔離層隔開。",
+              "在快閃陣列、第一 CMOS 與第二 CMOS 各區的 N 型基板形成深 P 井。",
+              "在各深 P 井中形成 N 井。",
+              "在第一、第二 CMOS 各區的 N 型基板形成 P 井。",
+              "在快閃陣列區的 N 井部分表面形成淺 P 型區。",
+              "在三區的 N 型基板生長穿隧氧化層，並在該層沉積第一多晶矽層。",
+              "移除位於第一、第二 CMOS 區的部分穿隧氧化層與第一多晶矽層。",
+              "在快閃陣列區的第一多晶矽層上形成氧化物－氮化物－氧化物（ONO）膜。",
+              "在第一 CMOS 區的 N 井與 P 井上生長厚氧化層。",
+              "在第二 CMOS 區的 N 井與 P 井上生長薄氧化層。",
+              "在 ONO 膜、厚氧化層與薄氧化層上沉積第二多晶矽層。",
+              "移除快閃記憶單元區內部分第二多晶矽、ONO、第一多晶矽及穿隧氧化層，形成包含這四層的矩形堆疊結構。",
+              "執行氧化製程，在矩形堆疊與快閃陣列區 N 井表面之間形成原文所稱 smiling effect oxide layer；此為 Claim 1 明文步驟。",
+              "在 N 井中、鄰接矩形堆疊一側壁處形成深 P 型區。",
+              "在 N 井中、鄰接矩形堆疊兩側壁處形成兩個 N 型區。",
+              "移除第一 CMOS 區部分第二多晶矽及厚氧化層，在其 N 井、P 井上各形成第一堆疊，每個包含第二多晶矽與厚氧化層。",
+              "移除第二 CMOS 區部分第二多晶矽及薄氧化層，在其 N 井、P 井上各形成第二堆疊，每個包含第二多晶矽與薄氧化層。",
+              "在第二 CMOS 區 P 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 N 型區。",
+              "在第二 CMOS 區 N 井、鄰接該井第二堆疊的兩側壁處形成兩個第一輕摻雜 P 型區。",
+              "在第一 CMOS 區 P 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 N 型區；原文印為 slid first stacked，逐字稿保留 slid，不擅改文字。",
+              "在第一 CMOS 區 N 井、鄰接該井第一堆疊的兩側壁處形成兩個第二輕摻雜 P 型區。",
+              "在快閃陣列、第一 CMOS 與第二 CMOS 三區沉積第一絕緣層。",
+              "蝕刻第一絕緣層，在矩形堆疊、各第一堆疊及各第二堆疊的兩側壁形成一對側牆間隔物。",
+              "在 P 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 N 型區。",
+              "在 N 井中、鄰接第一 CMOS 區第一堆疊及第二 CMOS 區第二堆疊的兩側壁處形成兩個重摻雜 P 型區。",
+              "在快閃陣列、第一 CMOS 與第二 CMOS 三區形成第二絕緣層。",
+              "在矩形堆疊的一側壁旁，以及各第一、第二堆疊的兩側壁旁形成多個接觸孔。",
+              "在第二絕緣層與各接觸孔內沉積第一金屬層，再局部蝕刻，使各接觸孔具有第一金屬互連。"
+            ],
+            "dependentClaimBoundary": "Claims 2–6 是 Claim 1 支系：Claim 2 增加後續介電層、接觸通孔、第二金屬、多層重複與封裝；Claim 3 增加 CMOS 區 ONO 移除；Claim 4 增加第二多晶矽上的鎢矽化物；Claim 5 增加接觸孔下方矽化物；Claim 6 依 Claim 5 增加重摻雜區加深以避免接面被穿透。這些附加步驟不回填 Claim 1。Claim 7 是另一獨立方法項，Claims 8–20 屬其支系；例如 Claim 10 的 smiling effect 條件在該支系是附加內容，但 Claim 1 已自行明列，不能刪除。",
+            "specificationBoundary": "圖 1A–1W 及 p17 欄 2、p18 欄 3 的 Steps A–W 支持製程對照；圖 1X–1Z 為後續多層互連／封裝，對應 Claim 2 的附加內容。圖 1J 的鎢矽化物與圖 1V 的矽化物／接面處理不能全部併入 Claim 1。圖 2 是字線、位元線及源線的陣列示意，不能證明每一製程限制或首／次 CMOS 的井區配置。p18 欄 3 Table 1 的電壓是操作揭露，未成為 Claim 1 的定量限制；未由穿隧氧化層名稱自行推定 FN 或 CHE 機制。p18 欄 4 的 P/N 型可互換敘述亦不刪除 Claim 1 原文的 N 型基板與特定摻雜極性。 原公報只有圖 1（1A–1Z 分圖）及圖 2，完整視讀清單另附；沒有圖 3，故不創造第三張圖。",
+            "unknowns": "現行所有權、法律狀態、有效性、各請求項優先權、完整全球同族、審查歷程、產品映射與自由實施均未核定；面積、成本、速度、寫入效率、耐久度與保存時間未獨立量測。完整 20 頁所存 PDF 視讀未見附加更正證書；未查另行發布的更正或後續程序。slid 等原文異常與其法律解釋保持未決。"
+          },
+          "en": {
+            "summary": "Claim 1 is a fabrication-method claim for an embedded channel write/erase flash memory and two CMOS regions on an N-substrate, comprising a preamble and 27 steps. It expressly specifies deep P-wells/N-wells and CMOS P-wells, a shallow P-type region, tunnel-oxide/first-polysilicon/ONO/second-polysilicon stacking, thick and thin CMOS oxides, smiling-effect oxide, differentiated doped regions, spacers, contact holes and first-metal interconnects. This is a technical textual review of the recited process, not a title-derived cell description or legal claim construction.",
+            "limitations": [
+              "Preamble: fabricate an embedded channel write/erase flash memory on an N-substrate having at least flash-array, first-CMOS and second-CMOS regions isolated from one another by isolation layers.",
+              "Form a deep P-well in the N-substrate of each of the three regions.",
+              "Form an N-well in each deep P-well.",
+              "Form a P-well in the N-substrate of each of the first and second CMOS regions.",
+              "Form a shallow P-type region on part of the flash-array N-well surface.",
+              "Grow tunnel oxide on the N-substrate of all three regions and deposit first polysilicon on that oxide.",
+              "Remove portions of tunnel oxide and first polysilicon positioned in the two CMOS regions.",
+              "Form an oxide-nitride-oxide (ONO) film on first polysilicon in the flash-array region.",
+              "Grow thick oxide on both the N-well and P-well of the first CMOS region.",
+              "Grow thin oxide on both the N-well and P-well of the second CMOS region.",
+              "Deposit second polysilicon on the ONO film, thick oxide and thin oxide.",
+              "Remove portions of second polysilicon, ONO, first polysilicon and tunnel oxide in the flash-memory-cell region to form a rectangular stack comprising those four layers.",
+              "Perform oxidation to form the expressly recited smiling effect oxide layer between the rectangular stack and the flash-array N-well surface.",
+              "Form a deep P-type region in the N-well adjacent to one sidewall of the rectangular stack.",
+              "Form two N-type regions in the N-well adjacent to both sidewalls of the rectangular stack.",
+              "Pattern second polysilicon and thick oxide in the first CMOS region into a first stack on each N-well and P-well, each containing those two layers.",
+              "Pattern second polysilicon and thin oxide in the second CMOS region into a second stack on each N-well and P-well, each containing those two layers.",
+              "Form two first lightly doped N-type regions in the second-CMOS P-well next to both sidewalls of its second stack.",
+              "Form two first lightly doped P-type regions in the second-CMOS N-well next to both sidewalls of its second stack.",
+              "Form two second lightly doped N-type regions in the first-CMOS P-well next to both sidewalls of its first stack. The printed wording slid first stacked is retained in the transcript without silently correcting slid.",
+              "Form two second lightly doped P-type regions in the first-CMOS N-well next to both sidewalls of its first stack.",
+              "Deposit a first insulating layer on all three regions.",
+              "Etch that first insulating layer to form paired sidewall spacers on the rectangular stack and each first and second stack.",
+              "Form two heavily doped N-type regions in the P-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack.",
+              "Form two heavily doped P-type regions in the N-wells beside both sidewalls of the first-CMOS first stack and second-CMOS second stack.",
+              "Form a second insulating layer on all three regions.",
+              "Form multiple contact holes beside one sidewall of the rectangular stack and both sidewalls of each first and second stack.",
+              "Deposit first metal on the second insulating layer and into each contact hole, then locally etch it so every hole has a first metal interconnect."
+            ],
+            "dependentClaimBoundary": "Claims 2–6 belong to the Claim 1 branch: Claim 2 adds dielectric/via/second-metal levels, repeated levels and encapsulation; Claim 3 adds CMOS-region ONO removal; Claim 4 adds tungsten silicide on second polysilicon; Claim 5 adds silicide under contact holes; Claim 6 depends on Claim 5 and adds deepening heavily doped regions to avoid junction penetration. Those additions are not imported into Claim 1. Claim 7 is a separate independent method and Claims 8–20 belong to that branch. Although Claim 10 adds smiling-effect oxide in that branch, Claim 1 already expressly requires it and that step cannot be omitted.",
+            "specificationBoundary": "Figures 1A–1W and Steps A–W in p17 column 2/p18 column 3 support the process correspondence. Figures 1X–1Z concern later interconnect levels/encapsulation and align Claim 2 additions. Figure 1J tungsten silicide and Figure 1V silicide/junction processing are not wholly imported into Claim 1. Figure 2 is a word-line/bit-line/source-line array schematic; it does not establish every process limitation or the first/second CMOS well allocation. Table 1 in p18 column 3 discloses operating voltages, not Claim 1 numerical limits; FN or CHE mechanisms are not inferred merely from the tunnel-oxide name. The P/N interchange disclosure in p18 column 4 does not erase the claim-specific N-substrate and doping polarities. The publication has only Figure 1 (panels 1A–1Z) and Figure 2, with a complete visual inventory; no Figure 3 is invented.",
+            "unknowns": "Current ownership, legal status, validity, per-claim priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. Area, cost, speed, programming efficiency, endurance and retention were not independently measured. Visual inspection of all 20 pages of this saved PDF found no appended correction certificate; separately published corrections or subsequent proceedings were not searched. Printed anomalies such as slid and their legal interpretation remain unresolved."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 17,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "圖 1A–1Z 跨 p2–15：1A/B 深 P 井／N 井、1C/D CMOS P 井／淺 P 型區、1E–1K 層形成與 smiling effect、1L–1R 植入與 CMOS 堆疊、1S–1W 間隔物／重摻雜／接觸孔／第一金屬；1X–1Z 另為多層互連和封裝。精確分圖頁碼及每步對照在 audit。圖 1J、1V、1X–1Z 含附屬項或實施例的額外步驟；圖 1S 僅畫出間隔物形成後結果，不單獨證明第一絕緣層沉積的中間狀態。",
+              "en": "Figures 1A–1Z span p2–15: 1A/B show deep P-wells/N-wells; 1C/D CMOS P-wells/shallow P-type region; 1E–1K layer formation and smiling effect; 1L–1R implants/CMOS stacks; 1S–1W spacers, heavy doping, contacts and first metal; 1X–1Z add later interconnects/encapsulation. Exact panel pages and per-step mappings are in the audit. Panels 1J, 1V and 1X–1Z include dependent-claim or embodiment additions. Figure 1S shows the post-spacer result, not a separate first-insulator deposition intermediate."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 16,
+            "discussionPage": 17,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "圖 2 為 p17 欄 1 簡圖說所列的電路圖，標有 Main Bit line、SBL、WL0–WL7 與 SL。它提供快閃陣列連線情境，未顯示 Claim 1 的完整井區、薄厚氧化層、各植入步驟或互連製程，不能補足這些限制的圖示證據。原公報僅有編號圖 1、2；沒有圖 3。",
+              "en": "Figure 2 is the circuit diagram identified by the p17 column 1 drawing description, labelled Main Bit line, SBL, WL0–WL7 and SL. It supplies array-connection context, not the complete Claim 1 well arrangement, thick/thin oxides, individual implants or interconnect fabrication. It cannot supply drawing evidence for those limitations. The publication has numbered Figures 1 and 2 only; no Figure 3 exists."
+            }
+          }
+        ],
+        "figureInventory": {
+          "schemaVersion": "1.0",
+          "status": "all-drawing-sheets-visually-reviewed",
+          "source": {
+            "url": "https://patentimages.storage.googleapis.com/ff/9a/3d/07564c2fae27bb/US6489202.pdf",
+            "pdfSHA256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd",
+            "date": "2002-12-03",
+            "dateKind": "published",
+            "page": 1
+          },
+          "frontPageImageSHA256": "51631d57ef3fe05181d2830b0d9d2e80588dd71efbbfe4929122d10c6e7fb7ae",
+          "printedDrawingSheetCount": 15,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "absentStandardFigures": [
+            3
+          ],
+          "drawingSheets": [
+            {
+              "sheetNumber": 1,
+              "page": 2,
+              "figureLabels": [
+                "1A",
+                "1B"
+              ],
+              "pageImageSHA256": "2e2cd8126b82a1b8fbc949c8c3a9bcaa358b0310ae7a73180aed0fba66bdee75",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 2,
+              "page": 3,
+              "figureLabels": [
+                "1C",
+                "1D"
+              ],
+              "pageImageSHA256": "d9a0afba105b32b7560c81794c770f6e01ac83bd2a4bc1ac05822a74ccc2c112",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 3,
+              "page": 4,
+              "figureLabels": [
+                "1E",
+                "1F"
+              ],
+              "pageImageSHA256": "c3eec4fd494beb34dedb35b305c4840a5cb24c40f544010b4f9130589752ef95",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 4,
+              "page": 5,
+              "figureLabels": [
+                "1G",
+                "1H"
+              ],
+              "pageImageSHA256": "b5daebe39c584ad65685e77ae7406bea555f580069bdb62429d7f7447fef519e",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 5,
+              "page": 6,
+              "figureLabels": [
+                "1I",
+                "1J"
+              ],
+              "pageImageSHA256": "ed836477b00fd31a8e3b074d27fddbf11a3bca1402c80824f5f3937fb840f459",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 6,
+              "page": 7,
+              "figureLabels": [
+                "1K",
+                "1L"
+              ],
+              "pageImageSHA256": "fe54efa9733e36caa667a19ea67980aa205d53bd5aad330ac6d520a2302b1954",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 7,
+              "page": 8,
+              "figureLabels": [
+                "1M",
+                "1N"
+              ],
+              "pageImageSHA256": "9f5df653b31b5b5aaed73bb828b514126f4fde75dd57c218742b9d6364d1b2f0",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 8,
+              "page": 9,
+              "figureLabels": [
+                "1O",
+                "1P"
+              ],
+              "pageImageSHA256": "f6fe2b07ec976f2b15c9c624c64914f4faeaf8dc8e6dbe4ea86edbc3cdbf12e5",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 9,
+              "page": 10,
+              "figureLabels": [
+                "1Q",
+                "1R"
+              ],
+              "pageImageSHA256": "e18e0346669927c4c1300bca404f3cbe8477826d17791c994b62d2a2d8a74790",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 10,
+              "page": 11,
+              "figureLabels": [
+                "1S",
+                "1T"
+              ],
+              "pageImageSHA256": "6d6785060a6c941dcdd6f5e444c768c0e234ab943d86e999214ab667c3fe87b3",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 11,
+              "page": 12,
+              "figureLabels": [
+                "1U",
+                "1V"
+              ],
+              "pageImageSHA256": "f30b297b402952054d32b0fd347833c1a2682dd6cde28df1bc3ddadf7a2d26a3",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 12,
+              "page": 13,
+              "figureLabels": [
+                "1W",
+                "1X"
+              ],
+              "pageImageSHA256": "d1e790f97ee4ce16ba41b1fccd1ca5835382c1275f9fc341a267731544942748",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 13,
+              "page": 14,
+              "figureLabels": [
+                "1Y"
+              ],
+              "pageImageSHA256": "6596e45d1ef7bbeff8b472cd045750d43e974e80d5f9edc96cdb4bcdb83cf6a1",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 14,
+              "page": 15,
+              "figureLabels": [
+                "1Z"
+              ],
+              "pageImageSHA256": "ed523f8d7c554825aba39cdcea593b2fd1da22088704ba9155a5be88229f741f",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 15,
+              "page": 16,
+              "figureLabels": [
+                "2"
+              ],
+              "pageImageSHA256": "b713e9c3903f55195c4b0b03640b992a6bc94de6ccf435b0536a217611394b34",
+              "visuallyReviewed": true
+            }
+          ],
+          "briefDescription": {
+            "page": 17,
+            "printedColumn": 1,
+            "figureNumbers": [
+              1,
+              2
+            ],
+            "text": "FIG. 1 is a cross-sectional view showing the process flow according to a preferred embodiment of the present invention; and\nFIG. 2 is a circuit diagram according to a preferred embodiment of the present invention.",
+            "pageImageSHA256": "20f913fa5b7479e3ee29883994e15569ec534730dc109264b03d6df538a6e706",
+            "visuallyReviewed": true
+          },
+          "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6489202B1",
+          "note": {
+            "zh": "已視讀原件全部 15 張附圖頁：圖 1 含 1A–1Z 分圖，圖 2 為電路圖。首頁張數與簡圖說一致，沒有圖 3；不補造缺圖。完整圖目錄不代表所有圖中細節都是 Claim 1 必要條件。",
+            "en": "All 15 drawing sheets were visually inspected: Figure 1 contains panels 1A–1Z and Figure 2 is a circuit diagram. Front-page sheet count and brief description agree; there is no Figure 3 and none is invented. A complete drawing inventory does not make every depicted detail a Claim 1 requirement."
+          }
+        }
+      },
+      "dependentClaims": {
+        "claim1Branch": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "separateIndependentClaim": 7,
+        "separateBranchClaims": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "sources": [
+          {
+            "page": 19,
+            "printedColumns": [
+              5,
+              6
+            ]
+          },
+          {
+            "page": 20,
+            "printedColumns": [
+              7,
+              8
+            ]
+          }
+        ],
+        "scope": "Boundary notes only; complete legal construction of all claims not performed."
+      },
+      "supplementaryEvidence": [
+        {
+          "page": 18,
+          "printedColumn": 3,
+          "section": "Table 1 and operating-voltage paragraph",
+          "observation": "Program, erase and read biases are specification disclosure, not Claim 1 numerical requirements or measured performance; no operating-mechanism inference."
+        },
+        {
+          "page": 18,
+          "printedColumn": 4,
+          "section": "P/N interchange paragraph before claims",
+          "observation": "Describes alternative polarities; the Claim 1 N-substrate and P/N limitations are preserved rather than generalized away."
+        },
+        {
+          "page": 19,
+          "printedColumn": 5,
+          "section": "Second lightly doped N-type clause",
+          "observation": "slid first stacked is printed and preserved without correction."
+        }
+      ],
+      "correctionCertificateCheck": {
+        "pdfPages": 20,
+        "allPagesVisuallyInspected": true,
+        "certificatePagesObserved": [],
+        "lastPage": {
+          "page": 20,
+          "printedColumns": [
+            7,
+            8
+          ],
+          "observation": "Continuation of independent Claim 7, dependent Claims 8–20 and end marks; not a certificate."
+        },
+        "reissueObservation": "The original first page prints US 6,489,202 B1; it is not a reissue publication. No subsequent reissue/status search was performed.",
+        "limit": "No appended correction certificate in this exact PDF; separate documents and later proceedings remain unknown."
+      },
+      "scope": {
+        "claim1": "full-text technical review",
+        "figures": "actual Figures 1 and 2 only, including 26 Figure 1 panels",
+        "dependentClaims": "boundary only",
+        "specification": "disclosure only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": {
+        "permittedRecordChange": [
+          "claimReview"
+        ],
+        "preserveAllExistingRecordFields": true,
+        "preserveExistingMetadataNotes": true,
+        "tier": 2,
+        "recordStatus": "source-verified",
+        "productWritesPerformed": false,
+        "contractCompatibility": "pending-candidate-contract-validation"
+      },
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\builder-input.json",
+          "bytes": 25546,
+          "sha256": "5700d91da33d12c59fd4eb76c0db1269d220f4159ab90b62b60e66b3383c00be",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\builder-input.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\claim1-transcript.txt",
+          "bytes": 4905,
+          "sha256": "d56e0731c516629dc98ef72973af218c5d0b9f26b7f2579f1d6e97bc8d7ba1f8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\claimReview-object.json",
+          "bytes": 20613,
+          "sha256": "d77a612ea43d6c661ad858d07ca1480cb5063ff4db10f5418c856f66ce9ff2eb",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\claimReview-object.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-1-text.txt",
+          "bytes": 1977,
+          "sha256": "a6a3897f321ef48a3235faca1dd7deae758bc2bd6b8252dd2266fc334d08f086",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-10-text.txt",
+          "bytes": 67,
+          "sha256": "66c9a21f8a1cfa417e78e4d45960f62908d24622b7ae008ea32a0ee691479d86",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-10-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-11-text.txt",
+          "bytes": 294,
+          "sha256": "a8b76e2eb997fccf4acca3523fe15642a6d50347d4c89663719131aeaed37dd9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-11-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-12-text.txt",
+          "bytes": 117,
+          "sha256": "9d9a111c7bbfb37035f299508cfa2b103d74d97bf09326200df24b290c4efa82",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-12-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-13-text.txt",
+          "bytes": 80,
+          "sha256": "1573f446371010c425294c4c1abcfdc0e6d4a8c75f2905c415bb150f19f4ebab",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-13-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-14-text.txt",
+          "bytes": 159,
+          "sha256": "1a2c476a5def1931cf5248a647d770311514f9a0ea2798f1a3b4a95f10571e09",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-14-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-15-text.txt",
+          "bytes": 134,
+          "sha256": "a055b1dfc2720006a2eae06ed147b5f714f1c7c0dd70e0b5d0eebd69ebb218ff",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-15-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-16-text.txt",
+          "bytes": 85,
+          "sha256": "03d6143b05a0feee52b608feb38207d2eb5e3bfe9ea321bc37a64e1d3b738d1e",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 16,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-16-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-17-text.txt",
+          "bytes": 6436,
+          "sha256": "bc036b8ee6fd2b9fa302768e98869344e0a372a21af96d70e3c864187e8aa5fe",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 17,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-17-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-18-text.txt",
+          "bytes": 6681,
+          "sha256": "8aea69e7838e5784c92b4f43c86ec58c1e939cf9d6a1a5e367a686ca88ba4a3c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 18,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-18-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-19-text.txt",
+          "bytes": 6716,
+          "sha256": "b032ea5f23b1db60e415e2f65530f3a4f94d5f1352328c320ec59c09e2bf938f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 19,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-19-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-2-text.txt",
+          "bytes": 270,
+          "sha256": "cd7cc0924ab4af5e3bf928bda204fd59bdfd78974fc4dfdc95b621756b37b608",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-20-text.txt",
+          "bytes": 5002,
+          "sha256": "faadae423604883d1bf1c3f84220eada5582c180c0105172996b86d6d225a9af",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 20,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-20-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-3-text.txt",
+          "bytes": 255,
+          "sha256": "b259dedcb6a647b89fc57c71abb351f215d0ac51a74b63c0de3ec095d36a7502",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-4-text.txt",
+          "bytes": 174,
+          "sha256": "9d5f41e2997081c7fd44554d67d62867c1bc1f5465444d441989924dc3347a4f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-5-text.txt",
+          "bytes": 356,
+          "sha256": "4f14950009d0f4e9d5c296e4ee3420fd01f5c3ab38565e67ff3f9c3dfad275ee",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-6-text.txt",
+          "bytes": 324,
+          "sha256": "c9b61b58373d3aa198e7cc2fba6f34e6c1d140ef17961930c73195b3c3b6a609",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-7-text.txt",
+          "bytes": 67,
+          "sha256": "fc6a9a751c78c38c088887a0d87bdbfddac5c2d4ea0ea11bfa6f4048eac0cc8c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-7-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-8-text.txt",
+          "bytes": 67,
+          "sha256": "a084e15b62b7d0f3d9d07410150c4ff43d2181ba773a146dedb32f18ac3125d2",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-8-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page-9-text.txt",
+          "bytes": 131,
+          "sha256": "00a1aa84b91b11cac2cdfc8d00d3f20bd1af6a3d4205eacac9c03c950ffb5ab1",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page-9-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page1.png",
+          "bytes": 558071,
+          "sha256": "51631d57ef3fe05181d2830b0d9d2e80588dd71efbbfe4929122d10c6e7fb7ae",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page10.png",
+          "bytes": 170242,
+          "sha256": "e18e0346669927c4c1300bca404f3cbe8477826d17791c994b62d2a2d8a74790",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page10.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page11.png",
+          "bytes": 232820,
+          "sha256": "6d6785060a6c941dcdd6f5e444c768c0e234ab943d86e999214ab667c3fe87b3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page11.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page12.png",
+          "bytes": 165669,
+          "sha256": "f30b297b402952054d32b0fd347833c1a2682dd6cde28df1bc3ddadf7a2d26a3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page12.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page13.png",
+          "bytes": 223434,
+          "sha256": "d1e790f97ee4ce16ba41b1fccd1ca5835382c1275f9fc341a267731544942748",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page13.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page14.png",
+          "bytes": 143721,
+          "sha256": "6596e45d1ef7bbeff8b472cd045750d43e974e80d5f9edc96cdb4bcdb83cf6a1",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page14.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page15.png",
+          "bytes": 234904,
+          "sha256": "ed523f8d7c554825aba39cdcea593b2fd1da22088704ba9155a5be88229f741f",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page15.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page16.png",
+          "bytes": 71386,
+          "sha256": "b713e9c3903f55195c4b0b03640b992a6bc94de6ccf435b0536a217611394b34",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page16.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page17.png",
+          "bytes": 814686,
+          "sha256": "20f913fa5b7479e3ee29883994e15569ec534730dc109264b03d6df538a6e706",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page17.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page18.png",
+          "bytes": 815141,
+          "sha256": "b041b87f4b1b8a5083db9b6df62128046ee3ca35a9ed994ab97d502b8b78b931",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page18.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page19.png",
+          "bytes": 820460,
+          "sha256": "c2633d4e242422112e585cdadbe2022817ea4ad6bd08307a0687623bff8f4376",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page19.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page2.png",
+          "bytes": 129926,
+          "sha256": "2e2cd8126b82a1b8fbc949c8c3a9bcaa358b0310ae7a73180aed0fba66bdee75",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page2.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page20.png",
+          "bytes": 615173,
+          "sha256": "0ceac31a14f0a1824a5f96b88591cc14c6a22542ff58d8c58e7e8174ada16f74",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page20.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page3.png",
+          "bytes": 163336,
+          "sha256": "d9a0afba105b32b7560c81794c770f6e01ac83bd2a4bc1ac05822a74ccc2c112",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page4.png",
+          "bytes": 168370,
+          "sha256": "c3eec4fd494beb34dedb35b305c4840a5cb24c40f544010b4f9130589752ef95",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page5.png",
+          "bytes": 146245,
+          "sha256": "b5daebe39c584ad65685e77ae7406bea555f580069bdb62429d7f7447fef519e",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page6.png",
+          "bytes": 159522,
+          "sha256": "ed836477b00fd31a8e3b074d27fddbf11a3bca1402c80824f5f3937fb840f459",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page7.png",
+          "bytes": 155696,
+          "sha256": "fe54efa9733e36caa667a19ea67980aa205d53bd5aad330ac6d520a2302b1954",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page7.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page8.png",
+          "bytes": 166413,
+          "sha256": "9f5df653b31b5b5aaed73bb828b514126f4fde75dd57c218742b9d6364d1b2f0",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page8.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\page9.png",
+          "bytes": 155917,
+          "sha256": "f6fe2b07ec976f2b15c9c624c64914f4faeaf8dc8e6dbe4ea86edbc3cdbf12e5",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\page9.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\prepare-review.py",
+          "bytes": 23508,
+          "sha256": "7e50a4e6150ade6773cfc1108bc7c1246c195c3c7c81b794aa1e3361ab1d6e65",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\prepare-review.py"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\record-en-before.json",
+          "bytes": 5168,
+          "sha256": "694918ccbe8909df35cf18275448b92ee25d1085ee20771c24a7b898731a395b",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\record-en-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\record-zh-before.json",
+          "bytes": 4263,
+          "sha256": "37d09fca155196e106329721b2c8a7a21b94680847444186c44bfa728e510d9c",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\record-zh-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\schema-compatibility.json",
+          "bytes": 424,
+          "sha256": "0c75fec73d43105cd232fcd1e9cddee84b239e8c9cc026853a9b7d925dd6754a",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\schema-compatibility.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\selection-rationale.json",
+          "bytes": 406,
+          "sha256": "2c5c993e125761b1e15d26df3cc8eb4accc257f4617d703e0fe1be143b9a7fdf",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\selection-rationale.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\source-review-before.json",
+          "bytes": 16530,
+          "sha256": "df447e87ec728117dc28eb16b8c9af52cce15c395b759416ba32e8885fbff5e9",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\source-review-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\source.json",
+          "bytes": 973,
+          "sha256": "2b82ab4de7a9766991797f42e714f262817d68699b53afdff2c874df6f1d035f",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\source.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\US6489202B1.pdf",
+          "bytes": 968061,
+          "sha256": "3009b83b6f06d30416e5dd85cd72190e61c02357a62d31a26433d9050b1d16cd",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\US6489202B1.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\ememory\\verified-publication-before.json",
+          "bytes": 3091,
+          "sha256": "96f21a75537fb9c1724359c5c6537883714160e8119647452d9ea38dae47845c",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\verified-publication-before.json"
+        }
+      ],
+      "unicodeCheck": {
+        "encoding": "UTF-8",
+        "replacementCharacterPresent": false
+      },
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\ememory\\audit.json",
+        "bytes": 100663,
+        "sha256": "f1ea94fba3bd4113e7c513cbda3cd5f8c017751a6ff25450ab5645c117afb393"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US6246634B1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T16:43:58.909329+00:00",
+      "reviewLevel": "claim1-text-reviewed",
+      "integrationStatus": "candidate-contract-validation-pending",
+      "source": {
+        "publicationId": "US6246634B1",
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\US6246634B1.pdf",
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\US6246634B1.pdf",
+        "bytes": 617541,
+        "sha256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+        "pdfByteLength": 617541,
+        "pdfSHA256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+        "pdfPageCount": 6,
+        "url": "https://patentimages.storage.googleapis.com/4e/2a/c0/43b3b91208833d/US6246634.pdf",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/4e/2a/c0/43b3b91208833d/US6246634.pdf",
+        "publicationDate": "2001-06-12",
+        "originalSavedSource": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\index-batch11-sst-evidence\\US6246634B1.pdf",
+          "bytes": 617541,
+          "sha256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3"
+        },
+        "origin": "Exact bytes copied from the archived batch11 Google-hosted original USPTO publication PDF. No new network retrieval.",
+        "sourceUnchangedAtReview": true,
+        "originalReviewPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\US6246634B1.pdf"
+      },
+      "selectionEvidence": {
+        "receipt": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\selection-rationale.json",
+          "bytes": 570,
+          "sha256": "5715181ad50c442798458acb6eb50a66b09604e17964f41f4bcd96885156cb1a"
+        },
+        "reason": "Integrated array/bus/control architecture provides diversity against memory-cell reviews; not selected for short claim length."
+      },
+      "claim1": {
+        "publicationId": "US6246634B1",
+        "claimNumber": 1,
+        "claimType": "apparatus-integrated-memory-circuit",
+        "text": "1. An integrated memory circuit comprising:\na first array of non-volatile memory cells;\na second array of volatile memory cells;\na first address bus for carrying a first address signal, internal to said circuit, said first address bus, coupled to receive an externally supplied address signal;\na second address bus for carrying a second address signal, internal to said circuit;\na first data bus for carrying a first data signal, internal to said circuit, said first data bus, coupled to receive an externally supplied data signal;\na second data bus for carrying a second data signal, internal to said circuit;\neach of said first and second arrays of memory cells further comprising an access circuit for connecting said array of memory cells to said first address bus or said second address bus, and for connecting said array of memory cells to said first data bus or said second data bus; and\na control circuit responsive to said externally supplied data signal and to said externally supplied address signal for transferring data from said first array of non-volatile memory cells to said second array of volatile memory cells along said second data bus.",
+        "sourceSegments": [
+          {
+            "page": 6,
+            "printedColumn": 5,
+            "description": "Entire Claim 1 begins after What is claimed is and ends before Claim 2 at the bottom of the column."
+          }
+        ],
+        "normalization": "Only line wrapping and line-end hyphenation normalized; printed non-volatile hyphen, punctuation and clause order retained. Full text visually compared against page 6.",
+        "pdfSHA256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+        "transcriptFile": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\claim1-transcript.txt",
+          "bytes": 1167,
+          "sha256": "ef4b7b6181fe0233d60f456d9b3575fdcc4d8bb79f145fa9c433df4c50a85487"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "visualReviewDepth": "All six source pages visually inspected at reading size. Claim 1 and the available Figures 1–2 are the technical focus; dependent claims are boundary notes only.",
+      "textExtractionPages": [
+        {
+          "page": 1,
+          "extractedCharacters": 2044
+        },
+        {
+          "page": 2,
+          "extractedCharacters": 650
+        },
+        {
+          "page": 3,
+          "extractedCharacters": 144
+        },
+        {
+          "page": 4,
+          "extractedCharacters": 7006
+        },
+        {
+          "page": 5,
+          "extractedCharacters": 7150
+        },
+        {
+          "page": 6,
+          "extractedCharacters": 6947
+        }
+      ],
+      "figureInventory": {
+        "schemaVersion": "1.0",
+        "status": "all-drawing-sheets-visually-reviewed",
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/4e/2a/c0/43b3b91208833d/US6246634.pdf",
+          "pdfSHA256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+          "date": "2001-06-12",
+          "dateKind": "published",
+          "page": 1
+        },
+        "frontPageImageSHA256": "e6c73c5b5316a9523a8c6728122db2284ffb6fad2fd170c9e3559f2ed945c6cf",
+        "printedDrawingSheetCount": 2,
+        "figureNumbers": [
+          1,
+          2
+        ],
+        "absentStandardFigures": [
+          3
+        ],
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "page": 2,
+            "figureLabels": [
+              "1"
+            ],
+            "pageImageSHA256": "d979dc8dd5c17414fee712ccf8e834e87eb2d0ad3c621ba8beb2afd9dd7da840",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 2,
+            "page": 3,
+            "figureLabels": [
+              "2"
+            ],
+            "pageImageSHA256": "70275619af2d29c84fd1111dc3ccfb6112a153e5d1591d06f4a6665723822757",
+            "visuallyReviewed": true
+          }
+        ],
+        "briefDescription": {
+          "page": 4,
+          "printedColumn": 2,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "text": "FIG. 1 is a schematic block level diagram of a first embodiment of an integrated memory circuit of the present invention.\nFIG. 2 is a schematic block level diagram of a portion of another embodiment of the memory circuit of the present invention showing a different access circuit for connecting a memory array to the first and second address buses and the first and second data buses.",
+          "pageImageSHA256": "9e2be281742c75c970fb9321c911193420bfe0c8606cc72c7308301c4e8e02f8",
+          "visuallyReviewed": true
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6246634B1",
+        "note": {
+          "zh": "已視讀原公報全部兩張附圖頁及附圖簡述，只存在圖 1、2，沒有圖 3。這是完整附圖清單與不存在圖號的證據界線，不表示每張圖或圖中每個元件都是 Claim 1 必要條件。",
+          "en": "Both original drawing sheets and the brief description were visually inspected; only Figures 1 and 2 exist, with no Figure 3. This is evidence of the complete drawing inventory and absent figure number, not a statement that every drawing or depicted component is required by Claim 1."
+        }
+      },
+      "figureInventoryEvidence": [
+        {
+          "page": 1,
+          "observation": "Front page states 2 Drawing Sheets."
+        },
+        {
+          "page": 2,
+          "observation": "Sheet 1 of 2 contains Figure 1."
+        },
+        {
+          "page": 3,
+          "observation": "Sheet 2 of 2 contains Figure 2."
+        },
+        {
+          "page": 4,
+          "printedColumn": 2,
+          "observation": "Brief Description lists only Figures 1 and 2."
+        }
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 4,
+          "discussionColumn": 2,
+          "note": {
+            "zh": "圖 1 正向對照非揮發性陣列 12、揮發性陣列 14、MAIN 位址／資料匯流排 24/20、IMA 位址／資料匯流排 26/22，以及每個陣列的存取電路。控制器 60/70 與特定轉移模式的關聯必須連同 p5 欄 3–4 文字讀取，圖形本身不證明回應條件或資料方向。額外陣列 16/18、容量與特定閂鎖器並非 Claim 1 必須具有的新增限制。",
+            "en": "Figure 1 positively maps non-volatile array 12, volatile array 14, MAIN address/data buses 24/20, IMA address/data buses 26/22, and per-array access circuitry. Controllers 60/70 and the specific transfer mode require the p5 columns 3–4 discussion; the diagram alone does not establish triggering conditions or transfer direction. Additional arrays 16/18, capacities and specific latches are not added Claim 1 requirements."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 3,
+          "discussionPage": 6,
+          "discussionColumn": 5,
+          "note": {
+            "zh": "圖 2 對照存取電路如何以位址多工器 80、資料多工器 82、解多工器 84 與暫存器 86 將單一陣列 12 接至兩組匯流排。此圖只畫部分電路，不畫第二揮發性陣列或完整主控制器；其單獨證據不能涵蓋全部 Claim 1 限制。這些特定元件屬變體，與 Claim 10 的部分附加內容相對應，不將其改寫為 Claim 1 必要條件。圖 1、2 均為所述實施例，未標示為先前技術圖。",
+            "en": "Figure 2 maps an access-circuit alternative using address multiplexer 80, data multiplexer 82, demultiplexer 84 and register 86 to connect one array 12 to two bus pairs. It is a partial circuit without the second volatile array or full main controller, so it cannot by itself support all Claim 1 limitations. These particular components are embodiment details aligned with aspects added by Claim 10, not mandatory Claim 1 features. Figures 1 and 2 are described embodiments and are not labelled prior-art drawings."
+          }
+        }
+      ],
+      "absentFigure": {
+        "figure": 3,
+        "present": false,
+        "reason": "Only Figures 1 and 2 occur in the complete six-page publication."
+      },
+      "limitations": [
+        {
+          "id": "L1",
+          "claimText": "a first array of non-volatile memory cells;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "整合記憶體電路包含第一非揮發性記憶單元陣列。",
+            "en": "The integrated memory circuit includes a first array of non-volatile memory cells."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L2",
+          "claimText": "a second array of volatile memory cells;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "電路包含第二揮發性記憶單元陣列。",
+            "en": "The circuit includes a second array of volatile memory cells."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            }
+          ],
+          "unsupportedOrBoundary": "Figure 2 does not show this second volatile array or the complete two-array system."
+        },
+        {
+          "id": "L3",
+          "claimText": "a first address bus for carrying a first address signal, internal to said circuit, said first address bus, coupled to receive an externally supplied address signal;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "第一位址匯流排位於電路內、承載第一位址訊號，且耦合以接收外部供應的位址訊號。",
+            "en": "A first address bus is internal to the circuit, carries a first address signal and is coupled to receive an externally supplied address signal."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            },
+            {
+              "page": 5,
+              "printedColumn": 3
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L4",
+          "claimText": "a second address bus for carrying a second address signal, internal to said circuit;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "第二位址匯流排位於電路內，承載第二位址訊號。",
+            "en": "A second address bus is internal to the circuit and carries a second address signal."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            },
+            {
+              "page": 5,
+              "printedColumn": 3
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L5",
+          "claimText": "a first data bus for carrying a first data signal, internal to said circuit, said first data bus, coupled to receive an externally supplied data signal;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "第一資料匯流排位於電路內、承載第一資料訊號，且耦合以接收外部供應的資料訊號。",
+            "en": "A first data bus is internal to the circuit, carries a first data signal and is coupled to receive an externally supplied data signal."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            },
+            {
+              "page": 5,
+              "printedColumn": 3
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L6",
+          "claimText": "a second data bus for carrying a second data signal, internal to said circuit;",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "第二資料匯流排位於電路內，承載第二資料訊號。",
+            "en": "A second data bus is internal to the circuit and carries a second data signal."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            },
+            {
+              "page": 5,
+              "printedColumn": 3
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L7",
+          "claimText": "each of said first and second arrays of memory cells further comprising an access circuit for connecting said array of memory cells to said first address bus or said second address bus, and for connecting said array of memory cells to said first data bus or said second data bus; and",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "第一與第二記憶單元陣列各有存取電路，將該陣列接至第一或第二位址匯流排，以及第一或第二資料匯流排。",
+            "en": "Each of the first and second arrays has an access circuit connecting it to the first or second address bus and to the first or second data bus."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "specificationSources": [
+            {
+              "page": 4,
+              "printedColumn": 2
+            },
+            {
+              "page": 6,
+              "printedColumn": 5
+            }
+          ],
+          "unsupportedOrBoundary": "Specific implementation details in drawings are not extra claim limitations."
+        },
+        {
+          "id": "L8",
+          "claimText": "a control circuit responsive to said externally supplied data signal and to said externally supplied address signal for transferring data from said first array of non-volatile memory cells to said second array of volatile memory cells along said second data bus.",
+          "claimSource": {
+            "pdfPage": 6,
+            "printedColumn": 5
+          },
+          "summary": {
+            "zh": "控制電路回應外部供應的資料及位址訊號，沿第二資料匯流排，將資料從第一非揮發性陣列轉移至第二揮發性陣列。",
+            "en": "A control circuit responds to the externally supplied data and address signals to transfer data from the first non-volatile array to the second volatile array along the second data bus."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 5,
+              "printedColumn": 3
+            },
+            {
+              "page": 5,
+              "printedColumn": 4
+            }
+          ],
+          "unsupportedOrBoundary": "Drawings do not independently establish the externally triggered non-volatile-to-volatile transfer; the operational description is needed."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是整合記憶體電路的裝置項，涵蓋非揮發性與揮發性兩類陣列、兩組電路內位址與資料匯流排、各陣列的存取電路，以及回應外部位址／資料訊號而沿第二資料匯流排執行非揮發性至揮發性陣列資料轉移的控制電路。第一組匯流排雖接收外部訊號，仍被原文明定為電路內部。Claim 1 未直接將兩類陣列限為 Flash／SRAM，亦未明文要求同時操作。本項是逐字技術核對，不是法律權利範圍判定。",
+          "limitations": [
+            "整合記憶體電路包含第一非揮發性記憶單元陣列。",
+            "電路包含第二揮發性記憶單元陣列。",
+            "第一位址匯流排位於電路內、承載第一位址訊號，且耦合以接收外部供應的位址訊號。",
+            "第二位址匯流排位於電路內，承載第二位址訊號。",
+            "第一資料匯流排位於電路內、承載第一資料訊號，且耦合以接收外部供應的資料訊號。",
+            "第二資料匯流排位於電路內，承載第二資料訊號。",
+            "第一與第二記憶單元陣列各有存取電路，將該陣列接至第一或第二位址匯流排，以及第一或第二資料匯流排。",
+            "控制電路回應外部供應的資料及位址訊號，沿第二資料匯流排，將資料從第一非揮發性陣列轉移至第二揮發性陣列。"
+          ],
+          "dependentClaimBoundary": "Claim 2 增加非揮發性陣列編程／抹除時，同時讀寫揮發性陣列；Claim 3 增加第三非揮發性陣列，以及資料轉移時同時存取該第三陣列。Claim 4（依附 Claim 2 或 3）指明 SRAM；Claim 5 原印依附 Claim 2 並指明雙埠 SRAM。Claim 6（依附 Claim 3）區分第二資料匯流排的陣列間轉移與第一資料匯流排的第三陣列同時傳輸；Claim 7 增加回應多個外部位址／資料訊號。Claims 8–12 分別延伸三陣列存取電路、位址／資料閂鎖器或多工器，以及控制匯流排。這些附加條件不回填至 Claim 1；附屬項文字與依附關係的法律解讀未處理。",
+          "specificationBoundary": "圖 1（p2；說明 p4 欄 2、p5 欄 3–4）顯示 Flash 12/16、SRAM 14/18、MAIN 位址／資料線 24/20、IMA 位址／資料線 26/22，以及控制器 60/70。這是比 Claim 1 更具體的四陣列實施例；說明書中的陣列序號次序不等同 Claim 1 的第一／第二陣列名稱。圖 2（p3；說明 p6 欄 5）僅顯示單一陣列的多工器存取變體，不能單獨證明兩陣列、控制回應或轉移方向。Flash／SRAM 類型、容量、單基板、命令碼、軟體資料保護程序、反向轉移、同時操作、閂鎖器／多工器與更快存取等敘述均保留在實施例或附屬項層級。只有兩個原始圖，沒有圖 3。",
+          "unknowns": "現行所有權、法律狀態、有效性、個別請求項優先權、完整全球同族、審查歷程、商用產品與自由實施判斷未核定。速度、功耗、容量效率及其他性能未獨立量測。已視讀此六頁 PDF，末頁是請求項結尾，未見內附更正證書；未查證另行發布的更正、再發證或後續程序。既有 Tier 2 書目證據與未知狀態保持不變。"
+        },
+        "en": {
+          "summary": "Claim 1 is an apparatus claim to an integrated memory circuit with non-volatile and volatile arrays, two internal address/data bus pairs, an access circuit for each array, and a control circuit responsive to external address/data signals to transfer data from the non-volatile array to the volatile array along the second data bus. Although the first buses receive external signals, the claim expressly places them inside the circuit. Claim 1 does not expressly restrict the arrays to Flash/SRAM or require simultaneous operations. This is a textual technical review, not legal claim construction.",
+          "limitations": [
+            "The integrated memory circuit includes a first array of non-volatile memory cells.",
+            "The circuit includes a second array of volatile memory cells.",
+            "A first address bus is internal to the circuit, carries a first address signal and is coupled to receive an externally supplied address signal.",
+            "A second address bus is internal to the circuit and carries a second address signal.",
+            "A first data bus is internal to the circuit, carries a first data signal and is coupled to receive an externally supplied data signal.",
+            "A second data bus is internal to the circuit and carries a second data signal.",
+            "Each of the first and second arrays has an access circuit connecting it to the first or second address bus and to the first or second data bus.",
+            "A control circuit responds to the externally supplied data and address signals to transfer data from the first non-volatile array to the second volatile array along the second data bus."
+          ],
+          "dependentClaimBoundary": "Claim 2 adds volatile-array read/write while the non-volatile array is programmed/erased. Claim 3 adds a third non-volatile array and simultaneous access to that array during inter-array transfer. Claim 4 (depending on Claim 2 or 3) specifies SRAM; Claim 5 is printed as depending on Claim 2 and specifies a dual-port SRAM array. Claim 6 (depending on Claim 3) distinguishes second-data-bus inter-array transfer from simultaneous first-data-bus transfer involving the third array; Claim 7 adds response to plural external address/data signals. Claims 8–12 extend the three-array access circuitry, address/data latches or multiplexers, and control buses. These additional conditions are not imported into Claim 1; legal interpretation of dependent wording or dependency is outside this review.",
+          "specificationBoundary": "Figure 1 (p2; discussion p4 column 2 and p5 columns 3–4) shows Flash 12/16, SRAM 14/18, MAIN address/data lines 24/20, IMA address/data lines 26/22, and controllers 60/70. This four-array embodiment is more specific than Claim 1, and the specification enumeration order is not the Claim 1 first/second-array naming. Figure 2 (p3; discussion p6 column 5) shows only one array and its multiplexer access alternative; it alone cannot establish both arrays, control responsiveness or transfer direction. Flash/SRAM types, capacities, a single substrate, command codes, software data protection, reverse transfer, simultaneous operations, latches/multiplexers and faster access remain embodiment or dependent-claim disclosure. There are only two original figures and no Figure 3.",
+          "unknowns": "Current ownership, legal status, validity, individual-claim priority entitlement, complete global family, prosecution history, commercial products and freedom to operate remain unverified. Speed, power, density efficiency and other performance were not independently measured. All six pages of this PDF were visually inspected; its final page ends the claims and no appended correction certificate was observed. Separately issued corrections, reissues or later proceedings were not investigated. Existing Tier 2 bibliography evidence and unknown-status fields remain unchanged."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6246634B1",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 6,
+        "source": {
+          "title": "US6246634B1 · Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/4e/2a/c0/43b3b91208833d/US6246634.pdf",
+          "date": "2001-06-12",
+          "dateKind": "published",
+          "page": 6,
+          "printedColumn": 5,
+          "pdfSHA256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6246634B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "available-figures-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是整合記憶體電路的裝置項，涵蓋非揮發性與揮發性兩類陣列、兩組電路內位址與資料匯流排、各陣列的存取電路，以及回應外部位址／資料訊號而沿第二資料匯流排執行非揮發性至揮發性陣列資料轉移的控制電路。第一組匯流排雖接收外部訊號，仍被原文明定為電路內部。Claim 1 未直接將兩類陣列限為 Flash／SRAM，亦未明文要求同時操作。本項是逐字技術核對，不是法律權利範圍判定。",
+            "limitations": [
+              "整合記憶體電路包含第一非揮發性記憶單元陣列。",
+              "電路包含第二揮發性記憶單元陣列。",
+              "第一位址匯流排位於電路內、承載第一位址訊號，且耦合以接收外部供應的位址訊號。",
+              "第二位址匯流排位於電路內，承載第二位址訊號。",
+              "第一資料匯流排位於電路內、承載第一資料訊號，且耦合以接收外部供應的資料訊號。",
+              "第二資料匯流排位於電路內，承載第二資料訊號。",
+              "第一與第二記憶單元陣列各有存取電路，將該陣列接至第一或第二位址匯流排，以及第一或第二資料匯流排。",
+              "控制電路回應外部供應的資料及位址訊號，沿第二資料匯流排，將資料從第一非揮發性陣列轉移至第二揮發性陣列。"
+            ],
+            "dependentClaimBoundary": "Claim 2 增加非揮發性陣列編程／抹除時，同時讀寫揮發性陣列；Claim 3 增加第三非揮發性陣列，以及資料轉移時同時存取該第三陣列。Claim 4（依附 Claim 2 或 3）指明 SRAM；Claim 5 原印依附 Claim 2 並指明雙埠 SRAM。Claim 6（依附 Claim 3）區分第二資料匯流排的陣列間轉移與第一資料匯流排的第三陣列同時傳輸；Claim 7 增加回應多個外部位址／資料訊號。Claims 8–12 分別延伸三陣列存取電路、位址／資料閂鎖器或多工器，以及控制匯流排。這些附加條件不回填至 Claim 1；附屬項文字與依附關係的法律解讀未處理。",
+            "specificationBoundary": "圖 1（p2；說明 p4 欄 2、p5 欄 3–4）顯示 Flash 12/16、SRAM 14/18、MAIN 位址／資料線 24/20、IMA 位址／資料線 26/22，以及控制器 60/70。這是比 Claim 1 更具體的四陣列實施例；說明書中的陣列序號次序不等同 Claim 1 的第一／第二陣列名稱。圖 2（p3；說明 p6 欄 5）僅顯示單一陣列的多工器存取變體，不能單獨證明兩陣列、控制回應或轉移方向。Flash／SRAM 類型、容量、單基板、命令碼、軟體資料保護程序、反向轉移、同時操作、閂鎖器／多工器與更快存取等敘述均保留在實施例或附屬項層級。只有兩個原始圖，沒有圖 3。",
+            "unknowns": "現行所有權、法律狀態、有效性、個別請求項優先權、完整全球同族、審查歷程、商用產品與自由實施判斷未核定。速度、功耗、容量效率及其他性能未獨立量測。已視讀此六頁 PDF，末頁是請求項結尾，未見內附更正證書；未查證另行發布的更正、再發證或後續程序。既有 Tier 2 書目證據與未知狀態保持不變。"
+          },
+          "en": {
+            "summary": "Claim 1 is an apparatus claim to an integrated memory circuit with non-volatile and volatile arrays, two internal address/data bus pairs, an access circuit for each array, and a control circuit responsive to external address/data signals to transfer data from the non-volatile array to the volatile array along the second data bus. Although the first buses receive external signals, the claim expressly places them inside the circuit. Claim 1 does not expressly restrict the arrays to Flash/SRAM or require simultaneous operations. This is a textual technical review, not legal claim construction.",
+            "limitations": [
+              "The integrated memory circuit includes a first array of non-volatile memory cells.",
+              "The circuit includes a second array of volatile memory cells.",
+              "A first address bus is internal to the circuit, carries a first address signal and is coupled to receive an externally supplied address signal.",
+              "A second address bus is internal to the circuit and carries a second address signal.",
+              "A first data bus is internal to the circuit, carries a first data signal and is coupled to receive an externally supplied data signal.",
+              "A second data bus is internal to the circuit and carries a second data signal.",
+              "Each of the first and second arrays has an access circuit connecting it to the first or second address bus and to the first or second data bus.",
+              "A control circuit responds to the externally supplied data and address signals to transfer data from the first non-volatile array to the second volatile array along the second data bus."
+            ],
+            "dependentClaimBoundary": "Claim 2 adds volatile-array read/write while the non-volatile array is programmed/erased. Claim 3 adds a third non-volatile array and simultaneous access to that array during inter-array transfer. Claim 4 (depending on Claim 2 or 3) specifies SRAM; Claim 5 is printed as depending on Claim 2 and specifies a dual-port SRAM array. Claim 6 (depending on Claim 3) distinguishes second-data-bus inter-array transfer from simultaneous first-data-bus transfer involving the third array; Claim 7 adds response to plural external address/data signals. Claims 8–12 extend the three-array access circuitry, address/data latches or multiplexers, and control buses. These additional conditions are not imported into Claim 1; legal interpretation of dependent wording or dependency is outside this review.",
+            "specificationBoundary": "Figure 1 (p2; discussion p4 column 2 and p5 columns 3–4) shows Flash 12/16, SRAM 14/18, MAIN address/data lines 24/20, IMA address/data lines 26/22, and controllers 60/70. This four-array embodiment is more specific than Claim 1, and the specification enumeration order is not the Claim 1 first/second-array naming. Figure 2 (p3; discussion p6 column 5) shows only one array and its multiplexer access alternative; it alone cannot establish both arrays, control responsiveness or transfer direction. Flash/SRAM types, capacities, a single substrate, command codes, software data protection, reverse transfer, simultaneous operations, latches/multiplexers and faster access remain embodiment or dependent-claim disclosure. There are only two original figures and no Figure 3.",
+            "unknowns": "Current ownership, legal status, validity, individual-claim priority entitlement, complete global family, prosecution history, commercial products and freedom to operate remain unverified. Speed, power, density efficiency and other performance were not independently measured. All six pages of this PDF were visually inspected; its final page ends the claims and no appended correction certificate was observed. Separately issued corrections, reissues or later proceedings were not investigated. Existing Tier 2 bibliography evidence and unknown-status fields remain unchanged."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "圖 1 正向對照非揮發性陣列 12、揮發性陣列 14、MAIN 位址／資料匯流排 24/20、IMA 位址／資料匯流排 26/22，以及每個陣列的存取電路。控制器 60/70 與特定轉移模式的關聯必須連同 p5 欄 3–4 文字讀取，圖形本身不證明回應條件或資料方向。額外陣列 16/18、容量與特定閂鎖器並非 Claim 1 必須具有的新增限制。",
+              "en": "Figure 1 positively maps non-volatile array 12, volatile array 14, MAIN address/data buses 24/20, IMA address/data buses 26/22, and per-array access circuitry. Controllers 60/70 and the specific transfer mode require the p5 columns 3–4 discussion; the diagram alone does not establish triggering conditions or transfer direction. Additional arrays 16/18, capacities and specific latches are not added Claim 1 requirements."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 6,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "圖 2 對照存取電路如何以位址多工器 80、資料多工器 82、解多工器 84 與暫存器 86 將單一陣列 12 接至兩組匯流排。此圖只畫部分電路，不畫第二揮發性陣列或完整主控制器；其單獨證據不能涵蓋全部 Claim 1 限制。這些特定元件屬變體，與 Claim 10 的部分附加內容相對應，不將其改寫為 Claim 1 必要條件。圖 1、2 均為所述實施例，未標示為先前技術圖。",
+              "en": "Figure 2 maps an access-circuit alternative using address multiplexer 80, data multiplexer 82, demultiplexer 84 and register 86 to connect one array 12 to two bus pairs. It is a partial circuit without the second volatile array or full main controller, so it cannot by itself support all Claim 1 limitations. These particular components are embodiment details aligned with aspects added by Claim 10, not mandatory Claim 1 features. Figures 1 and 2 are described embodiments and are not labelled prior-art drawings."
+            }
+          }
+        ],
+        "figureInventory": {
+          "schemaVersion": "1.0",
+          "status": "all-drawing-sheets-visually-reviewed",
+          "source": {
+            "url": "https://patentimages.storage.googleapis.com/4e/2a/c0/43b3b91208833d/US6246634.pdf",
+            "pdfSHA256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+            "date": "2001-06-12",
+            "dateKind": "published",
+            "page": 1
+          },
+          "frontPageImageSHA256": "e6c73c5b5316a9523a8c6728122db2284ffb6fad2fd170c9e3559f2ed945c6cf",
+          "printedDrawingSheetCount": 2,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "absentStandardFigures": [
+            3
+          ],
+          "drawingSheets": [
+            {
+              "sheetNumber": 1,
+              "page": 2,
+              "figureLabels": [
+                "1"
+              ],
+              "pageImageSHA256": "d979dc8dd5c17414fee712ccf8e834e87eb2d0ad3c621ba8beb2afd9dd7da840",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 2,
+              "page": 3,
+              "figureLabels": [
+                "2"
+              ],
+              "pageImageSHA256": "70275619af2d29c84fd1111dc3ccfb6112a153e5d1591d06f4a6665723822757",
+              "visuallyReviewed": true
+            }
+          ],
+          "briefDescription": {
+            "page": 4,
+            "printedColumn": 2,
+            "figureNumbers": [
+              1,
+              2
+            ],
+            "text": "FIG. 1 is a schematic block level diagram of a first embodiment of an integrated memory circuit of the present invention.\nFIG. 2 is a schematic block level diagram of a portion of another embodiment of the memory circuit of the present invention showing a different access circuit for connecting a memory array to the first and second address buses and the first and second data buses.",
+            "pageImageSHA256": "9e2be281742c75c970fb9321c911193420bfe0c8606cc72c7308301c4e8e02f8",
+            "visuallyReviewed": true
+          },
+          "auditRef": "docs/research/patent-map/claim-review-batch07-audit.json#US6246634B1",
+          "note": {
+            "zh": "已視讀原公報全部兩張附圖頁及附圖簡述，只存在圖 1、2，沒有圖 3。這是完整附圖清單與不存在圖號的證據界線，不表示每張圖或圖中每個元件都是 Claim 1 必要條件。",
+            "en": "Both original drawing sheets and the brief description were visually inspected; only Figures 1 and 2 exist, with no Figure 3. This is evidence of the complete drawing inventory and absent figure number, not a statement that every drawing or depicted component is required by Claim 1."
+          }
+        }
+      },
+      "dependentClaimSources": [
+        {
+          "claims": [
+            2
+          ],
+          "pages": [
+            6
+          ],
+          "printedColumns": [
+            5,
+            6
+          ]
+        },
+        {
+          "claims": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "pages": [
+            6
+          ],
+          "printedColumns": [
+            6
+          ]
+        }
+      ],
+      "transcriptionCorrectionTrace": [
+        {
+          "stage": "Prefreeze visual recheck",
+          "originalDraftFragment": "an access circuit connecting",
+          "correctedSourceText": "an access circuit for connecting",
+          "reason": "High-resolution rendering of the original page revealed the omitted word for in the first draft; final transcript and limitation L7 retain it.",
+          "source": {
+            "page": 6,
+            "printedColumn": 5,
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\claim1-crop.png",
+              "bytes": 187535,
+              "sha256": "1077719468fb4090ab1d0e60d1d77b1bc601eaf2a11f7dc65fad5166b1960b86"
+            }
+          },
+          "productAffected": false
+        }
+      ],
+      "observations": [
+        "Claim 1 is an apparatus claim and has eight substantive clauses following the integrated-memory-circuit preamble.",
+        "Both first buses are expressly internal despite their coupling to external input signals.",
+        "The claimed transfer direction is first non-volatile array to second volatile array along the second data bus; reverse transfer is disclosed in the specification but not added here.",
+        "Flash/SRAM labels in the title and embodiments do not replace the broader non-volatile/volatile words actually printed in Claim 1.",
+        "Simultaneous operation, a third array, SRAM/dual-port restrictions and particular latches or multiplexers appear in dependent claims or embodiments.",
+        "Figure 1 numbers 12/16/14/18 and the specification first/second/third/fourth enumeration must not be confused with Claim 1 first non-volatile/second volatile naming.",
+        "No Figure 3 exists. Current three-figure contract cannot truthfully accept this candidate without a separately reviewed schema change."
+      ],
+      "correctionCertificateCheck": {
+        "pdfPages": 6,
+        "allPagesVisuallyInspected": true,
+        "certificatePagesObserved": [],
+        "finalPage": {
+          "page": 6,
+          "printedColumns": [
+            5,
+            6
+          ],
+          "observation": "Claim 1 begins in column 5; dependent claims end with Claim 12 and end marks in column 6. No appended certificate."
+        },
+        "publicationKind": "B1 as printed; no reissue designation on this source",
+        "limit": "This exact PDF only. Separate later corrections/reissues/current rights were not checked."
+      },
+      "scope": {
+        "claim1": "full-text technical review",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "actual Figures 1 and 2 aligned; Figure 3 absent",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": {
+        "permittedRecordChange": [
+          "claimReview"
+        ],
+        "preserveAllExistingRecordFields": true,
+        "preserveExistingMetadataNotes": true,
+        "tier": 2,
+        "recordStatus": "source-verified",
+        "productWritesPerformed": false,
+        "testsRunByThisReviewer": false,
+        "productReady": false,
+        "pending": "Parent/root bounded checks with the strict available-figure-inventory validator candidate; root is sole product writer."
+      },
+      "schemaCompatibility": {
+        "publicationId": "US6246634B1",
+        "status": "candidate-for-reviewed-available-figure-contract",
+        "productReady": false,
+        "helperObserved": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\patent-builder-helper.mjs",
+          "bytes": 24953,
+          "sha256": "37ec8fcace0da28c8e7bfe369ca373907f775afb7d265051ba64ebe6673913ee"
+        },
+        "actualFigureCount": 2,
+        "actualFigureIds": [
+          1,
+          2
+        ],
+        "figure3Exists": false,
+        "figureInventoryEvidence": [
+          {
+            "page": 1,
+            "observation": "Front page states 2 Drawing Sheets."
+          },
+          {
+            "page": 2,
+            "observation": "Sheet 1 of 2 contains Figure 1."
+          },
+          {
+            "page": 3,
+            "observation": "Sheet 2 of 2 contains Figure 2."
+          },
+          {
+            "page": 4,
+            "printedColumn": 2,
+            "observation": "Brief Description lists only Figures 1 and 2."
+          }
+        ],
+        "currentContract": {
+          "evidenceScopeFigures": "figures-1-to-3-aligned",
+          "figureAlignmentCount": 3,
+          "figureIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        "proposedCandidate": {
+          "evidenceScopeFigures": "available-figures-aligned",
+          "figureAlignmentCount": 2,
+          "figureIds": [
+            1,
+            2
+          ],
+          "figureInventory": "Complete all-drawing-sheets-visually-reviewed inventory, original PDF/date/audit binding and actual page-image fingerprints."
+        },
+        "expectedCurrentValidation": "reject",
+        "expectedFirstReason": "Claim review must preserve evidence boundaries and unknowns",
+        "otherBlocker": "Even changing only the scope label would still fail the exactly-three-figure guard.",
+        "actualValidationExecuted": false,
+        "resolutionOwner": "Parent supplied the strict available-figures inventory shape; parent/root will run candidate-validator checks and decide product application. No product or validator changes by this reviewer.",
+        "prohibitedWorkarounds": [
+          "Do not fabricate Figure 3.",
+          "Do not duplicate another figure as Figure 3.",
+          "Do not claim figures-1-to-3-aligned for this publication.",
+          "Do not bypass the current validator."
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\builder-input.json",
+          "bytes": 16842,
+          "sha256": "e5c8901dbc9a9a4b8d56678e5445d6ad7faff0fe6c895be990fcefb818290ef5",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\builder-input.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\claim1-crop.png",
+          "bytes": 187535,
+          "sha256": "1077719468fb4090ab1d0e60d1d77b1bc601eaf2a11f7dc65fad5166b1960b86",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\claim1-crop.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\claim1-transcript.txt",
+          "bytes": 1167,
+          "sha256": "ef4b7b6181fe0233d60f456d9b3575fdcc4d8bb79f145fa9c433df4c50a85487",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\claimReview-object.json",
+          "bytes": 12965,
+          "sha256": "ed640d8d313a18429e66602194cbe486d1f3187f38f71358a0f944d44867bde6",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\claimReview-object.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-1-text.txt",
+          "bytes": 2107,
+          "sha256": "3fd3957b13da3c89dcd36a5226f9e7d3d6e89824681765fc92afaccf60fee252",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-1.png",
+          "bytes": 378537,
+          "sha256": "e6c73c5b5316a9523a8c6728122db2284ffb6fad2fd170c9e3559f2ed945c6cf",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-2-text.txt",
+          "bytes": 707,
+          "sha256": "bd5f305092818b989884b49fdcae18ccd414c60e7e2c3368e50ccc6c36407ed8",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-2.png",
+          "bytes": 295426,
+          "sha256": "d979dc8dd5c17414fee712ccf8e834e87eb2d0ad3c621ba8beb2afd9dd7da840",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-2.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-3-text.txt",
+          "bytes": 160,
+          "sha256": "5eccac279e7af4d07e2f0e739b1aaeaff548916567468dab610bb1d6dcdab455",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-3.png",
+          "bytes": 141257,
+          "sha256": "70275619af2d29c84fd1111dc3ccfb6112a153e5d1591d06f4a6665723822757",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-4-text.txt",
+          "bytes": 7149,
+          "sha256": "e16caad91f2d5ba99bea9feb86d6a2b41af4e1bb3fce1c668840aea39ce17a8a",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-4.png",
+          "bytes": 868926,
+          "sha256": "9e2be281742c75c970fb9321c911193420bfe0c8606cc72c7308301c4e8e02f8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-5-text.txt",
+          "bytes": 7299,
+          "sha256": "c38f0f8d8df5a5ae4bf5465ab87d6b320998a336fe75c790116d7b8fbb6b922b",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-5.png",
+          "bytes": 898991,
+          "sha256": "582d85f041af070eb33a72ff8d5030623557de75b825dda1761bd5649b9ed9fd",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-6-text.txt",
+          "bytes": 7095,
+          "sha256": "790947ee44a2b97ff5a644665863f065ad94ac8b6c9116d16f1247f9c9eb2ff5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\page-6.png",
+          "bytes": 839181,
+          "sha256": "b67ab33ffd6257ab30635f234e2320c32c12a52eef9fa737b6a779faf6e8c77f",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\page-6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\prepare-review.py",
+          "bytes": 26143,
+          "sha256": "8f798a6c72815d9b1e435c849cbeeade80a2947aa8c1d2ac052b03ee15e0eb82",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\prepare-review.py"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\record-en-before.json",
+          "bytes": 4112,
+          "sha256": "48438d0a0f3feaf2e1b5e227f244af8af6a3ee7a18ccb2260e8e5bb7fcbd3a24",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\record-en-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\record-zh-before.json",
+          "bytes": 3810,
+          "sha256": "0d6201bc5d20048b8b035202371aaba9a77e3d082a8f93e8a1ce87c947bbc913",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\record-zh-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\schema-compatibility.json",
+          "bytes": 2145,
+          "sha256": "572826097d91d32aef515a40383fe08aaebe09d5f534dbf94bf76bc6082c778a",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\schema-compatibility.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\selection-rationale.json",
+          "bytes": 570,
+          "sha256": "5715181ad50c442798458acb6eb50a66b09604e17964f41f4bcd96885156cb1a",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\selection-rationale.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\source-review-before.json",
+          "bytes": 4983,
+          "sha256": "7475dc387e6ffb6e6e955b1f04130cabab9811557a9f681c6af439064a423f0c",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\source-review-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\source.json",
+          "bytes": 1149,
+          "sha256": "2154cbb044d95f025339c4f2485b0130e3fc84d8378daf70ae01659a09e04c83",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\source.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\US6246634B1.pdf",
+          "bytes": 617541,
+          "sha256": "78a3d1c1373da696b801e08c42b6ee099260a0696e8e6bf77eef5ac2bf5e78b3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\US6246634B1.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch07\\sst\\verified-publication-before.json",
+          "bytes": 2674,
+          "sha256": "b78d7646598ed8479dd0e08996a368124512ec1dc36e41eba13c4eced419efa1",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\verified-publication-before.json"
+        }
+      ],
+      "unicodeCheck": {
+        "encoding": "UTF-8",
+        "replacementCharacterPresent": false
+      },
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch07\\sst\\audit.json",
+        "bytes": 49795,
+        "sha256": "c0489b6d97580824adef40243cd12a1f65d278fc5a1a6b7eb74fdaedf0628ba9"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch07/claim-review-batch07-audit.json",
+      "sha256": "81d41ca3c927d0dfff67019564596d296f2391e4fd6ad77926a76a97058d4b5f"
+    },
+    "receipt": ".tmp/claim-review-batch07/preservation-receipt.json",
+    "sourceManifestSha256": "df1cfa1a8c9b0db55d4a6593a20620702daccccdb829c5a940f29f211d5e3c94",
+    "scope": "All 100 frozen source files retained byte-for-byte. Only artifact paths and canonical local PDF paths in this derived audit are rebound to their preserved copies; the original complete audit remains unchanged.",
+    "inventoryImageBindingCheck": ".tmp/claim-review-batch07/inventory-image-binding-check.json"
+  },
+  "integrationContract": {
+    "revision3ManifestSha256": "d51f7cffb90ccf63be396efe198f8cf8df622f3ebce365c29716a2090ce57215",
+    "helperBefore": "37ec8fcace0da28c8e7bfe369ca373907f775afb7d265051ba64ebe6673913ee",
+    "helperAfter": "0968e0fb046d4f74e2a68f5e9c684062f1592b148141716447407e33ce609339",
+    "actualRuntimeUiSHA256": "5b3a6128c009195db03c93e25835241937533ac7e0fb9f4011ac7ecc8c6e8c8d",
+    "runtimeOverlay": "Use actual Batch12 UI and dependencies; frozen payload UI fingerprint remains historical. No runtime-only module is applied.",
+    "tests": "Original contract 5/5; image-uniqueness affected tests 2/2; Batch12 UI rebind renderer 1/1; source payload checks 3/3. No rerun in this assembly."
+  }
+}

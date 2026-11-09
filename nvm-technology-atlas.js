@@ -519,7 +519,7 @@ function initializePatentMap() {
       if (summaryRow) {
         summaryRow.hidden = vendor.hidden;
         const countBadge = summaryRow.querySelector('[data-map-summary-count]');
-        if (countBadge) countBadge.textContent = `${visible.length} ${en ? 'Grants' : '件'}`;
+        if (countBadge) countBadge.textContent = `${visible.length} ${en ? 'Publications' : '份公報'}`;
       }
       for (const cell of row.querySelectorAll('[data-map-cell]')) {
         const hits = visible.filter(record=>record.closest('[data-map-family]').dataset.mapTechnology === cell.dataset.mapCell);

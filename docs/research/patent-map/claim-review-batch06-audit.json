@@ -1,0 +1,2006 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch06",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch06-audit.json",
+  "selection": {
+    "schemaVersion": 1,
+    "selectedBeforeReadingClaims": true,
+    "selectedAtUtc": "2026-11-07T16:20:28.662040+00:00",
+    "baseline": {
+      "publications": 660,
+      "sourceReviewed": 183,
+      "claimReviewed": 11
+    },
+    "rationale": "Requested contrast in existing source-reviewed subject matter, not claim length: Nantero isolation/logic and documented NVM test-peripheral use versus previously reviewed storage cell; Floadia reissue voltage control versus previously reviewed fin cell. Claim wording is to be determined from the actual PDF.",
+    "publicationCountDelta": 0,
+    "records": [
+      {
+        "id": "US7289357B2",
+        "vendor": "nantero",
+        "familyId": "nantero-nvm-publications-family",
+        "originalTitle": "ISOLATION STRUCTURE FOR DEFLECTABLE NANOTUBE ELEMENTS",
+        "selectionReason": "Isolation/logic and documented ring-oscillator NVM stress-test context; not an assumption that Claim 1 is a ring oscillator or a nonvolatile memory cell.",
+        "pdfSha256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3"
+      },
+      {
+        "id": "USRE46203E1",
+        "vendor": "floadia",
+        "familyId": "floadia-nvm-publications-family",
+        "originalTitle": "NON-VOLATILE SEMICONDUCTOR MEMORY DEVICE",
+        "selectionReason": "Reissued semiconductor-memory voltage-control subject matter; preserve printed amendment notation and compare only front-page-stated original relation, without legal effect inference.",
+        "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001"
+      }
+    ]
+  },
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US7289357B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T16:27:01.508870+00:00",
+      "reviewLevel": "claim1-text-reviewed",
+      "source": {
+        "publicationId": "US7289357B2",
+        "originalPath": "C:\\Users\\Sam\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\index-batch09-nantero\\US7289357B2.pdf",
+        "localPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\US7289357B2.pdf",
+        "pdfByteLength": 1754927,
+        "pdfSHA256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3",
+        "pdfPageCount": 28,
+        "pdfUrl": "https://patentimages.storage.googleapis.com/78/f3/06/4d2336bd6fac77/US7289357B2.pdf",
+        "publicationDate": "2007-10-30",
+        "copiedAtUtc": "2026-11-07T16:20:31.530050+00:00",
+        "bytes": 1754927,
+        "sha256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3",
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\US7289357B2.pdf",
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\US7289357B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/78/f3/06/4d2336bd6fac77/US7289357B2.pdf",
+        "origin": "Exact copy of the previously saved Google-hosted original publication PDF; no new network retrieval.",
+        "sourceUnchangedAtReview": true,
+        "originalSavedSource": {
+          "path": "C:\\Users\\Sam\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\index-batch09-nantero\\US7289357B2.pdf",
+          "bytes": 1754927,
+          "sha256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3"
+        }
+      },
+      "selectionEvidence": {
+        "receipt": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\selection-rationale.json",
+          "bytes": 609,
+          "sha256": "85bc4f1e0ff980d357aea180cf58bef6b3be03bcb2b188837fbe8a5a07063863",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\selection-rationale.json"
+        },
+        "selectedBeforeClaimExtraction": true,
+        "reason": "Isolation/logic and NVM test-peripheral disclosure complements existing Nantero cell reviews; not selected for claim length. Ring oscillator discussion was not assumed to be Claim 1."
+      },
+      "claim1": {
+        "publicationId": "US7289357B2",
+        "claimNumber": 1,
+        "claimType": "apparatus-isolation-structure",
+        "text": "1. An isolation structure for a deflectable nanotube element, comprising:\na pair of electrodes disposed on opposite sides of a deflectable nanotube element, at least a portion of the deflectable nanotube element being anchored to a support structure, at least one of said pair of electrodes being an output terminal for a signal carried on the deflectable nanotube element, said pair producing substantially the same but opposing electrostatic forces on the deflectable nanotube element, so that the position of the deflectable nanotube element near the pair of electrodes is substantially unaffected by the electrical state of the output terminal; and\na control electrode disposed between the support structure and one of the pair of electrodes so as to control the position of the deflectable nanotube element.",
+        "sourceSegments": [
+          {
+            "page": 28,
+            "printedColumn": 14,
+            "description": "Full Claim 1, from apparatus preamble through control-electrode clause, ending immediately before Claim 2."
+          }
+        ],
+        "normalization": "Only line wrapping and line-end word hyphenation normalized; punctuation, word order and both substantially qualifiers retained. Manual transcription visually checked against image-only PDF page 28.",
+        "pdfSHA256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3",
+        "transcriptFile": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\claim1-transcript.txt",
+          "bytes": 816,
+          "sha256": "366fe16052c0f8551043c84d0d2e4f59d2a4a0d5cb680650adba234eda1df142",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\claim1-transcript.txt"
+        }
+      },
+      "dependentClaims": {
+        "claimsReviewed": [
+          2
+        ],
+        "page": 28,
+        "printedColumn": 14,
+        "claim2Text": "2. The structure of claim 1 wherein said electrodes are in low resistance electrical communication.",
+        "scope": "Boundary note only: the low-resistance connection is additional to Claim 1."
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "visualReviewDepth": {
+        "fullPageImages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "structuralContactSheetPages": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "structuralOnlyPages": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "statement": "Every page has structural coverage; only the listed full-page images were inspected at reading size. Structural coverage is not a deep technical review of every drawing or all incorporated references."
+      },
+      "textExtractionPages": [
+        {
+          "page": 1,
+          "extractedCharacters": 5594
+        },
+        {
+          "page": 2,
+          "extractedCharacters": 8160
+        },
+        {
+          "page": 3,
+          "extractedCharacters": 7110
+        },
+        {
+          "page": 4,
+          "extractedCharacters": 69
+        },
+        {
+          "page": 5,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 6,
+          "extractedCharacters": 393
+        },
+        {
+          "page": 7,
+          "extractedCharacters": 250
+        },
+        {
+          "page": 8,
+          "extractedCharacters": 298
+        },
+        {
+          "page": 9,
+          "extractedCharacters": 338
+        },
+        {
+          "page": 10,
+          "extractedCharacters": 270
+        },
+        {
+          "page": 11,
+          "extractedCharacters": 363
+        },
+        {
+          "page": 12,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 13,
+          "extractedCharacters": 118
+        },
+        {
+          "page": 14,
+          "extractedCharacters": 585
+        },
+        {
+          "page": 15,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 16,
+          "extractedCharacters": 614
+        },
+        {
+          "page": 17,
+          "extractedCharacters": 119
+        },
+        {
+          "page": 18,
+          "extractedCharacters": 437
+        },
+        {
+          "page": 19,
+          "extractedCharacters": 821
+        },
+        {
+          "page": 20,
+          "extractedCharacters": 423
+        },
+        {
+          "page": 21,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 22,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 23,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 24,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 25,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 26,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 27,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 28,
+          "extractedCharacters": 0
+        }
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 4,
+          "discussionPage": 24,
+          "discussionColumn": 5,
+          "note": {
+            "zh": "圖 1A/B 以奈米管 103、支撐 104、兩側輸出電極 102a/102b、控制電極 101 與 F2/F3 對照 Claim 1 結構及相反靜電力；平面圖 1C 在 p5。支撐與訊號傳送另見 p23 欄 4，控制動作見 p24 欄 6，隔離說明續至 p25 欄 7。圖中的電極連接、絕緣表面 101a 與幾何尺寸是實施例，不能單憑圖示認定 Claim 1 要求它們。",
+            "en": "Figures 1A/B align nanotube 103, support 104, opposite output electrodes 102a/102b, control electrode 101 and F2/F3 with Claim 1 structure and opposing forces; plan view 1C is on p5. Support/signal transfer are also described in p23 column 4, control operation in p24 column 6 and isolation in p25 column 7. The drawn electrode connection, insulating surface 101a and geometry are embodiment details, not requirements imported into Claim 1 from the drawing."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 6,
+          "discussionPage": 25,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖 2A/B 是隔離開關的變體，奈米管與電極之間的間隙實質相同，控制電極 101 和輸出電極 102a 部分以絕緣材料 206 分隔。這些等間隙及 206 細節支援說明書實施例；Claim 1 未明文要求它們，也不能由此圖單獨證明全部功能條件。",
+            "en": "Figures 2A/B are a switch variant with substantially equal element-to-electrode gaps and insulating material 206 partially separating control electrode 101 from output electrode 102a. These gap and material details support an embodiment; Claim 1 does not expressly require them, and this drawing alone does not prove every functional condition."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 7,
+          "discussionPage": 25,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖 3A/B 類似圖 2，但增加連接奈米管 103 的訊號電極 306；說明書稱此可降低有效電阻。306 及降低電阻是該實施例的揭露，不加入 Claim 1，也未作性能量測。圖 1–3 在此處均是所述實施例，並未被標為先前技術圖。",
+            "en": "Figures 3A/B resemble Figure 2 but add signal electrode 306 connected to nanotube 103; the specification attributes reduced effective resistance to that addition. Electrode 306 and the resistance statement remain embodiment disclosure, not added Claim 1 limitations or measured performance. Figures 1–3 are described embodiments here, not drawings labelled as prior art."
+          }
+        }
+      ],
+      "supplementaryEvidence": [
+        {
+          "figure": "1C",
+          "page": 5,
+          "discussionPage": 23,
+          "discussionColumn": 4,
+          "note": "Plan view of the Figure 1 switch; supports layout only, not additional claim restrictions."
+        },
+        {
+          "figure": "17A/B",
+          "page": 21,
+          "discussionPage": 26,
+          "discussionColumn": 10,
+          "note": "Ring oscillator 1700, start/stop 1702, output 1704 and NOR input stage 1706 are application disclosure. Column 10 expressly identifies stressing a nonvolatile nanotube storage device by switching ON/OFF. Claim 1 does not require an oscillator or NVM storage."
+        },
+        {
+          "page": 27,
+          "printedColumns": [
+            11,
+            12
+          ],
+          "note": "Generally volatile embodiments, unconnected output electrodes at different voltages, and possible volatile/nonvolatile/mixed designs are disclosed alternatives. They do not erase the Claim 1 force/position conditions or establish memory retention/performance."
+        },
+        {
+          "page": 22,
+          "printedColumn": 2,
+          "continuedOn": {
+            "page": 23,
+            "printedColumn": 3
+          },
+          "note": "Discussion of memory-cell publications is background. It is not treated as Claim 1 subject matter or independent NVM admission evidence."
+        }
+      ],
+      "limitations": [
+        {
+          "id": "L1",
+          "claimText": "An isolation structure for a deflectable nanotube element, comprising: a pair of electrodes disposed on opposite sides of a deflectable nanotube element,",
+          "claimSource": {
+            "pdfPage": 28,
+            "printedColumn": 14
+          },
+          "summary": {
+            "zh": "主體為可撓曲奈米管元件的隔離結構，具有分置於該奈米管元件兩側的一對電極。",
+            "en": "The subject is an isolation structure for a deflectable nanotube element, with a pair of electrodes on opposite sides of that element."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 23,
+              "printedColumn": 4
+            },
+            {
+              "page": 24,
+              "printedColumn": 5
+            }
+          ],
+          "boundary": "The drawing and specification explain the disclosed embodiment; no unrecited geometry, connection, material or application is imported."
+        },
+        {
+          "id": "L2",
+          "claimText": "at least a portion of the deflectable nanotube element being anchored to a support structure,",
+          "claimSource": {
+            "pdfPage": 28,
+            "printedColumn": 14
+          },
+          "summary": {
+            "zh": "可撓曲奈米管元件至少一部分錨定於支撐結構。",
+            "en": "At least a portion of the deflectable nanotube element is anchored to a support structure."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 23,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "The drawing and specification explain the disclosed embodiment; no unrecited geometry, connection, material or application is imported."
+        },
+        {
+          "id": "L3",
+          "claimText": "at least one of said pair of electrodes being an output terminal for a signal carried on the deflectable nanotube element,",
+          "claimSource": {
+            "pdfPage": 28,
+            "printedColumn": 14
+          },
+          "summary": {
+            "zh": "該對電極中至少一個是輸出端，用於傳送奈米管元件上所承載的訊號。",
+            "en": "At least one electrode of the pair is an output terminal for a signal carried on the deflectable nanotube element."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 24,
+              "printedColumn": 5
+            },
+            {
+              "page": 24,
+              "printedColumn": 6
+            }
+          ],
+          "boundary": "The drawing and specification explain the disclosed embodiment; no unrecited geometry, connection, material or application is imported."
+        },
+        {
+          "id": "L4",
+          "claimText": "said pair producing substantially the same but opposing electrostatic forces on the deflectable nanotube element, so that the position of the deflectable nanotube element near the pair of electrodes is substantially unaffected by the electrical state of the output terminal; and",
+          "claimSource": {
+            "pdfPage": 28,
+            "printedColumn": 14
+          },
+          "summary": {
+            "zh": "該對電極對奈米管元件產生實質相同而方向相反的靜電力，使元件在該對電極附近的位置實質不受輸出端電氣狀態影響；保留兩處 substantially 限定。",
+            "en": "The pair produces substantially the same but opposing electrostatic forces on the element, so that its position near the pair is substantially unaffected by the electrical state of the output terminal. Both substantially qualifiers are retained."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 24,
+              "printedColumn": 5
+            },
+            {
+              "page": 25,
+              "printedColumn": 7
+            }
+          ],
+          "boundary": "The drawing and specification explain the disclosed embodiment; no unrecited geometry, connection, material or application is imported."
+        },
+        {
+          "id": "L5",
+          "claimText": "a control electrode disposed between the support structure and one of the pair of electrodes so as to control the position of the deflectable nanotube element.",
+          "claimSource": {
+            "pdfPage": 28,
+            "printedColumn": 14
+          },
+          "summary": {
+            "zh": "控制電極位於支撐結構與該對電極之一之間，以控制可撓曲奈米管元件的位置。",
+            "en": "A control electrode lies between the support structure and one electrode of the pair so as to control the position of the deflectable nanotube element."
+          },
+          "figureSources": [
+            1
+          ],
+          "specificationSources": [
+            {
+              "page": 23,
+              "printedColumn": 4
+            },
+            {
+              "page": 24,
+              "printedColumn": 6
+            }
+          ],
+          "boundary": "The drawing and specification explain the disclosed embodiment; no unrecited geometry, connection, material or application is imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是可撓曲奈米管元件的隔離結構裝置項。兩側電極對元件產生實質相同而方向相反的靜電力，使其在電極對附近的位置實質不受輸出端電氣狀態影響；另外以位於支撐結構與一個電極之間的控制電極控制其位置。Claim 1 本身不要求環形振盪器、記憶單元或非揮發性保存。本項為逐字技術核對，未作法律上的權利範圍判定。",
+          "limitations": [
+            "主體為可撓曲奈米管元件的隔離結構，具有分置於該奈米管元件兩側的一對電極。",
+            "可撓曲奈米管元件至少一部分錨定於支撐結構。",
+            "該對電極中至少一個是輸出端，用於傳送奈米管元件上所承載的訊號。",
+            "該對電極對奈米管元件產生實質相同而方向相反的靜電力，使元件在該對電極附近的位置實質不受輸出端電氣狀態影響；保留兩處 substantially 限定。",
+            "控制電極位於支撐結構與該對電極之一之間，以控制可撓曲奈米管元件的位置。"
+          ],
+          "dependentClaimBoundary": "同頁欄 14 的 Claim 2 才增加該對電極處於低電阻電連通的限制。不能把圖 1 的電極連接、等電位實施例或 Claim 2 的附加條件回填至 Claim 1；Claim 1 的靜電力與位置條件仍須保留。公報列有兩項請求項，本次沒有其他獨立項可供混同。",
+          "specificationBoundary": "圖 1A/B（p4；平面圖 1C 在 p5）及 p23–25 欄 4–7 對照奈米管 103、支撐 104、輸出電極 102a/102b、控制電極 101 與相反的力 F2/F3。圖 2 的等間隙與絕緣材料 206、圖 3 的額外訊號電極 306，均為實施例細節，非 Claim 1 明文限制。說明書 p27 欄 11 另容許輸出電極未連接且電壓不同的變體，不能因此刪除 Claim 1 的作用條件。圖 17（p21）及 p26 欄 10 的環形振盪器可用於非揮發性奈米管儲存裝置的開關壓力測試，屬應用揭露；p22–23 的記憶體背景引用也不是 Claim 1 限制。尺寸、材料、接觸機制、一般揮發性實施例與預期性能均不升格為 Claim 1 必要條件。",
+          "unknowns": "現行所有權、法律狀態、有效性、個別請求項優先權、完整全球同族、審查歷程、產品實施與自由實施判斷均未核定；速度、耐久度、保存時間與隔離效果未獨立量測。此 28 頁 PDF 的頁面結構檢查與末頁視讀未見附加更正證書，但未查證另行發布的更正文件或後續程序。substantially 等用語的法律解釋保持未決。"
+        },
+        "en": {
+          "summary": "Claim 1 is an apparatus claim to an isolation structure for a deflectable nanotube element. Opposite-side electrodes produce substantially the same but opposing electrostatic forces, leaving the element position near the pair substantially unaffected by the output terminal electrical state; a control electrode between the support and one paired electrode controls its position. Claim 1 itself does not require a ring oscillator, memory cell or nonvolatile retention. This is a textual technical review, not legal claim construction.",
+          "limitations": [
+            "The subject is an isolation structure for a deflectable nanotube element, with a pair of electrodes on opposite sides of that element.",
+            "At least a portion of the deflectable nanotube element is anchored to a support structure.",
+            "At least one electrode of the pair is an output terminal for a signal carried on the deflectable nanotube element.",
+            "The pair produces substantially the same but opposing electrostatic forces on the element, so that its position near the pair is substantially unaffected by the electrical state of the output terminal. Both substantially qualifiers are retained.",
+            "A control electrode lies between the support structure and one electrode of the pair so as to control the position of the deflectable nanotube element."
+          ],
+          "dependentClaimBoundary": "Claim 2, in the same column 14, adds low-resistance electrical communication between the paired electrodes. The connected/equal-potential Figure 1 embodiment and the additional Claim 2 condition are not imported into Claim 1; the Claim 1 force and position conditions remain. The publication contains two claims, with no other independent claim to conflate here.",
+          "specificationBoundary": "Figures 1A/B (p4; plan view 1C on p5) and p23–25 columns 4–7 align nanotube 103, support 104, output electrodes 102a/102b, control electrode 101 and opposing forces F2/F3. Figure 2 equal gaps and insulating material 206, and Figure 3 additional signal electrode 306, are embodiment details rather than express Claim 1 limitations. Page 27 column 11 also allows unconnected output electrodes at different voltages; that alternative does not remove the Claim 1 functional conditions. Figure 17 (p21) and p26 column 10 disclose a ring oscillator used to stress-switch a nonvolatile nanotube storage device; this is application disclosure. The memory background citations on p22–23 likewise are not Claim 1 limitations. Dimensions, materials, contact mechanisms, generally volatile embodiments and anticipated performance are not promoted into mandatory Claim 1 features.",
+          "unknowns": "Current ownership, legal status, validity, individual-claim priority entitlement, complete global family, prosecution history, product implementation and freedom to operate remain unverified. Speed, endurance, retention and isolation performance were not independently measured. Structural screening of this 28-page PDF and visual inspection of its last page found no appended correction certificate, but separately published corrections or subsequent proceedings were not investigated. Legal interpretation of substantially and other terms remains open."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7289357B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 28,
+        "source": {
+          "title": "US7289357B2 · Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/78/f3/06/4d2336bd6fac77/US7289357B2.pdf",
+          "date": "2007-10-30",
+          "dateKind": "published",
+          "page": 28,
+          "printedColumn": 14,
+          "pdfSHA256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch06-audit.json#US7289357B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是可撓曲奈米管元件的隔離結構裝置項。兩側電極對元件產生實質相同而方向相反的靜電力，使其在電極對附近的位置實質不受輸出端電氣狀態影響；另外以位於支撐結構與一個電極之間的控制電極控制其位置。Claim 1 本身不要求環形振盪器、記憶單元或非揮發性保存。本項為逐字技術核對，未作法律上的權利範圍判定。",
+            "limitations": [
+              "主體為可撓曲奈米管元件的隔離結構，具有分置於該奈米管元件兩側的一對電極。",
+              "可撓曲奈米管元件至少一部分錨定於支撐結構。",
+              "該對電極中至少一個是輸出端，用於傳送奈米管元件上所承載的訊號。",
+              "該對電極對奈米管元件產生實質相同而方向相反的靜電力，使元件在該對電極附近的位置實質不受輸出端電氣狀態影響；保留兩處 substantially 限定。",
+              "控制電極位於支撐結構與該對電極之一之間，以控制可撓曲奈米管元件的位置。"
+            ],
+            "dependentClaimBoundary": "同頁欄 14 的 Claim 2 才增加該對電極處於低電阻電連通的限制。不能把圖 1 的電極連接、等電位實施例或 Claim 2 的附加條件回填至 Claim 1；Claim 1 的靜電力與位置條件仍須保留。公報列有兩項請求項，本次沒有其他獨立項可供混同。",
+            "specificationBoundary": "圖 1A/B（p4；平面圖 1C 在 p5）及 p23–25 欄 4–7 對照奈米管 103、支撐 104、輸出電極 102a/102b、控制電極 101 與相反的力 F2/F3。圖 2 的等間隙與絕緣材料 206、圖 3 的額外訊號電極 306，均為實施例細節，非 Claim 1 明文限制。說明書 p27 欄 11 另容許輸出電極未連接且電壓不同的變體，不能因此刪除 Claim 1 的作用條件。圖 17（p21）及 p26 欄 10 的環形振盪器可用於非揮發性奈米管儲存裝置的開關壓力測試，屬應用揭露；p22–23 的記憶體背景引用也不是 Claim 1 限制。尺寸、材料、接觸機制、一般揮發性實施例與預期性能均不升格為 Claim 1 必要條件。",
+            "unknowns": "現行所有權、法律狀態、有效性、個別請求項優先權、完整全球同族、審查歷程、產品實施與自由實施判斷均未核定；速度、耐久度、保存時間與隔離效果未獨立量測。此 28 頁 PDF 的頁面結構檢查與末頁視讀未見附加更正證書，但未查證另行發布的更正文件或後續程序。substantially 等用語的法律解釋保持未決。"
+          },
+          "en": {
+            "summary": "Claim 1 is an apparatus claim to an isolation structure for a deflectable nanotube element. Opposite-side electrodes produce substantially the same but opposing electrostatic forces, leaving the element position near the pair substantially unaffected by the output terminal electrical state; a control electrode between the support and one paired electrode controls its position. Claim 1 itself does not require a ring oscillator, memory cell or nonvolatile retention. This is a textual technical review, not legal claim construction.",
+            "limitations": [
+              "The subject is an isolation structure for a deflectable nanotube element, with a pair of electrodes on opposite sides of that element.",
+              "At least a portion of the deflectable nanotube element is anchored to a support structure.",
+              "At least one electrode of the pair is an output terminal for a signal carried on the deflectable nanotube element.",
+              "The pair produces substantially the same but opposing electrostatic forces on the element, so that its position near the pair is substantially unaffected by the electrical state of the output terminal. Both substantially qualifiers are retained.",
+              "A control electrode lies between the support structure and one electrode of the pair so as to control the position of the deflectable nanotube element."
+            ],
+            "dependentClaimBoundary": "Claim 2, in the same column 14, adds low-resistance electrical communication between the paired electrodes. The connected/equal-potential Figure 1 embodiment and the additional Claim 2 condition are not imported into Claim 1; the Claim 1 force and position conditions remain. The publication contains two claims, with no other independent claim to conflate here.",
+            "specificationBoundary": "Figures 1A/B (p4; plan view 1C on p5) and p23–25 columns 4–7 align nanotube 103, support 104, output electrodes 102a/102b, control electrode 101 and opposing forces F2/F3. Figure 2 equal gaps and insulating material 206, and Figure 3 additional signal electrode 306, are embodiment details rather than express Claim 1 limitations. Page 27 column 11 also allows unconnected output electrodes at different voltages; that alternative does not remove the Claim 1 functional conditions. Figure 17 (p21) and p26 column 10 disclose a ring oscillator used to stress-switch a nonvolatile nanotube storage device; this is application disclosure. The memory background citations on p22–23 likewise are not Claim 1 limitations. Dimensions, materials, contact mechanisms, generally volatile embodiments and anticipated performance are not promoted into mandatory Claim 1 features.",
+            "unknowns": "Current ownership, legal status, validity, individual-claim priority entitlement, complete global family, prosecution history, product implementation and freedom to operate remain unverified. Speed, endurance, retention and isolation performance were not independently measured. Structural screening of this 28-page PDF and visual inspection of its last page found no appended correction certificate, but separately published corrections or subsequent proceedings were not investigated. Legal interpretation of substantially and other terms remains open."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 4,
+            "discussionPage": 24,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "圖 1A/B 以奈米管 103、支撐 104、兩側輸出電極 102a/102b、控制電極 101 與 F2/F3 對照 Claim 1 結構及相反靜電力；平面圖 1C 在 p5。支撐與訊號傳送另見 p23 欄 4，控制動作見 p24 欄 6，隔離說明續至 p25 欄 7。圖中的電極連接、絕緣表面 101a 與幾何尺寸是實施例，不能單憑圖示認定 Claim 1 要求它們。",
+              "en": "Figures 1A/B align nanotube 103, support 104, opposite output electrodes 102a/102b, control electrode 101 and F2/F3 with Claim 1 structure and opposing forces; plan view 1C is on p5. Support/signal transfer are also described in p23 column 4, control operation in p24 column 6 and isolation in p25 column 7. The drawn electrode connection, insulating surface 101a and geometry are embodiment details, not requirements imported into Claim 1 from the drawing."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 6,
+            "discussionPage": 25,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "圖 2A/B 是隔離開關的變體，奈米管與電極之間的間隙實質相同，控制電極 101 和輸出電極 102a 部分以絕緣材料 206 分隔。這些等間隙及 206 細節支援說明書實施例；Claim 1 未明文要求它們，也不能由此圖單獨證明全部功能條件。",
+              "en": "Figures 2A/B are a switch variant with substantially equal element-to-electrode gaps and insulating material 206 partially separating control electrode 101 from output electrode 102a. These gap and material details support an embodiment; Claim 1 does not expressly require them, and this drawing alone does not prove every functional condition."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 7,
+            "discussionPage": 25,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "圖 3A/B 類似圖 2，但增加連接奈米管 103 的訊號電極 306；說明書稱此可降低有效電阻。306 及降低電阻是該實施例的揭露，不加入 Claim 1，也未作性能量測。圖 1–3 在此處均是所述實施例，並未被標為先前技術圖。",
+              "en": "Figures 3A/B resemble Figure 2 but add signal electrode 306 connected to nanotube 103; the specification attributes reduced effective resistance to that addition. Electrode 306 and the resistance statement remain embodiment disclosure, not added Claim 1 limitations or measured performance. Figures 1–3 are described embodiments here, not drawings labelled as prior art."
+            }
+          }
+        ]
+      },
+      "correctionCertificateCheck": {
+        "pdfPages": 28,
+        "allPagesStructuralCoverage": true,
+        "textSearchOnlyInsufficient": true,
+        "imageOnlyBodyPages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "finalPageVisualCheck": {
+          "page": 28,
+          "printedColumns": [
+            13,
+            14
+          ],
+          "observation": "References followed by Claims 1 and 2 and end-of-document marks; not a certificate."
+        },
+        "certificatePagesObserved": [],
+        "limit": "No appended certificate observed within this exact PDF. No claim that separately published corrections or later proceedings do not exist."
+      },
+      "observations": [
+        "The actual Claim 1 is an isolation structure, not a ring-oscillator claim.",
+        "Substantially is present both in the force limitation and the positional-result limitation.",
+        "Claim 2 adds low-resistance electrical communication; the Claim 1 pair is not silently rewritten as a shorted pair.",
+        "Figures 1–3 are disclosed embodiments; Figure 2 and Figure 3 additional details remain specification-only.",
+        "No measured performance, current ownership, legal validity, complete family or product conclusion is inferred."
+      ],
+      "scope": {
+        "claim1": "full-text technical review",
+        "dependentClaims": "Claim 2 boundary only",
+        "figures": "Figures 1–3 aligned, Figure 17 application context",
+        "specification": "disclosure context and boundaries only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": {
+        "permittedRecordChange": [
+          "claimReview"
+        ],
+        "preserveAllExistingRecordFields": true,
+        "preserveExistingMetadataNotes": true,
+        "tier": 2,
+        "recordStatus": "source-verified",
+        "productWritesPerformed": false,
+        "testsRunByThisReviewer": false,
+        "parentRunsBoundedContractChecks": true
+      },
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\builder-input.json",
+          "bytes": 13273,
+          "sha256": "da6cb69b74587a16ce488b083d9dd039315ef7e16a90f29837cfb60d7a2e1d9a",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\builder-input.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\claim1-transcript.txt",
+          "bytes": 816,
+          "sha256": "366fe16052c0f8551043c84d0d2e4f59d2a4a0d5cb680650adba234eda1df142",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\claimReview-object.json",
+          "bytes": 9686,
+          "sha256": "04714a9c5f28efa2b427ef73fad0a459d7ca241a7215c6efd62aacc28f87d00b",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\claimReview-object.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\drawing-structure-pages8-21.png",
+          "bytes": 680218,
+          "sha256": "27c451df2160bd34f7f430d2c62e236ba43bac75b253da16e3ebf9f3f867de83",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\drawing-structure-pages8-21.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-1-text.txt",
+          "bytes": 5663,
+          "sha256": "78b9af83db5635121c4ca5db1e8729bd81b68bd576324cb5cb672a0d8035d762",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-10-text.txt",
+          "bytes": 276,
+          "sha256": "d94748760173cbaac95849ef4712d31742053bca45bb0f35367cac0024b42976",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-10-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-11-text.txt",
+          "bytes": 372,
+          "sha256": "e7384b9d061a5704c5d2397ad57222c6fd19a72d16514dafa66496e49f4b835a",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-11-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-12-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-12-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-13-text.txt",
+          "bytes": 121,
+          "sha256": "2c453b2e26331170b3e8537bd2abf714b4179a07ae5d292df93ffcd475088ba7",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-13-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-14-text.txt",
+          "bytes": 595,
+          "sha256": "918af0d97215c6e93c284ddbce1991da825814096a686925726e2ff0b5819d35",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-14-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-15-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-15-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-16-text.txt",
+          "bytes": 626,
+          "sha256": "08c5bb2617894ca05a6eec5dfea184643109e720d59cfd737a427fc4ef333198",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 16,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-16-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-17-text.txt",
+          "bytes": 122,
+          "sha256": "226b17456d9353e1beb23cf36a30fe3eaf22454d7a7ef362302e6a36347cc549",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 17,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-17-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-18-text.txt",
+          "bytes": 446,
+          "sha256": "987e748b48dfa34d4e2500e587a2142b0bcf91b979881ce9942e2e9b988227ef",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 18,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-18-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-19-text.txt",
+          "bytes": 836,
+          "sha256": "91b3c773d93325818a81b05faee40caafdd0a95dd1c10c5200fb691d50a8a29e",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 19,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-19-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-2-text.txt",
+          "bytes": 8315,
+          "sha256": "6ceaaabd9b526ec9520555516933dd4a741f2d63efea62e29801f621812f19eb",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-20-text.txt",
+          "bytes": 435,
+          "sha256": "f7db206987cb50a8c08d1f6c2d1e57286fb9eeec08121a5061f36ed01fb4151c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 20,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-20-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-21-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 21,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-21-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-22-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 22,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-22-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-23-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 23,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-23-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-24-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 24,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-24-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-25-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 25,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-25-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-26-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 26,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-26-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-27-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 27,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-27-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-28-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 28,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-28-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-3-text.txt",
+          "bytes": 7272,
+          "sha256": "86ce01ef4e85746e60fd8819500f682e6aab88e1e99b0149c7d7d4cda8dbb572",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-4-text.txt",
+          "bytes": 69,
+          "sha256": "1a2f5b0c98bd615b6b65f4b4ac11727c72ef69a4ba2a9a758cfcf32793ef8035",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-5-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-6-text.txt",
+          "bytes": 399,
+          "sha256": "af4575e0a9fedb6549bdfddef810e6145f92532fb021488733c06c17ae04a65f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-7-text.txt",
+          "bytes": 260,
+          "sha256": "170fb1db13ebe2e0448d86ad903e3bf242d8b2e17a5c5be123548d84c55b6fc6",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-7-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-8-text.txt",
+          "bytes": 306,
+          "sha256": "bc308fa6f07d0f7ca2b5dcca166d545c1cb65ad5eadc78dc8df72a1397e00c01",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-8-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page-9-text.txt",
+          "bytes": 354,
+          "sha256": "0a963c500d2ed7cda5fa660d9c70ea747ef9c5633f8f92947ce810a159a97bc9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page-9-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page1.png",
+          "bytes": 448257,
+          "sha256": "6270ad23058ce829b2e64aaa86cb9996c61e6724f0990fa8b6f1ff030b806093",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page2.png",
+          "bytes": 634218,
+          "sha256": "0f6e047ee160178eb668dedac64bec70a7cfab2913fbe14da927e29bbd415021",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page2.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page21.png",
+          "bytes": 134572,
+          "sha256": "846143a13ff312049f6221aae9aa779482b4d22b1a9b9feb7c3e6df85a3810d8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page21.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page22.png",
+          "bytes": 676944,
+          "sha256": "8db6b8bc4df3d9ff558b0c05c9f78afa20cf9cd45982fbf5c76a067f827df3b7",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page22.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page23.png",
+          "bytes": 645108,
+          "sha256": "89b61c1fdb0bc2c113e556445e9383be7ffa5b38122fbf8cd24bfd7547a68b66",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page23.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page24.png",
+          "bytes": 704754,
+          "sha256": "bef245bde1e598c12c097df7c3e2c3e1e55a83d886d8b37498033f0b3af76f6b",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page24.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page25.png",
+          "bytes": 725874,
+          "sha256": "c04bb67d230ec24d2cc509d1cf662c4c23ae517e74c1e7c61d480f7d00f0fae4",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page25.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page26.png",
+          "bytes": 681093,
+          "sha256": "ed7457efd5f30da05bc54905c19e7326b17c9d38ee054c9e76500060bbe42e69",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page26.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page27.png",
+          "bytes": 684157,
+          "sha256": "338f2915ea68419eea39c5b4f81ed1ea23cd8768aa78466dfec0e78932d0b98f",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page27.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page28.png",
+          "bytes": 354685,
+          "sha256": "4eeca2a85093c02a701ffaaf7f0a381f7368210061f35194a344e6cd889f1845",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page28.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page3.png",
+          "bytes": 549629,
+          "sha256": "6e24f0e4ac988d9c1130b293ec11660a39106da8654da89ad7079b05b1145ed4",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page4.png",
+          "bytes": 346923,
+          "sha256": "9701021073da6ed97004e07d9d1afe4ccf47707504e3bc3a340eccbc9e41bcf4",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page5.png",
+          "bytes": 319484,
+          "sha256": "f8ad92c8e26c371496d58deaba61407e15c48e840a813b10174fa5d6b4e59f56",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page6.png",
+          "bytes": 289886,
+          "sha256": "4768b7923f02dd7586566840b98de453e3c2d77404b02a1df8379d79fd4d0aa7",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\page7.png",
+          "bytes": 317044,
+          "sha256": "93447a0c2a5a0d4596c956fe41bee87c147ea33d9bfffe905cc10ddfb47e40dc",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\page7.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\prepare-review.py",
+          "bytes": 21078,
+          "sha256": "7d7a77f4e75285a6bc70df2bd70572b0fed812cbd88361cdde34eda4aa8bbbcc",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\prepare-review.py"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\record-en-before.json",
+          "bytes": 3997,
+          "sha256": "bcb320611946fcc897d5abb13cd9c9a1439bfd3d487bb1e4aa3f3a05ab363680",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\record-en-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\record-zh-before.json",
+          "bytes": 3697,
+          "sha256": "8a29420a42c38bc9cbc9b629cd8f049f21651870739ea31fc5f2171b227e63fa",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\record-zh-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\selection-rationale.json",
+          "bytes": 609,
+          "sha256": "85bc4f1e0ff980d357aea180cf58bef6b3be03bcb2b188837fbe8a5a07063863",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\selection-rationale.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\source-review-before.json",
+          "bytes": 19847,
+          "sha256": "09c925eb7393404f55d4da6e675ec9d02e075e56cd5691b51be32e62090c13ec",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\source-review-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\source.json",
+          "bytes": 1517,
+          "sha256": "3f4747e460b21c121d6180d032eaa3a15561f115ec7eb249264dc1425c147168",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\source.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\US7289357B2.pdf",
+          "bytes": 1754927,
+          "sha256": "498dcb08d54a1b066d1e7bc6eb2dd205380ca2fc1f6c5d1f598d8e1702d178b3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\US7289357B2.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\verified-publication-before.json",
+          "bytes": 2613,
+          "sha256": "f69e142d561148f7ec8cf15f3382d98f202f20f399fce5ecac4980c0066e859b",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\verified-publication-before.json"
+        }
+      ],
+      "unicodeCheck": {
+        "encoding": "UTF-8",
+        "replacementCharacterPresent": false
+      },
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\nantero\\audit.json",
+        "bytes": 47519,
+        "sha256": "7fd15119e532fac1a3a75eadca377040caf643518d26d51b2ca2c44282b0c063",
+        "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\nantero\\audit.json"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "USRE46203E1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent visual document review",
+      "recordedAtUtc": "2026-11-07T16:23:44.775603+00:00",
+      "reviewLevel": "claim1-text-reviewed",
+      "source": {
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\USRE46203E1.pdf",
+        "bytes": 2458097,
+        "sha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+        "originalSavedSource": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\index-batch10-floadia-evidence\\USRE46203E1.pdf",
+          "bytes": 2458097,
+          "sha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001"
+        },
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\USRE46203E1.pdf",
+        "url": "https://patentimages.storage.googleapis.com/f1/ee/53/7b05b13595645b/USRE46203.pdf",
+        "publicationDate": "2016-11-15",
+        "pdfPageCount": 21,
+        "origin": "Exact saved original USPTO reissued publication bytes; no new network.",
+        "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\USRE46203E1.pdf"
+      },
+      "selectionEvidence": {
+        "receipt": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\selection.json",
+          "bytes": 1545,
+          "sha256": "58df340cad07103c727d841c203c945b1d87f25a9f13e994f9a1b77257d4d976",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\selection.json"
+        },
+        "selectedBeforeClaimExtraction": true,
+        "reason": "Reissue voltage-control device complements the previously reviewed Floadia fin-cell structure. Selection preceded reading Claim1 and did not use claim length."
+      },
+      "claim1": {
+        "publicationId": "USRE46203E1",
+        "claimNumber": 1,
+        "category": "apparatus/device with configured functions",
+        "text": "1. A non-volatile semiconductor memory device including: a plurality of memory cell column wirings to which a charge accumulating voltage or a charge accumulating prevention voltage is applied; and a plurality of memory cell transistors having an N-channel type structure and disposed in a row and column matrix with respect to the plurality of memory cell column wirings and a plurality of word lines, the non-volatile semiconductor memory device causing a selected memory cell transistor in the plurality of memory cell transistors to accumulate electric charges based on a voltage difference between the charge accumulating voltage and a voltage to be applied to the word lines, the non-volatile semiconductor memory device comprising:\na plurality of first semiconductor switches formed by PMOS transistors, the first semiconductor switches being provided for the respective memory cell column wirings; and\na plurality of second semiconductor switches formed by NMOS transistors, the second semiconductor switches being provided for the respective memory cell column wirings,\nwherein, in a non-selected memory cell column wiring in which only non-selected memory cell transistors except for the selected memory transistor are disposed, the first semiconductor switches are configured to be switched on by means of a first gate voltage and to apply the charge accumulating prevention voltage to the non-selected memory cell transistors whereas,\nin a selected memory cell column wiring in which the selected memory cell transistor is disposed, the second semiconductor switches are configured to be switched on by means of a second gate voltage and to apply the charge accumulating voltage to the selected memory cell transistor.",
+        "sourceSegments": [
+          {
+            "page": 20,
+            "printedColumn": 24,
+            "printedLines": "19–53",
+            "description": "Entire Claim 1, ending before Claim 2."
+          }
+        ],
+        "normalization": "Printed line wraps and line-end hyphenation normalized; exact words/punctuation retained, including selected memory transistor without adding cell at its one printed occurrence. OCR capitalization artifacts corrected against actual image. No amendment markers observed within Claim 1.",
+        "pdfSHA256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+        "transcriptFile": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\claim1-transcript.txt",
+          "bytes": 1731,
+          "sha256": "1b47e5d072b7d9e4d6f892fd07879546bda369b0e50bc3be20c3a3abd95e4f8b",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\claim1-transcript.txt"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        9,
+        12,
+        13,
+        14,
+        20,
+        21
+      ],
+      "textExtractionPages": [
+        {
+          "page": 1,
+          "extractedCharacters": 3304
+        },
+        {
+          "page": 2,
+          "extractedCharacters": 904
+        },
+        {
+          "page": 3,
+          "extractedCharacters": 69
+        },
+        {
+          "page": 4,
+          "extractedCharacters": 224
+        },
+        {
+          "page": 5,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 6,
+          "extractedCharacters": 504
+        },
+        {
+          "page": 7,
+          "extractedCharacters": 0
+        },
+        {
+          "page": 8,
+          "extractedCharacters": 409
+        },
+        {
+          "page": 9,
+          "extractedCharacters": 6956
+        },
+        {
+          "page": 10,
+          "extractedCharacters": 7121
+        },
+        {
+          "page": 11,
+          "extractedCharacters": 6483
+        },
+        {
+          "page": 12,
+          "extractedCharacters": 7659
+        },
+        {
+          "page": 13,
+          "extractedCharacters": 7624
+        },
+        {
+          "page": 14,
+          "extractedCharacters": 7796
+        },
+        {
+          "page": 15,
+          "extractedCharacters": 7599
+        },
+        {
+          "page": 16,
+          "extractedCharacters": 7677
+        },
+        {
+          "page": 17,
+          "extractedCharacters": 7745
+        },
+        {
+          "page": 18,
+          "extractedCharacters": 7660
+        },
+        {
+          "page": 19,
+          "extractedCharacters": 7701
+        },
+        {
+          "page": 20,
+          "extractedCharacters": 7222
+        },
+        {
+          "page": 21,
+          "extractedCharacters": 2523
+        }
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 3,
+          "discussionPage": 12,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "第一實施例電路的列欄矩陣、字元線102a–102h、PMOS 9a–9d與NMOS 15a–15d可對齊Claim 1的陣列及兩類開關；高／低階配線、四區塊數目與共享閘極線屬實施例或從屬項，圖1本身未展示所有偏壓條件。",
+            "en": "The first-embodiment matrix, word lines102a–102h, PMOS9a–9d and NMOS15a–15d align the Claim 1 array and switch types. Higher/lower-order wiring, four blocks and shared gate lines are embodiment/dependent-claim details; Figure 1 alone does not demonstrate every bias condition."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 4,
+          "discussionPage": 13,
+          "discussionColumn": 9,
+          "note": {
+            "zh": "寫入實施例：未選欄18b的PMOS 9b導通施加抑制電壓，選定欄18a的NMOS 15a導通施加累積電壓，與Claim 1的功能分工相符。0/4/8/12V及其他開關狀態只是圖示設定，不是Claim 1必要數值。",
+            "en": "In the write embodiment, PMOS9b in non-selected column18b supplies the prevention voltage and NMOS15a in selected column18a supplies the accumulating voltage, aligning the Claim 1 functions. The 0/4/8/12 V values and other switch states are example settings, not mandatory Claim 1 numbers."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 5,
+          "discussionPage": 14,
+          "discussionColumn": 11,
+          "note": {
+            "zh": "圖3與PDF14欄11–12討論相同架構的讀取情境及2/3V等偏壓。它供應說明書背景，並非Claim 1電荷累積條件的必要圖示；不可把讀取步驟、預充電或感測電壓加入Claim 1。",
+            "en": "Figure 3 and PDF14 columns11–12 discuss readout of the same architecture, including 2/3 V example biases. It is specification context rather than a required illustration of the Claim 1 charge-accumulation conditions; read steps, precharge and sensing voltages are not added to Claim 1."
+          }
+        }
+      ],
+      "limitations": [
+        {
+          "id": "L1",
+          "claimText": "a plurality of memory cell column wirings to which a charge accumulating voltage or a charge accumulating prevention voltage is applied",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "19–23"
+          },
+          "summary": {
+            "zh": "非揮發性半導體記憶體裝置包含多條記憶單元欄配線，向其施加電荷累積電壓或電荷累積抑制電壓。",
+            "en": "The non-volatile semiconductor memory device includes plural memory-cell column wirings receiving a charge-accumulating voltage or a charge-accumulating-prevention voltage."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L2",
+          "claimText": "a plurality of memory cell transistors having an N-channel type structure and disposed in a row and column matrix with respect to the plurality of memory cell column wirings and a plurality of word lines",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "23–27"
+          },
+          "summary": {
+            "zh": "多個記憶單元電晶體具有N通道結構，對應欄配線與多條字元線排列成列、欄矩陣。",
+            "en": "Plural memory-cell transistors have an N-channel structure and form a row-and-column matrix relative to the column wirings and plural word lines."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L3",
+          "claimText": "the non-volatile semiconductor memory device causing a selected memory cell transistor in the plurality of memory cell transistors to accumulate electric charges based on a voltage difference between the charge accumulating voltage and a voltage to be applied to the word lines",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "27–32"
+          },
+          "summary": {
+            "zh": "裝置依電荷累積電壓與施加於字元線的電壓之差，使所選記憶單元電晶體累積電荷。",
+            "en": "The device causes a selected memory-cell transistor to accumulate electric charges based on the difference between the charge-accumulating voltage and the voltage applied to the word lines."
+          },
+          "figureSources": [
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L4",
+          "claimText": "a plurality of first semiconductor switches formed by PMOS transistors, the first semiconductor switches being provided for the respective memory cell column wirings",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "33–36"
+          },
+          "summary": {
+            "zh": "各記憶單元欄配線設有由PMOS電晶體形成的第一半導體開關，且此類開關為多個。",
+            "en": "Plural first semiconductor switches formed by PMOS transistors are provided for the respective memory-cell column wirings."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L5",
+          "claimText": "a plurality of second semiconductor switches formed by NMOS transistors, the second semiconductor switches being provided for the respective memory cell column wirings",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "37–40"
+          },
+          "summary": {
+            "zh": "各記憶單元欄配線另設有由NMOS電晶體形成的第二半導體開關，且此類開關為多個。",
+            "en": "Plural second semiconductor switches formed by NMOS transistors are provided for the respective memory-cell column wirings."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L6",
+          "claimText": "wherein, in a non-selected memory cell column wiring in which only non-selected memory cell transistors except for the selected memory transistor are disposed, the first semiconductor switches are configured to be switched on by means of a first gate voltage and to apply the charge accumulating prevention voltage to the non-selected memory cell transistors",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "41–47"
+          },
+          "summary": {
+            "zh": "在僅配置未選記憶單元電晶體、排除所選電晶體的未選欄配線中，第一開關配置為以第一閘極電壓導通，並向未選單元施加電荷累積抑制電壓。",
+            "en": "In a non-selected column wiring containing only non-selected memory-cell transistors, excluding the selected memory transistor, the first switches are configured to turn on by a first gate voltage and apply the charge-accumulating-prevention voltage to the non-selected transistors."
+          },
+          "figureSources": [
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        },
+        {
+          "id": "L7",
+          "claimText": "in a selected memory cell column wiring in which the selected memory cell transistor is disposed, the second semiconductor switches are configured to be switched on by means of a second gate voltage and to apply the charge accumulating voltage to the selected memory cell transistor",
+          "claimSource": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "printedLines": "48–53"
+          },
+          "summary": {
+            "zh": "在含有所選記憶單元電晶體的選定欄配線中，第二開關配置為以第二閘極電壓導通，並向所選單元施加電荷累積電壓。",
+            "en": "In a selected column wiring containing the selected memory-cell transistor, the second switches are configured to turn on by a second gate voltage and apply the charge-accumulating voltage to that transistor."
+          },
+          "figureSources": [
+            2
+          ],
+          "boundary": "Figures illustrate only stated correspondences; numerical settings, materials and circuit details not recited in Claim1 are not imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是非揮發性半導體記憶體裝置項。N通道記憶單元依欄配線與字元線排成矩陣；裝置利用電荷累積電壓與字元線電壓之差，使所選單元累積電荷。各欄配線具有PMOS第一開關及NMOS第二開關：未選欄由第一閘極電壓使PMOS導通並施加電荷累積抑制電壓；選定欄由第二閘極電壓使NMOS導通並施加電荷累積電壓。它描述裝置配置及功能，不是獨立的製程或操作方法項。Claim 1 未給定數值電壓、氧化層厚度、SONOS材料或LEE-Flash產品。",
+          "limitations": [
+            "非揮發性半導體記憶體裝置包含多條記憶單元欄配線，向其施加電荷累積電壓或電荷累積抑制電壓。",
+            "多個記憶單元電晶體具有N通道結構，對應欄配線與多條字元線排列成列、欄矩陣。",
+            "裝置依電荷累積電壓與施加於字元線的電壓之差，使所選記憶單元電晶體累積電荷。",
+            "各記憶單元欄配線設有由PMOS電晶體形成的第一半導體開關，且此類開關為多個。",
+            "各記憶單元欄配線另設有由NMOS電晶體形成的第二半導體開關，且此類開關為多個。",
+            "在僅配置未選記憶單元電晶體、排除所選電晶體的未選欄配線中，第一開關配置為以第一閘極電壓導通，並向未選單元施加電荷累積抑制電壓。",
+            "在含有所選記憶單元電晶體的選定欄配線中，第二開關配置為以第二閘極電壓導通，並向所選單元施加電荷累積電壓。"
+          ],
+          "dependentClaimBoundary": "Claim 2 加入共同施加第一／第二閘極電壓的兩類選擇閘極線，以及使開關導通的電壓差關係；Claim 3 加入位元線／源極線及記憶單元兩端的連接；Claim 4 依附Claim 3，加入由第一開關連接的高／低階位元線；Claim 5 依附Claim 3或4，加入由第二開關連接的高／低階源極線。Claims 6–8 分別增加小於13nm的閘極絕緣膜、分井單元結構，以及P井記憶陣列與隔離P井的N井上PMOS。Claim 9 依附Claim 4，整項以斜體印出，另增加小於13nm的閘極絕緣膜條件。這些條件不回填Claim 1。",
+          "specificationBoundary": "圖1示第一實施例陣列與PMOS 9a–9d、NMOS 15a–15d；圖2示寫入情境，其中未選欄的9b與選定欄的15a對應Claim 1分工。圖3是讀取實施例，沒有把讀取電壓或感測行為加入Claim 1。0/4/8/12V寫入示例、2/3V讀取示例、量子穿隧機制、SONOS堆疊及可靠度效果都屬說明書，不是Claim 1明文限制或本次量測結果。PDF9欄1的印載規則將重括號內容標為再領證刪除、斜體標為新增、刪除線標為先前程序取消等情形；視讀PDF20欄24的Claim 1未見這些標記，PDF21欄26的Claim 9則整項斜體。這只記錄此公報的排印，不等同已逐字比對原授權或判定法律效力。",
+          "unknowns": "現行權利人、法律狀態、有效性、完整全球同族、個別權利項的優先權與再領證法律效果均未判定；不作FTO或產品實施結論。首頁印載原專利8,963,229於2015-02-24授權，本再領證於2016-11-15公布；本次未另讀原授權PDF，不能宣稱Claim 1與原案逐字相同。尚未獨立量測性能或可靠度。本PDF的文字檢索、無文字頁5/7及末頁21等有界視讀未辨識更正證書；未搜尋獨立或後續證書，亦不聲稱全案審查。"
+        },
+        "en": {
+          "summary": "Claim 1 is a non-volatile semiconductor-memory device claim. N-channel memory-cell transistors form a matrix relative to column wirings and word lines; the device uses the difference between a charge-accumulating voltage and word-line voltage to accumulate charge in a selected cell. Each column wiring has PMOS first switches and NMOS second switches: a first gate voltage turns on the PMOS switches in a non-selected column to apply the charge-accumulating-prevention voltage, while a second gate voltage turns on NMOS switches in the selected column to apply the charge-accumulating voltage. These are device configurations and functions, not a separate fabrication or operating-method claim. Claim 1 supplies no numerical voltages, oxide thickness, SONOS material limitation or LEE-Flash product requirement.",
+          "limitations": [
+            "The non-volatile semiconductor memory device includes plural memory-cell column wirings receiving a charge-accumulating voltage or a charge-accumulating-prevention voltage.",
+            "Plural memory-cell transistors have an N-channel structure and form a row-and-column matrix relative to the column wirings and plural word lines.",
+            "The device causes a selected memory-cell transistor to accumulate electric charges based on the difference between the charge-accumulating voltage and the voltage applied to the word lines.",
+            "Plural first semiconductor switches formed by PMOS transistors are provided for the respective memory-cell column wirings.",
+            "Plural second semiconductor switches formed by NMOS transistors are provided for the respective memory-cell column wirings.",
+            "In a non-selected column wiring containing only non-selected memory-cell transistors, excluding the selected memory transistor, the first switches are configured to turn on by a first gate voltage and apply the charge-accumulating-prevention voltage to the non-selected transistors.",
+            "In a selected column wiring containing the selected memory-cell transistor, the second switches are configured to turn on by a second gate voltage and apply the charge-accumulating voltage to that transistor."
+          ],
+          "dependentClaimBoundary": "Claim 2 adds first/second selection-gate lines applying the respective gate voltages equally and the turn-on voltage-difference relationships. Claim 3 adds bit/source lines and the cell-terminal connections. Claim 4 depends on Claim 3 and adds higher/lower-order bit lines connected through the first switch. Claim 5 depends on Claim 3 or 4 and adds higher/lower-order source lines connected through the second switch. Claims 6–8 respectively add gate-insulating-film thickness below 13 nm, a well-divided unit structure, and a P-well memory array with PMOS transistors on an N-well electrically isolating the P-wells. Claim 9 depends on Claim 4, is printed wholly in italics and adds the below-13-nm gate-insulating-film condition. These additions are not imported into Claim 1.",
+          "specificationBoundary": "Figure 1 shows the first-embodiment array with PMOS 9a–9d and NMOS 15a–15d. Figure 2 illustrates writing, with 9b in the non-selected column and 15a in the selected column matching the Claim 1 division of functions. Figure 3 is a readout embodiment and does not add read voltages or sensing behavior to Claim 1. The 0/4/8/12 V writing examples, 2/3 V readout examples, quantum-tunneling explanation, SONOS stack and reliability benefits remain specification disclosure, not express Claim 1 limitations or measured findings. The printed legend at PDF9 column1 identifies heavy brackets as deleted reissue matter, italics as additions and strikethrough as prior-action cancellation or related outcomes. No such markers were visually observed in Claim 1 at PDF20 column24; Claim 9 at PDF21 column26 is wholly italic. This records this publication’s typography only; it is not a word-for-word comparison with the original grant or a legal-effect determination.",
+          "unknowns": "Current title, legal status, validity, complete global family, per-claim priority and legal consequences of reissue remain undetermined; no FTO or product-implementation conclusion is made. The front page states original patent 8,963,229 issued 2015-02-24 and this reissue published 2016-11-15. The original-grant PDF was not separately read, so identity of its Claim 1 wording is not asserted. Performance and reliability were not independently measured. Text searches and bounded visual checks including zero-text pages5/7 and final page21 identified no correction certificate within this supplied PDF; separate or later certificates were not searched. This is not a whole-dossier review."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "USRE46203E1",
+        "reviewer": "Codex independent visual document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 21,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/f1/ee/53/7b05b13595645b/USRE46203.pdf",
+          "date": "2016-11-15",
+          "dateKind": "published",
+          "page": 20,
+          "printedColumn": 24,
+          "pdfSHA256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch06-audit.json#USRE46203E1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是非揮發性半導體記憶體裝置項。N通道記憶單元依欄配線與字元線排成矩陣；裝置利用電荷累積電壓與字元線電壓之差，使所選單元累積電荷。各欄配線具有PMOS第一開關及NMOS第二開關：未選欄由第一閘極電壓使PMOS導通並施加電荷累積抑制電壓；選定欄由第二閘極電壓使NMOS導通並施加電荷累積電壓。它描述裝置配置及功能，不是獨立的製程或操作方法項。Claim 1 未給定數值電壓、氧化層厚度、SONOS材料或LEE-Flash產品。",
+            "limitations": [
+              "非揮發性半導體記憶體裝置包含多條記憶單元欄配線，向其施加電荷累積電壓或電荷累積抑制電壓。",
+              "多個記憶單元電晶體具有N通道結構，對應欄配線與多條字元線排列成列、欄矩陣。",
+              "裝置依電荷累積電壓與施加於字元線的電壓之差，使所選記憶單元電晶體累積電荷。",
+              "各記憶單元欄配線設有由PMOS電晶體形成的第一半導體開關，且此類開關為多個。",
+              "各記憶單元欄配線另設有由NMOS電晶體形成的第二半導體開關，且此類開關為多個。",
+              "在僅配置未選記憶單元電晶體、排除所選電晶體的未選欄配線中，第一開關配置為以第一閘極電壓導通，並向未選單元施加電荷累積抑制電壓。",
+              "在含有所選記憶單元電晶體的選定欄配線中，第二開關配置為以第二閘極電壓導通，並向所選單元施加電荷累積電壓。"
+            ],
+            "dependentClaimBoundary": "Claim 2 加入共同施加第一／第二閘極電壓的兩類選擇閘極線，以及使開關導通的電壓差關係；Claim 3 加入位元線／源極線及記憶單元兩端的連接；Claim 4 依附Claim 3，加入由第一開關連接的高／低階位元線；Claim 5 依附Claim 3或4，加入由第二開關連接的高／低階源極線。Claims 6–8 分別增加小於13nm的閘極絕緣膜、分井單元結構，以及P井記憶陣列與隔離P井的N井上PMOS。Claim 9 依附Claim 4，整項以斜體印出，另增加小於13nm的閘極絕緣膜條件。這些條件不回填Claim 1。",
+            "specificationBoundary": "圖1示第一實施例陣列與PMOS 9a–9d、NMOS 15a–15d；圖2示寫入情境，其中未選欄的9b與選定欄的15a對應Claim 1分工。圖3是讀取實施例，沒有把讀取電壓或感測行為加入Claim 1。0/4/8/12V寫入示例、2/3V讀取示例、量子穿隧機制、SONOS堆疊及可靠度效果都屬說明書，不是Claim 1明文限制或本次量測結果。PDF9欄1的印載規則將重括號內容標為再領證刪除、斜體標為新增、刪除線標為先前程序取消等情形；視讀PDF20欄24的Claim 1未見這些標記，PDF21欄26的Claim 9則整項斜體。這只記錄此公報的排印，不等同已逐字比對原授權或判定法律效力。",
+            "unknowns": "現行權利人、法律狀態、有效性、完整全球同族、個別權利項的優先權與再領證法律效果均未判定；不作FTO或產品實施結論。首頁印載原專利8,963,229於2015-02-24授權，本再領證於2016-11-15公布；本次未另讀原授權PDF，不能宣稱Claim 1與原案逐字相同。尚未獨立量測性能或可靠度。本PDF的文字檢索、無文字頁5/7及末頁21等有界視讀未辨識更正證書；未搜尋獨立或後續證書，亦不聲稱全案審查。"
+          },
+          "en": {
+            "summary": "Claim 1 is a non-volatile semiconductor-memory device claim. N-channel memory-cell transistors form a matrix relative to column wirings and word lines; the device uses the difference between a charge-accumulating voltage and word-line voltage to accumulate charge in a selected cell. Each column wiring has PMOS first switches and NMOS second switches: a first gate voltage turns on the PMOS switches in a non-selected column to apply the charge-accumulating-prevention voltage, while a second gate voltage turns on NMOS switches in the selected column to apply the charge-accumulating voltage. These are device configurations and functions, not a separate fabrication or operating-method claim. Claim 1 supplies no numerical voltages, oxide thickness, SONOS material limitation or LEE-Flash product requirement.",
+            "limitations": [
+              "The non-volatile semiconductor memory device includes plural memory-cell column wirings receiving a charge-accumulating voltage or a charge-accumulating-prevention voltage.",
+              "Plural memory-cell transistors have an N-channel structure and form a row-and-column matrix relative to the column wirings and plural word lines.",
+              "The device causes a selected memory-cell transistor to accumulate electric charges based on the difference between the charge-accumulating voltage and the voltage applied to the word lines.",
+              "Plural first semiconductor switches formed by PMOS transistors are provided for the respective memory-cell column wirings.",
+              "Plural second semiconductor switches formed by NMOS transistors are provided for the respective memory-cell column wirings.",
+              "In a non-selected column wiring containing only non-selected memory-cell transistors, excluding the selected memory transistor, the first switches are configured to turn on by a first gate voltage and apply the charge-accumulating-prevention voltage to the non-selected transistors.",
+              "In a selected column wiring containing the selected memory-cell transistor, the second switches are configured to turn on by a second gate voltage and apply the charge-accumulating voltage to that transistor."
+            ],
+            "dependentClaimBoundary": "Claim 2 adds first/second selection-gate lines applying the respective gate voltages equally and the turn-on voltage-difference relationships. Claim 3 adds bit/source lines and the cell-terminal connections. Claim 4 depends on Claim 3 and adds higher/lower-order bit lines connected through the first switch. Claim 5 depends on Claim 3 or 4 and adds higher/lower-order source lines connected through the second switch. Claims 6–8 respectively add gate-insulating-film thickness below 13 nm, a well-divided unit structure, and a P-well memory array with PMOS transistors on an N-well electrically isolating the P-wells. Claim 9 depends on Claim 4, is printed wholly in italics and adds the below-13-nm gate-insulating-film condition. These additions are not imported into Claim 1.",
+            "specificationBoundary": "Figure 1 shows the first-embodiment array with PMOS 9a–9d and NMOS 15a–15d. Figure 2 illustrates writing, with 9b in the non-selected column and 15a in the selected column matching the Claim 1 division of functions. Figure 3 is a readout embodiment and does not add read voltages or sensing behavior to Claim 1. The 0/4/8/12 V writing examples, 2/3 V readout examples, quantum-tunneling explanation, SONOS stack and reliability benefits remain specification disclosure, not express Claim 1 limitations or measured findings. The printed legend at PDF9 column1 identifies heavy brackets as deleted reissue matter, italics as additions and strikethrough as prior-action cancellation or related outcomes. No such markers were visually observed in Claim 1 at PDF20 column24; Claim 9 at PDF21 column26 is wholly italic. This records this publication’s typography only; it is not a word-for-word comparison with the original grant or a legal-effect determination.",
+            "unknowns": "Current title, legal status, validity, complete global family, per-claim priority and legal consequences of reissue remain undetermined; no FTO or product-implementation conclusion is made. The front page states original patent 8,963,229 issued 2015-02-24 and this reissue published 2016-11-15. The original-grant PDF was not separately read, so identity of its Claim 1 wording is not asserted. Performance and reliability were not independently measured. Text searches and bounded visual checks including zero-text pages5/7 and final page21 identified no correction certificate within this supplied PDF; separate or later certificates were not searched. This is not a whole-dossier review."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 12,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "第一實施例電路的列欄矩陣、字元線102a–102h、PMOS 9a–9d與NMOS 15a–15d可對齊Claim 1的陣列及兩類開關；高／低階配線、四區塊數目與共享閘極線屬實施例或從屬項，圖1本身未展示所有偏壓條件。",
+              "en": "The first-embodiment matrix, word lines102a–102h, PMOS9a–9d and NMOS15a–15d align the Claim 1 array and switch types. Higher/lower-order wiring, four blocks and shared gate lines are embodiment/dependent-claim details; Figure 1 alone does not demonstrate every bias condition."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 13,
+            "discussionColumn": 9,
+            "note": {
+              "zh": "寫入實施例：未選欄18b的PMOS 9b導通施加抑制電壓，選定欄18a的NMOS 15a導通施加累積電壓，與Claim 1的功能分工相符。0/4/8/12V及其他開關狀態只是圖示設定，不是Claim 1必要數值。",
+              "en": "In the write embodiment, PMOS9b in non-selected column18b supplies the prevention voltage and NMOS15a in selected column18a supplies the accumulating voltage, aligning the Claim 1 functions. The 0/4/8/12 V values and other switch states are example settings, not mandatory Claim 1 numbers."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 14,
+            "discussionColumn": 11,
+            "note": {
+              "zh": "圖3與PDF14欄11–12討論相同架構的讀取情境及2/3V等偏壓。它供應說明書背景，並非Claim 1電荷累積條件的必要圖示；不可把讀取步驟、預充電或感測電壓加入Claim 1。",
+              "en": "Figure 3 and PDF14 columns11–12 discuss readout of the same architecture, including 2/3 V example biases. It is specification context rather than a required illustration of the Claim 1 charge-accumulation conditions; read steps, precharge and sensing voltages are not added to Claim 1."
+            }
+          }
+        ]
+      },
+      "observations": {
+        "reissueTypography": {
+          "legendSource": {
+            "pdfPage": 9,
+            "printedColumn": 1
+          },
+          "legendText": "Matter enclosed in heavy brackets [ ] appears in the original patent but forms no part of this reissue specification; matter printed in italics indicates the additions made by reissue; a claim printed with strikethrough indicates that the claim was canceled, disclaimed, or held invalid by a prior post-patent action or proceeding.",
+          "claim1": {
+            "pdfPage": 20,
+            "printedColumn": 24,
+            "italicAdditionsObserved": false,
+            "heavyBracketDeletionObserved": false,
+            "strikethroughObserved": false
+          },
+          "claim9": {
+            "pdfPage": 21,
+            "printedColumn": 26,
+            "entireClaimPrintedItalic": true,
+            "dependsOn": 4,
+            "thicknessCondition": "less than 13 [nm]",
+            "notImportedIntoClaim1": true
+          },
+          "limit": "Bounded typography observation, not a full original-versus-reissue redline, claim construction, intervening-rights analysis or determination of legal effect."
+        },
+        "originalGrantRelation": {
+          "pdfPage": 1,
+          "asPrintedPatentNumber": "8,963,229",
+          "originalGrantDate": "2015-02-24",
+          "originalApplication": "14/239,735",
+          "reissueDate": "2016-11-15",
+          "originalGrantPdfSeparatelyRead": false,
+          "noClaimIdentityConclusion": true
+        },
+        "priorArtBoundary": {
+          "pdfPage": 9,
+          "printedColumns": [
+            1,
+            2
+          ],
+          "observation": "Background labels Figure6 and device100 as conventional; do not conflate the background all-NMOS switch arrangement with Claim1 PMOS-first/NMOS-second configuration. Figure6 itself was not interpreted as a claim limitation."
+        },
+        "correctionCertificate": {
+          "textSearchPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "textMatches": [],
+          "zeroTextPages": [
+            5,
+            7
+          ],
+          "zeroTextPagesVisuallyChecked": [
+            5,
+            7
+          ],
+          "visuallyCheckedFinalPage": 21,
+          "conclusion": "No certificate identified in bounded checks of this saved PDF. Not a complete page-by-page or separate-certificate/current-status search."
+        }
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": {
+        "productFilesModified": false,
+        "metadataPromotions": 0,
+        "claimReviewOnly": true,
+        "newNetworkRequests": 0,
+        "fullSuiteRun": false,
+        "additionalPaidServicesUsed": false,
+        "existingPrintedAssigneeUnchanged": true,
+        "legalStatusUnchanged": true,
+        "globalFamilyUnchanged": true,
+        "reissueMetadataUnchanged": true
+      },
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\USRE46203E1.pdf",
+          "bytes": 2458097,
+          "sha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "kind": "Original supplied reissued publication PDF",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\USRE46203E1.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\claim1-transcript.txt",
+          "bytes": 1731,
+          "sha256": "1b47e5d072b7d9e4d6f892fd07879546bda369b0e50bc3be20c3a3abd95e4f8b",
+          "kind": "Full Claim 1 visually transcribed; line wrapping normalized",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-1.png",
+          "bytes": 500911,
+          "sha256": "bce422ffe6bd17a366aa27feed445bcfc3821a74a017bf9c51033d61f86150bc",
+          "kind": "Actual PDF page render",
+          "pdfPage": 1,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-3.png",
+          "bytes": 192778,
+          "sha256": "6ede13cb67d81e8d4fe610ac999e742489b20332daa8437ae4f2d46b8b3f2b4a",
+          "kind": "Actual PDF page render",
+          "pdfPage": 3,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-4.png",
+          "bytes": 257304,
+          "sha256": "092d0b797b74894cd9a55b84ddf5f771b753c4365866153ae5b7a8250377834e",
+          "kind": "Actual PDF page render",
+          "pdfPage": 4,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-5.png",
+          "bytes": 263515,
+          "sha256": "40121118c5b5a82d769451b8a2fa432e08d6048eb275ce050303bef3203ed1f6",
+          "kind": "Actual PDF page render",
+          "pdfPage": 5,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-7.png",
+          "bytes": 274738,
+          "sha256": "f2bfb3d6ad477e4f906c6ed61758d2affa06e6050bf2ea5c54860148efa97fec",
+          "kind": "Actual PDF page render",
+          "pdfPage": 7,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-7.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-9.png",
+          "bytes": 875494,
+          "sha256": "2637c11d88c2e85f3e948181607d1462a6c0e56054cd7a82a44f9a68f6a2202e",
+          "kind": "Actual PDF page render",
+          "pdfPage": 9,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-9.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-12.png",
+          "bytes": 921654,
+          "sha256": "f5a4607b74cfe0803f6afab9c3a2d8e486aa3ce2bfd896cf5e8c63fad314cf9f",
+          "kind": "Actual PDF page render",
+          "pdfPage": 12,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-12.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-13.png",
+          "bytes": 944943,
+          "sha256": "28cc9a6c31e9e7851789289ee1c83002787a5f00b1cd51f15cfa3c7a17238ef5",
+          "kind": "Actual PDF page render",
+          "pdfPage": 13,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-13.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-14.png",
+          "bytes": 944049,
+          "sha256": "6f51652d17ee0e943d076dd7d95aa3ab5818ba9d50b4156c6da42ebded3c30b8",
+          "kind": "Actual PDF page render",
+          "pdfPage": 14,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-14.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-20.png",
+          "bytes": 896719,
+          "sha256": "01b5da3f7d920fef0bb2a2de3fc7110f64e8b02c79b7475b3e3210c8ab45972f",
+          "kind": "Actual PDF page render",
+          "pdfPage": 20,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-20.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-21.png",
+          "bytes": 352807,
+          "sha256": "975edb5eb388a8bac87a20beba83b4e3970c65d50c4d7ff6fff06c51deee479b",
+          "kind": "Actual PDF page render",
+          "pdfPage": 21,
+          "visuallyReviewed": true,
+          "pdfSha256": "01bc59ac0927b329e41c33a243be3df6e2056415dd6b022f15a89057516ae001",
+          "render": {
+            "library": "PyMuPDF",
+            "matrix": [
+              2.6,
+              2.6
+            ],
+            "alpha": false
+          },
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-21.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-1-text.txt",
+          "bytes": 3480,
+          "sha256": "74bc6d9446fcacbbfb7eca6da0d8449f2c576d1ae377f8bfbae574a7c52521f8",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-2-text.txt",
+          "bytes": 946,
+          "sha256": "b1bc2cc00d857c273b6128e78d3a46f7fd58db4e1d5a57b599fa5bfa49113b97",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-3-text.txt",
+          "bytes": 76,
+          "sha256": "5ad88181fb6a8eb2d285fcf2645067914becf7dd4aa3ce9d79296dcff0b7ca3d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-4-text.txt",
+          "bytes": 254,
+          "sha256": "164619e977149e4e3e6ee86ca6d710511f3b67747c9096bace1eabb630078c3f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-5-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-6-text.txt",
+          "bytes": 572,
+          "sha256": "aca3ca377dfb7105e334ceff318403c114121e775cfbb81833f40a25044761f8",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-7-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-7-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-8-text.txt",
+          "bytes": 461,
+          "sha256": "5dd3afa41a1bc67008099ba53424ec6d111bc9ee1216bd47aa2fed70c05d1dab",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-8-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-9-text.txt",
+          "bytes": 7096,
+          "sha256": "6a8dbdd953c24acbec1457c57db5c901f51d8bbcf57bae9153a6115698f01698",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-9-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-10-text.txt",
+          "bytes": 7263,
+          "sha256": "b0aa20cfca904118bbe52d6a619f62b782c40938fce42822a76d2f2fe3e6068c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-10-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-11-text.txt",
+          "bytes": 6619,
+          "sha256": "f545871985f464c39ccf5d38b965c1f3a5f800bc7c823d8da600005604d3adc5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-11-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-12-text.txt",
+          "bytes": 7806,
+          "sha256": "e50cb72d5da15411e742b710a6c66fdeed70a60ef872139512c54b4560eb678d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-12-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-13-text.txt",
+          "bytes": 7771,
+          "sha256": "373289a5101a1784f164628ac2e7448755d8b0115f29824accfe2edcfdc20d26",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-13-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-14-text.txt",
+          "bytes": 7944,
+          "sha256": "d813eb29417490828bffbb55633c5f9bfc12899bbccb35173c0aa0181be9c613",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-14-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-15-text.txt",
+          "bytes": 7746,
+          "sha256": "762c6503730773db49d0529eddc155dcd76cce57704522e21510e662def9551c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-15-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-16-text.txt",
+          "bytes": 7826,
+          "sha256": "a9832c962354d9ea7e756a53e7e3b3ef6dd97e3a1455d04338a2343ea92be274",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 16,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-16-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-17-text.txt",
+          "bytes": 7895,
+          "sha256": "74ea49b4f647ae20f0d6bf23fc7c902830a3f869b1adb9f7fb07007072fa9ced",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 17,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-17-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-18-text.txt",
+          "bytes": 7816,
+          "sha256": "ba74235e8e0b384e7403db6f23b184c0d352e4d9b41ff35fdd0b59e0579a5133",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 18,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-18-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-19-text.txt",
+          "bytes": 7853,
+          "sha256": "8a2bd324acb6dce8d883dc7b88af465a3874bbd2197ef0351829479a203c94c0",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 19,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-19-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-20-text.txt",
+          "bytes": 7370,
+          "sha256": "40be6e440136e3f4cf8dc5a00ab2d6e5567eaebe5da1173d99355f1cdfdea4aa",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 20,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-20-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\page-21-text.txt",
+          "bytes": 2582,
+          "sha256": "e2bc3d9c52abf98ce7c171f11e8d89086474fd2b4c993c0a6385a53426293219",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 21,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\page-21-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\claimReview-object.json",
+          "bytes": 11324,
+          "sha256": "d4a6650ce5564f35495ad3c8a941eb957ee6878113f89577c47cd1d2ee83f4be",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\claimReview-object.json"
+        }
+      ],
+      "unicodeCheck": {
+        "replacementCharacterCount": 0
+      },
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch06\\floadia\\audit.json",
+        "bytes": 44437,
+        "sha256": "2b163b6ef9c16cf124b56576cf6d00c1a70b74063704e03e34a5dbdbc2fea2ed",
+        "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch06\\floadia\\audit.json"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch06/claim-review-batch06-audit.json",
+      "sha256": "2b2e7324b8a6541debdeea41bc9beed687c74c1729bc84be5c51bbda4984ea86"
+    },
+    "receipt": ".tmp/claim-review-batch06/preservation-receipt.json",
+    "pdfByteVerification": ".tmp/claim-review-batch06/pdf-byte-verification.json",
+    "scope": "Original source audit retained byte-identically. Referenced review artifacts rebound to preserved copies; existing publication PDFs verified in place."
+  }
+}

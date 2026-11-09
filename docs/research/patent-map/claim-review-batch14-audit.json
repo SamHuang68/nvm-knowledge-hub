@@ -1,0 +1,1782 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch14",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch14-audit.json",
+  "selection": {
+    "status": "selected-before-claim-length-review",
+    "baseline": {
+      "catalog": 734,
+      "sourceReviewed": 257,
+      "claimReviews": 27
+    },
+    "ids": [
+      "US7385855B2",
+      "US7747926B2"
+    ],
+    "reasons": {
+      "US7385855B2": "Self-reprogramming function expands prior cell/operation and PUF coverage; chosen from the six latest already-admitted original PDFs, before reading Claim1 length.",
+      "US7747926B2": "Self-healing reference bits extend reference reliability circuitry beyond prior timing-overlap, array reset and etch fabrication claims; selected by technical scope before reading Claim1 length."
+    },
+    "testScope": "Three new-case targeted tests through verification_gate; complete actual family fixture; existing code and prior cases unchanged.",
+    "restrictions": [
+      "Local saved sources only; no network or product writes",
+      "Root sole product writer; no AGY stdin",
+      "Preserve all metadata/notes/Weebit corrections and unknown title/legal/family states"
+    ]
+  },
+  "parentVisualReview": {
+    "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\parent-ememory-cross-review.json",
+    "bytes": 3636,
+    "sha256": "3c7498a521fb71283f1c499560ee1fc503162d30fd16e3ff3ffb8b44da2392d8"
+  },
+  "crossReviews": [
+    {
+      "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin-independent-review.json",
+      "bytes": 5637,
+      "sha256": "24060a8d4f8aaa5b2d7618c4ada41c9b32ddc958643f7bf63e0f35ea3f1dc41d"
+    },
+    {
+      "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\parent-ememory-cross-review.json",
+      "bytes": 3636,
+      "sha256": "3c7498a521fb71283f1c499560ee1fc503162d30fd16e3ff3ffb8b44da2392d8"
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US7385855B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T19:49:56.400379+00:00",
+      "reviewLevel": "Complete Claim1 visual transcription and bounded technical/source alignment; full supplied-PDF visual structure screening does not establish legal status or full-dossier completion.",
+      "crossReviewStatus": "no-required-findings",
+      "frozenReview": true,
+      "source": {
+        "publicationId": "US7385855B2",
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\US7385855B2.pdf",
+        "bytes": 710632,
+        "sha256": "cd9e3bf802a0e1ff583fde0b3903945f4f914b25bf2c4c75d804c996649ea041",
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\US7385855B2.pdf",
+        "pdfSHA256": "cd9e3bf802a0e1ff583fde0b3903945f4f914b25bf2c4c75d804c996649ea041",
+        "pdfByteLength": 710632,
+        "pdfPageCount": 10,
+        "url": "https://patentimages.storage.googleapis.com/74/a0/73/b83c49a4004dbe/US7385855.pdf",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/74/a0/73/b83c49a4004dbe/US7385855.pdf",
+        "publicationDate": "2008-06-10",
+        "originalSavedSource": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch19-ememory\\raw\\US7385855B2.pdf",
+          "bytes": 710632,
+          "sha256": "cd9e3bf802a0e1ff583fde0b3903945f4f914b25bf2c4c75d804c996649ea041"
+        },
+        "origin": "Exact original saved PDF bytes; no network retrieval.",
+        "originalReviewPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\US7385855B2.pdf"
+      },
+      "selectionEvidence": {
+        "publicationId": "US7385855B2",
+        "selectedBeforeClaimExtraction": true,
+        "savedAtUtc": "2026-11-07T19:46:59.201664+00:00",
+        "selectionBasis": "Self-reprogramming expands prior cell/operation and PUF coverage; selected by technology before reading Claim1 length. Actual category and limitations must come from the original publication.",
+        "integrationScope": "Optional claimReview only; preserve Tier2 metadata, original source notes and unverified legal/title/family state."
+      },
+      "claim1": {
+        "category": "apparatus (nonvolatile memory with self-reprogramming) and express circuit functions",
+        "pdfPage": 9,
+        "printedColumn": 6,
+        "fullText": "1. A nonvolatile memory having a self-reprogramming function, comprising:\na memory cell for storing a data;\na sense amplifier for reading a state of the memory cell in response to a reading control signal;\na latch circuit having a latch input terminal and a latch output terminal, wherein the latch input terminal receives an output from the sense amplifier for latching the state of the memory cell; and\na writing amplifier, comprising\na first NMOS transistor, having a gate for receiving writing control signal, a first source/drain electrically coupled to the memory cell; and\na second NMOS transistor having a gate electrically coupled to the latch input terminal for coupling to the latched state of the memory cell, and the first source/drain and a second source/drain electrically coupled to a second source/drain of the first NMOS transistor and grounded, respectively,\nfor determining whether to program the memory cell in response to a writing control signal and the latched state of the memory cell.",
+        "transcriptionMethod": "Complete Claim1 visually read on original p9 column6; no continuation. Original words/punctuation retained, line-wrap hyphenation joined.",
+        "transcriptionObservations": [
+          "Preserve printed a data and first NMOS gate phrase for receiving writing control signal without silently adding an article.",
+          "Writing amplifier expressly includes two NMOS transistors; do not generalize their types from the specification.",
+          "Preserve source/drain wording and respectively binding; do not silently assign source versus drain.",
+          "Following Claim2 is a dependent claim, not part of Claim1.",
+          "No printed line numbers are inferred."
+        ],
+        "transcriptArtifact": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\claim1-transcript.txt",
+          "bytes": 1011,
+          "sha256": "d606f2ea6a826fbe5b49365ae3004b99c95e4c91284e1ff208ae87977c8bf084",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\claim1-transcript.txt"
+        },
+        "pageImage": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-9.png",
+          "bytes": 467940,
+          "sha256": "dc88daa68a135adabadbee83d5e766914ba2ff4f5d9ae00ea6d0ab37653468b6",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-9.png"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visualReviewDepth": {
+        "readingSizePages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "structuralPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "limitation": "All supplied pages viewed at reading size; technical conclusions remain bounded to Claim1 and the stated explanatory/dependent boundaries."
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 7,
+          "discussionColumn": 1,
+          "note": {
+            "en": "Figure1 explicitly prints PRIOR ART. Its fabrication/test/E-fuse repair flow provides the problem context and does not positively establish the claimed latch and two-NMOS writing amplifier. Discussion continues into p7 column2.",
+            "zh": "圖1明印 PRIOR ART；製造、測試及E-fuse修復流程僅提供問題背景，不能當作主項鎖存電路及雙NMOS寫入放大器的正向結構證據。相關說明延續至p7 欄2。"
+          }
+        },
+        {
+          "figure": 2,
+          "page": 3,
+          "discussionPage": 8,
+          "discussionColumn": 3,
+          "note": {
+            "en": "Figure2 positively connects memory cell210, sense amplifier220, writing amplifier230 and latch240, with Q as the latched input/feedback and QB as output. The loading switch260 is an additional element corresponding to dependent Claims3–4. This block diagram supports the functions but does not itself show the two specific NMOS terminal connections.",
+            "zh": "圖2正向連接記憶單元210、感測放大器220、寫入放大器230與鎖存電路240；Q為鎖存輸入／回授，QB為輸出。載入開關260是對應附屬項3–4的額外元件。方塊圖支持功能關係，但本身未畫兩顆特定NMOS的全部端子連接。"
+          }
+        },
+        {
+          "figure": 3,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 4,
+          "note": {
+            "en": "Figure3 is direct structural support: writing transistor226 receives WR, transistor228 receives Q and its lower source/drain is grounded; their other terminal connections lead to the cell. The memory, sense, loading and latch transistor details surrounding226/228 are not all Claim1 requirements. P9 column5 supplies the conditional-write example without turning every illustrated timing phase into a claim limitation.",
+            "zh": "圖3提供直接結構對照：寫入電晶體226接收WR，228接收Q且下方source/drain接地，另外端子經連接通往單元。226/228周圍的記憶、感測、載入與鎖存電晶體細節不全屬 Claim 1 必要條件。p9 欄5的條件寫入範例不使圖示每個時序階段都成為主項限制。"
+          }
+        }
+      ],
+      "completeDrawingInventory": {
+        "printedDrawingSheetCount": 5,
+        "figureNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "frontPageImage": {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-1.png",
+          "bytes": 235845,
+          "sha256": "89b057296b6a613335281411647b75ff4cb46a2ab14b45c6b43c5aa9158159a6"
+        },
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "pdfPage": 2,
+            "figureLabels": [
+              "1"
+            ],
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-2.png",
+              "bytes": 92583,
+              "sha256": "bbe3ebb934bb146e8264bc2e37fcd8dc914c07366fb3ddd78cdab24fb10d0768"
+            },
+            "uprightImage": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-2-upright.png",
+              "bytes": 110003,
+              "sha256": "afdd191fefc9ede59c66bf6bc4546fe5ccf02931edffeb31c0498d672f0e9f3c"
+            },
+            "visuallyReviewed": true,
+            "visualMethod": "Full-size original and upright drawing image"
+          },
+          {
+            "sheetNumber": 2,
+            "pdfPage": 3,
+            "figureLabels": [
+              "2"
+            ],
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-3.png",
+              "bytes": 53482,
+              "sha256": "dd154182cd39baf822bcd3c1aea5cdb4be05017be5ad2f4f2ba558373ae0ba91"
+            },
+            "uprightImage": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-3-upright.png",
+              "bytes": 58887,
+              "sha256": "63e9c59a7558e24b1d9140c1d452719f230cbb6366ccfc12eba714ebdee05ab9"
+            },
+            "visuallyReviewed": true,
+            "visualMethod": "Full-size original and upright drawing image"
+          },
+          {
+            "sheetNumber": 3,
+            "pdfPage": 4,
+            "figureLabels": [
+              "3"
+            ],
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-4.png",
+              "bytes": 55014,
+              "sha256": "e67c69fc1ebb1eed0255cd081f0df19694e1808ed143aeec9f27d705fe09b73d"
+            },
+            "uprightImage": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-4-upright.png",
+              "bytes": 66603,
+              "sha256": "367799ca61306c67829b1b5863a1e8aeb79f845386cff96ecd56708ee3a11c96"
+            },
+            "visuallyReviewed": true,
+            "visualMethod": "Full-size original and upright drawing image"
+          },
+          {
+            "sheetNumber": 4,
+            "pdfPage": 5,
+            "figureLabels": [
+              "4"
+            ],
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5.png",
+              "bytes": 29190,
+              "sha256": "104e4ff99d7b1f86c7224338d8df4e2d6b5aba2c1504b46c4a1fe3c92bcfd6c7"
+            },
+            "uprightImage": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5-upright.png",
+              "bytes": 32277,
+              "sha256": "859a519cb9b069be85c9f1d2724348140ac87c8aa9ad7c6a716c3b8a19986de0"
+            },
+            "visuallyReviewed": true,
+            "visualMethod": "Full-size original and upright drawing image"
+          },
+          {
+            "sheetNumber": 5,
+            "pdfPage": 6,
+            "figureLabels": [
+              "5"
+            ],
+            "image": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6.png",
+              "bytes": 28811,
+              "sha256": "6baabf7a91012b377f9ae9e2490cb4b779ecd60b97353ab1f2ab3e5447cc47cc"
+            },
+            "uprightImage": {
+              "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6-upright.png",
+              "bytes": 31397,
+              "sha256": "b7680848d03a03872a967517c49f2d07d4ec33346d11a586392faed3d2020b6e"
+            },
+            "visuallyReviewed": true,
+            "visualMethod": "Full-size original and upright drawing image"
+          }
+        ],
+        "briefDescription": {
+          "pdfPages": [
+            8
+          ],
+          "printedColumns": [
+            3
+          ],
+          "image": {
+            "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-8.png",
+            "bytes": 474459,
+            "sha256": "4faac30630435dc8a3061cbdfeb8bad205c4e0476b6a470ba2898322c2ef2fef"
+          },
+          "figureNumbers": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "note": "Printed brief description lists Figure1 conventional fabrication flow, Figure2 block diagram, Figure3 circuit and Figures4–5 timing diagrams. Every drawing sheet was viewed. Figure1 is explicitly PRIOR ART."
+        },
+        "note": "All five sheets/figures retained. Figures1–3 use the existing strict branch; Figures4–5 are supplementary disclosed timing examples, not added claim steps."
+      },
+      "supplementaryEvidence": [
+        {
+          "figure": 4,
+          "pdfPage": 5,
+          "image": {
+            "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5.png",
+            "bytes": 29190,
+            "sha256": "104e4ff99d7b1f86c7224338d8df4e2d6b5aba2c1504b46c4a1fe3c92bcfd6c7"
+          },
+          "discussionPage": 9,
+          "printedColumn": 5,
+          "scope": "Reset/read/latch/write timing during disclosed test example; no mandatory test phase or pulse duration inferred."
+        },
+        {
+          "figure": 5,
+          "pdfPage": 6,
+          "image": {
+            "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6.png",
+            "bytes": 28811,
+            "sha256": "6baabf7a91012b377f9ae9e2490cb4b779ecd60b97353ab1f2ab3e5447cc47cc"
+          },
+          "discussionPage": 9,
+          "printedColumn": 5,
+          "scope": "Extra loading and writing sequence using switch260/262; loading switch is a dependent addition, not mandatory in Claim1."
+        }
+      ],
+      "limitations": [
+        {
+          "feature": 1,
+          "zh": "具自我重新程式化功能的非揮發性記憶體，包含儲存資料的記憶單元；逐字稿保留原印 a data。",
+          "en": "A nonvolatile memory has a self-reprogramming function and includes a memory cell for storing data. The exact transcript retains the printed a data.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 2,
+          "zh": "感測放大器回應讀取控制訊號，讀取記憶單元的狀態。",
+          "en": "A sense amplifier reads a state of the memory cell in response to a reading-control signal.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 3,
+          "zh": "鎖存電路具有鎖存輸入端與鎖存輸出端；輸入端接收感測放大器的輸出，以鎖存記憶單元狀態。",
+          "en": "A latch circuit has a latch input terminal and a latch output terminal; the input receives an output from the sense amplifier to latch the state of the memory cell.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 4,
+          "zh": "寫入放大器包含第一 NMOS 電晶體，其閘極接收寫入控制訊號，第一 source/drain 與記憶單元電性耦接。",
+          "en": "A writing amplifier comprises a first NMOS transistor whose gate receives a writing-control signal and whose first source/drain is electrically coupled to the memory cell.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 5,
+          "zh": "寫入放大器另包含第二 NMOS 電晶體，其閘極與鎖存輸入端電性耦接，以耦接到記憶單元的鎖存狀態。",
+          "en": "The writing amplifier also comprises a second NMOS transistor whose gate is electrically coupled to the latch input terminal for coupling to the latched state of the memory cell.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 6,
+          "zh": "第二 NMOS 的第一 source/drain 與第一 NMOS 的第二 source/drain 電性耦接，第二 NMOS 的第二 source/drain 則接地，保留原文 respectively 的對應。沿用 source/drain 用語，不擅自指定原文未固定的源極／汲極方向。",
+          "en": "The second NMOS transistor’s first source/drain is electrically coupled to the first NMOS transistor’s second source/drain, and its second source/drain is grounded, respectively. Preserve the printed source/drain terminology without assigning an unprinted fixed source-versus-drain orientation.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        },
+        {
+          "feature": 7,
+          "zh": "寫入放大器回應寫入控制訊號及記憶單元的鎖存狀態，決定是否對該單元程式化。這是附有明確電路功能的裝置主項，不等於要求圖示測試流程的每一時序步驟。",
+          "en": "The writing amplifier determines whether to program the memory cell in response to the writing-control signal and the latched state of the cell. This is an apparatus with expressly claimed circuit functions, not a claim to every timing step of the illustrated test process.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 6
+          },
+          "positiveSource": [
+            {
+              "figure": 2,
+              "pdfPage": 3,
+              "discussionPage": 8,
+              "printedColumn": 3
+            },
+            {
+              "figure": 3,
+              "pdfPage": 4,
+              "discussionPage": 8,
+              "printedColumn": 4
+            },
+            {
+              "figure": 4,
+              "pdfPage": 5,
+              "discussionPage": 9,
+              "printedColumn": 5
+            }
+          ],
+          "boundary": "Figure2 shows block connections; Figure3 directly shows two NMOS writing transistors226/228. Figure1 is prior art. Extra loading, reset, particular cell/latch topologies and timing example are not silently imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是具自我重新程式化功能之非揮發性記憶體的裝置主項。感測放大器依讀取控制訊號讀出單元狀態，鎖存電路保存該狀態。寫入放大器明定包含兩顆 NMOS：第一顆受寫入控制訊號控制並耦接單元，第二顆受鎖存輸入狀態控制，將第一顆的下方路徑連向接地。是否程式化由寫入控制訊號及鎖存狀態共同決定。主項未要求說明書的高溫測試流程、PMOS 儲存元件或額外資料載入開關。",
+          "limitations": [
+            "具自我重新程式化功能的非揮發性記憶體，包含儲存資料的記憶單元；逐字稿保留原印 a data。",
+            "感測放大器回應讀取控制訊號，讀取記憶單元的狀態。",
+            "鎖存電路具有鎖存輸入端與鎖存輸出端；輸入端接收感測放大器的輸出，以鎖存記憶單元狀態。",
+            "寫入放大器包含第一 NMOS 電晶體，其閘極接收寫入控制訊號，第一 source/drain 與記憶單元電性耦接。",
+            "寫入放大器另包含第二 NMOS 電晶體，其閘極與鎖存輸入端電性耦接，以耦接到記憶單元的鎖存狀態。",
+            "第二 NMOS 的第一 source/drain 與第一 NMOS 的第二 source/drain 電性耦接，第二 NMOS 的第二 source/drain 則接地，保留原文 respectively 的對應。沿用 source/drain 用語，不擅自指定原文未固定的源極／汲極方向。",
+            "寫入放大器回應寫入控制訊號及記憶單元的鎖存狀態，決定是否對該單元程式化。這是附有明確電路功能的裝置主項，不等於要求圖示測試流程的每一時序步驟。"
+          ],
+          "dependentClaimBoundary": "Claim 2（p9 欄6）細化感測放大器的第一 PMOS、第三 NMOS、讀取／重設控制及端子連接。Claim 3 加入受載入控制訊號控制、把寫入資料送至鎖存輸入端的載入開關；Claim 4 將其細化為第四 NMOS。Claim 5（p9 欄6至p10 欄7）加入鎖存電路的第二 PMOS、第五 NMOS 與反相器連接。Claim 6 依附 Claim 2，指定 PMOS 記憶元件及其字元線、直流偏壓、感測放大器連接；Claim 7 依附6，增加以高電壓／電流寫入電荷來改變臨界電壓。這些不全部成為 Claim 1 必要條件。獨立 Claim 8（p10 欄7–8）另列第一／第二導電型電晶體網路，Claims 9–10 再指定為 PMOS／NMOS；該一般導電型用語不取代 Claim 1 明定的兩顆 NMOS 寫入電晶體。",
+          "specificationBoundary": "圖1（p2；p7 欄1–2）明標 PRIOR ART，呈現製造、測試與修復流程，並非主項電路。圖2（p3；p8 欄3）正向顯示記憶單元210、感測放大器220、寫入放大器230、鎖存電路240及鎖存輸入Q的回授；其中載入開關260是另加的揭露，對應 Claims 3–4，不是 Claim 1 必須具有。圖3（p4；p8 欄4）直接顯示寫入 NMOS 226/228：WR驅動226、Q驅動228、上方路徑耦接記憶單元、下方接地。PMOS 記憶元件216、感測 PMOS222/NMOS224、重設訊號RE與特定鎖存拓撲屬實施例／附屬項。p8 欄3允許其他元件型別用於實施例，但 Claim 1 仍明定兩顆 NMOS 寫入電晶體。圖4–5（p5–6；p9 欄5）說明重設、讀取、鎖存、寫入與額外載入時序範例；高溫測試情境、t1/t2/t4/t5或t6/t7/t8順序、訊號位準及條件式重新程式化範例，不全部加為 Claim 1 額外限制。本次有界審查未證實溫度觸發自主控制器、週期刷新間隔、數值程式電壓或資料保持提升的實測結果。",
+          "unknowns": "現所有權、法律狀態、可執行性、各權利項優先權資格、審查歷程、完整全球同族、商業實作與自由實施均未核實。編輯分組不是商業產品實施的證據。已視讀所附全部10頁，包含5張完整圖紙、完整 Claim 1 及附屬／另獨立項界線；p10 以 Claims 9–10 及結尾標記結束，所存副本未見空白頁或附加更正證書。未另查後發更正及法律事件。保留 Tier 2 與全部原書目／來源註記；新增的選擇性 Claim 1 技術審查不等於全案完成或性能驗證。"
+        },
+        "en": {
+          "summary": "Claim 1 is an apparatus claim to a nonvolatile memory with self-reprogramming. A sense amplifier reads the cell under a reading-control signal, and a latch stores that state. The writing amplifier expressly contains two NMOS transistors: one is controlled by the writing-control signal and coupled to the cell; the other is controlled by the latch-input state and connects the first transistor toward ground. Whether to program depends on both the writing-control signal and the latched state. The claim does not require the high-temperature-test sequence, a PMOS storage cell or an extra data-loading switch disclosed elsewhere.",
+          "limitations": [
+            "A nonvolatile memory has a self-reprogramming function and includes a memory cell for storing data. The exact transcript retains the printed a data.",
+            "A sense amplifier reads a state of the memory cell in response to a reading-control signal.",
+            "A latch circuit has a latch input terminal and a latch output terminal; the input receives an output from the sense amplifier to latch the state of the memory cell.",
+            "A writing amplifier comprises a first NMOS transistor whose gate receives a writing-control signal and whose first source/drain is electrically coupled to the memory cell.",
+            "The writing amplifier also comprises a second NMOS transistor whose gate is electrically coupled to the latch input terminal for coupling to the latched state of the memory cell.",
+            "The second NMOS transistor’s first source/drain is electrically coupled to the first NMOS transistor’s second source/drain, and its second source/drain is grounded, respectively. Preserve the printed source/drain terminology without assigning an unprinted fixed source-versus-drain orientation.",
+            "The writing amplifier determines whether to program the memory cell in response to the writing-control signal and the latched state of the cell. This is an apparatus with expressly claimed circuit functions, not a claim to every timing step of the illustrated test process."
+          ],
+          "dependentClaimBoundary": "Claim 2 (p9 column 6) specifies the sense amplifier’s first PMOS and third NMOS transistors, their reading/reset controls and terminal connections. Claim 3 adds a loading switch for writing data into the latch input under a loading-control signal; Claim 4 specifies that switch as a fourth NMOS. Claim 5 (p9 column 6 through p10 column 7) adds the latch’s second PMOS, fifth NMOS and inverter connections. Claim 6 depends on Claim 2 and specifies a PMOS memory device with word-line, DC-bias and sense-amplifier connections. Claim 7 depends on 6 and adds threshold change by high-voltage/current charge writing. These details are not all mandatory in Claim 1. Independent Claim 8 (p10 columns 7–8) recites a distinct conductivity-type transistor network; Claims 9–10 specialize its types to PMOS and NMOS. That generic-type wording does not replace the two expressly NMOS writing transistors in Claim 1.",
+          "specificationBoundary": "Figure 1 (p2; p7 columns 1–2) is expressly marked PRIOR ART and depicts fabrication/testing/repair, not the claimed circuit. Figure 2 (p3; p8 column 3) positively shows memory cell 210, sense amplifier 220, writing amplifier 230, latch 240 and feedback through latch input Q. Its loading switch 260 is additional disclosure corresponding to Claims 3–4, not mandatory in Claim 1. Figure 3 (p4; p8 column 4) directly depicts writing NMOS transistors 226/228: WR drives 226, Q drives 228, the upper path couples to the memory cell, and the lower path is grounded. The PMOS memory device 216, sense PMOS222/NMOS224, reset signal RE and particular latch topology are embodiment/dependent details. P8 column 3 permits other device types in embodiments, but Claim 1 still explicitly requires its two NMOS writing transistors. Figures 4–5 (p5–6; p9 column 5) explain example reset/read/latch/write and extra loading sequences. Their high-temperature-test context, t1/t2/t4/t5 or t6/t7/t8 ordering, signal levels and conditional reprogramming example are not all imported as additional Claim 1 limitations. No temperature-triggered autonomous controller, periodic refresh interval, numerical programming voltage or measured data-retention improvement is established by this bounded review.",
+          "unknowns": "Current title, legal status, enforceability, claim-specific priority entitlement, prosecution history, complete global family, commercial implementation and freedom to operate remain unverified. Editorial grouping is not proof of a commercial product. All 10 supplied PDF pages were visually inspected, including all five drawing sheets, the complete Claim 1 and its dependent/independent boundaries. P10 ends with Claims 9–10 and an end marker; no blank page or appended correction certificate was observed in this supplied copy. Separate later corrections and legal events were not searched. Preserve Tier 2 and every original bibliography/source note; this optional Claim 1 technical review does not complete the whole dossier or verify performance."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7385855B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 10,
+        "source": {
+          "title": "US7385855B2 - Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/74/a0/73/b83c49a4004dbe/US7385855.pdf",
+          "date": "2008-06-10",
+          "dateKind": "published",
+          "page": 9,
+          "printedColumn": 6,
+          "pdfSHA256": "cd9e3bf802a0e1ff583fde0b3903945f4f914b25bf2c4c75d804c996649ea041"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch14-audit.json#US7385855B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是具自我重新程式化功能之非揮發性記憶體的裝置主項。感測放大器依讀取控制訊號讀出單元狀態，鎖存電路保存該狀態。寫入放大器明定包含兩顆 NMOS：第一顆受寫入控制訊號控制並耦接單元，第二顆受鎖存輸入狀態控制，將第一顆的下方路徑連向接地。是否程式化由寫入控制訊號及鎖存狀態共同決定。主項未要求說明書的高溫測試流程、PMOS 儲存元件或額外資料載入開關。",
+            "limitations": [
+              "具自我重新程式化功能的非揮發性記憶體，包含儲存資料的記憶單元；逐字稿保留原印 a data。",
+              "感測放大器回應讀取控制訊號，讀取記憶單元的狀態。",
+              "鎖存電路具有鎖存輸入端與鎖存輸出端；輸入端接收感測放大器的輸出，以鎖存記憶單元狀態。",
+              "寫入放大器包含第一 NMOS 電晶體，其閘極接收寫入控制訊號，第一 source/drain 與記憶單元電性耦接。",
+              "寫入放大器另包含第二 NMOS 電晶體，其閘極與鎖存輸入端電性耦接，以耦接到記憶單元的鎖存狀態。",
+              "第二 NMOS 的第一 source/drain 與第一 NMOS 的第二 source/drain 電性耦接，第二 NMOS 的第二 source/drain 則接地，保留原文 respectively 的對應。沿用 source/drain 用語，不擅自指定原文未固定的源極／汲極方向。",
+              "寫入放大器回應寫入控制訊號及記憶單元的鎖存狀態，決定是否對該單元程式化。這是附有明確電路功能的裝置主項，不等於要求圖示測試流程的每一時序步驟。"
+            ],
+            "dependentClaimBoundary": "Claim 2（p9 欄6）細化感測放大器的第一 PMOS、第三 NMOS、讀取／重設控制及端子連接。Claim 3 加入受載入控制訊號控制、把寫入資料送至鎖存輸入端的載入開關；Claim 4 將其細化為第四 NMOS。Claim 5（p9 欄6至p10 欄7）加入鎖存電路的第二 PMOS、第五 NMOS 與反相器連接。Claim 6 依附 Claim 2，指定 PMOS 記憶元件及其字元線、直流偏壓、感測放大器連接；Claim 7 依附6，增加以高電壓／電流寫入電荷來改變臨界電壓。這些不全部成為 Claim 1 必要條件。獨立 Claim 8（p10 欄7–8）另列第一／第二導電型電晶體網路，Claims 9–10 再指定為 PMOS／NMOS；該一般導電型用語不取代 Claim 1 明定的兩顆 NMOS 寫入電晶體。",
+            "specificationBoundary": "圖1（p2；p7 欄1–2）明標 PRIOR ART，呈現製造、測試與修復流程，並非主項電路。圖2（p3；p8 欄3）正向顯示記憶單元210、感測放大器220、寫入放大器230、鎖存電路240及鎖存輸入Q的回授；其中載入開關260是另加的揭露，對應 Claims 3–4，不是 Claim 1 必須具有。圖3（p4；p8 欄4）直接顯示寫入 NMOS 226/228：WR驅動226、Q驅動228、上方路徑耦接記憶單元、下方接地。PMOS 記憶元件216、感測 PMOS222/NMOS224、重設訊號RE與特定鎖存拓撲屬實施例／附屬項。p8 欄3允許其他元件型別用於實施例，但 Claim 1 仍明定兩顆 NMOS 寫入電晶體。圖4–5（p5–6；p9 欄5）說明重設、讀取、鎖存、寫入與額外載入時序範例；高溫測試情境、t1/t2/t4/t5或t6/t7/t8順序、訊號位準及條件式重新程式化範例，不全部加為 Claim 1 額外限制。本次有界審查未證實溫度觸發自主控制器、週期刷新間隔、數值程式電壓或資料保持提升的實測結果。",
+            "unknowns": "現所有權、法律狀態、可執行性、各權利項優先權資格、審查歷程、完整全球同族、商業實作與自由實施均未核實。編輯分組不是商業產品實施的證據。已視讀所附全部10頁，包含5張完整圖紙、完整 Claim 1 及附屬／另獨立項界線；p10 以 Claims 9–10 及結尾標記結束，所存副本未見空白頁或附加更正證書。未另查後發更正及法律事件。保留 Tier 2 與全部原書目／來源註記；新增的選擇性 Claim 1 技術審查不等於全案完成或性能驗證。"
+          },
+          "en": {
+            "summary": "Claim 1 is an apparatus claim to a nonvolatile memory with self-reprogramming. A sense amplifier reads the cell under a reading-control signal, and a latch stores that state. The writing amplifier expressly contains two NMOS transistors: one is controlled by the writing-control signal and coupled to the cell; the other is controlled by the latch-input state and connects the first transistor toward ground. Whether to program depends on both the writing-control signal and the latched state. The claim does not require the high-temperature-test sequence, a PMOS storage cell or an extra data-loading switch disclosed elsewhere.",
+            "limitations": [
+              "A nonvolatile memory has a self-reprogramming function and includes a memory cell for storing data. The exact transcript retains the printed a data.",
+              "A sense amplifier reads a state of the memory cell in response to a reading-control signal.",
+              "A latch circuit has a latch input terminal and a latch output terminal; the input receives an output from the sense amplifier to latch the state of the memory cell.",
+              "A writing amplifier comprises a first NMOS transistor whose gate receives a writing-control signal and whose first source/drain is electrically coupled to the memory cell.",
+              "The writing amplifier also comprises a second NMOS transistor whose gate is electrically coupled to the latch input terminal for coupling to the latched state of the memory cell.",
+              "The second NMOS transistor’s first source/drain is electrically coupled to the first NMOS transistor’s second source/drain, and its second source/drain is grounded, respectively. Preserve the printed source/drain terminology without assigning an unprinted fixed source-versus-drain orientation.",
+              "The writing amplifier determines whether to program the memory cell in response to the writing-control signal and the latched state of the cell. This is an apparatus with expressly claimed circuit functions, not a claim to every timing step of the illustrated test process."
+            ],
+            "dependentClaimBoundary": "Claim 2 (p9 column 6) specifies the sense amplifier’s first PMOS and third NMOS transistors, their reading/reset controls and terminal connections. Claim 3 adds a loading switch for writing data into the latch input under a loading-control signal; Claim 4 specifies that switch as a fourth NMOS. Claim 5 (p9 column 6 through p10 column 7) adds the latch’s second PMOS, fifth NMOS and inverter connections. Claim 6 depends on Claim 2 and specifies a PMOS memory device with word-line, DC-bias and sense-amplifier connections. Claim 7 depends on 6 and adds threshold change by high-voltage/current charge writing. These details are not all mandatory in Claim 1. Independent Claim 8 (p10 columns 7–8) recites a distinct conductivity-type transistor network; Claims 9–10 specialize its types to PMOS and NMOS. That generic-type wording does not replace the two expressly NMOS writing transistors in Claim 1.",
+            "specificationBoundary": "Figure 1 (p2; p7 columns 1–2) is expressly marked PRIOR ART and depicts fabrication/testing/repair, not the claimed circuit. Figure 2 (p3; p8 column 3) positively shows memory cell 210, sense amplifier 220, writing amplifier 230, latch 240 and feedback through latch input Q. Its loading switch 260 is additional disclosure corresponding to Claims 3–4, not mandatory in Claim 1. Figure 3 (p4; p8 column 4) directly depicts writing NMOS transistors 226/228: WR drives 226, Q drives 228, the upper path couples to the memory cell, and the lower path is grounded. The PMOS memory device 216, sense PMOS222/NMOS224, reset signal RE and particular latch topology are embodiment/dependent details. P8 column 3 permits other device types in embodiments, but Claim 1 still explicitly requires its two NMOS writing transistors. Figures 4–5 (p5–6; p9 column 5) explain example reset/read/latch/write and extra loading sequences. Their high-temperature-test context, t1/t2/t4/t5 or t6/t7/t8 ordering, signal levels and conditional reprogramming example are not all imported as additional Claim 1 limitations. No temperature-triggered autonomous controller, periodic refresh interval, numerical programming voltage or measured data-retention improvement is established by this bounded review.",
+            "unknowns": "Current title, legal status, enforceability, claim-specific priority entitlement, prosecution history, complete global family, commercial implementation and freedom to operate remain unverified. Editorial grouping is not proof of a commercial product. All 10 supplied PDF pages were visually inspected, including all five drawing sheets, the complete Claim 1 and its dependent/independent boundaries. P10 ends with Claims 9–10 and an end marker; no blank page or appended correction certificate was observed in this supplied copy. Separate later corrections and legal events were not searched. Preserve Tier 2 and every original bibliography/source note; this optional Claim 1 technical review does not complete the whole dossier or verify performance."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 1,
+            "note": {
+              "en": "Figure1 explicitly prints PRIOR ART. Its fabrication/test/E-fuse repair flow provides the problem context and does not positively establish the claimed latch and two-NMOS writing amplifier. Discussion continues into p7 column2.",
+              "zh": "圖1明印 PRIOR ART；製造、測試及E-fuse修復流程僅提供問題背景，不能當作主項鎖存電路及雙NMOS寫入放大器的正向結構證據。相關說明延續至p7 欄2。"
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 8,
+            "discussionColumn": 3,
+            "note": {
+              "en": "Figure2 positively connects memory cell210, sense amplifier220, writing amplifier230 and latch240, with Q as the latched input/feedback and QB as output. The loading switch260 is an additional element corresponding to dependent Claims3–4. This block diagram supports the functions but does not itself show the two specific NMOS terminal connections.",
+              "zh": "圖2正向連接記憶單元210、感測放大器220、寫入放大器230與鎖存電路240；Q為鎖存輸入／回授，QB為輸出。載入開關260是對應附屬項3–4的額外元件。方塊圖支持功能關係，但本身未畫兩顆特定NMOS的全部端子連接。"
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 8,
+            "discussionColumn": 4,
+            "note": {
+              "en": "Figure3 is direct structural support: writing transistor226 receives WR, transistor228 receives Q and its lower source/drain is grounded; their other terminal connections lead to the cell. The memory, sense, loading and latch transistor details surrounding226/228 are not all Claim1 requirements. P9 column5 supplies the conditional-write example without turning every illustrated timing phase into a claim limitation.",
+              "zh": "圖3提供直接結構對照：寫入電晶體226接收WR，228接收Q且下方source/drain接地，另外端子經連接通往單元。226/228周圍的記憶、感測、載入與鎖存電晶體細節不全屬 Claim 1 必要條件。p9 欄5的條件寫入範例不使圖示每個時序階段都成為主項限制。"
+            }
+          }
+        ]
+      },
+      "dependentClaims": {
+        "pdfPages": [
+          9,
+          10
+        ],
+        "printedColumns": [
+          6,
+          7,
+          8
+        ],
+        "scope": "Claims2–7 boundary reading and separate independent Claim8 with9–10; no legal construction of all claims.",
+        "boundaryEn": "Claim 2 (p9 column 6) specifies the sense amplifier’s first PMOS and third NMOS transistors, their reading/reset controls and terminal connections. Claim 3 adds a loading switch for writing data into the latch input under a loading-control signal; Claim 4 specifies that switch as a fourth NMOS. Claim 5 (p9 column 6 through p10 column 7) adds the latch’s second PMOS, fifth NMOS and inverter connections. Claim 6 depends on Claim 2 and specifies a PMOS memory device with word-line, DC-bias and sense-amplifier connections. Claim 7 depends on 6 and adds threshold change by high-voltage/current charge writing. These details are not all mandatory in Claim 1. Independent Claim 8 (p10 columns 7–8) recites a distinct conductivity-type transistor network; Claims 9–10 specialize its types to PMOS and NMOS. That generic-type wording does not replace the two expressly NMOS writing transistors in Claim 1.",
+        "boundaryZh": "Claim 2（p9 欄6）細化感測放大器的第一 PMOS、第三 NMOS、讀取／重設控制及端子連接。Claim 3 加入受載入控制訊號控制、把寫入資料送至鎖存輸入端的載入開關；Claim 4 將其細化為第四 NMOS。Claim 5（p9 欄6至p10 欄7）加入鎖存電路的第二 PMOS、第五 NMOS 與反相器連接。Claim 6 依附 Claim 2，指定 PMOS 記憶元件及其字元線、直流偏壓、感測放大器連接；Claim 7 依附6，增加以高電壓／電流寫入電荷來改變臨界電壓。這些不全部成為 Claim 1 必要條件。獨立 Claim 8（p10 欄7–8）另列第一／第二導電型電晶體網路，Claims 9–10 再指定為 PMOS／NMOS；該一般導電型用語不取代 Claim 1 明定的兩顆 NMOS 寫入電晶體。"
+      },
+      "correctionCertificateCheck": {
+        "allPagesStructurallyChecked": 10,
+        "blankPagesObserved": [],
+        "certificatePages": [],
+        "lastPage": 10,
+        "lastPageContents": "Claim5 continuation, Claims6–10 and end marker. No appended certificate observed.",
+        "zeroExtractedTextPages": [],
+        "scope": "No appended certificate in supplied original; separately issued later corrections and legal events not searched."
+      },
+      "integrationBoundary": {
+        "tier": 2,
+        "mutateOnly": [
+          "claimReview"
+        ],
+        "preserveMetadataAndSourceNotes": true,
+        "currentOwnershipVerified": false,
+        "legalStatusVerified": false,
+        "fullGlobalFamilyVerified": false,
+        "productMappingVerified": false
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\builder-input.json",
+          "bytes": 5030,
+          "sha256": "1dc5f09c0f62956ead066989748b859909bd3a1154f7d8bb05a00d461a79da60",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\builder-input.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\claim1-transcript.txt",
+          "bytes": 1011,
+          "sha256": "d606f2ea6a826fbe5b49365ae3004b99c95e4c91284e1ff208ae87977c8bf084",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\claimReview-object.json",
+          "bytes": 12767,
+          "sha256": "41040348592246599a6825c9d10527eaf308d00a398633c5dffdd3fff98c05a1",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\claimReview-object.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\contact-pages-1-6.png",
+          "bytes": 237510,
+          "sha256": "9d6d4cb2e7f4502eba68d2929810e1b3944420d6456b7a67a1a1f29f3edb9ab2",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\contact-pages-1-6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\contact-pages-7-10.png",
+          "bytes": 793765,
+          "sha256": "5cc47b0a78a5bdaa93c48cfb7b39d42f50b39dfbcbfcc7403d27e1fd357809dd",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\contact-pages-7-10.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\drawing-sheet-inventory.json",
+          "bytes": 4874,
+          "sha256": "a7e963a3a44e2a30b171aa988807d3a4a6ff7ccbd3e91cb8922ff4de893727f8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\drawing-sheet-inventory.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-1-text.txt",
+          "bytes": 3187,
+          "sha256": "8d38624444338bdde5db939182cf074308bb7d0f271f27492b85ed7a5e9b5d3e",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-1.png",
+          "bytes": 235845,
+          "sha256": "89b057296b6a613335281411647b75ff4cb46a2ab14b45c6b43c5aa9158159a6",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-10-text.txt",
+          "bytes": 3491,
+          "sha256": "10e7063a9c5a63fc616b946317f5a5faf2a8529b8774f9eddc14995b289d77bd",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-10-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-10.png",
+          "bytes": 237213,
+          "sha256": "d282dabca3a3b0b142ee9bcc4190af11b2f2d7fb90b57d6a796327823756c21d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-10.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-2-text.txt",
+          "bytes": 155,
+          "sha256": "3c0d1010a71f0bb7b356fe8264d3e137842cf43694c2281f4abfefd9c9542ec6",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-2-upright.png",
+          "bytes": 110003,
+          "sha256": "afdd191fefc9ede59c66bf6bc4546fe5ccf02931edffeb31c0498d672f0e9f3c",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-2-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-2.png",
+          "bytes": 92583,
+          "sha256": "bbe3ebb934bb146e8264bc2e37fcd8dc914c07366fb3ddd78cdab24fb10d0768",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-2.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-3-text.txt",
+          "bytes": 102,
+          "sha256": "4f89449e1b7fd43460b95c0730d649720feea966c199a43f0566696be2046084",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-3-upright.png",
+          "bytes": 58887,
+          "sha256": "63e9c59a7558e24b1d9140c1d452719f230cbb6366ccfc12eba714ebdee05ab9",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-3-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-3.png",
+          "bytes": 53482,
+          "sha256": "dd154182cd39baf822bcd3c1aea5cdb4be05017be5ad2f4f2ba558373ae0ba91",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-4-text.txt",
+          "bytes": 67,
+          "sha256": "826e1239fd8dede7d6cb3c4a8945ff4642025fa85179f6f9609b174dbd1267bb",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-4-upright.png",
+          "bytes": 66603,
+          "sha256": "367799ca61306c67829b1b5863a1e8aeb79f845386cff96ecd56708ee3a11c96",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-4-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-4.png",
+          "bytes": 55014,
+          "sha256": "e67c69fc1ebb1eed0255cd081f0df19694e1808ed143aeec9f27d705fe09b73d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-5-text.txt",
+          "bytes": 91,
+          "sha256": "9d1304e07fa530cd5dd909f5c8088d6e63f0c94226854621d53d08e32049732c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-5-upright.png",
+          "bytes": 32277,
+          "sha256": "859a519cb9b069be85c9f1d2724348140ac87c8aa9ad7c6a716c3b8a19986de0",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-5.png",
+          "bytes": 29190,
+          "sha256": "104e4ff99d7b1f86c7224338d8df4e2d6b5aba2c1504b46c4a1fe3c92bcfd6c7",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-6-text.txt",
+          "bytes": 79,
+          "sha256": "42a5a3718ced3f37382dda5c3ea19bd996f06136031d232292b9ffc79e25f163",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-6-upright.png",
+          "bytes": 31397,
+          "sha256": "b7680848d03a03872a967517c49f2d07d4ec33346d11a586392faed3d2020b6e",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-6.png",
+          "bytes": 28811,
+          "sha256": "6baabf7a91012b377f9ae9e2490cb4b779ecd60b97353ab1f2ab3e5447cc47cc",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-7-text.txt",
+          "bytes": 7370,
+          "sha256": "861b7f0babe2bd7ed8053964b172065860a80383c0ac5ada9fa056247b28778f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-7-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-7.png",
+          "bytes": 468612,
+          "sha256": "ca1f08deb0ba1fac69e7588cb47e9faaea036033be7df9a342cac02c88df41ee",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-7.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-8-text.txt",
+          "bytes": 7229,
+          "sha256": "58b9abcba6377a0789636caaf38aa4f1633facee35b46ea5b8e80278d931595c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-8-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-8.png",
+          "bytes": 474459,
+          "sha256": "4faac30630435dc8a3061cbdfeb8bad205c4e0476b6a470ba2898322c2ef2fef",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-8.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-9-text.txt",
+          "bytes": 7207,
+          "sha256": "1233f4e7d7f0bb5165cd1a9095107a2816b8dfdea3a6581b6e38bdd44b18a3ae",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-9-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\page-9.png",
+          "bytes": 467940,
+          "sha256": "dc88daa68a135adabadbee83d5e766914ba2ff4f5d9ae00ea6d0ab37653468b6",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\page-9.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\record-en-before.json",
+          "bytes": 6009,
+          "sha256": "63c18b8fe7c3fa7dad6ed1c136c80bfbf93e5fd06ef24504ca8f316ea9cadb76",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\record-en-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\record-zh-before.json",
+          "bytes": 4934,
+          "sha256": "6e1ccd8bbd9d6e05a35123da5992fdffd29e2caabd984fd0b4b2ad639b64ffb1",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\record-zh-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\selection.json",
+          "bytes": 492,
+          "sha256": "68c17dec3767832919d089a9c06ac942b1e96c5da91680cd1f76665ba9eafb81",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\selection.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\source-bibliography-record.json",
+          "bytes": 25640,
+          "sha256": "0eec16f7c5328a7a6a08fb337d4a40b81a67adec58c4f6f8727c113f151752e2",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\source-bibliography-record.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\source.json",
+          "bytes": 1109,
+          "sha256": "c75c35453011e5cb04d1dfebe22285783e562f022f12fcb7d1c1fdc7ed188014",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\source.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\US7385855B2.pdf",
+          "bytes": 710632,
+          "sha256": "cd9e3bf802a0e1ff583fde0b3903945f4f914b25bf2c4c75d804c996649ea041",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\US7385855B2.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\verified-publication-before.json",
+          "bytes": 3561,
+          "sha256": "fe7b1ca58754216815825476b55cb6018e12c0cc2a12efef8e5120cc333f9b27",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\verified-publication-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\ememory\\parent-ememory-cross-review.json",
+          "bytes": 3636,
+          "sha256": "3c7498a521fb71283f1c499560ee1fc503162d30fd16e3ff3ffb8b44da2392d8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\parent-ememory-cross-review.json"
+        }
+      ],
+      "frozenAtUtc": "2026-11-07T19:52:17.456288+00:00",
+      "crossReview": [
+        {
+          "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\parent-ememory-cross-review.json",
+          "bytes": 3636,
+          "sha256": "3c7498a521fb71283f1c499560ee1fc503162d30fd16e3ff3ffb8b44da2392d8"
+        }
+      ],
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\ememory\\audit.json",
+        "bytes": 56461,
+        "sha256": "0f8d96bcbd75f43b67af3e839de362530be4f35f801d9c73802c099daf69c370"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US7747926B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent original-PDF review",
+      "recordedAtUtc": "2026-11-07T19:50:25.588669+00:00",
+      "reviewLevel": "Claim 1 text and bounded figure/specification alignment; Tier 2 retained",
+      "integrationStatus": "task-only-not-applied",
+      "source": {
+        "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\US7747926B2.pdf",
+        "bytes": 695591,
+        "sha256": "932d7648e77e1e00cd81494a61769c08764f100e92bff58a5cc65d43ce01355c",
+        "url": "https://patentimages.storage.googleapis.com/27/13/34/9438ad6c151427/US7747926.pdf",
+        "pageCount": 9,
+        "originalSource": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch03-everspin\\US7747926B2.pdf",
+        "originalReviewPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\US7747926B2.pdf",
+        "pdfLocalPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\US7747926B2.pdf"
+      },
+      "selectionEvidence": {
+        "source": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\selection-contract.json",
+        "reason": "Reference-bit error correction broadens prior timing/array/etch coverage; chosen by technology before Claim1 length."
+      },
+      "claim1": {
+        "text": "1. A method for error correction in a memory device having a plurality of data bits, each data bit used to store a state at an address of the memory device, and a plurality of reference bits, each reference bit programmed to a known state for the purpose of determining the state of associated data bits, the method comprising:\nreading a first data group of the plurality of data bits within the memory device to determine if an error exists in one of the first data group, the first data group being associated with a reference group of the plurality of reference bits;\nreading a second data group of the plurality of data bits to determine if an error exists in one of the second data group, the second data group being associated with the reference group; and\ncomparing the errors found in the first and second data groups to determine if an error exists in the reference group and toggling the reference bit containing the error.",
+        "sourceSegments": [
+          {
+            "page": 8,
+            "printedColumn": 5,
+            "scope": "Claim 1 preamble begins at column bottom and continues in column 6."
+          },
+          {
+            "page": 8,
+            "printedColumn": 6,
+            "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+          }
+        ],
+        "normalization": "Join line-wrap hyphenation and normalize whitespace only; transcribe from actual image rather than abstract/other claims.",
+        "pdfSHA256": "932d7648e77e1e00cd81494a61769c08764f100e92bff58a5cc65d43ce01355c",
+        "transcriptFile": {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\claim1-transcript.txt",
+          "bytes": 938,
+          "sha256": "8e52628588a4afb010835ec4cc88757975afba7940b2ed61a8b3d33b391c432d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\claim1-transcript.txt"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visualReviewDepth": {
+        "allPages": "All nine pages contact-screened for structure/corrections, then all nine read at full size for source/claim/drawing/relevant description.",
+        "claims": [
+          8,
+          9
+        ],
+        "positiveFigurePages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "necessarySpecificationPages": [
+          6,
+          7,
+          8
+        ],
+        "drawingInventory": {
+          "printedDrawingSheetCount": 4,
+          "frontPage": 1,
+          "frontPageImage": {
+            "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-1.png",
+            "bytes": 262364,
+            "sha256": "41ace46fec1e2cf474d500305eade7d5e4d834d456ca1c0747917031cdacb1c3"
+          },
+          "drawingSheets": [
+            {
+              "sheetNumber": 1,
+              "page": 2,
+              "figureLabels": [
+                1,
+                2,
+                3
+              ],
+              "pageImage": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-2.png",
+                "bytes": 117767,
+                "sha256": "121777e45a824e36824b21400f667e16a313aad8211d178506bfdc7c6a9bda1a"
+              },
+              "orientationDerivative": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-2-upright.png",
+                "bytes": 138219,
+                "sha256": "3cb4a8bf78e3f042a9aca307173ea0963f66839b37eeb53fb74e1840383f149d"
+              },
+              "visualReview": "full-size actual raster"
+            },
+            {
+              "sheetNumber": 2,
+              "page": 3,
+              "figureLabels": [
+                4
+              ],
+              "pageImage": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-3.png",
+                "bytes": 115884,
+                "sha256": "faf6bb758e670194cd223087842c79f8126a025e51f52d73254b3285f5bc56c3"
+              },
+              "orientationDerivative": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-3-upright.png",
+                "bytes": 132141,
+                "sha256": "77078106386c3009542f8dae8619d05018fa106ebb72832cc925d269b0234c96"
+              },
+              "visualReview": "full-size actual raster"
+            },
+            {
+              "sheetNumber": 3,
+              "page": 4,
+              "figureLabels": [
+                5
+              ],
+              "pageImage": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-4.png",
+                "bytes": 116493,
+                "sha256": "b3758c62ce70289f66b062882dad274037672eff6f0775373ba9c3826165bd05"
+              },
+              "orientationDerivative": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-4-upright.png",
+                "bytes": 132811,
+                "sha256": "d643511c2da2b6dac1413262f30c58b54cf7a32774bfdfff8e3f02e1761b5149"
+              },
+              "visualReview": "full-size actual raster"
+            },
+            {
+              "sheetNumber": 4,
+              "page": 5,
+              "figureLabels": [
+                6
+              ],
+              "pageImage": {
+                "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-5.png",
+                "bytes": 63305,
+                "sha256": "0f9b5bfc80d3ae7578b1b4b31aac26250afc1b64a3312f2c160b9dbd1eeca9df"
+              },
+              "orientationDerivative": null,
+              "visualReview": "full-size actual raster"
+            }
+          ],
+          "briefDescription": {
+            "pages": [
+              6
+            ],
+            "printedColumns": [
+              1
+            ],
+            "observation": "Complete Figures 1–6 on four drawing sheets; all four actually viewed. Orientation-only derivatives preserve original raster/PDF separately."
+          }
+        }
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 6,
+          "discussionColumn": 2,
+          "note": {
+            "zh": "圖1示資料位元102(a–f)與已知低/高參考104(a/b)，正向支持資料位元與參考群關係。圖未明標第一/第二資料群的讀取比較電路；兩個參考與六個圖示資料位元數量不成為主項1限制。",
+            "en": "Figure 1 shows data bits 102(a–f) and known low/high references 104(a/b), supporting their association. It does not explicitly diagram the first/second group comparison circuit. Two references and six drawn data bits are not Claim 1 numerical limitations."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 2,
+          "discussionPage": 6,
+          "discussionColumn": 2,
+          "note": {
+            "zh": "圖2示原高參考104(b)受擾為低、兩參考皆低的情境，配合說明理解多筆資料錯讀如何與參考異常相關。它是故障示意，並未畫出切換修復流程。",
+            "en": "Figure 2 shows originally high reference 104(b) disturbed low, leaving two low references. The accompanying text relates multiple data-read errors to a reference disturbance. This is an error scenario, not a drawn repair sequence."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 2,
+          "discussionPage": 6,
+          "discussionColumn": 2,
+          "note": {
+            "zh": "圖3示原低參考104(a)受擾為高、兩參考皆高的對應情境。需連同圖4/5的406切換步驟理解修復示例；不能由此聲稱主項要求所有圖示門檻或回復步驟。",
+            "en": "Figure 3 shows the corresponding low reference 104(a) disturbed high, leaving two high references. Toggle step 406 in Figures 4/5 supplies repair context; this does not make every illustrated threshold or restoration step mandatory."
+          }
+        }
+      ],
+      "additionalFigureAlignment": [
+        {
+          "figure": 4,
+          "page": 3,
+          "discussionPage": 7,
+          "printedColumn": 3,
+          "note": "Toggle406 positively illustrates repair; log threshold and optional reread/restore are not Claim1 mandatory steps."
+        },
+        {
+          "figure": 5,
+          "page": 4,
+          "discussionPage": 7,
+          "printedColumns": [
+            3,
+            4
+          ],
+          "note": "Alternate multiple-error-per-reference flow; no falsely labelled exact two-group comparison drawing."
+        },
+        {
+          "figure": 6,
+          "page": 5,
+          "discussionPage": 7,
+          "printedColumn": 4,
+          "note": "Memory600/self-heal602/array102/reference104 apparatus context; separate independent8 and13 boundaries retained."
+        }
+      ],
+      "limitations": [
+        {
+          "number": 1,
+          "zh": "主體是記憶體裝置的錯誤修正方法；裝置包含複數資料位元，每一資料位元用來在裝置位址儲存狀態。Claim 1 沒有把裝置明定為 MRAM 或特定磁性堆疊。",
+          "en": "The subject is a method for error correction in a memory device with a plurality of data bits, each storing a state at an address. Claim 1 does not expressly limit the device to MRAM or a particular magnetic stack.",
+          "verbatimClaimSegment": "1. A method for error correction in a memory device having a plurality of data bits, each data bit used to store a state at an address of the memory device",
+          "claimSource": [
+            {
+              "page": 8,
+              "printedColumn": 5,
+              "scope": "Claim 1 preamble begins at column bottom and continues in column 6."
+            },
+            {
+              "page": 8,
+              "printedColumn": 6,
+              "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+            }
+          ],
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "figures": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "qualification": "Data/reference associations and disturbed states are drawn in Figures1–3; toggle406 in Figures4/5 gives repair context. The exact two-data-group comparison is not depicted as separately labelled boxes; rely on Claim1 wording for that limitation."
+          },
+          "boundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1."
+        },
+        {
+          "number": 2,
+          "zh": "裝置另有複數參考位元，每一參考位元預先程式化為已知狀態，用於判定其相關資料位元的狀態；不擅自把全部參考位元限定為同一狀態。",
+          "en": "The device also has a plurality of reference bits, each programmed to a known state for determining the state of associated data bits. This does not say all references share the same state.",
+          "verbatimClaimSegment": "and a plurality of reference bits, each reference bit programmed to a known state for the purpose of determining the state of associated data bits, the method comprising:",
+          "claimSource": [
+            {
+              "page": 8,
+              "printedColumn": 6,
+              "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+            }
+          ],
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "figures": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "qualification": "Data/reference associations and disturbed states are drawn in Figures1–3; toggle406 in Figures4/5 gives repair context. The exact two-data-group comparison is not depicted as separately labelled boxes; rely on Claim1 wording for that limitation."
+          },
+          "boundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1."
+        },
+        {
+          "number": 3,
+          "zh": "讀取第一資料群，以判定該群是否有位元錯誤；第一資料群與複數參考位元中的一個參考群相關。",
+          "en": "Read a first data group to determine whether an error exists in one of its bits; that group is associated with a reference group from the plurality of reference bits.",
+          "verbatimClaimSegment": "reading a first data group of the plurality of data bits within the memory device to determine if an error exists in one of the first data group, the first data group being associated with a reference group of the plurality of reference bits;",
+          "claimSource": [
+            {
+              "page": 8,
+              "printedColumn": 6,
+              "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+            }
+          ],
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "figures": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "qualification": "Data/reference associations and disturbed states are drawn in Figures1–3; toggle406 in Figures4/5 gives repair context. The exact two-data-group comparison is not depicted as separately labelled boxes; rely on Claim1 wording for that limitation."
+          },
+          "boundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1."
+        },
+        {
+          "number": 4,
+          "zh": "讀取第二資料群，以判定該群是否有位元錯誤；第二資料群與上述同一參考群相關，不能改寫成互不相干的兩個參考群。",
+          "en": "Read a second data group to determine whether an error exists in one of its bits; it is associated with the same reference group, not an unrelated second group of references.",
+          "verbatimClaimSegment": "reading a second data group of the plurality of data bits to determine if an error exists in one of the second data group, the second data group being associated with the reference group; and",
+          "claimSource": [
+            {
+              "page": 8,
+              "printedColumn": 6,
+              "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+            }
+          ],
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "figures": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "qualification": "Data/reference associations and disturbed states are drawn in Figures1–3; toggle406 in Figures4/5 gives repair context. The exact two-data-group comparison is not depicted as separately labelled boxes; rely on Claim1 wording for that limitation."
+          },
+          "boundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1."
+        },
+        {
+          "number": 5,
+          "zh": "比較第一與第二資料群中找到的錯誤，以判定參考群是否有錯誤，並切換含有錯誤的參考位元。這是主項所載的群間錯誤比較與切換，不以摘要的錯誤計數門檻取代；主項未明定兩次讀取必須同時或逐次串行。",
+          "en": "Compare the errors found in the two data groups to determine whether an error exists in the reference group, and toggle the reference bit containing the error. Do not replace this group-to-group comparison with the abstract’s error-count threshold. The claim does not expressly require simultaneous or serial reads.",
+          "verbatimClaimSegment": "comparing the errors found in the first and second data groups to determine if an error exists in the reference group and toggling the reference bit containing the error.",
+          "claimSource": [
+            {
+              "page": 8,
+              "printedColumn": 6,
+              "scope": "Remainder of preamble and all three reading/comparison clauses; ends before Claim 2."
+            }
+          ],
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "figures": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "qualification": "Data/reference associations and disturbed states are drawn in Figures1–3; toggle406 in Figures4/5 gives repair context. The exact two-data-group comparison is not depicted as separately labelled boxes; rely on Claim1 wording for that limitation."
+          },
+          "boundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是錯誤修正方法：讀取共用同一參考群的第一與第二資料群，比較找到的錯誤以判定參考群錯誤，再切換出錯的參考位元。資料位元依位址儲存狀態，參考位元預設為已知狀態。Hamming Code、同時讀取、MRAM、自我修復模組與錯誤計數門檻分屬附屬項、其他獨立項或實施例，不能直接加入主項1。",
+          "limitations": [
+            "主體是記憶體裝置的錯誤修正方法；裝置包含複數資料位元，每一資料位元用來在裝置位址儲存狀態。Claim 1 沒有把裝置明定為 MRAM 或特定磁性堆疊。",
+            "裝置另有複數參考位元，每一參考位元預先程式化為已知狀態，用於判定其相關資料位元的狀態；不擅自把全部參考位元限定為同一狀態。",
+            "讀取第一資料群，以判定該群是否有位元錯誤；第一資料群與複數參考位元中的一個參考群相關。",
+            "讀取第二資料群，以判定該群是否有位元錯誤；第二資料群與上述同一參考群相關，不能改寫成互不相干的兩個參考群。",
+            "比較第一與第二資料群中找到的錯誤，以判定參考群是否有錯誤，並切換含有錯誤的參考位元。這是主項所載的群間錯誤比較與切換，不以摘要的錯誤計數門檻取代；主項未明定兩次讀取必須同時或逐次串行。"
+          ],
+          "dependentClaimBoundary": "PDF p8 欄6：Claim 2 加 Hamming Code；3 的原文為 arraigned parallel，描述兩資料群平行；4 明加同時讀取。5 加以程式化參考位元狀態來切換一個或多個出錯參考位元，並連結兩資料群的已識別錯誤；6 加第一、第二參考位元及其第一、第二狀態；7 依附6加寫入預定狀態。以上均與主項1的明文分開。獨立項8是半導體記憶體裝置，另列 ECC、自我修復模組與錯誤計數超過門檻，附屬項9–12再加紀錄、讀寫時點與數量；獨立項13（p8欄6至p9欄7）明列 MRAM/磁阻位元及兩組錯誤，14–18屬其分支。不得把8或13的裝置限制合併到方法項1。",
+          "specificationBoundary": "圖1–3（p2；p6 欄2）示資料位元102(a–f)與共用參考位元104(a/b)：圖1為低/高參考，圖2的高參考受擾變低，圖3的低參考受擾變高。它們是實施例，不印 Prior Art；只直接支持資料/參考關係與擾動情境，未畫完整的兩群讀取和比較步驟。圖4（p3；p6欄2至p7欄3）是 ECC偵錯、累積紀錄/門檻、切換參考位元與選用重讀/回復流程；圖5（p4；p7欄3–4）示每參考出現多於一個錯誤時的替代流程；圖6（p5；p7欄4）是陣列/參考位元與自我修復模組方塊。圖4/5的切換步驟406提供正向修復示例，但不是 Claim 1 每一語句的逐步圖解，不得把門檻、記錄重設、可選回復或讀寫時序變成主項必要條件。p6欄2的 (L+H)/2、(L+L)/2、(H+H)/2 是中點參考示例；16–32資料位元、2參考位元、2–4門檻等為實施例/別項限制，不是主項1明文或獨立量測結果。",
+          "unknowns": "現權利人、法律狀態、有效性、優先權資格、完整審查歷程與全球同族、產品對應、自由實施及實測可靠度均未核實。已對所存9頁全部進行結構/影像更正頁檢查，並視讀完整主項、必要說明、尾頁及全部4張圖紙；p9以項18與結束符號收尾，未見所存副本附加更正證書。未另搜後發更正或法律程序。維持 Tier 2、原書目與全部來源註記；主項/附圖有界審查不等於全案或專利池完成。"
+        },
+        "en": {
+          "summary": "Claim 1 is an error-correction method: read first and second data groups sharing a reference group, compare their errors to determine a reference-group error, and toggle the erroneous reference bit. Data bits store states at addresses and reference bits are programmed to known states. Hamming coding, simultaneous reads, MRAM, a self-heal module and an error-count threshold belong to dependent claims, other independent claims or embodiments rather than being added to Claim 1.",
+          "limitations": [
+            "The subject is a method for error correction in a memory device with a plurality of data bits, each storing a state at an address. Claim 1 does not expressly limit the device to MRAM or a particular magnetic stack.",
+            "The device also has a plurality of reference bits, each programmed to a known state for determining the state of associated data bits. This does not say all references share the same state.",
+            "Read a first data group to determine whether an error exists in one of its bits; that group is associated with a reference group from the plurality of reference bits.",
+            "Read a second data group to determine whether an error exists in one of its bits; it is associated with the same reference group, not an unrelated second group of references.",
+            "Compare the errors found in the two data groups to determine whether an error exists in the reference group, and toggle the reference bit containing the error. Do not replace this group-to-group comparison with the abstract’s error-count threshold. The claim does not expressly require simultaneous or serial reads."
+          ],
+          "dependentClaimBoundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1.",
+          "specificationBoundary": "Figures 1–3 (p2; p6 column 2) depict data bits 102(a–f) with shared references 104(a/b): Figure 1 has low/high references, Figure 2 shows the high reference disturbed low, and Figure 3 shows the low reference disturbed high. They are embodiments without a printed Prior Art label; they directly support the data/reference relationship and disturbance scenarios, not every two-group reading/comparison step. Figure 4 (p3; p6 column 2 through p7 column 3) shows ECC detection, accumulated-log/threshold decisions, reference toggling and optional reread/restore. Figure 5 (p4; p7 columns 3–4) is the alternative more-than-one-error-per-reference flow. Figure 6 (p5; p7 column 4) is a block diagram of array/reference bits and a self-heal module. Toggle step 406 in Figures 4/5 is positive repair context, but those figures are not a word-for-word depiction of every Claim 1 limitation. Thresholds, log resets, optional restoration and read/write timing are not made mandatory. The (L+H)/2, (L+L)/2 and (H+H)/2 midpoint examples on p6 column 2, the 16–32 data bits/two references and thresholds of 2–4 are embodiment or other-claim details, not Claim 1 text or independently measured results.",
+          "unknowns": "Current title, legal status, validity, priority entitlement, full prosecution history/global family, product implementation, freedom to operate and measured reliability remain unverified. All nine supplied pages received structural/image-only-correction screening; the complete claim, necessary specification, tail and all four drawing sheets were visually read. Page 9 ends at Claim 18 and endmarks; no appended correction certificate was observed in the supplied copy. Separately issued corrections and later proceedings were not searched. Retain Tier 2, original bibliography and every source note. Bounded Claim 1/figure review does not complete the full dossier or portfolio."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7747926B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 9,
+        "source": {
+          "title": "US7747926B2 - Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/27/13/34/9438ad6c151427/US7747926.pdf",
+          "date": "2010-06-29",
+          "dateKind": "published",
+          "page": 8,
+          "printedColumn": 5,
+          "pdfSHA256": "932d7648e77e1e00cd81494a61769c08764f100e92bff58a5cc65d43ce01355c"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch14-audit.json#US7747926B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是錯誤修正方法：讀取共用同一參考群的第一與第二資料群，比較找到的錯誤以判定參考群錯誤，再切換出錯的參考位元。資料位元依位址儲存狀態，參考位元預設為已知狀態。Hamming Code、同時讀取、MRAM、自我修復模組與錯誤計數門檻分屬附屬項、其他獨立項或實施例，不能直接加入主項1。",
+            "limitations": [
+              "主體是記憶體裝置的錯誤修正方法；裝置包含複數資料位元，每一資料位元用來在裝置位址儲存狀態。Claim 1 沒有把裝置明定為 MRAM 或特定磁性堆疊。",
+              "裝置另有複數參考位元，每一參考位元預先程式化為已知狀態，用於判定其相關資料位元的狀態；不擅自把全部參考位元限定為同一狀態。",
+              "讀取第一資料群，以判定該群是否有位元錯誤；第一資料群與複數參考位元中的一個參考群相關。",
+              "讀取第二資料群，以判定該群是否有位元錯誤；第二資料群與上述同一參考群相關，不能改寫成互不相干的兩個參考群。",
+              "比較第一與第二資料群中找到的錯誤，以判定參考群是否有錯誤，並切換含有錯誤的參考位元。這是主項所載的群間錯誤比較與切換，不以摘要的錯誤計數門檻取代；主項未明定兩次讀取必須同時或逐次串行。"
+            ],
+            "dependentClaimBoundary": "PDF p8 欄6：Claim 2 加 Hamming Code；3 的原文為 arraigned parallel，描述兩資料群平行；4 明加同時讀取。5 加以程式化參考位元狀態來切換一個或多個出錯參考位元，並連結兩資料群的已識別錯誤；6 加第一、第二參考位元及其第一、第二狀態；7 依附6加寫入預定狀態。以上均與主項1的明文分開。獨立項8是半導體記憶體裝置，另列 ECC、自我修復模組與錯誤計數超過門檻，附屬項9–12再加紀錄、讀寫時點與數量；獨立項13（p8欄6至p9欄7）明列 MRAM/磁阻位元及兩組錯誤，14–18屬其分支。不得把8或13的裝置限制合併到方法項1。",
+            "specificationBoundary": "圖1–3（p2；p6 欄2）示資料位元102(a–f)與共用參考位元104(a/b)：圖1為低/高參考，圖2的高參考受擾變低，圖3的低參考受擾變高。它們是實施例，不印 Prior Art；只直接支持資料/參考關係與擾動情境，未畫完整的兩群讀取和比較步驟。圖4（p3；p6欄2至p7欄3）是 ECC偵錯、累積紀錄/門檻、切換參考位元與選用重讀/回復流程；圖5（p4；p7欄3–4）示每參考出現多於一個錯誤時的替代流程；圖6（p5；p7欄4）是陣列/參考位元與自我修復模組方塊。圖4/5的切換步驟406提供正向修復示例，但不是 Claim 1 每一語句的逐步圖解，不得把門檻、記錄重設、可選回復或讀寫時序變成主項必要條件。p6欄2的 (L+H)/2、(L+L)/2、(H+H)/2 是中點參考示例；16–32資料位元、2參考位元、2–4門檻等為實施例/別項限制，不是主項1明文或獨立量測結果。",
+            "unknowns": "現權利人、法律狀態、有效性、優先權資格、完整審查歷程與全球同族、產品對應、自由實施及實測可靠度均未核實。已對所存9頁全部進行結構/影像更正頁檢查，並視讀完整主項、必要說明、尾頁及全部4張圖紙；p9以項18與結束符號收尾，未見所存副本附加更正證書。未另搜後發更正或法律程序。維持 Tier 2、原書目與全部來源註記；主項/附圖有界審查不等於全案或專利池完成。"
+          },
+          "en": {
+            "summary": "Claim 1 is an error-correction method: read first and second data groups sharing a reference group, compare their errors to determine a reference-group error, and toggle the erroneous reference bit. Data bits store states at addresses and reference bits are programmed to known states. Hamming coding, simultaneous reads, MRAM, a self-heal module and an error-count threshold belong to dependent claims, other independent claims or embodiments rather than being added to Claim 1.",
+            "limitations": [
+              "The subject is a method for error correction in a memory device with a plurality of data bits, each storing a state at an address. Claim 1 does not expressly limit the device to MRAM or a particular magnetic stack.",
+              "The device also has a plurality of reference bits, each programmed to a known state for determining the state of associated data bits. This does not say all references share the same state.",
+              "Read a first data group to determine whether an error exists in one of its bits; that group is associated with a reference group from the plurality of reference bits.",
+              "Read a second data group to determine whether an error exists in one of its bits; it is associated with the same reference group, not an unrelated second group of references.",
+              "Compare the errors found in the two data groups to determine whether an error exists in the reference group, and toggle the reference bit containing the error. Do not replace this group-to-group comparison with the abstract’s error-count threshold. The claim does not expressly require simultaneous or serial reads."
+            ],
+            "dependentClaimBoundary": "PDF p8 column 6: Claim 2 adds a Hamming Code; Claim 3 prints “arraigned parallel” for the two data groups; Claim 4 expressly adds simultaneous reads. Claim 5 specifies toggling one or more erroneous references by programming a reference state associated with identified errors in both groups. Claim 6 adds first/second reference bits programmed to first/second states; Claim 7 depends on 6 and adds writing predetermined states. Keep these additions separate from Claim 1. Independent Claim 8 instead claims a semiconductor memory with ECC, a self-heal module and an error count exceeding a threshold; Claims 9–12 add logs, read/write timing and numerical conditions. Independent Claim 13 (p8 column 6 through p9 column 7) expressly claims MRAM/magnetoresistive bits and two sets of errors, with Claims 14–18 on that branch. Neither apparatus branch is merged into method Claim 1.",
+            "specificationBoundary": "Figures 1–3 (p2; p6 column 2) depict data bits 102(a–f) with shared references 104(a/b): Figure 1 has low/high references, Figure 2 shows the high reference disturbed low, and Figure 3 shows the low reference disturbed high. They are embodiments without a printed Prior Art label; they directly support the data/reference relationship and disturbance scenarios, not every two-group reading/comparison step. Figure 4 (p3; p6 column 2 through p7 column 3) shows ECC detection, accumulated-log/threshold decisions, reference toggling and optional reread/restore. Figure 5 (p4; p7 columns 3–4) is the alternative more-than-one-error-per-reference flow. Figure 6 (p5; p7 column 4) is a block diagram of array/reference bits and a self-heal module. Toggle step 406 in Figures 4/5 is positive repair context, but those figures are not a word-for-word depiction of every Claim 1 limitation. Thresholds, log resets, optional restoration and read/write timing are not made mandatory. The (L+H)/2, (L+L)/2 and (H+H)/2 midpoint examples on p6 column 2, the 16–32 data bits/two references and thresholds of 2–4 are embodiment or other-claim details, not Claim 1 text or independently measured results.",
+            "unknowns": "Current title, legal status, validity, priority entitlement, full prosecution history/global family, product implementation, freedom to operate and measured reliability remain unverified. All nine supplied pages received structural/image-only-correction screening; the complete claim, necessary specification, tail and all four drawing sheets were visually read. Page 9 ends at Claim 18 and endmarks; no appended correction certificate was observed in the supplied copy. Separately issued corrections and later proceedings were not searched. Retain Tier 2, original bibliography and every source note. Bounded Claim 1/figure review does not complete the full dossier or portfolio."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "圖1示資料位元102(a–f)與已知低/高參考104(a/b)，正向支持資料位元與參考群關係。圖未明標第一/第二資料群的讀取比較電路；兩個參考與六個圖示資料位元數量不成為主項1限制。",
+              "en": "Figure 1 shows data bits 102(a–f) and known low/high references 104(a/b), supporting their association. It does not explicitly diagram the first/second group comparison circuit. Two references and six drawn data bits are not Claim 1 numerical limitations."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "圖2示原高參考104(b)受擾為低、兩參考皆低的情境，配合說明理解多筆資料錯讀如何與參考異常相關。它是故障示意，並未畫出切換修復流程。",
+              "en": "Figure 2 shows originally high reference 104(b) disturbed low, leaving two low references. The accompanying text relates multiple data-read errors to a reference disturbance. This is an error scenario, not a drawn repair sequence."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "圖3示原低參考104(a)受擾為高、兩參考皆高的對應情境。需連同圖4/5的406切換步驟理解修復示例；不能由此聲稱主項要求所有圖示門檻或回復步驟。",
+              "en": "Figure 3 shows the corresponding low reference 104(a) disturbed high, leaving two high references. Toggle step 406 in Figures 4/5 supplies repair context; this does not make every illustrated threshold or restoration step mandatory."
+            }
+          }
+        ]
+      },
+      "dependentClaimSources": [
+        {
+          "page": 8,
+          "printedColumn": 6,
+          "scope": "Claims2–7 versus independent8 and dependent9–12; independent13 starts."
+        },
+        {
+          "page": 9,
+          "printedColumns": [
+            7,
+            8
+          ],
+          "scope": "Independent13 continues; dependent14–18."
+        }
+      ],
+      "correctionCertificateCheck": {
+        "textSearchPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "textSearchHits": [],
+        "visualScreening": "All nine supplied pages and last page actual full-size review; no appended certificate observed.",
+        "lastPage": 9,
+        "observation": "Page9 concludes Claim18/endmarks. No image-only correction page or blank tail observed.",
+        "claim1Effect": "No supplied correction of Claim1 observed; separately issued documents not searched."
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": "Only optional claimReview added; all existing metadata/source/notes retained, no publication/Tier/code changes.",
+      "schemaCompatibility": "Existing figures-1-to-3-aligned branch; full four-sheet inventory and Figures4–6 positive/limited support preserved in audit.",
+      "artifacts": [
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\builder-input.json",
+          "bytes": 3564,
+          "sha256": "1f79d23b24812fc108a13776e3e125833658ea0755252689188e45d08776e1c8",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\builder-input.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\claim1-transcript.txt",
+          "bytes": 938,
+          "sha256": "8e52628588a4afb010835ec4cc88757975afba7940b2ed61a8b3d33b391c432d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\claim1-transcript.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\claimReview-object.json",
+          "bytes": 11181,
+          "sha256": "826b792a2488c0fbc5bf11235906abbe7accb89da0ae210a00d42bfbe8a99e71",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\claimReview-object.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\contact-pages-1-6.png",
+          "bytes": 286747,
+          "sha256": "3b851d7398186bf25956d065fb2ee177bda5577af72bf71023e079ff1f3bb7ab",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\contact-pages-1-6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\contact-pages-7-9.png",
+          "bytes": 255221,
+          "sha256": "915987c53569f1cc3aa1be599851e88ac6b2a4a4964f2bfb6c9cf87b3b01aade",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\contact-pages-7-9.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\drawing-sheet-inventory.json",
+          "bytes": 3146,
+          "sha256": "fb9568a66649d530e5b61d15d1a1d18b782e70d7e766835b849cd0ea5d985782",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\drawing-sheet-inventory.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-1-text.txt",
+          "bytes": 2721,
+          "sha256": "e3bf39c80ae44677b2b6ca8e91227b91fbeb524fef39e2a095248d18f7079261",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-1-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-1.png",
+          "bytes": 262364,
+          "sha256": "41ace46fec1e2cf474d500305eade7d5e4d834d456ca1c0747917031cdacb1c3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-1.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-2-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-2-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-2-upright.png",
+          "bytes": 138219,
+          "sha256": "3cb4a8bf78e3f042a9aca307173ea0963f66839b37eeb53fb74e1840383f149d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-2-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-2.png",
+          "bytes": 117767,
+          "sha256": "121777e45a824e36824b21400f667e16a313aad8211d178506bfdc7c6a9bda1a",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-2.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-3-text.txt",
+          "bytes": 68,
+          "sha256": "422232459c51c7fe6b004e75e037d0188c6effc38e82c47423647cd1514cf165",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-3-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-3-upright.png",
+          "bytes": 132141,
+          "sha256": "77078106386c3009542f8dae8619d05018fa106ebb72832cc925d269b0234c96",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-3-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-3.png",
+          "bytes": 115884,
+          "sha256": "faf6bb758e670194cd223087842c79f8126a025e51f52d73254b3285f5bc56c3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-3.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-4-text.txt",
+          "bytes": 113,
+          "sha256": "3315b327bb10e9a94c772a8173575d4adb076416465195cbc3159747a74f97cd",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-4-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-4-upright.png",
+          "bytes": 132811,
+          "sha256": "d643511c2da2b6dac1413262f30c58b54cf7a32774bfdfff8e3f02e1761b5149",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-4-upright.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-4.png",
+          "bytes": 116493,
+          "sha256": "b3758c62ce70289f66b062882dad274037672eff6f0775373ba9c3826165bd05",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-4.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-5-text.txt",
+          "bytes": 155,
+          "sha256": "d6ab6aaf689cae9ea31a58834b7677ece717bccf4073bcb30ea75b3d71585906",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-5-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-5.png",
+          "bytes": 63305,
+          "sha256": "0f9b5bfc80d3ae7578b1b4b31aac26250afc1b64a3312f2c160b9dbd1eeca9df",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-5.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-6-text.txt",
+          "bytes": 7277,
+          "sha256": "cd02b360b7ced7f2d67cd096cff123f703f686397a579f77ee4b89dc4144de7e",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-6-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-6.png",
+          "bytes": 555267,
+          "sha256": "2954d8db71f975240d3d10d98b727edc4959c23370dce9271f7e7117cb595c11",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-6.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-7-text.txt",
+          "bytes": 7983,
+          "sha256": "49f411683a2535ef141000eb3753e7f25ffcd2d1f46d18b9e08ac18fd3f5ddd4",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-7-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-7.png",
+          "bytes": 602577,
+          "sha256": "78c29f53aaa28aefb84f512fc2239eb5f3faab87a034da583f1402d5afaa98da",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-7.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-8-text.txt",
+          "bytes": 7571,
+          "sha256": "50a6a6f6f764e174d425459266aa3c4e312c3c15d99f7059b177022463fe7fa5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-8-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-8.png",
+          "bytes": 568479,
+          "sha256": "571c2598cee09354ccc2a21a27b45ab5de049e388c64f580381ca2f1260fdd69",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-8.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-9-text.txt",
+          "bytes": 1766,
+          "sha256": "688936cdeb77c2f0814e000d54e0129207c2aceaca95c94fca7c1ccc3714f702",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-9-text.txt"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\page-9.png",
+          "bytes": 144479,
+          "sha256": "8b1bfc3ba6910a898d263b9ff9ce3e3210235bfe19e89c81e9b70b638d7accf3",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\page-9.png"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\record-en-before.json",
+          "bytes": 3937,
+          "sha256": "9ada764f976c887f1de8e426c9eb24a4e80b84841592dc59e9657404761e7e95",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\record-en-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\record-zh-before.json",
+          "bytes": 3631,
+          "sha256": "f7884559714997bace6c9657e5b470a5392b22d9c05208e2b0f4d5c4b047bc44",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\record-zh-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\source-bibliography-record.json",
+          "bytes": 10789,
+          "sha256": "7549b619459c097e7b436282383faac57d34aa7d24a849d9d39f1e56edd34847",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\source-bibliography-record.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\US7747926B2.pdf",
+          "bytes": 695591,
+          "sha256": "932d7648e77e1e00cd81494a61769c08764f100e92bff58a5cc65d43ce01355c",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\US7747926B2.pdf"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin\\verified-publication-before.json",
+          "bytes": 2568,
+          "sha256": "eaccaf5f5603443e417be30da7c0bf788f7d813ca213d37002dfbb8a7bd91fb1",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\verified-publication-before.json"
+        },
+        {
+          "path": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch14\\everspin-independent-review.json",
+          "bytes": 5637,
+          "sha256": "24060a8d4f8aaa5b2d7618c4ada41c9b32ddc958643f7bf63e0f35ea3f1dc41d",
+          "originalPath": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin-independent-review.json"
+        }
+      ],
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "independentCrossReview": {
+        "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin-independent-review.json",
+        "bytes": 5637,
+        "sha256": "24060a8d4f8aaa5b2d7618c4ada41c9b32ddc958643f7bf63e0f35ea3f1dc41d"
+      },
+      "independentAudit": {
+        "path": "C:\\Users\\Sam\\Documents\\Codex\\2026-11-06\\task\\claim-review-batch14\\everspin\\audit.json",
+        "bytes": 51190,
+        "sha256": "e8b63faee10e3d36086e1d42e92e86bde38c00f9936a01bda6d5ee5f59c23bd3"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch14/claim-review-batch14-audit.json",
+      "sha256": "3023420c065c9896fa914893c74f9e998fabe395817fadb317ee60b4cc5ec6bc"
+    },
+    "receipt": ".tmp/claim-review-batch14/preservation-receipt.json",
+    "sourceManifestSha256": "580dd5840db4d90c564d68d9b1574f6eebfddfa8174b46924092861c775a6654",
+    "portableEvidenceIndex": ".tmp/claim-review-batch14/portable-evidence-index.json",
+    "frozenSourceFileCount": 114,
+    "scope": "All frozen source files are retained byte-for-byte. This derived audit rebinds artifact paths, canonical local PDF paths and direct transcript pointers only; the original audit remains unchanged."
+  }
+}

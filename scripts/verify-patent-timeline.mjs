@@ -75,7 +75,7 @@ try {
         legend: section.querySelector('.nvm-timeline-legend').checkVisibility()
       };
     });
-    note(layout.visible && layout.pageOverflow <= 1 && layout.dots === 477 && layout.drawn && layout.legend && layout.smallestText >= 11 && (width > 900 || (layout.scrollable && layout.focusable)), `時間軸版面（${language} ${width}）`, layout);
+    note(layout.visible && layout.pageOverflow <= 1 && layout.dots === JSON.parse(read('data/nvm-vendor-patent-maps.json')).totalPatents && layout.drawn && layout.legend && layout.smallestText >= 11 && (width > 900 || (layout.scrollable && layout.focusable)), `時間軸版面（${language} ${width}）`, layout);
     await page.close();
   }
 } finally {

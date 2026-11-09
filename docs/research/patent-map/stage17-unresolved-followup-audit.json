@@ -1,0 +1,974 @@
+{
+  "schemaVersion": "1.0",
+  "reportId": "stage17-unresolved-followup-audit",
+  "generatedAt": "2026-11-07T08:12:33+08:00",
+  "stage": "Stage 17 (Stage B: kilopass / sidense / ymc / impinj-aeon)",
+  "catalogApplicationStatus": "not-yet-applied",
+  "catalogApplicationNote": "本報告保存 Stage 17（Stage B：kilopass 3 件 + sidense 3 件 + ymc 1 件 + impinj-aeon 1 件，共 8 件）之獨立公開公報 PDF 與首頁影像查證結果與建議裁定；產生此快照時尚未修改正式庫，統計數據明確區分「目前正式庫已套用狀態（510 筆＝477 legacy + 33 來源核實；10 筆未決）」與「若套用本批建議後之預估投影狀態（511 筆＝477 legacy + 34 來源核實；396 原候選中 24 晉升、367 錯配、2 未決［僅餘 Stage 16 兩件 404 案］）」。",
+  "nonDuplicationCheck": {
+    "checkedPublicationId": "US7269047B1",
+    "checkedCandidateId": "US7269047B2",
+    "checkedBareNumber": "US7269047",
+    "checkedApplicationNumber": "11/368,576",
+    "presentIn510FormalCatalog": false,
+    "presentIn33VerifiedPublications": false
+  },
+  "extractionMethodology": {
+    "sourceFiles": [
+      "data/nvm-vendor-patent-maps.json",
+      "docs/research/patent-map/candidate-adjudication-public.json",
+      "docs/research/patent-map/verified-publications.json",
+      ".tmp/publication-evidence-stage17/raw-fetch-results.json"
+    ],
+    "stage17Vendors": [
+      "kilopass",
+      "sidense",
+      "ymc",
+      "impinj-aeon"
+    ],
+    "ledgerJoinCondition": "Filter candidateAdjudication.records by outcome == 'retrieval-unresolved' and originalVendorId in {'kilopass', 'sidense', 'ymc', 'impinj-aeon'}, then join with candidateRecords on candidateRecords[].originalRecord.id == candidateId and assert vendorId/familyId parity.",
+    "safeFilenamePolicy": "fetch_stage17_unresolved.py resolves the canonical publication ID from the final Google Patents URL (/patent/<PUB_ID>/en) and strips any non-alphanumeric characters before opening files on Windows NTFS.",
+    "frontPageImageInspectionPolicy": "All 8 downloaded USPTO B1 PDFs were rendered to 150 DPI first-page PNGs (.first-page.png) and visually inspected item-by-item alongside extracted first-page text."
+  },
+  "catalogStateAndProjections": {
+    "currentAppliedCatalogStateBeforeStage17": {
+      "formalCatalogPatentsTotal": 510,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "currentRoundSourceVerifiedPatentsCount": 33,
+      "sourceVerifiedBreakdown": {
+        "promotedCorrectedFrom396CandidatesCount": 23,
+        "additionalSourceVerifiedOutsideOriginal873Count": 10
+      },
+      "preservedOriginalCandidatesCount": 396,
+      "completedIndividualIdentityReviews": 386,
+      "quarantinedCandidates": 373,
+      "withoutCompletedIdentityReview": 10,
+      "outcomeCounts": {
+        "promoted-corrected": 23,
+        "audited-mismatch/not-attributable": 360,
+        "audited-attribution-pending": 1,
+        "verified-identity/pdf-pending": 1,
+        "official-no-grant": 1,
+        "retrieval-unresolved": 10,
+        "not-yet-reviewed": 0
+      },
+      "unresolvedBreakdownByStageBeforeBatch": {
+        "totalUnresolved": 10,
+        "stageATotal": 2,
+        "stage16": {
+          "total": 2,
+          "ememory": 1,
+          "attopsemi": 0,
+          "floadia": 1
+        },
+        "stageB_stage17": {
+          "total": 8,
+          "kilopass": 3,
+          "sidense": 3,
+          "ymc": 1,
+          "impinj-aeon": 1
+        }
+      }
+    },
+    "stage17BatchAuditRecommendations": {
+      "evaluatedCount": 8,
+      "pdfsDownloadedAndHashedCount": 8,
+      "firstPagePngVisuallyInspectedCount": 8,
+      "imageOnlyPdfVisuallyReadCount": 0,
+      "kindCodeCorrectedFrom404Count": 8,
+      "claimPageOutOfRangeCount": 2,
+      "remaining404UnresolvedCount": 0,
+      "recommendedOutcomeCounts": {
+        "promoted-corrected": 1,
+        "audited-mismatch/not-attributable": 7,
+        "retrieval-unresolved": 0
+      },
+      "recommendedPromotedCandidateIds": [
+        "US7269047B2"
+      ],
+      "recommendedPromotedResolvedPublicationIds": [
+        "US7269047B1"
+      ],
+      "recommendedMismatchCandidateIds": [
+        "US7120046B2",
+        "US8456919B2",
+        "US7684232B2",
+        "US8315086B2",
+        "US8873278B2",
+        "US9460803B2",
+        "US7206227B2"
+      ],
+      "recommendedRemainingUnresolvedCandidateIds": [],
+      "crossVendorDiscoveryLeadNotes": [
+        {
+          "originalCandidateId": "US7206227B2",
+          "originalClaimedVendorId": "impinj-aeon",
+          "observedPublishedId": "US7206227B1",
+          "observedPage1Assignee": "Macronix International Co., Ltd. (Hsinchu, TW)",
+          "note": "Quarantined as audited-mismatch/not-attributable for impinj-aeon; logged as an authentic Macronix NVM grant lead for later Stage 18 / Macronix discovery evaluation."
+        }
+      ]
+    },
+    "projectedCatalogStateIfBatchApplied": {
+      "isProjectionOnly": true,
+      "note": "若套用本批 Stage 17 之 8 件建議裁定：1 件（US7269047B2 -> US7269047B1）以真實 USPTO B1 公報首頁書目與實算 SHA-256 更正晉升至 kilopass / kilopass-xpm-family（claimFocus = null、legalStatus = 'unverified'），7 件因首頁受讓人屬第三方公司判定為 audited-mismatch/not-attributable；正式收錄總數將由 510 筆增至 511 筆（477 legacy + 34 來源核實），396 筆原候選之檢索未決數由 10 筆降至 2 筆（僅餘 Stage 16 兩件 HTTP 404 案）。",
+      "projectedFormalCatalogPatentsTotal": 511,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "projectedCurrentRoundSourceVerifiedPatentsCount": 34,
+      "preservedOriginalCandidatesCount": 396,
+      "completedIndividualIdentityReviews": 394,
+      "quarantinedCandidates": 372,
+      "withoutCompletedIdentityReview": 2,
+      "outcomeCounts": {
+        "promoted-corrected": 24,
+        "audited-mismatch/not-attributable": 367,
+        "audited-attribution-pending": 1,
+        "verified-identity/pdf-pending": 1,
+        "official-no-grant": 1,
+        "retrieval-unresolved": 2,
+        "not-yet-reviewed": 0
+      },
+      "remainingUnresolvedBreakdownByStage": {
+        "totalUnresolved": 2,
+        "stageATotal": 2,
+        "stage16": {
+          "total": 2,
+          "ememory": 1,
+          "attopsemi": 0,
+          "floadia": 1
+        },
+        "stageB_stage17": {
+          "total": 0,
+          "kilopass": 0,
+          "sidense": 0,
+          "ymc": 0,
+          "impinj-aeon": 0
+        }
+      }
+    }
+  },
+  "stageARemainingUnresolvedInventory2BeforeBatch": [
+    {
+      "candidateId": "US7936605B2",
+      "vendorId": "ememory",
+      "familyId": "neoee-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "單多晶矽記憶體之快速雙相讀取電路",
+      "claimedGrantDate": "2011-05-03",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US11232837B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "分離閘極快閃記憶體之快速塊抹除電路",
+      "claimedGrantDate": "2022-01-25",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    }
+  ],
+  "stageBUnresolvedInventory8BeforeBatch": [
+    {
+      "candidateId": "US7120046B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具高擊穿均勻度之可編程抗熔絲記憶陣列",
+      "claimedGrantDate": "2006-10-10",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US7269047B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "抗熔絲記憶體之差動電流感測放大器",
+      "claimedGrantDate": "2007-09-11",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US8456919B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自校正寫入脈衝之高效抗熔絲編程電路",
+      "claimedGrantDate": "2013-06-04",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US7684232B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自我限制擊穿電流之分裂通道 OTP 記憶體",
+      "claimedGrantDate": "2010-03-23",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US8315086B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "先進 FinFET 製程相容之立體鰭式 1T-Fuse 單元",
+      "claimedGrantDate": "2012-11-20",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US8873278B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具零待機漏電之 1T-Fuse 嵌入式密鑰暫存器",
+      "claimedGrantDate": "2014-10-28",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US9460803B2",
+      "vendorId": "ymc",
+      "familyId": "ymc-mtp-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具零靜態功耗之 MTP 位元線驅動電路",
+      "claimedGrantDate": "2016-10-04",
+      "claimedAssignee": "Yield Microelectronics Corp.",
+      "claimedInventors": "Yu-Ting Huang; Chi-Pei Wu"
+    },
+    {
+      "candidateId": "US7206227B2",
+      "vendorId": "impinj-aeon",
+      "familyId": "aeon-fnfn-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "純邏輯 CMOS 製程之雙向穿隧 EEPROM 記憶單元",
+      "claimedGrantDate": "2007-04-17",
+      "claimedAssignee": "Impinj, Inc.",
+      "claimedInventors": "Christopher J. Diorio; Min Sun"
+    }
+  ],
+  "records": [
+    {
+      "candidateId": "US7120046B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US7120046B2",
+        "title": "具高擊穿均勻度之可編程抗熔絲記憶陣列",
+        "grantDate": "2006-10-10",
+        "publicationDate": "2006-10-10",
+        "publicationType": "grant",
+        "priorityDate": "2003-08-15",
+        "inventors": "Jack Zezhong Peng",
+        "assignee": "Kilopass Technology, Inc.",
+        "url": "https://patents.google.com/patent/US7120046B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/13/05/7f/13057f4f15dd0a/US7120046.pdf",
+        "claimedPrimaryPdfSha256": "13057f4f15dd0ab7d23a77bb466579df77611ca2685c02864a793437edf8e78f",
+        "claimedPrimaryClaimPage": 14,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/50/93/cf/5093cfd16a9439/US7120046.pdf"
+      },
+      "evidence": {
+        "publishedId": "US7120046B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7120046B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7120046B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7120046B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:06.007788+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7120046B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7120046B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:06.224835+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/03/7a/3a/1e026004b33976/US7120046.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/03/7a/3a/1e026004b33976/US7120046.pdf",
+        "pdfSha256": "53d048254e7ceee9f9a9df1d025f421fdce27ac9514d58f88ef46d7b84d78add",
+        "pdfByteLength": 2033223,
+        "pdfPageCount": 26,
+        "capturedAt": "2026-11-06T23:16:08.278898+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7120046B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7120046B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7120046B1.first-page.png",
+        "firstPageTextLength": 3104,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US7120046B1.first-page.png: confirmed Patent No. US 7,120,046 B1 (claimed US7120046B2 returned HTTP 404), title 'Memory array with surrounding gate access transistors and capacitors with global and staggered local bit lines', Appl. No. 11/128,585 filed May 13, 2005, Grant Oct. 10, 2006, sole inventor Leonard Forbes, and assignee Micron Technology, Inc. (Boise, ID, US)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US7120046B1",
+        "kindCode": "B1",
+        "title": "Memory array with surrounding gate access transistors and capacitors with global and staggered local bit lines",
+        "applicationNumber": "11/128,585",
+        "filingDate": "2005-05-13",
+        "priorityDate": "2005-05-13",
+        "grantDate": "2006-10-10",
+        "inventors": [
+          "Leonard Forbes"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "Micron Technology, Inc. (Boise, ID, US)",
+        "currentIndexedAssignee": "Micron Technology Inc"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Jack Zezhong Peng vs actual Leonard Forbes)",
+          "assignee (claimed Kilopass Technology, Inc. vs actual Micron Technology, Inc.)",
+          "priorityDate (claimed 2003-08-15 vs actual filing date 2005-05-13)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）影像與文字均明確記載受讓人為 Micron Technology, Inc.，發明人為 Leonard Forbes，屬 DRAM 周圍閘存取電晶體與電容陣列技術，與 Kilopass Technology, Inc. 及 XPM 抗熔絲技術無涉。",
+        "adjudicationRationale": "原候選聲稱 US7120046B2 為 Kilopass Technology, Inc. 之「具高擊穿均勻度之可編程抗熔絲記憶陣列」專利，惟實際核准公報為 US7120046B1（B2 為 404），首頁受讓人為 Micron Technology, Inc.，題名與發明人完全不符，且原附 PDF URL 與 SHA-256 為合成公式產物。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US7269047B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "promoted-corrected",
+      "recommendedReviewState": "front-page-verified-promoted-corrected",
+      "promotionEligible": true,
+      "preservedOriginalClaim": {
+        "id": "US7269047B2",
+        "title": "抗熔絲記憶體之差動電流感測放大器",
+        "grantDate": "2007-09-11",
+        "publicationDate": "2007-09-11",
+        "publicationType": "grant",
+        "priorityDate": "2004-04-20",
+        "inventors": "Jack Zezhong Peng",
+        "assignee": "Kilopass Technology, Inc.",
+        "url": "https://patents.google.com/patent/US7269047B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/11/bc/55/11bc559244a9c1/US7269047.pdf",
+        "claimedPrimaryPdfSha256": "11bc559244a9c1fbc4961f26e106312da12fe0c60bad79f479e17b532e097bb0",
+        "claimedPrimaryClaimPage": 12,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/30/46/23/304623b54f7baa/US7269047.pdf"
+      },
+      "evidence": {
+        "publishedId": "US7269047B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7269047B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7269047B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7269047B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:08.688677+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7269047B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7269047B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:08.838902+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/7c/97/0e/6f10d2528a831a/US7269047B1.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/7c/97/0e/6f10d2528a831a/US7269047B1.pdf",
+        "pdfSha256": "b9c61b882fa894c86cedd521c860fea21cd66334ab6c9deae440689ba5fc9982",
+        "pdfByteLength": 786050,
+        "pdfPageCount": 15,
+        "capturedAt": "2026-11-06T23:16:10.203916+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7269047B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7269047B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7269047B1.first-page.png",
+        "firstPageTextLength": 2079,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US7269047B1.first-page.png: confirmed Patent No. US 7,269,047 B1 (claimed US7269047B2 returned HTTP 404), title 'Memory transistor gate oxide stress release and improved reliability', Appl. No. 11/368,576 filed Mar. 6, 2006 (no earlier domestic or foreign priority claim on page 1), Grant Sep. 11, 2007, inventors David Fong, Jianguo Wang, Jack Zezhong Peng, and Harry Shengwen Luan, and page-1 assignee Kilopass Technology, Inc. (San Jose, CA, US)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US7269047B1",
+        "kindCode": "B1",
+        "title": "Memory transistor gate oxide stress release and improved reliability",
+        "applicationNumber": "11/368,576",
+        "filingDate": "2006-03-06",
+        "priorityDate": "2006-03-06",
+        "grantDate": "2007-09-11",
+        "inventors": [
+          "David Fong",
+          "Jianguo Wang",
+          "Jack Zezhong Peng",
+          "Harry Shengwen Luan"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "Kilopass Technology, Inc. (San Jose, CA, US)",
+        "currentIndexedAssignee": "Synopsys Inc"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": true,
+        "mismatches": [
+          "kindCode (claimed US7269047B2 HTTP 404 vs actual USPTO grant US7269047B1)",
+          "title (claimed synthetic Chinese title '嵌入式 XPM 之雙電壓域字元線解碼器' vs actual grant title 'Memory transistor gate oxide stress release and improved reliability')",
+          "inventors (claimed subset Jack Zezhong Peng; Harry Shengwen Luan vs actual full page-1 list David Fong; Jianguo Wang; Jack Zezhong Peng; Harry Shengwen Luan)",
+          "priorityDate (claimed 2004-06-22 vs no earlier priority claim on page 1; domestic filing date 2006-03-06)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確列載受讓人為 Kilopass Technology, Inc.，核准日 2007-09-11；公開索引顯示後續轉讓予 Synopsys Inc，但本階段僅完成公報首頁書目核對（claimFocus = null、legalStatus = 'unverified'），未核定轉讓鏈原件、即時法律有效狀態、附圖或 Claim 1 技術範圍。",
+        "adjudicationRationale": "原候選 ID US7269047B2 之 kind code B2、題名、優先權日與合成 PDF 網址／雜湊雖有誤，但同號碼真實 USPTO 授權公報 US7269047B1 首頁明確列載受讓人為 Kilopass Technology, Inc.，共同發明人亦包含 Jack Zezhong Peng 與 Harry Shengwen Luan，且屬記憶體電晶體閘極氧化層應力釋放與可靠度技術。建議保留原候選物件 US7269047B2 供追溯，並以實算 PDF SHA-256 與首頁核實書目更正晉升 US7269047B1（promoted-corrected，僅書目層級）。"
+      }
+    },
+    {
+      "candidateId": "US8456919B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US8456919B2",
+        "title": "具自校正寫入脈衝之高效抗熔絲編程電路",
+        "grantDate": "2013-06-04",
+        "publicationDate": "2013-06-04",
+        "publicationType": "grant",
+        "priorityDate": "2008-04-18",
+        "inventors": "Jack Zezhong Peng",
+        "assignee": "Kilopass Technology, Inc.",
+        "url": "https://patents.google.com/patent/US8456919B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/83/d3/db/83d3dbe204f221/US8456919.pdf",
+        "claimedPrimaryPdfSha256": "83d3dbe204f2219354efeb29831c9f94dad643a0e24d85622377d8bbb235a24d",
+        "claimedPrimaryClaimPage": 14,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/a4/87/57/a48757b2d0d925/US8456919.pdf"
+      },
+      "evidence": {
+        "publishedId": "US8456919B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8456919B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8456919B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US8456919B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:10.587814+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US8456919B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8456919B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:10.733028+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/7b/59/a3/d30b5bef338d05/US8456919.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/7b/59/a3/d30b5bef338d05/US8456919.pdf",
+        "pdfSha256": "8f1664703df56ad4e5511629c39c6413cdeef3cd9789f51ad283e92eaf6d6f23",
+        "pdfByteLength": 1845391,
+        "pdfPageCount": 20,
+        "capturedAt": "2026-11-06T23:16:12.248473+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8456919B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8456919B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8456919B1.first-page.png",
+        "firstPageTextLength": 3246,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US8456919B1.first-page.png: confirmed Patent No. US 8,456,919 B1 (claimed US8456919B2 returned HTTP 404), title 'Method and apparatus to provide data including hard bit data and soft bit data to a rank modulation decoder', Appl. No. 13/293,988 filed Nov. 10, 2011, Grant Jun. 4, 2013, inventors Seungjune Jeon and Sergey Anatolievich Gorobets, and assignee Sandisk Technologies Inc. (Plano, TX, US)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US8456919B1",
+        "kindCode": "B1",
+        "title": "Method and apparatus to provide data including hard bit data and soft bit data to a rank modulation decoder",
+        "applicationNumber": "13/293,988",
+        "filingDate": "2011-11-10",
+        "priorityDate": "2011-11-10",
+        "grantDate": "2013-06-04",
+        "inventors": [
+          "Seungjune Jeon",
+          "Sergey Anatolievich Gorobets"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "Sandisk Technologies Inc. (Plano, TX, US)",
+        "currentIndexedAssignee": "SanDisk Technologies LLC"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Jack Zezhong Peng vs actual Seungjune Jeon; Sergey Anatolievich Gorobets)",
+          "assignee (claimed Kilopass Technology, Inc. vs actual Sandisk Technologies Inc.)",
+          "priorityDate (claimed 2010-03-19 vs actual filing date 2011-11-10)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載受讓人為 Sandisk Technologies Inc.，發明人為 Seungjune Jeon 與 Sergey Anatolievich Gorobets，與 Kilopass Technology, Inc. 無涉。",
+        "adjudicationRationale": "原候選聲稱 US8456919B2 為 Kilopass Technology, Inc. 之抗熔絲編程電路專利，惟實際公報為 US8456919B1，首頁受讓人為 Sandisk Technologies Inc.（秩調變解碼器），書目與受讓人完全不符。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US7684232B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US7684232B2",
+        "title": "具自我限制擊穿電流之分裂通道 OTP 記憶體",
+        "grantDate": "2010-03-23",
+        "publicationDate": "2010-03-23",
+        "publicationType": "grant",
+        "priorityDate": "2005-08-30",
+        "inventors": "Wlodek Kurjanowicz",
+        "assignee": "Sidense Corp.",
+        "url": "https://patents.google.com/patent/US7684232B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/e3/33/84/e3338415683ed5/US7684232.pdf",
+        "claimedPrimaryPdfSha256": "e3338415683ed5c8c6f625b72e2c8e8fda9c4dd3578fd65c7142cf27805d0b98",
+        "claimedPrimaryClaimPage": 15,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/39/4e/1f/394e1f9a8b22a9/US7684232.pdf"
+      },
+      "evidence": {
+        "publishedId": "US7684232B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7684232B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7684232B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7684232B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:12.614059+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7684232B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7684232B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:12.775950+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/7a/f3/62/f9a7210c2e991b/US7684232.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/7a/f3/62/f9a7210c2e991b/US7684232.pdf",
+        "pdfSha256": "2b56ad9414e571432deb9d1884addee2bda13844d6ae2a67fa05703a3eb65749",
+        "pdfByteLength": 896099,
+        "pdfPageCount": 10,
+        "capturedAt": "2026-11-06T23:16:14.118828+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7684232B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7684232B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7684232B1.first-page.png",
+        "firstPageTextLength": 2580,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US7684232B1.first-page.png: confirmed Patent No. US 7,684,232 B1 (claimed US7684232B2 returned HTTP 404), title 'Memory cell for storing a data bit value despite atomic radiation', Appl. No. 11/900,549 filed Sep. 11, 2007, Grant Mar. 23, 2010, sole inventor Austin H. Lesea, assignee XILINX, Inc. (San Jose, CA, US), and 10 total PDF pages (claimed Claim 1 page 15 exceeds 10 pages)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US7684232B1",
+        "kindCode": "B1",
+        "title": "Memory cell for storing a data bit value despite atomic radiation",
+        "applicationNumber": "11/900,549",
+        "filingDate": "2007-09-11",
+        "priorityDate": "2007-09-11",
+        "grantDate": "2010-03-23",
+        "inventors": [
+          "Austin H. Lesea"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "XILINX, Inc. (San Jose, CA, US)",
+        "currentIndexedAssignee": "Xilinx Inc"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Wlodek Kurjanowicz vs actual Austin H. Lesea)",
+          "assignee (claimed Sidense Corp. vs actual XILINX, Inc.)",
+          "priorityDate (claimed 2006-11-08 vs actual filing date 2007-09-11)",
+          "claimPage-out-of-range (claimed page 15 > actual 10 PDF pages)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載受讓人為 XILINX, Inc.，發明人為 Austin H. Lesea，且實際 PDF 僅 10 頁（原宣稱第 15 頁越界），與 Sidense Corp. 無涉。",
+        "adjudicationRationale": "原候選聲稱 US7684232B2 為 Sidense Corp. 之分裂通道 OTP 記憶體專利（第 15 頁），惟實際公報為 US7684232B1（共 10 頁），首頁受讓人為 XILINX, Inc.，題名與發明人完全不符。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US8315086B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US8315086B2",
+        "title": "先進 FinFET 製程相容之立體鰭式 1T-Fuse 單元",
+        "grantDate": "2012-11-20",
+        "publicationDate": "2012-11-20",
+        "publicationType": "grant",
+        "priorityDate": "2007-10-10",
+        "inventors": "Wlodek Kurjanowicz",
+        "assignee": "Sidense Corp.",
+        "url": "https://patents.google.com/patent/US8315086B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/33/d3/1e/33d31e9802b523/US8315086.pdf",
+        "claimedPrimaryPdfSha256": "33d31e9802b523cd6544ae516b01428c609631cda1c17945e72801e35f7a2158",
+        "claimedPrimaryClaimPage": 17,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/d4/c7/a2/d4c7a27a8602b2/US8315086.pdf"
+      },
+      "evidence": {
+        "publishedId": "US8315086B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8315086B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8315086B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US8315086B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:14.504133+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US8315086B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8315086B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:14.594682+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/1f/89/26/ab936f11bd2666/US8315086.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/1f/89/26/ab936f11bd2666/US8315086.pdf",
+        "pdfSha256": "d23d10edd68b3e444ddf043600833e6ef7775c6305f9ce83f866ea83b6b16e28",
+        "pdfByteLength": 646763,
+        "pdfPageCount": 9,
+        "capturedAt": "2026-11-06T23:16:15.858100+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8315086B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8315086B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8315086B1.first-page.png",
+        "firstPageTextLength": 2248,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US8315086B1.first-page.png: confirmed Patent No. US 8,315,086 B1 (claimed US8315086B2 returned HTTP 404), title 'SRAM strap row well contact', Appl. No. 13/301,132 filed Nov. 21, 2011, provisional 61/418,280 filed Nov. 30, 2010, Grant Nov. 20, 2012, sole inventor Theodore W. Houston, assignee Texas Instruments Incorporated (Dallas, TX, US), and 9 total PDF pages (claimed page 17 > 9 pages)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US8315086B1",
+        "kindCode": "B1",
+        "title": "SRAM strap row well contact",
+        "applicationNumber": "13/301,132",
+        "filingDate": "2011-11-21",
+        "priorityDate": "2010-11-30",
+        "grantDate": "2012-11-20",
+        "inventors": [
+          "Theodore W. Houston"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "Texas Instruments Incorporated (Dallas, TX, US)",
+        "currentIndexedAssignee": "Texas Instruments Inc"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Wlodek Kurjanowicz vs actual Theodore W. Houston)",
+          "assignee (claimed Sidense Corp. vs actual Texas Instruments Incorporated)",
+          "priorityDate (claimed 2009-07-14 vs actual provisional 2010-11-30)",
+          "claimPage-out-of-range (claimed page 17 > actual 9 PDF pages)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載受讓人為 Texas Instruments Incorporated，發明人為 Theodore W. Houston（SRAM 井接觸結構），且實際 PDF 僅 9 頁（原宣稱第 17 頁越界），與 Sidense Corp. 無涉。",
+        "adjudicationRationale": "原候選聲稱 US8315086B2 為 Sidense Corp. 之 FinFET 1T-Fuse 專利（第 17 頁），惟實際公報為 US8315086B1（共 9 頁），首頁受讓人為 Texas Instruments Incorporated。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US8873278B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US8873278B2",
+        "title": "具零待機漏電之 1T-Fuse 嵌入式密鑰暫存器",
+        "grantDate": "2014-10-28",
+        "publicationDate": "2014-10-28",
+        "publicationType": "grant",
+        "priorityDate": "2009-06-10",
+        "inventors": "Wlodek Kurjanowicz",
+        "assignee": "Sidense Corp.",
+        "url": "https://patents.google.com/patent/US8873278B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/90/cf/ea/90cfea63ee07d7/US8873278.pdf",
+        "claimedPrimaryPdfSha256": "90cfea63ee07d7d0c4b94c11cbb72ecabe396baa21a3cb1e5ae8453f113584d0",
+        "claimedPrimaryClaimPage": 12,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/18/ed/46/18ed46d751e968/US8873278.pdf"
+      },
+      "evidence": {
+        "publishedId": "US8873278B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8873278B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8873278B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US8873278B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:16.233395+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US8873278B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8873278B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:16.368728+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/10/dd/23/03a2b199f4e527/US8873278.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/10/dd/23/03a2b199f4e527/US8873278.pdf",
+        "pdfSha256": "f5ed3e9b9ac076d32bf2f1087326c0e84b1a5b0ff4373c310bbd1cb89bc7089f",
+        "pdfByteLength": 1558887,
+        "pdfPageCount": 22,
+        "capturedAt": "2026-11-06T23:16:17.855662+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8873278B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8873278B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US8873278B1.first-page.png",
+        "firstPageTextLength": 2971,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US8873278B1.first-page.png: confirmed Patent No. US 8,873,278 B1 (claimed US8873278B2 returned HTTP 404), title 'Volatile memory elements with soft error upset immunity', Appl. No. 13/732,737 filed Jan. 2, 2013 (division of 12/571,143 filed Sep. 30, 2009; provisional 61/101,998 filed Oct. 1, 2008), Grant Oct. 28, 2014, inventors Yanzhong Xu and Jeffrey T. Watt, and applicant/assignee Altera Corporation (San Jose, CA, US)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US8873278B1",
+        "kindCode": "B1",
+        "title": "Volatile memory elements with soft error upset immunity",
+        "applicationNumber": "13/732,737",
+        "filingDate": "2013-01-02",
+        "priorityDate": "2008-10-01",
+        "grantDate": "2014-10-28",
+        "inventors": [
+          "Yanzhong Xu",
+          "Jeffrey T. Watt"
+        ],
+        "publicationApplicant": "Altera Corporation (San Jose, CA, US)",
+        "publicationAssignee": "Altera Corporation (San Jose, CA, US)",
+        "currentIndexedAssignee": "Altera Corp"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Wlodek Kurjanowicz vs actual Yanzhong Xu; Jeffrey T. Watt)",
+          "assignee (claimed Sidense Corp. vs actual Altera Corporation)",
+          "priorityDate (claimed 2011-05-25 vs actual provisional 2008-10-01)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載申請人與受讓人皆為 Altera Corporation，屬揮發性記憶元件抗軟錯誤設計，與 Sidense Corp. 無涉。",
+        "adjudicationRationale": "原候選聲稱 US8873278B2 為 Sidense Corp. 之 1T-Fuse 密鑰暫存器專利，惟實際公報為 US8873278B1，首頁申請人與受讓人皆為 Altera Corporation。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US9460803B2",
+      "vendorId": "ymc",
+      "familyId": "ymc-mtp-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US9460803B2",
+        "title": "具零靜態功耗之 MTP 位元線驅動電路",
+        "grantDate": "2016-10-04",
+        "publicationDate": "2016-10-04",
+        "publicationType": "grant",
+        "priorityDate": "2012-03-15",
+        "inventors": "Yu-Ting Huang; Chi-Pei Wu",
+        "assignee": "Yield Microelectronics Corp.",
+        "url": "https://patents.google.com/patent/US9460803B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/b6/d9/e9/b6d9e99ce8ff78/US9460803.pdf",
+        "claimedPrimaryPdfSha256": "b6d9e99ce8ff780b009370496103d515bb55cfaa6826db81e36c9efa35086da3",
+        "claimedPrimaryClaimPage": 13,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/1f/de/81/1fde81ffe8633b/US9460803.pdf"
+      },
+      "evidence": {
+        "publishedId": "US9460803B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US9460803B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US9460803B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US9460803B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:18.237638+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US9460803B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US9460803B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:18.348064+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/11/a9/e8/80aeb9ed98c5fa/US9460803.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/11/a9/e8/80aeb9ed98c5fa/US9460803.pdf",
+        "pdfSha256": "39d23e8c71ca70d04062dd0ae82fad96fd1f82a78fa468bf41015696d845d4e7",
+        "pdfByteLength": 1683636,
+        "pdfPageCount": 16,
+        "capturedAt": "2026-11-06T23:16:19.753578+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US9460803B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US9460803B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US9460803B1.first-page.png",
+        "firstPageTextLength": 2990,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US9460803B1.first-page.png: confirmed Patent No. US 9,460,803 B1 (claimed US9460803B2 returned HTTP 404), title 'Data path with clock-data tracking', Appl. No. 14/864,990 filed Sep. 25, 2015, Grant Oct. 4, 2016, inventors Qiang Tang, Ali Feiz Zarrin Ghalam, Hoon Choi, Eric N. Lee, and Ramin Ghodsi, and applicant/assignee Micron Technology, Inc. (Boise, ID, US)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US9460803B1",
+        "kindCode": "B1",
+        "title": "Data path with clock-data tracking",
+        "applicationNumber": "14/864,990",
+        "filingDate": "2015-09-25",
+        "priorityDate": "2015-09-25",
+        "grantDate": "2016-10-04",
+        "inventors": [
+          "Qiang Tang",
+          "Ali Feiz Zarrin Ghalam",
+          "Hoon Choi",
+          "Eric N. Lee",
+          "Ramin Ghodsi"
+        ],
+        "publicationApplicant": "Micron Technology, Inc. (Boise, ID, US)",
+        "publicationAssignee": "Micron Technology, Inc. (Boise, ID, US)",
+        "currentIndexedAssignee": "Micron Technology Inc"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Yu-Ting Huang; Chi-Pei Wu vs actual Qiang Tang; Ali Feiz Zarrin Ghalam; Hoon Choi; Eric N. Lee; Ramin Ghodsi)",
+          "assignee (claimed Yield Microelectronics Corp. vs actual Micron Technology, Inc.)",
+          "priorityDate (claimed 2013-09-12 vs actual filing date 2015-09-25)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載申請人與受讓人皆為 Micron Technology, Inc.，與擷發科技／Yield Microelectronics Corp. (YMC) 無涉。",
+        "adjudicationRationale": "原候選聲稱 US9460803B2 為 Yield Microelectronics Corp. 之 MTP 位元線驅動電路專利，惟實際公報為 US9460803B1，首頁受讓人為 Micron Technology, Inc.（時脈資料追蹤資料路徑）。建議裁定為 audited-mismatch/not-attributable。"
+      }
+    },
+    {
+      "candidateId": "US7206227B2",
+      "vendorId": "impinj-aeon",
+      "familyId": "aeon-fnfn-family",
+      "currentAppliedCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "promotionEligible": false,
+      "preservedOriginalClaim": {
+        "id": "US7206227B2",
+        "title": "純邏輯 CMOS 製程之雙向穿隧 EEPROM 記憶單元",
+        "grantDate": "2007-04-17",
+        "publicationDate": "2007-04-17",
+        "publicationType": "grant",
+        "priorityDate": "2002-08-30",
+        "inventors": "Christopher J. Diorio; Min Sun",
+        "assignee": "Impinj, Inc.",
+        "url": "https://patents.google.com/patent/US7206227B2/en",
+        "claimedPrimaryPdfUrl": "https://patentimages.storage.googleapis.com/7e/3f/d1/7e3fd1db0045d5/US7206227.pdf",
+        "claimedPrimaryPdfSha256": "7e3fd1db0045d50e7bd8898881e7a555c072a386dadac8410bf4f1d479dddf7c",
+        "claimedPrimaryClaimPage": 12,
+        "claimedCorrectedFromPdfUrl": "https://patentimages.storage.googleapis.com/f8/91/0e/f8910e8e94ab6a/US7206227.pdf"
+      },
+      "evidence": {
+        "publishedId": "US7206227B1",
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7206227B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7206227B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7206227B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T23:16:20.122379+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7206227B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7206227B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T23:16:20.245852+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/60/31/4a/ba6ccb8143144f/US7206227.pdf",
+        "pdfHttpStatus": 200,
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/60/31/4a/ba6ccb8143144f/US7206227.pdf",
+        "pdfSha256": "b6e675aa7096d9b113c12a7687bdc208f5ec3875eb4ee74bc3a8a55608b33d17",
+        "pdfByteLength": 1056710,
+        "pdfPageCount": 16,
+        "capturedAt": "2026-11-06T23:16:21.544998+00:00",
+        "localPdfPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7206227B1.pdf",
+        "firstPageTextPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7206227B1.first-page.txt",
+        "firstPagePngPath": "C:\\Users\\Sam\\AI-Workspace\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage17\\US7206227B1.first-page.png",
+        "firstPageTextLength": 2263,
+        "visualInspectionCompleted": true,
+        "visualInspectionNote": "Visually inspected US7206227B1.first-page.png: confirmed Patent No. US 7,206,227 B1 (claimed US7206227B2 returned HTTP 404), title 'Architecture for assisted-charge memory array', Appl. No. 11/326,855 filed Jan. 6, 2006, Grant Apr. 17, 2007, inventors Chao-I Wu, Ming Hsiu Lee, and Ming-Chang Kuo, and assignee Macronix International Co., Ltd. (Hsinchu, TW)."
+      },
+      "frontPageObserved": {
+        "publicationNumber": "US7206227B1",
+        "kindCode": "B1",
+        "title": "Architecture for assisted-charge memory array",
+        "applicationNumber": "11/326,855",
+        "filingDate": "2006-01-06",
+        "priorityDate": "2006-01-06",
+        "grantDate": "2007-04-17",
+        "inventors": [
+          "Chao-I Wu",
+          "Ming Hsiu Lee",
+          "Ming-Chang Kuo"
+        ],
+        "publicationApplicant": "Not separately listed on pre-AIA front page (inventors/assignee only)",
+        "publicationAssignee": "Macronix International Co., Ltd. (Hsinchu, TW)",
+        "currentIndexedAssignee": "Macronix International Co Ltd"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kindCode (claimed B2 HTTP 404 vs actual USPTO grant B1)",
+          "title",
+          "inventors (claimed Christopher J. Diorio; Min Sun vs actual Chao-I Wu; Ming Hsiu Lee; Ming-Chang Kuo)",
+          "assignee (claimed Impinj, Inc. vs actual Macronix International Co., Ltd.)",
+          "priorityDate (claimed 2004-02-19 vs actual filing date 2006-01-06)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載受讓人為 Macronix International Co., Ltd.（旺宏電子），發明人為 Chao-I Wu、Ming Hsiu Lee、Ming-Chang Kuo，與原候選所列 Impinj, Inc.／AEON 無涉；因此針對原 Impinj 候選槽位必須裁定為 audited-mismatch/not-attributable（不跨廠商硬塞晉升），另將真實公報 US7206227B1 記錄為後續 Macronix 獨立來源探索可評估之真實 NVM 公報線索。",
+        "adjudicationRationale": "原候選聲稱 US7206227B2 為 Impinj, Inc. 之 AEON 雙向穿隧 EEPROM 專利，惟實際公報為 US7206227B1，首頁受讓人為 Macronix International Co., Ltd.，與 Impinj 無任何歸屬關係。針對原候選 US7206227B2 建議裁定為 audited-mismatch/not-attributable。"
+      }
+    }
+  ]
+}

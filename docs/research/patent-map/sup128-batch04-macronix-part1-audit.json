@@ -1,0 +1,2266 @@
+{
+  "schemaVersion": "1.0",
+  "reportId": "sup128-batch04-macronix-part1-audit",
+  "generatedAt": "2026-11-07T10:16:00+08:00",
+  "batchId": "sup128-batch04-macronix-part1",
+  "supplementalIndexRange": [
+    47,
+    74
+  ],
+  "scope": "Supplemental Tier 2 128-candidate cohort — Batch 04 (macronix part 1, supplementalIndex 47..74 = 28 candidates)",
+  "catalogApplicationStatus": "not-yet-applied",
+  "catalogApplicationNote": "本報告保存 128 筆補充合成候選帳冊第四批（Batch 04：Stage 18 macronix 前半批 supplementalIndex 47..74，共 28 筆）之真實 USPTO 授權公報 PDF 下載、實算 SHA-256、首頁 150 DPI 影像逐件視讀及 7 端點公開檢索結果。產生此快照時尚未更新正式庫、衍生檔、累積裁定帳冊與研究報告；原凍結補充帳冊 supplemental-tier2-128-candidate-ledger.json 與原 396 筆候選契約均保持位元組不變。",
+  "sourceInputs": {
+    "frozenSupplementalLedgerPath": "docs/research/patent-map/supplemental-tier2-128-candidate-ledger.json",
+    "frozenSupplementalLedgerSha256": "171b9c8d2dedca040b4151c96c27d1c90aed7f962b96a9200e7f81d71daa9d71",
+    "rawFetchResultsPath": ".tmp/publication-evidence-sup128-batch04/raw-fetch-results.json",
+    "rawFetchResultsSha256": "3d1bc31a31372050fdb521ffddfd367b06e229b0d0a07071d22034ea4860e6b3"
+  },
+  "summary": {
+    "evaluatedCount": 28,
+    "vendorEvaluatedCounts": {
+      "macronix": 28
+    },
+    "pdfsDownloadedAndHashedCount": 26,
+    "firstPagePngVisuallyInspectedCount": 26,
+    "imageOnlyPdfCount": 0,
+    "imageOnlyPdfCandidateIds": [],
+    "kindCodeMismatchB2ToB1Count": 3,
+    "kindCodeMismatchCandidateIds": [
+      "US7209384B2",
+      "US7656716B2",
+      "US7710777B2"
+    ],
+    "grantDateMismatchCount": 0,
+    "grantDateMismatchCandidateIds": [],
+    "claimedPageOutOfRangeCount": 7,
+    "claimedPageOutOfRangeCandidateIds": [
+      "US7209384B2",
+      "US7315476B2",
+      "US7379339B2",
+      "US7405973B2",
+      "US7532515B2",
+      "US7710777B2",
+      "US7830718B2"
+    ],
+    "recommendedOutcomeCounts": {
+      "promoted-corrected": 2,
+      "audited-mismatch/not-attributable": 23,
+      "audited-attribution-pending": 1,
+      "verified-identity/pdf-pending": 0,
+      "official-no-grant": 0,
+      "retrieval-unresolved": 2
+    },
+    "recommendedPromotedCandidateIds": [
+      "US7187590B2",
+      "US7440328B2"
+    ],
+    "recommendedMismatchCandidateIds": [
+      "US7115942B2",
+      "US7130223B2",
+      "US7209384B2",
+      "US7224023B2",
+      "US7279740B2",
+      "US7315476B2",
+      "US7317224B2",
+      "US7335944B2",
+      "US7379339B2",
+      "US7405973B2",
+      "US7447076B2",
+      "US7476933B2",
+      "US7514321B2",
+      "US7532515B2",
+      "US7570517B2",
+      "US7586786B2",
+      "US7616490B2",
+      "US7656716B2",
+      "US7710777B2",
+      "US7751240B2",
+      "US7773418B2",
+      "US7800951B2",
+      "US7830718B2"
+    ],
+    "recommendedAttributionPendingCandidateIds": [
+      "US7164603B2"
+    ],
+    "recommendedUnresolvedCandidateIds": [
+      "US7692965B2",
+      "US7706187B2"
+    ],
+    "crossVendorVerifiedLeads": [],
+    "formalCatalogDelta": 2,
+    "preserved396CohortDelta": 0,
+    "projectedSupplemental128StateAfterBatch04": {
+      "totalSupplementalCandidates": 128,
+      "completedSourceAuditsCount": 98,
+      "promotedCorrectedCount": 2,
+      "auditedMismatchCount": 94,
+      "auditedAttributionPendingCount": 2,
+      "retrievalUnresolvedCount": 3,
+      "pendingSourceAuditCount": 27,
+      "pendingByVendor": {
+        "sst": 0,
+        "spinmem": 0,
+        "adesto": 0,
+        "macronix": 27
+      }
+    }
+  },
+  "records": [
+    {
+      "batchIndex": 1,
+      "supplementalIndex": 47,
+      "candidateId": "US7115942B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "能帶工程氮化矽 (BE-SONOS) 非揮發快閃記憶單元",
+        "titleEn": "Bandgap engineered SONOS (BE-SONOS) non-volatile flash cell",
+        "grantDate": "2006-10-03",
+        "priorityDate": "2004-09-24",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/2e/cb/fa/2ecbfaa9875fc5/US7115942.pdf",
+        "syntheticSha256": "2ecbfaa9875fc55f8bafa15c926a1299f1c8322fe93ed8db89db3dd32b88aca9"
+      },
+      "observed": {
+        "publishedId": "US7115942B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Method and apparatus for nonvolatile memory",
+        "applicationNumber": "US:11/007,907",
+        "filingDate": "2004-12-08",
+        "publicationDate": "2006-10-03",
+        "priorityDate": "2004-07-01",
+        "inventors": [
+          "Chih-Hsin Wang"
+        ],
+        "visualPage1Assignee": "Unassigned on front page ((76) Inventor: Chih-Hsin Wang, 6585 Gillis Dr., San Jose, CA (US) 95120)",
+        "indexedAssigneesOriginal": [
+          "Individual"
+        ],
+        "indexedAssigneesCurrent": [
+          "Cavium International",
+          "Marvell Asia Pte Ltd"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7115942B2/en",
+        "indexHtmlSha256": "40e4fbe37f552f7292b4b32f476af7afabdff951936777e785c70bdfe62857aa",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/0d/d5/b5/c2a2ddd0d04423/US7115942.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7115942B2.pdf",
+        "pdfByteLength": 4214339,
+        "pdfSha256": "dc72f67f1e28da6e308c72256b072463e2308165421e984a023d9f717e5a7883",
+        "pdfPageCount": 54,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7115942B2.first-page.txt",
+        "firstPageTextLength": 2891,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7115942B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7115942B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7115942B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7115942B2，54 頁，實算 SHA-256 dc72f67f1e28da6e308c72256b072463e2308165421e984a023d9f717e5a7883）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Unassigned on front page ((76) Inventor: Chih-Hsin Wang, 6585 Gillis Dr., San Jose, CA (US) 95120)」，發明人為 Chih-Hsin Wang，原文題名為 「Method and apparatus for nonvolatile memory」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 2,
+      "supplementalIndex": 48,
+      "candidateId": "US7130223B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具高耐受性之能帶工程快閃記憶體電洞注入抹除法",
+        "titleEn": "Hole-injection erase method for bandgap engineered flash",
+        "grantDate": "2006-10-31",
+        "priorityDate": "2004-12-15",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 16,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/79/15/8d/79158de34b6f1f/US7130223.pdf",
+        "syntheticSha256": "79158de34b6f1f698ee3ef61fc7d1c89bf82c3d7b2988272e33d28f92159e412"
+      },
+      "observed": {
+        "publishedId": "US7130223B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Nonvolatile semiconductor memory device",
+        "applicationNumber": "US:11/251,963",
+        "filingDate": "2005-10-18",
+        "publicationDate": "2006-10-31",
+        "priorityDate": "2002-12-26",
+        "inventors": [
+          "Tetsuya Ishimaru",
+          "Nozomu Matsuzaki",
+          "Hitoshi Kume"
+        ],
+        "visualPage1Assignee": "Renesas Technology Corp., Tokyo (JP)",
+        "indexedAssigneesOriginal": [
+          "Renesas Technology Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "NEC Electronics Corp",
+          "Adeia Semiconductor Advanced Technologies Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7130223B2/en",
+        "indexHtmlSha256": "88727754af9b6afdfc3582e7adf2cabe314daa6688f14fed1f913c6719a6abcd",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/13/54/21/6eeaea06b8e697/US7130223.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7130223B2.pdf",
+        "pdfByteLength": 2465818,
+        "pdfSha256": "dba169b0c95f071e229bd1a3ab800f7774b7f950503d201db2e3947b60421c1f",
+        "pdfPageCount": 39,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7130223B2.first-page.txt",
+        "firstPageTextLength": 2966,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7130223B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7130223B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7130223B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7130223B2，39 頁，實算 SHA-256 dba169b0c95f071e229bd1a3ab800f7774b7f950503d201db2e3947b60421c1f）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Renesas Technology Corp., Tokyo (JP)」，發明人為 Tetsuya Ishimaru / Nozomu Matsuzaki / Hitoshi Kume，原文題名為 「Nonvolatile semiconductor memory device」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 3,
+      "supplementalIndex": 49,
+      "candidateId": "US7164603B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-attribution-pending",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "低漏電高溫資料保存電荷陷阱記憶體結構",
+        "titleEn": "Low leakage charge-trapping memory with high-temp data retention",
+        "grantDate": "2007-01-16",
+        "priorityDate": "2005-03-30",
+        "inventors": "Hang-Ting Lue; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/c9/2b/94/c92b9461eb773c/US7164603.pdf",
+        "syntheticSha256": "c92b9461eb773c8717d6024990df1703cc1e8c6705b2141083e317b988be26bd"
+      },
+      "observed": {
+        "publishedId": "US7164603B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Operation scheme with high work function gate and charge balancing for charge trapping non-volatile memory",
+        "applicationNumber": "US:10/876,374",
+        "filingDate": "2004-06-24",
+        "publicationDate": "2007-01-16",
+        "priorityDate": "2004-04-26",
+        "inventors": [
+          "Yen-Hao Shih",
+          "Hang-Ting Lue"
+        ],
+        "visualPage1Assignee": "Unassigned on front page ((76) Inventors: Yen-Hao Shih, Changhua City (TW); Hang-Ting Lue, Hsinchu (TW))",
+        "indexedAssigneesOriginal": [
+          "Individual"
+        ],
+        "indexedAssigneesCurrent": [
+          "Macronix International Co Ltd"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7164603B2/en",
+        "indexHtmlSha256": "6479adeff2f54d55ff6ccab2f98fb36f1061d7075763b6bc2d9fb93031ea1b36",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/40/93/a9/fd223a0f7d5ba0/US7164603.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7164603B2.pdf",
+        "pdfByteLength": 3349324,
+        "pdfSha256": "e0b4b56bf593ad3c037d6281a0d680aa0f72afb1b462b068bdcf66a0b655ba2a",
+        "pdfPageCount": 48,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7164603B2.first-page.txt",
+        "firstPageTextLength": 2484,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7164603B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7164603B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7164603B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7164603B2，48 頁，實算 SHA-256 e0b4b56bf593ad3c037d6281a0d680aa0f72afb1b462b068bdcf66a0b655ba2a）並完成第 1 頁 150 DPI 影像視讀：公報題名為「Operation scheme with high work function gate and charge balancing for charge trapping non-volatile memory」，惟首頁僅列載 (76) 個人發明人「Yen-Hao Shih, Changhua City (TW); Hang-Ting Lue, Hsinchu (TW)」，並未印載 (73) 受讓人（Unassigned at grant）。雖然本案與同日申請之旺宏核准案 US7187590B2 共用相同兩件美國臨時案（60/566,669 與 60/565,377）及同一代理事務所（Haynes Beffel & Wolfeld LLP），且 Google Patents 現時受讓人索引列有 `Macronix International Co Ltd`，但在尚未檢閱 USPTO 官方轉讓登錄原件（Assignment Recordation）前，不單憑索引事件直接晉升正式庫，判定為 `audited-attribution-pending` 並維持隔離。"
+    },
+    {
+      "batchIndex": 4,
+      "supplementalIndex": 50,
+      "candidateId": "US7187590B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": true,
+      "discoveryCatalogObservation": {
+        "id": "US7187590B2",
+        "kindCode": "B2",
+        "jurisdiction": "US",
+        "publicationUrl": "https://patents.google.com/patent/US7187590B2/en",
+        "evidenceStatus": "search-index-only",
+        "currentOwnerStatus": "unknown",
+        "nvmStatus": "unreviewed",
+        "matchedCompanyIds": [
+          "macronix"
+        ],
+        "matchedQueryIds": [
+          "macronix-q1"
+        ],
+        "observations": [
+          {
+            "queryId": "macronix-q1",
+            "pageIndex": 7,
+            "title": "Method and system for self-convergent erase in charge trapping memory cells",
+            "visibleAssignee": "Macronix International Co., Ltd.",
+            "flags": [
+              "current-ownership-unverified",
+              "NVM-scope-unreviewed"
+            ]
+          }
+        ],
+        "note": "Search-index observation only; not a verified PDF front-page or Claim 1 audit."
+      },
+      "recommendedOutcome": "promoted-corrected",
+      "remainsQuarantined": false,
+      "claimed": {
+        "titleZh": "自重設抑制擦寫飽和之電荷陷阱快閃記憶體偏置法",
+        "titleEn": "Self-reset bias method suppressing erase saturation in charge trap",
+        "grantDate": "2007-03-06",
+        "priorityDate": "2005-06-20",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 13,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/3d/ec/9a/3dec9aebed427f/US7187590.pdf",
+        "syntheticSha256": "3dec9aebed427fcd56f95f5a14e59fa5acc7c9d4e4eb6bc2d8bd214fb71a5b80"
+      },
+      "observed": {
+        "publishedId": "US7187590B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Method and system for self-convergent erase in charge trapping memory cells",
+        "applicationNumber": "US:10/876,255",
+        "filingDate": "2004-06-24",
+        "publicationDate": "2007-03-06",
+        "priorityDate": "2004-04-26",
+        "inventors": [
+          "Nian-Kai Zous",
+          "Wen-Jer Tsai",
+          "Hung-Yueh Chen",
+          "Tao Cheng Lu"
+        ],
+        "visualPage1Assignee": "Macronix International Co., Ltd., Hsinchu (TW)",
+        "indexedAssigneesOriginal": [
+          "Macronix International Co Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Macronix International Co Ltd"
+        ],
+        "promotionMetadata": {
+          "normalizedFormalAssignee": "Macronix International Co., Ltd.",
+          "visualPage1ApplicationNumber": "10/876,255",
+          "formalApplicationNumber": "US10/876,255",
+          "visualPage1FilingDate": "2004-06-24",
+          "visualPage1GrantDate": "2007-03-06",
+          "visualPage1EarliestPriorityDate": "2004-04-26",
+          "visualPage1PriorityPrintedOnFrontPage": true,
+          "visualPage1PriorityBasis": "PDF page 1 (60) Related U.S. Application Data: Provisional application No. 60/566,669, filed on Apr. 30, 2004, provisional application No. 60/565,377, filed on Apr. 26, 2004 (earliest printed date 2004-04-26, matching Google Patents index).",
+          "ocrCaveat": "Embedded PDF OCR garbled (73) Assignee as 'Massisternational Co., Ltd.'; 150 DPI page-1 PNG visual inspection confirms printed 'Macronix International Co., Ltd., Hsinchu (TW)'.",
+          "verificationLimits": {
+            "frontPageBibliographyVerified": true,
+            "claim1TechnicalReadingCompleted": false,
+            "figuresVerified": false,
+            "currentLegalOwnershipVerified": false,
+            "currentLegalStatus": "unverified",
+            "claimFocus": null
+          }
+        }
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7187590B2/en",
+        "indexHtmlSha256": "34dc6f0a6f00ae19808a0ca5105282526e5ec971ed94f28e7788edf8d2e6555b",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/70/65/35/23650ce641b868/US7187590.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7187590B2.pdf",
+        "pdfByteLength": 2096147,
+        "pdfSha256": "e34e8af5ff9300d5a22978c34c35c0f300ad1b104c0c3aefcfb98ed813056b4e",
+        "pdfPageCount": 21,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7187590B2.first-page.txt",
+        "firstPageTextLength": 2830,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7187590B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7187590B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7187590B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7187590B2，21 頁，實算 SHA-256 e34e8af5ff9300d5a22978c34c35c0f300ad1b104c0c3aefcfb98ed813056b4e）並完成第 1 頁 150 DPI 影像視讀與書目核對：首頁明確印載 (73) 受讓人為「Macronix International Co., Ltd., Hsinchu (TW)」（正規化為 `Macronix International Co., Ltd.`；注意文字層 OCR 誤植，已由首頁 PNG 視覺確認）、申請號 `US10/876,255`、申請日 `2004-06-24`、授權日 `2007-03-06`、首頁列載最早優先權／母案日 `2004-04-26`、發明人 `Nian-Kai Zous; Wen-Jer Tsai; Hung-Yueh Chen; Tao Cheng Lu`、原文題名「Method and system for self-convergent erase in charge trapping memory cells」。原合成候選雖將題名、發明人（`Hang-Ting Lue`）、優先權日（`2005-06-20`）及 PDF 網址／雜湊誤植為合成模板，但真實公報確屬旺宏電子電荷捕捉／非揮發記憶體美國授權專利且未與既有正式庫重複；故依更正後真實書目與實算 PDF SHA-256 晉升至 `macronix` / `macronix-flash-family`（僅完成公報首頁書目核對，`claimFocus = null`、`legalStatus = \"unverified\"`，不宣稱已完成 Claim 1 技術導讀、現時權利人或即時法律狀態驗證）。"
+    },
+    {
+      "batchIndex": 5,
+      "supplementalIndex": 51,
+      "candidateId": "US7209384B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "非對稱源汲極偏壓之雙位元電荷陷阱記憶單元",
+        "titleEn": "Asymmetric source-drain 2-bit charge trapping memory cell",
+        "grantDate": "2007-04-24",
+        "priorityDate": "2005-09-12",
+        "inventors": "Erh-Kun Lai; Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 17,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/6f/57/b6/6f57b6bdd9434a/US7209384.pdf",
+        "syntheticSha256": "6f57b6bdd9434aa20d139418d376110f5e1d4eeaa4fe9f8e24cb3816cb2cd17e"
+      },
+      "observed": {
+        "publishedId": "US7209384B1",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": true,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Planar capacitor memory cell and its applications",
+        "applicationNumber": "US:11/164,872",
+        "filingDate": "2005-12-08",
+        "publicationDate": "2007-04-24",
+        "priorityDate": "2005-12-08",
+        "inventors": [
+          "Juhan Kim"
+        ],
+        "visualPage1Assignee": "Unassigned on front page ((76) Inventor: Juhan Kim, 5890 W. Walbrook Dr., San Jose, CA (US) 95129)",
+        "indexedAssigneesOriginal": [
+          "Individual"
+        ],
+        "indexedAssigneesCurrent": [
+          "Individual"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7209384B1/en",
+        "indexHtmlSha256": "6359a8eead2b89c35334c8c1673558841af7dac4bad9cb1a8a3f898a3aa350f5",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/61/01/64/d9bd1746f361b9/US7209384.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7209384B1.pdf",
+        "pdfByteLength": 1284153,
+        "pdfSha256": "f96f4dff9234f3d94b36a3ea9bb4480055faf04fedc8897384bd1520726976d4",
+        "pdfPageCount": 15,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7209384B1.first-page.txt",
+        "firstPageTextLength": 3103,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7209384B1.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7209384B2/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7209384B2/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7209384B1/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7209384B1/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7209384B1，15 頁，實算 SHA-256 f96f4dff9234f3d94b36a3ea9bb4480055faf04fedc8897384bd1520726976d4）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Unassigned on front page ((76) Inventor: Juhan Kim, 5890 W. Walbrook Dr., San Jose, CA (US) 95129)」，發明人為 Juhan Kim，原文題名為 「Planar capacitor memory cell and its applications」，與原合成候選宣稱之 Macronix International Co., Ltd.／Erh-Kun Lai; Hang-Ting Lue 完全不符；原標示 kind 碼 US7209384B2 為 HTTP 404，真實公報為 US7209384B1；原宣稱引用第 17 頁超出實際總頁數 15 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 6,
+      "supplementalIndex": 52,
+      "candidateId": "US7224023B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具階梯式能隙穿隧介電層之非揮發記憶元件",
+        "titleEn": "NVM device with stepped bandgap tunnel dielectric",
+        "grantDate": "2007-05-29",
+        "priorityDate": "2005-11-28",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/84/ff/9b/84ff9bbf446dd1/US7224023.pdf",
+        "syntheticSha256": "84ff9bbf446dd126ca5e0b8a4408f7b50c1552a63ce7bcf6f04e19aeb42ace97"
+      },
+      "observed": {
+        "publishedId": "US7224023B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Semiconductor device and method of manufacturing thereof",
+        "applicationNumber": "US:10/806,610",
+        "filingDate": "2004-03-23",
+        "publicationDate": "2007-05-29",
+        "priorityDate": "1999-10-29",
+        "inventors": [
+          "Toshimitsu Taniguchi",
+          "Takashi Arai",
+          "Masashige Aoyama"
+        ],
+        "visualPage1Assignee": "Sanyo Electric Co., Ltd., Osaka (JP)",
+        "indexedAssigneesOriginal": [
+          "Sanyo Electric Co Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Semiconductor Components Industries LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7224023B2/en",
+        "indexHtmlSha256": "d39076f3b2aee2719cbaac3486a523b3d3b8b4cd2faa90cc5ed55b93643bf665",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/3e/e7/49/efbd4b04d998a9/US7224023.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7224023B2.pdf",
+        "pdfByteLength": 1174990,
+        "pdfSha256": "fecbe5300afbc095534c65b3e0ba33dec229679f81d27e6c0d5cd561fb35920b",
+        "pdfPageCount": 20,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7224023B2.first-page.txt",
+        "firstPageTextLength": 2631,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7224023B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7224023B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7224023B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7224023B2，20 頁，實算 SHA-256 fecbe5300afbc095534c65b3e0ba33dec229679f81d27e6c0d5cd561fb35920b）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Sanyo Electric Co., Ltd., Osaka (JP)」，發明人為 Toshimitsu Taniguchi / Takashi Arai / Masashige Aoyama，原文題名為 「Semiconductor device and method of manufacturing thereof」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 7,
+      "supplementalIndex": 53,
+      "candidateId": "US7279740B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具金屬閘極之高性能 BE-SONOS 快閃記憶體",
+        "titleEn": "High performance BE-SONOS flash memory with metal gate",
+        "grantDate": "2007-10-09",
+        "priorityDate": "2006-02-15",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/e2/8f/28/e28f28e11518e0/US7279740.pdf",
+        "syntheticSha256": "e28f28e11518e06cd57cce9790cf20290555ffdfe1eba10e1f1b5365b9cd984e"
+      },
+      "observed": {
+        "publishedId": "US7279740B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Band-engineered multi-gated non-volatile memory device with enhanced attributes",
+        "applicationNumber": "US:11/127,618",
+        "filingDate": "2005-05-12",
+        "publicationDate": "2007-10-09",
+        "priorityDate": "2005-05-12",
+        "inventors": [
+          "Arup Bhattacharyya",
+          "Kirk D. Prall",
+          "Luan C. Tran"
+        ],
+        "visualPage1Assignee": "Micron Technology, Inc., Boise, ID (US)",
+        "indexedAssigneesOriginal": [
+          "Micron Technology Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Micron Technology Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7279740B2/en",
+        "indexHtmlSha256": "7c93dd59f041811ae51e18a03c3c9ff0bc8ab751911fe3eb39f551d556fdedc2",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/b2/0e/e9/a6e20c7e9cfc1c/US7279740B2.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7279740B2.pdf",
+        "pdfByteLength": 1912510,
+        "pdfSha256": "4310442ddd758f08f0513529449056dc34aec268576d1556a90698de380dca45",
+        "pdfPageCount": 18,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7279740B2.first-page.txt",
+        "firstPageTextLength": 2996,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7279740B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7279740B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7279740B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7279740B2，18 頁，實算 SHA-256 4310442ddd758f08f0513529449056dc34aec268576d1556a90698de380dca45）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Micron Technology, Inc., Boise, ID (US)」，發明人為 Arup Bhattacharyya / Kirk D. Prall / Luan C. Tran，原文題名為 「Band-engineered multi-gated non-volatile memory device with enhanced attributes」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 8,
+      "supplementalIndex": 54,
+      "candidateId": "US7315476B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具逆向電場抹除之低電壓 BE-SONOS 陣列系統",
+        "titleEn": "Low-voltage BE-SONOS array system with reverse field erase",
+        "grantDate": "2008-01-01",
+        "priorityDate": "2006-05-22",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 12,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/c1/ab/29/c1ab29899bd99b/US7315476.pdf",
+        "syntheticSha256": "c1ab29899bd99befa733f7d013075ca5ca1559e23591ba2ce047391fe8afd4de"
+      },
+      "observed": {
+        "publishedId": "US7315476B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "System and method for communicating information to a memory device using a reconfigured device pin",
+        "applicationNumber": "US:11/340,899",
+        "filingDate": "2006-01-27",
+        "publicationDate": "2008-01-01",
+        "priorityDate": "2004-02-27",
+        "inventors": [
+          "Joo S. Choi"
+        ],
+        "visualPage1Assignee": "Micron Technology, Inc., Boise, ID (US)",
+        "indexedAssigneesOriginal": [
+          "Micron Technology Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Round Rock Research LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7315476B2/en",
+        "indexHtmlSha256": "7c5074e7be5261fb75bd279b736c8255b70a95682cdad121a0415dd764a0da2f",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/11/4e/9e/262d39a9b34dca/US7315476.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7315476B2.pdf",
+        "pdfByteLength": 644587,
+        "pdfSha256": "a3f017994c55b90c4cfb0f722e547f475b3df2c03e044293daed27faf2e98ad1",
+        "pdfPageCount": 9,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7315476B2.first-page.txt",
+        "firstPageTextLength": 2535,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7315476B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7315476B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7315476B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7315476B2，9 頁，實算 SHA-256 a3f017994c55b90c4cfb0f722e547f475b3df2c03e044293daed27faf2e98ad1）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Micron Technology, Inc., Boise, ID (US)」，發明人為 Joo S. Choi，原文題名為 「System and method for communicating information to a memory device using a reconfigured device pin」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue 完全不符；原宣稱引用第 12 頁超出實際總頁數 9 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 9,
+      "supplementalIndex": 55,
+      "candidateId": "US7317224B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "深次微米自對準分離閘電荷陷阱快閃記憶體",
+        "titleEn": "Submicron self-aligned split-gate charge-trapping flash",
+        "grantDate": "2008-01-08",
+        "priorityDate": "2006-08-14",
+        "inventors": "Erh-Kun Lai; Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 16,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/18/2d/32/182d3227879917/US7317224.pdf",
+        "syntheticSha256": "182d3227879917b8ee4076db61cb8f6465b7715f8542b212d3ec9b5c586dcd49"
+      },
+      "observed": {
+        "publishedId": "US7317224B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Semiconductor device",
+        "applicationNumber": "US:11/180,612",
+        "filingDate": "2005-07-14",
+        "publicationDate": "2008-01-08",
+        "priorityDate": "2002-07-19",
+        "inventors": [
+          "Nobuyuki Shirai",
+          "Nobuyoshi Matsuura"
+        ],
+        "visualPage1Assignee": "Renesas Technology Corp., Tokyo (JP)",
+        "indexedAssigneesOriginal": [
+          "Renesas Technology Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "NEC Electronics Corp",
+          "Renesas Electronics Corp"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7317224B2/en",
+        "indexHtmlSha256": "7cdfd56f92c01edfbd328df99ee7ce1b0164b1ef2fb356ae8f4b3e28242c34e7",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/fc/1c/c9/46ac0f4e6f48af/US7317224.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7317224B2.pdf",
+        "pdfByteLength": 1949314,
+        "pdfSha256": "880857c23c43bdfd45a2894e69a43e4968cf27a91aed57cd34df40b52f04d18d",
+        "pdfPageCount": 41,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7317224B2.first-page.txt",
+        "firstPageTextLength": 2629,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7317224B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7317224B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7317224B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7317224B2，41 頁，實算 SHA-256 880857c23c43bdfd45a2894e69a43e4968cf27a91aed57cd34df40b52f04d18d）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Renesas Technology Corp., Tokyo (JP)」，發明人為 Nobuyuki Shirai / Nobuyoshi Matsuura，原文題名為 「Semiconductor device」，與原合成候選宣稱之 Macronix International Co., Ltd.／Erh-Kun Lai; Hang-Ting Lue 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 10,
+      "supplementalIndex": 56,
+      "candidateId": "US7335944B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具有氧化鋁高介電阻擋層之 MANOS 記憶單元",
+        "titleEn": "MANOS memory cell with aluminum oxide high-k blocking layer",
+        "grantDate": "2008-02-26",
+        "priorityDate": "2006-11-20",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/ac/a8/d7/aca8d7aabb8830/US7335944.pdf",
+        "syntheticSha256": "aca8d7aabb883007f84c130dc1c9e4ea5f9b5c070d8c71361a67aa2cd93e1507"
+      },
+      "observed": {
+        "publishedId": "US7335944B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "High-voltage vertical transistor with a multi-gradient drain doping profile",
+        "applicationNumber": "US:11/699,936",
+        "filingDate": "2007-01-30",
+        "publicationDate": "2008-02-26",
+        "priorityDate": "2001-09-07",
+        "inventors": [
+          "Sujit Banerjee",
+          "Donald Ray Disney"
+        ],
+        "visualPage1Assignee": "Power Integrations, Inc., San Jose, CA (US)",
+        "indexedAssigneesOriginal": [
+          "Power Integrations Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Power Integrations Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7335944B2/en",
+        "indexHtmlSha256": "ad9b1ffd3c41d69c9c1b00a209c8ddee142b2f141ea914b9c47c435d20b03c99",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/e1/07/f1/aaf3aede5842cf/US7335944.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7335944B2.pdf",
+        "pdfByteLength": 1567996,
+        "pdfSha256": "9c9e1149cefdde138dacb8ff012b46ce972b7aec4764afb2ac167adfb705dd6e",
+        "pdfPageCount": 18,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7335944B2.first-page.txt",
+        "firstPageTextLength": 2612,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7335944B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7335944B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7335944B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7335944B2，18 頁，實算 SHA-256 9c9e1149cefdde138dacb8ff012b46ce972b7aec4764afb2ac167adfb705dd6e）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Power Integrations, Inc., San Jose, CA (US)」，發明人為 Sujit Banerjee / Donald Ray Disney，原文題名為 「High-voltage vertical transistor with a multi-gradient drain doping profile」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 11,
+      "supplementalIndex": 57,
+      "candidateId": "US7379339B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "非揮發記憶體之可變斜率階梯脈衝寫入演算法",
+        "titleEn": "NVM variable slope stepped programming algorithm",
+        "grantDate": "2008-05-27",
+        "priorityDate": "2007-02-09",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 13,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/6a/c1/6e/6ac16e45d46252/US7379339.pdf",
+        "syntheticSha256": "6ac16e45d46252a8503d1c5089b432e926f3deccdfe34ef893bc70d59751b71a"
+      },
+      "observed": {
+        "publishedId": "US7379339B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Device and procedure for measuring memory cell currents",
+        "applicationNumber": "US:11/274,483",
+        "filingDate": "2005-11-16",
+        "publicationDate": "2008-05-27",
+        "priorityDate": "2004-11-17",
+        "inventors": [
+          "Edvin Paparisto",
+          "Stephan Rogl"
+        ],
+        "visualPage1Assignee": "Infineon Technologies AG, Munich (DE)",
+        "indexedAssigneesOriginal": [
+          "Infineon Technologies AG"
+        ],
+        "indexedAssigneesCurrent": [
+          "Infineon Technologies AG"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7379339B2/en",
+        "indexHtmlSha256": "8b8245d6a5301b718c79f2b4a5e90e45b49001c748607be98ae7c6e54466afa0",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/30/65/52/53e7d3c115748b/US7379339.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7379339B2.pdf",
+        "pdfByteLength": 1081380,
+        "pdfSha256": "4a3b35fb0e4e366ebed465e5792b53cc77b8f0ba2e483252d84dd2a76ddac1e6",
+        "pdfPageCount": 9,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7379339B2.first-page.txt",
+        "firstPageTextLength": 1966,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7379339B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7379339B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7379339B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7379339B2，9 頁，實算 SHA-256 4a3b35fb0e4e366ebed465e5792b53cc77b8f0ba2e483252d84dd2a76ddac1e6）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Infineon Technologies AG, Munich (DE)」，發明人為 Edvin Paparisto / Stephan Rogl，原文題名為 「Device and procedure for measuring memory cell currents」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue 完全不符；原宣稱引用第 13 頁超出實際總頁數 9 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 12,
+      "supplementalIndex": 58,
+      "candidateId": "US7405973B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "抗鄰近單元電容耦合串擾之快閃記憶體陣列",
+        "titleEn": "Flash array suppressing inter-cell capacitive crosstalk",
+        "grantDate": "2008-07-29",
+        "priorityDate": "2007-05-15",
+        "inventors": "Erh-Kun Lai; Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/58/7f/8a/587f8a27bae6a2/US7405973.pdf",
+        "syntheticSha256": "587f8a27bae6a2152f4bfdcec08f3e856323847a29b89d55551635ad6388c35b"
+      },
+      "observed": {
+        "publishedId": "US7405973B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Repair circuit of semiconductor memory device",
+        "applicationNumber": "US:11/485,281",
+        "filingDate": "2006-07-13",
+        "publicationDate": "2008-07-29",
+        "priorityDate": "2005-10-10",
+        "inventors": [
+          "Young Soo Park"
+        ],
+        "visualPage1Assignee": "Hynix Semiconductor Inc., Kyoungki-do (KR)",
+        "indexedAssigneesOriginal": [
+          "Hynix Semiconductor Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "SK Hynix Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7405973B2/en",
+        "indexHtmlSha256": "bf6d5ffafdb14fb8a819eed69db271145382516e41db3ee130d184984bfe5988",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/1b/c9/b1/9b8d2531f2afdd/US7405973.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7405973B2.pdf",
+        "pdfByteLength": 621970,
+        "pdfSha256": "d197810cb918856e6d4c85b5939a16d8fa72f7b1efe7aac6665cb66c7c4eabf9",
+        "pdfPageCount": 8,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7405973B2.first-page.txt",
+        "firstPageTextLength": 2724,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7405973B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7405973B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7405973B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7405973B2，8 頁，實算 SHA-256 d197810cb918856e6d4c85b5939a16d8fa72f7b1efe7aac6665cb66c7c4eabf9）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Hynix Semiconductor Inc., Kyoungki-do (KR)」，發明人為 Young Soo Park，原文題名為 「Repair circuit of semiconductor memory device」，與原合成候選宣稱之 Macronix International Co., Ltd.／Erh-Kun Lai; Hang-Ting Lue 完全不符；原宣稱引用第 15 頁超出實際總頁數 8 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 13,
+      "supplementalIndex": 59,
+      "candidateId": "US7440328B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "promoted-corrected",
+      "remainsQuarantined": false,
+      "claimed": {
+        "titleZh": "具快速塊抹除驗證之並行感測電路架構",
+        "titleEn": "Parallel sensing architecture for fast block erase verify",
+        "grantDate": "2008-10-21",
+        "priorityDate": "2007-08-30",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 12,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/08/92/b2/0892b2bfacc2c7/US7440328.pdf",
+        "syntheticSha256": "0892b2bfacc2c77291b795a519ccbbecc95c59214d63bea9c0be2a9aaaa4da15"
+      },
+      "observed": {
+        "publishedId": "US7440328B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Operation methods for a non-volatile memory cell in an array",
+        "applicationNumber": "US:11/856,457",
+        "filingDate": "2007-09-17",
+        "publicationDate": "2008-10-21",
+        "priorityDate": "2004-12-27",
+        "inventors": [
+          "Yi Ying Liao",
+          "Chih Chieh Yeh",
+          "Wen Jer Tsai"
+        ],
+        "visualPage1Assignee": "MACRONIX International Co., Ltd., Hsinchu (TW)",
+        "indexedAssigneesOriginal": [
+          "Macronix International Co Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Macronix International Co Ltd"
+        ],
+        "promotionMetadata": {
+          "normalizedFormalAssignee": "Macronix International Co., Ltd.",
+          "visualPage1ApplicationNumber": "11/856,457",
+          "formalApplicationNumber": "US11/856,457",
+          "visualPage1FilingDate": "2007-09-17",
+          "visualPage1GrantDate": "2008-10-21",
+          "visualPage1EarliestPriorityDate": "2004-12-27",
+          "visualPage1PriorityPrintedOnFrontPage": true,
+          "visualPage1PriorityBasis": "PDF page 1 (63) Related U.S. Application Data: Continuation of application No. 11/020,269, filed on Dec. 27, 2004, now Pat. No. 7,272,043 (earliest printed date 2004-12-27, matching Google Patents index).",
+          "ocrCaveat": "Embedded PDF OCR omitted 'MACRONIX' in (73) Assignee ('Assignee. International Co., Ltd.'); 150 DPI page-1 PNG visual inspection confirms printed 'MACRONIX International Co., Ltd., Hsinchu (TW)'.",
+          "verificationLimits": {
+            "frontPageBibliographyVerified": true,
+            "claim1TechnicalReadingCompleted": false,
+            "figuresVerified": false,
+            "currentLegalOwnershipVerified": false,
+            "currentLegalStatus": "unverified",
+            "claimFocus": null
+          }
+        }
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7440328B2/en",
+        "indexHtmlSha256": "673d69f2ef21a52923bf5ce15e68f558f6e3e454a587344e2c672f4a5de61baa",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/56/1f/91/91e70685781bac/US7440328B2.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7440328B2.pdf",
+        "pdfByteLength": 874609,
+        "pdfSha256": "199543d3d81874aab5dbaae7ea94892a86ad7818f4fb2e1e10e412d3fcaed15e",
+        "pdfPageCount": 16,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7440328B2.first-page.txt",
+        "firstPageTextLength": 2754,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7440328B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7440328B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7440328B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7440328B2，16 頁，實算 SHA-256 199543d3d81874aab5dbaae7ea94892a86ad7818f4fb2e1e10e412d3fcaed15e）並完成第 1 頁 150 DPI 影像視讀與書目核對：首頁明確印載 (73) 受讓人為「MACRONIX International Co., Ltd., Hsinchu (TW)」（正規化為 `Macronix International Co., Ltd.`；注意文字層 OCR 誤植，已由首頁 PNG 視覺確認）、申請號 `US11/856,457`、申請日 `2007-09-17`、授權日 `2008-10-21`、首頁列載最早優先權／母案日 `2004-12-27`、發明人 `Yi Ying Liao; Chih Chieh Yeh; Wen Jer Tsai`、原文題名「Operation methods for a non-volatile memory cell in an array」。原合成候選雖將題名、發明人（`Hang-Ting Lue`）、優先權日（`2007-08-30`）及 PDF 網址／雜湊誤植為合成模板，但真實公報確屬旺宏電子電荷捕捉／非揮發記憶體美國授權專利且未與既有正式庫重複；故依更正後真實書目與實算 PDF SHA-256 晉升至 `macronix` / `macronix-flash-family`（僅完成公報首頁書目核對，`claimFocus = null`、`legalStatus = \"unverified\"`，不宣稱已完成 Claim 1 技術導讀、現時權利人或即時法律狀態驗證）。"
+    },
+    {
+      "batchIndex": 14,
+      "supplementalIndex": 60,
+      "candidateId": "US7447076B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "低寄生電阻局部金屬化字元線快閃記憶體架構",
+        "titleEn": "Low parasitic resistance local strapping wordline flash",
+        "grantDate": "2008-11-04",
+        "priorityDate": "2007-11-16",
+        "inventors": "Erh-Kun Lai; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/6e/59/30/6e5930013984d6/US7447076.pdf",
+        "syntheticSha256": "6e5930013984d68a74061af5b4a61405e638e7129ba7c9b8178eb83574812a0e"
+      },
+      "observed": {
+        "publishedId": "US7447076B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Systems for reverse reading in non-volatile memory with compensation for coupling",
+        "applicationNumber": "US:11/537,556",
+        "filingDate": "2006-09-29",
+        "publicationDate": "2008-11-04",
+        "priorityDate": "2006-09-29",
+        "inventors": [
+          "Nima Mokhlesi"
+        ],
+        "visualPage1Assignee": "SanDisk Corporation, Milpitas, CA (US)",
+        "indexedAssigneesOriginal": [
+          "SanDisk Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "SanDisk Technologies LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7447076B2/en",
+        "indexHtmlSha256": "81f7e6c131674e7f6f5b762ef956ea63665246ac02557a26909fad5973807573",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/21/73/13/21ad204f77fc2a/US7447076.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7447076B2.pdf",
+        "pdfByteLength": 3341844,
+        "pdfSha256": "ee2598c0f86c949c179cf0f4bdd0420e43160db5c74cab3c3d2a89fcc79ce9a8",
+        "pdfPageCount": 39,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7447076B2.first-page.txt",
+        "firstPageTextLength": 2774,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7447076B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7447076B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7447076B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7447076B2，39 頁，實算 SHA-256 ee2598c0f86c949c179cf0f4bdd0420e43160db5c74cab3c3d2a89fcc79ce9a8）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「SanDisk Corporation, Milpitas, CA (US)」，發明人為 Nima Mokhlesi，原文題名為 「Systems for reverse reading in non-volatile memory with compensation for coupling」，與原合成候選宣稱之 Macronix International Co., Ltd.／Erh-Kun Lai; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 15,
+      "supplementalIndex": 61,
+      "candidateId": "US7476933B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "雙多晶矽間隔層立體電荷陷阱記憶單元",
+        "titleEn": "Dual-polysilicon spacer 3D charge-trapping memory cell",
+        "grantDate": "2009-01-13",
+        "priorityDate": "2008-01-22",
+        "inventors": "Hang-Ting Lue; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 16,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/87/8a/82/878a82b292ad92/US7476933.pdf",
+        "syntheticSha256": "878a82b292ad92c2d87f9ac13126467afe278169b9696e29d0c00f9aa8fa43e4"
+      },
+      "observed": {
+        "publishedId": "US7476933B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Vertical gated access transistor",
+        "applicationNumber": "US:11/366,212",
+        "filingDate": "2006-03-02",
+        "publicationDate": "2009-01-13",
+        "priorityDate": "2006-03-02",
+        "inventors": [
+          "Werner Juengling"
+        ],
+        "visualPage1Assignee": "Micron Technology, Inc., Boise, ID (US)",
+        "indexedAssigneesOriginal": [
+          "Micron Technology Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Micron Technology Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7476933B2/en",
+        "indexHtmlSha256": "33306b541a1c4a2e14141016ce812ba0d3c85d6325ceebda7b7d7f1ef0785f3e",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/73/81/01/50f86afa240546/US7476933.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7476933B2.pdf",
+        "pdfByteLength": 2555414,
+        "pdfSha256": "d571bf09da3b4a62bcfa554923cb6cd1143227ae09623e59e8b7fc4e078b1d50",
+        "pdfPageCount": 38,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7476933B2.first-page.txt",
+        "firstPageTextLength": 2843,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7476933B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7476933B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7476933B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7476933B2，38 頁，實算 SHA-256 d571bf09da3b4a62bcfa554923cb6cd1143227ae09623e59e8b7fc4e078b1d50）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Micron Technology, Inc., Boise, ID (US)」，發明人為 Werner Juengling，原文題名為 「Vertical gated access transistor」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Erh-Kun Lai 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 16,
+      "supplementalIndex": 62,
+      "candidateId": "US7514321B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "自我對準淺溝槽隔離 (STI) 先進快閃製程方法",
+        "titleEn": "Self-aligned shallow trench isolation (STI) advanced flash process",
+        "grantDate": "2009-04-07",
+        "priorityDate": "2008-04-10",
+        "inventors": "Chih-Yuan Lu; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/1a/a5/81/1aa58141d55246/US7514321.pdf",
+        "syntheticSha256": "1aa58141d55246415cbe0aba3840a8dad2000baa472a148a8db7c269c0189d54"
+      },
+      "observed": {
+        "publishedId": "US7514321B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Method of making three dimensional NAND memory",
+        "applicationNumber": "US:11/691,840",
+        "filingDate": "2007-03-27",
+        "publicationDate": "2009-04-07",
+        "priorityDate": "2007-03-27",
+        "inventors": [
+          "Nima Mokhlesi",
+          "Roy Scheuerlein"
+        ],
+        "visualPage1Assignee": "Sandisk 3D LLC, Milpitas, CA (US)",
+        "indexedAssigneesOriginal": [
+          "SanDisk 3D LLC"
+        ],
+        "indexedAssigneesCurrent": [
+          "SanDisk Technologies LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7514321B2/en",
+        "indexHtmlSha256": "e626586cf771f8cdd95f2681698f7dbf18d828b9c6ec2a41c6216a516b951848",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/18/77/9b/457d1a057587c0/US7514321.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7514321B2.pdf",
+        "pdfByteLength": 3252803,
+        "pdfSha256": "252bd64ed5f7bb5c0ebbb223b3a6b40a2a980bea8dab21c5fc02200f4d50be68",
+        "pdfPageCount": 30,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7514321B2.first-page.txt",
+        "firstPageTextLength": 2643,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7514321B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7514321B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7514321B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7514321B2，30 頁，實算 SHA-256 252bd64ed5f7bb5c0ebbb223b3a6b40a2a980bea8dab21c5fc02200f4d50be68）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Sandisk 3D LLC, Milpitas, CA (US)」，發明人為 Nima Mokhlesi / Roy Scheuerlein，原文題名為 「Method of making three dimensional NAND memory」，與原合成候選宣稱之 Macronix International Co., Ltd.／Chih-Yuan Lu; Erh-Kun Lai 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 17,
+      "supplementalIndex": 63,
+      "candidateId": "US7532515B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具高溫讀取干擾抑制之快閃記憶體字元線驅動電路",
+        "titleEn": "Flash wordline driver suppressing high-temp read disturb",
+        "grantDate": "2009-05-12",
+        "priorityDate": "2008-06-25",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 13,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/89/44/7a/89447aad426848/US7532515.pdf",
+        "syntheticSha256": "89447aad426848a190a01d7865799fbf7c17043aa7cd2776faecb5a3190a84c9"
+      },
+      "observed": {
+        "publishedId": "US7532515B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Voltage reference generator using big flash cell",
+        "applicationNumber": "US:11/803,362",
+        "filingDate": "2007-05-14",
+        "publicationDate": "2009-05-12",
+        "priorityDate": "2007-05-14",
+        "inventors": [
+          "Gerald Barkley"
+        ],
+        "visualPage1Assignee": "Intel Corporation, Santa Clara, CA (US)",
+        "indexedAssigneesOriginal": [
+          "Intel Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "Intel NDTM US LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7532515B2/en",
+        "indexHtmlSha256": "6b97e03254403b67d87b3c95f575e43864a68361e1e605b88bcf6ec7b26185be",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/bf/1b/b5/01dcfe82711289/US7532515.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7532515B2.pdf",
+        "pdfByteLength": 829125,
+        "pdfSha256": "67bfdd93d7fa7f290180ceddede9b3db503a257ad255543e904c9586dafac160",
+        "pdfPageCount": 10,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7532515B2.first-page.txt",
+        "firstPageTextLength": 2644,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7532515B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7532515B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7532515B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7532515B2，10 頁，實算 SHA-256 67bfdd93d7fa7f290180ceddede9b3db503a257ad255543e904c9586dafac160）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Intel Corporation, Santa Clara, CA (US)」，發明人為 Gerald Barkley，原文題名為 「Voltage reference generator using big flash cell」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue 完全不符；原宣稱引用第 13 頁超出實際總頁數 10 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 18,
+      "supplementalIndex": 64,
+      "candidateId": "US7570517B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "非揮發快閃記憶體陣列之漏電自我隔絕偏壓系統",
+        "titleEn": "Flash array biasing system with autonomous leakage isolation",
+        "grantDate": "2009-08-04",
+        "priorityDate": "2008-09-18",
+        "inventors": "Hang-Ting Lue; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/1e/1c/e1/1e1ce1fb8b4c28/US7570517.pdf",
+        "syntheticSha256": "1e1ce1fb8b4c282fabe7b16cfb759278a6b557a402da7a6a599ec4182a20171f"
+      },
+      "observed": {
+        "publishedId": "US7570517B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Flash memory device adapted to prevent read failures due to dummy strings",
+        "applicationNumber": "US:11/785,709",
+        "filingDate": "2007-04-19",
+        "publicationDate": "2009-08-04",
+        "priorityDate": "2006-05-19",
+        "inventors": [
+          "Pan-Suk Kwak",
+          "Hong-Soo Kim"
+        ],
+        "visualPage1Assignee": "Samsung Electronics Co., Ltd., Suwon-si, Gyeonggi-do (KR)",
+        "indexedAssigneesOriginal": [
+          "Samsung Electronics Co Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Samsung Electronics Co Ltd"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7570517B2/en",
+        "indexHtmlSha256": "6d15a177f4d8b6b0b6def2266cc1fb0864bb0ae0c64c8c949ad68e2ed3d3f881",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/5b/f8/3d/0b2c7886739920/US7570517.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7570517B2.pdf",
+        "pdfByteLength": 894439,
+        "pdfSha256": "1916cd50d736ef8c1fbe634fa550ff886cc148f6fdd36a4ad52886220f88d237",
+        "pdfPageCount": 15,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7570517B2.first-page.txt",
+        "firstPageTextLength": 1961,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7570517B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7570517B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7570517B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7570517B2，15 頁，實算 SHA-256 1916cd50d736ef8c1fbe634fa550ff886cc148f6fdd36a4ad52886220f88d237）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Samsung Electronics Co., Ltd., Suwon-si, Gyeonggi-do (KR)」，發明人為 Pan-Suk Kwak / Hong-Soo Kim，原文題名為 「Flash memory device adapted to prevent read failures due to dummy strings」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Erh-Kun Lai 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 19,
+      "supplementalIndex": 65,
+      "candidateId": "US7586786B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具雙向電荷捕捉能帶工程單元之多階操作方法",
+        "titleEn": "Multi-level operation of bidirectional trapping BE-SONOS cell",
+        "grantDate": "2009-09-08",
+        "priorityDate": "2008-11-20",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 16,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/42/c3/f0/42c3f039eeca6f/US7586786.pdf",
+        "syntheticSha256": "42c3f039eeca6fb980f2b3d47dd5b6553e233c094f9a0d23a04faee2457b00aa"
+      },
+      "observed": {
+        "publishedId": "US7586786B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Nonvolatile semiconductor memory",
+        "applicationNumber": "US:12/106,953",
+        "filingDate": "2008-04-21",
+        "publicationDate": "2009-09-08",
+        "priorityDate": "2004-06-14",
+        "inventors": [
+          "Yasuhiko Matsunaga",
+          "Fumitaka Arai",
+          "Makoto Sakuma",
+          "Tadashi Iguchi",
+          "Hisashi Watanobe",
+          "Hiroaki Tsunoda"
+        ],
+        "visualPage1Assignee": "Kabushiki Kaisha Toshiba, Tokyo (JP)",
+        "indexedAssigneesOriginal": [
+          "Toshiba Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "Katana Silicon Technologies LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7586786B2/en",
+        "indexHtmlSha256": "736ab45eda945038ab2c1d8718b603a0cf042784d1466cac27e1930d44c11f1f",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/88/4e/2c/bbd961c3e33f3c/US7586786.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7586786B2.pdf",
+        "pdfByteLength": 4274205,
+        "pdfSha256": "80a9c18874949d1e63cc823aed7075f42baab2ae2d2bbf3204b25ea27ad8e0fe",
+        "pdfPageCount": 58,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7586786B2.first-page.txt",
+        "firstPageTextLength": 2860,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7586786B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7586786B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7586786B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7586786B2，58 頁，實算 SHA-256 80a9c18874949d1e63cc823aed7075f42baab2ae2d2bbf3204b25ea27ad8e0fe）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Kabushiki Kaisha Toshiba, Tokyo (JP)」，發明人為 Yasuhiko Matsunaga / Fumitaka Arai / Makoto Sakuma / Tadashi Iguchi / Hisashi Watanobe / Hiroaki Tsunoda，原文題名為 「Nonvolatile semiconductor memory」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 20,
+      "supplementalIndex": 66,
+      "candidateId": "US7616490B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具字元線電阻補償之差動高速快閃感測放大器",
+        "titleEn": "Differential fast flash sense amp with wordline IR compensation",
+        "grantDate": "2009-11-10",
+        "priorityDate": "2009-01-15",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 13,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/0a/dc/42/0adc42305c26fa/US7616490.pdf",
+        "syntheticSha256": "0adc42305c26fa12cc272677e5a1f15e3052050250b7eddbd436566ad326da3a"
+      },
+      "observed": {
+        "publishedId": "US7616490B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Programming non-volatile memory with dual voltage select gate structure",
+        "applicationNumber": "US:11/550,383",
+        "filingDate": "2006-10-17",
+        "publicationDate": "2009-11-10",
+        "priorityDate": "2006-10-17",
+        "inventors": [
+          "Nima Mokhlesi",
+          "Masaaki Higashitani"
+        ],
+        "visualPage1Assignee": "SanDisk Corporation, Milpitas, CA (US)",
+        "indexedAssigneesOriginal": [
+          "SanDisk Corp"
+        ],
+        "indexedAssigneesCurrent": [
+          "SanDisk Technologies LLC"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7616490B2/en",
+        "indexHtmlSha256": "25176619481fb6982c0488ec2ebd8e759b935a8512dc4ff371482913dee14358",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/83/3f/2d/de775e0bced5e3/US7616490.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7616490B2.pdf",
+        "pdfByteLength": 3743438,
+        "pdfSha256": "ffb99e384e6bcd91e7eac9ae766f29b202ecbfe7e6fdbe233bde3a29d1a03232",
+        "pdfPageCount": 46,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7616490B2.first-page.txt",
+        "firstPageTextLength": 3033,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7616490B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7616490B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7616490B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7616490B2，46 頁，實算 SHA-256 ffb99e384e6bcd91e7eac9ae766f29b202ecbfe7e6fdbe233bde3a29d1a03232）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「SanDisk Corporation, Milpitas, CA (US)」，發明人為 Nima Mokhlesi / Masaaki Higashitani，原文題名為 「Programming non-volatile memory with dual voltage select gate structure」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 21,
+      "supplementalIndex": 67,
+      "candidateId": "US7656716B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "高溫車規 Grade 0 嵌入式快閃記憶體系統架構",
+        "titleEn": "Automotive Grade 0 embedded flash system architecture",
+        "grantDate": "2010-02-02",
+        "priorityDate": "2009-03-30",
+        "inventors": "Hang-Ting Lue; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 17,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/af/f1/41/aff14194ec769a/US7656716.pdf",
+        "syntheticSha256": "aff14194ec769a6ab6b27f4a647395150cbfc728e555acb76da82bfd25eb82d6"
+      },
+      "observed": {
+        "publishedId": "US7656716B1",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": true,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Regular expression search engine",
+        "applicationNumber": "US:12/341,284",
+        "filingDate": "2008-12-22",
+        "publicationDate": "2010-02-02",
+        "priorityDate": "2007-10-25",
+        "inventors": [
+          "Varadarajan Srinivasan",
+          "Maheshwaran Srinivasan",
+          "Sachin Joshi",
+          "Sandeep Khanna",
+          "De Cai Li"
+        ],
+        "visualPage1Assignee": "NetLogic Microsystems, Inc, Mountain View, CA (US)",
+        "indexedAssigneesOriginal": [
+          "Netlogic Microsystems Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Avago Technologies International Sales Pte Ltd"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7656716B1/en",
+        "indexHtmlSha256": "3ac33432b3394b180c2f0c63a525302d1a00f066e50e6826a490002735ee8e7e",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/66/2f/5d/7bddf48cf7b42f/US7656716.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7656716B1.pdf",
+        "pdfByteLength": 5606741,
+        "pdfSha256": "d55dbad72ce64d2491b414b43e7410f6672abd23223475a4533ae926f3c16cc5",
+        "pdfPageCount": 64,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7656716B1.first-page.txt",
+        "firstPageTextLength": 2730,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7656716B1.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7656716B2/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7656716B2/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7656716B1/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7656716B1/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7656716B1，64 頁，實算 SHA-256 d55dbad72ce64d2491b414b43e7410f6672abd23223475a4533ae926f3c16cc5）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「NetLogic Microsystems, Inc, Mountain View, CA (US)」，發明人為 Varadarajan Srinivasan / Maheshwaran Srinivasan / Sachin Joshi / Sandeep Khanna / De Cai Li，原文題名為 「Regular expression search engine」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Erh-Kun Lai 完全不符；原標示 kind 碼 US7656716B2 為 HTTP 404，真實公報為 US7656716B1。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 22,
+      "supplementalIndex": 68,
+      "candidateId": "US7692965B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "非揮發快閃記憶體之自適應區塊擦除平衡演算法",
+        "titleEn": "NVM adaptive block erase wear-leveling algorithm",
+        "grantDate": "2010-04-06",
+        "priorityDate": "2009-06-18",
+        "inventors": "Chih-Yuan Lu; Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/ad/03/b0/ad03b0e7291605/US7692965.pdf",
+        "syntheticSha256": "ad03b0e7291605c7984d2c79029b81134ceee1ca8e9998c00dfa9036dc543f7f"
+      },
+      "observed": null,
+      "evidence": {
+        "evidenceLevel": "multi-endpoint-http-404-unresolved",
+        "resolvedGoogleUrl": null,
+        "indexHtmlSha256": null,
+        "pdfSourceUrl": null,
+        "localPdfPath": null,
+        "pdfByteLength": null,
+        "pdfSha256": null,
+        "pdfPageCount": null,
+        "firstPageTextPath": null,
+        "firstPageTextLength": null,
+        "firstPagePngPath": null,
+        "firstPagePngVisuallyInspected": false,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7692965B2/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7692965B2/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7692965B1/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7692965B1/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7692965A/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7692965A/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7692965A1/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7692965A1/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7692965/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7692965/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7692965",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7692965",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07692965",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07692965",
+            "error": "HTTPError 404: Not Found"
+          }
+        ]
+      },
+      "rationaleZh": "對 Google Patents 五組變體網址（B2、B1、A、A1、純號碼）與 USPTO image-ppubs 直接 PDF 端點（7692965、07692965）共 7 個公開端點檢索皆回傳 HTTP 404 Not Found；於未取得 USPTO 官方撤回或未授權勘誤原件前，不單憑 HTTP 404 推論為 official-no-grant，維持 retrieval-unresolved 並隔離。"
+    },
+    {
+      "batchIndex": 23,
+      "supplementalIndex": 69,
+      "candidateId": "US7706187B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具自我放電抑制之低功耗多晶片堆疊快閃快取",
+        "titleEn": "Low power stacked flash cache with self-discharge suppression",
+        "grantDate": "2010-04-27",
+        "priorityDate": "2009-08-25",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/72/33/da/7233dadd9dd833/US7706187.pdf",
+        "syntheticSha256": "7233dadd9dd8336cbd585b63fd90de8eed6f1b8f8e9dc14ab6fa3b5dc179de5c"
+      },
+      "observed": null,
+      "evidence": {
+        "evidenceLevel": "multi-endpoint-http-404-unresolved",
+        "resolvedGoogleUrl": null,
+        "indexHtmlSha256": null,
+        "pdfSourceUrl": null,
+        "localPdfPath": null,
+        "pdfByteLength": null,
+        "pdfSha256": null,
+        "pdfPageCount": null,
+        "firstPageTextPath": null,
+        "firstPageTextLength": null,
+        "firstPagePngPath": null,
+        "firstPagePngVisuallyInspected": false,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7706187B2/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7706187B2/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7706187B1/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7706187B1/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7706187A/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7706187A/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7706187A1/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7706187A1/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7706187/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7706187/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7706187",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7706187",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07706187",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07706187",
+            "error": "HTTPError 404: Not Found"
+          }
+        ]
+      },
+      "rationaleZh": "對 Google Patents 五組變體網址（B2、B1、A、A1、純號碼）與 USPTO image-ppubs 直接 PDF 端點（7706187、07706187）共 7 個公開端點檢索皆回傳 HTTP 404 Not Found；於未取得 USPTO 官方撤回或未授權勘誤原件前，不單憑 HTTP 404 推論為 official-no-grant，維持 retrieval-unresolved 並隔離。"
+    },
+    {
+      "batchIndex": 24,
+      "supplementalIndex": 70,
+      "candidateId": "US7710777B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "多層介電電荷陷阱記憶體之電洞直接穿隧偏壓系統",
+        "titleEn": "Direct hole tunneling biasing system for multilayer charge trap",
+        "grantDate": "2010-05-04",
+        "priorityDate": "2009-10-30",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 13,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/5a/9b/95/5a9b95e2f2dfde/US7710777.pdf",
+        "syntheticSha256": "5a9b95e2f2dfdeacdf7f300fb2e1ee0b585ebb19cb10e26bb7bb1c873d19c36e"
+      },
+      "observed": {
+        "publishedId": "US7710777B1",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": true,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Semi-volatile NAND flash memory",
+        "applicationNumber": "US:11/957,269",
+        "filingDate": "2007-12-14",
+        "publicationDate": "2010-05-04",
+        "priorityDate": "2006-12-20",
+        "inventors": [
+          "Mark D. Montierth",
+          "Randall D. Briggs",
+          "Douglas G. Keithley"
+        ],
+        "visualPage1Assignee": "Marvell International Ltd., Hamilton (BM)",
+        "indexedAssigneesOriginal": [
+          "Marvell International Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Cavium International",
+          "Marvell Asia Pte Ltd"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7710777B1/en",
+        "indexHtmlSha256": "3b8cef0d10d1a8daf9b8a138f9b2e25713db2fa46b46a7abe720d1be475ce22c",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/3a/68/de/42655702a58c5d/US7710777.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7710777B1.pdf",
+        "pdfByteLength": 980920,
+        "pdfSha256": "84a7cb6f6806c79fae91088334ba0de81865feca303e273f17f0b571337a0d88",
+        "pdfPageCount": 10,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7710777B1.first-page.txt",
+        "firstPageTextLength": 2403,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7710777B1.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7710777B2/en",
+            "ok": false,
+            "status": 404,
+            "finalUrl": "https://patents.google.com/patent/US7710777B2/en",
+            "error": "HTTPError 404: Not Found"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7710777B1/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7710777B1/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7710777B1，10 頁，實算 SHA-256 84a7cb6f6806c79fae91088334ba0de81865feca303e273f17f0b571337a0d88）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Marvell International Ltd., Hamilton (BM)」，發明人為 Mark D. Montierth / Randall D. Briggs / Douglas G. Keithley，原文題名為 「Semi-volatile NAND flash memory」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符；原標示 kind 碼 US7710777B2 為 HTTP 404，真實公報為 US7710777B1；原宣稱引用第 13 頁超出實際總頁數 10 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 25,
+      "supplementalIndex": 71,
+      "candidateId": "US7751240B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具溫度反饋之自我補償電荷泵浦高壓調節器",
+        "titleEn": "Self-compensating charge pump regulator with temperature feedback",
+        "grantDate": "2010-07-06",
+        "priorityDate": "2009-12-14",
+        "inventors": "Hang-Ting Lue; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 16,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/10/d5/68/10d5685fd0d703/US7751240.pdf",
+        "syntheticSha256": "10d5685fd0d70373e006d4741343e084b1aa6bcc1bc71d727064133d37b34605"
+      },
+      "observed": {
+        "publishedId": "US7751240B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Memory device with negative thresholds",
+        "applicationNumber": "US:12/019,011",
+        "filingDate": "2008-01-24",
+        "publicationDate": "2010-07-06",
+        "priorityDate": "2007-01-24",
+        "inventors": [
+          "Ofir Shalvi"
+        ],
+        "visualPage1Assignee": "Anobit Technologies Ltd., Herzeliya Pituach (IL)",
+        "indexedAssigneesOriginal": [
+          "Anobit Technologies Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Apple Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7751240B2/en",
+        "indexHtmlSha256": "592ba8e15e7994278aef5d7e4881b5c587fbd73884f5018678f299bee479ba5b",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/28/95/45/4c951b47245e6d/US7751240.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7751240B2.pdf",
+        "pdfByteLength": 1811857,
+        "pdfSha256": "c8c0d029e8f0bbb1b9cbbf9ec6989ab17edc36cc7ec0bd8d37f59631da07ef1b",
+        "pdfPageCount": 16,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7751240B2.first-page.txt",
+        "firstPageTextLength": 2613,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7751240B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7751240B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7751240B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7751240B2，16 頁，實算 SHA-256 c8c0d029e8f0bbb1b9cbbf9ec6989ab17edc36cc7ec0bd8d37f59631da07ef1b）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Anobit Technologies Ltd., Herzeliya Pituach (IL)」，發明人為 Ofir Shalvi，原文題名為 「Memory device with negative thresholds」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Erh-Kun Lai 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 26,
+      "supplementalIndex": 72,
+      "candidateId": "US7773418B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "具奈米級金屬矽化物屏蔽之快閃記憶體接地網絡",
+        "titleEn": "Flash memory ground network with nanoscale silicide shielding",
+        "grantDate": "2010-08-10",
+        "priorityDate": "2010-02-18",
+        "inventors": "Chih-Yuan Lu; Erh-Kun Lai",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 14,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/92/09/07/920907547abf54/US7773418.pdf",
+        "syntheticSha256": "920907547abf54132663b9cf46f9a4036373a69a44c388323b7ba1f352bac318"
+      },
+      "observed": {
+        "publishedId": "US7773418B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Non-volatile memory with both single and multiple level cells",
+        "applicationNumber": "US:12/329,932",
+        "filingDate": "2008-12-08",
+        "publicationDate": "2010-08-10",
+        "priorityDate": "2006-08-21",
+        "inventors": [
+          "Seiichi Aritome"
+        ],
+        "visualPage1Assignee": "Micron, Inc., Boise, ID (US)",
+        "indexedAssigneesOriginal": [
+          "MICRON Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "MICRON Inc",
+          "Micron Technology Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7773418B2/en",
+        "indexHtmlSha256": "f5057560da4594a277c7630f3d2c2a34d02c1a99477904fe1af2e8545d452faf",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/8f/88/3a/87288d6c05e974/US7773418.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7773418B2.pdf",
+        "pdfByteLength": 1796975,
+        "pdfSha256": "0bd5f2cd9678be1c18f1026bad8f5c6856b9fa3637829e91bd632ae76cb35b71",
+        "pdfPageCount": 18,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7773418B2.first-page.txt",
+        "firstPageTextLength": 2803,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7773418B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7773418B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7773418B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7773418B2，18 頁，實算 SHA-256 0bd5f2cd9678be1c18f1026bad8f5c6856b9fa3637829e91bd632ae76cb35b71）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Micron, Inc., Boise, ID (US)」，發明人為 Seiichi Aritome，原文題名為 「Non-volatile memory with both single and multiple level cells」，與原合成候選宣稱之 Macronix International Co., Ltd.／Chih-Yuan Lu; Erh-Kun Lai 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 27,
+      "supplementalIndex": 73,
+      "candidateId": "US7800951B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "可抑制通道漏電之高壓電平位移閂鎖電路",
+        "titleEn": "High voltage level shifter latch suppressing channel leakage",
+        "grantDate": "2010-09-21",
+        "priorityDate": "2010-04-20",
+        "inventors": "Hang-Ting Lue",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 12,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/be/56/9e/be569ebdb905a7/US7800951.pdf",
+        "syntheticSha256": "be569ebdb905a797942f22275d5b7453dc279f2f788224397152641d5bd77700"
+      },
+      "observed": {
+        "publishedId": "US7800951B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": false,
+        "originalTitle": "Threshold voltage digitizer for array of programmable threshold transistors",
+        "applicationNumber": "US:12/193,380",
+        "filingDate": "2008-08-18",
+        "publicationDate": "2010-09-21",
+        "priorityDate": "2007-08-20",
+        "inventors": [
+          "Pantas Sutardja"
+        ],
+        "visualPage1Assignee": "Marvell World Trade Ltd., St. Michael (BB)",
+        "indexedAssigneesOriginal": [
+          "Marvell World Trade Ltd"
+        ],
+        "indexedAssigneesCurrent": [
+          "Marvell International Ltd",
+          "Cavium International",
+          "Marvell Asia Pte Ltd",
+          "Marvell Semiconductor Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7800951B2/en",
+        "indexHtmlSha256": "41e84302e4b6223fdcbf6cea178a1df9eb67b8b9a26bc9d21f54b983c7df6b73",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/19/21/d3/e4268c0b51eff8/US7800951.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7800951B2.pdf",
+        "pdfByteLength": 2670572,
+        "pdfSha256": "6e90c62d2f6393e3a11f497d971a7513908a32366497ec388a07aaae4f764875",
+        "pdfPageCount": 34,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7800951B2.first-page.txt",
+        "firstPageTextLength": 2635,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7800951B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7800951B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7800951B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7800951B2，34 頁，實算 SHA-256 6e90c62d2f6393e3a11f497d971a7513908a32366497ec388a07aaae4f764875）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Marvell World Trade Ltd., St. Michael (BB)」，發明人為 Pantas Sutardja，原文題名為 「Threshold voltage digitizer for array of programmable threshold transistors」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue 完全不符。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    },
+    {
+      "batchIndex": 28,
+      "supplementalIndex": 74,
+      "candidateId": "US7830718B2",
+      "stage": "stage18",
+      "scriptSource": "scripts/stage18-expansion.mjs",
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "replacesCandidateId": null,
+      "inDiscoveryCatalog": false,
+      "discoveryCatalogObservation": null,
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "claimed": {
+        "titleZh": "非揮發記憶體之可編程多重讀取參考電壓系統",
+        "titleEn": "Programmable multi-reference voltage system for NVM",
+        "grantDate": "2010-11-09",
+        "priorityDate": "2010-06-15",
+        "inventors": "Hang-Ting Lue; Chih-Yuan Lu",
+        "assignee": "Macronix International Co., Ltd.",
+        "claimedPage": 15,
+        "syntheticUrl": "https://patentimages.storage.googleapis.com/3a/d3/5e/3ad35ec62e8641/US7830718.pdf",
+        "syntheticSha256": "3ad35ec62e86418980556ffa6c0b1bf1764170d703ed9916ade901a35cedfb95"
+      },
+      "observed": {
+        "publishedId": "US7830718B2",
+        "isImageOnlyPdf": false,
+        "kindCodeMismatchFromClaimed": false,
+        "grantDateMismatchFromClaimed": false,
+        "claimedPageOutOfRange": true,
+        "originalTitle": "Mitigation of data corruption from back pattern and program disturb in a non-volatile memory device",
+        "applicationNumber": "US:11/943,729",
+        "filingDate": "2007-11-21",
+        "publicationDate": "2010-11-09",
+        "priorityDate": "2007-11-21",
+        "inventors": [
+          "Vishal Sarin",
+          "Jung-Sheng Hoei",
+          "Frankie F. Roohparvar"
+        ],
+        "visualPage1Assignee": "Micron Technology, Inc., Boise, ID (US)",
+        "indexedAssigneesOriginal": [
+          "Micron Technology Inc"
+        ],
+        "indexedAssigneesCurrent": [
+          "Micron Technology Inc"
+        ]
+      },
+      "evidence": {
+        "evidenceLevel": "pdf-front-page-visual-and-text",
+        "resolvedGoogleUrl": "https://patents.google.com/patent/US7830718B2/en",
+        "indexHtmlSha256": "b68fb52709eac22386e3e3b36fa6a7dbc2f5c91a9e1e272dc2b4e08b63d02b43",
+        "pdfSourceUrl": "https://patentimages.storage.googleapis.com/74/6d/68/f8947271b3ec7e/US7830718.pdf",
+        "localPdfPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7830718B2.pdf",
+        "pdfByteLength": 889317,
+        "pdfSha256": "d3f4d1a6f76eb19026c2381819d015ec151faf7d10246e068c43aa7b4c6aa50f",
+        "pdfPageCount": 12,
+        "firstPageTextPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7830718B2.first-page.txt",
+        "firstPageTextLength": 2512,
+        "firstPagePngPath": "C:/Users/Sam/AI-Workspace/worktrees/nvm-hub/patent-source-integrity/.tmp/publication-evidence-sup128-batch04/US7830718B2.first-page.png",
+        "firstPagePngVisuallyInspected": true,
+        "attemptedUrls": [
+          {
+            "url": "https://patents.google.com/patent/US7830718B2/en",
+            "ok": true,
+            "status": 200,
+            "finalUrl": "https://patents.google.com/patent/US7830718B2/en",
+            "error": null
+          }
+        ]
+      },
+      "rationaleZh": "已下載真實 USPTO 授權公報 PDF（US7830718B2，12 頁，實算 SHA-256 d3f4d1a6f76eb19026c2381819d015ec151faf7d10246e068c43aa7b4c6aa50f）並完成第 1 頁 150 DPI 影像視讀核對：首頁列載受讓人／發明人為 「Micron Technology, Inc., Boise, ID (US)」，發明人為 Vishal Sarin / Jung-Sheng Hoei / Frankie F. Roohparvar，原文題名為 「Mitigation of data corruption from back pattern and program disturb in a non-volatile memory device」，與原合成候選宣稱之 Macronix International Co., Ltd.／Hang-Ting Lue; Chih-Yuan Lu 完全不符；原宣稱引用第 15 頁超出實際總頁數 12 頁。判定為錯配／無法歸屬 Macronix （audited-mismatch/not-attributable），維持隔離不納入正式庫。"
+    }
+  ]
+}

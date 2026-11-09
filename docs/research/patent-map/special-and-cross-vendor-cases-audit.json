@@ -1,0 +1,722 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "special-and-cross-vendor-cases-audit",
+  "generatedAt": "2026-11-07T06:06:16.177Z",
+  "batchId": "special-and-cross-vendor-batch",
+  "scope": {
+    "retrievalUnresolvedCasesCount": 5,
+    "attributionPendingAndSpecialCasesCount": 6,
+    "crossVendorVerifiedLeadsCount": 4
+  },
+  "catalogApplicationStatus": "not-yet-applied",
+  "catalogApplicationNote": "Proposed immutable pre-application audit snapshot for special cases, retrieval-unresolved cases, and 4 genuine cross-vendor verified leads. Both candidate ledgers (396 original and 128 supplemental) remain 100% frozen. If applied, the 4 verified leads are projected to be admitted under separate category source-discovery-cross-vendor into formal vendor catalogs (514 -> 518 formal patents; 37 -> 41 verified publications; claimFocus = null, legalStatus = \"unverified\").",
+  "sourceInputs": [
+    {
+      "relativePath": "data/nvm-vendor-patent-maps.json",
+      "bytes": 3979747,
+      "sha256": "52f9a7b4d0a96f4d583e655c0390921adf4ae7bae65be430aad5c4f3848fe48c"
+    },
+    {
+      "relativePath": "docs/research/patent-map/verified-publications.json",
+      "bytes": 92386,
+      "sha256": "b144eee8dee905c05a1288f0967729ea3e116a26e8267ab3a550977838a38100"
+    },
+    {
+      "relativePath": "docs/research/patent-map/candidate-adjudication-public.json",
+      "bytes": 76843,
+      "sha256": "d8f32cdc3305bd0c4af04434aa06f69d0379f15c5ebb6b50abb0cc7f8feb2e92"
+    },
+    {
+      "relativePath": "docs/research/patent-map/supplemental-tier2-128-candidate-ledger.json",
+      "bytes": 1083803,
+      "sha256": "171b9c8d2dedca040b4151c96c27d1c90aed7f962b96a9200e7f81d71daa9d71"
+    },
+    {
+      "relativePath": "docs/research/patent-map/supplemental-tier2-128-adjudication.json",
+      "bytes": 107594,
+      "sha256": "c9bc7cfd7ebb46929e2db299340fdc2dc72df81016714f4350a589fa0f7729ba"
+    },
+    {
+      "relativePath": "docs/research/patent-map/stage16-unresolved-followup-audit.json",
+      "bytes": 125696,
+      "sha256": "8d9756f4d1d4ad01848fc3d6b175b07a255120c175d846cbeef014ec052d2d1a"
+    },
+    {
+      "relativePath": "docs/research/patent-map/stage17-unresolved-followup-audit.json",
+      "bytes": 53351,
+      "sha256": "522c9cde6b21d327cc839d359c8b8f6b10bd9cf0b485b36b8945743822ead128"
+    },
+    {
+      "relativePath": "docs/research/patent-map/sup128-batch01-sst-spinmem-audit.json",
+      "bytes": 114601,
+      "sha256": "b6a6ecdb7ec3e2028a261d1b3e8bdeba0731aa7085026f193b94cbfabec798b2"
+    },
+    {
+      "relativePath": "docs/research/patent-map/sup128-batch02-adesto-part1-audit.json",
+      "bytes": 99149,
+      "sha256": "1ae73a5f7d93fefce1a9e1811388c54e510e0d6128bff26fc5402a9d5d3cf5e7"
+    },
+    {
+      "relativePath": "docs/research/patent-map/sup128-batch03-adesto-part2-audit.json",
+      "bytes": 93540,
+      "sha256": "f2f8426934d8d9767555f354c8921aac467edf7c4a7f7bcc2890b6d00b143d6e"
+    },
+    {
+      "relativePath": "docs/research/patent-map/sup128-batch04-macronix-part1-audit.json",
+      "bytes": 120205,
+      "sha256": "be684702ebea64cbfd66eb5a253ecb7fc31800e3d0b592923da075c1305bf428"
+    },
+    {
+      "relativePath": "docs/research/patent-map/sup128-batch05-macronix-part2-audit.json",
+      "bytes": 115412,
+      "sha256": "e6750a454ede700a422b98875c9ae578ee20b70c3cdad7a7da61be707942b1af"
+    },
+    {
+      "relativePath": "docs/research/patent-map/final-public-research-report.md",
+      "bytes": 37663,
+      "sha256": "8cb9581c12eaa2c09cd02de613e7cdfd15c969417543b0769b0e58fa35fe8689"
+    },
+    {
+      "relativePath": "scratch/inspected_special_crossvendor_data.json",
+      "bytes": 23965,
+      "sha256": "a6f96193eb9c384bc6e50ad2d3328bb81fb09ed54cd211363b95c3dc6084ee76",
+      "note": "Prior pypdf inspection provenance artifact recorded in conversation step 1249"
+    }
+  ],
+  "catalogStateAndProjections": {
+    "currentCatalogState": {
+      "formalCatalogPatentsTotal": 514,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "currentRoundSourceVerifiedPatentsCount": 37,
+      "sourceVerifiedBreakdown": {
+        "promotedFrom396Candidates": 24,
+        "promotedFrom128Candidates": 3,
+        "independentSourceDiscoveriesPrior": 10
+      },
+      "preservedOriginalCandidatesCount": 396,
+      "preservedSupplementalCandidatesCount": 128,
+      "completedIdentityReviews": {
+        "original396": 394,
+        "supplemental128": 125
+      },
+      "retrievalUnresolvedTotal": 5,
+      "attributionPendingTotal": 3
+    },
+    "projectedCatalogStateIfApplied": {
+      "isProjectionOnly": true,
+      "formalCatalogPatentsTotal": 518,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "projectedSourceVerifiedPatentsCount": 41,
+      "sourceVerifiedBreakdown": {
+        "promotedFrom396Candidates": 24,
+        "promotedFrom128Candidates": 3,
+        "independentSourceDiscoveriesPrior": 10,
+        "independentSourceDiscoveriesCrossVendor": 4
+      },
+      "preservedOriginalCandidatesCount": 396,
+      "preservedSupplementalCandidatesCount": 128,
+      "retrievalUnresolvedTotal": 5,
+      "attributionPendingTotal": 3
+    }
+  },
+  "retrievalUnresolvedCases": [
+    {
+      "candidateId": "US7936605B2",
+      "cohort": "original-396",
+      "supplementalIndex": null,
+      "vendorId": "ememory",
+      "familyId": "neoee-family",
+      "originalAdjudicationOutcome": "retrieval-unresolved",
+      "outcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "priorAttemptedUrlsCount": 3,
+      "priorAttemptedUrls": [
+        {
+          "url": "https://patents.google.com/patent/US7936605B2/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US7936605B2/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:18:46.880499+00:00"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7936605B1/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US7936605B1/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:18:47.107096+00:00"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7936605/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US7936605/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:18:47.354065+00:00"
+        }
+      ],
+      "newExternalRequestsMadeThisBatch": 0,
+      "sourceAuditRef": "docs/research/patent-map/stage16-unresolved-followup-audit.json#US7936605B2",
+      "officialNoGrantProofAvailable": false,
+      "statusQualification": "Prior retrieval attempts (3 endpoints) returned HTTP 404 Not Found. Zero new external requests made this batch. Multi-endpoint HTTP 404 alone does not constitute official USPTO proof of non-grant. Retained strictly as retrieval-unresolved in quarantined status."
+    },
+    {
+      "candidateId": "US11232837B2",
+      "cohort": "original-396",
+      "supplementalIndex": null,
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "originalAdjudicationOutcome": "retrieval-unresolved",
+      "outcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "priorAttemptedUrlsCount": 3,
+      "priorAttemptedUrls": [
+        {
+          "url": "https://patents.google.com/patent/US11232837B2/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US11232837B2/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:19:26.871214+00:00"
+        },
+        {
+          "url": "https://patents.google.com/patent/US11232837B1/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US11232837B1/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:19:27.064750+00:00"
+        },
+        {
+          "url": "https://patents.google.com/patent/US11232837/en",
+          "status": 404,
+          "ok": false,
+          "finalUrl": "https://patents.google.com/patent/US11232837/en",
+          "error": "HTTPError 404: Not Found",
+          "queriedAt": "2026-11-06T11:19:27.288765+00:00"
+        }
+      ],
+      "newExternalRequestsMadeThisBatch": 0,
+      "sourceAuditRef": "docs/research/patent-map/stage16-unresolved-followup-audit.json#US11232837B2",
+      "officialNoGrantProofAvailable": false,
+      "statusQualification": "Prior retrieval attempts (3 endpoints) returned HTTP 404 Not Found. Zero new external requests made this batch. Multi-endpoint HTTP 404 alone does not constitute official USPTO proof of non-grant. Retained strictly as retrieval-unresolved in quarantined status."
+    },
+    {
+      "candidateId": "US9666795B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 115,
+      "vendorId": "spinmem",
+      "familyId": "spinmem-mram-family",
+      "originalAdjudicationOutcome": "retrieval-unresolved",
+      "outcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "priorAttemptedUrlsCount": 7,
+      "priorAttemptedUrls": [
+        {
+          "url": "https://patents.google.com/patent/US9666795B2/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US9666795B2/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US9666795B1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US9666795B1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US9666795A/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US9666795A/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US9666795A1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US9666795A1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US9666795/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US9666795/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9666795",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9666795",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/09666795",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/09666795",
+          "error": "HTTPError 404: Not Found"
+        }
+      ],
+      "newExternalRequestsMadeThisBatch": 0,
+      "sourceAuditRef": "docs/research/patent-map/sup128-batch01-sst-spinmem-audit.json#US9666795B2",
+      "officialNoGrantProofAvailable": false,
+      "statusQualification": "Prior retrieval attempts (7 endpoints) returned HTTP 404 Not Found. Zero new external requests made this batch. Multi-endpoint HTTP 404 alone does not constitute official USPTO proof of non-grant. Retained strictly as retrieval-unresolved in quarantined status."
+    },
+    {
+      "candidateId": "US7692965B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 68,
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "originalAdjudicationOutcome": "retrieval-unresolved",
+      "outcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "priorAttemptedUrlsCount": 7,
+      "priorAttemptedUrls": [
+        {
+          "url": "https://patents.google.com/patent/US7692965B2/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7692965B2/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7692965B1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7692965B1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7692965A/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7692965A/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7692965A1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7692965A1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7692965/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7692965/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7692965",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7692965",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07692965",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07692965",
+          "error": "HTTPError 404: Not Found"
+        }
+      ],
+      "newExternalRequestsMadeThisBatch": 0,
+      "sourceAuditRef": "docs/research/patent-map/sup128-batch04-macronix-part1-audit.json#US7692965B2",
+      "officialNoGrantProofAvailable": false,
+      "statusQualification": "Prior retrieval attempts (7 endpoints) returned HTTP 404 Not Found. Zero new external requests made this batch. Multi-endpoint HTTP 404 alone does not constitute official USPTO proof of non-grant. Retained strictly as retrieval-unresolved in quarantined status."
+    },
+    {
+      "candidateId": "US7706187B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 69,
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "originalAdjudicationOutcome": "retrieval-unresolved",
+      "outcome": "retrieval-unresolved",
+      "remainsQuarantined": true,
+      "priorAttemptedUrlsCount": 7,
+      "priorAttemptedUrls": [
+        {
+          "url": "https://patents.google.com/patent/US7706187B2/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7706187B2/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7706187B1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7706187B1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7706187A/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7706187A/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7706187A1/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7706187A1/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://patents.google.com/patent/US7706187/en",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://patents.google.com/patent/US7706187/en",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7706187",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7706187",
+          "error": "HTTPError 404: Not Found"
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07706187",
+          "ok": false,
+          "status": 404,
+          "finalUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/07706187",
+          "error": "HTTPError 404: Not Found"
+        }
+      ],
+      "newExternalRequestsMadeThisBatch": 0,
+      "sourceAuditRef": "docs/research/patent-map/sup128-batch04-macronix-part1-audit.json#US7706187B2",
+      "officialNoGrantProofAvailable": false,
+      "statusQualification": "Prior retrieval attempts (7 endpoints) returned HTTP 404 Not Found. Zero new external requests made this batch. Multi-endpoint HTTP 404 alone does not constitute official USPTO proof of non-grant. Retained strictly as retrieval-unresolved in quarantined status."
+    }
+  ],
+  "specialAndAttributionCases": [
+    {
+      "candidateId": "US6747310B2",
+      "cohort": "original-396",
+      "supplementalIndex": null,
+      "vendorId": "sst",
+      "familyId": "sst-superflash-family",
+      "outcome": "audited-attribution-pending",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "Actrans System Inc.",
+      "secondaryIndexAssigneeCurrent": null,
+      "pdfSha256": null,
+      "pdfByteLength": null,
+      "pdfPageCount": null,
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/9b/eb/1b/eff652a750b8e4/US6747310.pdf",
+      "officialPublicationPdfUrl": "https://patentimages.storage.googleapis.com/9b/eb/1b/eff652a750b8e4/US6747310.pdf",
+      "officialGazetteNoticeUrl": null,
+      "officialNoticeUrl": null,
+      "secondaryIndexUrl": "https://patents.google.com/patent/US6747310B2/en",
+      "assignmentDeedStatus": "original assignment deed not retrieved/read; attribution unverified.",
+      "sourceRef": "docs/research/patent-map/candidate-adjudication-public.json#US6747310B2",
+      "visualInspectionConversationStep": null,
+      "statusQualification": "Actual USPTO publication lists Actrans System Inc. as printed assignee on front page; secondary indexing notes a specific historical transfer event towards SST. Original assignment deed recorded with USPTO has not been retrieved or read; attribution unverified. Cannot be placed into general mismatch bucket or declared current owner without assignment deed evidence. Preserved as audited-attribution-pending."
+    },
+    {
+      "candidateId": "US12755787B2",
+      "cohort": "original-396",
+      "supplementalIndex": null,
+      "vendorId": "ymc",
+      "familyId": "ymc-mtp-family",
+      "outcome": "verified-identity/pdf-pending",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "YMC (identity confirmed via Official Gazette notice)",
+      "secondaryIndexAssigneeCurrent": null,
+      "pdfSha256": null,
+      "pdfByteLength": null,
+      "pdfPageCount": null,
+      "pdfSourceUrl": null,
+      "officialPublicationPdfUrl": null,
+      "officialGazetteNoticeUrl": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+      "officialNoticeUrl": null,
+      "secondaryIndexUrl": null,
+      "assignmentDeedStatus": "pdf-pending",
+      "sourceRef": "docs/research/patent-map/candidate-adjudication-public.json#US12755787B2",
+      "visualInspectionConversationStep": null,
+      "statusQualification": "USPTO Official Gazette confirms YMC grant identity at week 40 OG HTML notice (2026-10-06). Full publication PDF pending. Preserved as verified-identity/pdf-pending."
+    },
+    {
+      "candidateId": "US8174880B2",
+      "cohort": "original-396",
+      "supplementalIndex": null,
+      "vendorId": "nscore",
+      "familyId": "nscore-spacer-family",
+      "outcome": "official-no-grant",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "None (official notice confirms not granted)",
+      "secondaryIndexAssigneeCurrent": null,
+      "pdfSha256": null,
+      "pdfByteLength": null,
+      "pdfPageCount": null,
+      "pdfSourceUrl": null,
+      "officialPublicationPdfUrl": null,
+      "officialGazetteNoticeUrl": null,
+      "officialNoticeUrl": "https://www.uspto.gov/web/offices/com/sol/og/2012/week23/TOC.htm",
+      "secondaryIndexUrl": null,
+      "assignmentDeedStatus": "official-no-grant-confirmed",
+      "sourceRef": "docs/research/patent-map/candidate-adjudication-public.json#US8174880B2",
+      "visualInspectionConversationStep": null,
+      "statusQualification": "Official USPTO 2012-06-05 Official Gazette Errata/Notice explicitly specifies that patent number 8,174,880 was not granted. Candidate ID retained only for historical audit traceability; preserved as official-no-grant."
+    },
+    {
+      "candidateId": "US6985378B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 3,
+      "vendorId": "adesto",
+      "familyId": "adesto-cbram-family",
+      "outcome": "audited-attribution-pending",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "Axon Technologies Corporation, Scottsdale, AZ (US)",
+      "secondaryIndexAssigneeCurrent": "Axon Technologies Corp",
+      "pdfSha256": "26c0cd92f724915f3617554ea4d4cc731506bfd4156d7efcc0d90fef0b2d5f84",
+      "pdfByteLength": 2723774,
+      "pdfPageCount": 35,
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/cf/30/91/ed17cf885e3c36/US6985378.pdf",
+      "officialPublicationPdfUrl": null,
+      "officialGazetteNoticeUrl": null,
+      "officialNoticeUrl": null,
+      "secondaryIndexUrl": "https://patents.google.com/patent/US6985378B2/en",
+      "assignmentDeedStatus": "original assignment deed not retrieved/read; attribution unverified.",
+      "sourceRef": "docs/research/patent-map/sup128-batch02-adesto-part1-audit.json#US6985378B2",
+      "visualInspectionConversationStep": null,
+      "statusQualification": "Actual USPTO PDF front page lists Axon Technologies Corporation, Scottsdale, AZ (US). Original assignment deed has not been retrieved/read; attribution to Adesto remains unverified. Preserved as audited-attribution-pending."
+    },
+    {
+      "candidateId": "US7164603B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 49,
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "outcome": "audited-attribution-pending",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "No corporate assignee listed on front page; inventors Yen-Hao Shih, Hang-Ting Lue listed",
+      "secondaryIndexAssigneeCurrent": "Macronix International Co Ltd",
+      "pdfSha256": "e0b4b56bf593ad3c037d6281a0d680aa0f72afb1b462b068bdcf66a0b655ba2a",
+      "pdfByteLength": 3349324,
+      "pdfPageCount": 48,
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/40/93/a9/fd223a0f7d5ba0/US7164603.pdf",
+      "officialPublicationPdfUrl": null,
+      "officialGazetteNoticeUrl": null,
+      "officialNoticeUrl": null,
+      "secondaryIndexUrl": "https://patents.google.com/patent/US7164603B2/en",
+      "assignmentDeedStatus": "original assignment deed not retrieved/read; attribution unverified.",
+      "sourceRef": "docs/research/patent-map/sup128-batch04-macronix-part1-audit.json#US7164603B2",
+      "visualInspectionConversationStep": null,
+      "statusQualification": "Actual USPTO PDF front page lists no corporate assignee; individual Taiwanese inventors Yen-Hao Shih and Hang-Ting Lue listed. Absence of corporate assignee on page 1 is not proof of unassigned ownership. Original assignment deed has not been retrieved/read; attribution to Macronix remains unverified. Preserved as audited-attribution-pending."
+    },
+    {
+      "candidateId": "US7974119B2",
+      "cohort": "supplemental-128",
+      "supplementalIndex": 15,
+      "vendorId": "adesto",
+      "familyId": "adesto-cbram-family",
+      "outcome": "audited-mismatch/not-attributable",
+      "remainsQuarantined": true,
+      "observedPage1Assignee": "Seagate Technology LLC, Scotts Valley, CA (US)",
+      "secondaryIndexAssigneeCurrent": "Everspin Technologies Inc",
+      "pdfSha256": "b1dc2931ef30d6fd466b5a11fd0de1bde44771a2cc0959ee48b67a7e830c5d2c",
+      "pdfByteLength": 895246,
+      "pdfPageCount": 9,
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/cb/eb/2c/e3eb37c7534bfa/US7974119.pdf",
+      "officialPublicationPdfUrl": null,
+      "officialGazetteNoticeUrl": null,
+      "officialNoticeUrl": null,
+      "secondaryIndexUrl": "https://patents.google.com/patent/US7974119B2/en",
+      "assignmentDeedStatus": "original assignment deed not retrieved/read; attribution unverified.",
+      "sourceRef": "docs/research/patent-map/sup128-batch02-adesto-part1-audit.json#US7974119B2",
+      "visualInspectionConversationStep": 1273,
+      "statusQualification": "CRITICAL ASSIGNEE DISTINCTION: Printed front-page assignee on official USPTO PDF is strictly Seagate Technology LLC, Scotts Valley, CA (US) (visually confirmed via ReadFile in conversation step 1273). Everspin Technologies Inc appears only as current assignee in secondary indexing. Original USPTO assignment deed has not been retrieved or read; without official assignment chain proof, it CANNOT be presented as an Everspin front-page verified patent. Quarantined as audited-mismatch/not-attributable for Adesto, and quarantined from promotion into Everspin."
+    }
+  ],
+  "crossVendorVerifiedLeads": [
+    {
+      "id": "US8705282B2",
+      "publishedKindCode": "B2",
+      "title": "Mixed voltage non-volatile memory integrated circuit with power saving",
+      "applicationNumber": "US:13/286,969",
+      "filingDate": "2011-11-01",
+      "grantDate": "2014-04-22",
+      "publicationDate": "2014-04-22",
+      "inventors": "Hieu Van Tran, Anh Ly, Thuan Vu, Hung Quoc Nguyen",
+      "frontPagePrintedAssignee": "Silicon Storage Technology, Inc., San Jose, CA (US)",
+      "editorialTargetVendorId": "sst",
+      "editorialTargetFamilyId": "sst-superflash-family",
+      "pageCount": 21,
+      "pageCountProvenance": "inspected_special_crossvendor_data.json (prior pypdf inspection, not freshly computed)",
+      "pdfByteLength": 1724994,
+      "pdfSha256": "626807e8d6c461c2d207580f065e5481f3e397901f448e2ee8be851a17d4c22e",
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/c5/52/4a/3ea1d35bd757df/US8705282.pdf",
+      "secondaryIndexUrl": "https://patents.google.com/patent/US8705282B2/en",
+      "localPdfRelativePath": ".tmp/publication-evidence-sup128-batch05/US8705282B2.pdf",
+      "firstPagePngRelativePath": ".tmp/publication-evidence-sup128-batch05/US8705282B2.first-page.png",
+      "firstPageTxtRelativePath": ".tmp/publication-evidence-sup128-batch05/US8705282B2.first-page.txt",
+      "firstPagePngVisuallyInspected": true,
+      "visualInspectionConversationStep": 1265,
+      "visualInspectionNote": "Visually inspected US8705282B2.first-page.png (ReadFile in conversation step 1265): confirmed Patent No. US8705282B2, Date of Patent 2014-04-22, title 'Mixed voltage non-volatile memory integrated circuit with power saving', inventors Hieu Van Tran, Anh Ly, Thuan Vu, Hung Quoc Nguyen, and front-page printed assignee 'Silicon Storage Technology, Inc., San Jose, CA (US)'. Front-page bibliography verified; does NOT establish Claim 1, drawings, physical mechanism, current ownership (assignment chain), or active legal validity.",
+      "editorialTargetFamilyNote": "Editorial target family is an editorial catalog assignment only; does NOT constitute verified physical mechanism or Claim 1 alignment.",
+      "sourceDiscoveryOrigin": {
+        "cohort": "supplemental-128",
+        "supplementalIndex": 94,
+        "originalCandidateVendor": "macronix",
+        "originalCandidateFamily": "macronix-flash-family",
+        "originalAdjudicationOutcome": "audited-mismatch/not-attributable",
+        "sourceAuditRef": "docs/research/patent-map/sup128-batch05-macronix-part2-audit.json#US8705282B2",
+        "candidateLedgerFrozen": true
+      },
+      "evidenceLimits": {
+        "claimFocus": null,
+        "claim1Verified": false,
+        "drawingsVerified": false,
+        "mechanismVerified": false,
+        "currentOwnershipVerified": false,
+        "legalStatus": "unverified",
+        "globalFamilyVerified": false
+      }
+    },
+    {
+      "id": "US8374019B2",
+      "publishedKindCode": "B2",
+      "title": "Phase change memory with fast write characteristics",
+      "applicationNumber": "US:12/985,253",
+      "filingDate": "2011-01-05",
+      "grantDate": "2013-02-12",
+      "publicationDate": "2013-02-12",
+      "inventors": "Chao-I Wu, Yen-Hao Shih, Ming-Hsiu Lee",
+      "frontPagePrintedAssignee": "Macronix International Co., Ltd., Hsinchu (TW)",
+      "editorialTargetVendorId": "macronix",
+      "editorialTargetFamilyId": "macronix-flash-family",
+      "pageCount": 23,
+      "pageCountProvenance": "inspected_special_crossvendor_data.json (prior pypdf inspection, not freshly computed)",
+      "pdfByteLength": 1955853,
+      "pdfSha256": "6dfabf923b725f934d7dace3faae726f6f763c240e0838aaa9064dac1ea8c4ae",
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/7a/ac/28/ddfb19475482f9/US8374019.pdf",
+      "secondaryIndexUrl": "https://patents.google.com/patent/US8374019B2/en",
+      "localPdfRelativePath": ".tmp/publication-evidence-sup128-batch02/US8374019B2.pdf",
+      "firstPagePngRelativePath": ".tmp/publication-evidence-sup128-batch02/US8374019B2.first-page.png",
+      "firstPageTxtRelativePath": ".tmp/publication-evidence-sup128-batch02/US8374019B2.first-page.txt",
+      "firstPagePngVisuallyInspected": true,
+      "visualInspectionConversationStep": 1267,
+      "visualInspectionNote": "Visually inspected US8374019B2.first-page.png (ReadFile in conversation step 1267): confirmed Patent No. US8374019B2, Date of Patent 2013-02-12, title 'Phase change memory with fast write characteristics', inventors Chao-I Wu, Yen-Hao Shih, Ming-Hsiu Lee, and front-page printed assignee 'Macronix International Co., Ltd., Hsinchu (TW)'. Front-page bibliography verified; does NOT establish Claim 1, drawings, physical mechanism, current ownership (assignment chain), or active legal validity.",
+      "editorialTargetFamilyNote": "Editorial target family is an editorial catalog assignment only; does NOT constitute verified physical mechanism or Claim 1 alignment.",
+      "sourceDiscoveryOrigin": {
+        "cohort": "supplemental-128",
+        "supplementalIndex": 23,
+        "originalCandidateVendor": "adesto",
+        "originalCandidateFamily": "adesto-cbram-family",
+        "originalAdjudicationOutcome": "audited-mismatch/not-attributable",
+        "sourceAuditRef": "docs/research/patent-map/sup128-batch02-adesto-part1-audit.json#US8374019B2",
+        "candidateLedgerFrozen": true
+      },
+      "evidenceLimits": {
+        "claimFocus": null,
+        "claim1Verified": false,
+        "drawingsVerified": false,
+        "mechanismVerified": false,
+        "currentOwnershipVerified": false,
+        "legalStatus": "unverified",
+        "globalFamilyVerified": false
+      }
+    },
+    {
+      "id": "US7206227B1",
+      "publishedKindCode": "B1",
+      "title": "Architecture for assisted-charge memory array",
+      "applicationNumber": "11/326,855",
+      "filingDate": "2006-01-06",
+      "grantDate": "2007-04-17",
+      "publicationDate": "2007-04-17",
+      "inventors": "Chao-I Wu, Ming Hsiu Lee, Ming-Chang Kuo",
+      "frontPagePrintedAssignee": "Macronix International Co., Ltd. (Hsinchu, TW)",
+      "editorialTargetVendorId": "macronix",
+      "editorialTargetFamilyId": "macronix-flash-family",
+      "pageCount": 16,
+      "pageCountProvenance": "inspected_special_crossvendor_data.json (prior pypdf inspection, not freshly computed)",
+      "pdfByteLength": 1056710,
+      "pdfSha256": "b6e675aa7096d9b113c12a7687bdc208f5ec3875eb4ee74bc3a8a55608b33d17",
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/60/31/4a/ba6ccb8143144f/US7206227.pdf",
+      "secondaryIndexUrl": "https://patents.google.com/patent/US7206227B1/en",
+      "localPdfRelativePath": ".tmp/publication-evidence-stage17/US7206227B1.pdf",
+      "firstPagePngRelativePath": ".tmp/publication-evidence-stage17/US7206227B1.first-page.png",
+      "firstPageTxtRelativePath": ".tmp/publication-evidence-stage17/US7206227B1.first-page.txt",
+      "firstPagePngVisuallyInspected": true,
+      "visualInspectionConversationStep": 1269,
+      "visualInspectionNote": "Visually inspected US7206227B1.first-page.png (ReadFile in conversation step 1269): confirmed Patent No. US7206227B1, Date of Patent 2007-04-17, title 'Architecture for assisted-charge memory array', inventors Chao-I Wu, Ming Hsiu Lee, Ming-Chang Kuo, and front-page printed assignee 'Macronix International Co., Ltd. (Hsinchu, TW)'. Front-page bibliography verified; does NOT establish Claim 1, drawings, physical mechanism, current ownership (assignment chain), or active legal validity.",
+      "editorialTargetFamilyNote": "Editorial target family is an editorial catalog assignment only; does NOT constitute verified physical mechanism or Claim 1 alignment.",
+      "sourceDiscoveryOrigin": {
+        "cohort": "original-396",
+        "supplementalIndex": null,
+        "originalCandidateVendor": "impinj-aeon",
+        "originalCandidateFamily": "aeon-fnfn-family",
+        "originalAdjudicationOutcome": "audited-mismatch/not-attributable",
+        "sourceAuditRef": "docs/research/patent-map/stage17-unresolved-followup-audit.json#US7206227B2",
+        "candidateLedgerFrozen": true
+      },
+      "evidenceLimits": {
+        "claimFocus": null,
+        "claim1Verified": false,
+        "drawingsVerified": false,
+        "mechanismVerified": false,
+        "currentOwnershipVerified": false,
+        "legalStatus": "unverified",
+        "globalFamilyVerified": false
+      }
+    },
+    {
+      "id": "US9390790B2",
+      "publishedKindCode": "B2",
+      "title": "Carbon based nonvolatile cross point memory incorporating carbon based diode select devices and MOSFET select devices for memory and logic applications",
+      "applicationNumber": "US:13/716,453",
+      "filingDate": "2012-12-17",
+      "grantDate": "2016-07-12",
+      "publicationDate": "2016-07-12",
+      "inventors": "Claude L. Bertin, C. Rinn Cleavelin, Thomas Rueckes, X. M. Henry Huang, H. Montgomery Manning",
+      "frontPagePrintedAssignee": "Nantero Inc., Woburn, MA (US)",
+      "editorialTargetVendorId": "nantero",
+      "editorialTargetFamilyId": "nantero-nram-family",
+      "pageCount": 171,
+      "pageCountProvenance": "inspected_special_crossvendor_data.json (prior pypdf inspection, not freshly computed)",
+      "pdfByteLength": 14217594,
+      "pdfSha256": "320cc2f37f5a7f390e628c2a16febbcabb14c0b76f4576db1b11d5f8560057bd",
+      "pdfSourceUrl": "https://patentimages.storage.googleapis.com/6d/5b/f8/f2c52c3b10158b/US9390790.pdf",
+      "secondaryIndexUrl": "https://patents.google.com/patent/US9390790B2/en",
+      "localPdfRelativePath": ".tmp/publication-evidence-sup128-batch03/US9390790B2.pdf",
+      "firstPagePngRelativePath": ".tmp/publication-evidence-sup128-batch03/US9390790B2.first-page.png",
+      "firstPageTxtRelativePath": ".tmp/publication-evidence-sup128-batch03/US9390790B2.first-page.txt",
+      "firstPagePngVisuallyInspected": true,
+      "visualInspectionConversationStep": 1271,
+      "visualInspectionNote": "Visually inspected US9390790B2.first-page.png (ReadFile in conversation step 1271): confirmed Patent No. US9390790B2, Date of Patent 2016-07-12, title 'Carbon based nonvolatile cross point memory incorporating carbon based diode select devices and MOSFET select devices for memory and logic applications', inventors Claude L. Bertin, C. Rinn Cleavelin, Thomas Rueckes, X. M. Henry Huang, H. Montgomery Manning, and front-page printed assignee 'Nantero Inc., Woburn, MA (US)'. Front-page bibliography verified; does NOT establish Claim 1, drawings, physical mechanism, current ownership (assignment chain), or active legal validity.",
+      "editorialTargetFamilyNote": "Editorial target family is an editorial catalog assignment only; does NOT constitute verified physical mechanism or Claim 1 alignment.",
+      "sourceDiscoveryOrigin": {
+        "cohort": "supplemental-128",
+        "supplementalIndex": 40,
+        "originalCandidateVendor": "adesto",
+        "originalCandidateFamily": "adesto-cbram-family",
+        "originalAdjudicationOutcome": "audited-mismatch/not-attributable",
+        "sourceAuditRef": "docs/research/patent-map/sup128-batch03-adesto-part2-audit.json#US9390790B2",
+        "candidateLedgerFrozen": true
+      },
+      "evidenceLimits": {
+        "claimFocus": null,
+        "claim1Verified": false,
+        "drawingsVerified": false,
+        "mechanismVerified": false,
+        "currentOwnershipVerified": false,
+        "legalStatus": "unverified",
+        "globalFamilyVerified": false
+      }
+    }
+  ]
+}
