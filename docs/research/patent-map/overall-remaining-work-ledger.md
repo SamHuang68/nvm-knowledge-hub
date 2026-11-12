@@ -1,3 +1,21 @@
+Claim41 實際進度 — 2026-11-12T07:45:37.854Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US9691442B2（index-batch13 來源）加上一筆有界的 Claim 1 review，Claim review 數由 184 增為 185；沒有新增公報或 metadata 紀錄。其餘 198 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim40 提交（5b61a70）後的 R 為基準產生。隔離候選以 Claim40 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與 Claim40 基準收據，Claim 1 改走 API 綁定）；Claim40 腳本本身未另送隔離審查。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 184 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim41-20261112T074534Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：US9691442B2 的 AGY Claim 1 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API（OpenAI）原圖轉寫作為獨立觀察者；root 先自讀原頁，與 API 逐字元一致（PDF 第 14 頁第 12 欄）。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 5 輪 API 讀圖（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次一頁，連同圖式簡單說明頁）讀取，root 先記下自己的讀法再逐頁比對，圖號與數字標號全部一致；第 2 圖的 VREF 方塊依原文標為「126」，說明書則稱 Vref 226，以原文記錄。AGY 執行檔於 2026-11-12 由廠商自動更新，經確認簽章有效且簽署者為 Google LLC 後，依主控決定改釘新版，換版後第一次執行的工具事件與設定均無異常。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；AGY 文字審查未被過濾器擋下。r1：Required 1（中文摘要漏了「與該特定記憶庫相關之」，已採納），Optional 1（用語風格，為與既有紀錄一致未採納）；r2 覆核 Required 0、Optional 0，以 r2 定稿。第 1–3 圖以外的圖式未對齊；印刷原文依原樣記錄（第 4 欄第 25 行「the isolation switch 116」、第 7 欄第 67 行「memory banks 204(1)-(N)」等）。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依同一待辦規則（source-verified、尚無 Claim review，且有 eligible 為 true 的 builder payload 與第 4／5 輪 API 結果），目前只剩兩案符合：本案與 US7244985B2。後者只有第 1A–1C 圖，需走現行 integration gate 尚未支援的 available-figures 路徑，依主控指示暫留，與其餘待辦一併調查後再決定。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim41-apply-receipt.json（SHA256 bdc4c932ee5b036d447c31d4dce34d29ec1e190afc7ce12a2aa294878a084b28）；claim41-post-apply-check.json（SHA256 0124971178997e272d492cf6cc4ac0d10ee86489746133c7745a0d09462d59b5）；claim-review-batch41/local-test-receipt.json（SHA256 0aa9dd8570ccc39cba1181b019b783f741e5af221acf18169c0f3d1b2fced7d0）；claim-review-batch41/manifest.json（SHA256 3c6d05e6db76149d9ce7d8239e44a13e6bcdd89f92d5df24759561cbdb6627f0）；claim41-integration/candidate/apply-manifest.json（SHA256 d25699c24be8bc2eb21dd50eb406e9b303144ba81a53191dd29710c670d8b173）；claim41-root-verification.json。
+
+---
+
 Claim40 實際進度 — 2026-11-12T06:16:31.440Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6955937B1、US6969651B1（lsi-nantero 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 182 增為 184；沒有新增公報或 metadata 紀錄。其餘 199 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。

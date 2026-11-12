@@ -61598,7 +61598,98 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1547188
                 },
-                "filingDate": "2015-03-25"
+                "filingDate": "2015-03-25",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US9691442B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-12",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 15,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/98/cd/48/fde587ec443a03/US9691442.pdf",
+                    "pdfSHA256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459",
+                    "date": "2017-06-27",
+                    "dateKind": "published",
+                    "page": 14,
+                    "printedColumn": 12
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch41-audit.json#US9691442B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US9691442B2 請求項 1 界定一種記憶體裝置，包含：多個記憶庫；產生偏壓以控制該多個記憶庫之全域偏壓系統；專供該多個記憶庫中特定記憶庫使用之區域電源；耦接全域偏壓系統與該特定記憶庫之隔離開關，於與該特定記憶庫相關之存取操作期間，將該特定記憶庫與全域偏壓系統解耦；以及於與該特定記憶庫相關之該存取操作期間，對該特定記憶庫產生區域偏壓之區域偏壓產生器。",
+                      "limitations": [
+                        "前言：一種記憶體裝置。",
+                        "多個記憶庫。",
+                        "產生偏壓以控制該多個記憶庫之全域偏壓系統。",
+                        "專供該多個記憶庫中特定記憶庫使用之區域電源。",
+                        "耦接全域偏壓系統與該特定記憶庫之隔離開關，於與該特定記憶庫相關之存取操作期間，將該特定記憶庫與全域偏壓系統解耦。",
+                        "於與該特定記憶庫相關之存取操作期間，對該特定記憶庫產生區域偏壓之區域偏壓產生器。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 14–15 頁（印刷第 12–14 欄）；請求項 1 在第 12 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–7 與 12–15 依附請求項 1，請求項 9–11 依附請求項 8，請求項 17–20 依附請求項 16；請求項 8 為獨立方法請求項（產生隔離控制電壓，使隔離開關將第一記憶庫與全域偏壓系統隔離；於與第一記憶庫相關之存取操作期間，將基於區域電源之區域偏壓送至第一記憶庫；並於該存取操作期間，將基於全域電源之全域偏壓送至第二記憶庫），請求項 16 為另一獨立記憶體裝置請求項（含第一與第二記憶庫、專供第一記憶庫之區域電源、第一記憶庫之隔離開關及第一區域偏壓產生器）。請求項 2 界定區域電源接腳，請求項 3 界定隔離開關為傳輸閘、PMOS 或 NMOS 至少其一，請求項 4 界定電荷泵，請求項 5 界定區域電源與區域偏壓產生器於存取操作期間維持區域偏壓，請求項 6 界定區域感測放大器，請求項 7 界定隔離井偏壓，請求項 12 與 14 界定第二特定記憶庫之第二區域電源、第二隔離開關與第二區域偏壓產生器，請求項 13 界定區域電源與至少另一記憶庫電性隔離，請求項 15 界定偏壓所依據之全域電源，請求項 9–11 界定區域偏壓之來源，以及以第一與第二隔離電壓分別驅動為高與低（請求項 10）或低與高（請求項 11）而致能之傳輸閘，請求項 17 界定第二記憶庫之對應元件，請求項 18 界定於第一記憶庫之存取操作期間對第二記憶庫提供偏壓，請求項 19 界定第一電荷泵，請求項 20 界定專用電源接腳；請求項 14 與 15 之「further comprising」依原文未接冒號，請求項 19 依原文界定「the first local power supply」，惟請求項 16 界定「a local power supply dedicated to the first memory bank」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 9 頁印刷第 1 欄）說明第 1 圖為用以降低晶片上雜訊之記憶體裝置選定元件之架構例，第 2 圖為另一此種架構例，第 3 圖為各記憶庫具個別電源焊墊之基板架構例。實施方式說明：記憶體裝置 100 具記憶庫 102(0)、102(1)、102(N)，各含記憶體陣列 104、記憶庫電路 106、電荷泵 108 與區域偏壓產生器 110，全域偏壓系統 112 送出之偏壓 114 可能在記憶庫間耦合（PDF 第 10 頁第 3 欄第 11–61 行）；位於全域系統與記憶庫電路之間之隔離電路 116，含隔離開關 118（傳輸閘、開關、PMOS、NMOS 或作為低通濾波器之電阻元件），以及經由專用電源接腳 122、124 連接封裝基板上區域電源之電容 120（PDF 第 10 頁第 3 欄第 62 行至第 4 欄第 37 行）；記憶體裝置 200 具記憶庫 202(0)–(N)、記憶體陣列 204、感測放大器 228、電荷泵 208、區域偏壓產生器 210、偏壓系統 212 與偏壓 214，隔離電路 216 含隔離開關 218、電容 220 與專用電源接腳 222、224，並產生供感測放大器 228 使用之參考電壓（Vref）226（PDF 第 11 頁第 5 欄第 56 行至第 6 欄第 67 行）；封裝基板 300 之焊墊 302 包含專用電源焊墊 304、306 與全域電源焊墊 308，焊墊 304 連接電源 310，焊墊 306 連接接地 312，並以焊線 316 連接晶片焊墊 314（PDF 第 12 頁第 8 欄第 5–39 行）。第 4 欄第 25 行依原文印作「the isolation switch 116」，惟隔離電路為 116、開關為 118；第 7 欄第 67 行依原文印作「memory banks 204(1)-(N)」；第 2 圖之 VREF 方塊依原文標為「126」，惟說明書稱 Vref 226。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US9691442B2 claims a memory device comprising: a plurality of memory banks; a global bias system to generate a bias voltage for controlling the plurality of memory banks; a local power supply dedicated to a particular memory bank of the plurality of memory banks; an isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank; and a local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank.",
+                      "limitations": [
+                        "Preamble: a memory device.",
+                        "A plurality of memory banks.",
+                        "A global bias system to generate a bias voltage for controlling the plurality of memory banks.",
+                        "A local power supply dedicated to a particular memory bank of the plurality of memory banks.",
+                        "An isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank.",
+                        "A local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 14-15 (printed columns 12-14); Claim 1 is in column 12. Root read their numbering and dependency from the original page images: Claims 2-7 and 12-15 depend on Claim 1, Claims 9-11 on Claim 8 and Claims 17-20 on Claim 16; Claim 8 is an independent method claim (generating an isolation control voltage to cause an isolation switch to isolate a first memory bank from a global bias system; delivering a local bias voltage based on a local power supply to the first memory bank during an access operation associated with the first memory bank; and delivering a global bias voltage based on a global power supply to a second memory bank during that access operation), and Claim 16 is a further independent memory device claim (a first and a second memory bank, a local power supply dedicated to the first memory bank, an isolation switch for the first memory bank and a first local bias voltage generator). Claim 2 recites local power supply pins, Claim 3 the isolation switch as at least one of a transfer gate, a PMOS or an NMOS, Claim 4 a charge pump, Claim 5 the local power supply and the local bias voltage generator configured to maintain the local bias voltage during the access operation, Claim 6 a local sense amplifier, Claim 7 isolated well biasing, Claims 12 and 14 a second local power supply, a second isolation switch and a second local bias voltage generator for a second particular memory bank, Claim 13 the local power supply electrically isolated from at least one other memory bank, Claim 15 a global power supply on which the bias voltage is based, Claims 9-11 the source of the local bias voltage and a transfer gate enabled by a first and a second isolation voltage driven high and low (Claim 10) or low and high (Claim 11), Claim 17 the second-bank counterparts, Claim 18 the bias voltage provided to the second memory bank during the first memory bank's access operation, Claim 19 a first charge pump and Claim 20 dedicated power supply pins; Claims 14 and 15 print \"further comprising\" without a colon, and Claim 19 recites \"the first local power supply\" although Claim 16 recites \"a local power supply dedicated to the first memory bank\", all as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 9, printed column 1) describes FIG. 1 as an example architecture of select components of a memory device for reducing on-chip noise, FIG. 2 as another such architecture and FIG. 3 as an example architecture of a substrate having individual power supply pads for each memory bank. The detailed description describes memory device 100 with memory banks 102(0), 102(1) and 102(N), each including a memory array 104, memory bank circuitry 106, charge pumps 108 and local bias generator 110, and a global bias system 112 whose bias voltages 114 may couple between banks (PDF page 10, column 3, lines 11-61); an isolation circuit 116 between the global systems and the bank circuitry, with isolation switch 118 (a transfer gate, a switch, a PMOS, an NMOS or a resistive element acting as a low pass filter) and capacitors 120 connected to a local power supply on the package substrate via dedicated power supply pins 122 and 124 (PDF page 10, column 3, line 62 to column 4, line 37); memory device 200 with memory banks 202(0)-(N), memory array 204, sense amplifier 228, charge pumps 208, local bias generator 210, bias system 212 and bias voltages 214, isolation circuitry 216 with isolation switch 218, capacitors 220 and dedicated power supply pins 222 and 224, and a voltage reference (Vref) 226 for sense amplifier 228 (PDF page 11, column 5, line 56 to column 6, line 67); and package substrate 300 whose bond pads 302 include dedicated power supply pads 304 and 306 and global supply pad 308, pad 304 connected with power supply 310 and pad 306 with ground 312, with bond wires 316 to chip bond pads 314 (PDF page 12, column 8, lines 5-39). Column 4, line 25 prints \"the isolation switch 116\" where the isolation circuit is 116 and the switch 118, column 7, line 67 prints \"memory banks 204(1)-(N)\", and the FIG. 2 VREF box is printed \"126\" while the text names Vref 226, all as printed. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 10,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/6 張（該張圖紙為橫向印刷））描述為用以降低晶片上雜訊之記憶體裝置選定元件之架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 10 頁第 3 欄第 11 行至第 4 欄第 37 行說明記憶體裝置 100：記憶庫 102(0)、102(1)、102(N)，記憶體陣列 104、記憶庫電路 106、電荷泵 108、區域偏壓產生器 110、全域偏壓系統 112 與偏壓 114，以及含隔離開關 118 與經專用電源接腳 122、124 連接之電容 120 之隔離電路 116。root 檢視此頁見第 1 圖標示 100、102(0)、102(1)、102(N)、104、106、108、110、112、114、116、118、120、122、124，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 6 (the sheet is printed in landscape)) is described as an example architecture of select components of a memory device for reducing on-chip noise (brief description, PDF page 9, column 1). PDF page 10, column 3, line 11 to column 4, line 37 describe memory device 100: memory banks 102(0), 102(1) and 102(N), memory array 104, memory bank circuitry 106, charge pumps 108, local bias generator 110, global bias system 112 and bias voltages 114, and isolation circuit 116 with isolation switch 118 and capacitors 120 connected via dedicated power supply pins 122 and 124. Root found labels 100, 102(0), 102(1), 102(N), 104, 106, 108, 110, 112, 114, 116, 118, 120, 122 and 124 in FIG. 1, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 4,
+                      "discussionPage": 11,
+                      "discussionColumn": 5,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 4 頁，第 2/6 張（該張圖紙為橫向印刷））描述為另一用以降低晶片上雜訊之記憶體裝置選定元件架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 11 頁第 5 欄第 56 行至第 6 欄第 67 行說明記憶體裝置 200：記憶庫 202(0)、202(1)、202(N)，記憶體陣列 204、感測放大器 228、電荷泵 208、區域偏壓產生器 210、偏壓系統 212 與偏壓 214，含隔離開關 218 與電容 220 之隔離電路 216、專用電源接腳 222、224，以及供感測放大器 228 使用之參考電壓（Vref）226。root 檢視此頁見第 2 圖標示 200、202(0)、202(1)、202(N)、204、208、210、212、214、216、218、220、222、224、228，與上述說明一致；VREF 方塊依原文標為「126」而非 226。",
+                        "en": "FIG. 2 (PDF page 4, sheet 2 of 6 (the sheet is printed in landscape)) is described as another example architecture of select components of a memory device for reducing on-chip noise (brief description, PDF page 9, column 1). PDF page 11, column 5, line 56 to column 6, line 67 describe memory device 200: memory banks 202(0), 202(1) and 202(N), memory array 204, sense amplifier 228, charge pumps 208, local bias generator 210, bias system 212 and bias voltages 214, isolation circuitry 216 with isolation switch 218 and capacitors 220, dedicated power supply pins 222 and 224, and a voltage reference (Vref) 226 for sense amplifier 228. Root found labels 200, 202(0), 202(1), 202(N), 204, 208, 210, 212, 214, 216, 218, 220, 222, 224 and 228 in FIG. 2, consistent with this description; the VREF box is printed \"126\", not 226, as printed."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 12,
+                      "discussionColumn": 8,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 5 頁，第 3/6 張（該張圖紙為橫向印刷））描述為各記憶庫具個別電源焊墊之基板架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 12 頁第 8 欄第 5–39 行說明封裝基板 300：焊墊 302 包含專用電源焊墊 304、306 與全域電源焊墊 308，焊墊 304 連接電源 310，焊墊 306 連接接地 312，並以焊線 316 將基板焊墊 302 連接至晶片焊墊 314。root 檢視此頁見第 3 圖標示 300、302、304、306、308、310、312、314、316，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 5, sheet 3 of 6 (the sheet is printed in landscape)) is described as an example architecture of a substrate having individual power supply pads for each memory bank (brief description, PDF page 9, column 1). PDF page 12, column 8, lines 5-39 describe package substrate 300: bond pads 302 including dedicated power supply pads 304 and 306 and global supply pad 308, pad 304 connected with power supply 310 and pad 306 with ground 312, and bond wires 316 connecting substrate bond pads 302 to chip bond pads 314. Root found labels 300, 302, 304, 306, 308, 310, 312, 314 and 316 in FIG. 3, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US9870812B2",
