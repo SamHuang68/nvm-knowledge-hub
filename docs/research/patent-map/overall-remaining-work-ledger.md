@@ -1,3 +1,19 @@
+Legacy477 實際進度 — 2026-11-12T16:11:38.466Z
+
+隔離工作庫的唯一公報由 860 筆變為 845 筆：462 筆 legacy 與 383 筆 source-reviewed metadata；383 筆中有 194 筆 Claim 1 review，與前一檢查點相同。本批依 Sam 2026-11-12 核准（「照建議落地 請使用API流量」，經主控轉達）落地 477 筆 legacy 的公報首頁核對結果。321 筆依首頁更正題名、發明人、公告日、優先權日、受讓人／身分與 PDF 來源日期（中英一致），並加上申請號、申請日、種類碼、印載題名、首頁來源（含 PDF SHA-256）與首頁核對紀錄；舊敘述欄位與 recordStatus 不變，未升級為 source-verified。首頁受讓人為他廠的 15 筆（Nantero 9、Everspin 5、NSCore 1）移到既有 candidateRecords 隔離，保留原紀錄、首頁證據與理由；候選帳冊加 15 筆「已查錯配／無法支持原歸屬」，候選由 396 筆增為 411 筆。首頁未印載的 94 個顯示值改為空值：69 個優先權日，以及上峰（Attopsemi）25 筆的受讓人（身分改為發明人、首頁未印受讓人）。缺原件的 141 筆、383 筆 source-verified 與 194 筆 Claim review 都不變。
+
+契約變更（主控 2026-11-12 選 A）：R 的驗證器原本要求 legacy 紀錄的優先權日與受讓人必填，身分只能是受讓人或申請人。本批修改 scripts/nvm-vendor-patent-maps-ui.mjs 三處：一、legacy 紀錄有綁定首頁 PDF SHA 的首頁核對紀錄、且核對欄位含優先權日時，優先權日可為空；二、受讓人只有在身分為發明人且首頁未印受讓人時可為空，判斷沿用 source-verified 的 validatePublicationIdentity；三、卡片與 Markdown 遇空值顯示「首頁未印載」（英文 Not printed on the front page），不印出 null。沒有首頁核對紀錄的 legacy 紀錄照舊必填，source-verified 規則不變。變更集附的 sourceIntegrity 沒有寫入：這個欄位在 legacy 案卷代表整份敘述是依這份 PDF 判讀，與實情不符（敘述判讀日 2026-10-15 早於 PDF 抓取日）；PDF SHA 保留在 frontPageSource 與 metadataReview，主控同意。
+
+驗證：gate 1（三個輸入綁定測試）、gate 2（候選建置與七個指定專利產物）、受影響的驗證器測試（四個，含 R 專利地圖驗證腳本的匯出檢查）與 gate 3（實際套用後 postcheck）各執行一次並通過。新程式使用前送三次唯讀隔離審查（同供應商子代理）：第一次的 2 項 Required 經查證成立並修正（驗證器測試照搬 R 已過時的匯出檢查會中斷；guard 沒把套用的位元組綁到 gate 2 的實際輸出與實際執行的測試版本），另採納 5 項 Optional；第二次的 1 項 Required 成立並修正（英文整份無中文檢查與既有同族拓樸的中文標籤衝突，改為逐筆 legacy 區塊檢查）；第三次 Required 0。 Root 以任務工作區備份 `integration-backups/legacy477-20261112T161129Z` 套用候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+偏差與未驗：US8830720B2 首頁把發明人印在受讓人欄，身分維持受讓人（變更集原提議改為發明人）。有 10 筆的 R 權利項來源 PDF 雜湊與同一網址的實際 PDF 不同，本批未修，列為未驗。自有非 NVM 48 筆與待決 4 筆（受讓人印為 KLP International）只更正首頁欄位，不改分類；首頁未寫記憶體種類的 22 筆未另處理；舊敘述欄位未依首頁重審。69 筆優先權日改為空值後不列入優先權日時間軸。candidate-adjudication-public.json 是原 396 筆候選的歷史快照，本批未更新。Nantero 里程碑的代表專利仍列 US8125824B1 與 US9768388B2（本批已移到他廠候選），屬範圍外的敘述欄位，未修改，待後續決定。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：legacy477-apply-receipt.json（SHA256 8a256b6226f0290d3a39a70706b46ec5bcded7b1609a46059734f1064e4d45d5）；legacy477-post-apply-check.json（SHA256 338783615ff97d96e748c052a177140b959020b10e05facce4f6f942e38f4e06）；legacy477-integration/candidate/apply-manifest.json（SHA256 4d75722474982cdc8866a067f439e7ae0097ccc20ea4eb5e26775583886e1bd0）；legacy477-integration/guard-inputs.json（SHA256 b9124638d865097fe8b4110b325917a94665e0ead8ac8e15d7fa7bcc078fc433）；legacy477-root-verification.json。
+
+---
+
 Claim43 實際進度 — 2026-11-12T12:07:41.958Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US8790935B1、US8877522B2、US9019794B2、US9023219B2（index-batch03 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 190 增為 194；沒有新增公報或 metadata 紀錄。其餘 189 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。

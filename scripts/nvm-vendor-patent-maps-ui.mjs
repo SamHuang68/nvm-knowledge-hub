@@ -1,5 +1,5 @@
 import {isReissueGrant, reissueBibliographyRows} from './nvm-reissue-bibliography.mjs';
-import {historicalAttributionRows} from './nvm-historical-attribution.mjs';
+import {historicalAttributionRows, validatePublicationIdentity} from './nvm-historical-attribution.mjs';
 import {renderPatentDiscovery, patentDiscoveryMarkdown} from './nvm-patent-discovery-ui.mjs';
 import {publicationBibliographyRows} from './nvm-publication-bibliography.mjs';
 import {validateFamilyTopology, renderFamilyTopology, familyTopologyMarkdown} from './nvm-patent-family-topology.mjs';
@@ -405,6 +405,19 @@ function publicationPdfUrl(value) {
       (url.hostname === 'patentimages.storage.googleapis.com' || url.hostname === 'uspto.gov' || url.hostname.endsWith('.uspto.gov'));
   } catch { return false; }
 }
+// A baseline-legacy dossier whose bibliographic fields were re-read from the publication front page (Legacy477, 2026-11-12)
+// carries frontPageSource and metadataReview bound to the same page-1 PDF SHA-256, and then follows the source-verified identity
+// contract. Only such a record may leave priorityDate or assignee null where the front page prints none; every other legacy
+// record keeps the required-field contract below.
+function legacyFrontPageReview(p) {
+  if (p.metadataReview == null) return false;
+  if (p.recordStatus !== 'baseline-legacy') throw new Error(`Only a baseline-legacy dossier may carry a legacy front-page review: ${p.id}`);
+  const front = p.frontPageSource, review = p.metadataReview;
+  if (front?.page !== 1 || !publicationPdfUrl(front.url) || !/^[a-f0-9]{64}$/u.test(front.pdfSHA256 || '') || front.dateKind !== 'published' || front.date !== p.publicationDate || review.artifactSha256 !== front.pdfSHA256 || review.sourceUrl !== front.url || !/^\d{4}-\d{2}-\d{2}$/u.test(review.reviewedOn || '') || !Array.isArray(review.fields)) throw new Error(`Legacy front-page review must bind the page-1 publication PDF: ${p.id}`);
+  validatePublicationIdentity(p);
+  return true;
+}
+const notPrinted = en => en ? 'Not printed on the front page' : '首頁未印載';
 
 // Known recipe checks are shared with the builders; candidate payloads stay isolated.
 function rejectSyntheticEvidence(data) {
@@ -499,6 +512,8 @@ export function validateVendorPatentMaps(data) {
           continue;
         }
         validateDossierSourceContract(patent);
+        const frontReviewed=legacyFrontPageReview(patent);
+        if(!frontReviewed&&patent.printedAssigneeStatus!=null)throw new Error(`Printed assignee status needs a legacy front-page review: ${patent.id}`);
         if(vendor.id==='attopsemi'){
           const pairs={US9711237B2:['US9165979B2',86],US10923204B2:['US9613943B2',104]},expected=pairs[patent.id];
           if(expected){
@@ -510,7 +525,7 @@ export function validateVendorPatentMaps(data) {
             const first=patent.researchSources?.[0];
             if(!/^\d{4}-\d{2}-\d{2}$/u.test(patent.reviewedOn||'')||!publicationPdfUrl(first?.url)||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!(patent.correctedFrom?.id&&patent.correctedFrom.note||patent.frontPageSource?.url&&patent.sourceIntegrity?.status==='bytes-fingerprinted'))throw new Error('案卷原件與更正來源不完整');
             for(const source of dossierSources(patent))validateResearchSource(source);
-            if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!['assignee','applicant'].includes(patent.identityRole))throw new Error('公報種類或首頁身分不完整');
+            if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!(['assignee','applicant'].includes(patent.identityRole)||frontReviewed&&patent.identityRole==='inventor'))throw new Error('公報種類或首頁身分不完整');
             if(patent.id.endsWith('A1')!==(patent.publicationType==='application')||(patent.publicationType==='application'&&(patent.grantDate!=='—'||patent.legalStatus!=='unverified')))throw new Error('申請公開案不得視為已核准');
           }
         }
@@ -518,7 +533,7 @@ export function validateVendorPatentMaps(data) {
           const first=patent.researchSources?.[0];
           if(!/^\d{4}-\d{2}-\d{2}$/u.test(patent.reviewedOn||'')||!publicationPdfUrl(first?.url)||!Number.isInteger(first.page)||first.page<2||!/^([a-f0-9]{64})$/u.test(first.pdfSHA256||'')||!(patent.correctedFrom?.id&&patent.correctedFrom.note||patent.frontPageSource?.url&&patent.sourceIntegrity?.status==='bytes-fingerprinted'))throw new Error('案卷原件與更正來源不完整');
           for(const source of dossierSources(patent))validateResearchSource(source);
-          if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!['assignee','applicant'].includes(patent.identityRole))throw new Error('公報種類或首頁身分不完整');
+          if(!['grant','application'].includes(patent.publicationType)||!/^\d{4}-\d{2}-\d{2}$/u.test(patent.publicationDate||'')||!(['assignee','applicant'].includes(patent.identityRole)||frontReviewed&&patent.identityRole==='inventor'))throw new Error('公報種類或首頁身分不完整');
           if(patent.id.endsWith('A1')!==(patent.publicationType==='application')||(patent.publicationType==='application'&&(patent.grantDate!=='—'||patent.legalStatus!=='unverified')))throw new Error('申請公開案不得視為已核准');
         }
         if (patentIds.has(patent.id)) throw new Error(`同組合重複公報：${patent.id}`);
@@ -526,7 +541,10 @@ export function validateVendorPatentMaps(data) {
         if (!['active','expired','unverified'].includes(patent.legalStatus)) throw new Error(`未支援的收錄狀態：${patent.id}`);
         if (!/^https:\/\/patents\.google\.com\/patent\//u.test(patent.url)) throw new Error(`專利來源網址無效：${patent.id}`);
         for (const pkey of ['id', 'title', 'grantDate', 'priorityDate', 'inventors', 'assignee', 'url', 'coreProblem', 'mechanism', 'claimFocus', 'productLink', 'legalStatus', 'expirationDate', 'patentCategory', 'generation', 'ftoStatus']) {
-          if (!patent[pkey]) throw new Error(`專利 ${patent.id || '未知'} 缺少必要欄位：${pkey}`);
+          if (patent[pkey]) continue;
+          // Null only where the bound front-page review covers the field and the front page prints none.
+          if (frontReviewed && patent[pkey] === null && (pkey === 'priorityDate' ? patent.metadataReview.fields.includes('priorityDate') : pkey === 'assignee' && patent.identityRole === 'inventor')) continue;
+          throw new Error(`專利 ${patent.id || '未知'} 缺少必要欄位：${pkey}`);
         }
       }
     }
@@ -590,7 +608,7 @@ function renderPatentRecord(patent, family, vendor, en) {
   const categoryBadge = `<span class="nvm-patent-badge-pill nvm-badge-cat" title="${en ? 'Claim Scope Type' : '權利項範疇類型'}">${esc(en ? patent.patentCategoryEn : patent.patentCategory)}</span>`;
   const genBadge = `<span class="nvm-patent-badge-pill nvm-badge-gen" title="${en ? 'Technology Generation' : '技術世代分類'}">${esc(en ? patent.generationEn : patent.generation)}</span>`;
 
-  return `<div data-map-record data-map-status="${esc(patent.legalStatus)}" data-map-search="${esc(searchText)}" class="nvm-vendor-patent-card ${patent.legalStatus==='unverified'?'nvm-card-unverified':isActive ? 'nvm-card-active' : 'nvm-card-expired'}" id="vendor-patent-${esc(familyId)}-${esc(patent.id)}"><div class="nvm-patent-card-head"><div class="nvm-patent-card-identity"><a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer" class="nvm-patent-id-badge">${esc(patent.id)} <span aria-hidden="true">↗</span></a><h6 class="nvm-patent-card-title" tabindex="-1">${esc(patent.title)}</h6></div><div class="nvm-patent-card-badges">${statusBadge}<span class="nvm-patent-expiry-tag">${expiryText}</span>${categoryBadge}${genBadge}</div></div>${patent.recordStatus ? `<p data-map-source-state="${esc(patent.recordStatus)}">${sourceStateLabel(patent,en)}</p>` : ''}${attributionHtml(patent,en)}${correctionHtml(patent,en,familyId)}<div class="nvm-map-record-actions"><a data-map-return href="#nvm-map-heading">${en ? 'Back to map search' : '返回地圖搜尋'}</a></div><dl class="nvm-patent-card-body"><div class="nvm-patent-grid-row nvm-patent-claim-row"><dt>${labels.claim}</dt><dd class="nvm-patent-claim-text">${esc(patent.claimFocus)}${researchHtml(patent.researchSources,en)}</dd></div><div class="nvm-patent-grid-row nvm-patent-fto-row"><dt>${labels.fto}</dt><dd class="nvm-patent-fto-text"><p>${esc(en ? patent.ftoStatusEn : patent.ftoStatus)}</p></dd></div><div class="nvm-patent-grid-row"><dt>${labels.mechanism}</dt><dd>${esc(patent.mechanism)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.problem}</dt><dd>${esc(patent.coreProblem)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.product}</dt><dd><strong>${esc(patent.productLink)}</strong></dd></div><div class="nvm-patent-footer-meta"><dt>${labels.assignee}</dt><dd>${esc(patent.assignee)}</dd><dt>${labels.inventors}</dt><dd>${esc(patent.inventors)} · ${labels.priority}: ${esc(patent.priorityDate)} · ${labels.grant}: ${esc(patent.publicationDate||patent.grantDate)} · <a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer">${labels.viewFull} <span aria-hidden="true">↗</span></a></dd></div></dl></div>`;
+  return `<div data-map-record data-map-status="${esc(patent.legalStatus)}" data-map-search="${esc(searchText)}" class="nvm-vendor-patent-card ${patent.legalStatus==='unverified'?'nvm-card-unverified':isActive ? 'nvm-card-active' : 'nvm-card-expired'}" id="vendor-patent-${esc(familyId)}-${esc(patent.id)}"><div class="nvm-patent-card-head"><div class="nvm-patent-card-identity"><a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer" class="nvm-patent-id-badge">${esc(patent.id)} <span aria-hidden="true">↗</span></a><h6 class="nvm-patent-card-title" tabindex="-1">${esc(patent.title)}</h6></div><div class="nvm-patent-card-badges">${statusBadge}<span class="nvm-patent-expiry-tag">${expiryText}</span>${categoryBadge}${genBadge}</div></div>${patent.recordStatus ? `<p data-map-source-state="${esc(patent.recordStatus)}">${sourceStateLabel(patent,en)}</p>` : ''}${attributionHtml(patent,en)}${correctionHtml(patent,en,familyId)}<div class="nvm-map-record-actions"><a data-map-return href="#nvm-map-heading">${en ? 'Back to map search' : '返回地圖搜尋'}</a></div><dl class="nvm-patent-card-body"><div class="nvm-patent-grid-row nvm-patent-claim-row"><dt>${labels.claim}</dt><dd class="nvm-patent-claim-text">${esc(patent.claimFocus)}${researchHtml(patent.researchSources,en)}</dd></div><div class="nvm-patent-grid-row nvm-patent-fto-row"><dt>${labels.fto}</dt><dd class="nvm-patent-fto-text"><p>${esc(en ? patent.ftoStatusEn : patent.ftoStatus)}</p></dd></div><div class="nvm-patent-grid-row"><dt>${labels.mechanism}</dt><dd>${esc(patent.mechanism)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.problem}</dt><dd>${esc(patent.coreProblem)}</dd></div><div class="nvm-patent-grid-row"><dt>${labels.product}</dt><dd><strong>${esc(patent.productLink)}</strong></dd></div><div class="nvm-patent-footer-meta"><dt>${labels.assignee}</dt><dd>${esc(patent.assignee ?? notPrinted(en))}</dd><dt>${labels.inventors}</dt><dd>${esc(patent.inventors)} · ${labels.priority}: ${esc(patent.priorityDate ?? notPrinted(en))} · ${labels.grant}: ${esc(patent.publicationDate||patent.grantDate)} · <a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer">${labels.viewFull} <span aria-hidden="true">↗</span></a></dd></div></dl></div>`;
 }
 
 /**
@@ -932,8 +950,8 @@ export function vendorPatentMapsMarkdown(data, sourceMarkdown, language, discove
         if(p.attributionReview)md+=`> ${sourcedNoteMarkdown(p.attributionReview,en,Boolean(p.historicalAttribution))}\n\n`;
         md += `- **${en ? 'Recorded Status' : '收錄狀態'}**: ${recordedStatus(p.legalStatus,en)} (${en ? 'Recorded term date:' : '收錄期滿日:'} ${p.expirationDate})\n`;
         md += `- **${en ? 'Category & Generation' : '分類與世代'}**: ${en ? p.patentCategoryEn : p.patentCategory} · ${en ? p.generationEn : p.generation}\n`;
-        md += `- **${p.publicationType==='application'?(en?'Priority / Application Publication':'優先權日 / 申請公開日'):(en ? 'Priority / Grant' : '優先權日 / 核准日')}**: ${p.priorityDate} / ${p.publicationDate||p.grantDate}\n`;
-        md += `- **${p.identityRole==='applicant'?(en?'Applicant on Publication':'公報列載申請人'):(en ? 'Assignee' : '收錄受讓人')}**: ${p.assignee}\n`;
+        md += `- **${p.publicationType==='application'?(en?'Priority / Application Publication':'優先權日 / 申請公開日'):(en ? 'Priority / Grant' : '優先權日 / 核准日')}**: ${p.priorityDate ?? notPrinted(en)} / ${p.publicationDate||p.grantDate}\n`;
+        md += `- **${p.identityRole==='applicant'?(en?'Applicant on Publication':'公報列載申請人'):(en ? 'Assignee' : '收錄受讓人')}**: ${p.assignee ?? notPrinted(en)}\n`;
         md += `- **${en ? 'Technical Problem' : '技術問題'}**: ${p.coreProblem}\n`;
         md += `- **${en ? 'Product Linkage' : '產品承接'}**: ${p.productLink}\n`;
         md += `- **${en ? 'Inventors' : '發明人'}**: ${p.inventors}\n`;
