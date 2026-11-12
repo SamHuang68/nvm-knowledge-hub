@@ -88630,7 +88630,96 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 3053330
                 },
-                "filingDate": "2004-04-15"
+                "filingDate": "2004-04-15",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6979590B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-12",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 42,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/f8/69/48/527041df171bc4/US6979590.pdf",
+                    "pdfSHA256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+                    "date": "2005-12-27",
+                    "dateKind": "published",
+                    "page": 41,
+                    "printedColumn": 13
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch45-audit.json#US6979590B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6979590B2 請求項 1 界定一種製造機電電路元件之方法，包含：提供具有下支撐結構與下導電元件之下結構；於該下結構之上表面形成機電響應元件，使其接觸該下支撐結構；於該奈米管帶上方形成上結構，該上結構包含上支撐結構與上導電元件；其中該機電響應元件為奈米管。",
+                      "limitations": [
+                        "前言：一種製造機電電路元件之方法。",
+                        "提供具有下支撐結構與下導電元件之下結構。",
+                        "於該下結構之上表面形成機電響應元件，使其接觸該下支撐結構。",
+                        "於該奈米管帶上方形成上結構，該上結構包含上支撐結構與上導電元件。",
+                        "其中該機電響應元件為奈米管。"
+                      ],
+                      "dependentClaimBoundary": "全部 29 項請求項印於 PDF 第 41–42 頁（印刷第 13–16 欄）；請求項 1 在 PDF 第 41 頁第 13 欄。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1、2、3、5、6、17、19、20；請求項 4 依附請求項 3，請求項 7 與 10–16 依附請求項 6，請求項 8、9 依附請求項 7，請求項 18 依附請求項 17，請求項 21 與 24–29 依附請求項 20，請求項 22、23 依附請求項 21。其他獨立請求項：請求項 2（提供下結構、於其上表面形成奈米管帶，並於奈米管帶形成後於其上方形成上結構）；請求項 3（上下結構至少一者具有接觸奈米管帶之犧牲材料區域並予以移除，上下結構形成凹部，奈米管帶懸置於上下結構凹部之間）；請求項 5（提供由非導電支撐與電性線路交替排列、朝同一方向延伸之大致平面週期結構，支撐上表面高於線路；形成橫越並接觸支撐上表面之奈米管帶陣列；於其上形成同方向延伸之上週期結構）；請求項 6（提供沿第一方向延伸、上表面構成平面之第一與第二非導電支撐，第二者依原文印作「second nonconductive surface」；提供位於兩支撐間、距該平面非零距離之電性線路；形成接觸支撐上表面之奈米管帶陣列；於其上形成具沿第一方向延伸之上支撐結構與上導電元件之上結構）；請求項 17（第一導電元件、與其間隔之不織奈米管布界定圖案，以及位於該布另一側之第二導電元件）；請求項 19（同上，兩導電元件各具縱軸且大致平行）；請求項 20（下結構、形成於其上表面並接觸下支撐結構之不織奈米管布界定圖案，以及其上之上結構）。附屬項界定縱軸交叉、平行或約 90 度、摻雜矽、由不織奈米管布選擇性移除材料而成、實質單層奈米管、垂直對齊或水平偏移等；請求項 7 依原文印作「wherein the electrical has a longitudinal axis」。請求項 1 依原文以「over the nanotube ribbon」指稱奈米管帶，但請求項 1 前文未引入奈米管帶，且各步驟之間未印「and」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 36 頁印刷第 3 欄）將第 1 圖列為依本發明某些實施例之奈米管帶交叉記憶體元件，第 2–4 圖（依原文以單一條目印出）為依某些實施例之記憶胞三種狀態。實施方式說明（PDF 第 37 頁第 5 欄第 1–30 行）：第 1 圖以分解圖例示機電記憶體陣列 100，奈米管帶 101 層位於上結構 102 與下結構 103 之間；下結構 103 具有位於向上突出之支撐 105 之間、大致平行之導電線路 104，兩者大致垂直於奈米管帶 101，並位於閘極氧化層 109 與矽基板 110 上；上結構 102 同樣具有位於向下突出之支撐 115 之間之線路 114，並位於閘極氧化層 119 與矽基板 120 上；機電響應元件 101 為奈米管帶（亦可使用包括奈米管之其他材料），寬約 180 nm 之奈米管帶固定於依原文印作「102」之絕緣支撐；線路 104、114 可為 n 型摻雜矽，較佳不寬於奈米管帶 101（例如約 180 nm）。第 5 欄第 63–67 行至第 6 欄第 17 行：第 2–4 圖為記憶胞之剖面圖，狀態 106 可指定為「off」，狀態 107 與 108 為「on」；狀態 106 時奈米管帶 101 與線路 104、114 各相距距離 110（兩距離不必相等）；第 3 圖所示狀態 107 時奈米管帶朝線路 104 偏折，第 4 圖所示狀態 108 時朝線路 114 偏折；「off」為開路之帶–線路接面，「on」為導電之整流接面（例如 Schottky 或 PN）。第 6 欄第 18–24 行：支撐間橫向間距約 180 nm 時，自絕緣支撐頂部至偏折位置之相對間距 110 宜約 5–50 nm；依原文此段將支撐稱為「102」，第 1–3 圖則將支撐標示為 105 與 115。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–29 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6979590B2 claims a method of producing an electromechanical circuit element, the method comprising: providing a lower structure having lower support structures and a lower electrically conductive element; forming an electromechanically responsive element on an upper surface of the lower structure so as to contact the lower support structures; forming an upper structure over the nanotube ribbon, the upper structure including upper support structures and an upper electrically conductive element; wherein the electromechanically responsive element is a nanotube.",
+                      "limitations": [
+                        "Preamble: a method of producing an electromechanical circuit element.",
+                        "Providing a lower structure having lower support structures and a lower electrically conductive element.",
+                        "Forming an electromechanically responsive element on an upper surface of the lower structure so as to contact the lower support structures.",
+                        "Forming an upper structure over the nanotube ribbon, the upper structure including upper support structures and an upper electrically conductive element.",
+                        "Wherein the electromechanically responsive element is a nanotube."
+                      ],
+                      "dependentClaimBoundary": "All 29 claims are printed on PDF pages 41-42 (printed columns 13-16); Claim 1 is on PDF page 41, column 13. Root read their numbering and dependency from the original page images: the independent claims are 1, 2, 3, 5, 6, 17, 19 and 20; Claim 4 depends on Claim 3, Claims 7 and 10-16 on Claim 6, Claims 8 and 9 on Claim 7, Claim 18 on Claim 17, Claims 21 and 24-29 on Claim 20, and Claims 22 and 23 on Claim 21. The other independent claims: Claim 2 (provide a lower structure, form a nanotube ribbon on its upper surface, and after the ribbon is formed, form an upper structure over it); Claim 3 (at least one of the lower and upper structures has a region of sacrificial material in contact with the ribbon, which is removed; the structures have recesses and the ribbon is made to suspend between them); Claim 5 (provide a generally planar periodic structure of alternating nonconductive supports and electrical traces extending in the same direction, the support tops higher than the traces; form an array of nanotube ribbons across and contacting the supports; form an upper periodic structure over it extending in substantially the same direction); Claim 6 (provide first and second nonconductive supports extending in a first direction whose upper surfaces form a plane, the second printed as a \"second nonconductive surface\"; provide an electrical trace between them a non-zero distance from the plane; form an array of nanotube ribbons contacting the supports; form an upper structure over it with upper support structure in the first direction and an upper electrically conductive element); Claim 17 (a first conductive element, a defined pattern of non-woven nanotube fabric spaced from it, and a second conductive element on the opposite side of the fabric); Claim 19 (the same with both elements having generally parallel longitudinal axes); Claim 20 (a lower structure, a defined pattern of non-woven nanotube fabric on its upper surface contacting the lower supports, and an upper structure over it). The dependent claims recite crossing, parallel or about 90-degree axes, doped silicon, patterning by selectively removing material from a non-woven fabric of nanotubes, a substantially monolayer fabric, and vertical alignment or horizontal offset; Claim 7 is printed \"wherein the electrical has a longitudinal axis\". As printed, Claim 1 refers to \"the nanotube ribbon\" although it introduces no nanotube ribbon earlier, and has no \"and\" between its steps. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 36, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device according to certain embodiments of the invention and FIGS. 2-4 (one printed entry) as three states of a memory cell. The detailed description (PDF page 37, column 5, lines 1-30) describes FIG. 1 as an exemplary electromechanical memory array 100 in exploded view, with a layer of nanotube ribbons 101 between an upper structure 102 and a lower structure 103; the lower structure 103 has generally parallel electrically conductive traces 104 between generally parallel, upwardly-protruding supports 105, both generally perpendicular to the ribbons 101 and arranged over a gate oxide layer 109 and silicon substrate 110; the upper structure 102 likewise has traces 114 between downwardly-protruding supports 115 over a gate oxide layer 119 and silicon substrate 120; the electromechanically responsive elements 101 are nanotube ribbons (other materials, including nanotubes, may be used), a ribbon about 180 nm wide being pinned to insulating supports printed \"102\"; traces 104, 114 may be n-doped silicon, preferably no wider than the belt 101, e.g. about 180 nm. Column 5, lines 63-67 to column 6, line 17: FIGS. 2-4 are cross-sectional diagrams of a cell; state 106 may be assigned \"off\" and states 107 and 108 \"on\"; in state 106 the ribbon 101 is separated from both traces 104 and 114 by a distance 110 (the distances need not be equal); in state 107, shown in FIG. 3, the ribbon is deflected toward trace 104, and in state 108, shown in FIG. 4, toward trace 114; an \"off\" state is an open-circuit ribbon-trace junction and an \"on\" state an electrically conducting, rectifying junction (e.g. Schottky or PN). Column 6, lines 18-24: with a lateral spacing between the supports of about 180 nm, the relative separation 110 from the top of an insulating support to the deflected position should be approximately 5-50 nm; as printed, this passage calls the supports \"102\", while FIGS. 1-3 label the supports 105 and 115. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-29, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 11,
+                      "discussionPage": 37,
+                      "discussionColumn": 5,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 11 頁，第 1/24 張，橫印）描述為依本發明某些實施例之奈米管帶交叉記憶體元件（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 37 頁第 5 欄第 1–30 行說明分解圖之記憶體陣列 100：奈米管帶 101 位於上結構 102 與下結構 103 之間，下結構之線路 104 位於支撐 105 之間並在層 109、110 上，上結構之線路 114 位於支撐 115 之間並在層 119、120 上。root 檢視此頁見第 1 圖標示 100、101、102、103、104、105、109、110、114、115、119、120（104 印三次，101、105、115 各印兩次），兩條奈米管帶在三處凹入間隙，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 11, sheet 1 of 24, printed in landscape) is described as a nanotube belt crossbar memory device according to certain embodiments of the invention (brief description, PDF page 36, column 3). PDF page 37, column 5, lines 1-30 describe memory array 100 in exploded view: nanotube ribbons 101 between upper structure 102 and lower structure 103, the lower traces 104 between supports 105 over layers 109 and 110, and the upper traces 114 between supports 115 over layers 119 and 120. Root found labels 100, 101, 102, 103, 104, 105, 109, 110, 114, 115, 119 and 120 in FIG. 1 (104 printed three times; 101, 105 and 115 twice each), with the two ribbons dipping into the gaps at three places, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 12,
+                      "discussionPage": 37,
+                      "discussionColumn": 5,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 12 頁，第 2/24 張）依第 2–4 圖之單一條目描述為依某些實施例之記憶胞三種狀態之一（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 37 頁第 5 欄第 63 行至第 6 欄第 17 行說明狀態 106：奈米管帶 101 與線路 104、114 各相距距離 110。root 檢視此頁見第 2 圖標示 101、104、105、106、110（印兩次）、114、115，奈米管帶平直位於上下兩塊之間，與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 12, sheet 2 of 24) is described by the single FIGS. 2-4 entry as one of three states of a memory cell according to certain embodiments of the invention (brief description, PDF page 36, column 3). PDF page 37, column 5, line 63 to column 6, line 17 describe state 106, in which ribbon 101 is separated from traces 104 and 114 by a distance 110. Root found labels 101, 104, 105, 106, 110 (printed twice), 114 and 115 in FIG. 2, with the ribbon running straight between the upper and lower blocks, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 13,
+                      "discussionPage": 37,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 13 頁，第 3/24 張）依第 2–4 圖之單一條目描述為記憶胞狀態之一（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 37 頁第 6 欄第 8–9 行說明第 3 圖所示狀態 107 時奈米管帶朝線路 104 偏折。root 檢視此頁見第 3 圖標示 101、104、105、107、114、115，奈米管帶 101 向下朝線路 104 彎曲，與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 13, sheet 3 of 24) is described by the single FIGS. 2-4 entry as one of the memory cell states (brief description, PDF page 36, column 3). PDF page 37, column 6, lines 8-9 describe state 107, shown in FIG. 3, in which the ribbon is deflected toward trace 104. Root found labels 101, 104, 105, 107, 114 and 115 in FIG. 3, with ribbon 101 bent down toward trace 104, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US6982903B2",
@@ -88784,7 +88873,100 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 2094377
                 },
-                "filingDate": "2004-04-15"
+                "filingDate": "2004-04-15",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6995046B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-12",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 24,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/bc/40/1e/503f85f6c85f68/US6995046.pdf",
+                    "pdfSHA256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+                    "date": "2006-02-07",
+                    "dateKind": "published",
+                    "page": 23,
+                    "printedColumn": 10
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch45-audit.json#US6995046B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6995046B2 請求項 1 界定一種製作具有奈米管記憶體元件之裝置之方法，包含：提供具有多個電晶體之結構，各電晶體具有汲極與源極及其間界定之通道區，並具有位於該通道上方之閘極；對預定之一組電晶體，於相鄰電晶體之閘極之間形成對應溝槽；對每一溝槽，提供位於該結構至少水平部分上方並延伸入該溝槽之奈米管布界定圖案；於每一溝槽中提供電極；懸置每一奈米管布界定圖案，使至少一部分與溝槽垂直壁間隔而垂直懸置，並使該垂直懸置之界定圖案可機電偏折而與一電晶體之汲極與源極之一電性連通；提供電性連接每一電極之電性連通路徑，使所有電極可靜電吸引對應之奈米管布界定圖案遠離電晶體而朝向電極。",
+                      "limitations": [
+                        "前言：一種製作具有奈米管記憶體元件之裝置之方法。",
+                        "提供具有多個電晶體之結構，各電晶體具有汲極與源極及其間界定之通道區，並具有位於該通道上方之閘極。",
+                        "對預定之一組電晶體，於相鄰電晶體之閘極之間形成對應溝槽。",
+                        "對每一溝槽，提供位於該結構至少水平部分上方並延伸入該溝槽之奈米管布界定圖案。",
+                        "於每一溝槽中提供電極。",
+                        "懸置每一奈米管布界定圖案，使至少一部分與溝槽垂直壁間隔而垂直懸置，並使該垂直懸置之界定圖案可機電偏折而與一電晶體之汲極與源極之一電性連通。",
+                        "提供電性連接每一電極之電性連通路徑，使所有電極可靜電吸引對應之奈米管布界定圖案遠離電晶體而朝向電極。"
+                      ],
+                      "dependentClaimBoundary": "全部 8 項請求項印於 PDF 第 23–24 頁（印刷第 10–12 欄）；請求項 1 在 PDF 第 23 頁第 10 欄。root 從原頁影像讀取其編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2、7、8 依附請求項 1，請求項 3–6 依附請求項 2。請求項 2 界定以施加預先形成之奈米管形成奈米管層來提供界定圖案；依附請求項 2 者界定該層實質為單層奈米管（請求項 3）、高孔隙奈米管布（請求項 4）或共形奈米管布（請求項 5），奈米管為單壁奈米碳管（請求項 6）。請求項 7 界定懸置長度之範圍為次微影臨界尺寸（依原文印作「sub-lithographic-critical-dimension」）；請求項 8 界定垂直懸置之奈米管布圖案與電晶體之汲極或源極垂直對齊，並可機電偏折而接觸自該汲極或源極垂直延伸之導電元件。請求項 1 依原文印「electro-statically」（行內連字號），各步驟之間未印「and」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 21 頁印刷第 5 欄）以單一條目將第 1–16 圖列為依本發明一實施例建立結構之方法各依序步驟之中間與最終結構。實施方式說明（PDF 第 21 頁第 6 欄第 17–33 行）：第 1 圖例示第一中間結構 100，提供具有源極與汲極區 120、閘極 130 及覆蓋閘極之氮化物 140 之基板 110；製程相容於數微米至次 100 nm 之微影；基板較佳為矽（亦可為砷化鎵等半導體），依原文此處印作「Embedded in substrate 102」之源極與汲極區 120；閘極材料可為任何場效電晶體閘極材料，包括奈米碳管製成之奈米織物；閘極覆蓋第一氮化物層 140，其具實質平面之頂面 150。第 6 欄第 34–38 行：第 2 圖以剖面與平面圖例示中間結構 200，於結構 100 上沉積氧化層 210 並平坦化至與頂面 150 實質齊平。第 6 欄第 39–44 行：蝕刻與閘極 130 相鄰之區域並以多晶矽填充，形成自對準接點 310 與第 3 圖所示之中間結構 300；接點 310 亦可為金屬等其他導體。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–8 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6995046B2 claims a method of making a device having nanotube memory elements, comprising: providing a structure having a plurality of transistors, each with a drain and a source with a defined channel region therebetween, each transistor further including a gate over said channel; for a predefined set of transistors, forming a corresponding trench between gates of adjacent transistors; for each trench, providing a defined pattern of nanotube fabric over at least a horizontal portion of the structure and extending into the trench; providing an electrode in each trench; suspending each defined pattern of nanotube fabric so that at least a portion is vertically suspended in spaced relation to the vertical walls of the trench and positioned so that the vertically suspended defined pattern of nanotube fabric is electromechanically deflectable into electrical communication with one of the drain and source of a transistor; providing an electrical communication path electrically connecting each electrode so that all electrodes may electro-statically attract a corresponding defined pattern of nanotube fabric away from a transistor and toward the electrode.",
+                      "limitations": [
+                        "Preamble: a method of making a device having nanotube memory elements.",
+                        "Providing a structure having a plurality of transistors, each with a drain and a source with a defined channel region therebetween, each transistor further including a gate over said channel.",
+                        "For a predefined set of transistors, forming a corresponding trench between gates of adjacent transistors.",
+                        "For each trench, providing a defined pattern of nanotube fabric over at least a horizontal portion of the structure and extending into the trench.",
+                        "Providing an electrode in each trench.",
+                        "Suspending each defined pattern of nanotube fabric so that at least a portion is vertically suspended in spaced relation to the vertical walls of the trench and positioned so that the vertically suspended defined pattern of nanotube fabric is electromechanically deflectable into electrical communication with one of the drain and source of a transistor.",
+                        "Providing an electrical communication path electrically connecting each electrode so that all electrodes may electro-statically attract a corresponding defined pattern of nanotube fabric away from a transistor and toward the electrode."
+                      ],
+                      "dependentClaimBoundary": "All 8 claims are printed on PDF pages 23-24 (printed columns 10-12); Claim 1 is on PDF page 23, column 10. Root read their numbering and dependency from the original page images: Claim 1 is the only independent claim; Claims 2, 7 and 8 depend on Claim 1 and Claims 3-6 on Claim 2. Claim 2 provides the defined pattern by applying pre-formed nanotubes to create a layer of nanotubes; on Claim 2 the layer is substantially a monolayer of nanotubes (Claim 3), a highly porous fabric (Claim 4) or a conformal fabric (Claim 5), and the nanotubes are single walled carbon nanotubes (Claim 6). Claim 7 gives the suspended length an extent that is sub-lithographic-critical-dimension (as printed); Claim 8 vertically aligns the suspended fabric pattern with a drain or source of the transistor and makes it electromechanically deflectable into contact with a conductive element extending vertically from that drain or source. As printed, Claim 1 hyphenates \"electro-statically\" within the line and has no \"and\" between its steps. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 21, printed column 5) lists FIGS. 1-16 in a single entry as intermediate and final structures from sequential steps of a method of creating structures according to one embodiment of the invention. The detailed description (PDF page 21, column 6, lines 17-33) describes FIG. 1 as a first intermediate structure 100: a substrate 110 having source and drain regions 120, gates 130 and nitride 140 covering the gates; the process flow is compatible with lithography from many microns to sub 100 nm; the substrate is preferably silicon (any semiconductor, e.g. gallium arsenide, may serve), and source and drain regions 120 are embedded in a substrate printed \"102\"; the gate material may be any field effect transistor gate material, including nanofabric made of carbon nanotubes; the gates are covered by first nitride layer 140, which has a substantially planar top surface 150. Column 6, lines 34-38: FIG. 2 illustrates intermediate structure 200 in cross sectional and plan views, oxide layer 210 being deposited on structure 100 and planarized substantially level with top surface 150. Column 6, lines 39-44: regions adjacent to gates 130 are etched and filled with polysilicon, giving self-aligned contacts 310 and intermediate structure 300 as illustrated by FIG. 3; the contacts 310 may alternatively be any suitable conductor, including metals. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-8, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 21,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/16 張，橫印；圖說依原文印作「Figure 1」）屬第 1–16 圖之單一條目（圖式簡單說明，PDF 第 21 頁第 5 欄）。PDF 第 21 頁第 6 欄第 17–33 行說明第一中間結構 100：具有源極與汲極區 120、閘極 130 及覆蓋閘極之氮化物 140 之基板 110，氮化物層 140 具實質平面之頂面 150。root 檢視此頁見第 1 圖標示 100、110、120、130、140、150（雙箭頭 150 位於兩閘極堆疊頂端之間），與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 16, printed in landscape; caption printed \"Figure 1\") falls within the single FIGS. 1-16 entry (brief description, PDF page 21, column 5). PDF page 21, column 6, lines 17-33 describe first intermediate structure 100: a substrate 110 having source and drain regions 120, gates 130 and nitride 140 covering the gates, nitride layer 140 having a substantially planar top surface 150. Root found labels 100, 110, 120, 130, 140 and 150 in FIG. 1 (a double arrow 150 between the tops of the two gate stacks), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 4,
+                      "discussionPage": 21,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 4 頁，第 2/16 張，橫印；圖說印作「Figure 2」）屬第 1–16 圖之條目。PDF 第 21 頁第 6 欄第 34–38 行說明以剖面與平面圖表示之中間結構 200：沉積並平坦化至與頂面 150 齊平之氧化層 210。root 檢視此頁見第 2 圖標示 140（一個標號兩條引線）、150、200、210（印兩次），與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 4, sheet 2 of 16, printed in landscape; caption printed \"Figure 2\") falls within the FIGS. 1-16 entry. PDF page 21, column 6, lines 34-38 describe intermediate structure 200 in cross sectional and plan views: oxide layer 210 deposited and planarized level with top surface 150. Root found labels 140 (one label with two leaders), 150, 200 and 210 (printed twice) in FIG. 2, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 21,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 5 頁，第 3/16 張，橫印；圖說印作「Figure 3」）屬第 1–16 圖之條目。PDF 第 21 頁第 6 欄第 39–44 行說明蝕刻與閘極相鄰之區域並以多晶矽填充，形成自對準接點 310 與中間結構 300。root 檢視此頁見第 3 圖標示 300、310（一個標號三條引線，指向平面圖與剖面圖中之接點），與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 5, sheet 3 of 16, printed in landscape; caption printed \"Figure 3\") falls within the FIGS. 1-16 entry. PDF page 21, column 6, lines 39-44 describe etching the regions adjacent to the gates and filling them with polysilicon, giving self-aligned contacts 310 and intermediate structure 300. Root found labels 300 and 310 in FIG. 3 (one label 310 with three leaders to the contacts in the plan view and the cross-section), consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7045421B2",
@@ -88861,7 +89043,100 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 3485478
                 },
-                "filingDate": "2004-04-15"
+                "filingDate": "2004-04-15",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US7045421B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-12",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 28,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/ff/6f/78/55bfdc93409baf/US7045421.pdf",
+                    "pdfSHA256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+                    "date": "2006-05-16",
+                    "dateKind": "published",
+                    "page": 28,
+                    "printedColumn": 12
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch45-audit.json#US7045421B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US7045421B2 請求項 1 界定一種製作具有奈米管記憶體元件之位元可選裝置之方法，包含：提供具有至少兩個電晶體之結構，各電晶體具有汲極與源極及其間界定之通道區，並具有位於該通道上方之閘極；於第一電晶體之源極與汲極之一與第二電晶體之源極與汲極之一之間形成溝槽；於該溝槽中，於第一電晶體之源極與汲極之一與第二電晶體之源極與汲極之一之間形成電性連通路徑；提供位於該結構至少水平部分上方並延伸入該溝槽之奈米管布界定圖案；於該溝槽中提供電極；懸置奈米管布界定圖案，使至少一部分與溝槽垂直壁間隔而垂直懸置，並使該垂直懸置之界定圖案可機電偏折而與第一電晶體之汲極與源極之一及第二電晶體之源極與汲極之一電性連通。",
+                      "limitations": [
+                        "前言：一種製作具有奈米管記憶體元件之位元可選裝置之方法。",
+                        "提供具有至少兩個電晶體之結構，各電晶體具有汲極與源極及其間界定之通道區，並具有位於該通道上方之閘極。",
+                        "於第一電晶體之源極與汲極之一與第二電晶體之源極與汲極之一之間形成溝槽。",
+                        "於該溝槽中，於第一電晶體之源極與汲極之一與第二電晶體之源極與汲極之一之間形成電性連通路徑。",
+                        "提供位於該結構至少水平部分上方並延伸入該溝槽之奈米管布界定圖案。",
+                        "於該溝槽中提供電極。",
+                        "懸置奈米管布界定圖案，使至少一部分與溝槽垂直壁間隔而垂直懸置，並使該垂直懸置之界定圖案可機電偏折而與第一電晶體之汲極與源極之一及第二電晶體之源極與汲極之一電性連通。"
+                      ],
+                      "dependentClaimBoundary": "全部 7 項請求項印於 PDF 第 28 頁（印刷第 12 欄）。root 從原頁影像讀取其編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2、7 依附請求項 1，請求項 3–6 依附請求項 2。請求項 2 界定以施加預先形成之奈米管形成奈米管層來提供界定圖案；依附請求項 2 者界定該層實質為單層奈米管（請求項 3）、高孔隙奈米管布（請求項 4）或共形奈米管布（請求項 5），奈米管為單壁奈米碳管（請求項 6）。請求項 7 界定懸置長度之範圍為次微影臨界尺寸（依原文印作「sub-lithographic-critical-dimension」）。請求項 1 末步驟依原文印作「suspending defined pattern」（未印冠詞），對第一電晶體稱「the drain and source」、對第二電晶體稱「the source and drain」，各步驟之間未印「and」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 25 頁印刷第 5 欄）以單一條目將第 1–24 圖列為依本發明某些實施例之方法所涉依序步驟之圖式；其後第 6 欄另列第 25 圖。實施方式說明（PDF 第 25 頁第 6 欄第 16–34 行）：第 1 圖例示第一中間結構 100，提供或建立具有擴散區 120、閘極 130 及覆蓋閘極之氮化物 140 之矽晶圓基板 110（基板亦可為適於微影蝕刻與電子之任何材料）；製程相容於數微米至次 100 nm 之微影；擴散區 120 嵌於基板 110；閘極材料可為能對相鄰基板與源汲極區產生場效之任何材料，包括奈米碳管製成之奈米織物；閘極 130 覆蓋第一氮化物層 140（或其他介電質），其具實質平面之頂面 150。第 6 欄第 35–40 行：第 2 圖以剖面與平面圖例示中間結構 200，於結構 100 上沉積氧化層 210 並平坦化至與氮化物頂面 150 實質齊平；閘極方向線 230 以點線表示。第 6 欄第 41–53 行：蝕刻沿閘極 130 之間並與其相鄰之蝕刻線 310，並以多晶矽填充，形成多晶矽區 320；蝕刻線 310 較佳與閘極線 230 正交；多晶矽區 320 頂面以 CMP（化學機械研磨）等方式與頂面 150 實質齊平，形成第 3 圖所示之中間結構 300。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–7 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US7045421B2 claims a method of making a bit selectable device having nanotube memory elements, comprising: providing a structure having at least two transistors, each with a drain and a source with a defined channel region therebetween, each transistor further including a gate over said channel; forming a trench between one of the source and drain of a first transistor and one of the source and drain of a second transistor; forming an electrical communication path in the trench between one of the source and drain of a first transistor and one of the source and drain of a second transistor; providing a defined pattern of nanotube fabric over at least a horizontal portion of the structure and extending into the trench; providing an electrode in the trench; suspending defined pattern of nanotube fabric so that at least a portion is vertically suspended in spaced relation to the vertical walls of the trench and positioned so that the vertically suspended defined pattern of nanotube fabric is electromechanically deflectable into electrical communication with one of the drain and source of a first transistor and one of the source and drain of a second transistor.",
+                      "limitations": [
+                        "Preamble: a method of making a bit selectable device having nanotube memory elements.",
+                        "Providing a structure having at least two transistors, each with a drain and a source with a defined channel region therebetween, each transistor further including a gate over said channel.",
+                        "Forming a trench between one of the source and drain of a first transistor and one of the source and drain of a second transistor.",
+                        "Forming an electrical communication path in the trench between one of the source and drain of a first transistor and one of the source and drain of a second transistor.",
+                        "Providing a defined pattern of nanotube fabric over at least a horizontal portion of the structure and extending into the trench.",
+                        "Providing an electrode in the trench.",
+                        "Suspending defined pattern of nanotube fabric so that at least a portion is vertically suspended in spaced relation to the vertical walls of the trench and positioned so that the vertically suspended defined pattern of nanotube fabric is electromechanically deflectable into electrical communication with one of the drain and source of a first transistor and one of the source and drain of a second transistor."
+                      ],
+                      "dependentClaimBoundary": "All 7 claims are printed on PDF page 28 (printed column 12). Root read their numbering and dependency from the original page image: Claim 1 is the only independent claim; Claims 2 and 7 depend on Claim 1 and Claims 3-6 on Claim 2. Claim 2 provides the defined pattern by applying pre-formed nanotubes to create a layer of nanotubes; on Claim 2 the layer is substantially a monolayer of nanotubes (Claim 3), a highly porous fabric (Claim 4) or a conformal fabric (Claim 5), and the nanotubes are single walled carbon nanotubes (Claim 6). Claim 7 gives the suspended length an extent that is sub-lithographic-critical-dimension (as printed). As printed, the last step of Claim 1 opens \"suspending defined pattern\" without an article and names \"the drain and source\" of the first transistor and \"the source and drain\" of the second, and there is no \"and\" between the steps. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 25, printed column 5) lists FIGS. 1-24 in a single entry as figures illustrating sequential steps involved in the methods according to certain embodiments of the invention; a FIG. 25 entry follows in column 6. The detailed description (PDF page 25, column 6, lines 16-34) describes FIG. 1 as a first intermediate structure 100: a silicon wafer substrate 110 having diffusion regions 120, gates 130 and nitride 140 covering the gates is provided or created (the substrate may be any material suitable for lithographic etching and electronics); the process flow is compatible with lithography from many microns to sub 100 nm; diffusion regions 120 are embedded in substrate 110; the gate material may be any material creating a field effect on the adjacent substrate and source and drain regions, including nanofabric made of carbon nanotubes; gates 130 are covered by first nitride layer 140 (or another suitable dielectric), which has a substantially planar top surface 150. Column 6, lines 35-40: FIG. 2 illustrates intermediate structure 200 in cross sectional and plan views, oxide layer 210 being deposited on structure 100 and planarized substantially level with nitride top surface 150; gate direction line 230 is shown as dotted lines. Column 6, lines 41-53: etch lines 310 extending between and adjacent to gates 130 are etched and filled with polysilicon, creating polysilicon regions 320; etch lines 310 are preferably orthogonal to gate line 230; the tops of regions 320 are made substantially level with top surface 150, e.g. by CMP (chemical-mechanical polishing), forming intermediate structure 300 as illustrated by FIG. 3. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-7, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 4,
+                      "discussionPage": 25,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 4 頁，第 1/19 張，橫印；圖說依原文印作「Figure 1」）屬第 1–24 圖之單一條目（圖式簡單說明，PDF 第 25 頁第 5 欄）。PDF 第 25 頁第 6 欄第 16–34 行說明第一中間結構 100：具有擴散區 120、閘極 130 及覆蓋閘極之氮化物 140 之矽晶圓基板 110，第一氮化物層 140 具實質平面之頂面 150。root 檢視此頁見第 1 圖標示 100、110、120、130、140、150，與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 4, sheet 1 of 19, printed in landscape; caption printed \"Figure 1\") falls within the single FIGS. 1-24 entry (brief description, PDF page 25, column 5). PDF page 25, column 6, lines 16-34 describe first intermediate structure 100: a silicon wafer substrate 110 having diffusion regions 120, gates 130 and nitride 140 covering the gates, first nitride layer 140 having a substantially planar top surface 150. Root found labels 100, 110, 120, 130, 140 and 150 in FIG. 1, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 5,
+                      "discussionPage": 25,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 5 頁，第 2/19 張，橫印；圖說依原文印作「Figure2」，無空格）屬第 1–24 圖之條目。PDF 第 25 頁第 6 欄第 35–40 行說明以剖面與平面圖表示之中間結構 200：沉積並平坦化至與氮化物頂面 150 齊平之氧化層 210，閘極方向線 230 以點線表示。root 檢視此頁見第 2 圖標示 140（一個標號兩條引線）、150、200、210（印兩次）、230（兩條點線之間之雙箭頭），與上述說明一致。",
+                        "en": "FIG. 2 (PDF page 5, sheet 2 of 19, printed in landscape; caption printed \"Figure2\" without a space) falls within the FIGS. 1-24 entry. PDF page 25, column 6, lines 35-40 describe intermediate structure 200 in cross sectional and plan views: oxide layer 210 deposited and planarized level with nitride top surface 150, with gate direction line 230 shown as dotted lines. Root found labels 140 (one label with two leaders), 150, 200, 210 (printed twice) and 230 (a double arrow between the two dotted lines) in FIG. 2, consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 6,
+                      "discussionPage": 25,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 6 頁，第 3/19 張，橫印；圖說印作「Figure 3」）屬第 1–24 圖之條目。PDF 第 25 頁第 6 欄第 41–53 行說明蝕刻線 310 與多晶矽區 320，以及頂面與 150 齊平之中間結構 300。root 檢視此頁見第 3 圖標示 150、300、310（指向橫越一條帶之虛線）、320（印兩次），與上述說明一致。",
+                        "en": "FIG. 3 (PDF page 6, sheet 3 of 19, printed in landscape; caption printed \"Figure 3\") falls within the FIGS. 1-24 entry. PDF page 25, column 6, lines 41-53 describe etch lines 310, polysilicon regions 320 and intermediate structure 300 with its top level with surface 150. Root found labels 150, 300, 310 (pointing to a dashed line across one band) and 320 (printed twice) in FIG. 3, consistent with this description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US6955937B1",
@@ -92340,7 +92615,98 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1698971
                 },
-                "filingDate": "2004-08-13"
+                "filingDate": "2004-08-13",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6990009B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-12",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 19,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/bd/3f/81/24b43e201b2a05/US6990009.pdf",
+                    "pdfSHA256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+                    "date": "2006-01-24",
+                    "dateKind": "published",
+                    "page": 18,
+                    "printedColumn": 14
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch45-audit.json#US6990009B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6990009B2 請求項 1 界定一種開關元件，包含：輸入節點；輸出節點；奈米管通道元件，具有至少一導電奈米管；控制結構，相對該奈米管通道元件配置，以可控地於該輸入節點與該輸出節點之間形成與解除導電通道，其中該通道至少包含該奈米管通道元件；且其中該輸出節點之構造與配置使通道之形成實質上不受該輸出節點之電性狀態影響。",
+                      "limitations": [
+                        "前言：一種開關元件。",
+                        "輸入節點。",
+                        "輸出節點。",
+                        "奈米管通道元件，具有至少一導電奈米管。",
+                        "控制結構，相對該奈米管通道元件配置，以可控地於該輸入節點與該輸出節點之間形成與解除導電通道，其中該通道至少包含該奈米管通道元件。",
+                        "其中該輸出節點之構造與配置使通道之形成實質上不受該輸出節點之電性狀態影響。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 18–19 頁（印刷第 14–16 欄）；請求項 1 自 PDF 第 18 頁第 14 欄第 63 行延續至 PDF 第 19 頁第 15 欄第 8 行。root 從原頁影像讀取其編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2、12、13、18、19 依附請求項 1，請求項 3、5、6、7、9、10、11 依附請求項 2，請求項 4 依附請求項 3，請求項 8 依附請求項 7，請求項 14 依附請求項 13，請求項 15 依附請求項 14，請求項 16、17 依附請求項 15，請求項 20 依附請求項 19。請求項 2 界定控制結構包含位於奈米管通道元件兩側之控制電極與釋放電極；依附請求項 2 者界定：以機電偏折形成與解除通道（請求項 3），偏折使通道元件實體接觸「the output terminal」（請求項 4，依原文如此印）；偏折回應輸入節點與兩電極上訊號之靜電力（請求項 5）或兩電極之差動訊號（請求項 6）；控制、釋放與輸出電極之第一、第二、第三間隔關係（請求項 7），其大小各不相同（請求項 8）；控制電極（請求項 9）或釋放電極（請求項 10）覆有絕緣體；至少兩個位置狀態，其一為不與輸出節點電性連通之浮接狀態（請求項 11）。依附請求項 1 者界定：通道形成為非揮發狀態（請求項 12）；輸出節點包含隔離結構使通道形成實質不受其狀態影響（請求項 13），其靜電場隔絕通道元件位置（請求項 14），隔離結構含位於控制結構兩側之兩組電極（請求項 15），對稱配置（請求項 16）或至少一電極覆有絕緣體（請求項 17）；通道元件具微影界定形狀（請求項 18）或由奈米織物構成（請求項 19），高孔隙奈米織物（請求項 20）。請求項 1 依原文「comprising」後未印冒號，第三元件印作「a nanotube charnel element」（其後各元件稱「nanotube channel element」，摘要與限制條件以「奈米管通道元件」譯出）。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 13 頁印刷第 4 欄）將第 1A–1D 圖列為某些實施例之奈米管開關元件於兩種狀態之剖面圖並包含其平面圖，第 2A–3C 圖列為奈米管開關元件之示意表示；第 2A' 圖無自己的條目，落在第 2A–3C 圖之範圍內。實施方式說明（PDF 第 13 頁第 4 欄第 59 行至 PDF 第 14 頁第 5 欄第 45 行）：第 1A 圖為較佳奈米管開關元件 100 之剖面圖，下部具絕緣層 117、控制電極 111 與輸出電極 113c、d，上部具釋放電極 112、輸出電極 113a、b 與訊號電極 114a、b，奈米管通道元件 115 位於並受上下部固持；釋放電極 112 以絕緣材料 119 與通道隔開（間隙高度 G102），輸出電極 113a、b 以絕緣材料 119 隔開，輸出電極 113c、d 以間隙高度 G103 隔開且未覆絕緣體，控制電極 111 以絕緣層 118 隔開（間隙高度 G104）；訊號電極 114a、b 接觸通道並供應其訊號；通道元件 115 為以多孔奈米管織物製成之微影界定物件，兩端由電極 114a、b 與支撐 116 固持而中段懸置，懸置長度約 300–350 nm，間隙約 5–30 nm，懸置長度對間隙比非揮發約 5–15 比 1、揮發小於 5。第 5 欄第 46–54 行：第 1B 圖為元件 100 之平面圖，電極 113b、d 以「X」與項目 102 表示電性連接，113a、c 亦以「X」連接，並以連接 120 再相連，全部輸出電極構成輸出節點 113。第 5 欄第 55–67 行：元件 100 依第 1C 與 1D 圖動作，通道元件位於第 1C 圖位置 122 時為 OPEN（OFF），受電極 112 與通道間電位差吸附接觸介電層 119；通道元件 115 伸長至第 1D 圖位置 124 時為 CLOSED（ON）。PDF 第 15 頁第 7 欄第 52 行至第 8 欄第 19 行：第 2A 圖為第 1A 圖元件 100 之示意表示（非揮發元件），第 2A' 圖以加撇號之相同標號表示揮發元件，箭頭 202 表示機械回復力方向。第 8 欄第 20–43 行：第 2B–C 圖為上拉配置之 OPEN 與 CLOSED 狀態，短黑線 204 表示通道元件接觸輸出端 113。第 8 欄第 44–46 行：第 3A–C 圖與第 2A–C 圖類似，惟為下拉配置。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6990009B2 claims a switching element, comprising an input node; an output node; a nanotube charnel element having at least one electrically conductive nanotube; a control structure disposed in relation to the nanotube channel element to controllably form and unform an electrically conductive channel between said input node and said output node, wherein said channel at least includes said nanotube channel element; and wherein said output node is constructed and arranged so that channel formation is substantially unaffected by the electrical state of the output node.",
+                      "limitations": [
+                        "Preamble: a switching element.",
+                        "An input node.",
+                        "An output node.",
+                        "A nanotube charnel element having at least one electrically conductive nanotube.",
+                        "A control structure disposed in relation to the nanotube channel element to controllably form and unform an electrically conductive channel between said input node and said output node, wherein said channel at least includes said nanotube channel element.",
+                        "Wherein said output node is constructed and arranged so that channel formation is substantially unaffected by the electrical state of the output node."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 18-19 (printed columns 14-16); Claim 1 runs from PDF page 18, column 14, line 63 to PDF page 19, column 15, line 8. Root read their numbering and dependency from the original page images: Claim 1 is the only independent claim; Claims 2, 12, 13, 18 and 19 depend on Claim 1, Claims 3, 5, 6, 7, 9, 10 and 11 on Claim 2, Claim 4 on Claim 3, Claim 8 on Claim 7, Claim 14 on Claim 13, Claim 15 on Claim 14, Claims 16 and 17 on Claim 15, and Claim 20 on Claim 19. Claim 2 gives the control structure a control electrode and a release electrode on opposite sides of the nanotube channel element; on Claim 2: the channel is formed and unformed by electromechanical deflection (Claim 3), which makes the channel element physically contact \"the output terminal\" (Claim 4, as printed); deflection responds to electrostatic forces from signals on the input node and both electrodes (Claim 5) or to a differential signal on the two electrodes (Claim 6); first, second and third spaced relations of the control, release and output electrodes (Claim 7) of different magnitudes (Claim 8); the control (Claim 9) or release (Claim 10) electrode covered with an insulator; at least two positional states, one a floating state not in electrical communication with the output node (Claim 11). On Claim 1: channel formation is a non-volatile state (Claim 12); the output node includes an isolation structure making channel formation substantially invariant from its state (Claim 13), whose electrostatic field insulates the position of the channel element (Claim 14), with two sets of electrodes on opposite sides of the control structure (Claim 15), symmetrically disposed (Claim 16) or with at least one electrode covered with an insulator (Claim 17); the channel element has a lithographically-defined shape (Claim 18) or is constructed from nanofabric (Claim 19), highly porous nanofabric (Claim 20). As printed, Claim 1 has no colon after \"comprising\" and names its third element \"a nanotube charnel element\", while the later elements say \"nanotube channel element\". The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 13, printed column 4) lists FIGS. 1A-1D as cross-sectional views of a nanotube switching element of certain embodiments in two different states, including a plan view of such element, and FIGS. 2A-3C as a schematic representation of a nanotube switching element; FIG. 2A' has no entry of its own and falls within the FIGS. 2A-3C range. The detailed description (PDF page 13, column 4, line 59 to PDF page 14, column 5, line 45) describes FIG. 1A as a cross sectional view of a preferred nanotube switching element 100: a lower portion with insulating layer 117, control electrode 111 and output electrodes 113c, d; an upper portion with release electrode 112, output electrodes 113a, b and signal electrodes 114a, b; a nanotube channel element 115 positioned between and held by the two portions. Release electrode 112 is separated from the channel by insulating material 119 (gap height G102), output electrodes 113a, b by insulating material 119, output electrodes 113c, d by a gap height G103 and not covered by insulator, and control electrode 111 by an insulating layer 118 (gap height G104); signal electrodes 114a, b contact the channel and supply its signal; channel element 115 is a lithographically-defined article made from a porous fabric of nanotubes, held at either end by electrodes 114a, b and support 116 and suspended in the middle, with a suspended length of about 300-350 nm, gaps of about 5-30 nm, and a suspended-length-to-gap ratio of about 5 to 15 to 1 for non-volatile and less than 5 for volatile devices. Column 5, lines 46-54: FIG. 1B is a plan view of element 100; electrodes 113b, d are electrically connected as depicted by the notation \"X\" and item 102, electrodes 113a, c likewise by an \"X\", and all are further connected by connection 120, the output electrodes collectively forming output node 113. Column 5, lines 55-67: element 100 operates as shown in FIGS. 1C and D, OPEN (OFF) when the channel element is in position 122 of FIG. 1C, drawn against dielectric layer 119 by the potential between electrode 112 and the channel, and CLOSED (ON) when channel element 115 is elongated to position 124 of FIG. 1D. PDF page 15, column 7, line 52 to column 8, line 19: FIG. 2A is a schematic representation of element 100 of FIG. 1A (a non-volatile device); FIG. 2A' uses the same reference numbers plus a prime for a volatile device, with arrow 202 showing the direction of the mechanical restoring force. Column 8, lines 20-43: FIGS. 2B-C show the OPEN and CLOSED states in a pull-up arrangement, the short black line 204 representing the channel element contacting output terminal 113. Column 8, lines 44-46: FIGS. 3A-C are analogous to FIGS. 2A-C for a pull-down device. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 13,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 1A–1D 圖（PDF 第 3–4 頁，第 1/9 與 2/9 張，橫印；圖說依原文印作「Figure 1A」「Figure 1B:」「Figure 1C」「Figure 1D」）描述為奈米管開關元件於兩種狀態之剖面圖並包含平面圖（圖式簡單說明，PDF 第 13 頁第 4 欄）。PDF 第 13 頁第 4 欄第 59 行至第 14 頁第 5 欄第 67 行說明第 1A 圖剖面、第 1B 圖平面佈局，以及第 1C 圖位置 122（OPEN）與第 1D 圖位置 124（CLOSED）。root 檢視見第 1A 圖標示 100、111、112、113a–113d、114a、114b、115、116（印兩次）、117、118、119 與間隙標示 G102、G103、G104；第 1B 圖標示 102、111、112、113、113a–113d、114a、114b、115、120；第 1C 圖通道向上偏折至位置 122；第 1D 圖通道向下偏折至位置 124，並有兩個標示 126。與上述說明一致；上述段落之後於第 6 欄續述第 1D 圖狀態，該部分未在此對齊。",
+                        "en": "FIGS. 1A-1D (PDF pages 3-4, sheets 1 and 2 of 9, printed in landscape; captions printed \"Figure 1A\", \"Figure 1B:\", \"Figure 1C\" and \"Figure 1D\") are described as cross-sectional views of a nanotube switching element in two different states, including a plan view (brief description, PDF page 13, column 4). PDF page 13, column 4, line 59 to PDF page 14, column 5, line 67 describe the FIG. 1A cross-section, the FIG. 1B plan layout, and positions 122 (OPEN, FIG. 1C) and 124 (CLOSED, FIG. 1D). Root found in FIG. 1A labels 100, 111, 112, 113a-113d, 114a, 114b, 115, 116 (printed twice), 117, 118 and 119 and the gap labels G102, G103 and G104; in FIG. 1B labels 102, 111, 112, 113, 113a-113d, 114a, 114b, 115 and 120; in FIG. 1C the channel deflected up to position 122; and in FIG. 1D the channel deflected down to position 124, with two labels 126. These are consistent with the description; the FIG. 1D state is described further in column 6, which is not aligned here."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 5,
+                      "discussionPage": 15,
+                      "discussionColumn": 7,
+                      "note": {
+                        "zh": "第 2A、2A'、2B、2C 圖（PDF 第 5 頁，第 3/9 張，橫印；圖說依原文印作「Figure 2A:」等，帶冒號）落在第 2A–3C 圖之示意表示條目內（圖式簡單說明，PDF 第 13 頁第 4 欄）。PDF 第 15 頁第 7 欄第 52 行至第 8 欄第 43 行說明第 2A 圖（非揮發元件）、第 2A' 圖（加撇號標號之揮發元件，箭頭 202 表示機械回復力方向）與第 2B–C 圖（上拉配置之 OPEN 與 CLOSED，短黑線 204 表示接觸輸出端 113）。root 檢視見第 2A 圖標示 111、112、113、114、115、202；第 2A' 圖標示 111'、112'、113'、114'、115'、202；第 2B 圖印 VDD、(+)、(0)；第 2C 圖標示 204 並印 VDD、(+)、(0)、「= (+)」。與上述說明一致。",
+                        "en": "FIGS. 2A, 2A', 2B and 2C (PDF page 5, sheet 3 of 9, printed in landscape; captions printed \"Figure 2A:\" and so on, with colons) fall within the FIGS. 2A-3C schematic-representation entry (brief description, PDF page 13, column 4). PDF page 15, column 7, line 52 to column 8, line 43 describe FIG. 2A (a non-volatile device), FIG. 2A' (a volatile device with primed reference numbers, arrow 202 showing the direction of the mechanical restoring force) and FIGS. 2B-C (OPEN and CLOSED in a pull-up arrangement, the short black line 204 showing contact with output terminal 113). Root found labels 111, 112, 113, 114, 115 and 202 in FIG. 2A; 111', 112', 113', 114', 115' and 202 in FIG. 2A'; the printed text VDD, (+) and (0) in FIG. 2B; and label 204 with VDD, (+), (0) and \"= (+)\" in FIG. 2C. These are consistent with the description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 15,
+                      "discussionColumn": 8,
+                      "note": {
+                        "zh": "第 3A、3B、3C 圖（PDF 第 5 頁，第 3/9 張，橫印；圖說帶冒號）落在第 2A–3C 圖之條目內（圖式簡單說明，PDF 第 13 頁第 4 欄）。PDF 第 15 頁第 8 欄第 44–46 行說明第 3A–C 圖與第 2A–C 圖類似，惟為下拉配置。root 檢視見第 3A 圖標示 111、112、113、114（輸出杯位於上方）；第 3B 圖印 (0)、(+)、「GND (0)」；第 3C 圖印「= (0)」、(+)、(0)、「GND (0)」並有一條未標示之短黑線。與上述說明一致。",
+                        "en": "FIGS. 3A, 3B and 3C (PDF page 5, sheet 3 of 9, printed in landscape; captions with colons) fall within the FIGS. 2A-3C entry (brief description, PDF page 13, column 4). PDF page 15, column 8, lines 44-46 describe FIGS. 3A-C as analogous to FIGS. 2A-C for a pull-down device. Root found labels 111, 112, 113 and 114 in FIG. 3A (the output cup at the top); the printed text (0), (+) and \"GND (0)\" in FIG. 3B; and \"= (0)\", (+), (0) and \"GND (0)\" in FIG. 3C, with an unlabelled short black line. These are consistent with the description."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7138832B2",

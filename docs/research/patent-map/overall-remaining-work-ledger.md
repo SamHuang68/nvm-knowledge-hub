@@ -1,3 +1,21 @@
+Claim45 實際進度 — 2026-11-12T22:30:45.746Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6979590B2、US6990009B2、US6995046B2、US7045421B2（pretriage08 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 198 增為 202；沒有新增公報或 metadata 紀錄。其餘 181 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim44 提交（5266d5b）後的 R 為基準產生。隔離候選以 Claim43 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim44 的實際收據與交付紀錄），沿用 Claim44 的兩項規則（gate 3 用固定 legacy 數為 462 的檢查器；定稿閘門對 AGY 圖頁「已記錄差異」只在表頭一致、且每個差異都附 root 回原頁重看紀錄時放行，本批再依 Claim44 隔離審查延到本批的兩項建議收緊：重新計算數字標號是否相等、root 重看紀錄須為非空字串），另有一處新變更：來源契約與選案腳本在第 4 輪的 pages 或 pages-extra10 資料夾找權利項頁圖（US7045421B2 在後者）。圖頁比對程式另接受「Figure N」圖說與撇號子圖（如第 2A' 圖）。衍生腳本使用前送唯讀隔離審查（同供應商子代理）：第一次 Required 2，查證成立——gate 計畫的 builder 出處誤寫為 Claim44（已改正並只重新衍生該支腳本），以及 US6990009B2 三方紀錄的 origin 欄固定句誤稱 API 一致（紀錄不可改寫，另寫勘誤紀錄）；另採納 6 項 Optional（文件步驟遇未填標記即停止、帳冊補述變更、核准腳本核對 API 用語、改釘時間改用 UTC 等），3 項未採納；第二次只審修正部分，Required 0，採納 4 項 Optional（填寫工具固定審查過的雜湊並拒絕會被程式解讀的字元、交付紀錄納入勘誤）。選案腳本第一次執行在 US7045421B2 停下（同一個 pages-extra10 根因），已寫出的前三案檔案原封移到 superseded 資料夾後重跑。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 198 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim45-20261112T223030Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：四案的 Claim 1 都由 root 先自讀原頁再比對。US6979590B2 的第 4 輪 API（OpenAI）與 AGY（Gemini）原圖轉寫都與 root 逐字元一致。US6990009B2（Claim 1 跨 PDF 第 18–19 頁）的 AGY 轉寫與 root 逐字元一致；第 4 輪 API 把原印的「charnel」讀成「channel」，root 回原頁放大確認原印為「charnel」並記錄註記（該三方紀錄的 origin 欄沿用固定句，誤稱 API 也一致，已另寫勘誤紀錄更正）。US6995046B2 與 US7045421B2 的 AGY 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API 原圖轉寫作為獨立觀察者，均與 root 逐字元一致。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 共 12 張圖頁（US6990009B2 的第 1A–3C 圖印在 3 張圖頁上），由第 4 輪 API 讀圖（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次一頁，連同四案的圖式簡單說明頁共 16 次）讀取；root 先記下自己的讀法再逐頁比對。AGY 的 16 頁全部與 root 一致；API 有三處差異，都在 US6990009B2，經 root 回原頁放大重看後維持 root 讀法：第 1A 圖的間隙標號「G102」API 讀成「102」，第 3B、3C 圖的「GND (0)」API 把「GND」拆成單獨標號。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。r1 送審前，root 兩度在審查開始前重建草稿：刪去一處錯誤敘述（第 1D 圖狀態於第 6 欄續述，草稿原誤寫標號 126 未見於段落），並比照 Claim44 r1 的處置把原文用字註記移出 Claim 1 摘要與限制條件。r1：四案 Required 0；Optional 6，採納 2 項（US6990009B2 說明書邊界補上輸出電極 113a、b 以絕緣材料 119 隔開；US6995046B2 中文摘要刪去原文沒有的「以及」），其餘 4 項為格式偏好未採納。r2 覆核四案 Required 0（US6990009B2 一項 Optional 建議在中文限制條件內加註原印字，與把原文用字註記移到依附項邊界欄的做法相反，未採納），以 r2 定稿。印刷原文依原樣記錄（例如 US6990009B2 請求項 1 印「a nanotube charnel element」；US6979590B2 請求項 1 稱「the nanotube ribbon」而前文未引入、請求項 7 印「wherein the electrical has a longitudinal axis」；US7045421B2 請求項 1 印「suspending defined pattern」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-12 決定，從待辦池 B1 群（eligible 為 true 並有 metadataInput 的合格紀錄存在其他檔名的 review 檔）每批約 5 案，不改 gate；本批取 index-nantero-pretriage08-independent-review.json 的四案。同一來源的 US6982903B2（184 頁）其說明書與權利項頁沒有文字層，第 4 輪 API 也沒有它的權利項頁，在任何 root 讀取或 AGY 執行前擱置，留在待辦池。四案都不在 10 筆權利項來源 PDF 雜湊不符的 legacy 名單內。US8184476B2 仍等主控第 8 輪 API 結果；Nantero 里程碑的 US8125824B1 與 US9768388B2 未動。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim45-apply-receipt.json（SHA256 49a2dff7d83ffb669ea1c72ce5b2ebda9620b54d800d9b1189c696c599d57d8b）；claim45-post-apply-check.json（SHA256 9dd57a9073ec6e24c0ab02ca815a4a27e547159f7ebe3a73f342233754bb663c）；claim-review-batch45/local-test-receipt.json（SHA256 c2daf43227c1222f85c2b2479841bf4b56e879de700bbfa3b83cbb82ac5d4706）；claim-review-batch45/manifest.json（SHA256 27988d641373cd2d2fec53728331ee74cff48b3702425c9c61964747f3cead2c）；claim45-integration/candidate/apply-manifest.json（SHA256 c8517b92ac23fa7a64b7509cde08f5e57592c27125478b0d47e91bea08cefec6）；claim45-root-verification.json。
+
+---
+
 Claim44 實際進度 — 2026-11-12T20:56:08.236Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6574130B2、US6784028B2、US6836424B2、US6942921B2（index-batch02 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 194 增為 198；沒有新增公報或 metadata 紀錄。其餘 185 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
