@@ -1,3 +1,21 @@
+Claim40 實際進度 — 2026-11-12T06:16:31.440Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6955937B1、US6969651B1（lsi-nantero 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 182 增為 184；沒有新增公報或 metadata 紀錄。其餘 199 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim39 提交（b8eb6c7）後的 R 為基準產生。隔離候選以 Claim39 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與 Claim39 基準收據，兩案都走 AGY 的 Claim 1 綁定）；Claim39 腳本本身未另送隔離審查。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 182 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim40-20261112T061628Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+兩案的接受範圍：US6955937B1、US6969651B1 的 AGY 自動 read_file 轉寫完成，與 root 先自讀的原頁讀法逐字一致；第 4 輪 API（OpenAI）轉寫在同一份三方紀錄中比對，也逐字一致。Claim 1 頁面：US6955937B1 PDF 第 15 頁（第 9–10 欄）、US6969651B1 第 12 頁（第 10 欄）。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 4 輪 API 讀圖（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次一頁，連同圖式簡單說明頁）讀取；US6969651B1 PDF 第 3 頁的 AGY 讀圖因串流中斷失敗，該頁的 API 讀圖與 root 一致，依常規未重跑，只用 API 加 root。root 先記下自己的讀法再逐頁比對；US6969651B1 第 1B 圖的 API 讀圖把「103」讀成「105」，root 重看原圖確認印的是「103」，以原圖為準記錄。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；AGY 文字審查未被過濾器擋下。r1：US6955937B1 Required 2、Optional 3，US6969651B1 Optional 1，全部採納。r2 覆核：兩案 Required 0，以 r2 定稿；US6955937B1 的 2 項 Optional 因定稿輪且文字正確未採納。各案第 1–3 圖以外的圖式未對齊；印刷原文依原樣記錄（US6955937B1 請求項 8、16「comprises further comprises」等；US6969651B1 第 6 欄第 8 行「contact holes 122-128」等）。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：兩案為 lsi-nantero metadata 候選 builder payload 中的 Nantero 公報（eligible 皆為 true），第 4 輪 API 已有 Claim 1 與圖頁結果；與同時準備的 Claim39 不重疊。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim40-apply-receipt.json（SHA256 7c95e5b27575cd23ece5098b1169380dda48702abdb802eef6f1e0173c7b0990）；claim40-post-apply-check.json（SHA256 57f1bd1b48c1559c05d15748a0a2c4b0b5b08eb344e9c830b9e1bf020cb223d4）；claim-review-batch40/local-test-receipt.json（SHA256 59b980c2de6f80641252f0563b74f2ea1a3413856f540c974ec079e7662bfa77）；claim-review-batch40/manifest.json（SHA256 a61804814be18ae822e6dc8268389680bd799d9a63a64a4092c41d899ae6895e）；claim40-integration/candidate/apply-manifest.json（SHA256 d674f2f9708b38df23d6f9f69c4727f7817e5cd3187dd241e4896d211ff5703e）；claim40-root-verification.json。
+
+---
+
 Claim39 實際進度 — 2026-11-12T06:00:26.765Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Attopsemi 公報 US8576602B2、US8649203B2、US8760904B2、US8848423B2、US8854859B2（index-batch16 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 177 增為 182；沒有新增公報或 metadata 紀錄。其餘 201 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
