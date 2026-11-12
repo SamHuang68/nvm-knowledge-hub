@@ -79577,7 +79577,92 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 2196754
               },
-              "filingDate": "2001-07-25"
+              "filingDate": "2001-07-25",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6574130B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-12",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 28,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/24/a4/e4/73e39bb56016de/US6574130.pdf",
+                  "pdfSHA256": "96319c34fdfa2fb1aaa5fb1c245195c57d9e7a275dd2fae73bb6bf724d8e1c14",
+                  "date": "2003-06-03",
+                  "dateKind": "published",
+                  "page": 28,
+                  "printedColumn": 12
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch44-audit.json#US6574130B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6574130B2 請求項 1 界定一種混合記憶體系統，包含：記憶胞核心電路，具有機電記憶胞陣列，其中每一記憶胞為交叉接面，該交叉接面之至少一元件為奈米管或奈米管帶；存取電路，用以提供陣列位址予記憶胞核心電路，以選取至少一對應記憶胞，該存取電路由半導體電路元件構成。",
+                    "limitations": [
+                      "前言：一種混合記憶體系統。",
+                      "記憶胞核心電路，具有機電記憶胞陣列，其中每一記憶胞為交叉接面，該交叉接面之至少一元件為奈米管或奈米管帶。",
+                      "存取電路，用以提供陣列位址予記憶胞核心電路，以選取至少一對應記憶胞，該存取電路由半導體電路元件構成。"
+                    ],
+                    "dependentClaimBoundary": "全部 6 項請求項印於 PDF 第 28 頁（印刷第 12 欄）。root 從原頁影像讀取其編號與依附關係：請求項 2–5 依附請求項 1，請求項 6 依附請求項 2；請求項 1 為唯一獨立請求項。請求項 2 界定記憶胞核心電路另包含第一與第二解碼器，第一解碼器回應陣列位址選取陣列內一列記憶胞，第二解碼器回應陣列位址選取陣列中至少一行記憶胞；請求項 6 界定該第一與第二解碼器以交叉接面構成，其一元件為奈米管或奈米管帶。請求項 3 與 4 界定記憶胞核心電路構成為第一個別積體電路晶片，存取電路不含於該晶片中（請求項 3），或存取電路為與第一晶片通訊之第二積體電路晶片（請求項 4）；請求項 5 界定存取電路另提供 PCI 匯流排介面。請求項 1 之兩元件之間依原文未印「and」；請求項 3–6 依原文印作「The hybrid circuit of claim」，請求項 1 與 2 則稱「hybrid memory system」。上述請求項之範圍未審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 24 頁印刷第 3 欄）將第 1 圖列為依本發明某些實施例之奈米管帶交叉記憶體元件，第 2A–B 圖（依原文以單一條目印出）為依某些實施例之記憶胞兩種狀態，第 3 圖為依某些實施例製作記憶體元件之動作；第 3a 圖無自己的條目。實施方式說明：第 1 圖例示機電記憶體陣列 100，非揮發記憶胞 103 可處於「on」狀態 105 或「off」狀態 106；每一記憶胞 103 包含由一或多個支撐 102 懸置於電性線路或導線（如 104）上方之奈米管帶 101，奈米管帶 101 與導線 104 之每一交叉形成交叉接面並界定一記憶胞，可經與奈米管帶 101 電性連通之電極 112 讀寫；支撐 102 由氮化矽（Si₃N₄）層 108 製成，其下之閘極氧化層 109 將 n 型摻雜矽線路 104 與下方矽晶圓 110 隔開（PDF 第 24 頁第 3 欄第 58 行至第 4 欄第 14 行）。合併參照第 1–2B 圖，接面 106 為奈米管帶 101 與對應線路 104 分離之第一狀態（開路），接面 105 為奈米管帶 101 朝對應線路 104 偏折之第二狀態（整流接面，例如 Schottky 或 PN）（PDF 第 24 頁第 4 欄第 14–24 行）。第 2A–B 圖之實施例中，寬約 180 nm 之奈米管帶 101 固定於較佳為氮化矽之支撐 102，帶下方之線路 104 局部區域形成不寬於帶之 n 型摻雜矽電極；自支撐 102 頂部至帶 101 附著於電極 206（見第 2B 圖）之偏折位置之相對間距 208 宜約 5–50 nm（PDF 第 24 頁第 4 欄第 45–58 行）；依原文所稱之電極「206」未標示於第 2A–2B 圖（第 2A 圖頂緣標示為 106）。PDF 第 25 頁第 5 欄第 23 行至第 6 欄第 22 行說明第 3 圖之製法：第一中間結構 302 包含矽基板 110、絕緣層 109（如二氧化矽）與界定支撐 102 之氮化矽層 108，支撐間有導電線路 104，線路上方之犧牲層 304 與支撐頂面界定平面 306；表面 306 承接觸媒 308（如鐵、鉬或鈷，以旋塗施加）形成第二中間結構 310；長出單壁奈米碳管不織布之交纏層 312（約 800–1200 °C），形成第三中間結構 314；以光阻圖案化層 312，留下橫越線路 104、位於平面 306 上之奈米管帶 101，形成露出犧牲層 304 部分 320 之第四中間結構 318；以 HF 等酸移除犧牲層 304，形成懸置於線路 104 上方、由支撐 102 支撐之奈米管帶 101 陣列 322，其後以金屬化形成如第 1 圖之電極 112。上述段落未提及標號 316 與第 3a 圖。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–6 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6574130B2 claims a hybrid memory system, comprising: a memory cell core circuit having an array of electromechanical memory cells, in which each cell is a crossbar junction at least one element of which is a nanotube or a nanotube ribbon; an access circuit for providing array addresses to the memory cell core circuit to select at least one corresponding cell, the access circuit being constructed of semiconductor circuit elements.",
+                    "limitations": [
+                      "Preamble: a hybrid memory system.",
+                      "A memory cell core circuit having an array of electromechanical memory cells, in which each cell is a crossbar junction at least one element of which is a nanotube or a nanotube ribbon.",
+                      "An access circuit for providing array addresses to the memory cell core circuit to select at least one corresponding cell, the access circuit being constructed of semiconductor circuit elements."
+                    ],
+                    "dependentClaimBoundary": "All 6 claims are printed on PDF page 28 (printed column 12). Root read their numbering and dependency from the original page image: Claims 2-5 depend on Claim 1 and Claim 6 on Claim 2; Claim 1 is the only independent claim. Claim 2 adds a first and second decoder in the memory cell core circuit, the first responsive to the array addresses to select a row of cells within the array and the second to select at least one column of cells in the array; Claim 6 constructs the first and second decoders with crossbar junctions, one element of which is a nanotube or a nanotube ribbon. Claims 3 and 4 construct the memory cell core circuit as a first individual integrated circuit chip, with the access circuit not included in that chip (Claim 3) or a second integrated circuit chip in communication with the first chip (Claim 4); Claim 5 has the access circuit further provide a PCI bus interface. As printed, Claim 1 has no \"and\" between its two elements, and Claims 3-6 open \"The hybrid circuit of claim\" while Claims 1 and 2 name a \"hybrid memory system\". The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 24, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device according to certain embodiments of the invention, FIGS. 2A–B (one printed entry) as two states of a memory cell, and FIG. 3 as acts of making memory devices; FIG. 3a has no entry of its own. The detailed description describes FIG. 1 as an exemplary electromechanical memory array 100 whose non volatile memory cells 103 can be in an \"on\" state 105 or \"off\" state 106; each memory cell 103 includes a nanotube ribbon 101 suspended by one or more supports 102 over electrical traces or wires, e.g., 104, each crossing of a ribbon 101 and a wire 104 forming a crossbar junction that defines a memory cell, read or written through electrodes 112 in electrical communication with ribbons 101; the supports 102 are made from a layer 108 of silicon nitride (Si₃N₄), and a gate oxide layer 109 below separates the n-doped silicon traces 104 from an underlying silicon wafer 110 (PDF page 24, column 3, line 58 to column 4, line 14). Referring conjointly to FIGS. 1–2B, junction 106 is the cell in a first state with nanotube ribbon 101 separated from the corresponding trace 104 (an open circuit) and junction 105 is the cell in a second state with ribbon 101 deflected toward trace 104 (a rectified junction, e.g. Schottky or PN) (PDF page 24, column 4, lines 14-24). Under the embodiments shown in FIGS. 2A–B, a nanotube ribbon 101 about 180 nm wide is pinned to a support 102 preferably of silicon nitride, the local area of trace 104 under the ribbon forming an n-doped silicon electrode no wider than the belt; the relative separation 208 from the top of support 102 to the deflected position where belt 101 attaches to electrode 206 (see FIG. 2B) should be about 5-50 nm (PDF page 24, column 4, lines 45-58); the electrode \"206\" named there, as printed, is not labeled in FIGS. 2A-2B (FIG. 2A labels 106 at the top edge). PDF page 25, column 5, line 23 to column 6, line 22 describe the method of FIG. 3: a first intermediate structure 302 with a silicon substrate 110, an insulating layer 109 (such as silicon dioxide) and a silicon nitride layer 108 defining supports 102, conductive traces 104 between the supports, and sacrificial layers 304 above the traces defining a planar surface 306 with the support tops; surface 306 receives a catalyst 308 (e.g. iron, molybdenum or cobalt, spin-coated) forming a second intermediate structure 310; a matted layer 312 of single-walled carbon nanotubes is grown as a non-woven fabric (about 800-1200 C), forming a third intermediate structure 314; patterning layer 312 with photoresist leaves ribbons 101 crossing the traces 104 on surface 306, forming a fourth intermediate structure 318 with portions 320 of the sacrificial layer 304 exposed; an acid such as HF removes layer 304, forming an array 322 of ribbons 101 suspended over traces 104 and supported by supports 102, and metalization then forms electrodes such as 112 of FIG. 1. These passages do not name label 316 or FIG. 3a. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-6, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 7,
+                    "discussionPage": 24,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 7 頁，第 1/16 張）描述為依本發明某些實施例之奈米管帶交叉記憶體元件（圖式簡單說明，PDF 第 24 頁第 3 欄）。PDF 第 24 頁第 3 欄第 58 行至第 4 欄第 14 行說明機電記憶體陣列 100：可處於「on」狀態 105 或「off」狀態 106 之記憶胞 103、由支撐 102 懸置於線路 104 上方之奈米管帶 101、電極 112，以及氮化矽層 108、閘極氧化層 109 與矽晶圓 110。root 檢視此頁見第 1 圖標示 100、101、102、103、104、105、106、108、109、110、112（101、102 與 112 各印三次），與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 7, sheet 1 of 16) is described as a nanotube belt crossbar memory device according to certain embodiments of the invention (brief description, PDF page 24, column 3). PDF page 24, column 3, line 58 to column 4, line 14 describe electromechanical memory array 100: memory cells 103 in an \"on\" state 105 or \"off\" state 106, a nanotube ribbon 101 suspended by supports 102 over traces 104, electrodes 112, and the silicon nitride layer 108, gate oxide layer 109 and silicon wafer 110. Root found labels 100, 101, 102, 103, 104, 105, 106, 108, 109, 110 and 112 in FIG. 1 (101, 102 and 112 each printed three times), consistent with this description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 8,
+                    "discussionPage": 24,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A 與 2B 圖（PDF 第 8 頁，第 2/16 張）依第 2A–B 圖之單一條目描述為依某些實施例之記憶胞兩種狀態（圖式簡單說明，PDF 第 24 頁第 3 欄）。PDF 第 24 頁第 4 欄第 14–24 行說明接面 106（奈米管帶 101 與線路 104 分離之第一狀態）與接面 105（奈米管帶 101 朝線路 104 偏折之第二狀態），PDF 第 24 頁第 4 欄第 45–58 行說明寬約 180 nm、固定於支撐 102 之奈米管帶 101，以及自支撐 102 頂部至偏折位置之相對間距 208。root 檢視此頁見第 2A 圖標示 101、102（印兩次）、104、106、208，第 2B 圖標示 101、102（印兩次）、104、105，與上述說明一致；該段依原文所稱之電極「206」未標示於此兩圖。",
+                      "en": "FIGS. 2A and 2B (PDF page 8, sheet 2 of 16) are described by the single FIGS. 2A–B entry as two states of a memory cell according to certain embodiments of the invention (brief description, PDF page 24, column 3). PDF page 24, column 4, lines 14-24 describe junction 106 (the first state, nanotube ribbon 101 separated from trace 104) and junction 105 (the second state, ribbon 101 deflected toward trace 104), and PDF page 24, column 4, lines 45-58 describe a nanotube ribbon 101 about 180 nm wide pinned to a support 102 and the relative separation 208 from the top of support 102 to the deflected position. Root found labels 101, 102 (printed twice), 104, 106 and 208 in FIG. 2A and 101, 102 (printed twice), 104 and 105 in FIG. 2B, consistent with this description; the electrode \"206\" named in that passage, as printed, is not labeled in these figures."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 9,
+                    "discussionPage": 25,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖與第 3a 圖（PDF 第 9 頁，第 3/16 張）：第 3 圖描述為依某些實施例製作記憶體元件之動作（圖式簡單說明，PDF 第 24 頁第 3 欄），第 3a 圖無自己的條目。PDF 第 25 頁第 5 欄第 23 行至第 6 欄第 22 行說明第一中間結構 302（矽基板 110、絕緣層 109、由氮化矽層 108 界定之支撐 102、線路 104、犧牲層 304 與平面 306）、觸媒 308 與第二中間結構 310、奈米管交纏層 312 與第三中間結構 314、奈米管帶 101 與露出犧牲層部分 320 之第四中間結構 318，以及移除犧牲層 304 後之奈米管帶陣列 322。root 檢視此頁見第 3 圖以左側括號連接之五個階段，標示 101（印五次）、102、104（各印兩次）、108、109、110、302、304（印六次）、306、308、310、312、314、316、318、320（印四次）、322，以及結構 314 上標示「3a」之虛線圓；第 3a 圖放大該虛線圓之交纏奈米管層 312，附標示「500 nm」之比例尺。上述標示與說明一致；標號 316 與第 3a 圖未見於上述段落。",
+                      "en": "FIGS. 3 and 3a (PDF page 9, sheet 3 of 16): FIG. 3 is described as acts of making memory devices according to certain embodiments of the invention (brief description, PDF page 24, column 3); FIG. 3a has no entry of its own. PDF page 25, column 5, line 23 to column 6, line 22 describe a first intermediate structure 302 (silicon substrate 110, insulating layer 109, supports 102 defined by silicon nitride layer 108, traces 104, sacrificial layers 304 and planar surface 306), catalyst 308 and the second intermediate structure 310, the matted nanotube layer 312 and the third intermediate structure 314, ribbons 101 and the fourth intermediate structure 318 with exposed portions 320 of the sacrificial layer, and the array 322 of ribbons after sacrificial layer 304 is removed. Root found in FIG. 3 five stages joined by a brace on the left, with labels 101 (printed five times), 102 and 104 (each printed twice), 108, 109, 110, 302, 304 (printed six times), 306, 308, 310, 312, 314, 316, 318, 320 (printed four times) and 322, and a dashed circle marked \"3a\" on structure 314; FIG. 3a enlarges that circle, showing the matted nanotube layer 312 with a scale bar marked \"500 nm\". These labels are consistent with the description; label 316 and FIG. 3a are not named in those passages."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6784028B2",
@@ -79654,7 +79739,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 3224372
               },
-              "filingDate": "2001-12-28"
+              "filingDate": "2001-12-28",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6784028B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-12",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 43,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/d9/91/5c/2bab72d5998549/US6784028.pdf",
+                  "pdfSHA256": "8de121d45cafcda6b3384329be190b18be8e560db62f30f060ae32536090c8cb",
+                  "date": "2004-08-31",
+                  "dateKind": "published",
+                  "page": 41,
+                  "printedColumn": 13
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch44-audit.json#US6784028B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6784028B2 請求項 1 界定一種製作機電電路元件之方法，包含：提供下結構，其具有下支撐結構與下導電元件；於下結構之上表面形成奈米管帶，使其接觸下支撐結構；於奈米管帶上方形成上結構，該上結構包含上支撐結構與上導電元件。",
+                    "limitations": [
+                      "前言：一種製作機電電路元件之方法。",
+                      "提供下結構，其具有下支撐結構與下導電元件。",
+                      "於下結構之上表面形成奈米管帶，使其接觸下支撐結構。",
+                      "於奈米管帶上方形成上結構，該上結構包含上支撐結構與上導電元件。"
+                    ],
+                    "dependentClaimBoundary": "全部 50 項請求項印於 PDF 第 41–43 頁（印刷第 13–18 欄）；請求項 1 在 PDF 第 41 頁第 13 欄。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1、15、20、21、23、26、28、30、41、43、45 與 46，其餘依附關係為：請求項 2、5、6、7、12、13、14 依附請求項 1，3、4 依附 2，8、9、11 依附 7，10 依附 9，16、17、19 依附 15，18 依附 17，22 依附 21，24、25 依附 23，27 依附 26，29 依附 28，31、32、35、38、40 依附 30，33 依附 32，34 依附 33，36 依附 35，37 依附 36，39 依附 38，42 依附 41，44 依附 43，47、49、50 依附 46，48 依附 47。請求項 15、20、21、23、26、28、30、41 與 43 均包含請求項 1 之三步驟，另分別界定：上下結構之犧牲層於移除後使奈米管帶懸置於上下支撐結構之間（請求項 15）；奈米管帶由奈米管不織布經圖案化與蝕刻選擇性移除材料而成（請求項 20）；於下結構上表面長出不織布並移除部分以形成奈米管帶（請求項 21）；以犧牲層、摻雜矽、絕緣材料回蝕、閘極介電層與電性接地層形成上結構之不同順序（請求項 23、26 與 28）；上支撐結構對準下支撐結構、犧牲材料對準下導電元件、上導電元件位於部分上支撐結構與部分犧牲材料上方（請求項 30）；沉積犧牲材料與摻雜矽、圖案化上導電元件並移除與下導電元件垂直對準之犧牲材料（請求項 41）；以及下結構之第一型犧牲材料與上方之第二型犧牲材料依序移除（請求項 43）。請求項 45 依原文逐字重複請求項 1 之三步驟；請求項 46 界定提供下結構、於其上表面形成奈米管帶、於其上方形成上結構，且至少一結構具有與奈米管帶接觸、其後被移除之犧牲材料區域。依附項界定例如：奈米管帶與下導電元件縱軸交叉（請求項 2）、約 90 度（請求項 4）、上下導電元件為摻雜矽（請求項 5、6）、不織布、單層、預定圖案與微影製程（請求項 7–11）、上導電元件與下導電元件垂直對準或水平偏移（請求項 12、13）、濕式或乾式化學蝕刻（請求項 17–19）、觸媒（請求項 22）、選擇性 CVD（請求項 39）、RIE 後再蝕刻（請求項 42）、兩型犧牲材料蝕刻特性不同（請求項 44），以及凹部、交叉導電線路、錨定與固定奈米管帶（請求項 47–50）。依原文：請求項 1 各步驟之間未印「and」；請求項 14 印作「the upper electrically conductive elements is formed」；請求項 15 印作「wherein lower structure is provided」；請求項 28、38 與 43 印作「the upper support structure is formed by」；請求項 34 印作「The method of 33」，未印「claim」。上述請求項之範圍未審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 36 頁印刷第 3 欄）將第 1 圖列為依本發明某些實施例之奈米管帶交叉記憶體元件，第 2–4 圖（依原文以單一條目印出）為依某些實施例之記憶胞三種狀態。實施方式說明（PDF 第 36 頁第 4 欄第 64 行至 PDF 第 37 頁第 5 欄第 32 行）：第 1 圖以分解圖例示機電記憶體陣列 100，奈米管帶 101 層位於上結構 102 與下結構 103 之間；下結構 103 包含位於大致平行、向上突出之支撐 105 之間之大致平行導電線路 104，線路與支撐大致垂直於奈米管帶 101，並配置於閘極氧化層 109 與矽基板 110 上；上結構 102 類似地包含位於向下突出之支撐 115 之間之導電線路 114，配置於閘極氧化層 119 與矽基板 120 上；奈米管帶 101 寬約 180 nm，線路 104、114 較佳為不寬於帶之 n 型摻雜矽，支撐較佳為旋塗玻璃（SOG）等絕緣材料，高約 100 nm 至 1 micron。依原文，該段稱奈米管帶「pinned to insulating supports 102」並稱支撐為「102 and 112」，惟第 1 圖將 102 標示為上結構、支撐標示為 105 與 115。PDF 第 37 頁第 5 欄第 58 行至第 6 欄第 26 行說明第 2–4 圖為一記憶胞各狀態之剖面圖：狀態 106 指定為「off」，狀態 107 與 108 為「on」；狀態 106 時奈米管帶 101 與導電線路 104、114 均相隔距離 110；狀態 107（第 3 圖）時奈米管帶朝線路 104 偏折，狀態 108（第 4 圖）時朝線路 114 偏折；支撐 102 間橫向間距約 180 nm 時，自絕緣支撐 102 頂部至帶 101 附著於電極 104 或 114 之偏折位置之相對間距 110 宜約 5–50 nm（依原文再次以 102 稱絕緣支撐）。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–50 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6784028B2 claims a method of producing an electromechanical circuit element, comprising: providing a lower structure having lower support structures and a lower electrically conductive element; forming a nanotube ribbon on an upper surface of the lower structure so as to contact the lower support structures; forming an upper structure over the nanotube ribbon, the upper structure including upper support structures and an upper electrically conductive element.",
+                    "limitations": [
+                      "Preamble: a method of producing an electromechanical circuit element.",
+                      "Providing a lower structure having lower support structures and a lower electrically conductive element.",
+                      "Forming a nanotube ribbon on an upper surface of the lower structure so as to contact the lower support structures.",
+                      "Forming an upper structure over the nanotube ribbon, the upper structure including upper support structures and an upper electrically conductive element."
+                    ],
+                    "dependentClaimBoundary": "All 50 claims are printed on PDF pages 41-43 (printed columns 13-18); Claim 1 is on PDF page 41, column 13. Root read their numbering and dependency from the original page images: the independent claims are 1, 15, 20, 21, 23, 26, 28, 30, 41, 43, 45 and 46; Claims 2, 5, 6, 7, 12, 13 and 14 depend on Claim 1, 3 and 4 on 2, 8, 9 and 11 on 7, 10 on 9, 16, 17 and 19 on 15, 18 on 17, 22 on 21, 24 and 25 on 23, 27 on 26, 29 on 28, 31, 32, 35, 38 and 40 on 30, 33 on 32, 34 on 33, 36 on 35, 37 on 36, 39 on 38, 42 on 41, 44 on 43, 47, 49 and 50 on 46, and 48 on 47. Claims 15, 20, 21, 23, 26, 28, 30, 41 and 43 each include the three steps of Claim 1 and add: sacrificial layers in the lower and upper structures removed to suspend the ribbon between the upper and lower support structures (Claim 15); the ribbon made from a non-woven fabric of nanotubes patterned and etched to selectively remove material (Claim 20); a non-woven fabric grown on the upper surface of the lower structure with portions removed to form the ribbon (Claim 21); different sequences of sacrificial layer, doped silicon, insulating material and backetching, gate dielectric layer and electrical ground layer forming the upper structure (Claims 23, 26 and 28); upper supports aligned with the lower supports, sacrificial material aligned with the lower conductive element and the upper conductive element over a portion of an upper support and of the sacrificial material (Claim 30); depositing sacrificial material and doped silicon, patterning the upper conductive element and removing the sacrificial material vertically aligned with the lower conductive element (Claim 41); and a first type of sacrificial material in the lower structure and a second type above, removed in turn (Claim 43). Claim 45 repeats the three steps of Claim 1 word for word, as printed; Claim 46 recites providing a lower structure, forming a nanotube ribbon on its upper surface and forming an upper structure over it, at least one structure having a region of sacrificial material in contact with the ribbon that the method removes. The dependent claims recite, for example, the ribbon crossing the longitudinal axis of the lower conductive element (Claim 2) at about 90 degrees (Claim 4), doped silicon lower and upper elements (Claims 5 and 6), a non-woven fabric, monolayer, predefined pattern and lithographic process (Claims 7-11), the upper element vertically aligned with or horizontally offset from the lower element (Claims 12 and 13), wet or dry chemical etchants (Claims 17-19), a catalyst (Claim 22), a selective CVD process (Claim 39), RIE followed by a further etch (Claim 42), two sacrificial types with different etching characteristics (Claim 44), and recesses, crossing conductive traces, anchoring and pinning of the ribbon (Claims 47-50). As printed: Claim 1 has no \"and\" between its steps; Claim 14 says \"the upper electrically conductive elements is formed\"; Claim 15 says \"wherein lower structure is provided\"; Claims 28, 38 and 43 say \"the upper support structure is formed by\"; Claim 34 reads \"The method of 33\" without \"claim\". The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 36, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device according to certain embodiments of the invention and FIGS. 2–4 (one printed entry) as three states of a memory cell. The detailed description (PDF page 36, column 4, line 64 to PDF page 37, column 5, line 32) describes FIG. 1 as an exemplary electromechanical memory array 100 in exploded view, with a layer of nanotube ribbons 101 between an upper structure 102 and a lower structure 103; the lower structure 103 includes generally parallel electrically conductive traces 104 between generally parallel, upwardly-protruding supports 105, generally perpendicular to the ribbons 101 and arranged over a gate oxide layer 109 and silicon substrate 110; the upper structure 102 similarly includes traces 114 between downwardly-protruding supports 115 over a gate oxide layer 119 and silicon substrate 120; the ribbon 101 is about 180 nm wide, the traces 104 and 114 are preferably n-doped silicon no wider than the belt, and the supports are preferably insulating material such as spin-on-glass (SOG), about 100 nm to 1 micron high. As printed, that passage says the ribbon is \"pinned to insulating supports 102\" and calls the supports \"102 and 112\", while FIG. 1 labels 102 as the upper structure and the supports 105 and 115. PDF page 37, column 5, line 58 to column 6, line 26 describe FIGS. 2–4 as cross-sectional diagrams of a cell in its states: state 106 assigned as \"off\" and states 107 and 108 as \"on\"; in state 106 the ribbon 101 is separated from both traces 104 and 114 by a distance 110; in state 107 (FIG. 3) it is deflected toward trace 104 and in state 108 (FIG. 4) toward trace 114; with a lateral support spacing of about 180 nm, the relative separation 110 from the top of an insulating support 102 to the deflected position where belt 101 attaches to electrode 104 or 114 should be about 5-50 nm (again naming the support 102, as printed). Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-50, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 11,
+                    "discussionPage": 36,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 11 頁，第 1/24 張；圖面橫向印於直式表頭之下）描述為依本發明某些實施例之奈米管帶交叉記憶體元件（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 36 頁第 4 欄第 64 行至 PDF 第 37 頁第 5 欄第 32 行以分解圖說明記憶體陣列 100：位於上結構 102 與下結構 103 之間之奈米管帶 101 層；下結構 103 之導電線路 104 位於向上突出之支撐 105 之間，配置於閘極氧化層 109 與矽基板 110 上；上結構 102 之導電線路 114 位於向下突出之支撐 115 之間，配置於閘極氧化層 119 與矽基板 120 上。root 檢視此頁見第 1 圖標示 100、101、102、103、104、105、109、110、114、115、119、120（101、105 與 115 各印兩次，104 印三次），與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 11, sheet 1 of 24; drawn sideways under the upright sheet header) is described as a nanotube belt crossbar memory device according to certain embodiments of the invention (brief description, PDF page 36, column 3). PDF page 36, column 4, line 64 to PDF page 37, column 5, line 32 describe memory array 100 in exploded view: a layer of nanotube ribbons 101 between an upper structure 102 and a lower structure 103; the lower structure 103 has conductive traces 104 between upwardly-protruding supports 105 over gate oxide layer 109 and silicon substrate 110; the upper structure 102 has conductive traces 114 between downwardly-protruding supports 115 over gate oxide layer 119 and silicon substrate 120. Root found labels 100, 101, 102, 103, 104, 105, 109, 110, 114, 115, 119 and 120 in FIG. 1 (101, 105 and 115 each printed twice and 104 three times), consistent with this description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 12,
+                    "discussionPage": 37,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 12 頁，第 2/24 張）依第 2–4 圖之單一條目描述為依某些實施例之記憶胞三種狀態之一（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 37 頁第 5 欄第 58 行至第 6 欄第 3 行說明第 2–4 圖為一記憶胞各狀態之剖面圖：狀態 106 指定為「off」，此時奈米管帶 101 與導電線路 104、114 均相隔距離 110。root 檢視此頁見第 2 圖標示 101、104、105、106、110（印兩次，為帶上下兩個雙箭頭間隙）、114、115，與上述說明一致。",
+                      "en": "FIG. 2 (PDF page 12, sheet 2 of 24) is described by the single FIGS. 2–4 entry as one of three states of a memory cell according to certain embodiments of the invention (brief description, PDF page 36, column 3). PDF page 37, column 5, line 58 to column 6, line 3 describe FIGS. 2–4 as cross-sectional diagrams of a cell in its states: state 106 is assigned as \"off\", with the ribbon 101 separated from both conductive traces 104 and 114 by a distance 110. Root found labels 101, 104, 105, 106, 110 (printed twice, the double-arrow gaps above and below the ribbon), 114 and 115 in FIG. 2, consistent with this description."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 13,
+                    "discussionPage": 37,
+                    "discussionColumn": 6,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 13 頁，第 3/24 張）依第 2–4 圖之單一條目描述為依某些實施例之記憶胞三種狀態之一（圖式簡單說明，PDF 第 36 頁第 3 欄）。PDF 第 37 頁第 6 欄第 3–5 行說明記憶胞處於第 3 圖所示之狀態 107 時，奈米管帶朝線路 104 偏折；第 6 欄第 14–26 行說明自絕緣支撐（依原文標為 102）頂部至帶 101 附著於電極 104 或 114 之偏折位置之相對間距 110 宜約 5–50 nm。root 檢視此頁見第 3 圖標示 101、104、105、107、114、115，奈米管帶 101 朝線路 104 向下偏折，與上述說明一致。",
+                      "en": "FIG. 3 (PDF page 13, sheet 3 of 24) is described by the single FIGS. 2–4 entry as one of three states of a memory cell according to certain embodiments of the invention (brief description, PDF page 36, column 3). PDF page 37, column 6, lines 3-5 describe the cell in state 107, shown in FIG. 3, with the ribbon deflected toward trace 104; column 6, lines 14-26 give the relative separation 110 from the top of an insulating support (numbered 102, as printed) to the deflected position where belt 101 attaches to electrode 104 or 114 as about 5-50 nm. Root found labels 101, 104, 105, 107, 114 and 115 in FIG. 3, with ribbon 101 deflected down toward trace 104, consistent with this description."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6836424B2",
@@ -79731,7 +79903,92 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 2766215
               },
-              "filingDate": "2003-03-05"
+              "filingDate": "2003-03-05",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6836424B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-12",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 33,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/95/1b/a0/a377ab6db29b63/US6836424.pdf",
+                  "pdfSHA256": "77d806ab21b27db465c6797d09bb90b6c745781e0a7e08b755b41b6c1d6d9d33",
+                  "date": "2004-12-28",
+                  "dateKind": "published",
+                  "page": 32,
+                  "printedColumn": 12
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch44-audit.json#US6836424B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6836424B2 請求項 1 界定一種混合記憶體電路，包含：機電記憶胞，具有至少兩電極，其中該兩電極之至少一者由多個奈米管形成，且第一電極與第二電極交叉；存取電路，由半導體電路元件構成，用以提供定址記憶胞電路，以啟動該機電記憶胞進行讀取與寫入操作，其中寫入操作使由多個奈米管形成之該一電極偏折至對應資訊狀態之物理狀態，且讀取操作不改變該偏折狀態。",
+                    "limitations": [
+                      "前言：一種混合記憶體電路。",
+                      "機電記憶胞，具有至少兩電極，其中該兩電極之至少一者由多個奈米管形成，且第一電極與第二電極交叉。",
+                      "存取電路，由半導體電路元件構成，用以提供定址記憶胞電路，以啟動該機電記憶胞進行讀取與寫入操作，其中寫入操作使由多個奈米管形成之該一電極偏折至對應資訊狀態之物理狀態，且讀取操作不改變該偏折狀態。"
+                    ],
+                    "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 32–33 頁（印刷第 12–14 欄）；請求項 1 在 PDF 第 32 頁第 12 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–4 與 7–10 依附請求項 1，請求項 5、6 依附請求項 4，請求項 11 依附請求項 9，請求項 13、14、17、18、19 依附請求項 12，請求項 15、16 依附請求項 14；請求項 12 為另一獨立請求項（混合技術電路：具至少兩電極之機電電路，至少一電極由多個奈米管形成，第一電極以間隔關係與第二電極交叉，該一電極可相對另一電極物理偏折以改變其間距；以及由半導體元件構成、控制該一電極物理偏折之控制電路）。請求項 2–11 界定：記憶胞電路構成於第一密封封裝內而存取電路位於該封裝外（請求項 2）、存取電路另提供 PCI 匯流排介面（請求項 3）、該一電極由奈米碳管構成（請求項 4），其為單壁奈米碳管（請求項 5）或實質上為單層奈米碳管（請求項 6）、兩電極實質平行於基板主表面（請求項 7）、記憶胞之資訊狀態為非揮發（請求項 8）、該奈米管電極為具界定長度與寬度之界定形狀電極（請求項 9），以及該奈米管電極於第一偏折狀態與另一電極保持間隔、於第二偏折狀態接觸另一電極（請求項 10 與 11）；請求項 13–19 界定：機電胞電路構成於第一個別積體電路晶片封裝內而存取電路位於該封裝外（請求項 13）、奈米碳管（請求項 14）、單壁（請求項 15）或實質單層（請求項 16）、兩電極平行於基板主表面（請求項 17）、界定形狀電極（請求項 18），以及控制電路包含 CMOS 電路（請求項 19）。請求項 1 依原文印作「for providing addressing the memory cell circuit」，兩元件之間未印「and」；請求項 2–11 依原文印作「The hybrid circuit of claim」，請求項 1 則稱「hybrid memory circuit」；請求項 13 依原文稱「electromechanical cell circuit」與「access circuit」，惟請求項 12 界定者為機電電路與控制電路。上述請求項之範圍未審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 28 頁印刷第 3 欄）將第 1 圖列為依本發明某些實施例之奈米管帶交叉記憶體元件，第 2A-B 圖（依原文以單一條目印出）為依某些實施例之記憶胞兩種狀態，第 3 圖為依某些實施例製作記憶體元件之動作；第 3a 圖無自己的條目。實施方式說明：第 1 圖例示機電記憶體陣列 100，非揮發記憶胞 103 可處於「on」狀態 105 或「off」狀態 106；每一記憶胞 103 包含由一或多個支撐 102 懸置於電性線路或導線（如 104）上方之奈米管帶 101，奈米管帶 101 與導線 104 之每一交叉形成交叉接面並界定一記憶胞，可經與奈米管帶 101 電性連通之電極 112 讀寫；支撐 102 由氮化矽（Si₃N₄）層 108 製成，其下之閘極氧化層 109 將 n 型摻雜矽線路 104 與下方矽晶圓 110 隔開（PDF 第 28 頁第 3 欄第 62 行至第 4 欄第 16 行）。合併參照第 1-2B 圖，接面 106 為奈米管帶 101 與對應線路 104 分離之第一狀態（開路），接面 105 為奈米管帶 101 朝對應線路 104 偏折之第二狀態（整流接面，例如 Schottky 或 PN）（PDF 第 28 頁第 4 欄第 17–27 行）。第 2A-B 圖之實施例中，寬約 180 nm 之奈米管帶 101 固定於較佳為氮化矽之支撐 102，帶下方之線路 104 局部區域形成不寬於帶之 n 型摻雜矽電極；自支撐 102 頂部至帶 101 附著於電極 206（見第 2B 圖）之偏折位置之相對間距 208 宜約 5–50 nm（PDF 第 28 頁第 4 欄第 47–60 行）；依原文所稱之電極「206」未標示於第 2A–2B 圖（第 2A 圖頂緣標示為 106）。PDF 第 29 頁第 5 欄第 25 行至第 6 欄第 25 行說明第 3 圖之製法：第一中間結構 302 包含矽基板 110、絕緣層 109（如二氧化矽）與界定支撐 102 之氮化矽層 108，支撐間有導電線路 104，線路上方之犧牲層 304 與支撐頂面界定平面 306；表面 306 承接觸媒 308（如鐵、鉬或鈷，以旋塗施加）形成第二中間結構 310；長出單壁奈米碳管不織布之交纏層 312（約 800–1200 °C），形成第三中間結構 314；以光阻圖案化層 312，留下橫越線路 104、位於平面 306 上之奈米管帶 101，形成露出犧牲層 304 部分 320 之第四中間結構 318；以 HF 等酸移除犧牲層 304，形成懸置於線路 104 上方、由支撐 102 支撐之奈米管帶 101 陣列 322，其後以金屬化形成如第 1 圖之電極 112。上述段落未提及標號 316 與第 3a 圖。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–19 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6836424B2 claims a hybrid memory circuit, comprising: an electromechanical memory cell having at least two electrodes and in which at least one of the two electrodes is formed of a plurality of nanotubes and in which the first electrode crosses the second electrode; an access circuit constructed of semiconductor circuit elements for providing addressing the memory cell circuit so as to activate the electromechanical memory cell for read and write operations, wherein write operations cause the one electrode formed of a plurality of nanotubes to deflect to a physical state corresponding to an information state, and wherein read operations do not change the deflected state.",
+                    "limitations": [
+                      "Preamble: a hybrid memory circuit.",
+                      "An electromechanical memory cell having at least two electrodes and in which at least one of the two electrodes is formed of a plurality of nanotubes and in which the first electrode crosses the second electrode.",
+                      "An access circuit constructed of semiconductor circuit elements for providing addressing the memory cell circuit so as to activate the electromechanical memory cell for read and write operations, wherein write operations cause the one electrode formed of a plurality of nanotubes to deflect to a physical state corresponding to an information state, and wherein read operations do not change the deflected state."
+                    ],
+                    "dependentClaimBoundary": "All 19 claims are printed on PDF pages 32-33 (printed columns 12-14); Claim 1 is on PDF page 32, column 12. Root read their numbering and dependency from the original page images: Claims 2-4 and 7-10 depend on Claim 1, Claims 5 and 6 on Claim 4, Claim 11 on Claim 9, Claims 13, 14, 17, 18 and 19 on Claim 12, and Claims 15 and 16 on Claim 14; Claim 12 is a further independent claim (a hybrid technology circuit: an electromechanical circuit having at least two electrodes, at least one formed of a plurality of nanotubes, the first crossing the second in spaced relation, the one electrode physically deflectable relative to the other to alter the distance of that spaced relation; and a control circuit constructed of semiconductor elements for controlling the physical deflection of the one electrode). Claims 2-11 recite the memory cell circuit within a first hermetic package with the access circuit external to it (Claim 2), a PCI bus interface (Claim 3), the one electrode of carbon nanotubes (Claim 4), single-walled (Claim 5) or substantially a monolayer (Claim 6), the first and second electrodes substantially parallel to a major surface of a substrate (Claim 7), a non-volatile information state (Claim 8), an electrode of defined shape including a defined length and width (Claim 9), and the nanotube electrode in spaced relation to the other electrode in a first deflected state and contacting it in a second deflected state (Claims 10 and 11); Claims 13-19 recite the electromechanical cell circuit within a first individual integrated circuit chip package with the access circuit external to it (Claim 13), carbon nanotubes (Claim 14), single-walled (Claim 15) or substantially a monolayer (Claim 16), parallel electrodes (Claim 17), an electrode of defined shape (Claim 18), and a control circuit that includes CMOS circuits (Claim 19). As printed, Claim 1 says \"for providing addressing the memory cell circuit\" and has no \"and\" between its two elements; Claims 2-11 open \"The hybrid circuit of claim\" while Claim 1 names a \"hybrid memory circuit\"; and Claim 13 names an \"electromechanical cell circuit\" and an \"access circuit\", which Claim 12 does not recite (Claim 12 recites an electromechanical circuit and a control circuit). The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 28, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device according to certain embodiments of the invention, FIGS. 2A-B (one printed entry) as two states of a memory cell, and FIG. 3 as acts of making memory devices; FIG. 3a has no entry of its own. The detailed description describes FIG. 1 as an exemplary electromechanical memory array 100 whose non volatile memory cells 103 can be in an \"on\" state 105 or \"off\" state 106; each memory cell 103 includes a nanotube ribbon 101 suspended by one or more supports 102 over electrical traces or wires, e.g., 104, each crossing of a ribbon 101 and a wire 104 forming a crossbar junction that defines a memory cell, read or written through electrodes 112 in electrical communication with ribbons 101; the supports 102 are made from a layer 108 of silicon nitride (Si₃N₄), and a gate oxide layer 109 below separates the n-doped silicon traces 104 from an underlying silicon wafer 110 (PDF page 28, column 3, line 62 to column 4, line 16). Referring conjointly to FIGS. 1-2B, junction 106 is the cell in a first state with nanotube ribbon 101 separated from the corresponding trace 104 (an open circuit) and junction 105 is the cell in a second state with ribbon 101 deflected toward trace 104 (a rectified junction, e.g. Schottky or PN) (PDF page 28, column 4, lines 17-27). Under the embodiments shown in FIGS. 2A-B, a nanotube ribbon 101 about 180 nm wide is pinned to a support 102 preferably of silicon nitride, the local area of trace 104 under the ribbon forming an n-doped silicon electrode no wider than the belt; the relative separation 208 from the top of support 102 to the deflected position where belt 101 attaches to electrode 206 (see FIG. 2B) should be about 5-50 nm (PDF page 28, column 4, lines 47-60); the electrode \"206\" named there, as printed, is not labeled in FIGS. 2A-2B (FIG. 2A labels 106 at the top edge). PDF page 29, column 5, line 25 to column 6, line 25 describe the method of FIG. 3: a first intermediate structure 302 with a silicon substrate 110, an insulating layer 109 (such as silicon dioxide) and a silicon nitride layer 108 defining supports 102, conductive traces 104 between the supports, and sacrificial layers 304 above the traces defining a planar surface 306 with the support tops; surface 306 receives a catalyst 308 (e.g. iron, molybdenum or cobalt, spin-coated) forming a second intermediate structure 310; a matted layer 312 of single-walled carbon nanotubes is grown as a non-woven fabric (about 800-1200 C), forming a third intermediate structure 314; patterning layer 312 with photoresist leaves ribbons 101 crossing the traces 104 on surface 306, forming a fourth intermediate structure 318 with portions 320 of the sacrificial layer 304 exposed; an acid such as HF removes layer 304, forming an array 322 of ribbons 101 suspended over traces 104 and supported by supports 102, and metalization then forms electrodes such as 112 of FIG. 1. These passages do not name label 316 or FIG. 3a. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-19, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 11,
+                    "discussionPage": 28,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 11 頁，第 1/16 張）描述為依本發明某些實施例之奈米管帶交叉記憶體元件（圖式簡單說明，PDF 第 28 頁第 3 欄）。PDF 第 28 頁第 3 欄第 62 行至第 4 欄第 16 行說明機電記憶體陣列 100：可處於「on」狀態 105 或「off」狀態 106 之記憶胞 103、由支撐 102 懸置於線路 104 上方之奈米管帶 101、電極 112，以及氮化矽層 108、閘極氧化層 109 與矽晶圓 110。root 檢視此頁見第 1 圖標示 100、101、102、103、104、105、106、108、109、110、112（101、102 與 112 各印三次），與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 11, sheet 1 of 16) is described as a nanotube belt crossbar memory device according to certain embodiments of the invention (brief description, PDF page 28, column 3). PDF page 28, column 3, line 62 to column 4, line 16 describe electromechanical memory array 100: memory cells 103 in an \"on\" state 105 or \"off\" state 106, a nanotube ribbon 101 suspended by supports 102 over traces 104, electrodes 112, and the silicon nitride layer 108, gate oxide layer 109 and silicon wafer 110. Root found labels 100, 101, 102, 103, 104, 105, 106, 108, 109, 110 and 112 in FIG. 1 (101, 102 and 112 each printed three times), consistent with this description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 12,
+                    "discussionPage": 28,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A 與 2B 圖（PDF 第 12 頁，第 2/16 張）依第 2A-B 圖之單一條目描述為依某些實施例之記憶胞兩種狀態（圖式簡單說明，PDF 第 28 頁第 3 欄）。PDF 第 28 頁第 4 欄第 17–27 行說明接面 106（奈米管帶 101 與線路 104 分離之第一狀態）與接面 105（奈米管帶 101 朝線路 104 偏折之第二狀態），PDF 第 28 頁第 4 欄第 47–60 行說明寬約 180 nm、固定於支撐 102 之奈米管帶 101，以及自支撐 102 頂部至偏折位置之相對間距 208。root 檢視此頁見第 2A 圖標示 101、102（印兩次）、104、106、208，第 2B 圖標示 101、102（印兩次）、104、105，與上述說明一致；該段依原文所稱之電極「206」未標示於此兩圖。",
+                      "en": "FIGS. 2A and 2B (PDF page 12, sheet 2 of 16) are described by the single FIGS. 2A-B entry as two states of a memory cell according to certain embodiments of the invention (brief description, PDF page 28, column 3). PDF page 28, column 4, lines 17-27 describe junction 106 (the first state, nanotube ribbon 101 separated from trace 104) and junction 105 (the second state, ribbon 101 deflected toward trace 104), and PDF page 28, column 4, lines 47-60 describe a nanotube ribbon 101 about 180 nm wide pinned to a support 102 and the relative separation 208 from the top of support 102 to the deflected position. Root found labels 101, 102 (printed twice), 104, 106 and 208 in FIG. 2A and 101, 102 (printed twice), 104 and 105 in FIG. 2B, consistent with this description; the electrode \"206\" named in that passage, as printed, is not labeled in these figures."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 13,
+                    "discussionPage": 29,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖與第 3a 圖（PDF 第 13 頁，第 3/16 張）：第 3 圖描述為依某些實施例製作記憶體元件之動作（圖式簡單說明，PDF 第 28 頁第 3 欄），第 3a 圖無自己的條目。PDF 第 29 頁第 5 欄第 25 行至第 6 欄第 25 行說明第一中間結構 302（矽基板 110、絕緣層 109、由氮化矽層 108 界定之支撐 102、線路 104、犧牲層 304 與平面 306）、觸媒 308 與第二中間結構 310、奈米管交纏層 312 與第三中間結構 314、奈米管帶 101 與露出犧牲層部分 320 之第四中間結構 318，以及移除犧牲層 304 後之奈米管帶陣列 322。root 檢視此頁見第 3 圖以左側括號連接之五個階段，標示 101（印五次）、102、104（各印兩次）、108、109、110、302、304（印六次）、306、308、310、312、314、316、318、320（印四次）、322，以及結構 314 上標示「3a」之虛線圓；第 3a 圖放大該虛線圓之交纏奈米管層 312，附標示「500 nm」之比例尺。上述標示與說明一致；標號 316 與第 3a 圖未見於上述段落。",
+                      "en": "FIGS. 3 and 3a (PDF page 13, sheet 3 of 16): FIG. 3 is described as acts of making memory devices according to certain embodiments of the invention (brief description, PDF page 28, column 3); FIG. 3a has no entry of its own. PDF page 29, column 5, line 25 to column 6, line 25 describe a first intermediate structure 302 (silicon substrate 110, insulating layer 109, supports 102 defined by silicon nitride layer 108, traces 104, sacrificial layers 304 and planar surface 306), catalyst 308 and the second intermediate structure 310, the matted nanotube layer 312 and the third intermediate structure 314, ribbons 101 and the fourth intermediate structure 318 with exposed portions 320 of the sacrificial layer, and the array 322 of ribbons after sacrificial layer 304 is removed. Root found in FIG. 3 five stages joined by a brace on the left, with labels 101 (printed five times), 102 and 104 (each printed twice), 108, 109, 110, 302, 304 (printed six times), 306, 308, 310, 312, 314, 316, 318, 320 (printed four times) and 322, and a dashed circle marked \"3a\" on structure 314; FIG. 3a enlarges that circle, showing the matted nanotube layer 312 with a scale bar marked \"500 nm\". These labels are consistent with the description; label 316 and FIG. 3a are not named in those passages."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6942921B2",
@@ -79808,7 +80065,92 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 3319357
               },
-              "filingDate": "2004-02-11"
+              "filingDate": "2004-02-11",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6942921B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-12",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 39,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/b3/45/48/27ebe9b12ceb22/US6942921.pdf",
+                  "pdfSHA256": "35c81877981977adece8b8a70ca62b25522835cfadbeabb911060abd8fff1cfb",
+                  "date": "2005-09-13",
+                  "dateKind": "published",
+                  "page": 38,
+                  "printedColumn": 16
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch44-audit.json#US6942921B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6942921B2 請求項 1 界定一種具有既定方向與大致平面延伸之製品，包含：實質平面之奈米管網，其中每一奈米管大致位於與該製品共平面之平面中並沿該製品延伸，但不受限於須與其他奈米管平行；其中該實質平面之奈米管網提供貫穿該製品之導電路徑。",
+                    "limitations": [
+                      "前言：一種具有既定方向與大致平面延伸之製品。",
+                      "實質平面之奈米管網，其中每一奈米管大致位於與該製品共平面之平面中並沿該製品延伸，但不受限於須與其他奈米管平行（依原文此處未印標點，下一元件自 PDF 第 39 頁起）。",
+                      "其中該實質平面之奈米管網提供貫穿該製品之導電路徑。"
+                    ],
+                    "dependentClaimBoundary": "全部 10 項請求項印於 PDF 第 38–39 頁（印刷第 16–18 欄）；請求項 1 自 PDF 第 38 頁第 16 欄第 62 行延續至 PDF 第 39 頁第 17 欄第 2 行。root 從原頁影像讀取其編號與依附關係：請求項 2–5 依附請求項 1，請求項 7–10 依附請求項 6；請求項 6 為另一獨立請求項（實質平面之製品，具界定形狀與方向，包含大致沿該製品既定方向延伸之非對齊奈米管紋理，各奈米管不受限於須彼此平行；該非對齊奈米管紋理提供貫穿該製品之導電路徑）。請求項 2–5 與 7–10 分別對請求項 1 與 6 附加相同四項：奈米管包含單壁奈米碳管（請求項 2、7）、多壁奈米碳管（請求項 3、8）、具不同長度之奈米管（請求項 4、9），或長度短於製品長度之奈米管（請求項 5、10）。請求項界定導電製品，未界定記憶胞、電極偏折或存取電路。上述請求項之範圍未審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 32 頁印刷第 3 欄）將第 1 圖列為依本發明某些實施例之奈米管帶交叉記憶體元件，第 2A–B 圖（依原文以單一條目印出）為依某些實施例之記憶胞兩種狀態，第 3 圖為依某些實施例製作記憶體元件之動作；第 3a 圖無自己的條目。實施方式說明：第 1 圖例示機電記憶體陣列 100，非揮發記憶胞 103 可處於「on」狀態 105 或「off」狀態 106；每一記憶胞 103 包含由一或多個支撐 102 懸置於電性線路或導線（如 104）上方之奈米管帶 101，奈米管帶 101 與導線 104 之每一交叉形成交叉接面並界定一記憶胞，可經與奈米管帶 101 電性連通之電極 112 讀寫；支撐 102 由氮化矽（依原文印作「Si3N4」，無下標）層 108 製成，其下之閘極氧化層 109 將 n 型摻雜矽線路 104 與下方矽晶圓 110 隔開（PDF 第 32 頁第 4 欄第 29–50 行）。合併參照第 1–2B 圖，接面 106 為奈米管帶 101 與對應線路 104 分離之第一狀態（開路），接面 105 為奈米管帶 101 朝對應線路 104 偏折之第二狀態（整流接面，例如 Schottky 或 PN）（PDF 第 32 頁第 4 欄第 51–61 行）。第 2A–B 圖之實施例中，寬約 180 nm 之奈米管帶 101 固定於較佳為氮化矽之支撐 102，帶下方之線路 104 局部區域形成不寬於帶之 n 型摻雜矽電極；自支撐 102 頂部至帶 101 附著於電極 206（見第 2B 圖）之偏折位置之相對間距 208 宜約 5–50 nm（PDF 第 33 頁第 5 欄第 14–24 行）；依原文所稱之電極「206」未標示於第 2A–2B 圖（第 2A 圖頂緣標示為 106）。PDF 第 33 頁第 5 欄第 59 行至第 6 欄第 58 行說明第 3 圖之製法：第一中間結構 302 包含矽基板 110、絕緣層 109（如二氧化矽）與界定支撐 102 之氮化矽層 108，支撐間有導電線路 104，線路上方之犧牲層 304 與支撐頂面界定平面 306；表面 306 承接觸媒 308（如鐵、鉬或鈷，以旋塗施加）形成第二中間結構 310；長出單壁奈米碳管不織布之交纏層 312（約 800–1200 °C），形成第三中間結構 314；以光阻圖案化層 312，留下橫越線路 104、位於平面 306 上之奈米管帶 101，形成露出犧牲層 304 部分 320 之第四中間結構 318；以 HF 等酸移除犧牲層 304，形成懸置於線路 104 上方、由支撐 102 支撐之奈米管帶 101 陣列 322，其後以金屬化形成如第 1 圖之電極 112。上述段落未提及標號 316 與第 3a 圖。第 1–3 圖以外之圖式及其段落未在此對齊。請求項 1 界定導電製品；上述第 1–3 圖之記憶體陣列與製法段落在此僅作圖式對齊，未用以界定請求項範圍。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–10 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6942921B2 claims an article having a defined orientation and a generally planar extension comprising: a substantially planar web of nanotubes, each nanotube generally lying in a plane that is coplanar with the article and extending along the article but not constrained to being parallel to other nanotubes wherein the substantially planar web of nanotubes provides a conductive pathway through the article.",
+                    "limitations": [
+                      "Preamble: an article having a defined orientation and a generally planar extension.",
+                      "A substantially planar web of nanotubes, each nanotube generally lying in a plane that is coplanar with the article and extending along the article but not constrained to being parallel to other nanotubes (no punctuation is printed here; the next element opens PDF page 39).",
+                      "Wherein the substantially planar web of nanotubes provides a conductive pathway through the article."
+                    ],
+                    "dependentClaimBoundary": "All 10 claims are printed on PDF pages 38-39 (printed columns 16-18); Claim 1 runs from PDF page 38, column 16, line 62 to PDF page 39, column 17, line 2. Root read their numbering and dependency from the original page images: Claims 2-5 depend on Claim 1 and Claims 7-10 on Claim 6; Claim 6 is a further independent claim (a substantially planar article having a defined shape and orientation comprising an unaligned texture of nanotubes generally extending in the defined orientation of the article, the nanotubes not constrained to being parallel to one another, the unaligned texture of nanotubes providing a conductive pathway through the article). Claims 2-5 and 7-10 add the same four features to Claims 1 and 6: the nanotubes include single-walled carbon nanotubes (Claims 2 and 7), multi-walled carbon nanotubes (Claims 3 and 8), nanotubes of different lengths (Claims 4 and 9), or nanotubes shorter than the length of the article (Claims 5 and 10). The claims recite a conductive article; they do not recite a memory cell, an electrode deflection or an access circuit. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 32, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device according to certain embodiments of the invention, FIGS. 2A–B (one printed entry) as two states of a memory cell, and FIG. 3 as acts of making memory devices; FIG. 3a has no entry of its own. The detailed description describes FIG. 1 as an exemplary electromechanical memory array 100 whose non volatile memory cells 103 can be in an \"on\" state 105 or \"off\" state 106; each memory cell 103 includes a nanotube ribbon 101 suspended by one or more supports 102 over electrical traces or wires, e.g., 104, each crossing of a ribbon 101 and a wire 104 forming a crossbar junction that defines a memory cell, read or written through electrodes 112 in electrical communication with ribbons 101; the supports 102 are made from a layer 108 of silicon nitride (printed \"Si3N4\" without subscripts), and a gate oxide layer 109 below separates the n-doped silicon traces 104 from an underlying silicon wafer 110 (PDF page 32, column 4, lines 29-50). Referring conjointly to FIGS. 1–2B, junction 106 is the cell in a first state with nanotube ribbon 101 separated from the corresponding trace 104 (an open circuit) and junction 105 is the cell in a second state with ribbon 101 deflected toward trace 104 (a rectified junction, e.g. Schottky or PN) (PDF page 32, column 4, lines 51-61). Under the embodiments shown in FIGS. 2A–B, a nanotube ribbon 101 about 180 nm wide is pinned to a support 102 preferably of silicon nitride, the local area of trace 104 under the ribbon forming an n-doped silicon electrode no wider than the belt; the relative separation 208 from the top of support 102 to the deflected position where belt 101 attaches to electrode 206 (see FIG. 2B) should be about 5-50 nm (PDF page 33, column 5, lines 14-24); the electrode \"206\" named there, as printed, is not labeled in FIGS. 2A-2B (FIG. 2A labels 106 at the top edge). PDF page 33, column 5, line 59 to column 6, line 58 describe the method of FIG. 3: a first intermediate structure 302 with a silicon substrate 110, an insulating layer 109 (such as silicon dioxide) and a silicon nitride layer 108 defining supports 102, conductive traces 104 between the supports, and sacrificial layers 304 above the traces defining a planar surface 306 with the support tops; surface 306 receives a catalyst 308 (e.g. iron, molybdenum or cobalt, spin-coated) forming a second intermediate structure 310; a matted layer 312 of single-walled carbon nanotubes is grown as a non-woven fabric (about 800-1200 C), forming a third intermediate structure 314; patterning layer 312 with photoresist leaves ribbons 101 crossing the traces 104 on surface 306, forming a fourth intermediate structure 318 with portions 320 of the sacrificial layer 304 exposed; an acid such as HF removes layer 304, forming an array 322 of ribbons 101 suspended over traces 104 and supported by supports 102, and metalization then forms electrodes such as 112 of FIG. 1. These passages do not name label 316 or FIG. 3a. Figures beyond FIGS. 1-3 and their passages are not aligned here. Claim 1 recites a conductive article; the memory-array and method passages for FIGS. 1-3 above are aligned here as figures only and are not used to define the claim scope.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-10, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 11,
+                    "discussionPage": 32,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 11 頁，第 1/20 張）描述為依本發明某些實施例之奈米管帶交叉記憶體元件（圖式簡單說明，PDF 第 32 頁第 3 欄）。PDF 第 32 頁第 4 欄第 29–50 行說明機電記憶體陣列 100：可處於「on」狀態 105 或「off」狀態 106 之記憶胞 103、由支撐 102 懸置於線路 104 上方之奈米管帶 101、電極 112，以及氮化矽層 108、閘極氧化層 109 與矽晶圓 110。root 檢視此頁見第 1 圖標示 100、101、102、103、104、105、106、108、109、110、112（101、102 與 112 各印三次），與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 11, sheet 1 of 20) is described as a nanotube belt crossbar memory device according to certain embodiments of the invention (brief description, PDF page 32, column 3). PDF page 32, column 4, lines 29-50 describe electromechanical memory array 100: memory cells 103 in an \"on\" state 105 or \"off\" state 106, a nanotube ribbon 101 suspended by supports 102 over traces 104, electrodes 112, and the silicon nitride layer 108, gate oxide layer 109 and silicon wafer 110. Root found labels 100, 101, 102, 103, 104, 105, 106, 108, 109, 110 and 112 in FIG. 1 (101, 102 and 112 each printed three times), consistent with this description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 12,
+                    "discussionPage": 33,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 2A 與 2B 圖（PDF 第 12 頁，第 2/20 張）依第 2A–B 圖之單一條目描述為依某些實施例之記憶胞兩種狀態（圖式簡單說明，PDF 第 32 頁第 3 欄）。PDF 第 32 頁第 4 欄第 51–61 行說明接面 106（奈米管帶 101 與線路 104 分離之第一狀態）與接面 105（奈米管帶 101 朝線路 104 偏折之第二狀態），PDF 第 33 頁第 5 欄第 14–24 行說明寬約 180 nm、固定於支撐 102 之奈米管帶 101，以及自支撐 102 頂部至偏折位置之相對間距 208。root 檢視此頁見第 2A 圖標示 101、102（印兩次）、104、106、208，第 2B 圖標示 101、102（印兩次）、104、105，與上述說明一致；該段依原文所稱之電極「206」未標示於此兩圖。",
+                      "en": "FIGS. 2A and 2B (PDF page 12, sheet 2 of 20) are described by the single FIGS. 2A–B entry as two states of a memory cell according to certain embodiments of the invention (brief description, PDF page 32, column 3). PDF page 32, column 4, lines 51-61 describe junction 106 (the first state, nanotube ribbon 101 separated from trace 104) and junction 105 (the second state, ribbon 101 deflected toward trace 104), and PDF page 33, column 5, lines 14-24 describe a nanotube ribbon 101 about 180 nm wide pinned to a support 102 and the relative separation 208 from the top of support 102 to the deflected position. Root found labels 101, 102 (printed twice), 104, 106 and 208 in FIG. 2A and 101, 102 (printed twice), 104 and 105 in FIG. 2B, consistent with this description; the electrode \"206\" named in that passage, as printed, is not labeled in these figures."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 13,
+                    "discussionPage": 33,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖與第 3a 圖（PDF 第 13 頁，第 3/20 張）：第 3 圖描述為依某些實施例製作記憶體元件之動作（圖式簡單說明，PDF 第 32 頁第 3 欄），第 3a 圖無自己的條目。PDF 第 33 頁第 5 欄第 59 行至第 6 欄第 58 行說明第一中間結構 302（矽基板 110、絕緣層 109、由氮化矽層 108 界定之支撐 102、線路 104、犧牲層 304 與平面 306）、觸媒 308 與第二中間結構 310、奈米管交纏層 312 與第三中間結構 314、奈米管帶 101 與露出犧牲層部分 320 之第四中間結構 318，以及移除犧牲層 304 後之奈米管帶陣列 322。root 檢視此頁見第 3 圖以左側括號連接之五個階段，標示 101（印五次）、102、104（各印兩次）、108、109、110、302、304（印六次）、306、308、310、312、314、316、318、320（印四次）、322，以及結構 314 上標示「3a」之虛線圓；第 3a 圖放大該虛線圓之交纏奈米管層 312，附標示「500 nm」之比例尺。上述標示與說明一致；標號 316 與第 3a 圖未見於上述段落。",
+                      "en": "FIGS. 3 and 3a (PDF page 13, sheet 3 of 20): FIG. 3 is described as acts of making memory devices according to certain embodiments of the invention (brief description, PDF page 32, column 3); FIG. 3a has no entry of its own. PDF page 33, column 5, line 59 to column 6, line 58 describe a first intermediate structure 302 (silicon substrate 110, insulating layer 109, supports 102 defined by silicon nitride layer 108, traces 104, sacrificial layers 304 and planar surface 306), catalyst 308 and the second intermediate structure 310, the matted nanotube layer 312 and the third intermediate structure 314, ribbons 101 and the fourth intermediate structure 318 with exposed portions 320 of the sacrificial layer, and the array 322 of ribbons after sacrificial layer 304 is removed. Root found in FIG. 3 five stages joined by a brace on the left, with labels 101 (printed five times), 102 and 104 (each printed twice), 108, 109, 110, 302, 304 (printed six times), 306, 308, 310, 312, 314, 316, 318, 320 (printed four times) and 322, and a dashed circle marked \"3a\" on structure 314; FIG. 3a enlarges that circle, showing the matted nanotube layer 312 with a scale bar marked \"500 nm\". These labels are consistent with the description; label 316 and FIG. 3a are not named in those passages."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6944054B2",

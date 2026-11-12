@@ -1,3 +1,21 @@
+Claim44 實際進度 — 2026-11-12T20:56:08.236Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6574130B2、US6784028B2、US6836424B2、US6942921B2（index-batch02 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 194 增為 198；沒有新增公報或 metadata 紀錄。其餘 185 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Legacy477 提交（4c95ef9）後的 R 為基準產生。隔離候選以 Claim43 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數），另有四處變更：一、基準改為 Legacy477，其套用收據沒有列 verified-publications.json，也沒有交付紀錄，改由已固定的 Legacy477 文件收據綁定實際收據、postcheck 與三份資料檔；二、guard 另核對 Claim43 套用收據中 Legacy477 未改寫的檔案；三、gate 3 改用固定 legacy 數為 462 的檢查器；四、定稿閘門對 AGY 圖頁「已記錄差異」只在表頭一致、且每個差異都附 root 回原頁重看紀錄時放行。衍生腳本使用前送唯讀隔離審查（同供應商子代理）：第一次 Required 1（文件步驟把收據時間戳的前 10 字元當日期，會在正確狀態下中止），查證成立並修正，另採納 3 項 Optional（README 首行保留 Legacy477 的說明、修正規格說明文字、AGY 圖頁差異規則加上單頁條件）；第二次只審修正部分，Required 0。第一次實際使用時，prepare-assembly 也因未從 Legacy477 文件收據取 verified-publications 的雜湊而在寫入前停下（同一根因，前兩次審查未抓到），修正後第三次審查 Required 0。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 194 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim44-20261112T205543Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：四案的 Claim 1 都由 root 先自讀原頁再比對。US6784028B2、US6836424B2、US6942921B2（Claim 1 跨 PDF 第 38–39 頁）的第 4 輪 API（OpenAI）與 AGY（Gemini）原圖轉寫都與 root 逐字元一致。US6574130B2 的 AGY 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API 原圖轉寫作為獨立觀察者，與 root 逐字元一致。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 共 12 張圖頁（四案各三張），由第 4 輪 API 讀圖（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次一頁，連同四案的圖式簡單說明頁共 16 次）讀取；root 先記下自己的讀法再逐頁比對，頁首、圖說、數字標號、印刷文字與簡單說明條目除三處外全部一致。三處差異經 root 回原頁放大重看後維持 root 讀法：US6574130B2 與 US6836424B2 的圖 3a 比例尺文字「500 nm」API 未報出；US6574130B2 圖 2A 圖說的 I 斷墨，AGY 讀成「FiG. 2A」。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。r1：US6836424B2 Required 4（請求項 13 的「cell」中文漏譯；Claim 1 摘要與限制條件內的原文用字註記移到依附項邊界欄），經查證成立並修正，Optional 2（格式偏好）未採納；其他三案 Required 0、Optional 0。r2 覆核四案均為 Required 0、Optional 0，以 r2 定稿。印刷原文依原樣記錄（例如 US6836424B2 請求項 1 印「for providing addressing the memory cell circuit」；US6784028B2 請求項 34 印「The method of 33」、請求項 45 逐字重複請求項 1；三件同族說明書稱電極「206」而第 2A–2B 圖未標示）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-12 決定，從待辦池 B1 群（eligible 為 true 並有 metadataInput 的合格紀錄存在其他檔名的 review 檔）每批約 5 案，不改 gate；本批取 index-batch02-nantero-independent-review.json 的四案。原本先選 index-batch18 SST 四案，但其圖 1–3 是極密的電路圖，三方逐一比對標號成本過高，在任何 root 讀取或 AGY 執行前改選，SST 案件留在待辦池。本批 AGY 執行期間 agy.exe 自動更新，新版簽章有效且簽署者為 Google LLC，依主控規則重新固定尚未呼叫 AGY 的執行器，新版首批執行檢查無異常。US8184476B2 仍等主控第 8 輪 API 結果；Nantero 里程碑的 US8125824B1 與 US9768388B2 未動。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim44-apply-receipt.json（SHA256 84f723cb379951314d7edb037ebc398bbcf30d69fd88e0a6ce9270311b5a7649）；claim44-post-apply-check.json（SHA256 2cfa555ba87be7b853d5dfbbd3f1a6e1779dec9100385fa98fa38fda988de96c）；claim-review-batch44/local-test-receipt.json（SHA256 de6871743cd068b6e2ca6b27259d84118569fff4fee11d238e3ca352530fc75e）；claim-review-batch44/manifest.json（SHA256 e28f627479d201cad036f716d3ec084433b9aa922cecbd218440ec43547841d4）；claim44-integration/candidate/apply-manifest.json（SHA256 5d09ef251a678c8e20984587453387a3074fff55dd834cc0b52bc59f0662b93f）；claim44-root-verification.json。
+
+---
+
 Legacy477 實際進度 — 2026-11-12T16:11:38.466Z
 
 隔離工作庫的唯一公報由 860 筆變為 845 筆：462 筆 legacy 與 383 筆 source-reviewed metadata；383 筆中有 194 筆 Claim 1 review，與前一檢查點相同。本批依 Sam 2026-11-12 核准（「照建議落地 請使用API流量」，經主控轉達）落地 477 筆 legacy 的公報首頁核對結果。321 筆依首頁更正題名、發明人、公告日、優先權日、受讓人／身分與 PDF 來源日期（中英一致），並加上申請號、申請日、種類碼、印載題名、首頁來源（含 PDF SHA-256）與首頁核對紀錄；舊敘述欄位與 recordStatus 不變，未升級為 source-verified。首頁受讓人為他廠的 15 筆（Nantero 9、Everspin 5、NSCore 1）移到既有 candidateRecords 隔離，保留原紀錄、首頁證據與理由；候選帳冊加 15 筆「已查錯配／無法支持原歸屬」，候選由 396 筆增為 411 筆。首頁未印載的 94 個顯示值改為空值：69 個優先權日，以及上峰（Attopsemi）25 筆的受讓人（身分改為發明人、首頁未印受讓人）。缺原件的 141 筆、383 筆 source-verified 與 194 筆 Claim review 都不變。
