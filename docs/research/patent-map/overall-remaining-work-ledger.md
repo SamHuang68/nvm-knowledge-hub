@@ -1,3 +1,21 @@
+Claim43 實際進度 — 2026-11-12T12:07:41.958Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US8790935B1、US8877522B2、US9019794B2、US9023219B2（index-batch03 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 190 增為 194；沒有新增公報或 metadata 紀錄。其餘 189 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim42 提交（b319250）後的 R 為基準產生。隔離候選以 Claim42 實際套用的 builder 與流程腳本衍生（改案號、批次名稱、計數與 Claim42 基準收據，Claim 1 依案件走 AGY 或 API 綁定）。衍生腳本使用前送兩次唯讀隔離審查（同供應商子代理）：第一次的 2 項 Required 經 root 查證成立（圖頁比對多了「illustrates」動詞與子集頁面規則、請求項頁比對略過沒有第 4 輪圖檔的頁面），以嚴格重查紀錄限定到具名案件與頁面，並把「需 root 註記」改為註記須寫明空白差異；第二次 Required 0。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 190 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim43-20261112T120731Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：四案的 Claim 1 都由 root 先自讀原頁再比對。US8790935B1、US9023219B2 的第 4 輪 API（OpenAI）與 AGY（Gemini）原圖轉寫都與 root 逐字元一致；US8877522B2 的 API 轉寫逐字元一致，AGY 轉寫只在第四要件折行的「and」前多一個換行，字詞與標點全同，root 依原頁加註。本批起 AGY 分支接受「只差空白、且 root 註記寫明」的情形，與 API 分支自 Claim39 起的規則相同；這項規則延伸經上述兩次隔離審查。US9019794B2 的 AGY 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API 原圖轉寫作為獨立觀察者，與 root 逐字元一致。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 共 6 張圖頁（三案各一張含圖 1–3 的圖紙，US9019794B2 三張橫印方塊圖），由第 5 輪 API 讀圖（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次一頁，連同四案的圖式簡單說明頁共 10 次）讀取；root 先記下自己的讀法再逐頁比對，頁首、圖說、數字標號（含 102(0) 等帶索引標號）、印刷文字（小型大寫字母不比大小寫）與簡單說明條目全部一致。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。r1：四案 Required 0；US8790935B1 Optional 1（英文格式偏好，未採納）；US9019794B2 Optional 2（中英各一：第 2 圖 Vref 方塊標為 126 屬圖面觀察，自說明書邊界欄移到圖註），採納。r2 覆核四案均為 Required 0、Optional 0，以 r2 定稿。印刷原文依原樣記錄（US8790935B1 與 US8877522B2 說明書的「about the same dimensions as the recess 114」與「MVia 102」；US9019794B2 第 2 圖 Vref 方塊印「126」、請求項 10 印「switch coupled the global bias system」；US9023219B2 請求項 19 重複「depositing the first metal material layer comprises」等）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-12 決定，從待辦池 B1 群（eligible 為 true 並有 metadataInput 的合格紀錄存在其他檔名的 review 檔）中，取第 4 輪 API Claim 1 與圖式結果都齊的 57 案，每批約 5 案，不改任何 gate；本批取 index-batch03-everspin-independent-review.json 中的四案。同檔的 US8184476B2 也完成 root、API 與 AGY 讀取，但其 Claim 1 一處標點（root 放大確認為冒號，AGY 讀成分號，API 標示無法分辨）沒有任何觀察者與 root 完全一致，依現行規則擱置、待主控決定，未寫入 R。US7543211B2 缺第 3 圖，仍擱置。A 群（A1／A2／A3）的條件修補已完成隔離審查（Required 0），尚未套用到任何批次；US8513636B2、USRE46335E1 兩案另列未處理。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim43-apply-receipt.json（SHA256 6602bc5101e585aa1c1014b2e37e2827cd469950e1ddf95e3ef915bb4f130c8e）；claim43-post-apply-check.json（SHA256 199c3ffbf0f55903c7f3fa41a70cad7c0dbad424dabbbc444d615f3c1325888d）；claim-review-batch43/local-test-receipt.json（SHA256 58fdb4cd85c0159740779e5a86275ef2698c9913f60815a8918891a943a6c319）；claim-review-batch43/manifest.json（SHA256 1c59c749ae01cc85c661cb5e54168b16ba8f091ed2c89cba2ec8b6118c574e28）；claim43-integration/candidate/apply-manifest.json（SHA256 b4609a4ab5baac6a548327a62f22a1c130396cd1389d24da6f53f96c890e66d9）；claim43-root-verification.json。
+
+---
+
 Claim42 實際進度 — 2026-11-12T10:41:28.782Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 eMemory 公報 US6518126B2、US6580641B2、US6677198B2、US6728137B1、US6775189B2（index-batch11 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 185 增為 190；沒有新增公報或 metadata 紀錄。其餘 193 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
