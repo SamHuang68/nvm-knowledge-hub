@@ -40676,6 +40676,97 @@
                   "date": "2026-11-07",
                   "dateKind": "checked",
                   "note": "另行核對的官方轉讓原件039919/0229列 Shine C. Chung 為轉讓人、Attopsemi Technology Co., LTD 為受讓方，簽署日2016-08-24、登記日2016-09-06。封面第1頁及附件第6頁明列本件美國授權專利號；原件未載本件題名、申請案號或另行生效日。僅支持有日期的歷史關係，不判定現在所有權、完整權利鏈、有效權利、到期日、Claim1、品牌產品或完整同族。"
+                },
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8576602B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-10",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 52,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/51/db/61/37c16b4b444567/US8576602.pdf",
+                    "pdfSHA256": "4cc1b910c27e74aca3cf65ee27545ebcf8cc2b0cf652d536286a1694918b0656",
+                    "date": "2013-11-05",
+                    "dateKind": "published",
+                    "page": 51,
+                    "printedColumn": 23
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch39-audit.json#US8576602B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8576602B2 請求項 1 界定一種一次性可程式化（OTP）記憶體，包含：多個 OTP 單元，各包含 OTP 元件及作為程式化選擇器之二極體，該二極體由多晶矽結構構成，具有來自具第一型摻雜物之第一區的第一端子，及來自具第二型摻雜物之第二區的第二端子，二極體之第一端子耦接 OTP 元件之第一端子，OTP 元件可藉由使電流流經 OTP 元件與二極體而程式化；多條區域字元線，各經由二極體之第二端子耦接多個 OTP 單元並具第一電阻率；多條全域字元線，各耦接至少一條區域字元線並具第二電阻率；以及多條位元線，各經由 OTP 元件之第二端子耦接多個 OTP 單元。",
+                      "limitations": [
+                        "前言：一種一次性可程式化（OTP）記憶體。",
+                        "多個 OTP 單元，各包含 OTP 元件及作為程式化選擇器之二極體，該二極體由多晶矽結構構成，具有來自具第一型摻雜物之第一區的第一端子，及來自具第二型摻雜物之第二區的第二端子。",
+                        "二極體之第一端子耦接 OTP 元件之第一端子，OTP 元件可藉由使電流流經 OTP 元件與二極體而程式化。",
+                        "多條區域字元線，各經由二極體之第二端子耦接多個 OTP 單元，並具第一電阻率。",
+                        "多條全域字元線，各耦接至少一條區域字元線，並具第二電阻率。",
+                        "多條位元線，各經由 OTP 元件之第二端子耦接多個 OTP 單元。"
+                      ],
+                      "dependentClaimBoundary": "全部 21 項請求項印於 PDF 第 51–52 頁（印刷第 23–26 欄）；請求項 1 在第 23 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、3、5–12 依附請求項 1，請求項 4 依附請求項 3；請求項 13 為另一獨立之 OTP 記憶體請求項（OTP 元件為形成於二極體多晶矽結構之中或之上的多晶矽段），請求項 14–16 依附之；請求項 17 為獨立之電子系統請求項（處理器與至少一個此種 OTP 記憶體）；請求項 18 為獨立之操作 OTP 記憶體方法請求項，請求項 19–21 依附之。請求項 2 與 19 界定由 CMOS 閘極構成之電熔絲，請求項 3 與 5 界定多晶矽或矽化多晶矽、或矽化物、金屬或金屬合金之電熔絲，請求項 6 界定導電接點或通孔，請求項 10 界定程式化之電壓幅度與持續時間大於讀取，請求項 11–12 界定寫入與讀取位元線選擇器及字元線驅動器，請求項 21 界定以接點或通孔夾介電質之反熔絲；請求項 2–12 與 14–16 依原文印作「A OTP memory」，請求項 20–21 依原文印作「A memory cell as recited in claim 18」，惟請求項 18 為方法請求項。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 42 頁，印刷第 5–6 欄）將第 1 圖列為傳統可程式電阻式記憶胞，第 2(a) 圖為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件，第 2(b) 圖為以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，第 2(c) 圖為以二極體作為程式化選擇器之另一傳統 PCM 記憶胞，第 3(a)、3(b) 圖為由內連線製成之電熔絲元件的數個實施例。背景說明自 PDF 第 40 頁第 2 欄起：第 1 圖為傳統記憶胞 10，其電阻元件 11 耦接於 NMOS 程式化選擇器 12 之汲極與 V+ 之間，閘極接選擇訊號（Sel），源極接 V-；第 2(a) 圖為 PCM 元件 20，相變薄膜 21 以環狀耦接雙極電晶體 22 之射極 23（N 型基極 27、P 型基板集極 25）；第 2(b) 圖為其剖面，含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；第 2(c) 圖（續於 PDF 第 41 頁第 3 欄）為 PCM 元件 20'，相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間；第 3(a)、3(b) 圖（PDF 第 41 頁第 3 欄）為具陽極 81、陰極 82 與本體 83 之傳統電熔絲元件 80，以及具大陽極 85、小陰極 86 與本體 87 之元件 84。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–21 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8576602B2 claims a One-Time Programmable (OTP) memory comprising: a plurality of OTP cells, each including an OTP element and a diode as program selector constructed from a polysilicon structure having a first terminal from a first region with a first type of dopant, and a second terminal from a second region with a second type of dopant, the first terminal of the diode being coupled to a first terminal of the OTP element, the OTP element being programmable by conducting a current flowing through the OTP element and the diode; a plurality of local wordlines, each coupled to a plurality of the OTP cells via the second terminal of the diodes and having a first resistivity; a plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity; and a plurality of bitlines, each coupled to a plurality of the OTP cells via a second terminal of the OTP element.",
+                      "limitations": [
+                        "Preamble: a One-Time Programmable (OTP) memory.",
+                        "A plurality of OTP cells, each including an OTP element and a diode as program selector constructed from a polysilicon structure having a first terminal from a first region with a first type of dopant, and a second terminal from a second region with a second type of dopant.",
+                        "The first terminal of the diode being coupled to a first terminal of the OTP element, the OTP element being programmable by conducting a current flowing through the OTP element and the diode.",
+                        "A plurality of local wordlines, each coupled to a plurality of the OTP cells via the second terminal of the diodes and having a first resistivity.",
+                        "A plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity.",
+                        "A plurality of bitlines, each coupled to a plurality of the OTP cells via a second terminal of the OTP element."
+                      ],
+                      "dependentClaimBoundary": "All 21 claims are printed on PDF pages 51-52 (printed columns 23-26); Claim 1 is in column 23. Root read their numbering and dependency from the original page images: Claims 2, 3 and 5-12 depend on Claim 1 and Claim 4 on Claim 3; Claim 13 is a second independent OTP memory claim whose OTP element is a polysilicon segment formed in or on the polysilicon structure of the diode, with Claims 14-16 depending on it; Claim 17 is an independent electronics system claim (a processor and at least one such OTP memory); Claim 18 is an independent method claim for operating an OTP memory, with Claims 19-21 depending on it. Claims 2 and 19 recite an electrical fuse constructed from a CMOS gate, Claims 3 and 5 electrical fuses of polysilicon or silicided polysilicon, or of silicide, metal or metal alloy, Claim 6 a conductive contact or via, Claim 10 a larger magnitude and longer duration for program than read, Claims 11-12 write and read bitline selectors and wordline drivers, and Claim 21 an anti-fuse of contacts or vias with dielectrics in between; Claims 2-12 and 14-16 begin \"A OTP memory\" and Claims 20-21 begin \"A memory cell as recited in claim 18\" although Claim 18 is a method claim, as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 42, printed columns 5-6) describes FIG. 1 as a conventional programmable resistive memory cell, FIG. 2(a) as another conventional programmable resistive device for Phase Change Memory (PCM) using a bipolar transistor as program selector, FIG. 2(b) as a cross section of a conventional PCM using a bipolar transistor as program selector, FIG. 2(c) as another conventional PCM cell using a diode as program selector, and FIGS. 3(a) and 3(b) as several embodiments of an electrical fuse element fabricated from an interconnect. The background discusses them from PDF page 40, column 2: FIG. 1 shows conventional cell 10, whose resistive element 11 is coupled between the drain of NMOS program selector 12 and V+, with the gate on the select signal (Sel) and the source on V-; FIG. 2(a) shows PCM device 20 with phase change film 21 coupled to the emitter 23 of bipolar transistor 22 in a ring shape (N-base 27, P-sub collector 25); FIG. 2(b) shows its cross section with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; FIG. 2(c) (continuing on PDF page 41, column 3) shows PCM device 20' with phase change film 21' between the anode of diode 22' and V+; and FIGS. 3(a) and 3(b) (PDF page 41, column 3) show conventional electrical fuse element 80 with anode 81, cathode 82 and body 83, and element 84 with a large anode 85, a small cathode 86 and body 87. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-21, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 6,
+                      "discussionPage": 40,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 6 頁，第 1/34 張；圖說印作「FIG. 1 (prior art)」）描述為傳統可程式電阻式記憶胞（圖式簡單說明，PDF 第 42 頁第 6 欄）。PDF 第 40 頁第 2 欄說明傳統記憶胞 10 具電阻元件 11 與 NMOS 程式化選擇器 12，電阻元件 11 一端耦接 NMOS 12 之汲極、另一端耦接正電壓 V+，閘極耦接選擇訊號（Sel），源極耦接負電壓 V-。root 檢視此圖見標示 10、11、12 及文字 V+、Sel、V-（虛線框 10 內之電阻元件 11 自 V+ 接至 MOS 電晶體 12 之汲極），與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 6, sheet 1 of 34; caption printed \"FIG. 1 (prior art)\") is described as a conventional programmable resistive memory cell (brief description, PDF page 42, column 6). PDF page 40, column 2 describes conventional cell 10 with resistive element 11 and NMOS program selector 12, element 11 coupled to the drain of NMOS 12 at one end and to a positive voltage V+ at the other, the gate coupled to a select signal (Sel) and the source to a negative voltage V-. Root found labels 10, 11 and 12 and the texts V+, Sel and V- in the drawing (a dashed box 10 in which resistive element 11 runs from V+ to the drain of an MOS transistor 12), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 7,
+                      "discussionPage": 40,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2(a)、2(b) 圖（PDF 第 7 頁，第 2/34 張）與第 2(c) 圖（PDF 第 8 頁，第 3/34 張）分別描述為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件、以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，及以二極體作為程式化選擇器之另一傳統 PCM 記憶胞（圖式簡單說明，PDF 第 42 頁第 6 欄）。PDF 第 40 頁第 2 欄至第 41 頁第 3 欄說明：元件 20 具相變薄膜 21 與雙極電晶體 22（P+ 射極 23、N 型基極 27、P 型基板集極 25），薄膜 21 以環狀耦接射極 23、另一端耦接 V+；電晶體 22 之剖面含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；元件 20' 之相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間，陰極接 V-。root 檢視見第 2(a) 圖標示 20、21、22、23、25、27 及文字 V+、V-，第 2(b) 圖標示 21、22、23、24、25、26、27 及文字 Metal 1、Metal 0、GST film、Heater、Tungsten plug、N+、P+、Shallow NW、P-type sub，第 2(c) 圖標示 20'、21'、22'（印有撇號）及文字 V+、V-，與上述說明一致。",
+                        "en": "FIGS. 2(a) and 2(b) (PDF page 7, sheet 2 of 34) and FIG. 2(c) (PDF page 8, sheet 3 of 34) are described as another conventional programmable resistive device for Phase Change Memory (PCM) using a bipolar transistor as program selector, a cross section of a conventional PCM using a bipolar transistor as program selector, and another conventional PCM cell using a diode as program selector (brief description, PDF page 42, column 6). PDF page 40, column 2 to PDF page 41, column 3 describe device 20 with phase change film 21 and bipolar transistor 22 (P+ emitter 23, N-base 27, P-sub collector 25), film 21 coupled to the emitter 23 in a ring shape and to V+ at the other; the cross section of transistor 22 with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; and device 20' with phase change film 21' between the anode of diode 22' and V+, the cathode to V-. Root found labels 20, 21, 22, 23, 25 and 27 and the texts V+ and V- in FIG. 2(a); labels 21, 22, 23, 24, 25, 26 and 27 and the texts Metal 1, Metal 0, GST film, Heater, Tungsten plug, N+, P+, Shallow NW and P-type sub in FIG. 2(b); and labels 20', 21' and 22' (printed with a prime mark) and the texts V+ and V- in FIG. 2(c), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 9,
+                      "discussionPage": 41,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3(a)、3(b) 圖（PDF 第 9 頁，第 4/34 張）描述為由內連線製成之電熔絲元件的數個實施例（圖式簡單說明，PDF 第 42 頁第 6 欄）。PDF 第 41 頁第 3 欄說明由內連線製成、具陽極、陰極與本體之電熔絲元件 80 與 84：熔絲 80 具陽極 81、陰極 82 與本體 83（大而對稱之陽極與陰極），熔絲 84 具陽極 85、陰極 86 與本體 87（不對稱之大陽極與小陰極）。root 檢視此頁見第 3(a) 圖標示 80、81、82、83 及圖例 Poly、Contact 與文字 Current Flowing，第 3(b) 圖標示 84、85、86、87 及文字 Current Flowing，其陽極 85 畫得大於陰極 86，與上述說明一致。",
+                        "en": "FIGS. 3(a) and 3(b) (PDF page 9, sheet 4 of 34) are described as several embodiments of an electrical fuse element fabricated from an interconnect (brief description, PDF page 42, column 6). PDF page 41, column 3 describes electrical fuse elements 80 and 84 fabricated from an interconnect with an anode, a cathode and a body: fuse 80 with anode 81, cathode 82 and body 83 (a large symmetrical anode and cathode) and fuse 84 with anode 85, cathode 86 and body 87 (asymmetrical, a large anode and a small cathode). Root found labels 80, 81, 82 and 83 with the legend Poly and Contact and the text Current Flowing in FIG. 3(a), and labels 84, 85, 86 and 87 with the text Current Flowing in FIG. 3(b), whose anode 85 is drawn larger than its cathode 86, consistent with this description."
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -40854,6 +40945,99 @@
                   "date": "2026-11-07",
                   "dateKind": "checked",
                   "note": "另行核對的官方轉讓原件039919/0229列 Shine C. Chung 為轉讓人、Attopsemi Technology Co., LTD 為受讓方，簽署日2016-08-24、登記日2016-09-06。封面第1頁及附件第6頁明列本件美國授權專利號；原件未載本件題名、申請案號或另行生效日。僅支持有日期的歷史關係，不判定現在所有權、完整權利鏈、有效權利、到期日、Claim1、品牌產品或完整同族。"
+                },
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8649203B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-10",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 53,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/61/70/79/0d6a9bf5b40a0a/US8649203.pdf",
+                    "pdfSHA256": "1c376e9ad8ddf00101e87e081a6b01487b9b731f88691b887a0aacf303225233",
+                    "date": "2014-02-11",
+                    "dateKind": "published",
+                    "page": 52,
+                    "printedColumn": 23
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch39-audit.json#US8649203B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8649203B2 請求項 1 界定一種可逆電阻式記憶體，包含：多個可逆電阻式單元，各包含可逆電阻薄膜與二極體，該二極體作為程式化選擇器，由多晶矽結構構成，具有來自具第一型摻雜物之第一區的第一端子及來自具第二型摻雜物之第二區的第二端子，二極體之第一端子耦接可逆電阻薄膜之第一端子，可逆電阻薄膜可藉由使電流流經其中而可逆地程式化，其中以高或短持續時間之電流程式化一狀態，以低或長持續時間之電流程式化另一狀態；多條區域字元線，各經由二極體之第二端子耦接多個可逆電阻式單元並具第一電阻率；多條全域字元線，各耦接至少一條區域字元線並具第二電阻率；以及多條位元線，各經由可逆電阻薄膜之第二端子耦接多個可逆電阻式單元，其中於程式化或讀取時，至少一條位元線耦接第一電源電壓線、至少一條全域字元線耦接第二電源電壓線，且第一與第二電源電壓線間之電壓於程式化時之幅度較大或持續時間較長於讀取。",
+                      "limitations": [
+                        "前言：一種可逆電阻式記憶體。",
+                        "多個可逆電阻式單元，各包含可逆電阻薄膜與二極體，該二極體作為程式化選擇器，由多晶矽結構構成，具有來自具第一型摻雜物之第一區的第一端子，及來自具第二型摻雜物之第二區的第二端子。",
+                        "二極體之第一端子耦接可逆電阻薄膜之第一端子，可逆電阻薄膜可藉由使電流流經其中而可逆地程式化，其中以高或短持續時間之電流程式化一狀態，以低或長持續時間之電流程式化另一狀態。",
+                        "多條區域字元線，各經由二極體之第二端子耦接多個可逆電阻式單元，並具第一電阻率。",
+                        "多條全域字元線，各耦接至少一條區域字元線，並具第二電阻率。",
+                        "多條位元線，各經由可逆電阻薄膜之第二端子耦接多個可逆電阻式單元。",
+                        "其中於程式化或讀取時，至少一條位元線耦接第一電源電壓線、至少一條全域字元線耦接第二電源電壓線，且第一與第二電源電壓線間之電壓於程式化時之幅度較大或持續時間較長於讀取。"
+                      ],
+                      "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 52–53 頁（印刷第 23–26 欄）；請求項 1 始於第 23 欄，止於第 24 欄頂端。root 從原頁影像讀取其編號與依附關係：請求項 2–9、11、12 依附請求項 1（請求項 9 依原文印作「as recited in claim 1」，並重述單元結構，另界定程式化至該一狀態之持續時間較長於另一狀態）；請求項 10 為具相同單元結構之另一項獨立可逆電阻式記憶體請求項（以電壓限制或電流限制程式化至一狀態）；請求項 13 為獨立之電子系統請求項（處理器與此種記憶體，配置為定期讀取記憶胞內容並寫回），請求項 14–17 依附之；請求項 18 為獨立之可逆電阻式記憶體程式化方法請求項，請求項 19 依附之。請求項 2–5 界定相變（Ge、Sb、Te）、金屬氧化物或固態電解質薄膜，請求項 3 界定 Ge、Sb、Te 之比例 x、y、z 且 x+y+z=9，x=2、y=2、z=5 各有 10% 容差，請求項 6–8 界定多晶矽區域字元線、金屬全域字元線及經通孔或接點之連接，請求項 11–12 界定寫入與讀取位元線選擇器及字元線驅動器；請求項 9 依原文印作「second supply voltages lines」，請求項 14–16 依原文印作「A reversible resistive cell as recited in claim 13」，惟請求項 13 為電子系統，請求項 19 依原文界定請求項 18 未引入之「first diode」與「second diode」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 43 頁，印刷第 5–6 欄）將第 1 圖列為傳統可程式電阻式記憶胞，第 2(a) 圖為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件，第 2(b) 圖為以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，第 2(c) 圖為以二極體作為程式化選擇器之另一傳統 PCM 記憶胞，第 3(a)、3(b) 圖為由內連線製成之電熔絲元件的數個實施例。背景說明自 PDF 第 41 頁第 2 欄起：第 1 圖為傳統記憶胞 10，其電阻元件 11 耦接於 NMOS 程式化選擇器 12 之汲極與 V+ 之間，閘極接選擇訊號（Sel），源極接 V-；第 2(a) 圖為 PCM 元件 20，相變薄膜 21 以環狀耦接雙極電晶體 22 之射極 23（N 型基極 27、P 型基板集極 25）；第 2(b) 圖為其剖面，含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；第 2(c) 圖（續於 PDF 第 42 頁第 3 欄）為 PCM 元件 20'，相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間；第 3(a)、3(b) 圖（PDF 第 42 頁第 3 欄）為具陽極 81、陰極 82 與本體 83 之傳統電熔絲元件 80，以及具大陽極 85、小陰極 86 與本體 87 之元件 84。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–19 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8649203B2 claims a reversible resistive memory comprising: a plurality of reversible resistive cells, each of the reversible resistive cells including a reversible resistive film and a diode, the diode serves as a program selector and is constructed from a polysilicon structure having a first terminal from a first region with a first type of dopant and a second terminal from a second region with a second type of dopant, the first terminal of the diode coupled to a first terminal of the reversible resistive film, the reversible resistive film being programmable reversibly by conducting a current flowing through the reversible resistive film, wherein the current is high or short duration for programming one state and low or long duration for programming another state; a plurality of local wordlines, each coupled to a plurality of the reversible resistive cells via the second terminal of the diodes and having a first resistivity; a plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity; and a plurality of bitlines, each coupled to a plurality of the reversible resistive cells via the second terminal of reversible resistive film, wherein at least one of the bitlines is coupled to a first supply voltage line and at least one of the global wordlines is coupled to a second supply voltage line during program or read, and wherein the voltage between the first and second supply voltage lines has a larger magnitude or longer duration for program than for read.",
+                      "limitations": [
+                        "Preamble: a reversible resistive memory.",
+                        "A plurality of reversible resistive cells, each of the reversible resistive cells including a reversible resistive film and a diode, the diode serves as a program selector and is constructed from a polysilicon structure having a first terminal from a first region with a first type of dopant and a second terminal from a second region with a second type of dopant.",
+                        "The first terminal of the diode coupled to a first terminal of the reversible resistive film, the reversible resistive film being programmable reversibly by conducting a current flowing through the reversible resistive film, wherein the current is high or short duration for programming one state and low or long duration for programming another state.",
+                        "A plurality of local wordlines, each coupled to a plurality of the reversible resistive cells via the second terminal of the diodes and having a first resistivity.",
+                        "A plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity.",
+                        "A plurality of bitlines, each coupled to a plurality of the reversible resistive cells via the second terminal of reversible resistive film.",
+                        "Wherein at least one of the bitlines is coupled to a first supply voltage line and at least one of the global wordlines is coupled to a second supply voltage line during program or read, and wherein the voltage between the first and second supply voltage lines has a larger magnitude or longer duration for program than for read."
+                      ],
+                      "dependentClaimBoundary": "All 19 claims are printed on PDF pages 52-53 (printed columns 23-26); Claim 1 begins in column 23 and ends at the top of column 24. Root read their numbering and dependency from the original page images: Claims 2-9, 11 and 12 depend on Claim 1 (Claim 9, printed \"as recited in claim 1\", restates the cell structure and adds a longer duration for programming into the one state than the another state); Claim 10 is a further independent reversible resistive memory claim with the same cell structure (voltage-limit or current-limit to program into one state); Claim 13 is an independent electronic system claim (a processor and such a memory, configured to periodically read the memory cells and write the content back), with Claims 14-17 depending on it; Claim 18 is an independent method claim for programming a reversible resistive memory, with Claim 19 depending on it. Claims 2-5 recite phase-change (Ge, Sb, Te), metal-oxide or solid-state electrolyte films, Claim 3 proportions x, y and z of Ge, Sb and Te with x+y+z=9 and a 10% tolerance on x=2, y=2 and z=5, Claims 6-8 polysilicon local wordlines, metal global wordlines and their connection through vias or contacts, and Claims 11-12 write and read bitline selectors and wordline drivers; Claim 9 prints \"second supply voltages lines\", Claims 14-16 begin \"A reversible resistive cell as recited in claim 13\" although Claim 13 is an electronic system, and Claim 19 recites a \"first diode\" and \"second diode\" not introduced in Claim 18, all as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 43, printed columns 5-6) describes FIG. 1 as a conventional programmable resistive memory cell, FIG. 2(a) as another conventional programmable resistive device for Phase Change Memory (PCM) using a bipolar transistor as program selector, FIG. 2(b) as a cross section of a conventional PCM using a bipolar transistor as program selector, FIG. 2(c) as another conventional PCM cell using a diode as program selector, and FIGS. 3(a) and 3(b) as several embodiments of an electrical fuse element fabricated from an interconnect. The background discusses them from PDF page 41, column 2: FIG. 1 shows conventional cell 10, whose resistive element 11 is coupled between the drain of NMOS program selector 12 and V+, with the gate on the select signal (Sel) and the source on V-; FIG. 2(a) shows PCM device 20 with phase change film 21 coupled to the emitter 23 of bipolar transistor 22 in a ring shape (N-base 27, P-sub collector 25); FIG. 2(b) shows its cross section with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; FIG. 2(c) (continuing on PDF page 42, column 3) shows PCM device 20' with phase change film 21' between the anode of diode 22' and V+; and FIGS. 3(a) and 3(b) (PDF page 42, column 3) show conventional electrical fuse element 80 with anode 81, cathode 82 and body 83, and element 84 with a large anode 85, a small cathode 86 and body 87. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-19, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 7,
+                      "discussionPage": 41,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 7 頁，第 1/34 張；圖說印作「FIG. 1 (prior art)」）描述為傳統可程式電阻式記憶胞（圖式簡單說明，PDF 第 43 頁第 5 欄）。PDF 第 41 頁第 2 欄說明傳統記憶胞 10 具電阻元件 11 與 NMOS 程式化選擇器 12，電阻元件 11 一端耦接 NMOS 12 之汲極、另一端耦接正電壓 V+，閘極耦接選擇訊號（Sel），源極耦接負電壓 V-。root 檢視此圖見標示 10、11、12 及文字 V+、Sel、V-（虛線框 10 內之電阻元件 11 自 V+ 接至 MOS 電晶體 12 之汲極），與上述說明一致。",
+                        "en": "FIG. 1 (PDF page 7, sheet 1 of 34; caption printed \"FIG. 1 (prior art)\") is described as a conventional programmable resistive memory cell (brief description, PDF page 43, column 5). PDF page 41, column 2 describes conventional cell 10 with resistive element 11 and NMOS program selector 12, element 11 coupled to the drain of NMOS 12 at one end and to a positive voltage V+ at the other, the gate coupled to a select signal (Sel) and the source to a negative voltage V-. Root found labels 10, 11 and 12 and the texts V+, Sel and V- in the drawing (a dashed box 10 in which resistive element 11 runs from V+ to the drain of an MOS transistor 12), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 8,
+                      "discussionPage": 41,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2(a)、2(b) 圖（PDF 第 8 頁，第 2/34 張）與第 2(c) 圖（PDF 第 9 頁，第 3/34 張）分別描述為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件、以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，及以二極體作為程式化選擇器之另一傳統 PCM 記憶胞（圖式簡單說明，PDF 第 43 頁第 6 欄）。PDF 第 41 頁第 2 欄至第 42 頁第 3 欄說明：元件 20 具相變薄膜 21 與雙極電晶體 22（P+ 射極 23、N 型基極 27、P 型基板集極 25），薄膜 21 以環狀耦接射極 23、另一端耦接 V+；電晶體 22 之剖面含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；元件 20' 之相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間，陰極接 V-。root 檢視見第 2(a) 圖標示 20、21、22、23、25、27 及文字 V+、V-，第 2(b) 圖標示 21、22、23、24、25、26、27 及文字 Metal 1、Metal 0、GST film、Heater、Tungsten plug、N+、P+、Shallow NW、P-type sub，第 2(c) 圖標示 20'、21'、22'（印有撇號）及文字 V+、V-，與上述說明一致。",
+                        "en": "FIGS. 2(a) and 2(b) (PDF page 8, sheet 2 of 34) and FIG. 2(c) (PDF page 9, sheet 3 of 34) are described as another conventional programmable resistive device for Phase Change Memory (PCM) using a bipolar transistor as program selector, a cross section of a conventional PCM using a bipolar transistor as program selector, and another conventional PCM cell using a diode as program selector (brief description, PDF page 43, column 6). PDF page 41, column 2 to PDF page 42, column 3 describe device 20 with phase change film 21 and bipolar transistor 22 (P+ emitter 23, N-base 27, P-sub collector 25), film 21 coupled to the emitter 23 in a ring shape and to V+ at the other; the cross section of transistor 22 with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; and device 20' with phase change film 21' between the anode of diode 22' and V+, the cathode to V-. Root found labels 20, 21, 22, 23, 25 and 27 and the texts V+ and V- in FIG. 2(a); labels 21, 22, 23, 24, 25, 26 and 27 and the texts Metal 1, Metal 0, GST film, Heater, Tungsten plug, N+, P+, Shallow NW and P-type sub in FIG. 2(b); and labels 20', 21' and 22' (printed with a prime mark) and the texts V+ and V- in FIG. 2(c), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 10,
+                      "discussionPage": 42,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3(a)、3(b) 圖（PDF 第 10 頁，第 4/34 張）描述為由內連線製成之電熔絲元件的數個實施例（圖式簡單說明，PDF 第 43 頁第 6 欄）。PDF 第 42 頁第 3 欄說明由內連線製成、具陽極、陰極與本體之電熔絲元件 80 與 84：熔絲 80 具陽極 81、陰極 82 與本體 83（大而對稱之陽極與陰極），熔絲 84 具陽極 85、陰極 86 與本體 87（不對稱之大陽極與小陰極）。root 檢視此頁見第 3(a) 圖標示 80、81、82、83 及圖例 Poly、Contact 與文字 Current Flowing，第 3(b) 圖標示 84、85、86、87 及文字 Current Flowing，其陽極 85 畫得大於陰極 86，與上述說明一致。",
+                        "en": "FIGS. 3(a) and 3(b) (PDF page 10, sheet 4 of 34) are described as several embodiments of an electrical fuse element fabricated from an interconnect (brief description, PDF page 43, column 6). PDF page 42, column 3 describes electrical fuse elements 80 and 84 fabricated from an interconnect with an anode, a cathode and a body: fuse 80 with anode 81, cathode 82 and body 83 (a large symmetrical anode and cathode) and fuse 84 with anode 85, cathode 86 and body 87 (asymmetrical, a large anode and a small cathode). Root found labels 80, 81, 82 and 83 with the legend Poly and Contact and the text Current Flowing in FIG. 3(a), and labels 84, 85, 86 and 87 with the text Current Flowing in FIG. 3(b), whose anode 85 is drawn larger than its cathode 86, consistent with this description."
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -41032,6 +41216,99 @@
                   "date": "2026-11-07",
                   "dateKind": "checked",
                   "note": "另行核對的官方轉讓原件039919/0229列 Shine C. Chung 為轉讓人、Attopsemi Technology Co., LTD 為受讓方，簽署日2016-08-24、登記日2016-09-06。封面第1頁及附件第6頁明列本件美國授權專利號；原件未載本件題名、申請案號或另行生效日。僅支持有日期的歷史關係，不判定現在所有權、完整權利鏈、有效權利、到期日、Claim1、品牌產品或完整同族。"
+                },
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8760904B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-10",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 55,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/b5/26/f3/dc4154d082029b/US8760904.pdf",
+                    "pdfSHA256": "00d01585c20ab65b770ece4abc8a1ad2e9e6d05d04e02a375ccfb2356a6798ed",
+                    "date": "2014-06-24",
+                    "dateKind": "published",
+                    "page": 54,
+                    "printedColumn": 26
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch39-audit.json#US8760904B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8760904B2 請求項 1 界定（依原文印作「An One-Time Programmable (OTP) memory」）一種一次性可程式化（OTP）記憶體，包含：多個 OTP 單元，各包含 OTP 元件及作為程式化選擇器之二極體，該二極體至少具有具第一型摻雜物而提供二極體第一端子之第一主動區，及具第二型摻雜物而提供二極體第二端子之第二主動區，兩主動區均由 CMOS 元件之源極或汲極製成並位於共同 CMOS 井中，二極體之第一端子耦接 OTP 元件之第一端子，OTP 元件可藉由使電流流經 OTP 元件與二極體而程式化；多條區域字元線，各經由二極體之第二端子耦接多個 OTP 單元並具第一電阻率；多條全域字元線，各耦接至少一條區域字元線並具第二電阻率；以及多條位元線，各經由 OTP 元件之第二端子耦接多個 OTP 單元。",
+                      "limitations": [
+                        "前言：（依原文印作「An One-Time Programmable (OTP) memory」）一種一次性可程式化（OTP）記憶體。",
+                        "多個 OTP 單元，各包含 OTP 元件及作為程式化選擇器之二極體，該二極體至少具有具第一型摻雜物而提供二極體第一端子之第一主動區，及具第二型摻雜物而提供二極體第二端子之第二主動區。",
+                        "兩主動區均由 CMOS 元件之源極或汲極製成，並位於共同 CMOS 井中。",
+                        "二極體之第一端子耦接 OTP 元件之第一端子，OTP 元件可藉由使電流流經 OTP 元件與二極體而程式化。",
+                        "多條區域字元線，各經由二極體之第二端子耦接多個 OTP 單元，並具第一電阻率。",
+                        "多條全域字元線，各耦接至少一條區域字元線，並具第二電阻率。",
+                        "多條位元線，各經由 OTP 元件之第二端子耦接多個 OTP 單元。"
+                      ],
+                      "dependentClaimBoundary": "全部 22 項請求項印於 PDF 第 54–55 頁（印刷第 26–28 欄）；請求項 1 在第 26 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、6–12 依附請求項 1，請求項 3–5 依附請求項 2；請求項 13 為另一獨立之 OTP 記憶體請求項（OTP 元件為由 CMOS 閘極構成之內連線段），請求項 14–16 依附之；請求項 17 為獨立之電子系統請求項；請求項 18 為獨立之操作 OTP 記憶體方法請求項，請求項 19–22 依附之。請求項 2–5 界定電熔絲元件（多晶矽、矽化多晶矽、矽化物、金屬或金屬合金；由 CMOS 閘極構成之內連線；鋁、銅或過渡金屬），請求項 6 界定導電接點或通孔，請求項 7 界定區域字元線至少部分由 CMOS 井形成，請求項 10 界定程式化之電壓幅度與持續時間大於讀取，請求項 21–22 界定由薄閘極氧化層或由接點或通孔夾介電質構成之反熔絲；請求項 2 依原文印作「wherein OTP element is」，請求項 19–22 依原文印作「A memory as recited in claim 18」，惟請求項 18 為方法請求項。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 44 頁，印刷第 5 欄）將第 1 圖列為傳統可程式電阻式記憶胞，第 2(a) 圖為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件，第 2(b) 圖為以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，第 2(c) 圖為以二極體作為程式化選擇器之另一傳統 PCM 記憶胞，第 3(a)、3(b) 圖為由內連線製成之電熔絲元件的數個實施例（該處依原文印作「using bipolar transistor」「using diode」，未加冠詞）。背景說明自 PDF 第 42 頁第 2 欄起：第 1 圖為傳統記憶胞 10，其電阻元件 11 耦接於 NMOS 程式化選擇器 12 之汲極與 V+ 之間，閘極接選擇訊號（Sel），源極接 V-；第 2(a) 圖為 PCM 元件 20，相變薄膜 21 一端耦接雙極電晶體 22 之射極 23（N 型基極 27、P 型基板集極 25）；第 2(b) 圖為其剖面，含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；第 2(c) 圖（續於 PDF 第 43 頁第 3 欄）為 PCM 元件 20'，相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間；第 3(a)、3(b) 圖（PDF 第 43 頁第 3 欄）為具陽極 81、陰極 82 與本體 83 之傳統電熔絲元件 80，以及具大陽極 85、小陰極 86 與本體 87 之元件 84。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–22 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8760904B2 claims \"An One-Time Programmable (OTP) memory\" (as printed) comprising: a plurality of OTP cells, each including an OTP element and a diode as program selector having at least a first active region with a first type of dopant to provide a first terminal of the diode, and a second active region with a second type of dopant to provide a second terminal of the diode, both active regions being fabricated from sources or drains of CMOS devices and residing in a common CMOS well, the first terminal of the diode coupled to a first terminal of the OTP element, the OTP element being programmable by conducting a current flowing through the OTP element and the diode; a plurality of local wordlines, each coupled to a plurality of the OTP cells via the second terminal of the diodes and having a first resistivity; a plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity; and a plurality of bitlines, each coupled to a plurality of the OTP cells via the second terminal of the OTP element.",
+                      "limitations": [
+                        "Preamble: \"An One-Time Programmable (OTP) memory\" (as printed).",
+                        "A plurality of OTP cells, each including an OTP element and a diode as program selector having at least a first active region with a first type of dopant to provide a first terminal of the diode, and a second active region with a second type of dopant to provide a second terminal of the diode.",
+                        "Both active regions being fabricated from sources or drains of CMOS devices and residing in a common CMOS well.",
+                        "The first terminal of the diode coupled to a first terminal of the OTP element, the OTP element being programmable by conducting a current flowing through the OTP element and the diode.",
+                        "A plurality of local wordlines, each coupled to a plurality of the OTP cells via the second terminal of the diodes and having a first resistivity.",
+                        "A plurality of global wordlines, each coupled to at least one of the local wordlines and having a second resistivity.",
+                        "A plurality of bitlines, each coupled to a plurality of the OTP cells via the second terminal of the OTP element."
+                      ],
+                      "dependentClaimBoundary": "All 22 claims are printed on PDF pages 54-55 (printed columns 26-28); Claim 1 is in column 26. Root read their numbering and dependency from the original page images: Claims 2 and 6-12 depend on Claim 1 and Claims 3-5 on Claim 2; Claim 13 is a second independent OTP memory claim whose OTP element is a segment of interconnect constructed from a CMOS gate, with Claims 14-16 depending on it; Claim 17 is an independent electronics system claim; Claim 18 is an independent method claim for operating an OTP memory, with Claims 19-22 depending on it. Claims 2-5 recite an electrical fuse element (polysilicon, silicided polysilicon, silicide, metal or metal alloy; an interconnect constructed from a CMOS gate; aluminum, copper or transition metals), Claim 6 a conductive contact or via, Claim 7 a local wordline at least partially formed of CMOS well, Claim 10 a larger magnitude and longer duration for program than read, and Claims 21-22 anti-fuses from a thin gate oxide or from contacts or vias with dielectrics in between; Claim 2 prints \"wherein OTP element is\" and Claims 19-22 begin \"A memory as recited in claim 18\" although Claim 18 is a method claim, as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 44, printed column 5) describes FIG. 1 as a conventional programmable resistive memory cell, FIG. 2(a) as another conventional programmable resistive device for Phase Change Memory (PCM) using bipolar transistor as program selector, FIG. 2(b) as a cross section of a conventional PCM using bipolar transistor as program selector, FIG. 2(c) as another conventional PCM cell using diode as program selector, and FIGS. 3(a) and 3(b) as several embodiments of an electrical fuse element fabricated from an interconnect (the entries print \"using bipolar transistor\" and \"using diode\" without an article). The background discusses them from PDF page 42, column 2: FIG. 1 shows conventional cell 10, whose resistive element 11 is coupled between the drain of NMOS program selector 12 and V+, with the gate on the select signal (Sel) and the source on V-; FIG. 2(a) shows PCM device 20 with phase change film 21 coupled to the emitter 23 of bipolar transistor 22 at one end (N-base 27, P-sub collector 25); FIG. 2(b) shows its cross section with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; FIG. 2(c) (continuing on PDF page 43, column 3) shows PCM device 20' with phase change film 21' between the anode of diode 22' and V+; and FIGS. 3(a) and 3(b) (PDF page 43, column 3) show conventional electrical fuse element 80 with anode 81, cathode 82 and body 83, and element 84 with a large anode 85, a small cathode 86 and body 87. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-22, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 7,
+                      "discussionPage": 42,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 7 頁，第 1/35 張；圖說印作「FIG. 1 (prior art)」）描述為傳統可程式電阻式記憶胞（圖式簡單說明，PDF 第 44 頁第 5 欄）。PDF 第 42 頁第 2 欄說明傳統記憶胞 10 具電阻元件 11 與 NMOS 程式化選擇器 12，電阻元件 11 一端耦接 NMOS 12 之汲極、另一端耦接正電壓 V+，閘極耦接選擇訊號（Sel），源極耦接負電壓 V-。root 檢視此圖見標示 10、11、12 及文字 V+、Sel、V-（虛線框 10 內之電阻元件 11 自 V+ 接至 MOS 電晶體 12 之汲極），與上述說明一致。PDF 第 7 頁之第 1 圖為低畫質（模糊）掃描，上述標號與文字係 root 依字形判讀。",
+                        "en": "FIG. 1 (PDF page 7, sheet 1 of 35; caption printed \"FIG. 1 (prior art)\") is described as a conventional programmable resistive memory cell (brief description, PDF page 44, column 5). PDF page 42, column 2 describes conventional cell 10 with resistive element 11 and NMOS program selector 12, element 11 coupled to the drain of NMOS 12 at one end and to a positive voltage V+ at the other, the gate coupled to a select signal (Sel) and the source to a negative voltage V-. Root found labels 10, 11 and 12 and the texts V+, Sel and V- in the drawing (a dashed box 10 in which resistive element 11 runs from V+ to the drain of an MOS transistor 12), consistent with this description. The FIG. 1 drawing on PDF page 7 is a low-quality (blurred) scan; root read these labels and texts from their shapes."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 8,
+                      "discussionPage": 42,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2(a)、2(b) 圖（PDF 第 8 頁，第 2/35 張）與第 2(c) 圖（PDF 第 9 頁，第 3/35 張）（三圖圖說均印有「(prior art)」）分別描述為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件、以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，及以二極體作為程式化選擇器之另一傳統 PCM 記憶胞（依原文未加冠詞）（圖式簡單說明，PDF 第 44 頁第 5 欄）。PDF 第 42 頁第 2 欄至第 43 頁第 3 欄說明：元件 20 具相變薄膜 21 與雙極電晶體 22（P+ 射極 23、N 型基極 27、P 型基板集極 25），薄膜 21 一端耦接射極 23、另一端耦接 V+；電晶體 22 之剖面含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；元件 20' 之相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間，陰極接 V-。root 檢視見第 2(a) 圖標示 20、21、22、23、25、27 及文字 V+、V-，第 2(b) 圖標示 21、22、23、24、25、26、27 及文字 Metal 1、Metal 0、GST film、Heater、Tungsten plug、N+、P+、Shallow NW、P-type sub，第 2(c) 圖標示 20'、21'、22'（印有撇號）及文字 V+、V-，與上述說明一致。",
+                        "en": "FIGS. 2(a) and 2(b) (PDF page 8, sheet 2 of 35) and FIG. 2(c) (PDF page 9, sheet 3 of 35) (all three captions printed with \"(prior art)\") are described as another conventional programmable resistive device for Phase Change Memory (PCM) using bipolar transistor as program selector, a cross section of a conventional PCM using bipolar transistor as program selector, and another conventional PCM cell using diode as program selector (the entries print these phrases without an article) (brief description, PDF page 44, column 5). PDF page 42, column 2 to PDF page 43, column 3 describe device 20 with phase change film 21 and bipolar transistor 22 (P+ emitter 23, N-base 27, P-sub collector 25), film 21 coupled to the emitter 23 at one end and to V+ at the other; the cross section of transistor 22 with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; and device 20' with phase change film 21' between the anode of diode 22' and V+, the cathode to V-. Root found labels 20, 21, 22, 23, 25 and 27 and the texts V+ and V- in FIG. 2(a); labels 21, 22, 23, 24, 25, 26 and 27 and the texts Metal 1, Metal 0, GST film, Heater, Tungsten plug, N+, P+, Shallow NW and P-type sub in FIG. 2(b); and labels 20', 21' and 22' (printed with a prime mark) and the texts V+ and V- in FIG. 2(c), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 10,
+                      "discussionPage": 43,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3(a)、3(b) 圖（PDF 第 10 頁，第 4/35 張）（兩圖圖說均印有「(prior art)」）描述為由內連線製成之電熔絲元件的數個實施例（圖式簡單說明，PDF 第 44 頁第 5 欄）。PDF 第 43 頁第 3 欄說明由內連線製成、具陽極、陰極與本體之電熔絲元件 80 與 84：熔絲 80 具陽極 81、陰極 82 與本體 83（大而對稱之陽極與陰極），熔絲 84 具陽極 85、陰極 86 與本體 87（不對稱之大陽極與小陰極）。root 檢視此頁見第 3(a) 圖標示 80、81、82、83 及圖例 Poly、Contact 與文字 Current Flowing，第 3(b) 圖標示 84、85、86、87 及文字 Current Flowing，其陽極 85 畫得大於陰極 86，與上述說明一致。",
+                        "en": "FIGS. 3(a) and 3(b) (PDF page 10, sheet 4 of 35) (both captions printed with \"(prior art)\") are described as several embodiments of an electrical fuse element fabricated from an interconnect (brief description, PDF page 44, column 5). PDF page 43, column 3 describes electrical fuse elements 80 and 84 fabricated from an interconnect with an anode, a cathode and a body: fuse 80 with anode 81, cathode 82 and body 83 (a large symmetrical anode and cathode) and fuse 84 with anode 85, cathode 86 and body 87 (asymmetrical, a large anode and a small cathode). Root found labels 80, 81, 82 and 83 with the legend Poly and Contact and the text Current Flowing in FIG. 3(a), and labels 84, 85, 86 and 87 with the text Current Flowing in FIG. 3(b), whose anode 85 is drawn larger than its cathode 86, consistent with this description."
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -41208,6 +41485,97 @@
                   "date": "2026-11-07",
                   "dateKind": "checked",
                   "note": "另行核對的官方轉讓原件039919/0229列 Shine C. Chung 為轉讓人、Attopsemi Technology Co., LTD 為受讓方，簽署日2016-08-24、登記日2016-09-06。封面第1頁及附件第6頁明列本件美國授權專利號；原件未載本件題名、申請案號或另行生效日。僅支持有日期的歷史關係，不判定現在所有權、完整權利鏈、有效權利、到期日、Claim1、品牌產品或完整同族。"
+                },
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8848423B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-10",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 73,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/15/bc/5b/7ed2561acacc7c/US8848423.pdf",
+                    "pdfSHA256": "9eef31a12134d42a7a06cbee0109c2deee27747e243f7b1815111f5a6f61b0ea",
+                    "date": "2014-09-30",
+                    "dateKind": "published",
+                    "page": 71,
+                    "printedColumn": 38
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch39-audit.json#US8848423B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8848423B2 請求項 1 界定一種可程式電阻式記憶體，包含多個可程式電阻式單元，其中至少一個可程式電阻式單元包含：電阻元件；耦接電阻元件之至少一個鰭片結構，該鰭片結構為半導體結構，至少包含第一主動區與第二主動區，第一主動區具第一型摻雜物，第二主動區具第一型或第二型摻雜物；以及設於該至少一個鰭片結構至少一部分上方之閘極，該閘極設於第一與第二主動區之間或與兩者相鄰；其中第一與第二主動區之至少一部分（依原文印作「residing」）位於共同井中或隔離基板上。",
+                      "limitations": [
+                        "前言：一種可程式電阻式記憶體。",
+                        "多個可程式電阻式單元，其中至少一個可程式電阻式單元包含下列各項：",
+                        "（該單元之）電阻元件。",
+                        "（該單元之）耦接電阻元件之至少一個鰭片結構，該鰭片結構為半導體結構，至少包含第一主動區與第二主動區，第一主動區具第一型摻雜物，第二主動區具第一型或第二型摻雜物。",
+                        "（該單元之）設於該至少一個鰭片結構至少一部分上方之閘極，該閘極設於第一與第二主動區之間或與兩者相鄰。",
+                        "其中第一與第二主動區之至少一部分（依原文印作「residing」）位於共同井中或隔離基板上。"
+                      ],
+                      "dependentClaimBoundary": "全部 30 項請求項印於 PDF 第 71–73 頁（印刷第 38–42 欄）；請求項 1 在第 38 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、3、5、7–11、13、15、16、18–23 依附請求項 1，請求項 4 依附請求項 3，請求項 6 依附請求項 5，請求項 12 依附請求項 11，請求項 14 依附請求項 13，請求項 17 依附請求項 16；請求項 24 為另一獨立之可程式電阻式記憶體請求項（閘極將鰭片主動區分為第一與第二主動區）；請求項 25 為獨立之電子系統請求項（處理器與可程式電阻式記憶體，其鰭片上具 MOS 元件或二極體，MOS 閘極接第三電源電壓線），請求項 26–27 依附之；請求項 28 為獨立之提供可程式電阻式記憶體方法請求項，請求項 29 依附之；請求項 30 為另一獨立之可程式電阻式記憶體請求項。請求項 7–8 界定主動區由 CMOS 源極或汲極製成並位於 CMOS 井或隔離基板，請求項 9–10 界定以虛設 MOS 閘極或矽化物阻擋層（SBL）隔離，請求項 11–12 界定 FinFET 之延伸源極／汲極區與二極體程式化選擇器，請求項 13–23 界定電阻元件之選項（由多晶矽或矽化多晶矽至 CMOS 閘極、鰭片之一部分、金屬閘極、接點或通孔、接面或源極／汲極崩潰反熔絲、Ge／Sb／Te 相變薄膜、金屬氧化物或固態電解質薄膜，以及磁穿隧接面）；請求項 3 依原文界定未先引入之「the MOS gate」，請求項 11 依原文界定「the FinFETs」，請求項 26–27 依原文印作「A programmable resistive cell as recited in claim 25」，惟請求項 25 為電子系統，請求項 29 依原文印作「a MOS diode or diode is built in on」，請求項 30 依原文印作「a isolated substrate」與「a second and a third supply voltages」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 55 頁，印刷第 5–6 欄）將第 1(a) 圖列為以 MOS 作為程式化選擇器之傳統可程式電阻式記憶胞，第 1(b) 圖為以二極體作為程式化選擇器之另一可程式電阻式記憶胞，第 2(a)、2(b)、2(c) 圖分別為平面 CMOS、FinFET bulk 與 FinFET SOI 元件之 3D 概念圖，第 2(d) 圖為不具延伸源極／汲極區之三鰭片 FinFET，第 2(e) 圖為鰭片間建有延伸源極／汲極區之多鰭片 FinFET 的 SEM 照片，第 2(f) 圖為（依原文印作「anther」）呈現更多結構細節之 FinFET 3D 圖，第 2(fa)、2(fb) 圖分別為對應第 2(f) 圖之 bulk 與 SOI FinFET 三個平面的剖面，第 3(a1) 圖為多鰭片 FinFET 之上視圖，第 3(a2) 圖為其等效電路。背景自 PDF 第 53 頁第 1 欄起說明：第 1(a) 圖為具電阻元件 11 與 NMOS 程式化選擇器 12 之傳統記憶胞 10，第 1(b) 圖（PDF 第 53 頁第 2 欄）為具可程式電阻元件 16 與二極體 17 之元件 15；第 2(a)–2(f) 圖自 PDF 第 53 頁第 2 欄起說明（FinFET bulk 與 SOI、延伸源極／汲極區）；第 2(fa)、2(fb) 圖於 PDF 第 54 頁第 3 欄舉例尺寸（閘極長度 22 nm、鰭片寬度 11 nm、鰭片高度 55 nm、STI 厚度 100 nm）並引用 Tsunaki Takahashi 等人之文獻；第 3(a1) 圖（PDF 第 54 頁第 3 欄）為四鰭片 FinFET 20，具鰭片 21-1 至 21-4、閘極 22、延伸源極 27 與汲極 23、覆以 P+ 植入 25 之本體接點 26、N+ 植入層 24 及接點孔 29，第 3(a2) 圖為其由電晶體 21'-1 至 21'-4 組成之等效電路 20'。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–30 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8848423B2 claims a programmable resistive memory comprising a plurality of programmable resistive cells, at least one of which comprises: a resistive element; at least one fin structure coupled to the resistive element, the at least one fin structure being a semiconductor structure and including at least a first active region and a second active region, the first active region having a first type of dopant, and the second active region having the first type of dopant or the second type of dopant; and a gate provided over at least a portion of the at least one fin structure, the gate being provided between or adjacent both the first and second active regions, wherein at least a portion of the first and second active regions \"residing\" (as printed) in a common well or on an isolated substrate.",
+                      "limitations": [
+                        "Preamble: a programmable resistive memory.",
+                        "A plurality of programmable resistive cells, at least one of the programmable resistive cells comprising the following:",
+                        "(In that cell) a resistive element.",
+                        "(In that cell) at least one fin structure coupled to the resistive element, the at least one fin structure being a semiconductor structure and including at least a first active region and a second active region, the first active region having a first type of dopant, and the second active region having the first type of dopant or the second type of dopant.",
+                        "(In that cell) a gate provided over at least a portion of the at least one fin structure, the gate being provided between or adjacent both the first and second active regions.",
+                        "Wherein at least a portion of the first and second active regions \"residing\" (as printed) in a common well or on an isolated substrate."
+                      ],
+                      "dependentClaimBoundary": "All 30 claims are printed on PDF pages 71-73 (printed columns 38-42); Claim 1 is in column 38. Root read their numbering and dependency from the original page images: Claims 2, 3, 5, 7-11, 13, 15, 16 and 18-23 depend on Claim 1, Claim 4 on Claim 3, Claim 6 on Claim 5, Claim 12 on Claim 11, Claim 14 on Claim 13 and Claim 17 on Claim 16; Claim 24 is a second independent programmable resistive memory claim whose gate divides the fin active region into the first and second active regions; Claim 25 is an independent electronics system claim (a processor and a programmable resistive memory with a MOS device or diode on a fin and a MOS gate on a third supply voltage line), with Claims 26-27 depending on it; Claim 28 is an independent method claim for providing a programmable resistive memory, with Claim 29 depending on it; Claim 30 is a further independent programmable resistive memory claim. Claims 7-8 recite active regions from CMOS sources or drains in a CMOS well or an isolated substrate, Claims 9-10 isolation by a dummy MOS gate or a Silicide Block Layer (SBL), Claims 11-12 extended source/drain regions of the FinFETs and a diode program selector, and Claims 13-23 resistive-element options (from polysilicon or silicided polysilicon to a CMOS gate, part of the fin, a metal gate, a contact or via, a junction or source/drain breakdown anti-fuse, a Ge/Sb/Te phase-change film, a metal-oxide or solid-state electrolyte film, and a magnetic tunnel junction); Claim 3 recites \"the MOS gate\" and Claim 11 \"the FinFETs\" without an earlier introduction, Claims 26-27 begin \"A programmable resistive cell as recited in claim 25\" although Claim 25 is an electronics system, Claim 29 prints \"a MOS diode or diode is built in on\", and Claim 30 prints \"a isolated substrate\" and \"a second and a third supply voltages\", all as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 55, printed columns 5-6) describes FIG. 1(a) as a conventional programmable resistive memory cell using MOS as program selector, FIG. 1(b) as another programmable resistive memory cell using diode as program selector, FIGS. 2(a), 2(b) and 2(c) as 3D conceptual views of planar CMOS, FinFET bulk and FinFET SOI devices, FIG. 2(d) as a 3D conceptual view of a three-fin FinFET device without extended source/drain regions, FIG. 2(e) as a SEM photo of a multi-fin FinFET with extended source/drain regions built between fins, FIG. 2(f) as \"anther\" (as printed) 3D view of a FinFET showing more structure details, FIGS. 2(fa) and 2(fb) as cross sections of 3 different planes of a FinFET corresponding to FIG. 2(f) for bulk and SOI FinFET technologies, FIG. 3(a1) as a top view of a multi-fin FinFET, and FIG. 3(a2) as its equivalent circuit. The background discusses them from PDF page 53, column 1: FIG. 1(a) shows conventional cell 10 with resistive element 11 and NMOS program selector 12, and FIG. 1(b) (PDF page 53, column 2) device 15 with programmable resistive element 16 and diode 17; FIGS. 2(a)-2(f) are discussed from PDF page 53, column 2 (FinFET bulk and SOI, extended source/drain regions); FIGS. 2(fa) and 2(fb) (PDF page 54, column 3) give example dimensions (gate length 22 nm, fin width 11 nm, fin height 55 nm, STI thickness 100 nm) citing Tsunaki Takahashi et al.; and FIG. 3(a1) (PDF page 54, column 3) shows 4-fin FinFET 20 with fins 21-1 to 21-4, gate 22, extended source 27 and drain 23, body tie 26 covered by P+ implant 25, N+ implant layer 24 and contact holes 29, with its equivalent circuit 20' of transistors 21'-1 to 21'-4 in FIG. 3(a2). Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-30, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 8,
+                      "discussionPage": 53,
+                      "discussionColumn": 1,
+                      "note": {
+                        "zh": "第 1(a)、1(b) 圖（PDF 第 8 頁，第 1/45 張；第 1(a) 圖圖說印作「FIG. 1(a) (Prior Art)」）分別描述為以 MOS 作為程式化選擇器之傳統可程式電阻式記憶胞，及以二極體作為程式化選擇器之另一可程式電阻式記憶胞（圖式簡單說明，PDF 第 55 頁第 6 欄）。PDF 第 53 頁第 1 欄至第 2 欄說明：記憶胞 10 之電阻元件 11 一端耦接 NMOS 程式化選擇器 12 之汲極、另一端耦接高電壓 V+，閘極耦接選擇訊號（Sel），源極耦接低電壓 V-，陣列中 Sel 與 V- 成列作為字元線（WL）、V+ 成行作為位元線（BL）；元件 15 之可程式電阻元件 16 位於二極體 17 陽極與高電壓 V+ 之間，陰極接低電壓 V-，陣列中 V- 成列作為字元線反相（WLB）、V+ 成行作為位元線（BL）。root 檢視此頁見第 1(a) 圖標示 10、11、12 及文字 V+ (BL)、Sel (WL)、V-，第 1(b) 圖標示 15、16、17 及文字 V+ (BL)、V- (WLB)，與上述說明一致。",
+                        "en": "FIGS. 1(a) and 1(b) (PDF page 8, sheet 1 of 45; the FIG. 1(a) caption printed \"FIG. 1(a) (Prior Art)\") are described as a conventional programmable resistive memory cell using MOS as program selector and another programmable resistive memory cell using diode as program selector (brief description, PDF page 55, column 6). PDF page 53, columns 1-2 describe cell 10 whose resistive element 11 is coupled to the drain of NMOS program selector 12 at one end and to a high voltage V+ at the other, the gate coupled to a select signal (Sel) and the source to a low voltage V-, with the Sel's and V-'s in a row as wordlines (WLs) and the V+'s in a column as bitlines (BLs); and device 15 whose programmable resistive element 16 is between the anode of diode 17 and a high voltage V+, the cathode to a low voltage V-, with the V-'s in a row as wordline bars (WLBs) and the V+'s in a column as bitlines (BLs). Root found labels 10, 11 and 12 and the texts V+ (BL), Sel (WL) and V- in FIG. 1(a), and labels 15, 16 and 17 and the texts V+ (BL) and V- (WLB) in FIG. 1(b), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 9,
+                      "discussionPage": 53,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2(a)–2(e) 圖（PDF 第 9 頁，第 2/45 張）與第 2(f)、2(fa)、2(fb) 圖（PDF 第 10 頁，第 3/45 張）描述為平面 CMOS、FinFET bulk 與 FinFET SOI 元件之 3D 概念圖、不具延伸源極／汲極區之三鰭片 FinFET、鰭片間建有延伸源極／汲極區之多鰭片 FinFET 的 SEM 照片、（依原文印作「anther」）呈現更多結構細節之 FinFET 3D 圖，及對應第 2(f) 圖之 bulk 與 SOI FinFET 三個平面之剖面（圖式簡單說明，PDF 第 55 頁第 6 欄）。PDF 第 53 頁第 2 欄至第 54 頁第 3 欄說明：第 2(a) 圖為傳統平面 CMOS；第 2(b) 圖為 FinFET bulk 之 MOS，閘極跨越高而薄之矽島將鰭片分為源極、汲極與本體；第 2(c) 圖為鰭片與基板隔離之 FinFET SOI；第 2(d)、2(e) 圖為多鰭片 FinFET 及其以延伸源極／汲極相連之 SEM 照片；第 2(f) 圖之鰭片兩端以磊晶成長增加接觸面積；第 2(fa)、2(fb) 圖之剖面舉例閘極長度 22 nm、鰭片寬度 11 nm、鰭片高度 55 nm 與 STI 厚度 100 nm。root 檢視此二頁見各圖均無數字標號：第 2(a) 圖文字 Gate、High-k Dielectric、Drain、Source、Oxide、Silicon Substrate，第 2(b)、2(c) 圖文字 Gate、Drain、Source、Oxide、Silicon Substrate，第 2(d) 圖文字 Gate、Multiple Drains、Multiple Sources，第 2(e) 圖為顯微影像，文字 Gate、Drains、Sources，第 2(f) 圖文字 Gate、Epitaxial Source、Epitaxial Drain 及 Plane 1–3，第 2(fa) 圖為三個平面之 Bulk FinFET 剖面並標示閘極長度、鰭片寬度與高度及 STI 厚度之尺寸記號，第 2(fb) 圖為 SOI FinFET 剖面並標示 BOX，與上述說明一致。",
+                        "en": "FIGS. 2(a)-2(e) (PDF page 9, sheet 2 of 45) and FIGS. 2(f), 2(fa) and 2(fb) (PDF page 10, sheet 3 of 45) are described as 3D conceptual views of planar CMOS, FinFET bulk and FinFET SOI devices, a three-fin FinFET device without extended source/drain regions, a SEM photo of a multi-fin FinFET with extended source/drain regions built between fins, \"anther\" (as printed) 3D view of a FinFET showing more structure details, and cross sections of 3 different planes of a FinFET corresponding to FIG. 2(f) for bulk and SOI FinFET technologies (brief description, PDF page 55, column 6). PDF page 53, column 2 to PDF page 54, column 3 describe FIG. 2(a) as a conventional planar CMOS; FIG. 2(b) as a MOS in FinFET bulk technology, a gate built across a tall thin silicon island dividing the fin into source, drain and body; FIG. 2(c) as FinFET SOI with the fins isolated from the substrate; FIGS. 2(d) and 2(e) as a multiple-fin FinFET and a SEM photo of one with sources and drains coupled by extended sources and drains; FIG. 2(f) with the two fin ends grown with epitaxial for contact area; and FIGS. 2(fa) and 2(fb) as cross sections with an example gate length of 22 nm, fin width of 11 nm, fin height of 55 nm and STI thickness of 100 nm. Root found no numerals in any of these figures; the texts Gate, High-k Dielectric, Drain, Source, Oxide and Silicon Substrate in FIG. 2(a); Gate, Drain, Source, Oxide and Silicon Substrate in FIGS. 2(b) and 2(c); Gate, Multiple Drains and Multiple Sources in FIG. 2(d); a micrograph-style image with Gate, Drains and Sources in FIG. 2(e); Gate, Epitaxial Source, Epitaxial Drain and Plane 1-3 in FIG. 2(f); bulk FinFET cross sections in three planes with dimension marks for the gate length, fin width and height and STI thickness in FIG. 2(fa); and SOI FinFET cross sections with BOX in FIG. 2(fb), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 11,
+                      "discussionPage": 54,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3(a1)、3(a2) 圖（PDF 第 11 頁，第 4/45 張）描述為多鰭片 FinFET 之上視圖及對應第 3(a1) 圖 FinFET 之等效電路（圖式簡單說明，PDF 第 55 頁第 6 欄）。PDF 第 54 頁第 3 欄說明：四鰭片 FinFET 20 之鰭片 21-1 至 21-4 由閘極 22 跨越，具延伸源極 27 與汲極 23、bulk FinFET 用之本體接點 26、每鰭片兩個接點孔 29、NMOS FinFET 用之 N+ 植入層 24，本體接點覆以 P+ 植入 25；第 3(a2) 圖為由電晶體 21'-1 至 21'-4 組成之等效電路 20'。root 檢視此頁見第 3(a1) 圖標示 20、21-1、21-4、22、23、24、25、26、27、29 及文字 Source、Fins、Gate、Drain、Body (Only for bulk FinFET)、Ex S/D、N+ imp、P+ imp、Fin、Contact 及尺寸記號，第 3(a2) 圖標示 20'、21'-1、21'-4、23'、27'（印有撇號）及文字 (Source)、(Drain)，四個並聯電晶體共用一條閘極線，與上述說明一致。",
+                        "en": "FIGS. 3(a1) and 3(a2) (PDF page 11, sheet 4 of 45) are described as a top view of a multi-fin FinFET and an equivalent circuit corresponding to the FinFET in FIG. 3(a1) (brief description, PDF page 55, column 6). PDF page 54, column 3 describes 4-fin FinFET 20 with fins 21-1 to 21-4 crossed by gate 22, extended source 27 and drain 23, body tie 26 for bulk FinFET, two contact holes 29 per fin, N+ implant layer 24 for an NMOS FinFET and the body tie covered by P+ implant 25, and its equivalent circuit 20' of transistors 21'-1 to 21'-4 in FIG. 3(a2). Root found labels 20, 21-1, 21-4, 22, 23, 24, 25, 26, 27 and 29 and the texts Source, Fins, Gate, Drain, Body (Only for bulk FinFET), Ex S/D, N+ imp, P+ imp, Fin and Contact with dimension marks in FIG. 3(a1), and labels 20', 21'-1, 21'-4, 23' and 27' (printed with a prime mark) and the texts (Source) and (Drain) in FIG. 3(a2), four parallel transistors sharing one gate line, consistent with this description."
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -41386,6 +41754,97 @@
                   "date": "2026-11-07",
                   "dateKind": "checked",
                   "note": "另行核對的官方轉讓原件039919/0229列 Shine C. Chung 為轉讓人、Attopsemi Technology Co., LTD 為受讓方，簽署日2016-08-24、登記日2016-09-06。封面第1頁及附件第6頁明列本件美國授權專利號；原件未載本件題名、申請案號或另行生效日。僅支持有日期的歷史關係，不判定現在所有權、完整權利鏈、有效權利、到期日、Claim1、品牌產品或完整同族。"
+                },
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US8854859B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-10",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 57,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/22/12/d5/731a77d341169e/US8854859.pdf",
+                    "pdfSHA256": "993aac6116bee925e8ed081277b4bc04d2e8ffe682f3b58b206d250984487afa",
+                    "date": "2014-10-07",
+                    "dateKind": "published",
+                    "page": 55,
+                    "printedColumn": 26
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch39-audit.json#US8854859B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US8854859B2 請求項 1 界定一種可逆電阻式記憶體，包含多個可逆電阻式單元，其中至少一個單元包含：耦接第一電源電壓線之可逆電阻薄膜；以及至少包含第一主動區與第二主動區之二極體，（依原文印作「where the first active region having」）第一主動區具第一型摻雜物，第二主動區具第二型摻雜物，第二主動區與第一主動區隔離，第一主動區提供二極體之第一端子，第二主動區提供二極體之第二端子，第一與第二主動區均位於共同井中，第一主動區耦接可逆電阻薄膜，第二主動區耦接第二電源電壓線；其中各主動區由 CMOS 元件之源極或汲極製成，共同井由 CMOS 中之井製成；且其中可逆電阻薄膜配置為可藉由對第一與第二電源電壓線施加電壓而程式化，以可逆方式將電阻改變為不同邏輯狀態。",
+                      "limitations": [
+                        "前言：一種可逆電阻式記憶體。",
+                        "多個可逆電阻式單元，其中至少一個單元包含耦接第一電源電壓線之可逆電阻薄膜。",
+                        "至少包含第一主動區與第二主動區之二極體，（依原文印作「where the first active region having」）第一主動區具第一型摻雜物，第二主動區具第二型摻雜物，第二主動區與第一主動區隔離。",
+                        "第一主動區提供二極體之第一端子，第二主動區提供二極體之第二端子，第一與第二主動區均位於共同井中，第一主動區耦接可逆電阻薄膜，第二主動區耦接第二電源電壓線。",
+                        "其中各主動區由 CMOS 元件之源極或汲極製成，共同井由 CMOS 中之井製成。",
+                        "其中可逆電阻薄膜配置為可藉由對第一與第二電源電壓線施加電壓而程式化，以可逆方式將電阻改變為不同邏輯狀態。"
+                      ],
+                      "dependentClaimBoundary": "全部 29 項請求項印於 PDF 第 55–57 頁（印刷第 26–29 欄）；請求項 1 在第 26 欄。root 從原頁影像讀取其編號與依附關係：請求項 2、3、5–15 依附請求項 1，請求項 4 依附請求項 2；請求項 16 為具相同單元結構之獨立相變記憶體請求項，請求項 17–20 依附之；請求項 21 為獨立之電子系統請求項；請求項 22 為獨立之提供可逆電阻式記憶體方法請求項，請求項 23–24 依附之；請求項 25 為具電阻式記憶薄膜之獨立電阻式記憶體請求項，請求項 26–29 依附之。請求項 2–4 與 17–19 界定 Ge／Sb／Te 相變組成（請求項 3 與 18 另含 In、Sn 或 Se），請求項 5–6 界定金屬氧化物或固態電解質薄膜，請求項 9–10 界定薄膜面積與尺寸之關係（A/B>2），請求項 11–13 界定以淺溝槽隔離、虛設 CMOS 閘極或矽化物阻擋層分隔主動區，請求項 14–15 與 23–24 界定以高／短與低／長之電壓或持續時間、或以電流或電壓限制程式化，請求項 26–29 界定金屬氧化物夾層、位於接點或通孔孔內之薄膜、於狀態間以電壓或電流限制程式化，以及依電流方向程式化；請求項 20 依原文印作「A reversible resistive memory as recited in claim 16」並界定「the reversible resistive film」，惟請求項 16 界定相變薄膜，請求項 22 依原文界定「the reversible memory cells」。上述請求項之範圍未審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 45 頁，印刷第 5 欄）將第 1 圖列為傳統可程式電阻式記憶胞，第 2(a) 圖為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件，第 2(b) 圖為以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，第 2(c) 圖為以二極體作為程式化選擇器之另一傳統 PCM 記憶胞，第 3(a)、3(b) 圖為由內連線製成之電熔絲元件的數個實施例（該處依原文印作「using bipolar transistor」「using diode」，未加冠詞）。背景說明自 PDF 第 43 頁第 2 欄起：第 1 圖為傳統記憶胞 10，其電阻元件 11 耦接於 NMOS 程式化選擇器 12 之汲極與 V+ 之間，閘極接選擇訊號（Sel），源極接 V-；第 2(a) 圖為 PCM 元件 20，相變薄膜 21 一端耦接雙極電晶體 22 之射極 23（N 型基極 27、P 型基板集極 25）；第 2(b) 圖為其剖面，含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；第 2(c) 圖（續於 PDF 第 44 頁第 3 欄）為 PCM 元件 20'，相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間；第 3(a)、3(b) 圖（PDF 第 44 頁第 3 欄）為具陽極 81、陰極 82 與本體 83 之傳統電熔絲元件 80，以及具大陽極 85、小陰極 86 與本體 87 之元件 84。第 1–3 圖以外之圖式及其段落未在此對齊。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–29 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US8854859B2 claims a reversible resistive memory comprising a plurality of reversible resistive cells, at least one of which comprises: a reversible resistive film coupled to a first supply voltage line; and a diode including at least a first active region and a second active region, \"where the first active region having\" (as printed) a first type of dopant and the second active region having a second type of dopant, the second active region being isolated from the first active region, the first active region providing a first terminal of the diode, the second active region providing a second terminal of the diode, both the first and second active regions residing in a common well, the first active region coupled to the reversible resistive film, and the second active region coupled to a second supply voltage line; wherein the active regions are fabricated from sources or drains of CMOS devices, and the common well is fabricated from a well in CMOS; and wherein the reversible resistive film is configured to be programmable by applying voltages to the first and the second supply voltage lines to change the resistance into a different logic state in a reversible manner.",
+                      "limitations": [
+                        "Preamble: a reversible resistive memory.",
+                        "A plurality of reversible resistive cells, at least one of the reversible resistive cells comprising a reversible resistive film coupled to a first supply voltage line.",
+                        "A diode including at least a first active region and a second active region, \"where the first active region having\" (as printed) a first type of dopant and the second active region having a second type of dopant, the second active region being isolated from the first active region.",
+                        "The first active region providing a first terminal of the diode, the second active region providing a second terminal of the diode, both the first and second active regions residing in a common well, the first active region coupled to the reversible resistive film, and the second active region coupled to a second supply voltage line.",
+                        "Wherein the active regions are fabricated from sources or drains of CMOS devices, and the common well is fabricated from a well in CMOS.",
+                        "Wherein the reversible resistive film is configured to be programmable by applying voltages to the first and the second supply voltage lines to change the resistance into a different logic state in a reversible manner."
+                      ],
+                      "dependentClaimBoundary": "All 29 claims are printed on PDF pages 55-57 (printed columns 26-29); Claim 1 is in column 26. Root read their numbering and dependency from the original page images: Claims 2, 3 and 5-15 depend on Claim 1 and Claim 4 on Claim 2; Claim 16 is an independent phase-change memory claim with the same cell structure, with Claims 17-20 depending on it; Claim 21 is an independent electronics system claim; Claim 22 is an independent method claim for providing a reversible resistive memory, with Claims 23-24 depending on it; Claim 25 is an independent resistive memory claim with a resistive memory film, with Claims 26-29 depending on it. Claims 2-4 and 17-19 recite Ge/Sb/Te phase-change compositions (Claims 3 and 18 also In, Sn or Se), Claims 5-6 metal oxide or solid-state electrolyte films, Claims 9-10 relations of the film area and dimensions (A/B>2), Claims 11-13 active regions separated by shallow trench isolation, a dummy CMOS gate or a silicide block layer, Claims 14-15 and 23-24 programming by high/short versus low/long voltages or durations or by a current or voltage limit, and Claims 26-29 a metal-oxide sandwich, a film in a contact or via hole, programming with a voltage or current limit between states and programming by current direction; Claim 20 begins \"A reversible resistive memory as recited in claim 16\" and recites \"the reversible resistive film\" although Claim 16 recites a phase-change film, and Claim 22 recites \"the reversible memory cells\", as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 45, printed column 5) describes FIG. 1 as a conventional programmable resistive memory cell, FIG. 2(a) as another conventional programmable resistive device for Phase Change Memory (PCM) using bipolar transistor as program selector, FIG. 2(b) as a cross section of a conventional PCM using bipolar transistor as program selector, FIG. 2(c) as another conventional PCM cell using diode as program selector, and FIGS. 3(a) and 3(b) as several embodiments of an electrical fuse element fabricated from an interconnect (the entries print \"using bipolar transistor\" and \"using diode\" without an article). The background discusses them from PDF page 43, column 2: FIG. 1 shows conventional cell 10, whose resistive element 11 is coupled between the drain of NMOS program selector 12 and V+, with the gate on the select signal (Sel) and the source on V-; FIG. 2(a) shows PCM device 20 with phase change film 21 coupled to the emitter 23 of bipolar transistor 22 at one end (N-base 27, P-sub collector 25); FIG. 2(b) shows its cross section with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; FIG. 2(c) (continuing on PDF page 44, column 3) shows PCM device 20' with phase change film 21' between the anode of diode 22' and V+; and FIGS. 3(a) and 3(b) (PDF page 44, column 3) show conventional electrical fuse element 80 with anode 81, cathode 82 and body 83, and element 84 with a large anode 85, a small cathode 86 and body 87. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-29, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 8,
+                      "discussionPage": 43,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 8 頁，第 1/35 張；圖說印作「FIG. 1 (prior art)」）描述為傳統可程式電阻式記憶胞（圖式簡單說明，PDF 第 45 頁第 5 欄）。PDF 第 43 頁第 2 欄說明傳統記憶胞 10 具電阻元件 11 與 NMOS 程式化選擇器 12，電阻元件 11 一端耦接 NMOS 12 之汲極、另一端耦接正電壓 V+，閘極耦接選擇訊號（Sel），源極耦接負電壓 V-。root 檢視此圖見標示 10、11、12 及文字 V+、Sel、V-（虛線框 10 內之電阻元件 11 自 V+ 接至 MOS 電晶體 12 之汲極），與上述說明一致。PDF 第 8 頁之第 1 圖為低畫質（模糊）掃描，上述標號與文字係 root 依字形判讀。",
+                        "en": "FIG. 1 (PDF page 8, sheet 1 of 35; caption printed \"FIG. 1 (prior art)\") is described as a conventional programmable resistive memory cell (brief description, PDF page 45, column 5). PDF page 43, column 2 describes conventional cell 10 with resistive element 11 and NMOS program selector 12, element 11 coupled to the drain of NMOS 12 at one end and to a positive voltage V+ at the other, the gate coupled to a select signal (Sel) and the source to a negative voltage V-. Root found labels 10, 11 and 12 and the texts V+, Sel and V- in the drawing (a dashed box 10 in which resistive element 11 runs from V+ to the drain of an MOS transistor 12), consistent with this description. The FIG. 1 drawing on PDF page 8 is a low-quality (blurred) scan; root read these labels and texts from their shapes."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 9,
+                      "discussionPage": 43,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "第 2(a)、2(b) 圖（PDF 第 9 頁，第 2/35 張）與第 2(c) 圖（PDF 第 10 頁，第 3/35 張）（三圖圖說均印有「(prior art)」）分別描述為以雙極電晶體作為程式化選擇器之另一傳統相變記憶體（PCM）可程式電阻式元件、以雙極電晶體作為程式化選擇器之傳統 PCM 剖面，及以二極體作為程式化選擇器之另一傳統 PCM 記憶胞（依原文未加冠詞）（圖式簡單說明，PDF 第 45 頁第 5 欄）。PDF 第 43 頁第 2 欄至第 44 頁第 3 欄說明：元件 20 具相變薄膜 21 與雙極電晶體 22（P+ 射極 23、N 型基極 27、P 型基板集極 25），薄膜 21 一端耦接射極 23、另一端耦接 V+；電晶體 22 之剖面含 P+ 主動區 23、淺 N 井 24、N+ 主動區 27、P 型基板 25 與淺溝槽隔離（STI）26；元件 20' 之相變薄膜 21' 位於二極體 22' 陽極與 V+ 之間，陰極接 V-。root 檢視見第 2(a) 圖標示 20、21、22、23、25、27 及文字 V+、V-，第 2(b) 圖標示 21、22、23、24、25、26、27 及文字 Metal 1、Metal 0、GST film、Heater、Tungsten plug、N+、P+、Shallow NW、P-type sub，第 2(c) 圖標示 20'、21'、22'（印有撇號）及文字 V+、V-，與上述說明一致。",
+                        "en": "FIGS. 2(a) and 2(b) (PDF page 9, sheet 2 of 35) and FIG. 2(c) (PDF page 10, sheet 3 of 35) (all three captions printed with \"(prior art)\") are described as another conventional programmable resistive device for Phase Change Memory (PCM) using bipolar transistor as program selector, a cross section of a conventional PCM using bipolar transistor as program selector, and another conventional PCM cell using diode as program selector (the entries print these phrases without an article) (brief description, PDF page 45, column 5). PDF page 43, column 2 to PDF page 44, column 3 describe device 20 with phase change film 21 and bipolar transistor 22 (P+ emitter 23, N-base 27, P-sub collector 25), film 21 coupled to the emitter 23 at one end and to V+ at the other; the cross section of transistor 22 with P+ active region 23, shallow N well 24, N+ active region 27, P-type substrate 25 and Shallow Trench Isolation (STI) 26; and device 20' with phase change film 21' between the anode of diode 22' and V+, the cathode to V-. Root found labels 20, 21, 22, 23, 25 and 27 and the texts V+ and V- in FIG. 2(a); labels 21, 22, 23, 24, 25, 26 and 27 and the texts Metal 1, Metal 0, GST film, Heater, Tungsten plug, N+, P+, Shallow NW and P-type sub in FIG. 2(b); and labels 20', 21' and 22' (printed with a prime mark) and the texts V+ and V- in FIG. 2(c), consistent with this description."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 11,
+                      "discussionPage": 44,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 3(a)、3(b) 圖（PDF 第 11 頁，第 4/35 張）（兩圖圖說均印有「(prior art)」）描述為由內連線製成之電熔絲元件的數個實施例（圖式簡單說明，PDF 第 45 頁第 5 欄）。PDF 第 44 頁第 3 欄說明由內連線製成、具陽極、陰極與本體之電熔絲元件 80 與 84：熔絲 80 具陽極 81、陰極 82 與本體 83（大而對稱之陽極與陰極），熔絲 84 具陽極 85、陰極 86 與本體 87（不對稱之大陽極與小陰極）。root 檢視此頁見第 3(a) 圖標示 80、81、82、83 及圖例 Poly、Contact 與文字 Current Flowing，第 3(b) 圖標示 84、85、86、87 及文字 Current Flowing，其陽極 85 畫得大於陰極 86，與上述說明一致。",
+                        "en": "FIGS. 3(a) and 3(b) (PDF page 11, sheet 4 of 35) (both captions printed with \"(prior art)\") are described as several embodiments of an electrical fuse element fabricated from an interconnect (brief description, PDF page 45, column 5). PDF page 44, column 3 describes electrical fuse elements 80 and 84 fabricated from an interconnect with an anode, a cathode and a body: fuse 80 with anode 81, cathode 82 and body 83 (a large symmetrical anode and cathode) and fuse 84 with anode 85, cathode 86 and body 87 (asymmetrical, a large anode and a small cathode). Root found labels 80, 81, 82 and 83 with the legend Poly and Contact and the text Current Flowing in FIG. 3(a), and labels 84, 85, 86 and 87 with the text Current Flowing in FIG. 3(b), whose anode 85 is drawn larger than its cathode 86, consistent with this description."
+                      }
+                    }
+                  ]
                 }
               }
             ]

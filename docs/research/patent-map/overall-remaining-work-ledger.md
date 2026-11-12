@@ -1,3 +1,21 @@
+Claim39 實際進度 — 2026-11-12T06:00:26.765Z
+
+隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Attopsemi 公報 US8576602B2、US8649203B2、US8760904B2、US8848423B2、US8854859B2（index-batch16 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 177 增為 182；沒有新增公報或 metadata 紀錄。其餘 201 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。寫入前，R 有一個非本流程的 commit 56413c1（只改中文地圖，860 筆變為 722 筆；英文地圖與衍生產物未同步）；依 Sam 2026-11-12 決定以 aedd452 還原，內容回到 a71a0e6（860／383／177），本批候選以還原後的 R 為基準產生。隔離候選以 Claim38 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與 Claim38 基準收據，並依案件分兩種 Claim 1 綁定）；Claim38 腳本本身未另送隔離審查。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 177 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim39-20261112T060013Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+五案的接受範圍：Claim 1 有兩種觀察方式。US8576602B2、US8848423B2 的 AGY 自動 read_file 轉寫完成，與 root 先自讀的原頁讀法逐字一致，第 4 輪 API（OpenAI）結果在同一份三方紀錄中比對；US8848423B2 的 API 轉寫漏了一個「on」，以原圖為準記錄。US8649203B2、US8760904B2、US8854859B2 的 AGY Claim 1 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API 原圖轉寫作為獨立觀察者，root 與 API 的字詞完全一致（US8649203B2、US8760904B2 各有一處 root 為空格、API 為換行）。Claim 1 頁面：US8576602B2 PDF 第 51 頁、US8649203B2 第 52 頁、US8760904B2 第 54 頁、US8848423B2 第 71 頁、US8854859B2 第 55 頁。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次最多兩頁，連同圖式簡單說明頁）讀取；US8848423B2 PDF 第 8–9 頁的 AGY 讀圖因輸出超過 token 上限失敗，依主控決定未重跑，這兩頁只用 API 加 root。root 先記下自己的讀法再逐頁比對；AGY 的圖式簡單說明轉寫有兩處與原圖不一致，以原圖為準記錄。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；AGY 文字審查未被過濾器擋下。r1：Required 17（採納 7、不採納 2、於 r2 送審包補列證據 8），Optional 13（採納 6、不採納 3、補列證據 4）；多數意見來自 r1 送審包漏列 root 記錄的圖面文字。另有兩處是 root 紀錄本身的錯誤，重讀原頁後更正並放入 r2 送審包：US8649203B2 請求項 9 為依附項（依附請求項 1）；US8854859B2 的附屬項說明漏了請求項 28。r2 覆核：五案 Required 0，全部以 r2 定稿（US8576602B2 的 r2 與 r1 位元組相同）；US8854859B2 的 r2 第一次因 AGY 串流中斷沒有結果，依主控決定以同一送審包重跑一次。各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依 Claim37 起的同一份待辦規則選出（source-verified、尚無 Claim review，且有可用的 builder payload 與第 4／5 輪 API 的 Claim 1 與圖頁結果）；五案皆在 index-batch16 Attopsemi payload，與同時準備的 Claim40（lsi-nantero 兩案）不重疊。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim39-apply-receipt.json（SHA256 3107e2a9d3036efc7b0ae771cb26e1ced1d50678d4ab96b4d288ec4f572a4835）；claim39-post-apply-check.json（SHA256 6d6915c75365266733b3581682ae9535c3648099eecfafbda27f7bac4f9cd862）；claim-review-batch39/local-test-receipt.json（SHA256 2304467c1825890afb664b2e9e90188384b15f3451b9169c5c3c660a583192ee）；claim-review-batch39/manifest.json（SHA256 dda5e96094733bdb9f53bb27211224c51014c1d2eba868dee1eb9e752528f100）；claim39-integration/candidate/apply-manifest.json（SHA256 4b18feb0c01458e5c77bf52fa431afd2f07da36ec25b06f64b3de2d4af3b2cc2）；claim39-root-verification.json。
+
+---
+
 Claim38 實際進度 — 2026-11-09T19:43:24.512Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Crossbar 公報 US8658476B1、US8716098B1、US8787069B2（index-batch15 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 174 增為 177；沒有新增公報或 metadata 紀錄。其餘 206 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
