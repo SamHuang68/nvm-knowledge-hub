@@ -1,3 +1,23 @@
+Claim46 實際進度 — 2026-11-13T14:56:51.779Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7056758B2、US7112464B2、US7138832B2（index-batch07 來源）與 US7298016B2、US7329931B2（index-batch10 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 202 增為 207；沒有新增公報或 metadata 紀錄。其餘 176 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim45 提交（2eaee13）後的 R 為基準產生，隔離候選以 Claim45 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim45 的實際收據與交付紀錄）。本批因 AGY 配額用盡改用 API：AGY 只有 US7056758B2 與 US7112464B2 的 Claim 1 轉寫完成，其餘 AGY 執行在配額錯誤時失敗、被中止或未啟動，attempt-2 也未執行，沒有可用的 AGY 輸出；選案與定稿閘門接受「API 加 root」，逐字比對與差異規則不變。文字審查改為 bounded-review API 審查，每案每輪分 claims 與 specfig 兩部分；選案與定稿閘門檢查每筆審查結果、候選與套用閘門檢查結案結果：provider 與 model 都須在允許清單內，並與審查帳冊的同一筆請求相符。選案閘門新增一項檢查：root 列為不確定的標號次數，定稿草稿兩語都須寫明不確定。定稿閘門新增一條零必改審查的認定方式：定稿與先前版本位元組相同時，先前一輪兩部分 Required 皆為空、未審路徑恰為四個來源欄位（url、pdfSHA256、date、dateKind），且閘門對 R 的來源紀錄實際比對這四個欄位通過，也算零必改審查（US7138832B2 依此放行，依據寫在定稿紀錄）。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA、曝光紀錄產生（任務工作區 claim46-root-check/provenance-statements-20261113.json）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 202 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim46-20261113T145639Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：五案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。US7056758B2 與 US7112464B2 的第 4 輪 API（OpenAI）與 AGY（Gemini）原圖轉寫都與 root 逐字元一致；US7138832B2、US7298016B2、US7329931B2 未用 AGY，以第 4 輪 API 原圖轉寫作為獨立觀察者，US7138832B2 與 US7329931B2 逐字元一致，US7298016B2 只在換行處不同，root 回原頁確認後記錄註記。圖 1–3 與圖式簡單說明由第 5 輪 API 讀圖、root 比對：17 張圖頁中 16 張一致，US7138832B2 第 2A 圖的粗體「2'」API 讀成「2″」，root 回原頁放大重看後維持「2'」。依產生的時序紀錄，US7056758B2 的三條圖式簡單說明沒有獨立於所印出 API 輸出的觀察者；US7298016B2 三條同措辭條目的開頭也出現在印出文字中，但不是來自其本案輸出檔，紀錄為無法證明獨立於印出內容。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
+
+文字審查：r1 與 r2 為 OpenAI API（跨供應商）審查。r1 共 17 條 Required（多為 root 列為不確定的標號次數被寫成確定、root 紀錄沒有的位置描述，以及附屬項遺漏的限制），全部採用，另採用 2 條 Optional；r2 五案兩部分 Required 皆為 0。US7329931B2 的 r2 圖頁說明仍有 6 處把不確定次數寫成確定（r2 審查沒有指出，由隔離審查發現），因此另出 r3，由 Anthropic API（同供應商、隔離上下文）審查，兩部分 Required 0（5 條 Optional 不採用）。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US7056758B2 請求項 1 稱「the substrate」而前文未引入；US7112464B2 請求項 1 先提供「sacrificial material」再稱「the sacrificial layer」；US7298016B2 請求項 1 第二要件沒有冠詞；US7329931B2 請求項 3 印「retail channel formation non-volatilely」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-12 決定，從待辦池 B1 群每批約 5 案，選案判準不變；本批取 index-batch07 與 index-batch10 的 Nantero 五案。US7112493B2 在讀取前擱置（186 頁、第 4 輪 API 沒有它的權利項頁、權利項頁沒有文字層）；US7161218B2 在 root 讀權利項頁後擱置（只有 1 項權利項，另有更正證書）。五案都不在 10 筆權利項來源 PDF 雜湊不符的 legacy 名單內。US8184476B2 不在本批（主控 2026-11-13 已同意排入之後的批次）；Nantero 里程碑的 US8125824B1 與 US9768388B2 未動。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim46-apply-receipt.json（SHA256 c53dd6698db8cbf09010aad43121c1f92b0cb34d23ed437e784b533d4785f331）；claim46-post-apply-check.json（SHA256 9fd70e6e3bd9b526eaeda3792330b4cdc3d88124fa32bd117306bc21fb9d67ab）；claim-review-batch46/local-test-receipt.json（SHA256 14d6697c5b46e87cddc70de1f1846e135f50d9182dd260881eed90d0d4ea21fc）；claim-review-batch46/manifest.json（SHA256 313c48578b60eb2b1d9de531a0b3b4b236c19172ef5c46326c03239fa5840ad0）；claim46-integration/candidate/apply-manifest.json（SHA256 64f2b2edcb152eb257898a6b9c1ba2096ffebbd3b51d16bc68952290443712fd）；claim46-root-verification.json。
+
+---
+
 Claim45 實際進度 — 2026-11-12T22:30:45.746Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US6979590B2、US6990009B2、US6995046B2、US7045421B2（pretriage08 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 198 增為 202；沒有新增公報或 metadata 紀錄。其餘 181 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
