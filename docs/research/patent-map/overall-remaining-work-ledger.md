@@ -1,3 +1,23 @@
+Claim48 實際進度 — 2026-11-14T09:04:55.912Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7176505B2（index-batch08 來源）、US7288961B2、US7288970B2（index-batch09 來源）、US7394687B2 與 US7419845B2（index-batch17 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 212 增為 217；沒有新增公報或 metadata 紀錄。其餘 166 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim47 提交（441d766）後的 R 為基準產生，隔離候選以 Claim47 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim47 的實際收據與交付紀錄）。AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、每張圖頁與圖式簡單說明頁各一次（共 27 次，皆為 attempt-1 完成）；agy.exe 在執行期間自動更新，先完成的兩次在原釘選版本上執行，其餘依常設規則重新釘選並先單獨檢查首跑後執行。文字審查依主控 2026-11-14 指示改用 Claude API（Anthropic，與作者同供應商、隔離上下文），共 28 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型；超過輸入上限的 specfig 封包依主控 2026-11-14 規則拆為 specfig-a／-b，兩份都須 Required 0。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim48-root-check/provenance-statements-v4-20261114.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 212 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim48-20261114T090447Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：五案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。五案的 AGY 原圖轉寫都與 root 逐字元一致；第 4 輪 API（OpenAI）轉寫在四案逐字元一致，US7288961B2 的 API 只在空白處不同（把元件結尾的「and」單獨成行），root 看原頁確認是同一元素的換行續行並記錄註記。圖 1–3 與圖式簡單說明共 22 頁，每頁有一次 AGY 讀圖與第 5 輪 API 讀圖，root 與兩者比對。AGY 與 API 讀圖在 US7288961B2 的 PDF 第 2、3 頁與 US7394687B2 的 PDF 第 5 頁有差異（標籤後的括號註記、以括號表示圈與框、把狀態記號 0 列為標號、圖表刻度值與大小寫），root 回原頁放大重看後維持自己的讀法。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍；US7394687B2 的圖 1–3 為先前技術圖表，其說明段落位於背景段落。
+
+文字審查：r1 共 4 條 Required，全部採用，另採用 3 條 Optional；r2 涵蓋五案（三案內容與 r1 相同），2 條 Required 全部採用，另採用 1 條 Optional；US7288961B2、US7288970B2、US7419845B2 於 r2 各部分 Required 皆為 0。r3 只含 US7176505B2 與 US7394687B2：US7394687B2 Required 0；US7176505B2 的 2 條 Required 與 1 條 Optional 採用後出 r4，Required 0。依停止規則只修會讓紀錄不實的意見。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US7176505B2 請求項 17 印「at least one of die first and」，US7419845B2 請求項 1 末段印單數「the first support structure」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-14 指示，以 441d766 為基準從待辦池 B1 群取約 5 案，只用既有的 API 讀值、不新增讀圖請求。US7543211B2 只印圖 1、2，整合閘門需要三個圖對齊，依 Claim41 前例擱置，由 US7419845B2 遞補；US7304357B2 的第 5 輪圖頁只部分涵蓋第 1 圖，留待之後決定。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim48-apply-receipt.json（SHA256 779dcd236e97af555d1e58128cdfdfaf60dce9c7465393675a2b78ec3ad0e78f）；claim48-post-apply-check.json（SHA256 50a4dd0c86f4379f2ffd7e5e5d475b25e6fd61489abc13b978ea480b04df3074）；claim-review-batch48/local-test-receipt.json（SHA256 d24b01efa711b68bd0e12319ff76f73a256d44ed55e1d29ff51daf78c75981d3）；claim-review-batch48/manifest.json（SHA256 b37e4b672c6eb1983bc76b4b195aed8fdf8a3c15651598ffbed62375887c0827）；claim48-integration/candidate/apply-manifest.json（SHA256 990711d6ffae9592bbd6c5dd8202a406282dbd9b81ed1a7ef3b524b48352b5af）；claim48-root-verification.json。
+
+---
+
 Claim47 實際進度 — 2026-11-14T06:58:48.851Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7294877B2、US7330709B2、US7335528B2、US7339401B2（index-batch10 來源）與 Everspin 公報 US8184476B2（index-batch03 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 207 增為 212；沒有新增公報或 metadata 紀錄。其餘 171 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
