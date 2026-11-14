@@ -1,3 +1,23 @@
+Claim47 實際進度 — 2026-11-14T06:58:48.851Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7294877B2、US7330709B2、US7335528B2、US7339401B2（index-batch10 來源）與 Everspin 公報 US8184476B2（index-batch03 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 207 增為 212；沒有新增公報或 metadata 紀錄。其餘 171 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim46 提交（07454f6）後的 R 為基準產生，隔離候選以 Claim46 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim46 的實際收據與交付紀錄）。依 Sam 2026-11-14「換用agy hydrogen」，AGY 改用 gemini-4-hydrogen-high：每案 Claim 1 一次、每張圖頁與圖式簡單說明頁各一次（共 27 次，皆為 attempt-1 完成）作為第二觀察者，文字審查也由 AGY hydrogen 擔任（跨供應商）。結案閘門改回 AGY 審查，並以 review-providers.json 的允許清單核對輪次與審查收據實際記錄的模型；定稿閘門也以同一清單核對每次 AGY 讀圖收據的模型。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim47-root-check/provenance-statements-v4-20261114.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 207 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim47-20261114T065829Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：五案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。五案的 AGY 原圖轉寫都與 root 逐字元一致；第 4 輪 API（OpenAI）轉寫在三案逐字元一致，US7330709B2 的 API 多寫了原頁沒有的「with」，US8184476B2 的 API 在 root 讀為冒號處寫成「[; or :]」（第 8 輪 API 標點檢查也讀為冒號），兩案都以原頁為準並記錄 root 註記。US7339401B2 的 Claim 1 跨 PDF 第 19 與第 20 頁，分兩段記錄。圖 1–3 與圖式簡單說明共 22 頁，每頁有一次 AGY 讀圖，其中 21 頁另有第 5 輪 API 讀圖；root 與兩者比對。AGY 讀圖在 US7294877B2 的 PDF 第 4、5、6 頁有差異，API 讀圖在 US7294877B2 第 6 頁與 US7339401B2 第 6 頁有差異（括號註記、連字號與破折號、大小寫、標號歸屬），root 回原頁放大重看後維持自己的讀法。US8184476B2 圖式簡單說明第 7 頁的第 6 輪 API 輸出來自另一種解析度的轉檔，未作為讀圖觀察者，該頁以 AGY 與 root 為準。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
+
+文字審查：r1 與 r2 為 AGY gemini-4-hydrogen-high（跨供應商）審查。r1 共 8 條 Required，採用 7 條；未採用的 1 條是 r1 封包把 root 的圖頁註記整段標為「Uncertain」所致，r2 封包已更正標籤。另採用 9 條 Optional。r2 五案 Required 皆為 0。依停止規則，只修會讓紀錄不實的意見：US7330709B2 的第 3 圖說明把 FIGS. 3A'–3C' 也算進 FIGS. 3A-C 的條目，另出 r3，Required 0；US7339401B2 的第 2 圖說明有相同寫法（由隔離審查發現），另出 r3，AGY 再指出第 2A 圖箭號的描述沒有 root 紀錄依據（2 條 Required，皆採用），改為 r4，Required 0。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US7330709B2 請求項 1 第三、四要件印「in electrical communication a high reference voltage」沒有「with」；US8184476B2 請求項 1 第二要件以冒號結尾，且未先引入「first memory cell」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-13 決定，以 07454f6 為基準從待辦池 B1 群取約 5 案，只用既有的 API 讀值、不新增讀圖請求（2026-11-14 澄清：任何一輪的既有讀值都算，紀錄寫明實際輪次）；US8184476B2 依主控 2026-11-13 的放行納入。US7304357B2 的第 5 輪圖頁只部分涵蓋第 1 圖，留待之後決定。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim47-apply-receipt.json（SHA256 f06159b99cced3c66c700af1610a472f1b263244ba950897396bcd457fad3f40）；claim47-post-apply-check.json（SHA256 62b4b1ebd310342fde43ceec57ef410850dd385035d173493dd20bb8f2c387d3）；claim-review-batch47/local-test-receipt.json（SHA256 ff545cddb256309c2e92fba4989b49fb69e8cabab269cc2e82e6930ffd5c3615）；claim-review-batch47/manifest.json（SHA256 0a9fc1820f20e2a4d14e1e67601b922fb35d9a2c611440f1dabc48e2ade3b056）；claim47-integration/candidate/apply-manifest.json（SHA256 16c36b36ce34986b08886523cd0f5cd314b7d4af29ae2983e2a714c2e19a134b）；claim47-root-verification.json。
+
+---
+
 Claim46 實際進度 — 2026-11-13T14:56:51.779Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7056758B2、US7112464B2、US7138832B2（index-batch07 來源）與 US7298016B2、US7329931B2（index-batch10 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 202 增為 207；沒有新增公報或 metadata 紀錄。其餘 176 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
