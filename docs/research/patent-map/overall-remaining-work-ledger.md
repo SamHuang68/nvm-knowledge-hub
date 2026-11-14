@@ -1,3 +1,23 @@
+Claim49 實際進度 — 2026-11-14T11:39:52.416Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 eMemory 公報 US6787419B2（index-batch11 來源）、US7433243B2（index-batch19 來源）與 Crossbar 公報 US8599601B2（index-batch21 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 217 增為 220；沒有新增公報或 metadata 紀錄。其餘 163 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim48 提交（3f22461）後的 R 為基準產生，隔離候選以 Claim48 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim48 的實際收據與交付紀錄）。AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、每張圖頁與圖式簡單說明頁各一次（共 18 次，皆為 attempt-1 完成；agy.exe 沿用 Claim48 重新釘選的版本）。文字審查依主控 2026-11-14 指示用 Claude API（Anthropic，與作者同供應商、隔離上下文），共 14 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型；超過輸入上限的 specfig 封包依主控 2026-11-14 規則拆為 specfig-a／-b，兩份都須 Required 0。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim49-root-check/provenance-statements-v4-20261114.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 217 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim49-20261114T113944Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：三案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。三案的 AGY 原圖轉寫都與 root 逐字元一致；第 4 輪 API（OpenAI）轉寫在 US6787419B2 逐字元一致，US7433243B2 只差一處（把印成上標的序數字尾「st」寫成 Unicode 上標字母），US8599601B2 只在空白處不同（保留印刷換行），root 看原頁確認並記錄註記。圖 1–3 與圖式簡單說明共 15 頁，每頁有一次 AGY 讀圖與第 4／5／6 輪既有 API 讀圖，root 與兩者比對；差異 root 都回原頁放大重看後維持自己的讀法：AGY 把 US8599601B2 PDF15 第 1 圖條目的「according an embodiment」寫成「according to an embodiment」；API 讀不出 US8599601B2 第 2 圖的 Veth 下標，並把 US7433243B2 印成「FIG. IF」的條目寫成「FIG. 1F」（該頁的 API 簡單說明觀察因此不列為影像觀察）。兩張第 6 輪簡單說明影像的尺寸與 root 讀取的渲染不同，同樣保留於紀錄但不列為影像觀察。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍；US6787419B2 的圖 1–3 為先前技術圖。
+
+文字審查：r1 七份與 r2 七份全部 Required 0（r2 三案內容與 r1 相同，因定稿模板要求最終版本為 r2 至 r4）；Optional 依停止規則只修會讓紀錄失實的，兩輪都沒有需要修改的。送出前四次隔離審查的意見都已處置，其中更正 root 一處誤讀（US8599601B2 請求項 1 前言為「a resistive memory device」），也撤回一項會拿掉 root 說明書摘要的封包精簡規則。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US6787419B2 請求項 8 印「suicide layer」，US7433243B2 請求項 1 印「the voltage that allowing」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-14 指示，以 3f22461 為基準，從待辦池 B1 群取 Claim48 工具能處理的三案（既有第 4 輪 Claim 1 與第 4／5／6 輪圖及簡單說明讀值），不新增讀圖請求。另有 10 案只有第 5 輪 Claim 1 與第 6 輪圖及簡單說明讀值；主控決定 Claim49 維持三案，Claim50 起從這 10 案每批約 5 案進行。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim49-apply-receipt.json（SHA256 50a96f5b232894529ec5ffef404e17afb8abfe4979efea4dc69abf26ecaa1708）；claim49-post-apply-check.json（SHA256 c9fb2ddd8d5f364e61b1f78114b2f9fd641d20162d2bf4a6a3193722061ff328）；claim-review-batch49/local-test-receipt.json（SHA256 9ece95996a78d8f407ebd4d372ab28975d4263e93cacf96eaf1d2c68cf221792）；claim-review-batch49/manifest.json（SHA256 66563eb0997860d439880ab9fbd1f716213356b910604a942faae8b4ed2a88f3）；claim49-integration/candidate/apply-manifest.json（SHA256 4502466a9600f589e20df73b7fb1faeb14ab5a8a79b72722c4c6208e4e19fe06）；claim49-root-verification.json。
+
+---
+
 Claim48 實際進度 — 2026-11-14T09:04:55.912Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7176505B2（index-batch08 來源）、US7288961B2、US7288970B2（index-batch09 來源）、US7394687B2 與 US7419845B2（index-batch17 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 212 增為 217；沒有新增公報或 metadata 紀錄。其餘 166 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
