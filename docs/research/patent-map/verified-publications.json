@@ -9631,7 +9631,102 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/2b/16/3f/230c5a8476270f/US5289411.pdf",
         "note": "Actual Google-hosted copy of original USPTO grant PDF page 1 visually checked for US5289411A, kind A, full title, application number as printed, filing/grant dates, complete inventor list Ching S. Jeng; Ping Wang and printed (73) assignee Silicon Storage Technology, Inc. Actual PDF bytes fingerprinted. No earlier-priority statement is printed on the visually reviewed front page; priorityDate is null and is not replaced by the filing date. The front page prints only the application serial 851,080; its unprinted series prefix is not inferred from the Google index or filing date. Claim 1, figure meaning, current owner, legal status, expiry, product mapping, priority entitlement and complete global family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US5289411A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 8,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/2b/16/3f/230c5a8476270f/US5289411.pdf",
+          "pdfSHA256": "29f471a824eff0ceca86b973fad96abb69f9ba8c5a060e28bdff462382c0ca0c",
+          "date": "1994-02-22",
+          "dateKind": "published",
+          "page": 8,
+          "printedColumn": 7
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US5289411A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US5289411A 請求項 1 界定一種電可程式化與抹除之記憶體陣列裝置，具有多個記憶胞，每一記憶胞具有用以於其上儲存電荷之浮動閘；該裝置包含：多條第一位址線；多條第二位址線；多條第三位址線；每一記憶胞具三端子，第一端子連接於一條第一位址線，第二端子連接於一條第二位址線，第三端子連接於一條第三位址線；用以供應高電壓源之高電壓源手段；用以選擇某些第一、某些第二與某些第三位址線以連接至高電壓源手段，使所選記憶胞之浮動閘上之電荷抹除之手段；以及用以選擇某些第一、某些第二與某些第三位址線以連接至高電壓源手段，使所選記憶胞之浮動閘程式化電荷之手段。",
+            "limitations": [
+              "前言：一種電可程式化與抹除之記憶體陣列裝置，具有多個記憶胞，每一記憶胞具有用以於其上儲存電荷之浮動閘。",
+              "多條第一位址線。",
+              "多條第二位址線。",
+              "多條第三位址線。",
+              "每一記憶胞具三端子：第一端子連接於一條第一位址線，第二端子連接於一條第二位址線，第三端子連接於一條第三位址線。",
+              "用以供應高電壓源之高電壓源手段。",
+              "用以選擇某些第一、某些第二與某些第三位址線以連接至高電壓源手段，使所選記憶胞之浮動閘上之電荷抹除之手段。",
+              "用以選擇某些第一、某些第二與某些第三位址線以連接至高電壓源手段，使所選記憶胞之浮動閘程式化電荷之手段。"
+            ],
+            "dependentClaimBoundary": "全部 13 項請求項印於 PDF 第 8 頁（印刷第 7–8 欄）；請求項 1 為 PDF 第 8 頁第 7 欄第 4 行至第 29 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1 與 4 為獨立請求項；請求項 2 依附請求項 1，3 依附 2，5 依附 4，6 依附 5，7 與 8 依附 6，9 依附 8，10 依附 9，11 依附 10，12 依附 11，13 依附 8。請求項 4 界定相同之位址線與三端子記憶胞，另含：當相關之第二與第三位址線升至高於相關第一位址線之第一預定電位（第三位址線之電位高於第二位址線）時，選擇位址線以將急遽電位降所產生之熱電子注入記憶胞浮動閘之手段，以及當第二位址線升至高於第一位址線之第二預定電位時，選擇位址線以引發電荷自浮動閘至第二端子之 Fowler-Nordheim 穿隧之手段。附屬項界定：平行於第一位址線之接地線，以及將每一第三位址線連接至接地線之開關手段，開關手段包含電晶體手段（請求項 2–3）；行位址線與共用位址線，每一行位址線與列位址線之組合界定不同之記憶胞，其平行、垂直之配置，以及具一條或兩條相關列位址線並連接記憶胞第三端子之共用位址線（請求項 5–8）；共用位址線之接地線與開關電晶體手段，接地線為金屬，共用位址線為金屬、擴散區、矽化物或多晶矽化物（請求項 9–13）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 5 頁印刷第 1–2 欄）將第 1–1b 圖列為本發明具改良寫入干擾免疫之電可程式化與抹除記憶體陣列裝置之電路圖；第 2 圖為與第 1 圖記憶體陣列各列相關聯之高電壓解碼電路部分之電路圖；第 3 圖為第 1 圖記憶體陣列裝置之列解碼電路部分之一實施例電路圖。說明書 PDF 第 5 頁第 2 欄第 15 行至 PDF 第 6 頁第 3 欄第 55 行：第 1 圖之記憶體陣列裝置 10 含浮動閘記憶胞 42 之陣列 40、輸入緩衝器 12、輸出至輸出緩衝器 14 之感測放大器 16、驅動行位址線 26(a-m) 之行位址解碼器 18、驅動列位址線 24(a-n) 之列位址解碼器 20 與高電壓源 22；每一列位址線接至列解碼電路 50，其自列選擇解碼器 19 接收三條列選擇線 30(a-c) 並輸出三條列線 36y(1-3)；每一列線與行線對應兩個記憶胞 42xy1 與 42xy2，其汲極接行線 26、源極接共用線 36y2、閘極分別接 36y1 與 36y3（另列有程式化、抹除與讀取電壓表）；每組三條列線接至高電壓解碼電路 60（第 2 圖詳示），其自高電壓列選擇解碼器 21 接收高電壓選擇訊號 34(a-c) 並接收高電壓線 38；平行於行位址線之共用接地線 32(a-g) 與列線交叉，交叉處兩個開關電晶體 44xy(1-2) 之閘極接 36y1 與 36y3，源極（或汲極）接共用線 36y2，汲極（或源極）接共用接地線 32。PDF 第 6 頁第 3 欄第 56 行至第 4 欄第 6 行：第 2 圖之高電壓解碼電路 60 接至列線 36y(1-3)，並接收平行於行位址線之高電壓列選擇線 34(a-c)；每一交叉處之開關電晶體 62(a-c) 閘極接一條高電壓選擇線，源極（或汲極）接列線 36y，各汲極（或源極）共同接至高電壓耦合器 65 之輸出線 39，耦合器 65 接至高電壓源 22 之輸出 38。PDF 第 6 頁第 4 欄第 7 行至第 30 行：第 3 圖之列解碼電路 50 接收列位址線 24y 與列選擇線 30(a-c)，產生三條列線 36y(1-3)，另提供反相之列選擇線（印為加上橫線之 30a、30b、30c）；開關電晶體 52(a-c)1 位於列線與列選擇線之交叉處，52(a-c)2 位於列線與反相線之交叉處，用以對未選列線放電，使兩條未選列線維持接地電位。第 4 圖（列於圖式簡單說明，說明於 PDF 第 6 頁第 4 欄）不在此涵蓋範圍。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–13 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US5289411A claims an electrically programmable and erasable memory array device having a plurality of memory cells, each having a floating gate for the storage of charges thereon, the device comprising: a plurality of first address lines; a plurality of second address lines; a plurality of third address lines; each memory cell having three terminals, a first terminal connected to one of the first address lines, a second terminal connected to one of the second address lines and a third terminal connected to one of the third address lines; high voltage source means for supplying a high voltage source; means for selecting certain of the first, certain of the second and certain of the third address lines for connecting to the high voltage source means to cause erasure of charges on the floating gate of the memory cells selected; and means for selecting certain of the first, certain of the second and certain of the third address lines for connecting to the high voltage source means to cause programming of charges on the floating gate of the memory cells selected.",
+            "limitations": [
+              "Preamble: an electrically programmable and erasable memory array device having a plurality of memory cells, each having a floating gate for the storage of charges thereon.",
+              "A plurality of first address lines.",
+              "A plurality of second address lines.",
+              "A plurality of third address lines.",
+              "Each memory cell having three terminals: a first terminal connected to one of the first address lines, a second terminal connected to one of the second address lines and a third terminal connected to one of the third address lines.",
+              "High voltage source means for supplying a high voltage source.",
+              "Means for selecting certain of the first, certain of the second and certain of the third address lines for connecting to the high voltage source means to cause erasure of charges on the floating gate of the memory cells selected.",
+              "Means for selecting certain of the first, certain of the second and certain of the third address lines for connecting to the high voltage source means to cause programming of charges on the floating gate of the memory cells selected."
+            ],
+            "dependentClaimBoundary": "All 13 claims are printed on PDF page 8 (printed columns 7-8); Claim 1 is PDF page 8, column 7, lines 4-29. Root read their numbering and dependency from the printed PDF page: Claims 1 and 4 are independent; Claim 2 depends on Claim 1, 3 on 2, 5 on 4, 6 on 5, 7 and 8 on 6, 9 on 8, 10 on 9, 11 on 10, 12 on 11 and 13 on 8. Claim 4 recites the same address lines and three-terminal cells, with means for selecting address lines for injecting hot electrons generated by abrupt potential drop onto the floating gate of a cell when its second and third address lines are raised to a first predetermined potential above that of its first address line (the third above the second), and means for selecting address lines for inducing Fowler-Nordheim tunneling of charges from the floating gate to the second terminal when the second address line is raised to a second predetermined potential above the first address line. The dependent claims recite: a grounding line parallel to the first address lines and switch means connecting each third address line to it, the switch means comprising transistor means (Claims 2-3); column and common address lines, each combination of a column and a row address line defining a different cell, their parallel and perpendicular arrangement, and common address lines, each with one or two associated row address lines and itself connected to the third terminals of the cells (Claims 5-8); grounding lines and switch transistor means for the common address lines, the grounding line of metal and the common address lines of metal, diffusion, silicide or polycide (Claims 9-13). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 5, printed columns 1-2) lists FIGS. 1-1b as a circuit diagram of the electrically programmable and erasable memory array device of the invention having improved immunity to write disturbance; FIG. 2 as a circuit diagram of the high voltage decode circuit portion associated with each row of the memory array shown in FIG. 1; and FIG. 3 as one embodiment of a circuit diagram of the row decode circuit portion of the memory array device shown in FIG. 1. The description at PDF page 5, column 2, line 15 to PDF page 6, column 3, line 55 gives memory array device 10 of FIG. 1 with an array 40 of floating gate memory cells 42, an input buffer 12, a sense amplifier 16 feeding an output buffer 14, a column address decoder 18 driving column address lines 26(a-m), a row address decoder 20 driving row address lines 24(a-n) and a source of high voltage 22; each row address line feeds a row decode circuit 50 that receives three row select lines 30(a-c) from the row select decoder 19 and outputs three row lines 36y(1-3); each row and column line has two cells 42xy1 and 42xy2, their drains on the column line 26, their sources on the common line 36y2 and their gates on 36y1 and 36y3 (a table gives the program, erase and read voltages); each group of three row lines connects to a high voltage decode circuit 60 (shown in greater detail in FIG. 2) that receives HV select signals 34(a-c) from the HV row select decoder 21 and the HV line 38; common ground lines 32(a-g), parallel to the column address lines, cross the row lines, and at each crossing two switch transistors 44xy(1-2) have their gates on 36y1 and 36y3, their sources (or drains) on the common line 36y2 and their drains (or sources) on the common ground line 32. PDF page 6, column 3, line 56 to column 4, line 6: the HV decode circuit 60 of FIG. 2 is connected to the row lines 36y(1-3) and receives HV row select lines 34(a-c) parallel to the column address lines; at each crossing a switch transistor 62(a-c) has its gate on one HV select line and its source (or drain) on the row line 36y, and the drains (or sources) of 62(a-c) are connected together to the output line 39 of a high voltage coupler 65, which is connected to the output 38 of the high voltage source 22. PDF page 6, column 4, lines 7-30: the row decode circuit 50 of FIG. 3 receives a row address line 24y and the row select lines 30(a-c) and generates the three row lines 36y(1-3); the inverse row select lines (printed 30a, 30b and 30c with an overbar) are also provided; switch transistors 52(a-c)1 lie at the crossings of the row lines with the row select lines and 52(a-c)2 at the crossings with the inverse lines, the latter discharging the unselected row lines so that the two unselected row lines are held at ground potential. FIG. 4 (listed in the brief description and described at PDF page 6, column 4) is not covered here. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-13, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 5,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 1 圖由第 1a 圖（PDF 第 2 頁，第 1/3 張，圖說印為「FIG. 1a」，並印有「KEY TO FIG. 1」拼接示意）與第 1b 圖（PDF 第 3 頁，第 2/3 張，圖說印為「FIG. 1b」）兩張圖紙拼成；圖式簡單說明（PDF 第 5 頁第 1–2 欄）以「FIGS. 1-1b」一項列為本發明具改良寫入干擾免疫之電可程式化與抹除記憶體陣列裝置之電路圖。PDF 第 5 頁第 2 欄第 15 行至 PDF 第 6 頁第 3 欄第 55 行說明之。root 於第 1a 圖見 DATA 匯流排、OUTPUT BUFFER 14、INPUT BUFFER 12、SENSE AMP 16、具 COL ADD. 輸入之 COLUMN ADDRESS DECODER 18，以及自解碼器引出、延伸至圖紙邊緣接合線之垂直線 32a、26a、32g、26m（說明書中 26 為行位址線、32 為共用接地線），以及 ROW SELECT 19 之線 30 (a-c) 與 H.V. SELECT 21 之線 34 (a-c)；於第 1b 圖見虛線框內之陣列 40（裝置 10）：ROW ADDRESS DECODER 20（輸入 ROW ADD.）經線 24a、24n 接 ROW DEC. 50a、50n，列線 36a1、36a2、36a3（合稱 36a(1-3)）接至 H V DEC 60a、60n，後者接 H V SOURCE 22 之線 38，交叉處虛線圓標示記憶胞 42aa1、42aa2、42mn1、42mn2 與開關電晶體 44aa1 至 44gn2。上述元件與所引段落一致；圖中「ROW ADDRESS DECODER」字樣相對其他標示上下顛倒印製。",
+              "en": "FIG. 1 is drawn on two sheets: FIG. 1a (PDF page 2, sheet 1 of 3; caption printed \"FIG. 1a\", with a key printed \"KEY TO FIG. 1\" showing how the sheets join) and FIG. 1b (PDF page 3, sheet 2 of 3; caption printed \"FIG. 1b\"); the brief description (PDF page 5, columns 1-2) lists them in one entry, \"FIGS. 1-1b\", as a circuit diagram of the electrically programmable and erasable memory array device of the invention having improved immunity to write disturbance. PDF page 5, column 2, line 15 to PDF page 6, column 3, line 55 describe it. In FIG. 1a root found a DATA bus, OUTPUT BUFFER 14, INPUT BUFFER 12, SENSE AMP 16 and COLUMN ADDRESS DECODER 18 with the input COL ADD., and the vertical lines 32a, 26a, 32g and 26m running from the decoder to the match line at the sheet edge (in the description, column address lines 26 and common ground lines 32), and the lines 30 (a-c) of ROW SELECT 19 and 34 (a-c) of H.V. SELECT 21; in FIG. 1b, array 40 of device 10 in a dashed outline: ROW ADDRESS DECODER 20 (input ROW ADD.) feeds lines 24a and 24n to ROW DEC. 50a and 50n, row lines 36a1, 36a2 and 36a3 (grouped 36a(1-3)) run to H V DEC 60a and 60n, which receive line 38 from H V SOURCE 22, and dashed circles at the crossings mark memory cells 42aa1, 42aa2, 42mn1 and 42mn2 and switch transistors 44aa1 to 44gn2. These elements are consistent with the cited passage; the words ROW ADDRESS DECODER are printed upside down relative to the other labels."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 6,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 3/3 張，與第 3、4 圖同頁，圖說印為「FIG. 2」）於圖式簡單說明列為與第 1 圖記憶體陣列各列相關聯之高電壓解碼電路部分之電路圖。PDF 第 6 頁第 3 欄第 56 行至第 4 欄第 6 行說明之。root 見電路 60：列線 36y1、36y2、36y3 與高電壓選擇線 34a、34b、34c 交叉；開關電晶體 62c（36y1 與 34c）、62b（36y2 與 34b）、62a（36y3 與 34a）；三條列線之右端匯至一節點，線 39 自該節點以箭頭指向 HV COUPLER 65 之左側；方框頂部之線以箭頭指向其上之 CLOCK 字樣；線 38 自方框右側引出。列線、高電壓選擇線與開關電晶體與所引段落一致；段落稱 39 為高電壓耦合器 65 之輸出線，並稱耦合器 65 接至高電壓源 22 之輸出 38；圖式示 39 以箭頭進入耦合器、38 自耦合器引出；段落未提及 CLOCK。",
+              "en": "FIG. 2 (PDF page 4, sheet 3 of 3, which also holds FIGS. 3 and 4; caption printed \"FIG. 2\") is listed in the brief description as a circuit diagram of the high voltage decode circuit portion associated with each row of the memory array shown in FIG. 1. PDF page 6, column 3, line 56 to column 4, line 6 describe it. Root found circuit 60: row lines 36y1, 36y2 and 36y3 crossed by HV select lines 34a, 34b and 34c; switch transistors 62c (36y1 at 34c), 62b (36y2 at 34b) and 62a (36y3 at 34a); the right ends of the row lines meet at a node, from which line 39 ends in an arrowhead at the left side of HV COUPLER 65; a line from the top of the box ends in an arrowhead under the word CLOCK; line 38 leaves the right side of the box. The row lines, HV select lines and switch transistors are consistent with the cited passage; the passage calls 39 the output line of the high voltage coupler 65 and says the coupler is connected to the output 38 of the high voltage source 22; the drawing shows 39 ending in an arrowhead at the coupler and 38 leaving it; the passage does not mention CLOCK."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 6,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/3 張，與第 2、4 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為第 1 圖記憶體陣列裝置之列解碼電路部分之一實施例電路圖。PDF 第 6 頁第 4 欄第 7 行至第 30 行說明之。root 見列解碼電路 50：線 24y 自左進入並分接至電晶體 52a1、52b1、52c1，其閘極位於列選擇線 30a、30b、30c，輸出為列線 36y1、36y2、36y3；電晶體 52a2、52b2、52c2 之閘極接印有上橫線之 30a、30b、30c（反相線），將 36y1、36y2、36y3 接至接地符號；30a、30b、30c 各印兩次，其中一次加上橫線。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 3, which also holds FIGS. 2 and 4; caption printed \"FIG. 3\") is listed in the brief description as one embodiment of a circuit diagram of the row decode circuit portion of the memory array device shown in FIG. 1. PDF page 6, column 4, lines 7-30 describe it. Root found row decode circuit 50: line 24y enters from the left and branches to transistors 52a1, 52b1 and 52c1, gated by the row select lines 30a, 30b and 30c, whose outputs are the row lines 36y1, 36y2 and 36y3; transistors 52a2, 52b2 and 52c2, gated by the lines printed 30a, 30b and 30c with an overbar (the inverse lines), connect 36y1, 36y2 and 36y3 to ground symbols; the labels 30a, 30b and 30c are printed twice each, once with an overbar. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -9740,7 +9835,94 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/33/f7/01/2ab700cd3d349b/US6141251.pdf",
         "note": "Actual Google-hosted copy of original USPTO grant PDF page 1 visually checked for US6141251A, kind A, full title, application number as printed, filing/grant dates, complete inventor list Dongsheng Xing and printed (73) assignee Silicon Storage Technology, Inc. Actual PDF bytes fingerprinted. No earlier-priority statement is printed on the visually reviewed front page; priorityDate is null and is not replaced by the filing date. Claim 1, figure meaning, current owner, legal status, expiry, product mapping, priority entitlement and complete global family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6141251A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 8,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/33/f7/01/2ab700cd3d349b/US6141251.pdf",
+          "pdfSHA256": "da8176e53a57f2d722d28686f8455381c69914b347ce129156d21f65fca8870a",
+          "date": "2000-10-31",
+          "dateKind": "published",
+          "page": 7,
+          "printedColumn": 7
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US6141251A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6141251A 請求項 1 界定一種非揮發性記憶體陣列，具有多個非揮發性記憶胞，排列為多個第一群組（每一第一群組具多個記憶胞）與多個第二群組（每一第二群組具多個第一群組）；該記憶體陣列包含：多個記憶胞之第三群組，每一第三群組對應一個記憶胞之第二群組；每一第三群組用以儲存表示其對應第二群組記憶胞狀態之訊號；以及每一第三群組用以儲存表示另一個具相同狀態之記憶胞第二群組之位址訊號。",
+            "limitations": [
+              "前言：一種非揮發性記憶體陣列，具有多個非揮發性記憶胞，排列為多個第一群組，每一第一群組具多個記憶胞，以及多個第二群組，每一第二群組具多個第一群組。",
+              "多個記憶胞之第三群組；每一第三群組對應一個記憶胞之第二群組。",
+              "每一第三群組用以儲存表示其對應之記憶胞第二群組之狀態之訊號。",
+              "每一第三群組用以儲存表示另一個具相同狀態之記憶胞第二群組之位址訊號。"
+            ],
+            "dependentClaimBoundary": "全部 18 項請求項印於 PDF 第 7–8 頁（印刷第 7–10 欄）；請求項 1 為 PDF 第 7 頁第 7 欄第 14 行至第 28 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1、9、14、15 與 18 為獨立請求項；請求項 2 依附請求項 1，3 依附 2，4 依附 1，5 依附 4，6 依附 5，7 與 8 依附 1，10 與 11 依附 9，12 依附 11，13 依附 12，16 與 17 依附 15。請求項 9 界定由區段組成之區段群（segment）之陣列，第一群組各對應一區段群並儲存表示其已抹除之狀態訊號，另含連結儲存相同狀態訊號之第一群組之手段；請求項 14 界定數量至少等於第二群組數、各識別唯一第二群組並依各第二群組中具相同狀態之第一群組數排序之第三群組，以及數量至少等於每一第二群組之第一群組數、各識別第三群組內一位置之第四群組；請求項 15 為追蹤第一群組狀態之方法，提供各對應一第一群組之第二群組，於一第二群組儲存表示其對應第一群組狀態之狀態訊號，以及表示另一具相同狀態之第二群組位置之位址訊號；請求項 18 為以區段群編號表與計數索引表追蹤區段狀態之方法。附屬項界定：第二群組一起抹除、第一群組一起程式化（請求項 2–3，原文為 in an program operation）；狀態表示全部記憶胞已抹除，第四群組儲存具該狀態之第三群組位置，第三群組儲存具有效資料之第一群組數（請求項 4–6）；狀態表示並非全部已抹除（請求項 7）；第四與第五群組之排序與索引（請求項 8）；連結手段之結構（請求項 10）；區段群編號表與計數索引表、有效區段計數（請求項 11–13）；第二群組為非揮發性記憶胞、狀態訊號表示第一群組記憶胞已抹除（請求項 16–17）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 4 頁印刷第 2 欄）將第 1 圖列為先前技術記憶體陣列之區段與區段群配置示意圖；第 2 圖為本發明之示意方塊圖，示分為多個區段群與區段之非揮發性記憶體陣列，並有具多個儲存位置之暫存器，每一位置對應一區段群，並以位址連結具相同狀態之對應區段群；第 3 圖為儲存於第 2 圖儲存位置之訊號之詳細示意圖。說明書 PDF 第 4 頁第 1 欄第 18 行至第 42 行：第 1 圖之先前技術非揮發性記憶體陣列 10 容量 32 百萬位元組，分為區段 S0…S65535，每一區段 512 位元組 B0…B511 與 16 個控制位元組 C0-C15（存錯誤更正、控制與狀態資訊），16 個或更多區段構成一個區段群，共 4096 個區段群 SG0…SG4095，同一區段群之 16 個區段同時抹除；詳細說明第 2 欄第 39 行至第 47 行再引用第 1 圖之陣列 10。PDF 第 4 頁第 2 欄第 48 行至第 55 行：本發明之記憶體陣列 20 具 8 個使用區段（US）US(0)…US(7)，每一 512 位元組 U(0) 至 U(511)，共 4096 位元組，每一位元組對應記憶體陣列 10 之一個區段群（此段落未以圖號指稱第 2 圖，其元件標號 20、US(0)、US(7)、u(0)、u(511) 與第 2 圖相同）。PDF 第 4 頁第 2 欄第 56 行至 PDF 第 5 頁第 3 欄第 65 行：第 3 圖示 US 區段每一位元組之訊號：位元 7 為「1」表示對應區段群已抹除（「空閒區段群」），位元 0–6 存下一個空閒區段群之相對位址（127 表示保留給 US 區段，0 表示其後 126 位元組內無空閒區段群）；位元 7 為「0」表示區段群未抹除或使用中，位元 6（XP）表示用於記錄對映資訊（XPAGE），位元 5（PU）表示有效區段計數欄，位元 0–4 計數有效區段（說明兩種計數方法）。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–18 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6141251A claims a non-volatile memory array having a plurality of non-volatile memory cells arranged in a plurality of first groups, each first group having a plurality of memory cells, and a plurality of second groups, each second group having a plurality of first groups, the memory array comprising: a plurality of third groups of memory cells, each third group corresponding to a second group of memory cells; each third group for storing a signal indicative of a status of the corresponding second group of memory cells; and each third group for storing an address signal indicative of another second group of memory cells having the same status.",
+            "limitations": [
+              "Preamble: a non-volatile memory array having a plurality of non-volatile memory cells, arranged in a plurality of first groups with each first group having a plurality of memory cells, and a plurality of second groups, with each second group having a plurality of first groups.",
+              "A plurality of third groups of memory cells; each third group corresponding to a second group of memory cells.",
+              "Each third group for storing a signal indicative of a status of the corresponding second group of memory cells.",
+              "Each third group for storing an address signal indicative of another second group of memory cells having the same status."
+            ],
+            "dependentClaimBoundary": "All 18 claims are printed on PDF pages 7-8 (printed columns 7-10); Claim 1 is PDF page 7, column 7, lines 14-28. Root read their numbering and dependency from the printed PDF pages: Claims 1, 9, 14, 15 and 18 are independent; Claim 2 depends on Claim 1, 3 on 2, 4 on 1, 5 on 4, 6 on 5, 7 and 8 on 1, 10 and 11 on 9, 12 on 11, 13 on 12, and 16 and 17 on 15. Claim 9 recites an array of segments of sectors, first groups each corresponding to a segment and storing a status signal indicative of the segment being erased, and means for linking the first groups storing the same status signal; Claim 14 recites third groups, at least as many as the second groups, each identifying a unique second group and arranged in order of the number of first groups in each second group having the same status, and fourth groups, at least as many as the first groups in each second group, each identifying a location within the third groups; Claim 15 is a method of tracking the status of first groups by providing second groups, each corresponding to a first group, and storing in one second group a status signal representing the status of its corresponding first group and an address signal representing the location of another second group having the same status; Claim 18 is a method of tracking the status of sectors with a segment number table and a count index table. The dependent claims recite: the second group erased together and the first group programmed together (Claims 2-3, printed \"in an program operation\"); a status indicating all cells erased, fourth groups storing the location of a third group with that status, and third groups storing the number of first groups having valid data (Claims 4-6); a status indicating not all cells erased (Claim 7); fourth and fifth groups for ordering and indexing (Claim 8); the structure of the linking means (Claim 10); a segment number table and a count index table and a valid sector count (Claims 11-13); the second groups non-volatile memory cells and the status signal indicating the cells of the first group erased (Claims 16-17). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 4, printed column 2) lists FIG. 1 as a schematic diagram of a layout of the sectors and segments of a memory array of the prior art; FIG. 2 as a schematic block level diagram of the invention showing a memory array of non-volatile memory divided into segments and sectors, with a register having storage sites, each corresponding to a segment and linked by an address of the corresponding segments having the same status; and FIG. 3 as a detailed schematic diagram of the signal stored in one of the storage sites shown in FIG. 2. The description at PDF page 4, column 1, lines 18-42 gives the prior-art non-volatile memory array 10 of FIG. 1, of 32 megabytes, divided into sectors S0 . . . S65535, each of 512 bytes B0 . . . B511 with 16 control bytes C0-C15 (error correction, control and status information); 16 or more sectors form one segment, giving 4096 segments SG0 . . . SG4095, and the 16 sectors of a segment are erased simultaneously; the detailed description (column 2, lines 39-47) refers again to the array 10 of FIG. 1. PDF page 4, column 2, lines 48-55: the memory array 20 of the invention has 8 usage sectors (US), US(0) . . . US(7), each of 512 bytes U(0) to U(511), 4096 bytes in all, each byte corresponding to one segment of the memory array 10 (this passage does not name FIG. 2; its labels 20, US(0), US(7), u(0) and u(511) are those of FIG. 2). PDF page 4, column 2, line 56 to PDF page 5, column 3, line 65: FIG. 3 shows the signal of each byte of the US sectors: a \"1\" in bit 7 marks the corresponding segment as erased (a \"free segment\"), bits 0-6 then holding the relative address of the next free segment (127 reserves the segment for the US sectors, 0 means no free segment within the next 126 bytes); a \"0\" in bit 7 marks the segment as not erased or in use, bit 6 (XP) marks a segment used for mapping information (XPAGE), bit 5 (PU) marks a valid sector count field, and bits 0-4 count the valid sectors (two counting methods are described). The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-18, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/2 張，與第 2 圖同頁，圖說印為「FIG. 1 (PRIOR ART)」）於圖式簡單說明（PDF 第 4 頁第 2 欄）列為先前技術記憶體陣列之區段與區段群配置示意圖。PDF 第 4 頁第 1 欄第 18 行至第 42 行說明之（詳細說明第 2 欄第 39 行至第 47 行再引用）。root 見方框（10）內：括號 SG0 涵蓋列 S0…至最後一列標為 SG15；該兩列各畫為位元組格 B0 至 B511（中段虛線斷開）與控制格 C0 至 C15（虛線斷開）；其下以點接至括號 SG4095，涵蓋 S65520…S65535。與所引段落一致；原圖 SG0 群組最後一列印為 SG15，而非 S15。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 2, which also holds FIG. 2; caption printed \"FIG. 1 (PRIOR ART)\") is listed in the brief description (PDF page 4, column 2) as a schematic diagram of a layout of the sectors and segments of a memory array of the prior art. PDF page 4, column 1, lines 18-42 describe it (referred to again at column 2, lines 39-47). Root found in a box (10): a brace SG0 grouping rows S0 . . . to a last row labelled SG15, each of those two rows drawn as byte cells B0 to B511 (a dashed break between) followed by control cells C0 to C15 (a dashed break between); dots below lead to a brace SG4095 grouping S65520 . . . S65535. This is consistent with the cited passage; as printed, the last row of the SG0 group is labelled SG15, not S15."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 2 頁，第 1/2 張，與第 1 圖同頁，圖說印為「FIG. 2」）於圖式簡單說明列為本發明之示意方塊圖，示分為區段群與區段之非揮發性記憶體陣列，以及各位置對應一區段群並以位址連結相同狀態者之暫存器。所引段落未以圖號指稱第 2 圖；PDF 第 4 頁第 2 欄第 48 行至第 55 行說明之記憶體陣列 20 之使用區段 US(0)…US(7)、U(0) 至 U(511)，其標號與第 2 圖相同。root 見方框（10）旁標 SG0…SG4095；其下之暫存器 20（箭頭）：US(0) 為 u(0) 至 u(511) 之格列，格間以彎曲箭頭連結（中段斷開處為虛線弧），以點接至 US(7) 之 u(0) 至 u(511) 格列。與上述段落一致；段落未說明圖中格間之彎曲箭頭；root 推斷其為圖式簡單說明所稱之「linked by an address」連結，即第 3 圖段落所述之下一空閒區段群位址（此為 root 之推斷）。段落稱 20 為記憶體陣列 20，圖式則將 20 標於暫存器之格列。",
+              "en": "FIG. 2 (PDF page 2, sheet 1 of 2, which also holds FIG. 1; caption printed \"FIG. 2\") is listed in the brief description as a schematic block level diagram of the invention showing a memory array divided into segments and sectors, with a register of storage sites, each corresponding to a segment and linked by an address of the segments having the same status. The cited passage does not name FIG. 2; PDF page 4, column 2, lines 48-55 describe the usage sectors US(0) . . . US(7) of the memory array 20, U(0) to U(511), whose labels are those of FIG. 2. Root found a box (10) beside the labels SG0 . . . SG4095; below it, register 20 (arrow): a strip US(0) of cells u(0) to u(511), with curved arrows linking cells along the strip (one dashed arc in the broken middle), and dots down to a strip US(7) of cells u(0) to u(511). This is consistent with that passage; the passage does not describe the curved arrows between cells; root reads them, as its own inference, as the linking that the brief description states (\"linked by an address\") and that the FIG. 3 passage gives as the address of the next free segment. The passage calls 20 the memory array 20, while the drawing places 20 at the register strips."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 2/2 張，與第 4、5 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為儲存於第 2 圖儲存位置之訊號之詳細示意圖。PDF 第 4 頁第 2 欄第 56 行至 PDF 第 5 頁第 3 欄第 65 行說明之。root 見儲存位置 u(n) 之兩種位元組格式：上方位元組（上印位元 7 與 0）之位元 7 格為 1，其餘為 ADDRESS 欄；下方位元組（上印位元 7、6、5 與 0）之位元 7 格為 0，位元 6 為 XP、位元 5 為 PU，其餘為未標示之欄。與所引段落一致（位元 7 為 1 時位元 0–6 為下一空閒區段群之位址；位元 7 為 0 時位元 6 為 XP、位元 5 為 PU、位元 0–4 為有效區段計數）。",
+              "en": "FIG. 3 (PDF page 3, sheet 2 of 2, which also holds FIGS. 4 and 5; caption printed \"FIG. 3\") is listed in the brief description as a detailed schematic diagram of the signal stored in one of the storage sites shown in FIG. 2. PDF page 4, column 2, line 56 to PDF page 5, column 3, line 65 describe it. Root found two byte formats of a storage site u(n): an upper byte (bit positions 7 and 0 printed above) whose bit 7 cell holds 1 and whose other cells form one field ADDRESS; a lower byte (bit positions 7, 6, 5 and 0 printed above) whose bit 7 cell holds 0, bit 6 XP, bit 5 PU and the rest an unlabelled field. This is consistent with the cited passage (with bit 7 at 1, bits 0-6 hold the address of the next free segment; with bit 7 at 0, bit 6 is XP, bit 5 PU and bits 0-4 the valid sector count)."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -12236,7 +12418,94 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/c2/5d/80/cc4599c1328f18/US5373467.pdf",
         "note": "Original USPTO grant document as a Google-hosted PDF copy: page 1 visually checked for US5373467A, complete title, grant and filing dates, printed application serial, complete inventor list and (73) assignee Silicon Storage Technology, Inc. Historical A publication identifier retained as a grant, not A1. The front page prints only application serial 150,612. No US07/US08 series prefix is inferred from the index or filing date. No earlier priority statement is printed on the reviewed front page; priorityDate remains null and is not replaced by filingDate. Actual PDF bytes, length and SHA256 verified. Claim 1, current title, legal status, expiry, product mapping and complete family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US5373467A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 6,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/c2/5d/80/cc4599c1328f18/US5373467.pdf",
+          "pdfSHA256": "f2a93d09f1a4494daa01829d320b18c282c543b49c7ea8cb68fba3c74fec9dc8",
+          "date": "1994-12-13",
+          "dateKind": "published",
+          "page": 6,
+          "printedColumn": 5
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US5373467A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US5373467A 請求項 1 界定一種固態記憶體裝置，回應控制訊號而於 2N 條外部資料訊號線上同時提供 2N 個資料訊號，或於該 2N 條外部資料訊號線中之 N 條相鄰線上同時提供 N 個資料訊號；該裝置包含：多個（偶數個）實質相同之半導體記憶體積體電路手段，分為兩組；每一記憶體積體電路手段具有可定址記憶體電路，回應位址訊號而於 N 條內部資料訊號線上同時提供 N 個資料訊號，以及多工器手段，接收該 N 條內部資料訊號線與控制訊號，並據以於 N 條外部資料訊號線上同時提供 N 個資料訊號，或於兩組各 N/2 條相鄰外部資料訊號線之一組上同時提供 N/2 個資料訊號；以及分組手段，將一組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之一，與第二組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之一，組成裝置之第一組 N 條相鄰外部資料訊號線，並將一組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之另一組，與第二組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之另一組，組成裝置之第二組 N 條外部相鄰資料訊號線。",
+            "limitations": [
+              "前言：一種固態記憶體裝置，回應控制訊號而於 2N 條外部資料訊號線上同時提供 2N 個資料訊號，或於該 2N 條外部資料訊號線中之 N 條相鄰線上同時提供 N 個資料訊號。",
+              "多個（偶數個）實質相同之半導體記憶體積體電路手段，分為兩組。",
+              "每一記憶體積體電路手段具有可定址記憶體電路，回應位址訊號而於 N 條內部資料訊號線上同時提供 N 個資料訊號；以及多工器手段，接收該 N 條內部資料訊號線與控制訊號，並據以於 N 條外部資料訊號線上同時提供 N 個資料訊號，或於兩組各 N/2 條相鄰外部資料訊號線之一組上同時提供 N/2 個資料訊號。",
+              "分組手段：將一組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之一，與第二組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之一，組成裝置之第一組 N 條相鄰外部資料訊號線；並將一組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之另一組，與第二組記憶體積體電路手段之兩組 N/2 條相鄰外部資料訊號線之另一組，組成裝置之第二組 N 條外部相鄰資料訊號線。"
+            ],
+            "dependentClaimBoundary": "全部 4 項請求項印於 PDF 第 6 頁（印刷第 5–6 欄）；請求項 1 為 PDF 第 6 頁第 5 欄第 49 行至第 6 欄第 16 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1 與 3 為獨立請求項；請求項 2 依附請求項 1，4 依附 3。請求項 3 界定一種接收位址訊號、位址控制訊號與控制訊號之固態周邊儲存裝置，含偶數個實質相同之記憶體晶片，分為兩組，每一晶片具可定址記憶體電路（於兩組 N/2 條內部資料訊號線上提供 N 個資料訊號）與多工器手段（控制訊號為一狀態時於兩組 N/2 條外部線上提供 N 個資料訊號；或依控制訊號與位址控制訊號之狀態，將第一或第二組 N/2 個資料訊號提供至其中一組 N/2 條外部線），以及將兩組晶片之該組外部線組成一組 N 條相鄰資料訊號線之手段。附屬項界定：多工器手段亦接收位址控制訊號，並據以於兩組 N/2 條外部資料訊號線之一提供 N/2 個資料訊號（請求項 2）；每一晶片之記憶體電路包含電可變可程式化記憶胞之陣列（請求項 4，原文 cell 為單數）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 4 頁印刷第 2 欄）將第 1 圖列為本發明固態記憶體裝置作為電腦周邊儲存裝置之示意方塊圖；第 2 圖為第 1 圖固態記憶體裝置之詳細方塊圖，示多個（偶數個）實質相同之半導體記憶體積體電路晶片與構成各晶片輸出之資料訊號線分組；第 3 圖為第 2 圖各半導體記憶體積體電路晶片之詳細電路圖，示記憶體電路部分與多工器部分。說明書 PDF 第 4 頁第 2 欄第 31 行至第 50 行：第 1 圖之固態記憶體裝置 10 依 PCMCIA 標準作為電腦 12 之周邊儲存裝置，經位址匯流排 14 接收位址訊號、經控制匯流排 18 接收控制訊號，並於資料匯流排 16 上提供資料訊號；一模式於 16 條線上同時提供 16 個資料訊號，另一模式於其中 8 條線上提供 8 個資料訊號。PDF 第 4 頁第 2 欄第 51 行至 PDF 第 5 頁第 3 欄第 35 行：第 2 圖中位址匯流排 14 分為最高有效位元組（MSB）位址線 14b 與位址匯流排 14a；控制匯流排 18 之 16/8 控制線 18a 決定提供 16 或 8 個資料訊號；偶數個晶片 20 分為第一組 20a1…20an 與第二組 20b1…20bn，每一晶片之八條資料訊號線分為兩組各四條（16a1 與 16a2，或 16b1 與 16b2），16a1 與 16b1 組成第一匯流排 16X1，16a2 與 16b2 組成第二匯流排 16X2；位址匯流排 14a 上之解碼器 13 產生晶片致能控制線 15a…15n，各供應一對晶片。PDF 第 5 頁第 3 欄第 36 行至第 4 欄第 21 行：第 3 圖之每一晶片 20 含接收位址匯流排 14a 與晶片致能控制線 15 之陣列 22，於內部資料訊號線 24a 與 24b 上提供 8 個資料訊號；多工器 30 含第一開關 32（接收 24a 與 16/8 控制訊號 18a，輸出至 16a1 或 16b1）、第二開關 34（接收 24a 與第一控制訊號 36，將 24a 接至 16a2 或 16b2）與第三開關 42（接收 24b 與第二控制訊號 44，將 24b 接至 16a2 或 16b2）；控制訊號 36 由 AND 閘 38 產生，其輸入為經反相器 40 反相之 16/8 控制訊號 18a 與 MSB 位址訊號 14b；控制訊號 44 由 OR 閘 46 產生，其輸入為 16/8 控制訊號 18a 與經反相器 48 反相之 MSB 位址訊號 14b。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–4 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US5373467A claims a solid state memory device responsive to a control signal for providing 2N data signals simultaneously on 2N external data signal lines, or providing N data signals simultaneously on N contiguous of the 2N external data signal lines, the device comprising: a plurality of even number of substantially identical semiconductor memory integrated circuit means divided into two groups; each memory integrated circuit means having an addressable memory circuit for providing N data signals simultaneously on N internal data signal lines in response to an address signal, and multiplexer means for receiving the N internal data signal lines and the control signal and in response thereto providing N data signals simultaneously on N external data signal lines, or N/2 data signals simultaneously on one of two groups of N/2 contiguous external data signal lines; and means for grouping one of the two groups of N/2 contiguous external data signal lines of one group of memory integrated circuit means with one of the two groups of N/2 contiguous external data signal lines of the second group of memory integrated circuit means to form a first N contiguous external data signal lines of the device, and grouping another of the two groups of N/2 contiguous external data signal lines of one group of memory integrated circuit means with another of the two groups of N/2 contiguous external data signal lines of the second group of memory integrated circuit means to form a second N external contiguous data signal lines of the device.",
+            "limitations": [
+              "Preamble: a solid state memory device responsive to a control signal for providing 2N data signals simultaneously on 2N external data signal lines, or providing N data signals simultaneously on N contiguous of the 2N external data signal lines.",
+              "A plurality of even number of substantially identical semiconductor memory integrated circuit means divided into two groups.",
+              "Each memory integrated circuit means having an addressable memory circuit for providing N data signals simultaneously on N internal data signal lines in response to an address signal; and multiplexer means for receiving the N internal data signal lines and the control signal, and in response thereto for providing N data signals simultaneously on N external data signal lines, or N/2 data signals simultaneously on one of two groups of N/2 contiguous external data signal lines.",
+              "Means for grouping one of the two groups of N/2 contiguous external data signal lines of one group of memory integrated circuit means with one of the two groups of N/2 contiguous external data signal lines of the second group of memory integrated circuit means to form a first N contiguous external data signal lines of the device, and grouping another of the two groups of N/2 contiguous external data signal lines of one group of memory integrated circuit means with another of the two groups of N/2 contiguous external data signal lines of the second group of memory integrated circuit means to form a second N external contiguous data signal lines of the device."
+            ],
+            "dependentClaimBoundary": "All 4 claims are printed on PDF page 6 (printed columns 5-6); Claim 1 is PDF page 6, column 5, line 49 to column 6, line 16. Root read their numbering and dependency from the printed PDF page: Claims 1 and 3 are independent; Claim 2 depends on Claim 1 and Claim 4 on Claim 3. Claim 3 recites a solid state peripheral storage device receiving address signals, an address control signal and a control signal, with an even number of substantially identical memory chips in two groups, each chip having an addressable memory circuit (N data signals on two N/2 internal line groups) and multiplexer means (N data signals on two N/2 external line groups for one state of the control signal; or, according to the states of the control signal and the address control signal, a first or a second collection of N/2 data signals onto one of the N/2 external line groups), and means grouping that N/2 external line group of the chips of one group with that of the other to form the one group of N contiguous data signal lines. The dependent claims recite: the multiplexer means also receiving an address control signal and in response providing N/2 data signals on one of the two N/2 external data signal lines (Claim 2); the memory circuit of each chip comprising an array of electrically alterable programmable cell, printed in the singular (Claim 4). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 4, printed column 2) lists FIG. 1 as a schematic block level diagram of a solid state memory device of the invention used as a peripheral storage device for interface with a computer; FIG. 2 as a detailed block level diagram of the device of FIG. 1, showing a plurality of even number of substantially identical semiconductor memory integrated circuit chips and the grouping of the data signal lines which form the output of each chip; and FIG. 3 as a detailed circuit diagram of each chip of FIG. 2, showing the memory circuit portion and the multiplexer portion. The description at PDF page 4, column 2, lines 31-50 gives the solid state memory device 10 of FIG. 1 as a peripheral storage device of a computer 12 under the PCMCIA standard, receiving address signals on an address bus 14 and control signals on a control bus 18 and providing data signals on a data bus 16, in one mode 16 data signals on the 16 lines and in another 8 data signals on 8 of them. PDF page 4, column 2, line 51 to PDF page 5, column 3, line 35: in FIG. 2 the address bus 14 is separated into a Most Significant Byte (MSB) address line 14b and an address bus 14a; the 16/8 control line 18a of the control bus 18 selects 16 or 8 data signals; an even number of chips 20 is divided into a first group 20a1 . . . 20an and a second group 20b1 . . . 20bn, the eight data signal lines of each chip divided into two subgroups of four (16a1 and 16a2, or 16b1 and 16b2); 16a1 and 16b1 form a first bus 16X1 and 16a2 and 16b2 a second bus 16X2; a decoder 13 on the address bus 14a generates chip enable control lines 15a . . . 15n, each supplied to a pair of chips. PDF page 5, column 3, line 36 to column 4, line 21: each chip 20 of FIG. 3 has an array 22, receiving the address bus 14a and the chip enable control line 15, which supplies 8 data signals on internal lines 24a and 24b; a multiplexer 30 comprises a first switch 32 (receiving 24a and the 16/8 control signal 18a, providing the data on 16a1 or 16b1), a second switch 34 (receiving 24a and a first control signal 36, connecting 24a to 16a2 or 16b2) and a third switch 42 (receiving 24b and a second control signal 44, connecting 24b to 16a2 or 16b2); the control signal 36 is generated by an AND gate 38 receiving the 16/8 control signal 18a inverted by an inverter 40 and the MSB address signal 14b, and the control signal 44 by an OR gate 46 receiving the 16/8 control signal 18a and the MSB address signal 14b inverted by an inverter 48. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-4, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/2 張，與第 2 圖同頁，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 4 頁第 2 欄）列為本發明固態記憶體裝置作為電腦周邊儲存裝置之示意方塊圖。PDF 第 4 頁第 2 欄第 31 行至第 50 行說明之。root 見 PCMCIA 方框 10 與 Computer 方框 12 以三條匯流排相連：Control 18（箭頭指向 PCMCIA）、Data 16（箭頭指向 Computer）、Address 14（箭頭指向 PCMCIA）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 2, which also holds FIG. 2; caption printed \"FIG. 1\") is listed in the brief description (PDF page 4, column 2) as a schematic block level diagram of a solid state memory device of the invention used as a peripheral storage device for interface with a computer. PDF page 4, column 2, lines 31-50 describe it. Root found a box PCMCIA 10 and a box Computer 12 joined by three buses: Control 18 (arrowhead at PCMCIA), Data 16 (arrowhead at Computer) and Address 14 (arrowhead at PCMCIA). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 2 頁，第 1/2 張，與第 1 圖同頁，圖說印為「FIG. 2」）於圖式簡單說明列為第 1 圖固態記憶體裝置之詳細方塊圖，示多個（偶數個）實質相同之半導體記憶體積體電路晶片與資料訊號線之分組。PDF 第 4 頁第 2 欄第 51 行至 PDF 第 5 頁第 3 欄第 35 行說明之。root 見裝置 10：16/8 Control 18a、MSB Address 14b 與 Address 14a 線；Address 線上之 Decoder 13 輸出晶片致能線 15a…15N；上列晶片 X8 20aN（CEN）…20a1（CE1）與下列晶片 X8 20bN…20b1，各晶片兩組 4 線輸出（匯流排寬度印為 4）；上列晶片之輸出接 16a1 與 16a2，下列晶片之輸出接 16b1 與 16b2，橢圓將 16a1 與 16b1 組為 16X1、16a2 與 16b2 組為 16X2。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 2, sheet 1 of 2, which also holds FIG. 1; caption printed \"FIG. 2\") is listed in the brief description as a detailed block level diagram of the device of FIG. 1, showing a plurality of even number of substantially identical semiconductor memory integrated circuit chips and the grouping of the data signal lines. PDF page 4, column 2, line 51 to PDF page 5, column 3, line 35 describe it. Root found device 10 with the lines 16/8 Control 18a, MSB Address 14b and Address 14a; a Decoder 13 on the Address line with chip-enable outputs 15a . . . 15N; an upper row of chips X8 20aN (CEN) . . . 20a1 (CE1) and a lower row X8 20bN . . . 20b1, each chip with two 4-line outputs (bus width printed 4); the outputs of the upper row go to 16a1 and 16a2 and those of the lower row to 16b1 and 16b2, and ellipses group 16a1 with 16b1 as 16X1 and 16a2 with 16b2 as 16X2. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 5,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 2/2 張，與第 4a、4b 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為第 2 圖各晶片之詳細電路圖，示記憶體電路部分與多工器部分。PDF 第 5 頁第 3 欄第 36 行至第 4 欄第 21 行說明之。root 見方框 22（輸入 CEx 15，x 為下移之小寫字母，與 Address 14a）輸出 4 線之 24a 與 24b；虛線框 30 內，24a 接開關 SW 32（另一輸入 16/8 自上方進入，輸出至 16a1 或 16b1）與開關 SW 34，24b 接開關 SW 42，SW 34 與 SW 42 之輸出共同接至 16a2 或 16b2；OR 閘 46 之輸入為 16/8（18a）與經反相器 48 之 MSB Add（14b），輸出線 44 接 SW 42；AND 閘 38 之輸入為經反相器 40 之 16/8（18a）與 MSB Add（14b），輸出線 36 接 SW 34。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 2 of 2, which also holds FIGS. 4a and 4b; caption printed \"FIG. 3\") is listed in the brief description as a detailed circuit diagram of each chip of FIG. 2, showing the memory circuit portion and the multiplexer portion. PDF page 5, column 3, line 36 to column 4, line 21 describe it. Root found a box 22 (inputs CEx 15, the x printed lowered in lower case, and Address 14a) with the 4-line outputs 24a and 24b; inside a dashed outline 30, 24a goes to switch SW 32 (its other input 16/8 entering from above, its output to 16a1 or 16b1) and to switch SW 34, 24b to switch SW 42, and the outputs of SW 34 and SW 42 join on 16a2 or 16b2; an OR gate 46 with the inputs 16/8 (18a) and MSB Add (14b) through an inverter 48 gives line 44 to SW 42; an AND gate 38 with the inputs 16/8 (18a) through an inverter 40 and MSB Add (14b) gives line 36 to SW 34. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -12291,7 +12560,104 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/8c/c0/3e/b6001a5322efcd/US5475634.pdf",
         "note": "Original USPTO grant document as a Google-hosted PDF copy: page 1 visually checked for US5475634A, complete title, grant and filing dates, printed application serial, complete inventor list and (73) assignee Silicon Storage Technology, Inc. Historical A publication identifier retained as a grant, not A1. The front page prints only application serial 309,040. No US07/US08 series prefix is inferred from the index or filing date. 1992-03-13 is the earliest date printed in the page-1 related-application chain. This is not a determination of priority entitlement, claim continuity or a complete legal family. Actual PDF bytes, length and SHA256 verified. Claim 1, current title, legal status, expiry, product mapping and complete family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US5475634A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 11,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/8c/c0/3e/b6001a5322efcd/US5475634.pdf",
+          "pdfSHA256": "f1c49ff0b41f9f2fca2692248b091ac29a47f6c506d5f92120f0244d8191b3dd",
+          "date": "1995-12-12",
+          "dateKind": "published",
+          "page": 10,
+          "printedColumn": 10
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US5475634A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US5475634A 請求項 1 界定一種電可程式化與抹除之記憶體裝置，包含：記憶胞陣列，每一記憶胞具有用以於其上儲存電荷之浮動閘及三端子，該陣列劃分為多個邏輯單元，每一邏輯單元連接有第一與第二多個記憶胞；每一邏輯單元包含多條第一位址線、多條第二位址線與一條第三位址線；第一多個記憶胞之第一端子各接一條第一位址線，第二端子各接一條第二位址線（原文為單數），第三端子接第三位址線；第二多個記憶胞之第一端子各接一條第一位址線，第二端子各接另一條、不同於該一條第二位址線之第二位址線（原文為單數），第三端子接第三位址線；用以選擇特定邏輯單元並實質同時抹除連接於所選邏輯單元之第一與第二多個記憶胞之手段；多個位元鎖存手段；用以將第一與第二多個記憶胞之狀態儲存於位元鎖存手段之手段；以及依位元鎖存手段之狀態，程式化連接於所選邏輯單元之記憶胞之浮動閘之手段。",
+            "limitations": [
+              "前言：一種電可程式化與抹除之記憶體裝置。",
+              "記憶胞陣列，每一記憶胞具有用以於其上儲存電荷之浮動閘及三端子；該陣列劃分為多個邏輯單元，每一邏輯單元連接有第一與第二多個記憶胞。",
+              "每一邏輯單元包含多條第一位址線、多條第二位址線與一條第三位址線（原文於 first address lines 後未印逗號）。",
+              "第一多個記憶胞之第一端子各接一條第一位址線，第二端子各接一條第二位址線（原文為單數），第三端子接第三位址線。",
+              "第二多個記憶胞之第一端子各接一條第一位址線，第二端子各接另一條、不同於該一條第二位址線之第二位址線（原文為單數），第三端子接第三位址線。",
+              "用以選擇特定邏輯單元並實質同時抹除連接於所選邏輯單元之第一與第二多個記憶胞之手段。",
+              "多個位元鎖存手段。",
+              "用以將第一與第二多個記憶胞之狀態儲存於位元鎖存手段之手段。",
+              "依位元鎖存手段之狀態，程式化連接於所選邏輯單元之記憶胞之浮動閘之手段。"
+            ],
+            "dependentClaimBoundary": "全部 15 項請求項印於 PDF 第 10–11 頁（印刷第 10–12 欄）；請求項 1 為 PDF 第 10 頁第 10 欄第 61 行起至欄底，續於 PDF 第 11 頁第 11 欄至第 25 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2 依附請求項 1，3 依附 2，4 依附 3，5 依附 2，6 依附 5，7 與 8 依附 6，9 依附 8，10 依附 9，11 依附 10，12 依附 11，13 依附 1，14 依附 13，15 依附 8。附屬項界定：各邏輯單元合計包含多條第三位址線，另含高電壓源手段，選擇手段將所選邏輯單元之第二位址線接至高電壓源以抹除，程式化手段將第三位址線接至高電壓源以程式化（請求項 2）；接地線與開關手段（電晶體手段），將每一第三位址線連接至接地線（請求項 3–4）；行、列與共用位址線及其平行、垂直之配置與共用位址線之連接（請求項 5–8）；共用位址線之接地線與開關電晶體手段，接地線為金屬，共用位址線為多晶矽（請求項 9–12）；位元組鎖存手段，各對應一組位元鎖存手段，依位元鎖存儲存之狀態來自記憶胞或外部而設為第一或第二狀態，每一位元組鎖存手段對應八個位元鎖存手段（請求項 13–14）；兩條相關列位址線接至同一抹除用高電壓源手段（請求項 15）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 6 頁印刷第 2 欄）將第 1a 圖列為本發明記憶體裝置一實施例之方塊圖，具有鎖存器與兩個實質相同之記憶體陣列，適用於鎖存器與陣列間之平行資料傳輸；第 1b 圖為另一實施例之方塊圖，具有鎖存器與一個記憶體陣列，適用於循序資料傳輸；第 2 圖為第 1 圖（原文未印字母）所示裝置之電可程式化與抹除記憶體陣列部分之電路圖；第 3 圖為與第 2 圖記憶體陣列各列相關聯之高電壓解碼電路部分之電路圖。說明書 PDF 第 6 頁第 2 欄第 66 行至 PDF 第 7 頁第 3 欄第 55 行：第 1a 圖之記憶體裝置 2 具兩個實質相同之區段 10a 與 10b，各含記憶胞 42 之陣列 40（40a、40b）與行位址解碼器 18（18a、18b）、各連接一條行位址線之多個位元鎖存器 4，以及每 8 個位元鎖存器一個位元組鎖存器 6；共用之列位址解碼器 20 供兩陣列使用；輸入／輸出墊 3、輸入緩衝器 12、感測放大器 16 與輸出緩衝器 14；解碼器 18b 接收反相之最高位址位元，使兩陣列各由行位址空間之一半定址。PDF 第 7 頁第 3 欄第 56 行至第 4 欄第 20 行：第 1b 圖之記憶體裝置 102 僅具一個區段 10，另有頁緩衝器與位元組鎖存器 8。PDF 第 7 頁第 4 欄第 21 行至 PDF 第 8 頁第 5 欄第 54 行：第 2 圖之記憶體陣列 40 含浮動閘記憶胞 42、行位址線 26(a-m)、列位址線 24(a-n) 與高電壓源 22；每一列位址線接至列解碼電路 50，其自列選擇解碼器 19 接收列選擇線 30(a-c) 並輸出三條列線 36y(1-3)；每一列位址線與行位址線對應兩個記憶胞 42xy1 與 42xy2，其汲極接行線、源極接共用線 36y2、閘極分別接 36y1 與 36y3（另列有程式化、抹除與讀取電壓表）；每組三條列線接至高電壓解碼電路 60（第 3 圖詳示），其自高電壓列選擇解碼器 21 接收高電壓選擇訊號 34(a-c) 並接收線 38；開關電晶體 44xy(1-2) 將共用線接至共用接地線 32(a-g)。PDF 第 8 頁第 5 欄第 55 行至第 6 欄第 4 行：第 3 圖之高電壓解碼電路 60 於每一高電壓選擇線 34(a-c) 與列線 36y 之交叉處具開關電晶體 62(a-c)，其汲極（或源極）共同接至高電壓耦合器 65 之輸出線 39，耦合器 65 接至高電壓源 22 之輸出 38。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–15 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US5475634A claims an electrically programmable and erasable memory device comprising: an array of memory cells each having a floating gate for the storage of charges thereon and three terminals, the array partitioned into a plurality of logical units, each logical unit having a first and a second plurality of memory cells connected thereto; each logical unit comprising a plurality of first address lines, a plurality of second address lines and a third address line; each of the first plurality of memory cells having its first terminal connected to a respective one of the first address lines, its second terminal connected to a respective one of the second address line (singular as printed) and its third terminal connected to the third address line; each of the second plurality of memory cells having its first terminal connected to a respective one of the first address lines, its second terminal connected to a different respective one of the second address line (singular as printed), different from the one second address line, and its third terminal connected to the third address line; means for selecting a particular logical unit and for substantially simultaneously erasing the first and second plurality of memory cells connected to the selected logical unit; a plurality of bit latch means; means for storing the state of the first and second plurality of memory cells in the bit latch means; and means for programming the floating gate of the memory cells connected to the selected logical unit based upon the state of the bit latch means.",
+            "limitations": [
+              "Preamble: an electrically programmable and erasable memory device.",
+              "An array of memory cells each having a floating gate for the storage of charges thereon, and three terminals; the array partitioned into a plurality of logical units, each logical unit having a first and a second plurality of memory cells connected thereto.",
+              "Each logical unit comprising a plurality of first address lines, a plurality of second address lines and a third address line (printed without a comma after \"first address lines\").",
+              "Each of the first plurality of memory cells having its first terminal connected to a respective one of the first address lines, its second terminal connected to a respective one of the second address line (singular as printed), and its third terminal connected to the third address line.",
+              "Each of the second plurality of memory cells having its first terminal connected to a respective one of the first address lines, its second terminal connected to a different respective one of the second address line (singular as printed), different from the one second address line, and its third terminal connected to the third address line.",
+              "Means for selecting a particular logical unit and for substantially simultaneously erasing the first and second plurality of memory cells connected to the selected logical unit.",
+              "A plurality of bit latch means.",
+              "Means for storing the state of the first and second plurality of memory cells in the bit latch means.",
+              "Means for programming the floating gate of the memory cells connected to the selected logical unit based upon the state of the bit latch means."
+            ],
+            "dependentClaimBoundary": "All 15 claims are printed on PDF pages 10-11 (printed columns 10-12); Claim 1 is PDF page 10, column 10, from line 61 to the foot of the column, continuing on PDF page 11, column 11, to line 25. Root read their numbering and dependency from the printed PDF pages: Claim 1 is the only independent claim; Claim 2 depends on Claim 1, 3 on 2, 4 on 3, 5 on 2, 6 on 5, 7 and 8 on 6, 9 on 8, 10 on 9, 11 on 10, 12 on 11, 13 on 1, 14 on 13 and 15 on 8. The dependent claims recite: the logical units collectively comprising a plurality of third address lines, with high voltage source means, the selecting means connecting the second address lines of the selected logical unit to it to erase and the programming means connecting the third address line to it to program (Claim 2); a grounding line and switch means, transistor means, connecting each third address line to it (Claims 3-4); column, row and common address lines, their parallel and perpendicular arrangement and the connection of the common address lines (Claims 5-8); a grounding line and switch transistor means for the common address lines, the grounding line made of metal and the common address lines of polysilicon (Claims 9-12); byte latch means, each for a group of bit latch means, set to a first or a second state according to whether the bit latches store states supplied from the cells or externally, with eight bit latch means per byte latch means (Claims 13-14); the two associated row address lines connected to the same high voltage source means for erase (Claim 15). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 6, printed column 2) lists FIG. 1a as a block level diagram of one embodiment of the memory device having latches and two substantially identical memory arrays, useful for parallel data transfer between the latches and the arrays; FIG. 1b as a block level diagram of another embodiment having latches and one memory array, useful for sequential data transfer; FIG. 2 as a circuit diagram of the electrically programmable and erasable memory array portion of the device shown in FIG. 1 (printed without a letter); and FIG. 3 as a circuit diagram of the high voltage decode circuit portion associated with each row of the memory array shown in FIG. 2. The description at PDF page 6, column 2, line 66 to PDF page 7, column 3, line 55 gives memory device 2 of FIG. 1a with two substantially identical sections 10a and 10b, each with an array 40 (40a, 40b) of memory cells 42 and a column address decoder 18 (18a, 18b), a plurality of bit latches 4, each connected to one column address line, and a byte latch 6 for every 8 bit latches; a common row address decoder 20 serves both arrays; input/output pads 3, an input buffer 12, a sense amplifier 16 and an output buffer 14 complete the device; the decoder 18b receives the most significant address bit inverted, so that each array is addressed by one half of the column address space. PDF page 7, column 3, line 56 to column 4, line 20: memory device 102 of FIG. 1b has only one section 10, with a page buffer and byte latches 8. PDF page 7, column 4, line 21 to PDF page 8, column 5, line 54: memory array 40 of FIG. 2 has floating gate memory cells 42, column address lines 26(a-m), row address lines 24(a-n) and a source of high voltage 22; each row address line feeds a row decoding circuit 50 that receives row select lines 30(a-c) from row select decoder 19 and outputs three row lines 36y(1-3); each row and column address line has two cells 42xy1 and 42xy2, their drains on the column line, their sources on the common line 36y2 and their gates on 36y1 and 36y3 (a table gives the program, erase and read voltages); each group of three row lines connects to a high voltage decode circuit 60 (shown in greater detail in FIG. 3) that receives HV select signals 34(a-c) from the HV row select decoder 21 and the line 38; switch transistors 44xy(1-2) join the common line to the common ground lines 32(a-g). PDF page 8, column 5, line 55 to column 6, line 4: the HV decode circuit 60 of FIG. 3 has a switch transistor 62(a-c) at each crossing of an HV select line 34(a-c) and a row line 36y, their drains (or sources) connected together to the output line 39 of a high voltage coupler 65, which is connected to the output 38 of the high voltage source 22. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-15, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 1a 圖（PDF 第 2 頁，第 1/4 張，圖說印為「FIG. 1a」）與第 1b 圖（PDF 第 3 頁，第 2/4 張，圖說印為「FIG. 1b」）於圖式簡單說明（PDF 第 6 頁第 2 欄）列為兩實施例之方塊圖：具鎖存器與兩個實質相同之記憶體陣列、適用平行傳輸者，以及具鎖存器與一個記憶體陣列、適用循序傳輸者。PDF 第 6 頁第 2 欄第 66 行至 PDF 第 7 頁第 4 欄第 20 行說明之。root 於第 1a 圖見裝置 2：PAD 3、OUTPUT BUFFER 14、INPUT BUFFER 12 與 SENSE AMP 16 位於兩組直列之上：Y DECODER 18b、BYTE LATCHES ** 6b、LEFT BIT LATCHES B* 4b 位於 LEFT ARRAY 40b（區段 10b）之上，Y DECODER 18a、BYTE LATCHES ** 6a、RIGHT BIT LATCHES A* 4a 位於 RIGHT ARRAY 40a（區段 10a）之上；兩陣列間為具 ROW ADD 輸入之 ROW DECODER 20；兩 Y 解碼器間為位址線 an 與 a0-am，an 經反相器接至左側解碼器。於第 1b 圖見裝置 102：PAD 3、OUTPUT BUFFER 14、INPUT BUFFER 12、SENSE AMP 16、PAGE BUFFER & BYTE LATCHES 8 與 Y DECODER 18，其下為 ROW DECODER 20 與 ARRAY 40（區段 10），並有 ROW ADD 與 a0.....an。與上述說明一致。",
+              "en": "FIG. 1a (PDF page 2, sheet 1 of 4; caption printed \"FIG. 1a\") and FIG. 1b (PDF page 3, sheet 2 of 4; caption printed \"FIG. 1b\") are listed in the brief description (PDF page 6, column 2) as block level diagrams of two embodiments: latches with two substantially identical memory arrays, for parallel transfer, and latches with one memory array, for sequential transfer. PDF page 6, column 2, line 66 to PDF page 7, column 4, line 20 describe them. Root found in FIG. 1a device 2 with PAD 3, OUTPUT BUFFER 14, INPUT BUFFER 12 and SENSE AMP 16 above two column stacks: Y DECODER 18b, BYTE LATCHES ** 6b and LEFT BIT LATCHES B* 4b over LEFT ARRAY 40b (section 10b), and Y DECODER 18a, BYTE LATCHES ** 6a and RIGHT BIT LATCHES A* 4a over RIGHT ARRAY 40a (section 10a); ROW DECODER 20 with the input ROW ADD between the arrays; the address lines an and a0-am between the Y decoders, with an inverter on the line of an to the left decoder. In FIG. 1b root found device 102 with PAD 3, OUTPUT BUFFER 14, INPUT BUFFER 12, SENSE AMP 16, PAGE BUFFER & BYTE LATCHES 8 and Y DECODER 18 above ROW DECODER 20 and ARRAY 40 (section 10), with ROW ADD and the lines a0.....an. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 7,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 3/4 張，圖說印為「FIG. 2」）於圖式簡單說明列為第 1 圖（原文未印字母）所示裝置之電可程式化與抹除記憶體陣列部分之電路圖。PDF 第 7 頁第 4 欄第 21 行至 PDF 第 8 頁第 5 欄第 54 行說明之。root 見虛線框內之記憶體陣列 40：具 ROW ADD. 輸入之 ROW ADDRESS DECODER 20 經線 24a、24n 接 ROW DEC 50a、50n，後者亦自 ROW SELECT 19 接收線 30(a-c)；列線 36a1、36a2、36a3（合稱 36a(1-3)）跨越陣列接至 HV DEC 60a、60n，後者自 HV SELECT 21 接收線 34(a-c)、自 HV SOURCE 22 接收線 38；行線 26a、26m 與接地線 32a、32g 與列線交叉，虛線圓標示記憶胞 42aa1、42aa2、42mn1、42mn2 與開關電晶體 44aa1、44aa2、44an1、44an2、44ga1、44ga2、44gn1、44gn2；上方另有位元鎖存器 4aa、4am、位元組鎖存器 6a1、6a2 與輸入為 FROM ARRAY、FROM PAD 之閘邏輯。陣列元件（解碼器 20、50、60，線 24、26、30、32、34、36、38，記憶胞 42 與開關電晶體 44）與所引段落一致；上方之位元鎖存器、位元組鎖存器與閘邏輯未在該段落說明。",
+              "en": "FIG. 2 (PDF page 4, sheet 3 of 4; caption printed \"FIG. 2\") is listed in the brief description as a circuit diagram of the electrically programmable and erasable memory array portion of the device shown in FIG. 1 (printed without a letter). PDF page 7, column 4, line 21 to PDF page 8, column 5, line 54 describe it. Root found memory array 40 in a dashed outline: ROW ADDRESS DECODER 20 with the input ROW ADD. feeds lines 24a and 24n to ROW DEC 50a and 50n, which also receive lines 30(a-c) from ROW SELECT 19; row lines 36a1, 36a2 and 36a3 (grouped 36a(1-3)) run across the array to HV DEC 60a and 60n, which receive lines 34(a-c) from HV SELECT 21 and line 38 from HV SOURCE 22; column lines 26a and 26m and ground lines 32a and 32g cross the row lines, with dashed circles marking memory cells 42aa1, 42aa2, 42mn1 and 42mn2 and switch transistors 44aa1, 44aa2, 44an1, 44an2, 44ga1, 44ga2, 44gn1 and 44gn2; at the top, bit latches 4aa and 4am, byte latches 6a1 and 6a2 and gate logic with the inputs FROM ARRAY and FROM PAD. The array elements (decoders 20, 50 and 60, lines 24, 26, 30, 32, 34, 36 and 38, cells 42 and switch transistors 44) are consistent with the cited passage; the bit latches, byte latches and gate logic at the top are not described in it."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 8,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 3 圖（PDF 第 5 頁，第 4/4 張，與第 4、5 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為與第 2 圖記憶體陣列各列相關聯之高電壓解碼電路部分之電路圖。PDF 第 8 頁第 5 欄第 55 行至第 6 欄第 4 行說明之。root 見電路 60：列線 36y1、36y2、36y3 與高電壓選擇線 34a、34b、34c 交叉；開關電晶體 62c（36y1 與 34c）、62b（36y2 與 34b）、62a（36y3 與 34a）；三條列線之右端匯至一節點，線 39 自該節點接至 HV COUPLER 65 之左側；一條無箭頭之線連接方框頂部與其上之 CLOCK 字樣；線 38 自方框右側引出。列線、高電壓選擇線與開關電晶體與所引段落一致；段落稱 39 為高電壓耦合器 65 之輸出線，並稱耦合器 65 接至高電壓源 22 之輸出 38；圖式示 39 接於耦合器之左側、38 自其右側引出，此處不主張兩者矛盾；段落未提及 CLOCK。",
+              "en": "FIG. 3 (PDF page 5, sheet 4 of 4, which also holds FIGS. 4 and 5; caption printed \"FIG. 3\") is listed in the brief description as a circuit diagram of the high voltage decode circuit portion associated with each row of the memory array shown in FIG. 2. PDF page 8, column 5, line 55 to column 6, line 4 describe it. Root found circuit 60: row lines 36y1, 36y2 and 36y3 crossed by HV select lines 34a, 34b and 34c; switch transistors 62c (36y1 at 34c), 62b (36y2 at 34b) and 62a (36y3 at 34a); the right ends of the row lines meet at a node, from which line 39 runs to the left side of HV COUPLER 65; a plain line (no arrowhead) joins the top of the box to the word CLOCK above it; line 38 leaves the right side of the box. The row lines, HV select lines and switch transistors are consistent with the cited passage; the passage calls 39 the output line of the high voltage coupler 65 and says the coupler is connected to the output 38 of the high voltage source 22; the drawing shows 39 joining the left side of the coupler and 38 leaving its right side, and no inconsistency is asserted; the passage does not mention CLOCK."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "nantero",
@@ -18049,7 +18415,98 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy, independently visually checked for complete page-1 bibliography. Silicon Storage Technology, Inc. is the printed (73) assignee, not a verified current owner. The old A identifier denotes the observed issued United States Patent, not an A1 application publication. No earlier priority date was established by this bounded bibliographic review; priorityDate remains null. The title literally prints REDUNDENT; that spelling is preserved in originalTitle. The application number is printed only as 107,375, so no unprinted series is inferred. The printed disclaimer refers to the portion of the term after October 25, 2011; this is not a current-expiry determination. A microfiche appendix is mentioned but its completeness was not reviewed. Claim 1, figure interpretation, current rights, legal priority, complete families and SuperFlash product mapping remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US5479609A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 12,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/e7/f7/ee/4308d7cdfbf212/US5479609.pdf",
+          "pdfSHA256": "823a434efe503436181d64e78295d2cf7397fd797a0c63e0298c6ed139e7d509",
+          "date": "1995-12-26",
+          "dateKind": "published",
+          "page": 10,
+          "printedColumn": 10
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US5479609A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US5479609A 請求項 1 界定一種與提供第一位址訊號之電腦介接之固態周邊儲存裝置，包含：記憶體手段，含多個浮動閘儲存單元，並具有：第一部分，用以儲存自電腦供應之資料訊號，或擷取其中儲存之資料訊號供應至電腦；第二部分，用以儲存多個第二位址訊號，每一第二位址訊號於第二部分中重複儲存，該等第二位址訊號表示第一部分中之位置；以及第三部分；以及解碼手段，接收資料訊號並據以產生控制訊號，該控制訊號控制記憶體手段：將表示第三部分中位置之第三位址訊號儲存於第二部分，並將先前儲存於第二部分、被第三位址訊號取代之一個第二位址訊號，儲存於第三位址訊號所定址之第三部分。",
+            "limitations": [
+              "前言：一種與提供第一位址訊號之電腦介接之固態周邊儲存裝置。",
+              "記憶體手段，含多個浮動閘儲存單元，並具有：",
+              "第一部分，用以儲存自電腦供應之資料訊號，或擷取其中儲存之資料訊號供應至電腦。",
+              "第二部分，用以儲存多個第二位址訊號，每一第二位址訊號於第二部分中重複（duplicate）儲存；該等第二位址訊號表示記憶體手段第一部分中之位置。",
+              "第三部分。",
+              "解碼手段，接收資料訊號並據以產生控制訊號；該控制訊號控制記憶體手段，將表示第三部分中位置之第三位址訊號儲存於第二部分，並將先前儲存於第二部分、被第三位址訊號取代之一個第二位址訊號，儲存於第三位址訊號所定址之第三部分。"
+            ],
+            "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 10–12 頁（印刷第 10–14 欄）；請求項 1 為 PDF 第 10 頁第 10 欄第 37 行至第 61 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1、6、11 與 15 為獨立請求項；請求項 2、3、4、5 依附請求項 1，7、8、9、10 依附 6，12、13、14 依附 11，16 依附 15，17 依附 16，18 依附 17，19 依附 15。請求項 6 與 11 界定具固態周邊儲存裝置之電腦系統，電腦執行之程式依第一位址訊號定址第二記憶體（部分）、擷取第二位址訊號（請求項 6 自第一位置與對應之第一位置擷取該訊號及其副本）並定址第一記憶體（部分），並偵測第二記憶體（部分）第一位置之缺陷、將對應之第一位置改存指向第三記憶體（部分）第二位置之間接位址訊號，再將第二位址訊號存於該第二位置；請求項 15 界定讀寫資料訊號之方法，含讀取第一位置之第二位址訊號、判斷是否錯誤、於錯誤時將未錯誤者寫入另一部分之第二位置並於第一位置寫入間接位址訊號，再經第一位址訊號、間接位址訊號與第二位址訊號定址。附屬項界定：第二位址訊號以交錯之半位元組（nibble）與其副本儲存（請求項 2、7、12）；第二部分包含兩個實體不同之記憶體手段或晶片（請求項 3、8）；以第一與較短之第二感測時間兩種模式讀取（請求項 4、9、13）；儲存供電腦執行之程式之第四部分或記憶體手段（請求項 5、10、14）；第二位址訊號為一對冗餘實體區段訊號之區段，未錯誤者由間接位址訊號取代，間接位址指向含一對冗餘第二位址訊號區段之另一部分，記憶體手段為一對實體不同之晶片（請求項 16–19）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 6 頁印刷第 2 欄）將第 1 圖列為具本發明固態記憶體儲存裝置之電腦系統之方塊圖；第 2 圖為本發明固態記憶體儲存裝置之方塊圖；第 3 圖為第 2 圖記憶體儲存裝置之讀寫控制部分與命令暫存器及狀態控制邏輯部分之一部分之詳細方塊圖。說明書 PDF 第 6 頁第 2 欄第 56 行至 PDF 第 7 頁第 3 欄第 9 行：第 1 圖之固態記憶體儲存裝置 10 為電腦系統 12 之周邊裝置；系統 12 具定址記憶體 16 之中央處理單元 14、周邊裝置 18（如硬碟機）、顯示器 20 與 I/O 單元 22；於 IBM PC 相容系統須將裝置驅動程式 24（附錄 A 所列之常駐程式）載入記憶體 16，使 CPU 14 可定址裝置 10。PDF 第 7 頁第 3 欄第 10 行至 PDF 第 8 頁第 5 欄第 6 行：第 2 圖中資料匯流排 34（16 位元寬）供應資料緩衝器 36；位址匯流排 30（依 PCMCIA 標準最多 26 位元）供應位址緩衝器 32，其內部位址匯流排 50 指向浮動閘儲存單元之記憶體陣列 40；讀寫匯流排 42 上之讀寫控制訊號供應讀寫控制邏輯 44；寫入保護訊號 46 供應非揮發性寫入保護開關 48，其控制讀寫控制單元 44；另列 PCMCIA 腳位與訊號表；資料緩衝器 36 之第一內部資料匯流排 52 接至閘 56（受命令暫存器與狀態控制邏輯單元 60 控制），再經第二內部資料匯流排 58 至記憶體陣列 40；匯流排 52 亦接至第三內部資料匯流排 54 至讀寫控制單元 44，其經匯流排 62 供應資料至命令暫存器與狀態控制邏輯 60，並經匯流排 64 自其接收資料；高電壓產生器 70 供應記憶體陣列 40，邏輯 60 產生記憶體陣列 40 與產生器 70 之控制訊號。PDF 第 8 頁第 5 欄第 7 行至第 40 行：第 3 圖中寫入致能與晶片致能訊號（印有上橫線）供應第一 OR 閘 72，晶片致能與輸出致能訊號供應第二 OR 閘 74，72 與 74 之輸出供應第三 OR 閘 76，其輸出使資料緩衝器 36 自資料匯流排 34 或內部資料匯流排 52 載入資料；OR 閘 72 之輸出亦控制第一三態緩衝器 80，將匯流排 54 之訊號經匯流排 62 送入命令暫存器 90；OR 閘 74 之輸出控制第二三態緩衝器 82，將命令暫存器 90 之資料經匯流排 64 送回內部匯流排 54；命令暫存器 90 供應解碼器 92，其提供高電壓產生器 70 之控制訊號、記憶體陣列 40 之讀或寫控制訊號與控制閘 56 之訊號。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–19 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US5479609A claims a solid state peripheral storage device for interfacing with a computer providing a first address signal, the device comprising: memory means comprising a plurality of floating gate storage cells and having a first portion for storing a data signal supplied from the computer or for retrieving a stored data signal stored therein to be supplied to the computer, a second portion for storing a plurality of second address signals, each of which is stored in duplicate in the second portion, the second address signals representing locations in the first portion of the memory means, and a third portion; and decoding means for receiving the data signal and for generating a control signal in response thereto, the control signal for controlling the memory means for storing a third address signal in the second portion, the third address signal representing locations in the third portion of the memory means, and for storing one of the second address signals, previously stored in the second portion replaced by the third address signal, in the third portion addressed by the third address signal.",
+            "limitations": [
+              "Preamble: a solid state peripheral storage device for interfacing with a computer providing a first address signal.",
+              "Memory means comprising a plurality of floating gate storage cells and having:",
+              "A first portion for storing a data signal supplied from the computer or for retrieving a stored data signal stored therein to be supplied to the computer.",
+              "A second portion for storing a plurality of second address signals, wherein each of the second address signals is stored in duplicate in the second portion, the second address signals representing locations in the first portion of the memory means.",
+              "A third portion.",
+              "Decoding means for receiving the data signal and for generating a control signal in response thereto; the control signal for controlling the memory means for storing a third address signal in the second portion, the third address signal representing locations in the third portion of the memory means, and for storing one of the second address signals, previously stored in the second portion replaced by the third address signal, in the third portion addressed by the third address signal."
+            ],
+            "dependentClaimBoundary": "All 19 claims are printed on PDF pages 10-12 (printed columns 10-14); Claim 1 is PDF page 10, column 10, lines 37-61. Root read their numbering and dependency from the printed PDF pages: Claims 1, 6, 11 and 15 are independent; Claims 2, 3, 4 and 5 depend on Claim 1, 7, 8, 9 and 10 on 6, 12, 13 and 14 on 11, 16 on 15, 17 on 16, 18 on 17 and 19 on 15. Claims 6 and 11 recite a computer system with a solid state peripheral storage device, the computer executing a program that addresses the second memory (portion) from the first address signal, retrieves a second address signal (Claim 6: the signal and its duplicate, from the first and the corresponding first location) and addresses the first memory (portion), and that detects defects at a first location of the second memory (portion), changes the corresponding first location to store an indirect address signal addressing a second location in the third memory (portion), and stores the second address signal at that second location; Claim 15 recites a method of reading or writing data signals that reads second address signals at first locations, determines whether one is in error, on an error writes one not in error into another portion at a second location and an indirect address signal into the first location, and addresses the memory through the first address signal, the indirect address signal and the second address signal. The dependent claims recite: second address signals stored in alternating nibbles with their duplicates (Claims 2, 7, 12); a second portion of two physically different memory means or chips (Claims 3, 8); reading in two modes with a first and a shorter second sensing period (Claims 4, 9, 13); a fourth portion or memory means storing a program for execution by the computer (Claims 5, 10, 14); the second address signals a sector of a pair of redundant physical sector signals, the one not in error replaced by the indirect address signal, the indirect address an address to another portion comprising a sector of a pair of redundant second address signals, and the memory means a pair of physically different chips (Claims 16-19). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 6, printed column 2) lists FIG. 1 as a block level diagram of a computer system with a solid state memory storage device of the invention; FIG. 2 as a block level diagram of the solid state memory storage device; and FIG. 3 as a detailed block level diagram of a portion of the read/write control and the command register and state control logic portion of the memory storage device shown in FIG. 2. The description at PDF page 6, column 2, line 56 to PDF page 7, column 3, line 9 gives the solid state memory storage device 10 of FIG. 1 as a peripheral device of a computer system 12 having a central processing unit 14 that addresses a memory 16, a peripheral device 18 such as a hard disk drive, a display 20 and an I/O unit 22; on an IBM PC compatible system a device driver 24 (a Terminate and Stay Resident program set forth in Exhibit A) is loaded into the memory 16 to enable the CPU 14 to address the device 10. PDF page 7, column 3, line 10 to PDF page 8, column 5, line 6: in FIG. 2 a data bus 34 (16 bits wide) supplies a data buffer 36; an address bus 30 (up to 26 bits under the PCMCIA standard) supplies an address buffer 32, whose internal address bus 50 is directed to the memory array 40 of floating gate storage cells; read/write control signals on a read/write bus 42 go to a read/write control logic 44; a write protect signal 46 goes to a non-volatile write protect switch 48, which controls the read/write control unit 44; a table lists the PCMCIA pins and signals; a first internal data bus 52 from the data buffer 36 goes to a gate 56, controlled by the command register and state control logic unit 60, and a second internal data bus 58 to the memory array 40; bus 52 also feeds a third internal data bus 54 to the read/write control unit 44, which supplies data to the command register and state control logic 60 along bus 62 and receives data from it along bus 64; a high voltage generator 70 supplies the memory array 40, and the logic 60 generates the control signals for the memory array 40 and the generator 70. PDF page 8, column 5, lines 7-40: in FIG. 3 the Write Enable and Chip Enable signals (printed with an overbar) go to a first OR gate 72, the Chip Enable and Output Enable signals to a second OR gate 74, and the outputs of 72 and 74 to a third OR gate 76, whose output loads the data buffer 36 from the data bus 34 or the internal data bus 52; the output of OR gate 72 also controls a first tri-state buffer 80 passing signals from bus 54 to bus 62 into the command register 90, and the output of OR gate 74 controls a second tri-state buffer 82 passing data from the command register 90 along bus 64 back to the internal bus 54; the command register 90 is supplied to a decoder 92 that supplies the control signals for the high voltage generator 70, the read or write control signal for the memory array 40 and the signal to control the gate 56. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-19, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/4 張，與第 2 圖同頁，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 6 頁第 2 欄）列為具本發明固態記憶體儲存裝置之電腦系統方塊圖。PDF 第 6 頁第 2 欄第 56 行至 PDF 第 7 頁第 3 欄第 9 行說明之。root 見大方框 12 內之 CPU 14 以 Add. 線（箭頭指向 MEM）與 Data 線（兩端箭頭）連接 MEM 16，D. DRIVER 24 畫為 MEM 方框之一部分；DISPLAY 20 與 I/O 22 以線接至方框 12；HDD 18（圓形）以兩端箭頭之線接至方框 12；右側之 Solid State Peripheral Storage Device 10 以兩條線接至方框 12。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 4, which also holds FIG. 2; caption printed \"FIG. 1\") is listed in the brief description (PDF page 6, column 2) as a block level diagram of a computer system with a solid state memory storage device of the invention. PDF page 6, column 2, line 56 to PDF page 7, column 3, line 9 describe it. Root found in a large box 12 a CPU 14 joined to MEM 16 by an Add. line (arrowhead at MEM) and a Data line (arrowheads at both ends), with D. DRIVER 24 drawn as part of the MEM box; DISPLAY 20 and I/O 22 joined to box 12 by lines; HDD 18 (a circle) joined to box 12 by a line with arrowheads at both ends; and at the right a Solid State Peripheral Storage Device 10 joined to box 12 by two lines. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 2 圖（PDF 第 2 頁，第 1/4 張，與第 1 圖同頁，圖說印為「FIG. 2」）於圖式簡單說明列為本發明固態記憶體儲存裝置之方塊圖。PDF 第 7 頁第 3 欄第 10 行至 PDF 第 8 頁第 5 欄第 6 行說明之。root 見裝置 10：匯流排 30 輸入 Address Buffer 32，其匯流排 50 接至 Memory Array 40（以虛線分為 40a 與 40b）；匯流排 34 接 Data Buffer 36，其匯流排 52 接至直排字母之 GATE 56，再經匯流排 58 接至記憶體陣列；52 之分支 54 接 Read/Write Control 44（具匯流排 42）；Non-Volatile Write Protect Switch 48（具匯流排 46）接至讀寫控制；匯流排 62 與 64 連接讀寫控制與 Command Register & State Control Logic 60，後者接至 GATE、記憶體陣列與 High Voltage Generator 70，70 之輸出接至記憶體陣列。與所引段落一致；該段落未提及陣列分為 40a 與 40b。",
+              "en": "FIG. 2 (PDF page 2, sheet 1 of 4, which also holds FIG. 1; caption printed \"FIG. 2\") is listed in the brief description as a block level diagram of the solid state memory storage device of the invention. PDF page 7, column 3, line 10 to PDF page 8, column 5, line 6 describe it. Root found device 10: bus 30 into Address Buffer 32, whose bus 50 goes to Memory Array 40 (divided by a dashed line into 40a and 40b); bus 34 into Data Buffer 36, whose bus 52 goes to GATE 56 (the letters printed one under another) and on by bus 58 to the memory array; a branch 54 of bus 52 to Read/Write Control 44 (with bus 42); Non-Volatile Write Protect Switch 48 (with bus 46) feeding the read/write control; buses 62 and 64 joining the read/write control and Command Register & State Control Logic 60, which feeds the gate, the memory array and High Voltage Generator 70, whose output goes to the memory array. This is consistent with the cited passage, which does not mention the division of the array into 40a and 40b."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 8,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 2/4 張，與第 4 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為第 2 圖記憶體儲存裝置之讀寫控制部分與命令暫存器及狀態控制邏輯部分之一部分之詳細方塊圖。PDF 第 8 頁第 5 欄第 7 行至第 40 行說明之。root 見兩個虛線框。左框（Read/Write Control 44）：輸入 OE、CE、WE（均印有上橫線）；OR 形閘 72 接收 CE 與 WE，OR 形閘 74 接收 OE 與 CE，兩者輸出接至 OR 形閘 76，其輸出向上至箭頭；匯流排 54 向上至箭頭；三態緩衝器 80（向右，自 54 至 62）與 82（向左，自 64 至 54）各具致能圓圈，80 之致能來自 72 之輸出，82 之致能來自 74 之輸出。右框（60）：匯流排 62 進入 Command Register 90，其輸出回送為匯流排 64 並向下接 Decoder 92，解碼器輸出 H.V. CONTROL、R 與 W（至 Memory Array）及 Gate。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 2 of 4, which also holds FIG. 4; caption printed \"FIG. 3\") is listed in the brief description as a detailed block level diagram of a portion of the read/write control and the command register and state control logic portion of the memory storage device shown in FIG. 2. PDF page 8, column 5, lines 7-40 describe it. Root found two dashed outlines. Left (Read/Write Control 44): inputs OE, CE and WE, each printed with an overbar; an OR-shaped gate 72 takes CE and WE, an OR-shaped gate 74 takes OE and CE, and their outputs feed an OR-shaped gate 76 whose output runs up to an arrowhead; a bus 54 runs up to an arrowhead; tri-state buffers 80 (pointing right, from 54 to 62) and 82 (pointing left, from 64 to 54) each have an enable bubble, the enable of 80 from the output of gate 72 and that of 82 from the output of gate 74. Right (60): bus 62 enters Command Register 90, whose output runs back as bus 64 and down to Decoder 92, which outputs H.V. CONTROL, R and W (to Memory Array) and Gate. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -18107,7 +18564,100 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy, independently visually checked for complete page-1 bibliography. Silicon Storage Technology, Inc. is the printed (73) assignee, not a verified current owner. The old A identifier denotes the observed issued United States Patent, not an A1 application publication. No earlier priority date was established by this bounded bibliographic review; priorityDate remains null.  Claim 1, figure interpretation, current rights, legal priority, complete families and SuperFlash product mapping remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US5982665A",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 5,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/de/73/cf/b9f4f05a14a4dc/US5982665.pdf",
+          "pdfSHA256": "c30e10d9c4c59df446c8ba3afe456f294f919991ef8f67f403e06906af9c7c7e",
+          "date": "1999-11-09",
+          "dateKind": "published",
+          "page": 5,
+          "printedColumn": 3
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch55-audit.json#US5982665A",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US5982665A 請求項 1 界定一種非揮發性記憶體裝置，包含：非揮發性記憶胞陣列，排列為多個群組，每一群組具多個子群組，每一子群組具多個記憶胞；多個非揮發性記憶體狀態單元，每一狀態單元對應不同之子群組，用以儲存表示其所對應子群組記憶胞狀態之資料；耦接陣列之位址匯流排，用以供應位址訊號至記憶體裝置；耦接陣列之資料匯流排，用以供應資料訊號至記憶體裝置並自其接收資料訊號；耦接陣列之控制電路，用以控制同一群組中記憶胞之抹除，以及子群組內記憶胞之程式化；以及耦接陣列之狀態電路，接收與同一群組相關之多個狀態單元之訊號，並產生表示該同一群組狀態之狀態訊號。",
+            "limitations": [
+              "前言：一種非揮發性記憶體裝置。",
+              "非揮發性記憶胞陣列，排列為多個群組，每一群組具多個子群組，每一子群組具多個記憶胞。",
+              "多個非揮發性記憶體狀態單元，每一狀態單元對應不同之子群組，用以儲存表示該狀態單元所對應子群組之記憶胞狀態之資料。",
+              "耦接陣列之位址匯流排，用以供應位址訊號至記憶體裝置。",
+              "耦接陣列之資料匯流排，用以供應資料訊號至記憶體裝置並自記憶體裝置接收資料訊號。",
+              "耦接陣列之控制電路，用以控制同一群組中記憶胞之抹除，以及控制子群組內記憶胞之程式化。",
+              "耦接陣列之狀態電路，接收與同一群組相關之多個狀態單元之訊號，並產生表示該同一群組狀態之狀態訊號。"
+            ],
+            "dependentClaimBoundary": "全部 8 項請求項印於 PDF 第 5 頁（印刷第 3–4 欄）；請求項 1 為 PDF 第 5 頁第 3 欄第 43 行至第 65 行。root 從印刷 PDF 頁面讀取其編號與依附關係：請求項 1 與 4 為獨立請求項；請求項 2 與 3 依附請求項 1，5、6、7、8 依附 4。請求項 4 界定相同之陣列、狀態單元、位址與資料匯流排，另含耦接位址與資料匯流排之鎖存器、解碼鎖存訊號之解碼器、依解碼器控制陣列寫入之控制電路，以及於同一群組之多個狀態單元訊號相同時產生狀態訊號之狀態電路。附屬項界定：狀態電路包含接收狀態單元訊號之多個第一鎖存器、據以產生輸出訊號之組合邏輯電路與儲存該輸出之第二鎖存器（請求項 2、7）；或多個第一鎖存器、據以產生多個輸出訊號之解碼器電路與各接收一個輸出訊號之多個計數器（請求項 3、8）；裝置連接至微控制器（請求項 5）；微控制器為裝置之一部分（請求項 6）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 4 頁印刷第 1 欄，三項即全部）將第 1 圖列為本發明非揮發性記憶體裝置與微控制器併用之方塊圖；第 2 圖為第 1 圖非揮發性記憶體裝置之詳細方塊圖；第 3 圖為第 2 圖狀態電路之電路圖。說明書 PDF 第 4 頁第 1 欄第 66 行至第 2 欄第 14 行：第 1 圖之非揮發性記憶體裝置 10 供微控制器 12 使用，此處微控制器位於裝置外，經資料匯流排 50、位址匯流排 40 與控制匯流排 20 通訊；亦可將微控制器與裝置製於同一晶片。PDF 第 4 頁第 2 欄第 15 行至第 59 行：第 2 圖中資料匯流排 50 之資料訊號鎖存於第一鎖存器 52，位址匯流排 40 之位址訊號鎖存於位址鎖存器 54；解碼器 56 解碼鎖存之訊號以偵測命令；資料匯流排接感測放大器 58，位址匯流排接行位址解碼器 62 與列位址解碼器 60；解碼器 56 控制控制電路 70，其控制感測放大器 58 與解碼器 62、60；解碼器定址非揮發性記憶體陣列 64，其分為 M 個區塊，每一區塊具 n 個區段（較佳實施例 n 為 16）；每一區段具一個或多個（較佳實施例為八個）非揮發性狀態單元，隨區段一同定址、讀取、程式化與抹除，其資料供應至狀態電路 30，後者可將表示所定址區塊狀態之控制位元供應至裝置外。PDF 第 4 頁第 2 欄第 60 行至 PDF 第 5 頁第 3 欄第 41 行：第 3 圖之狀態電路 30 含多個第一鎖存器 32(a…n)，各接收並儲存一個狀態位元，一區段之全部狀態位元由狀態讀取訊號鎖存；第一鎖存器 32 之 Q 輸出由 AND 閘 34 合併，其輸出供應第二狀態鎖存器 36，36 之 Q 輸出回授至 AND 閘 34 之輸入，於一實施方式中全為「0」表示「已使用區塊」，全為「1」表示「空白區塊」；狀態位元亦供應解碼器 38，比對預設值（例如「55H」表示資料有效、「AAH」表示表格有效、「00H」表示中止、「88H」表示待捨棄），並遞增計數器 39(a-n) 之一，計算區塊內具該狀態位元組之區段數；狀態電路使微控制器 12 毋須檢查記憶體陣列 64 各區段之狀態。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–8 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US5982665A claims a non-volatile memory device comprising: an array of non-volatile memory cells arranged in a plurality of groups, each group having a plurality of subgroups and each subgroup a plurality of memory cells; a plurality of non-volatile memory status cells, each associated with a different one of the subgroups, for storing data indicative of the status of the memory cells of the subgroup with which the status cell is associated; an address bus coupled to the array for supplying address signals to the memory device; a data bus coupled to the array for supplying data signals to and for receiving data signals from the memory device; control circuitry coupled to the array for controlling the erasure of memory cells in the same group and for controlling the programming of memory cells within a subgroup; and a status circuit coupled to the array for receiving signals from a plurality of status cells associated with the same group and for generating a status signal indicative of the status of that same group.",
+            "limitations": [
+              "Preamble: a non-volatile memory device.",
+              "An array of non-volatile memory cells arranged in a plurality of groups, with each group having a plurality of subgroups, with each subgroup having a plurality of memory cells.",
+              "A plurality of non-volatile memory status cells, with each status cell associated with a different one of the subgroups, for storing data indicative of the status of the memory cells of a subgroup with which the status cell is associated.",
+              "An address bus coupled to the array for supplying address signals to the memory device.",
+              "A data bus coupled to the array for supplying data signals to and for receiving data signals from the memory device.",
+              "Control circuitry coupled to the array for controlling the erasure of memory cells in the same group, and for controlling the programming of memory cells within a subgroup.",
+              "A status circuit coupled to the array for receiving signals from a plurality of status cells associated with the same group and for generating a status signal, indicative of the status of the same group."
+            ],
+            "dependentClaimBoundary": "All 8 claims are printed on PDF page 5 (printed columns 3-4); Claim 1 is PDF page 5, column 3, lines 43-65. Root read their numbering and dependency from the printed PDF page: Claims 1 and 4 are independent; Claims 2 and 3 depend on Claim 1 and Claims 5, 6, 7 and 8 on Claim 4. Claim 4 recites the same array, status cells, address bus and data bus, with a latch coupled to the address and data buses, a decoder decoding the latched signal, control circuitry controlling the writing of the array in response to the decoder, and a status circuit generating a status signal when a plurality of signals from the status cells of the same group are the same. The dependent claims recite: a status circuit comprising first latches receiving signals from the status cells, a combinatorial logic circuit generating an output signal from them and a second latch storing it (Claims 2, 7); or first latches, a decoder circuit generating output signals from them and counters each receiving one output signal (Claims 3, 8); the device connected to a microcontroller (Claim 5); a microcontroller as an integral part of the device (Claim 6). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 4, printed column 1; these three entries are the whole list) lists FIG. 1 as a block level diagram showing a non-volatile memory device of the invention used with a microcontroller; FIG. 2 as a detailed block level diagram of the non-volatile memory device shown in FIG. 1; and FIG. 3 as a circuit diagram of the status circuit shown in FIG. 2. The description at PDF page 4, column 1, line 66 to column 2, line 14 gives the non-volatile memory device 10 of FIG. 1 for use with a microcontroller 12, here external to the device, communicating through a data bus 50, an address bus 40 and a control bus 20; the microcontroller may also be on the same chip. PDF page 4, column 2, lines 15-59: in FIG. 2 the data signals of the data bus 50 are latched into a first latch 52 and the address signals of the address bus 40 into an address latch 54; a decoder 56 decodes the latched signals to detect commands; the data bus is connected to a sense amp 58 and the address bus to a column address decoder 62 and a row address decoder 60; the decoder 56 controls a control circuitry 70, which controls the sense amp 58 and the decoders 62 and 60; the decoders address a non-volatile memory array 64 divided into M blocks of n sectors each (n being 16 in the preferred embodiment); each sector has one or more (eight in a preferred embodiment) non-volatile status cells, addressed, read, programmed and erased with the sector, whose data are supplied to a status circuit 30 that can supply control bits indicating the status of the addressed block external to the device. PDF page 4, column 2, line 60 to PDF page 5, column 3, line 41: the status circuit 30 of FIG. 3 has first latches 32(a . . . n), each receiving and storing a status bit, all status bits of a sector latched by a state read signal; the Q outputs of the first latches 32 are combined by an AND gate 34 whose output is supplied to a second status latch 36, whose Q output is fed back to the input of the AND gate 34, so that, in one implementation, all \"0\" bits indicate a \"used block\" and all \"1\" bits a \"blank block\"; the status bits are also supplied to a decoder 38 that compares them with preassigned values (for example \"55H\" valid for data, \"AAH\" valid byte for table, \"00H\" abort, \"88H\" to be discarded) and increments one of the counters 39(a-n), which count the sectors of a block having that status byte; the status circuit frees the microcontroller 12 from checking the status of the sectors of the memory array 64. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-8, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/2 張，與第 3 圖同頁，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 4 頁第 1 欄）列為本發明非揮發性記憶體裝置與微控制器併用之方塊圖。PDF 第 4 頁第 1 欄第 66 行至第 2 欄第 14 行說明之。root 見 MPU 方框 12 與 Non-Volatile Memory 方框 10 以三個寬匯流排箭頭相連：Data 50（兩端箭頭）、Add 40（箭頭僅指向記憶體）、Control 20（兩端箭頭）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 2, which also holds FIG. 3; caption printed \"FIG. 1\") is listed in the brief description (PDF page 4, column 1) as a block level diagram showing a non-volatile memory device of the invention used with a microcontroller. PDF page 4, column 1, line 66 to column 2, line 14 describe it. Root found a box MPU 12 and a box Non-Volatile Memory 10 joined by three wide bus arrows: Data 50 (arrowheads at both ends), Add 40 (arrowhead at the memory only) and Control 20 (arrowheads at both ends). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/2 張，於直式圖紙上旋轉四分之一圈印製，圖說印為「FIG. 2」）於圖式簡單說明列為第 1 圖非揮發性記憶體裝置之詳細方塊圖。PDF 第 4 頁第 2 欄第 15 行至第 59 行說明之。root 見裝置 10：匯流排 50 與 40 各經 Latch 52 與 Latch 54，寬路徑接至 Decoder 56，後者接至具 WE、BE、CE（均印有上橫線）輸入之 Control Circuitry 70；寬路徑亦接至 Sense AMP 58、Column ADD. 62 與 Row Address 60；Non-Volatile Memory Array 64 畫為 Sector 0…Sector n 之欄，以括號標為 Block 1 與 Block m，頂列標為 Status；寬路徑自陣列頂部接至方框 30，30 引出 Status 線。與所引段落一致；段落未提及 WE、BE、CE 輸入。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 2, printed a quarter turn on the portrait sheet; caption printed \"FIG. 2\") is listed in the brief description as a detailed block level diagram of the non-volatile memory device shown in FIG. 1. PDF page 4, column 2, lines 15-59 describe it. Root found device 10: buses 50 and 40 pass through Latch 52 and Latch 54 and lead by wide paths to Decoder 56, which feeds Control Circuitry 70 with the inputs WE, BE and CE (each printed with an overbar); wide paths also run to Sense AMP 58, Column ADD. 62 and Row Address 60; Non-Volatile Memory Array 64 is drawn as columns Sector 0 . . . Sector n, braced as Block 1 and Block m, with a top row labelled Status; a wide path from the array top runs to a box 30, from which a line Status leaves. This is consistent with the cited passage; the passage does not mention the WE, BE and CE inputs."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 3 圖（PDF 第 2 頁，第 1/2 張，與第 1 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為第 2 圖狀態電路之電路圖。PDF 第 4 頁第 2 欄第 60 行至 PDF 第 5 頁第 3 欄第 41 行說明之。root 見狀態電路 30：D 型鎖存器 32a（輸入 Data (0-7) Sector 0）與 32n（Data (0-7) Sector 15），其間以點表示，均以 State Read 時脈觸發；其 Q 輸出經匯流排接至 AND 閘 34，34 之輸出接至以 State Latch 時脈觸發之鎖存器 36 之 D 輸入，36 之 Q 輸出回授至 AND 閘之一輸入並向右引出；鎖存器輸出亦接至 Decoder 38，其輸出（其間以點表示）接至 Counter 39a…Counter 39n，各具寬輸出箭頭。與所引段落一致；圖中最後一組鎖存器之輸入標為 Sector 15（段落以 32(a…n) 稱之，並以每區塊 16 個區段為例）。",
+              "en": "FIG. 3 (PDF page 2, sheet 1 of 2, which also holds FIG. 1; caption printed \"FIG. 3\") is listed in the brief description as a circuit diagram of the status circuit shown in FIG. 2. PDF page 4, column 2, line 60 to PDF page 5, column 3, line 41 describe it. Root found status circuit 30: D-type latches 32a (inputs Data (0-7) Sector 0) and 32n (Data (0-7) Sector 15), dots between, clocked by State Read; their Q outputs run on buses to an AND gate 34, whose output goes to the D input of a latch 36 clocked by State Latch; the Q output of latch 36 is fed back to an input of the AND gate and also leaves to the right; the latch outputs also feed a Decoder 38, whose outputs (dots between) go to Counter 39a . . . Counter 39n, each with a wide output arrow. This is consistent with the cited passage; the drawing labels the last latch input Sector 15 (the passage names the latches 32(a . . . n) and gives 16 sectors per block in its example)."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",

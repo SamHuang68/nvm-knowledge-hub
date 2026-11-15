@@ -1,3 +1,25 @@
+Claim55 實際進度 — 2026-11-15T12:06:20.788Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批為 A2 組第二批，在既有公報 US5289411A、US6141251A（SST，index-batch07）、US5373467A、US5475634A（SST，index-batch08）與 US5479609A、US5982665A（SST，index-batch11）各加上一筆有界的 Claim 1 review，Claim review 數由 240 增為 246；沒有新增公報或 metadata 紀錄。其餘 137 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim54 提交（08946d7）後的 R 為基準產生，隔離候選以 Claim54 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim54 的實際收據與交付紀錄）。依主控 2026-11-15 裁決 (a)，本批續取 A2 組，資格判斷沿用 Claim42 已隔離審查的 A 組條件，未放寬其他檢查。清單本批 8 案中兩案擱置並列入缺口表，未補值、未放寬：US5386158A 只印第 1、2 圖（FIG. 1、2a、2b），US6282145B1 有 135 項請求項，claims 審查封包估計超過 40,000 bytes 上限（未建封包）。第一觀察者為既有 OpenAI 讀值（第 5–6 輪；其灰階圖與 root 讀的 RGB 渲染每個像素灰階值相同）；AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、圖 1–3 與圖式簡單說明頁各一次（六案共 27 次，皆為 attempt-1 完成，逐一執行；擱置兩案未執行）。文字審查依主控指示用 Claude API（Anthropic，與作者同供應商、隔離上下文），以 send-text-parallel.py 平行送出，r1 13 份、r2 13 份、r3 4 份、r4 5 份，共 35 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型。送審封包的文字副本由 PDF 的 OCR 文字層依各頁行號位置分欄；root 讀原頁是唯一依據。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim55-root-check/provenance-statements-v4-20261115.json）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 240 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim55-20261115T120615Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：六案的 Claim 1 都由 root 讀原頁（150 dpi 渲染圖）並與觀察者逐字比對，AGY 的轉寫六案都逐字元一致；OpenAI 讀值五案逐字一致，US5475634A 只差每個要件行開頭的一個空白（其輸出本身的空白，非印刷差異）。US5475634A 的 Claim 1 跨 PDF 第 10–11 頁，依頁分段記錄。圖 1–3 與圖式簡單說明共 21 頁，每頁有一次 AGY 讀圖與 OpenAI 既有讀圖，root 與兩者比對；差異 root 都回原頁重看後維持自己的讀法（例如 US5475634A 第 1a 圖匯流排寬度 8 印九次，AGY 說七次；US5289411A 第 1a 圖的 FIG. 1 與 FIG. 1b 是圖例文字，API 列為圖號）。root 紀錄中 US5373467A 第 3 圖輸入標號誤打為 CEX（原頁印 CE 加下沉小寫 x，兩觀察者皆讀為 CEx），以勘誤更正；root 對 US5289411A 第 1a 圖 AGY 讀值的重看說明有誤（AGY 原寫有空格），另以更正紀錄更正；原紀錄皆不改寫。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
+
+文字審查：r1 十二項 Required（六案皆有）與三十三項 Optional 在 r2 處置；r2 三項 Required（US5289411A、US5373467A）在 r3 修正；r3 Required 0。隔離審查第 1 輪發現 US5475634A 第 3 圖註記把高電壓源輸出 38 的連接歸給線 39（同段原文 US5289411A 已在 r3 改為耦合器 65），以及 US5373467A 第 2 圖中文註記未照圖式簡單說明用語，兩案因此出 r4（只改圖式註記），r4 Required 0。定稿：US5289411A 為 r3，US5373467A、US5475634A 為 r4，US5479609A、US5982665A、US6141251A 為 r2，最後一輪各部分 Required 0。兩輪隔離審查的意見都已處置（記錄說明的不精確以更正紀錄更正，處置檔記於任務工作區）。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US6141251A 請求項 3 印「in an program operation」；US5373467A 請求項 4 的 cell 印為單數）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+已知限制：搬移作廢中間檔時，四份已作廢的案件稽核稿（US5289411A、US5475634A、US5479609A、US5982665A）因同名被覆寫而遺失，只影響已重建的作廢稿；SHA-256 與經過記於任務工作區 claim55-preparation/superseded-selection-2/LOSS-RECORD.json，搬移工具已改為遇同名或目的地已存在即拒絕。
+
+選案說明：依主控 2026-11-15 指示，自 132 案清單依序每批取 8 案；A2 組共 74 案，本批為第 9–16 案（2 案擱置）。B3／B4／B5 組不在本批處理，未放寬閘門。Claim53 批號保留給已補上跨供應商觀察者（Codex）的四個待決案。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim55-apply-receipt.json（SHA256 a81f0e16a8c60be5d6917325d597fea9090c96a2f0b50ebd567115754f14f354）；claim55-post-apply-check.json（SHA256 65c10db0b578d84a5bc2e66f61edc3699b46ba8c9e41131f9001b159fa9833b8）；claim-review-batch55/local-test-receipt.json（SHA256 6115e03a5891e1c96d073c218c67923421cbf0e7f3711bade8db7811b6d2eaf1）；claim-review-batch55/manifest.json（SHA256 39d59b5389b37d9343bb7321d7deda4998c0f4424437201dd18081eff309cc6f）；claim55-integration/candidate/apply-manifest.json（SHA256 c2716568c113f140fd69b2eb9241d288d13d73d9921189379c0730a7540ba29b）；claim55-root-verification.json。
+
+---
+
 Claim54 實際進度 — 2026-11-15T09:01:46.099Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批為 A2 組第一批，在既有公報 US5045488A、US5067108A、US5202850A、US5226006A、US5278087A、US5369609A（SST，index-batch08）與 US6711064B2（eMemory，index-batch07）各加上一筆有界的 Claim 1 review，Claim review 數由 233 增為 240；沒有新增公報或 metadata 紀錄。其餘 143 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
