@@ -1,3 +1,23 @@
+Claim51 實際進度 — 2026-11-15T02:23:46.598Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7274064B2、US7274078B2、US7280394B2（index-batch09 來源）、US7301802B2（index-batch10 來源）與 Everspin 公報 US12165684B2（index-batch20 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 224 增為 229；沒有新增公報或 metadata 紀錄。其餘 154 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim50 提交（e93557f）後的 R 為基準產生，隔離候選以 Claim50 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim50 的實際收據與交付紀錄）。AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、38 張圖頁與圖式簡單說明頁各一次（共 43 次，皆為 attempt-1 完成，逐一執行；agy.exe 沿用 Claim48 重新釘選的版本）。文字審查依主控指示用 Claude API（Anthropic，與作者同供應商、隔離上下文），共 26 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型；三案的 specfig 封包超過輸入上限，依主控 2026-11-14 規則拆為 specfig-a／-b，各份只附其欄位依據的來源，送前以機械檢查核對每份引用的頁與欄都已附上，兩份都須 Required 0。五案送審封包用到的頁都沒有 PDF 文字層（US12165684B2 全份 17 頁皆無），審查封包的文字副本依主控 2026-11-14 裁決用本機 Windows OCR 產生並逐欄標明「local OCR copy, not the PDF text layer」；root 讀原頁是唯一依據，OCR 文字不寫入 R 的內容；US12165684B2 的全份無文字層檢查在測試中執行並通過。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim51-root-check/provenance-statements-v4-20261115.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 224 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim51-20261115T022341Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：五案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。五案的 AGY 原圖轉寫都與 root 逐字元一致；第 5 輪 API（OpenAI）轉寫在四案逐字元一致，US7274064B2 只在空白處不同（原頁第 91 欄第 32 行單獨印「and」，API 保留該換行），root 看原頁確認並記錄註記。圖 1–3 與圖式簡單說明共 38 頁，每頁有一次 AGY 讀圖與第 6 輪既有 API 讀圖，root 與兩者比對；差異 root 都回原頁重看後維持自己的讀法：US12165684B2 第 3 圖每個方塊名稱與其編號印在同一個標示（如「SENSEAMPS 301」），兩個觀察者都把兩者合寫，AGY 另把兩個 305 標上位置；第 2 圖的座標軸刻度被 API 列為標號；三件 Bertin 公報第 3C 圖印「90”」，AGY 寫成兩個撇號；US7274078B2 PDF11 的「Figure 1」是 FIGS. 1A–1B 上方的頁標題（說明書以結構 100 為 FIG. 1(A)、110 為 FIG. 1(B)），兩個觀察者都把它列為一張圖，AGY 並把上排的標號歸給它。四件 Nantero 公報的第 6 輪影像為 1272x1639，與 root 讀取的 1280x1650 渲染尺寸不同，保留於紀錄但不列為影像觀察；US12165684B2 的四頁 API 影像與渲染同尺寸且逐像素亮度一致，列為影像觀察。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍；三件 Bertin 公報的圖 1 為先前技術圖。
+
+文字審查：r1 十三份中四項 Required（US12165684B2 中文把請求項「are selectively configured」寫成「可選擇性設定」三處；US7301802B2 英文請求項 36 漏「capable of being」），連同三項 Optional 在 r2 修正；r2 十三份全部 Required 0，Optional 依停止規則只修會讓紀錄失實的，沒有需要修改的。送出前四次隔離審查的意見都已處置。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US7280394B2 請求項 6 印「the electrically state」、請求項 8 印「the fabric」而請求項 1 未引入 fabric；US7301802B2 請求項 9、14、23 印「an adjacent cells」；三件 Bertin 公報說明書第 3C 圖段落印「to electrically release-plate dielectric surface 96」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-14 指示，從 10 案（既有第 5 輪 Claim 1 與第 6 輪圖及簡單說明讀值）中取 Claim50 未做的 5 案，不新增讀圖請求。這 10 案除擱置的 US7259410B2（列入待決清單）外都已完成。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim51-apply-receipt.json（SHA256 78d970d4a0a28eff49fd760b11d245c5e499785aed4f30c82c01f55e1469b5a2）；claim51-post-apply-check.json（SHA256 2ec5493699e010e6243d9a259a3f23bbecc8293c1baba7f3b5ab1c46092e5a0a）；claim-review-batch51/local-test-receipt.json（SHA256 b3c874c322c8cd8b0d41fa583521e502d7817e433d6051db7a67cb9a3d17cef5）；claim-review-batch51/manifest.json（SHA256 522a698ccee7d55d4fcc49a236c930878b3c870726353691527c51a584c505c9）；claim51-integration/candidate/apply-manifest.json（SHA256 dc012b212ab97438720f309b02ff4082ff022aca4010be03b9ef394fb13516cd）；claim51-root-verification.json。
+
+---
+
 Claim50 實際進度 — 2026-11-15T01:05:07.367Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7211854B2、US7264990B2（index-batch08 來源）與 US7268044B2、US7269052B2（index-batch09 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 220 增為 224；沒有新增公報或 metadata 紀錄。其餘 159 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
