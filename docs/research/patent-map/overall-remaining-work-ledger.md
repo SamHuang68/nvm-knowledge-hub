@@ -1,3 +1,23 @@
+Claim54 實際進度 — 2026-11-15T09:01:46.099Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批為 A2 組第一批，在既有公報 US5045488A、US5067108A、US5202850A、US5226006A、US5278087A、US5369609A（SST，index-batch08）與 US6711064B2（eMemory，index-batch07）各加上一筆有界的 Claim 1 review，Claim review 數由 233 增為 240；沒有新增公報或 metadata 紀錄。其餘 143 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim52 提交（e24a27d）後的 R 為基準產生，隔離候選以 Claim52 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim52 的實際收據與交付紀錄）。依主控 2026-11-15 裁決 (a)，本批取 A2 組（舊格式證據、payload 決定值 evidence-complete-metadata-eligible、無 eligible 旗標），資格判斷沿用 Claim42 已隔離審查的 A 組條件（只在無 eligible 旗標時把該決定值視同合格，明確 false 一律不過），未放寬其他檢查。清單第二案 US6222765B1 只印第 1、2 圖，而 R 的 ClaimReview 驗證要求第 1–3 圖對齊，依裁決停下並列入待決，未補值、未放寬。第一觀察者為既有 OpenAI 讀值（第 4–6 輪；其灰階圖與 root 讀的 RGB 渲染每個像素灰階值相同）；AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、圖 1–3 與圖式簡單說明頁各一次（七案共 38 次，皆為 attempt-1 完成，逐一執行；擱置案的 4 次保留不用）。文字審查依主控指示用 Claude API（Anthropic，與作者同供應商、隔離上下文），以 send-text-parallel.py 平行送出，r1 16 份、r2 17 份、r3 5 份、r4 17 份、r5 6 份、r6 2 份，共 63 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型。送審封包的文字副本由 PDF 的 OCR 文字層依各頁行號位置分欄；root 讀原頁是唯一依據。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim54-root-check/provenance-statements-v4-20261115.json）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 233 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim54-20261115T090140Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：七案的 Claim 1 都由 root 讀原頁（150 dpi 渲染圖）並與觀察者逐字比對，AGY 的轉寫七案都逐字元一致；OpenAI 讀值五案一致，兩案各有一處差異由 root 回原頁確認並維持自己的讀法（US5045488A 原文印「to form. recrystallized」為句點，API 讀成逗號；US6711064B2 的 P+ 上標加號 API 寫成上標字元）。US6711064B2 的 Claim 1 跨 PDF 第 13–14 頁，依頁分段記錄。圖 1–3 與圖式簡單說明共 31 頁，每頁有一次 AGY 讀圖與 OpenAI 既有讀圖，root 與兩者比對；差異 root 都回原頁重看後維持自己的讀法（例如 US5369609A 第 2 圖記憶胞標號 42mn1、42mn2，API 讀成 42am1、42am2；US6711064B2 第 1 圖簡單說明的「cross section」，AGY 漏「cross」）。root 紀錄中 US5202850A 第 3 圖簡單說明條目漏一個空格（原文「FIG. 3(a-i)」），以勘誤更正，原紀錄不改寫。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
+
+文字審查：r1 兩項 Required（US5045488A 說明書段落提及圖號、US5202850A 第 1 圖 28／29 標號差異）與十三項 Optional 在 r2 採用；r2 兩項 Required（US5067108A 更正證明頁的說法、US6711064B2 Claim 1 行號範圍）在 r3 修正；隔離審查第 1 輪發現草稿的 auditRef 仍指向 Claim52 稽核檔，七案因此出 r4（內容不變）；r4 三項 Required（US5045488A 請求項 6 改寫、US5226006A 對 FIG. 2b 的缺漏性陳述、US5369609A 第 2 圖的一致性範圍）在 r5 修正；r5 兩項 Required（US5369609A 第 3 圖線 39／38 方向與 CLOCK）在 r6 修正。定稿：US5067108A、US5202850A、US5278087A、US6711064B2 為 r4，US5045488A、US5226006A 為 r5，US5369609A 為 r6，最後一輪各部分 Required 0。兩輪隔離審查的意見都已處置（說明文字與既有紀錄的不精確以勘誤紀錄更正，處置檔記於任務工作區）。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US5278087A 請求項 2 未印所依附之請求項號；US5226006A 圖式簡單說明列 FIG. 2a、2b，圖面印一個 FIG. 2）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+選案說明：依主控 2026-11-15 指示，自 132 案清單依序每批取 8 案；A2 組共 74 案，本批為前 8 案（1 案擱置）。B3／B4／B5 組不在本批處理，未放寬閘門。Claim53 批號保留給補上跨供應商觀察者後的待決案。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim54-apply-receipt.json（SHA256 9bca090e56ce8c3df8a5c2582d3cb51bcce10d52552a9167bcb4efcf9040d49a）；claim54-post-apply-check.json（SHA256 978129c88a369c744561ee558f16f213912a73db0b61a4e8e58f4f695c744f5e）；claim-review-batch54/local-test-receipt.json（SHA256 bb0272d1d40c188f907b367ef0f1849affd38e9645f90d430aedee867e4d7fe7）；claim-review-batch54/manifest.json（SHA256 9ace5b4ca58077924bc1a59e29e7a747f4c125287b11e0ad41df46febbd1a941）；claim54-integration/candidate/apply-manifest.json（SHA256 6661a7b18001043565aa2aa6631089aa67302499f38f8745299f647322fb0519）；claim54-root-verification.json。
+
+---
+
 Claim52 實際進度 — 2026-11-15T06:48:03.291Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有公報 US10181342B2（eMemory）、US11222696B1（Crossbar）、US11908513B2（SST）與 US10636480B2（Adesto）各加上一筆有界的 Claim 1 review（皆為 index-batch35 來源），Claim review 數由 229 增為 233；沒有新增公報或 metadata 紀錄。其餘 150 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
