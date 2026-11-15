@@ -43814,7 +43814,98 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/2c/62/a7/552c4f7fd399cb/US10181342.pdf",
         "note": "Front bibliography was visually read in full. Printed assignees: eMemory Technology Inc.. Printed applicants: eMemory Technology Inc.. All inventor full names and printed order are retained; inventor source pages: [1]. The reviewed front contains the complete printed inventor list; no inventor continuation identified.  PDF1 prints application 15/802,474 filed 2017-11-03, grant 2019-01-15, and prior publication US2018/0315462 A1 dated 2018-11-01. Front item (60) and PDF13 column1 identify provisional 62/490,612 filed 2017-04-27; that printed benefit date is recorded as priorityDate without a legal-entitlement finding. No other related application is printed. PDF1 abstract describes comparing a memory's program level with a valid level and a target level and setting the program voltage in a first and/or second loop. PDF13 column1 (Field of the Invention) states the method improves the program speed and erase speed of a non-volatile memory, and the prior-art passage discusses oxide-trap degradation with cycling in non-volatile memory; column2 (Detailed Description) states the memory can be a non-volatile memory including a floating transistor. This supports NVM program/erase-algorithm metadata, not verified speed gains or Claim1 scope. PDF2 is drawing sheet1 (FIG. 1) and was viewed full size only because it is in the bound rendered list; the bibliography is entirely on PDF1. All 20 pages were visually screened on contact sheets for page structure and appended certificates; named bibliography/NVM pages and the final page were individually viewed full size. The 0 zero-text page(s) were individually viewed and classified by actual content in pageTypeInventory; empty extraction does not mean blank content. No appended certificate was identified in this supplied PDF. Full-page views do not imply full-document semantic or Claim review. No OCR was performed. Original-publication bibliography and NVM applicability only. Printed applicant/assignee roles are historical. Current ownership, legal status, expiration, legal priority entitlement, complete global family, licensing, commercial product mapping, Claim1, figure-to-claim interpretation and independently measured performance remain unverified. No later or separate certificate search was performed."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US10181342B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 20,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/2c/62/a7/552c4f7fd399cb/US10181342.pdf",
+          "pdfSHA256": "e4818adbd36eb10fb606cfb31b6ee65af3957d4ff94b8550065376b8527445d9",
+          "date": "2019-01-15",
+          "dateKind": "published",
+          "page": 19,
+          "printedColumn": 13
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch52-audit.json#US10181342B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US10181342B2 請求項 1 界定一種提升記憶體程式化速度之方法，包含：取得記憶體之程式化位準；將記憶體之程式化位準與有效位準及目標位準比較，以產生比較結果；以及依比較結果進入第一迴圈及／或第二迴圈，以設定記憶體之程式化電壓；其中進入第一迴圈以設定程式化電壓包含：依記憶體之程式化位準與有效位準之比較，與一因數相關聯地（原文印作「in associate with」）更新程式化電壓；且其中進入第二迴圈以設定程式化電壓包含：依記憶體之程式化位準與目標位準之比較，與該因數相關聯地更新程式化電壓。",
+            "limitations": [
+              "前言：一種提升記憶體程式化速度之方法。",
+              "取得記憶體之程式化位準。",
+              "將記憶體之程式化位準與有效位準及目標位準比較，以產生比較結果。",
+              "依比較結果進入第一迴圈及／或第二迴圈，以設定記憶體之程式化電壓。",
+              "其中進入第一迴圈以設定程式化電壓包含：依記憶體之程式化位準與有效位準之比較，與一因數相關聯地（原文印作「in associate with」）更新程式化電壓。",
+              "其中進入第二迴圈以設定程式化電壓包含：依記憶體之程式化位準與目標位準之比較，與該因數相關聯地更新程式化電壓。"
+            ],
+            "dependentClaimBoundary": "全部 24 項請求項印於 PDF 第 19–20 頁（印刷第 13–15 欄）；請求項 1 自 PDF 第 19 頁第 13 欄第 5 行至第 23 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1 與 13；請求項 2–12 依附請求項 1，請求項 14–24 依附請求項 13。附屬項界定：記憶胞之程式化位準由記憶胞之臨界電壓決定且目標位準大於有效位準，或由記憶胞電流決定且目標位準小於有效位準；程式化位準小於有效位準時進入第一迴圈，（原文印作）「threshold level」介於有效位準與目標位準之間時進入第二迴圈；以常數電壓乘以因數產生程式化電壓，並於程式化位準小於有效位準或目標位準時遞增因數，程式化電壓為單一脈衝程式化訊號之電壓或程式化脈衝之包絡；第一或第二迴圈之處理時間達最大時間時產生程式化失敗訊息；程式化位準小於（原文印作）「the valid voltage」時，先進入第一迴圈使程式化位準達有效位準，再進入第二迴圈使其達目標位準；因數於第一迴圈之第一初始值與於第二迴圈之第二初始值為不同或相同之兩個正值。獨立請求項 13 以抹除位準與抹除電壓界定對應之提升記憶體抹除速度方法（其第二迴圈印作更新「the erase level」），請求項 14–24 界定對應之抹除附屬項（抹除位準由記憶胞電流或臨界電壓決定、抹除失敗訊息、單一脈衝抹除訊號或抹除脈衝之包絡等）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 13 頁印刷第 2 欄）將第 1 圖列為依一實施例之提升記憶體程式化速度方法之流程圖，第 2 圖為第 1 圖步驟 S105 之流程圖，第 3 圖為第 1 圖步驟 S106 之流程圖。說明書 PDF 第 13 頁第 2 欄第 47 行至 PDF 第 14 頁第 4 欄第 45 行：第 1 圖之方法含步驟 S101 至 S108（記憶體可為含浮動電晶體之非揮發性記憶體），以「臨界電壓」、「目標電壓」與「有效電壓」代表一般之程式化位準、目標位準與有效位準；S102 比較臨界電壓 VTH 與目標電壓 VTARGET（VTH≥VTARGET 時至 S103 產生程式化通過訊息），S104 比較 VTH 與有效電壓 VVALID，S105 為依因數 M（第一初始值 Z1）設定初始程式化電壓 VPGM、並依 VTH 與 VVALID 之比較更新該電壓之第一迴圈，S106 為依 VTH 與 VTARGET 之比較更新 VPGM 之第二迴圈，達第一或第二最大時間 PGMMAX1、PGMMAX2 時至 S107 產生程式化失敗訊息，S108 將因數 M 設為第二初始值 Z2 後至 S106；VTARGET 大於 VVALID（例如 1.6 伏特與 0.8 伏特）。PDF 第 14 頁第 4 欄第 46 行至 PDF 第 15 頁第 5 欄第 22 行：第 2 圖之第一迴圈含步驟 S1051 至 S1055（將 M 設為 Z1，例如 12；判斷處理時間是否達 PGMMAX1；以常數電壓 VSTEP 乘以 M 產生 VPGM；比較 VTH 與 VVALID；遞增 M 並回到 S1052），VSTEP 可為 1.2 伏特。PDF 第 15 頁第 5 欄第 23 行至第 6 欄第 4 行：第 3 圖之第二迴圈含步驟 S1061 至 S1064（判斷處理時間是否達 PGMMAX2；比較 VTH 與 VTARGET；以 VSTEP 乘以 M 產生 VPGM；遞增 M 並回到 S1061），M 可沿用 S105 之值或為 S108 所定之 Z2，S1062 與 S1063 可互換。本審查僅涵蓋說明書之上述段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–24 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US10181342B2 claims a method for improving a program speed of a memory comprising: acquiring a program level of the memory; comparing the program level of the memory with a valid level and a target level for generating a comparison result; and entering a first loop and/or a second loop for setting a program voltage of the memory according to the comparison result; wherein entering the first loop for setting the program voltage comprises updating the program voltage in associate with (printed so) a factor according to comparing the program level of the memory with the valid level; and wherein entering the second loop for setting the program voltage comprises updating the program voltage in associate with the factor according to comparing the program level of the memory with the target level.",
+            "limitations": [
+              "Preamble: a method for improving a program speed of a memory.",
+              "Acquiring a program level of the memory.",
+              "Comparing the program level of the memory with a valid level and a target level for generating a comparison result.",
+              "Entering a first loop and/or a second loop for setting a program voltage of the memory according to the comparison result.",
+              "Wherein entering the first loop for setting the program voltage comprises updating the program voltage in associate with (printed so) a factor according to comparing the program level of the memory with the valid level.",
+              "Wherein entering the second loop for setting the program voltage comprises updating the program voltage in associate with the factor according to comparing the program level of the memory with the target level."
+            ],
+            "dependentClaimBoundary": "All 24 claims are printed on PDF pages 19-20 (printed columns 13-15); Claim 1 is PDF page 19, column 13, lines 5-23. Root read their numbering and dependency from the original page images: the independent claims are 1 and 13; Claims 2-12 depend on Claim 1 and Claims 14-24 on Claim 13. The dependent claims recite: the program level of the memory cell determined by a threshold voltage of the cell, with the target level greater than the valid level, or by a cell current, with the target level smaller than the valid level; entering the first loop when the program level is smaller than the valid level, and the second loop when the \"threshold level\" (printed so) is between the valid level and the target level; multiplying a constant voltage by the factor to generate the program voltage and incrementing the factor when the program level is smaller than the valid level or the target level, the program voltage being a voltage of a single pulse program signal or an envelope of program pulses; generating a program failure message when a processing time of the first or the second loop reaches a maximum time; when the program level is smaller than \"the valid voltage\" (printed so), entering the first loop to raise the program level to the valid level and then the second loop to raise it to the target level; first and second initial values of the factor in the first and second loops that are different, or identical, two positive values. Independent Claim 13 recites the corresponding method for improving an erase speed with an erase level and an erase voltage (its second loop is printed as updating \"the erase level\"), and Claims 14-24 recite the corresponding erase dependents (the erase level determined by a cell current or a threshold voltage, an erase failure message, a single pulse erase signal or an envelope of erase pulses, and so on). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 13, printed column 2) lists FIG. 1 as a flow chart of a method for improving a program speed of a memory according to an embodiment, FIG. 2 as a flow chart of step S105 in FIG. 1 and FIG. 3 as a flow chart of step S106 in FIG. 1. The description at PDF page 13, column 2, line 47 to PDF page 14, column 4, line 45 gives the method of FIG. 1 as steps S101 to S108 (the memory can be a non-volatile memory including a floating transistor), using \"a threshold voltage\", \"a target voltage\" and \"a valid voltage\" for the general program level, target level and valid level: S102 compares the threshold voltage VTH with the target voltage VTARGET (VTH≥VTARGET: S103, a program pass message), S104 compares VTH with the valid voltage VVALID, S105 is the first loop that sets an initial program voltage VPGM according to a factor M (first initial value Z1) and updates it by comparing VTH with VVALID, S106 is the second loop that updates VPGM by comparing VTH with VTARGET, reaching the first or second maximum time PGMMAX1 or PGMMAX2 leads to S107 (a program failure message), and S108 sets the factor M to a second initial value Z2 before S106; VTARGET is greater than VVALID (for example 1.6 volts and 0.8 volts). PDF page 14, column 4, line 46 to PDF page 15, column 5, line 22: the first loop of FIG. 2 has steps S1051 to S1055 (set M to Z1, for example 12; determine whether the processing time has reached PGMMAX1; multiply a constant voltage VSTEP by M for VPGM; compare VTH with VVALID; increment M and return to S1052), and VSTEP can be 1.2 volts. PDF page 15, column 5, line 23 to column 6, line 4: the second loop of FIG. 3 has steps S1061 to S1064 (determine whether the processing time has reached PGMMAX2; compare VTH with VTARGET; multiply VSTEP by M for VPGM; increment M and return to S1061), M may be inherited from S105 or be the Z2 set in S108, and S1062 and S1063 can be exchanged. This review covers only these passages of the description.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-24, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 13,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/11 張，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 13 頁第 2 欄）列為依一實施例之提升記憶體程式化速度方法之流程圖。PDF 第 13 頁第 2 欄第 47 行至 PDF 第 14 頁第 4 欄第 45 行說明步驟 S101 至 S108。root 見流程圖：方框 S101「Start program process」至判斷 S102「Compare VTH with VTARGET」，VTH≧VTARGET 至方框 S103「Program process is passed」，VTH<VTARGET 至判斷 S104「Compare VTH with VVALID」；S104 之 VTH≧VVALID 至方框 S108「Set the factor M to a second initial value Z2」，再接至判斷 S106，VTH<VVALID 至判斷 S105（第一迴圈文字）；S105 之 VTH≧VVALID 出口至判斷 S106（第二迴圈文字），標「VTH<VVALID and reaching a first maximum time PGMMAX1」之出口至方框 S107「Program process is failed」；S106 之右側出口至 S107，下方標 VTH≧VTARGET 之出口沿底邊回到 S103，「VTH<VTARGET and reaching a second maximum time PGMMAX2」印於兩出口之間。下標以一般字元表示。與上述說明一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 11; caption printed \"FIG. 1\") is listed in the brief description (PDF page 13, column 2) as a flow chart of a method for improving a program speed of a memory according to an embodiment. PDF page 13, column 2, line 47 to PDF page 14, column 4, line 45 describe steps S101 to S108. Root found a flow chart: box S101 \"Start program process\" leads to decision S102 \"Compare VTH with VTARGET\", whose VTH≧VTARGET exit goes to box S103 \"Program process is passed\" and VTH<VTARGET exit to decision S104 \"Compare VTH with VVALID\"; the VTH≧VVALID exit of S104 goes to box S108 \"Set the factor M to a second initial value Z2\" and on to decision S106, and its VTH<VVALID exit to decision S105 (the first-loop text); the VTH≧VVALID exit of S105 goes to decision S106 (the second-loop text) and its exit marked \"VTH<VVALID and reaching a first maximum time PGMMAX1\" to box S107 \"Program process is failed\"; the right exit of S106 goes to S107 and its lower exit, marked VTH≧VTARGET, runs along the bottom back up to S103, with \"VTH<VTARGET and reaching a second maximum time PGMMAX2\" printed between the two exits. Subscripts are typed on the line. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 14,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/11 張，圖說印為「FIG. 2」）於圖式簡單說明列為第 1 圖步驟 S105 之流程圖。PDF 第 14 頁第 4 欄第 46 行至 PDF 第 15 頁第 5 欄第 22 行說明第一迴圈之步驟 S1051 至 S1055。root 見虛線框 S105 內之流程：「From S104」進入方框 S1051「Set a factor M to a first initial value Z1」，判斷 S1052「Determine if the processing time has reached a first maximum time PGMMAX1 ?」（Yes 出框至「Go to S107」；No 向下），方框 S1053「Set the program voltage VPGM as VPGM=VSTEP ×M」，判斷 S1054「Compare VTH with VVALID」（VTH≧VVALID 出框至「Go to S106」；VTH<VVALID 向下），方框 S1055「M=M+1」之線沿左側回到 S1052。與上述說明一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 11; caption printed \"FIG. 2\") is listed in the brief description as a flow chart of step S105 in FIG. 1. PDF page 14, column 4, line 46 to PDF page 15, column 5, line 22 describe the first loop as steps S1051 to S1055. Root found a flow chart inside a dashed box S105: \"From S104\" enters box S1051 \"Set a factor M to a first initial value Z1\", then decision S1052 \"Determine if the processing time has reached a first maximum time PGMMAX1 ?\" (Yes: out of the box to \"Go to S107\"; No: down), box S1053 \"Set the program voltage VPGM as VPGM=VSTEP ×M\", decision S1054 \"Compare VTH with VVALID\" (VTH≧VVALID: out of the box to \"Go to S106\"; VTH<VVALID: down) and box S1055 \"M=M+1\", whose line runs up the left side back to S1052. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 15,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/11 張，圖說印為「FIG. 3」）於圖式簡單說明列為第 1 圖步驟 S106 之流程圖。PDF 第 15 頁第 5 欄第 23 行至第 6 欄第 4 行說明第二迴圈之步驟 S1061 至 S1064。root 見虛線框 S106 內之流程：「From S105 or S108」進入判斷 S1061「Determine if the processing time has reached a second maximum time PGMMAX2 ?」（Yes 出框至「Go to S107」；No 向下），判斷 S1062「Compare VTH with VTARGET」（VTH≧VTARGET 出框至「Go to S103」；VTH<VTARGET 向下），方框 S1063「Set the program voltage VPGM as VPGM=VSTEP ×M」與方框 S1064「M=M+1」，其線沿左側回到 S1061。與上述說明一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 11; caption printed \"FIG. 3\") is listed in the brief description as a flow chart of step S106 in FIG. 1. PDF page 15, column 5, line 23 to column 6, line 4 describe the second loop as steps S1061 to S1064. Root found a flow chart inside a dashed box S106: \"From S105 or S108\" enters decision S1061 \"Determine if the processing time has reached a second maximum time PGMMAX2 ?\" (Yes: out of the box to \"Go to S107\"; No: down), decision S1062 \"Compare VTH with VTARGET\" (VTH≧VTARGET: out of the box to \"Go to S103\"; VTH<VTARGET: down), box S1063 \"Set the program voltage VPGM as VPGM=VSTEP ×M\" and box S1064 \"M=M+1\", whose line runs up the left side back to S1061. These are consistent with the description."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -43869,7 +43960,94 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/9a/86/7a/3d70d7ced4bf2b/US11908513.pdf",
         "note": "Front bibliography was visually read in full. Printed assignees: SILICON STORAGE TECHNOLOGY, INC.. Printed applicants: Silicon Storage Technology, Inc.. All inventor full names and printed order are retained; inventor source pages: [1]. The reviewed front contains the complete printed inventor list; no inventor continuation identified.  PDF1 prints application 18/103,383 filed 2023-01-30, grant 2024-02-20, and prior publication US2023/0178147 A1 dated 2023-06-08. Front item (62) identifies a division of 16/987,101 filed 2020-08-06 (now patent 11,600,321); PDF2 item (60) lists provisional 62/985,826 filed 2020-03-05. PDF36 column1 (PRIORITY CLAIM) states this is a divisional of 16/987,101, which claims priority to provisional 62/985,826. The earliest printed provisional date is recorded without a legal-entitlement finding. Patent 11,600,321 is printed only in the cover bibliography, not the cited body paragraph; body-only printedPatentNumber is null. U.S. Appl. 62/981,757 (filed 2020-02-26, Lemke et al.) appears only as an Other Publications citation on PDF2 and an incorporation by reference at PDF45 columns19-20; it is not a printed priority claim and is not used for priorityDate. EP 20780397.4, PCT US2020/049294 and JP 2022-552598 appear only in cited office/search documents described as corresponding or related; no family relationship is verified. PDF1 abstract recites a first and a second array of non-volatile memory cells whose columns store W+ and W− values, each with a dummy column, combined as W=(W+)−(W−). PDF36 column1 describes analog neural networks that use non-volatile memory arrays as synapses, and column2 introduces 'Non-Volatile Memory Cells' for VMM arrays, including split gate non-volatile memory cells described as a type of flash memory cell. PDF38 column6 extends the methods to other non-volatile memory technologies (SONOS, MONOS, ReRAM, PCM, MRAM, FeRAM, OTP, CeRAM). PDF49 claims 8-9, read only at bibliographic level, name split gate and stacked gate flash memory cells. This supports analog in-memory-compute NVM metadata; Claim1 scope and performance are not verified. All 49 native text pages are empty. Every original page image (binding-rendered PNG, byte-identical to the source PNG) was individually displayed as a whole page for classification; bibliography, ancestry, NVM context and tail were manually read; selective transcription is in the manual-metadata file. This is not OCR, a full semantic review, or a transcription of all specification/claims. All 49 pages were visually screened on contact sheets for page structure and appended certificates; named bibliography/NVM pages and the final page were individually viewed full size. The 49 zero-text page(s) were individually viewed and classified by actual content in pageTypeInventory; empty extraction does not mean blank content. No appended certificate was identified in this supplied PDF. Full-page views do not imply full-document semantic or Claim review. No OCR was performed. Original-publication bibliography and NVM applicability only. Printed applicant/assignee roles are historical. Current ownership, legal status, expiration, legal priority entitlement, complete global family, licensing, commercial product mapping, Claim1, figure-to-claim interpretation and independently measured performance remain unverified. No later or separate certificate search was performed."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US11908513B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 49,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/9a/86/7a/3d70d7ced4bf2b/US11908513.pdf",
+          "pdfSHA256": "0a2053883926e7cb1e2133030b7a7d9054080c8c148d27b93434bd75c0a0c42c",
+          "date": "2024-02-20",
+          "dateKind": "published",
+          "page": 49,
+          "printedColumn": 27
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch52-audit.json#US11908513B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US11908513B2 請求項 1 界定一種系統，包含：非揮發性記憶胞之第一陣列，其中記憶胞排列成列與行，一或多行中之非揮發性記憶胞儲存 W+ 值，且第一陣列中之一行為虛設行；以及非揮發性記憶胞之第二陣列，其中記憶胞排列成列與行，一或多行中之非揮發性記憶胞儲存 W− 值，且第二陣列中之一行為虛設行；其中來自第一陣列與第二陣列之記憶胞對依公式 W=(W+)−(W−) 儲存差動權重 W。",
+            "limitations": [
+              "前言：一種系統。",
+              "非揮發性記憶胞之第一陣列，其中記憶胞排列成列與行，一或多行中之非揮發性記憶胞儲存 W+ 值，且第一陣列中之一行為虛設行。",
+              "非揮發性記憶胞之第二陣列，其中記憶胞排列成列與行，一或多行中之非揮發性記憶胞儲存 W− 值，且第二陣列中之一行為虛設行。",
+              "其中來自第一陣列與第二陣列之記憶胞對依公式 W=(W+)−(W−) 儲存差動權重 W。"
+            ],
+            "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 49 頁（印刷第 27–28 欄）；請求項 1 自 PDF 第 49 頁第 27 欄第 22 行至第 35 行。root 從原頁影像讀取其編號與依附關係：獨立請求項僅請求項 1；請求項 2、3、8–10 依附請求項 1，請求項 4 依附請求項 3，請求項 5–7 依附請求項 4，請求項 11–14 依附請求項 10，請求項 15 與 16 依附請求項 14。附屬項界定：源極線下拉位元線；冗餘行，用以自 W+ 或 W− 行重新映射權重，以避免浮動閘極間耦合、使各行之功率分布更平均，或自雜訊或缺陷記憶胞重新映射權重；兩陣列之非揮發性記憶胞為分離閘極快閃記憶胞或堆疊閘極快閃記憶胞；加總一或多條位元線輸出之加總器，可依可變電阻或可變電容調整，或包含開關電容電路與運算放大器；將加總器輸出轉換為數位訊號之類比數位轉換器，其包含逐次逼近暫存器或為管線式類比數位轉換器。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 43 頁印刷第 15 欄）將第 1 圖列為先前技術人工神經網路，第 2 圖為先前技術分離閘極快閃記憶胞，第 3 圖為另一先前技術分離閘極快閃記憶胞（該條目印至「cell」，無句點）。說明書 PDF 第 36 頁第 1 欄第 33–44 行：第 1 圖之人工神經網路 100 中，圓圈代表輸入或神經元層，連接（突觸）以箭號表示並具可依經驗調整之數值權重；通常含多個輸入之層、一或多個中間神經元層，以及提供網路輸出之輸出神經元層。PDF 第 36 頁第 2 欄第 24 行至 PDF 第 37 頁第 3 欄第 21 行：第 2 圖之記憶胞 210（美國專利第 5,029,130 號所揭之分離閘極非揮發性記憶胞）於半導體基板 12 中形成源極區 14 與汲極區 16，其間為通道區 18；浮動閘極 20 位於通道區 18 第一部分之上並與之絕緣，且位於源極區 14 一部分之上；字元線端子 22 之第一部分位於通道區 18 第二部分之上，第二部分向上延伸越過浮動閘極 20；位元線端子 24 耦接至汲極區 16；段落並說明抹除（自 20 經 Fowler-Nordheim 穿隧至 22）、程式化（熱電子注入 20）與讀取（抹除為「1」狀態、程式化為「0」狀態）；表 1（標題「Operation of Flash Memory Cell 210 of FIG. 2」）列出讀取 1、讀取 2、抹除與程式化之 WL、BL、SL 電壓，其引介文字印作「memory cell 110」。PDF 第 37 頁第 3 欄第 22–27 行：第 3 圖之記憶胞 310 與第 2 圖之記憶胞 210 類似，另加控制閘極（CG）端子 28，程式化時偏壓於高電壓（例如 10V），抹除時為低或負電壓（例如 0 v/−8V），讀取時為低或中範圍電壓（例如 0 v/2.5V），其他端子之偏壓與第 2 圖類似。本審查僅涵蓋說明書之上述段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–16 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US11908513B2 claims a system comprising: a first array of non-volatile memory cells, wherein the cells are arranged in rows and columns and the non-volatile memory cells in one or more of the columns stores W+ values, and wherein one of the columns in the first array is a dummy column; and a second array of non-volatile memory cells, wherein the cells are arranged in rows and columns and the non-volatile memory cells in one or more of the columns stores W− values, and wherein one of the columns in the second array is a dummy column; wherein pairs of cells from the first array and the second array store a differential weight, W, according to the formula W=(W+)−(W−).",
+            "limitations": [
+              "Preamble: a system.",
+              "A first array of non-volatile memory cells, wherein the cells are arranged in rows and columns and the non-volatile memory cells in one or more of the columns stores W+ values, and wherein one of the columns in the first array is a dummy column.",
+              "A second array of non-volatile memory cells, wherein the cells are arranged in rows and columns and the non-volatile memory cells in one or more of the columns stores W− values, and wherein one of the columns in the second array is a dummy column.",
+              "Wherein pairs of cells from the first array and the second array store a differential weight, W, according to the formula W=(W+)−(W−)."
+            ],
+            "dependentClaimBoundary": "All 16 claims are printed on PDF page 49 (printed columns 27-28); Claim 1 is PDF page 49, column 27, lines 22-35. Root read their numbering and dependency from the original page images: Claim 1 is the only independent claim; Claims 2, 3 and 8-10 depend on Claim 1, Claim 4 on Claim 3, Claims 5-7 on Claim 4, Claims 11-14 on Claim 10, and Claims 15 and 16 on Claim 14. The dependent claims recite: source line pulldown bit lines; redundant columns used to remap weights from a W+ or W− column, to avoid floating gate to floating gate coupling, to distribute power more evenly among the columns, or to remap weight from noisy or defective cells; the non-volatile memory cells of both arrays being split gate or stacked gate flash memory cells; a summer for summing outputs from one or more bit lines, adjustable based on a variable resistor or a variable capacitor, or comprising a switched capacitor circuit and an operational amplifier; an analog-to-digital converter converting an output of the summer into a digital signal, comprising a successive approximation register or being a pipelined analog-to-digital converter. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 43, printed column 15) lists FIG. 1 as a prior art artificial neural network, FIG. 2 as a prior art split gate flash memory cell and FIG. 3 as another prior art split gate flash memory cell (that entry ends \"cell\" without a period). The description at PDF page 36, column 1, lines 33-44 describes the artificial neural network 100 of FIG. 1: the circles represent the inputs or layers of neurons, and the connections (synapses) are represented by arrows and have numeric weights that can be tuned based on experience; typically there are a layer of multiple inputs, one or more intermediate layers of neurons and an output layer of neurons that provide the output of the network. PDF page 36, column 2, line 24 to PDF page 37, column 3, line 21: memory cell 210 of FIG. 2 (a split gate non-volatile memory cell of the array disclosed in U.S. Pat. No. 5,029,130) has source region 14 and drain region 16 formed in semiconductor substrate 12 with channel region 18 between them; floating gate 20 is over and insulated from a first portion of channel region 18 and over a portion of source region 14; word line terminal 22 has a first portion over a second portion of channel region 18 and a second portion extending up and over floating gate 20; bitline terminal 24 is coupled to drain region 16; the passage also describes erase (Fowler-Nordheim tunneling from 20 to 22), program (heated electrons injected onto 20) and read (the erased or \"1\" state and the programmed or \"0\" state), and Table No. 1, titled \"Operation of Flash Memory Cell 210 of FIG. 2\", gives the WL, BL and SL voltages for Read 1, Read 2, Erase and Program, introduced as ranges for \"memory cell 110\" (printed so). PDF page 37, column 3, lines 22-27: memory cell 310 of FIG. 3 is similar to memory cell 210 of FIG. 2 with the addition of control gate (CG) terminal 28, biased at a high voltage in programming (e.g., 10V), low or negative in erase (e.g., 0 v/−8V) and low or mid range in read (e.g., 0 v/2.5V), the other terminals biased similarly to FIG. 2. This review covers only these passages of the description.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-16, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 36,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/33 張，圖說印為「FIGURE 1 (PRIOR ART)」，橫印）於圖式簡單說明（PDF 第 43 頁第 15 欄）列為先前技術人工神經網路。PDF 第 36 頁第 1 欄第 33–44 行說明人工神經網路 100，圓圈代表輸入或神經元層，突觸以箭號表示並具權重。root 見標號 100（加底線）之網路圖：三個輸入圓圈 x1、x2、x10（x2 與 x10 間有省略號）各以箭號線連至四個標 Σ 之圓圈（v1-、v1+、省略號、v3-、v3+），兩個 v1 圓圈接至標 ∫ 之輸出圓圈 y1，兩個 v3 圓圈接至 y3；括號標示 Input、Weights、Intermediate Neuron Layer 與 Output Neurons 各欄；x1 至 v1- 之線旁印 w1,1-，x10 至 v3+ 之線旁印 w10,3+。下標與上標以一般字元表示。與上述說明一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 33; caption printed \"FIGURE 1 (PRIOR ART)\", printed a quarter turn) is listed in the brief description (PDF page 43, column 15) as a prior art artificial neural network. PDF page 36, column 1, lines 33-44 describe artificial neural network 100, where the circles represent the inputs or layers of neurons and the synapses are represented by arrows with weights. Root found a network diagram labelled 100 (underlined): three input circles x1, x2 and x10 (an ellipsis between x2 and x10), each joined by arrowed lines to four circles marked Σ (v1-, v1+, an ellipsis, v3-, v3+); the two v1 circles feed an output circle marked ∫ with output y1 and the two v3 circles one with output y3; braces name the columns Input, Weights, Intermediate Neuron Layer and Output Neurons; w1,1- is printed beside the line from x1 to v1- and w10,3+ beside the line from x10 to v3+. Subscripts and superscripts are typed on the line. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 36,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 2/33 張，與第 3 圖同頁，圖說印為「FIGURE 2 (PRIOR ART)」，橫印）於圖式簡單說明列為先前技術分離閘極快閃記憶胞。PDF 第 36 頁第 2 欄第 24 行至 PDF 第 37 頁第 3 欄第 21 行說明記憶胞 210 之源極區 14、汲極區 16、通道區 18、浮動閘極 20、字元線端子 22 與位元線端子 24。root 見標題「Memory Cell 210」之剖面圖（標號加底線）：剖面線基板 12 表面有兩個梯形區 14（標 SL）與 16，其間之基板段標 18；矩形 20（標 FG）位於 14 旁之表面上方並延伸越過其邊緣；多邊形 22（標 WL）位於 FG 另一側，朝 FG 一角呈階梯狀；方塊 24（標 BL）立於區 16 之上。root 之圖面紀錄未載明 22 是否越過 FG；其餘標示部分與上述說明一致。",
+              "en": "FIG. 2 (PDF page 4, sheet 2 of 33, shared with FIG. 3; caption printed \"FIGURE 2 (PRIOR ART)\", printed a quarter turn) is listed in the brief description as a prior art split gate flash memory cell. PDF page 36, column 2, line 24 to PDF page 37, column 3, line 21 describe source region 14, drain region 16, channel region 18, floating gate 20, word line terminal 22 and bitline terminal 24 of memory cell 210. Root found a cross-section headed \"Memory Cell 210\" (labels underlined): a hatched substrate 12 with two trapezoid regions at its surface, 14 (marked SL) and 16, the stretch between them marked 18; a rectangle 20 (marked FG) above the surface next to region 14, reaching over its edge; a polygon 22 (marked WL) beside FG on the other side, with a stepped corner toward FG; and a block 24 (marked BL) standing on region 16. Root's record of the drawing does not say whether 22 extends over FG; the other labelled parts agree with the description."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 37,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 2/33 張，與第 2 圖同頁，圖說印為「FIGURE 3 (PRIOR ART)」，橫印）於圖式簡單說明列為另一先前技術分離閘極快閃記憶胞。PDF 第 37 頁第 3 欄第 22–27 行說明記憶胞 310 與記憶胞 210 類似，另加控制閘極（CG）端子 28。root 見標題「Memory Cell 310」之剖面圖，與第 2 圖相同（基板 12、區 14（SL）與 16、18、FG 20、WL 22、BL 24），另於 FG 20 上方有粗框剖面線方塊 28（標 CG）。與上述說明一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 2 of 33, shared with FIG. 2; caption printed \"FIGURE 3 (PRIOR ART)\", printed a quarter turn) is listed in the brief description as another prior art split gate flash memory cell. PDF page 37, column 3, lines 22-27 describe memory cell 310 as similar to memory cell 210 with the addition of control gate (CG) terminal 28. Root found a cross-section headed \"Memory Cell 310\", drawn as FIG. 2 (substrate 12, regions 14 (SL) and 16, 18, FG 20, WL 22, BL 24), with a bold-outlined hatched square 28 (marked CG) above FG 20. These are consistent with the description."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "crossbar",
@@ -43924,7 +44102,96 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/1d/6d/e1/7e190b2e8b6b93/US11222696.pdf",
         "note": "Front bibliography was visually read in full. Printed assignees: Crossbar, Inc.. Printed applicants: Crossbar, Inc.. All inventor full names and printed order are retained; inventor source pages: [1]. The reviewed front contains the complete printed inventor list; no inventor continuation identified.  PDF1 prints application 16/917,261 filed 2020-06-30 and grant 2022-01-11; the grant date is printed with an asterisk and the Notice states 0 days adjustment and a terminal disclaimer. No prior-publication (65) field is printed on this B1 front. Front item (63) identifies a continuation of 16/144,771 filed 2018-09-27, now patent 10,699,785; PDF2 item (60) lists provisional 62/566,001 filed 2017-09-29. PDF20 column1 states the continuation of 16/144,771 (also printing U.S. Pat. No. 10,699,785), which claims the benefit of provisional 62/566,001. The earliest printed provisional date is recorded without a legal-entitlement finding. Other Publications entries for PCT/US2018/053544 and Taiwanese application 107134397 are citations described as corresponding, not verified family or priority relationships. PDF1 abstract states the non-volatile memory architecture comprises a resistive random access memory array with programmable processing elements connected to sets of its bitlines. PDF20 column1 places the work in resistive-switching two-terminal memory, and column2 (Summary) states an aspect relates to a non-volatile memory architecture comprising a resistive random access memory array. This supports ReRAM in/near-memory computing architecture metadata, not verified performance or Claim1 scope.  All 34 pages were visually screened on contact sheets for page structure and appended certificates; named bibliography/NVM pages and the final page were individually viewed full size. The 0 zero-text page(s) were individually viewed and classified by actual content in pageTypeInventory; empty extraction does not mean blank content. No appended certificate was identified in this supplied PDF. Full-page views do not imply full-document semantic or Claim review. No OCR was performed. Original-publication bibliography and NVM applicability only. Printed applicant/assignee roles are historical. Current ownership, legal status, expiration, legal priority entitlement, complete global family, licensing, commercial product mapping, Claim1, figure-to-claim interpretation and independently measured performance remain unverified. No later or separate certificate search was performed."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US11222696B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 34,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/1d/6d/e1/7e190b2e8b6b93/US11222696.pdf",
+          "pdfSHA256": "6ae39f96881179c3f34a5db0877e3e046e8f437a5b6846e983dbf4bacd5d8072",
+          "date": "2022-01-11",
+          "dateKind": "published",
+          "page": 33,
+          "printedColumn": 28
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch52-audit.json#US11222696B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US11222696B1 請求項 1 界定一種非揮發性記憶體，包含：包含多條位元線與多條字元線之雙端子記憶體陣列；第一資料介面，包含第一數量之輸入／輸出（I/O）線，用以自外部裝置接收第一資料並將其寫入記憶體陣列，以及將第二資料自記憶體陣列輸出至外部裝置；以及第二資料介面，包含第二數量之輸出線，用以獨立於第一資料介面而將第三資料自記憶體陣列輸出至外部裝置，其中輸出線之第二數量大於 I/O 線之第一數量；其中第一資料介面另包含實體連接至該多條位元線中一群之多工器。",
+            "limitations": [
+              "前言：一種非揮發性記憶體。",
+              "包含多條位元線與多條字元線之雙端子記憶體陣列。",
+              "第一資料介面，包含第一數量之輸入／輸出（I/O）線，用以自外部裝置接收第一資料並將第一資料寫入記憶體陣列，以及將第二資料自記憶體陣列輸出至外部裝置。",
+              "第二資料介面，包含第二數量之輸出線，用以獨立於第一資料介面而將第三資料自記憶體陣列輸出至外部裝置，其中輸出線之第二數量大於 I/O 線之第一數量。",
+              "其中第一資料介面另包含實體連接至該多條位元線中一群之多工器。"
+            ],
+            "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 33–34 頁（印刷第 28–30 欄）；請求項 1 自 PDF 第 33 頁第 28 欄第 25 行至第 40 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1 與 10；請求項 2、3、5、8 依附請求項 1，請求項 4 依附請求項 3，請求項 6、7 依附請求項 5，請求項 9 依附請求項 8，請求項 11、12、14–16 依附請求項 10，請求項 13 依附請求項 12，請求項 17–19 依附請求項 16。附屬項界定：I/O 線為連接至多工器、並經多工器間接連接至該群位元線可定址子集之邏輯線；輸出線為實體連接至一群位元線之實體線（請求項 4：其數量等於位元線數量且各自連接至一條位元線）；第一資料介面另含讀寫感測放大器、第二資料介面另含唯讀感測放大器（讀寫感測放大器經多工器間接耦接至可選位元線；唯讀感測放大器固定連接至一條位元線）；連接至第三組位元線、對一組資料執行演算法而產生不同之處理後資料之可程式化處理元件（PPE），並連接至第一資料介面之 I/O 線或第二資料介面之輸出線。獨立請求項 10 界定一種非揮發性記憶體架構：雙端子記憶體陣列；包含實體耦接至第一組位元線之多工器、具第一資料吞吐量之第一資料介面；以及實體耦接至較大之第二組位元線、獨立輸出第三資料並具不同之第二資料吞吐量之第二資料介面；請求項 11–19 界定吞吐量大小、邏輯與實體介面、第二組包含全部位元線、各介面元件不用於另一介面之資料、PPE 之連接與資料來源，以及識別資料組並促成僅傳送該資料組之字元線起始與停止指標。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 21 頁印刷第 3–4 欄）將第 1 圖列為包含記憶體陣列之例示運算記憶體架構示意圖（該條目印至「disclosure」，無標點），第 2 圖為例示記憶體陣列架構，第 3 圖為例示處理元件。說明書 PDF 第 23 頁第 8 欄第 49 行至 PDF 第 24 頁第 9 欄第 61 行：第 1 圖之運算記憶體架構 10 包含記憶體陣列 11（8 位元邏輯介面與 512 位元實體介面，64 KB 記憶體陣列）與兩個介面：實體介面 12（寬、高吞吐量，例如 512 位元）使用小型低功率之唯讀感測放大器 16（第 1 圖上方之成排三角形），其輸出印作「Physical 10」（例如 PIO_0 至 PIO_511），邏輯存取模式下不使用；邏輯介面 14（窄、低吞吐量，例如 8 位元）使用較大之讀寫感測放大器 18 至 22，連接至邏輯 IO LIO_0 至 LIO_7，實體存取模式下不使用；實體或寬模式下僅以 XMux 15 選擇字元線（WL0 至 WL1023）而不用 YMux 13，邏輯或窄模式下 XMux 15 選擇字元線、YMux 13 選擇位元線子集。PDF 第 24 頁第 10 欄第 61 行至 PDF 第 25 頁第 12 欄第 37 行：第 2 圖之運算記憶體架構 100 包含類比電路 102、具多組位元線與多條字元線（WL 0 至 WL K-1）之 ReRAM 陣列 104、連接至位元線之讀取感測器 106，以及位於資料介面（例如 I/O 108）與 ReRAM 陣列 104 之間、實體連接至各組位元線之可程式化處理元件 PE 1、PE 2 至 PE N；字元線啟動時，各 PE 經其位元線組接收該字元線上其所屬記憶胞群之資料。PDF 第 26 頁第 14 欄第 32–65 行：說明書以印作「FIG. 2 illustrates an example processing element 200」之段落說明處理元件（圖式第 3 圖將方塊標為 300；圖式簡單說明將處理元件列為第 3 圖）：處理元件 200 可為第 2 圖之 PE 1 至 PE N，具自 ReRAM 陣列接收資料之第一輸入 202 與自外部裝置接收資料之第二輸入 204，輸出 206 可單獨提供或與其他處理元件之輸出串接；其後第 66 行起之段落印作「FIG. 3 illustrates an example memory array architecture 300 that includes parity bits」。本審查僅涵蓋說明書之上述段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–19 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US11222696B1 claims a non-volatile memory comprising: a two-terminal memory array comprising multiple bitlines and multiple wordlines; a first data interface comprising a first number of input/output (I/O) lines for receiving first data from an external device and writing the first data to the memory array, and for outputting second data from the memory array to the external device; and a second data interface comprising a second number of output lines for outputting third data from the memory array to the external device independently of the first data interface, wherein the second number of output lines is larger than the first number of I/O lines; wherein the first data interface further comprises a multiplexer physically connected to a group of the multiple bitlines.",
+            "limitations": [
+              "Preamble: a non-volatile memory.",
+              "A two-terminal memory array comprising multiple bitlines and multiple wordlines.",
+              "A first data interface comprising a first number of input/output (I/O) lines for receiving first data from an external device and writing the first data to the memory array, and for outputting second data from the memory array to the external device.",
+              "A second data interface comprising a second number of output lines for outputting third data from the memory array to the external device independently of the first data interface, wherein the second number of output lines is larger than the first number of I/O lines.",
+              "Wherein the first data interface further comprises a multiplexer physically connected to a group of the multiple bitlines."
+            ],
+            "dependentClaimBoundary": "All 19 claims are printed on PDF pages 33-34 (printed columns 28-30); Claim 1 is PDF page 33, column 28, lines 25-40. Root read their numbering and dependency from the original page images: the independent claims are 1 and 10; Claims 2, 3, 5 and 8 depend on Claim 1, Claim 4 on Claim 3, Claims 6 and 7 on Claim 5, Claim 9 on Claim 8, Claims 11, 12 and 14-16 on Claim 10, Claim 13 on Claim 12, and Claims 17-19 on Claim 16. The dependent claims recite: the I/O lines being logical lines connected to the multiplexer and indirectly connected to addressable subsets of the group of bitlines by way of the multiplexer; the output lines being physical lines physically connected to a group of the bitlines (Claim 4: as many as the bitlines, each connected to one bitline); a read/write sense amp in the first data interface and a read-only sense amp in the second (the read/write sense amp coupled indirectly to a selectable bitline by way of a multiplexer; the read-only sense amp fixedly connected to one bitline); a programmable processing element (PPE) connected to a third plurality of the bitlines that executes an algorithm on a set of data to generate different processed data, connected to the I/O lines of the first data interface or to output lines of the second. Independent Claim 10 recites a non-volatile memory architecture with a two-terminal memory array, a first data interface including a multiplexer physically coupled to a first plurality of the bitlines and having a first data throughput, and a second data interface physically coupled to a larger second plurality of the bitlines that outputs third data independently and has a different second data throughput; Claims 11-19 recite the relative throughputs, logical and physical interfaces, the second plurality including all bitlines, interface elements not used for the other interface's data, the PPE's connections and data sources, and wordline start and stop pointers that identify a set of data and facilitate transfer of only that set. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 21, printed columns 3-4) lists FIG. 1 as a schematic diagram of an example computing memory architecture that comprises a memory array (the entry ends \"disclosure\" without punctuation), FIG. 2 as an example memory array architecture and FIG. 3 as an example processing element. The description at PDF page 23, column 8, line 49 to PDF page 24, column 9, line 61 gives computing memory architecture 10 of FIG. 1 a memory array 11 (an 8-bit logical interface and 512-bit physical interface; a 64 KB memory array) and two interfaces: a physical interface 12 (wide, high throughput, e.g., 512 bits) using small, low power read only sense amps 16 (the rows of triangles at the top of FIG. 1), whose outputs are printed as \"Physical 10\" (e.g., PIO_0 through PIO_511) and which are not used in a logical access mode; and a logical interface 14 (narrow, low throughput, e.g., 8 bits) using bigger read/write sense amps 18 through 22, connected to Logical IOs LIO_0 through LIO_7 and not used in a physical access mode; in physical or wide mode only an XMux 15 selects the wordline (WL0 through WL1023) and a YMux 13 is not used, and in logical or narrow mode XMux 15 selects the wordline and YMux 13 a subset of bitlines. PDF page 24, column 10, line 61 to PDF page 25, column 12, line 37: computing memory architecture 100 of FIG. 2 includes analog circuitry 102, a ReRAM array 104 with multiple sets of bitlines and multiple wordlines (WL 0 through WL K-1), read sensors 106 connected to the bitlines, and programmable processing elements PE 1, PE 2 through PE N located between the data interface (e.g., I/Os 108) and the ReRAM array 104 and physically connected with the sets of bitlines; when a wordline is activated, each PE receives data from its own group of memory cells on that wordline by way of its set of bitlines. PDF page 26, column 14, lines 32-65: the processing element is described in a passage printed \"FIG. 2 illustrates an example processing element 200\" (the drawing sheet FIG. 3 marks the box 300; the brief description lists the processing element as FIG. 3): processing element 200 can be PE 1 through PE N of FIG. 2, with a first input 202 receiving data from the ReRAM array and a second input 204 receiving data from an external device, and an output 206 provided separately or cascaded with the outputs of other processing elements; the next passage, from line 66, is printed \"FIG. 3 illustrates an example memory array architecture 300 that includes parity bits\". This review covers only these passages of the description.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-19, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 8,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/17 張，圖說印為「FIG. 1」，橫印）於圖式簡單說明（PDF 第 21 頁第 3–4 欄）列為包含記憶體陣列之例示運算記憶體架構示意圖。PDF 第 23 頁第 8 欄第 49 行至 PDF 第 24 頁第 9 欄第 61 行說明架構 10 之實體介面 12（唯讀感測放大器 16，輸出 PIO_0 至 PIO_511）與邏輯介面 14（讀寫感測放大器 18 至 22，連接 LIO_0 至 LIO_7），以及 XMux 與 YMux 之使用。root 見方塊圖 10（彎箭號），12 與 14（彎箭號）標於其兩半旁：XMUX（輸入箭號）驅動字元線 WL 0 至 WL 1023，橫越標「ReRAM Array」之矩形，矩形為多條位元線所穿越（引線標 BL_0 與 BL_511）；陣列一側為位元線上之三角形帶（引線「Read SA 16」），止於標 PIO_0、PIO_64、PIO_65 與 PIO_511 之線（PIO 標籤相對其他文字上下顛倒印）；另一側三個「64:1 Mux」梯形位於較大梯形 YMUX 之內，YMUX 有輸入箭號 Addr5:0；多工器之線通至標 18、20、22 之三個 SA 方框（20 與 22 間有省略號），分別在 LIO_0、LIO_1 與 LIO_7 線上；引線「R/W SA」指向 SA 22。說明書所述記憶體陣列 11、YMux 13 與 XMux 15 之標號未印於圖中。與上述說明一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 17; caption printed \"FIG. 1\", printed a quarter turn) is listed in the brief description (PDF page 21, columns 3-4) as a schematic diagram of an example computing memory architecture that comprises a memory array. PDF page 23, column 8, line 49 to PDF page 24, column 9, line 61 describe the physical interface 12 (read only sense amps 16, outputs PIO_0 through PIO_511) and logical interface 14 (read/write sense amps 18 through 22, connected to LIO_0 through LIO_7) of architecture 10 and the use of the XMux and YMux. Root found block diagram 10 (curved arrow), with 12 and 14 (curved arrows) beside its two halves: an XMUX block, entered by an arrow, drives word lines WL 0 to WL 1023 across a rectangle \"ReRAM Array\" crossed by many bit lines (leaders mark BL_0 and BL_511); on one side of the array a band of triangles on the bit lines (leader \"Read SA 16\") ends in lines marked PIO_0, PIO_64, PIO_65 and PIO_511 (the PIO labels printed upside down relative to the other text); on the other side three trapezoids \"64:1 Mux\" sit inside a larger trapezoid YMUX with an input arrow Addr5:0; lines from the muxes lead to three SA boxes marked 18, 20 and 22 (an ellipsis between 20 and 22) on lines LIO_0, LIO_1 and LIO_7, and a leader \"R/W SA\" points to SA 22. The labels 11, 13 and 15 that the description gives the memory array, YMux and XMux are not printed in the drawing. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 24,
+            "discussionColumn": 10,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 2/17 張，圖說印為「FIG. 2」，橫印）於圖式簡單說明列為例示記憶體陣列架構。PDF 第 24 頁第 10 欄第 61 行至 PDF 第 25 頁第 12 欄第 37 行說明架構 100 之類比電路 102、ReRAM 陣列 104（字元線 WL 0 至 WL K-1）、讀取感測器 106、處理元件 PE 1 至 PE N 與 I/O 108。root 見方塊圖 100（彎箭號）：粗匯流排 IOs（108）沿一長邊，三個方框 PE 1、PE 2 與 PE N 以短線掛於其上（PE 2 與 PE N 間留有寬間隔）；各 PE 方框接一組位元線，位元線上有兩排三角形，位於「Read Sensors 106」帶中；位元線穿越「ReRAM Array 104」矩形，其字元線一端標 WL 0 與 WL K-1；對側長邊之矩形 102 內印「Analog Circuitry and WRT ckt, W Sensing, Ymux, Periphery」。與上述說明一致。",
+              "en": "FIG. 2 (PDF page 4, sheet 2 of 17; caption printed \"FIG. 2\", printed a quarter turn) is listed in the brief description as an example memory array architecture. PDF page 24, column 10, line 61 to PDF page 25, column 12, line 37 describe analog circuitry 102, ReRAM array 104 (word lines WL 0 through WL K-1), read sensors 106, processing elements PE 1 through PE N and I/Os 108 of architecture 100. Root found block diagram 100 (curved arrow): a thick bus IOs (108) along one long side with three boxes PE 1, PE 2 and PE N hanging from it by short stubs (a wide gap between PE 2 and PE N); each PE box meets a group of bit lines carrying two rows of triangles inside a band \"Read Sensors 106\"; the bit lines cross a rectangle \"ReRAM Array 104\" whose word lines are marked WL 0 and WL K-1 at one end; along the opposite long side a rectangle 102 holds \"Analog Circuitry and WRT ckt, W Sensing, Ymux, Periphery\". These are consistent with the description."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 26,
+            "discussionColumn": 14,
+            "note": {
+              "zh": "第 3 圖（PDF 第 5 頁，第 3/17 張，圖說印為「FIG. 3」）於圖式簡單說明列為例示處理元件。說明書 PDF 第 26 頁第 14 欄第 32–65 行以印作「FIG. 2 illustrates an example processing element 200」之段落說明處理元件 200 之第一輸入 202（來自 ReRAM 陣列）、第二輸入 204（來自外部裝置）與輸出 206。root 見方框 PE（標號 300，彎引線），箭號自「Input 204」與對側之「Input 202 (from ReRAM)」進入方框，另一箭號自方框指向「Output 206」。輸入與輸出之標號 202、204、206 與該段落一致；該段落之圖號（FIG. 2）與方框標號（200）與本圖所印之 FIG. 3 與 300 不同。",
+              "en": "FIG. 3 (PDF page 5, sheet 3 of 17; caption printed \"FIG. 3\") is listed in the brief description as an example processing element. The description at PDF page 26, column 14, lines 32-65 describes the processing element in a passage printed \"FIG. 2 illustrates an example processing element 200\", with a first input 202 (from the ReRAM array), a second input 204 (from an external device) and an output 206. Root found a box PE (label 300, curved leader) with arrows into it from \"Input 204\" and, on the opposite side, from \"Input 202 (from ReRAM)\", and an arrow out of it to \"Output 206\". The input and output labels 202, 204 and 206 agree with that passage; its figure number (FIG. 2) and box label (200) differ from the FIG. 3 and 300 printed on this sheet."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "crossbar",
@@ -44034,7 +44301,98 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/1f/12/81/e8a96cd310fbb3/US10636480.pdf",
         "note": "Front bibliography was visually read in full. Printed assignees: Adesto Technologies Corporation. Printed applicants: Adesto Technologies Corporation. All inventor full names and printed order are retained; inventor source pages: [1]. The reviewed front contains the complete printed inventor list; no inventor continuation identified.  PDF1 prints application 15/568,713 with (22) PCT Filed 2016-05-02, (86) PCT/US2016/030473, a 371(c)(1),(2) date of 2017-10-23, (87) WO2016/182783 published 2016-11-17, grant 2020-04-28, and prior publication US2018/0166130 A1 dated 2018-06-14. filingDate records the printed (22) PCT filing date; the 371 date is kept separately. Front item (60) lists provisionals 62/252,851 (2015-11-09) and 62/161,808 (2015-05-14). PDF28 column1 states the application claims the benefit of both provisionals and is the National Stage of International Application PCT/US16/030473 filed 2016-05-02 (the body prints a two-digit-year PCT form). The earliest printed provisional date 2015-05-14 is recorded without a legal-entitlement finding. PDF1 abstract describes reconfiguring an executing write operation on one array plane so a host read command can execute on another array plane, then restoring the write. PDF28 column1 (Field of the Invention) names flash memory, resistive random-access memory (ReRAM) and conductive bridging RAM (CBRAM) devices, and the Background states that NVM such as flash has slow writes that can block SPI reads. This supports NVM device operation/interface metadata, not verified latency gains or Claim1 scope.  All 40 pages were visually screened on contact sheets for page structure and appended certificates; named bibliography/NVM pages and the final page were individually viewed full size. The 0 zero-text page(s) were individually viewed and classified by actual content in pageTypeInventory; empty extraction does not mean blank content. No appended certificate was identified in this supplied PDF. Full-page views do not imply full-document semantic or Claim review. No OCR was performed. Original-publication bibliography and NVM applicability only. Printed applicant/assignee roles are historical. Current ownership, legal status, expiration, legal priority entitlement, complete global family, licensing, commercial product mapping, Claim1, figure-to-claim interpretation and independently measured performance remain unverified. No later or separate certificate search was performed."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US10636480B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 40,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/1f/12/81/e8a96cd310fbb3/US10636480.pdf",
+          "pdfSHA256": "6879d470c2d104ef0f5005ecfefaddd8fb3979f2f0f599134781404d6814ce2e",
+          "date": "2020-04-28",
+          "dateKind": "published",
+          "page": 39,
+          "printedColumn": 23
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch52-audit.json#US10636480B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US10636480B2 請求項 1 界定一種記憶體裝置，包含：a) 記憶體陣列，包含複數記憶胞、專用於驗證操作之複數第一感測放大器，以及專用於讀取操作之複數第二感測放大器；b) 自記憶體陣列指定之第一陣列平面與第二陣列平面；c) 介面，經配置以自主機接收寫入與讀取命令，其中寫入操作始於第一寫入控制狀態；d) 記憶體控制器，經配置以回應於寫入操作期間收到之讀取命令，自第一寫入控制狀態改變為第二寫入控制狀態，以重新配置第一陣列平面上進行中之寫入操作，並於第二陣列平面執行讀取操作，使寫入操作中斷，且於讀取操作至少部分執行後，自第二寫入控制狀態改回第一寫入控制狀態，以恢復寫入操作之配置；以及 e) 調節器控制電路，具有專用於寫入操作之第一偏壓電路與專用於讀取操作之第二偏壓電路，其中調節器控制電路經配置以於第一與第二寫入控制狀態之間改變時，調整對第一偏壓電路之控制。",
+            "limitations": [
+              "前言：一種記憶體裝置。",
+              "a) 記憶體陣列，包含複數記憶胞、專用於驗證操作之複數第一感測放大器，以及專用於讀取操作之複數第二感測放大器。",
+              "b) 自記憶體陣列指定之第一陣列平面與第二陣列平面。",
+              "c) 介面，經配置以自主機接收寫入與讀取命令，其中寫入操作始於第一寫入控制狀態。",
+              "d) 記憶體控制器，經配置以回應於寫入操作期間收到之讀取命令，自第一寫入控制狀態改變為第二寫入控制狀態，以重新配置第一陣列平面上進行中之寫入操作，並於第二陣列平面執行讀取操作，使寫入操作中斷，且於讀取操作至少部分執行後，自第二寫入控制狀態改回第一寫入控制狀態，以恢復寫入操作之配置。",
+              "e) 調節器控制電路，具有專用於寫入操作之第一偏壓電路與專用於讀取操作之第二偏壓電路，其中調節器控制電路經配置以於第一與第二寫入控制狀態之間改變時，調整對第一偏壓電路之控制。"
+            ],
+            "dependentClaimBoundary": "全部 18 項請求項印於 PDF 第 39–40 頁（印刷第 23–25 欄）；請求項 1 自 PDF 第 39 頁第 23 欄第 25 行至第 51 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1 與 11；請求項 2–10 依附請求項 1，請求項 12–18 依附請求項 11。附屬項界定：記憶體陣列分為複數子陣列，各指派給第一或第二陣列平面；第二寫入控制狀態下第一偏壓電路之電荷泵速率低於第一寫入控制狀態；第一與第二寫入控制狀態分別使用第一與第二寫入演算法；依暫存器將虛擬位址對映至記憶體陣列之實體位址；第一偏壓電路於第一寫入控制狀態之耗電多於第二寫入控制狀態；調節器控制之調整包含於第二寫入控制狀態使第一偏壓電路維持待機狀態，或於進入第二寫入控制狀態時將第一偏壓電路之輸出維持預定時間；兩陣列平面含相同數量之記憶胞，或第一陣列平面所含記憶胞數量不同（原文印作「in the second array plane」）。獨立請求項 11 界定對應之記憶體裝置控制方法（步驟 a 至 h：指定兩陣列平面、經介面接收寫入命令、於第一陣列平面開始寫入、接收讀取命令、於第二陣列平面開始讀取、於寫入期間偵測到讀取命令時重新配置寫入使其中斷、讀取至少部分執行後恢復，以及由調節器控制電路調整專用於寫入之第一偏壓電路之控制），請求項 12–18 界定以子陣列指派陣列平面（原文印作「a plurality sub-arrays」）、使各平面內虛擬位址連續之位址對映、耗電、待機與輸出維持、電荷泵速率及寫入演算法。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 28 頁印刷第 1 欄）將第 1 圖列為例示記憶體裝置與主機配置，第 2 圖為例示快速讀取命令序列之波形圖，第 3 圖為例示快速讀取雙輸出命令序列之波形圖。說明書 PDF 第 29 頁第 3 欄第 32 行至第 4 欄第 13 行：第 1 圖之配置 100 中，主機 102（任何合適控制器，例如 CPU、MCU、通用處理器、GPU、DSP）可經串列介面與記憶體裝置 104（任何類型記憶體裝置，例如 SRAM、DRAM、EEPROM、Flash、CBRAM、磁性 RAM、ReRAM；某些情形為串列快閃記憶體）介接；串列周邊介面（SPI）等介面訊號可包括提供時脈之串列時脈 SCK（圖中印為 SCLK）、於 SCK 上升緣經 I/O 腳位鎖存之命令、位址與輸入資料、經資料選通 DS 或 SCK 自裝置 104 輸出之資料，以及可為低態有效、用以選擇裝置 104 之晶片選擇 CS；CS 解除時裝置 104 可取消選擇並進入待機模式（內部自定時操作則待其完成）；資料可經 I/O 訊號進出裝置 104。PDF 第 30 頁第 6 欄第 43 行至 PDF 第 31 頁第 7 欄第 9 行：第 2–8 圖為各種標準 SPI 命令序列之波形圖：標準 SPI 讀取命令可始於晶片選擇 CS 轉為低態，接著為指令（例如 8 位元）、位址（例如 32 位元、24 位元或更少）、選用之模式（例如 8 位元）、N 個虛擬位元組與資料（例如多個 8 位元位元組）；第 2 圖為例示快速讀取命令序列之波形圖 200，第 3 圖（PDF 第 30 頁第 6 欄第 55–56 行）為例示快速讀取雙輸出命令序列之波形圖 300；各圖依「X-X-X」命名（命令、位址與資料各使用之 I/O 線數），第 2、3、4 圖分別為 1-1-1、1-1-2 與 1-1-4 讀取操作。本審查僅涵蓋說明書之上述段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–18 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US10636480B2 claims a memory device, comprising: a) a memory array comprising a plurality of memory cells, a plurality of first sense amplifiers dedicated to verify operations, and a plurality of second sense amplifiers dedicated to read operations; b) a first array plane and a second array plane designated from the memory array; c) an interface configured to receive write and read commands from a host, wherein write operations begin in a first write control state; d) a memory controller configured to change from the first write control state to a second write control state to reconfigure an ongoing write operation on the first array plane and to execute a read operation on the second array plane in response to the read command being received during the write operation such that the write operation is interrupted, and to change from the second write control state to the first write control state to restore the configuration of the write operation after the read operation has at least partially been executed; and e) a regulator control circuit having a first bias circuit dedicated to write operations, and a second bias circuit dedicated to read operations, wherein the regulator control circuit is configured to adjust control of the first bias circuit when changing between the first and second write control states.",
+            "limitations": [
+              "Preamble: a memory device.",
+              "a) A memory array comprising a plurality of memory cells, a plurality of first sense amplifiers dedicated to verify operations, and a plurality of second sense amplifiers dedicated to read operations.",
+              "b) A first array plane and a second array plane designated from the memory array.",
+              "c) An interface configured to receive write and read commands from a host, wherein write operations begin in a first write control state.",
+              "d) A memory controller configured to change from the first write control state to a second write control state to reconfigure an ongoing write operation on the first array plane and to execute a read operation on the second array plane in response to the read command being received during the write operation such that the write operation is interrupted, and to change from the second write control state to the first write control state to restore the configuration of the write operation after the read operation has at least partially been executed.",
+              "e) A regulator control circuit having a first bias circuit dedicated to write operations, and a second bias circuit dedicated to read operations, wherein the regulator control circuit is configured to adjust control of the first bias circuit when changing between the first and second write control states."
+            ],
+            "dependentClaimBoundary": "All 18 claims are printed on PDF pages 39-40 (printed columns 23-25); Claim 1 is PDF page 39, column 23, lines 25-51. Root read their numbering and dependency from the original page images: the independent claims are 1 and 11; Claims 2-10 depend on Claim 1 and Claims 12-18 on Claim 11. The dependent claims recite: the memory array divided into sub-arrays each assigned to the first or the second array plane; a rate of charge pumping in the first bias circuit in the second write control state less than in the first; a first and a second write algorithm in the first and the second write control state; virtual addresses mapped to physical addresses of the memory array in response to a register; the first bias circuit consuming more power in the first write control state than in the second; the regulator control adjustment maintaining the first bias circuit in a standby state in the second write control state, or maintaining its output for a predetermined amount of time upon entering the second write control state; the two array planes containing an equal number of the memory cells, or the first containing a different number of them (printed \"in the second array plane\"). Independent Claim 11 recites the corresponding method of controlling a memory device (steps a to h: designating the two array planes, receiving a write command through the interface, beginning the write on the first plane, receiving a read command, beginning the read on the second plane, reconfiguring the write so that it is interrupted when the read command is detected during it, restoring it after the read has at least partially been executed, and adjusting, by a regulator control circuit, control of a first bias circuit dedicated to write operations), and Claims 12-18 recite assigning \"a plurality sub-arrays\" (printed so) to the planes, an address mapping that keeps the virtual addresses contiguous within each plane, power consumption, standby and output maintenance, the charge-pumping rate and the write algorithms. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 28, printed column 1) lists FIG. 1 as an example memory device and host arrangement, FIG. 2 as a waveform diagram of an example fast read command sequence and FIG. 3 as a waveform diagram of an example fast read dual output command sequence. The description at PDF page 29, column 3, line 32 to column 4, line 13 describes arrangement 100 of FIG. 1: host 102 (any suitable controller, e.g., CPU, MCU, general-purpose processor, GPU, DSP) can interface with memory device 104 (any type of memory device, e.g., SRAM, DRAM, EEPROM, Flash, CBRAM, magnetic RAM, ReRAM; in some cases a serial flash memory) via a serial interface; signals of an interface such as a serial peripheral interface (SPI) can include a serial clock SCK (printed SCLK in the drawing) that provides a clock, command, address and input data latched via I/O pins on a rising edge of SCK, output data clocked out of device 104 by data strobe DS or SCK, and chip select CS, which may be active low and selects device 104; when CS is de-asserted, device 104 can be deselected and placed in a standby mode (for internally self-timed operations, after the ongoing operation completes); data can be provided to and from device 104 via the I/O signals. PDF page 30, column 6, line 43 to PDF page 31, column 7, line 9: FIGS. 2-8 are waveform diagrams of various standard SPI command sequences: standard SPI read commands may start with chip select CS going low, followed by instruction (e.g., 8-bits), address (e.g., 32-bits, 24-bits, or less), optional mode (e.g., 8-bits), N dummy bytes and data (e.g., multiple 8-bit bytes); FIG. 2 shows a waveform diagram 200 of an example fast read command sequence and FIG. 3 (PDF page 30, column 6, lines 55-56) a waveform diagram 300 of an example fast read dual output command sequence; the diagrams follow an \"X-X-X\" nomenclature (the number of I/O lines used for the command, the address and the data), and FIGS. 2, 3 and 4 respectively show 1-1-1, 1-1-2 and 1-1-4 read operations. This review covers only these passages of the description.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-18, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 29,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/25 張，圖說印為「FIG. 1」，橫印）於圖式簡單說明（PDF 第 28 頁第 1 欄）列為例示記憶體裝置與主機配置。PDF 第 29 頁第 3 欄第 32 行至第 4 欄第 13 行說明配置 100 之主機 102 與記憶體裝置 104 經串列介面介接，以及 SCK、CS、DS 與 I/O 訊號。root 見方塊圖 100（彎箭號）：方框「Host 102」與「Memory Device 104」以四條線相連：SCLK 與 CS 之箭頭指向記憶體裝置，DS 之箭頭指向主機，I/O 兩端皆有箭頭並以斜線標「4 or 8」。與上述說明一致；圖中印 SCLK，段落稱 SCK。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 25; caption printed \"FIG. 1\", printed a quarter turn) is listed in the brief description (PDF page 28, column 1) as an example memory device and host arrangement. PDF page 29, column 3, line 32 to column 4, line 13 describe host 102 interfacing with memory device 104 of arrangement 100 via a serial interface, and the SCK, CS, DS and I/O signals. Root found block diagram 100 (curved arrow): a box \"Host 102\" and a box \"Memory Device 104\" joined by four lines: SCLK and CS with arrowheads at the memory device, DS with an arrowhead at the host, and I/O with arrowheads at both ends and a slash marked \"4 or 8\". These are consistent with the description; the drawing prints SCLK where the passage says SCK."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 30,
+            "discussionColumn": 6,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 2/25 張，圖說印為「FIG. 2」，橫印）於圖式簡單說明列為例示快速讀取命令序列之波形圖。PDF 第 30 頁第 6 欄第 43 行至 PDF 第 31 頁第 7 欄第 9 行說明標準 SPI 讀取命令之 CS、指令、位址、虛擬位元組與資料，第 2 圖為快速讀取命令序列之波形圖 200（1-1-1 讀取操作）。root 見波形圖 200（彎箭號）五列：CS#（序列開始時轉低、結束時回高）、SCLK（時脈）、SI（Instruction 階段之位元格 7 至 0，Address 階段之 23 及斷開後之 1、0，之後為陰影帶）、SO（Data 1 階段前為平線，之後為位元格 7 至 0）、Phase（虛線分段 Instruction、Address、Dummy Cycles、Data 1）；斷開記號兩次橫越各列。與上述說明一致。",
+              "en": "FIG. 2 (PDF page 4, sheet 2 of 25; caption printed \"FIG. 2\", printed a quarter turn) is listed in the brief description as a waveform diagram of an example fast read command sequence. PDF page 30, column 6, line 43 to PDF page 31, column 7, line 9 describe the CS, instruction, address, dummy bytes and data of standard SPI read commands and FIG. 2 as waveform diagram 200 of a fast read command sequence (a 1-1-1 read operation). Root found waveform diagram 200 (curved arrow) in five rows: CS# (low at the start of the sequence and high again at its end), SCLK (a clock train), SI (bit cells 7 to 0 under the Instruction phase, 23 and, after a break, 1 and 0 under the Address phase, then a shaded band), SO (a flat line until the Data 1 phase, then bit cells 7 to 0) and Phase (dashed segments Instruction, Address, Dummy Cycles and Data 1); break marks cross all rows twice. These are consistent with the description."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 30,
+            "discussionColumn": 6,
+            "note": {
+              "zh": "第 3 圖（PDF 第 5 頁，第 3/25 張，圖說印為「FIG. 3」，橫印）於圖式簡單說明列為例示快速讀取雙輸出命令序列之波形圖。PDF 第 30 頁第 6 欄第 55–56 行說明第 3 圖為快速讀取雙輸出命令序列之波形圖 300，該段落並將第 3 圖列為 1-1-2 讀取操作。root 見波形圖 300（彎箭號）五列：CS#、SCLK、IO0（Instruction 之位元格 7 至 0，Address 之 23、22、21 及斷開後之 0，Dummy 期間為平線，Data1 與 Data2 各為 6、4、2、0）、IO1（Data1 前為平線，Data1 與 Data2 各為 7、5、3、1）、Phase（Instruction、Address、Dummy、Data1、Data2）；斷開記號兩次橫越各列，分別位於 Address 階段內與 Dummy 內。與上述說明一致：資料位元分在兩條 I/O 線上。",
+              "en": "FIG. 3 (PDF page 5, sheet 3 of 25; caption printed \"FIG. 3\", printed a quarter turn) is listed in the brief description as a waveform diagram of an example fast read dual output command sequence. PDF page 30, column 6, lines 55-56 describe FIG. 3 as waveform diagram 300 of a fast read dual output command sequence, and the passage gives FIG. 3 as a 1-1-2 read operation. Root found waveform diagram 300 (curved arrow) in five rows: CS#, SCLK, IO0 (bit cells 7 to 0 under Instruction, 23, 22, 21 and, after a break, 0 under Address, a flat line through Dummy, then 6, 4, 2, 0 under each of Data1 and Data2), IO1 (a flat line until Data1, then 7, 5, 3, 1 under each of Data1 and Data2) and Phase (Instruction, Address, Dummy, Data1, Data2); break marks cross all rows twice, inside the Address phase and inside Dummy. These are consistent with the description: the data bits are split over two I/O lines."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "adesto",
