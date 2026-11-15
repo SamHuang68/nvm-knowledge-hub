@@ -6605,7 +6605,100 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/b4/c7/3c/34567911a1d8b0/US6441443.pdf",
         "note": "Actual downloaded Google-hosted copy of USPTO grant PDF page1 visually checked for US6441443B1, complete title, application US09/781,430, filing 2001-02-13, grant 2002-08-27, complete printed inventor list Ching-Hsiang Hsu; Ching-Sung Yang, and printed (73) assignee Ememory Technology Inc.. Original PDF bytes fingerprinted. No earlier-priority statement is printed on reviewed page1; priorityDate remains null and filingDate is not substituted. Bibliography/abstract review does not verify current title, legal status, expiry, Claim1, figures, product mapping or complete global family."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6441443B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 9,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/b4/c7/3c/34567911a1d8b0/US6441443.pdf",
+          "pdfSHA256": "cd8b473ddb31921d5a9c31af51bd6495a5d747cd9662aee01684a2e0d40b7ee5",
+          "date": "2002-08-27",
+          "dateKind": "published",
+          "page": 8,
+          "printedColumn": 4
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch56-audit.json#US6441443B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6441443B1 請求項 1 界定一種嵌入式快閃記憶體結構，包含：一半導體基板；形成於基板表面之第一深摻雜區；形成於第一深摻雜區內之多個第一淺摻雜區，其中第一組多個第一淺摻雜區構成電晶體源極、第二組多個第一淺摻雜區構成電晶體汲極，且第一深摻雜區之離子穿透深度大於第一淺摻雜區；形成於第一深摻雜區內之多個第二淺摻雜區，每一第二淺摻雜區包圍一個相對應、作為電晶體汲極之第一淺摻雜區，每一電晶體源極皆不被第二淺摻雜區包圍，且第二淺摻雜區之離子穿透深度大於第一淺摻雜區而小於第一深摻雜區；堆疊於第一深摻雜區上方之介電絕緣層；以及形成於介電絕緣層表面、構成閘極之多晶矽層，該閘極相互且同時控制多個電晶體源極與相對應之多個電晶體汲極之間之電場。",
+            "limitations": [
+              "前言：一種嵌入式快閃記憶體結構。",
+              "一半導體基板。",
+              "形成於該半導體基板表面之第一深摻雜區。",
+              "形成於第一深摻雜區內之多個第一淺摻雜區，其中第一組多個第一淺摻雜區構成電晶體源極，第二組多個第一淺摻雜區構成電晶體汲極，且第一深摻雜區之離子穿透深度大於第一淺摻雜區。",
+              "形成於第一深摻雜區內之多個第二淺摻雜區，每一第二淺摻雜區包圍一個相對應之第一淺摻雜區，該相對應之第一淺摻雜區為電晶體汲極之一；每一電晶體源極皆不被第二淺摻雜區包圍；第二淺摻雜區之離子穿透深度大於第一淺摻雜區且小於第一深摻雜區之穿透深度。",
+              "堆疊於第一深摻雜區上方之介電絕緣層。",
+              "形成於介電絕緣層表面、構成閘極之多晶矽層，該閘極相互且同時控制多個電晶體源極與相對應之多個電晶體汲極之間之電場。"
+            ],
+            "dependentClaimBoundary": "全部 7 項請求項印於 PDF 第 8–9 頁（印刷第 4–6 欄）；請求項 1 始於 PDF 第 8 頁第 4 欄「We claim:」之下一行（第 30 行行號標記之下），止於第 60 行行號標記之下一行，結尾為「a corresponding plurality of said transistor drains.」。root 從原頁影像讀取其編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2、3、6、7 依附請求項 1，4 與 5 依附 3。附屬項界定：基板可為 p 型或 n 型半導體材料（請求項 2）；第一深摻雜區與第一淺摻雜區摻第一型離子、基板與第二淺摻雜區摻不同之第二型離子（請求項 3）；p 型基板配 n 型深摻雜區與第一淺摻雜區及 p 型第二淺摻雜區，或 n 型基板配 p 型深摻雜區與第一淺摻雜區及 n 型第二淺摻雜區（請求項 4–5）；介電絕緣層依序由下而上包含氧化矽層、捕捉層與氧化矽層（請求項 6）；捕捉層作為接受並保持注入電荷之電荷儲存區（請求項 7）。請求項 7 依附請求項 1 而引用「said trapping layer」，請求項 1 未記載捕捉層（請求項 6 有），照原文保留。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（標題印為單數「BRIEF DESCRIPTION OF THE DRAWING」，PDF 第 7 頁印刷第 2 欄）將第 1 圖列為先前技術快閃記憶體之記憶胞結構圖；第 2 圖為本發明快閃記憶胞結構圖；第 3 圖為本發明記憶體陣列圖。PDF 第 7 頁第 1 欄第 20 行行號標記之下至近第 45 行：第 1 圖之先前技術快閃記憶胞：p 型基板 10 中作為源極 12 與汲極 14 之 N 型摻雜區，其間為通道，基板上依序形成二氧化矽層 16、捕捉層 18（例如氮化矽）與二氧化矽層 20，控制閘 22 位於層 20 上；程式化需於汲極與源極施加大電壓，操作電壓難以降低。PDF 第 7 頁第 2 欄第 30 行行號標記之下至近第 60 行：第 2 圖之記憶胞：以離子佈植於 p 型基板 32 中形成作為 n 井之第一深摻雜區 34；於 n 井中形成作為淺 p 井之第二摻雜區 35；於 n 井 34 與淺 p 井 35 表面佈植 N 型離子形成第一淺摻雜區，位於 n 井 34 者作為源極 38，位於 p 井 35 者作為汲極 36；介電絕緣層 40 堆疊於汲極 36 與源極 38 之間之 n 井 34 與 p 井 35 上，自最下層起包含氧化矽層 42、捕捉層 44（通常為氮化矽）與氧化矽層 46（ONO 膜）；高摻雜多晶矽閘極 48 形成於汲極 36 與源極 38 之間並連接所有汲極 36；藉汲極 36 與淺 p 井 35 將較高電壓分為兩部分。PDF 第 7 頁第 2 欄第 60 行至該欄末：第 3 圖中記憶胞 30 之多晶矽閘極 48 構成字線 50，汲極 36 構成位元線 52；淺 p 井 35 佈植於每兩相鄰字線 50 間之 n 型汲極 36 下方，每兩條字線共用一淺 p 井 35；電壓個別施加於淺 p 井 35 與位元線 52。PDF 第 8 頁第 3 欄第 1–5 行稱層 42 為捕捉層，而 PDF 第 7 頁第 2 欄稱 42 為氧化矽層、44 為捕捉層，兩者照原文保留。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–7 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6441443B1 claims an embedded type flash memory structure comprising: a semiconductor substrate; a first deep doped-region formed on the surface of the substrate; a plurality of first shallow doped-regions formed in the first deep doped-region, a first plurality of them constituting transistor sources and a second plurality constituting transistor drains, the ion penetration depth of the first deep doped-region being greater than that of the first shallow doped-regions; a plurality of second shallow doped-regions formed in the first deep doped-region, each surrounding a corresponding first shallow doped-region that is one of the transistor drains, each transistor source being excluded from being surrounded by a second shallow doped-region, and the ion penetration depth of the second shallow doped-regions being greater than that of the first shallow doped-regions and less than that of the first deep doped-region; a dielectric insulating layer stacked above the first deep doped-region; and a poly-silicon layer constituting a gate formed on the surface of the dielectric insulating layer, the gate mutually and simultaneously controlling the electric field between a plurality of the transistor sources and a corresponding plurality of the transistor drains.",
+            "limitations": [
+              "Preamble: an embedded type flash memory structure.",
+              "A semiconductor substrate.",
+              "A first deep doped-region formed on the surface of the semiconductor substrate.",
+              "A plurality of first shallow doped-regions formed in the first deep doped-region, wherein a first plurality of them constitute transistor sources and a second plurality constitute transistor drains, and wherein the ion penetration depth of the first deep doped-region is greater than that of the first shallow doped-regions.",
+              "A plurality of second shallow doped-regions formed in the first deep doped-region, each surrounding a corresponding one of the first shallow doped-regions, which is one of the transistor drains; each transistor source is excluded from being surrounded by a second shallow doped-region; the ion penetration depth of the second shallow doped-regions is greater than that of the first shallow doped-regions and less than the penetration depth of the first deep doped-region.",
+              "A dielectric insulating layer stacked above the first deep doped-region.",
+              "A poly-silicon layer constituting a gate formed on the surface of the dielectric insulating layer, wherein the gate mutually and simultaneously controls the electric field between a plurality of the transistor sources and a corresponding plurality of the transistor drains."
+            ],
+            "dependentClaimBoundary": "All 7 claims are printed on PDF pages 8-9 (printed columns 4-6); Claim 1 starts on PDF page 8, column 4, the line after \"We claim:\" (just below gutter mark 30), and ends on the line after gutter mark 60, ending \"a corresponding plurality of said transistor drains.\" Root read their numbering and dependency from the original page images: Claim 1 is the only independent claim; Claims 2, 3, 6 and 7 depend on Claim 1, and Claims 4 and 5 on Claim 3. The dependent claims recite: a substrate of p-type or n-type semiconductor material (Claim 2); the first deep doped-region and first shallow doped-regions doped with first type ions and the substrate and second shallow doped-regions with different second type ions (Claim 3); a p-type substrate with n-type deep and first shallow regions and p-type second shallow regions, or an n-type substrate with p-type deep and first shallow regions and n-type second shallow regions (Claims 4-5); a dielectric insulating layer of a silicon oxide layer, a trapping layer and a silicon oxide layer in ascending order (Claim 6); the trapping layer used as a charge-storing region accepting and keeping injected charges (Claim 7). Claim 7 depends on Claim 1 and refers to \"said trapping layer\", which Claim 1 does not recite (Claim 6 does); kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (heading printed in the singular, \"BRIEF DESCRIPTION OF THE DRAWING\"; PDF page 7, printed column 2) lists FIG. 1 as a diagram of the memory cell structure of a prior art flash memory; FIG. 2 as a diagram of the flash memory cell structure of the invention; and FIG. 3 as a diagram of the memory array of the invention. PDF page 7, column 1, from just below gutter mark 20 to near mark 45: the prior art flash memory cell of FIG. 1 has N-type doped regions used as a source 12 and a drain 14 in a p-type substrate 10, a channel between them, a silicon dioxide layer 16, a trapping layer 18 (for example silicon nitride) and a silicon dioxide layer 20 formed in turn on the substrate, and a control gate 22 on layer 20; programming needs a large voltage on the drain and source, so the operational voltage is hard to reduce. PDF page 7, column 2, from just below gutter mark 30 to near mark 60: in the cell of FIG. 2 a first deep doped-region 34 is formed in a p-type substrate 32 by ion implantation as an n-well; a second doped-region 35 is formed in the n-well as a shallow p-well; N-type ions implanted in the surfaces of the n-well 34 and the shallow p-well 35 form first shallow doped-regions, the one in the n-well 34 used as a source 38 and the one in the p-well 35 as a drain 36; a dielectric insulating layer 40 is stacked on the n-well 34 and the p-well 35 between drain 36 and source 38 and comprises, from the lowest layer, a silicon oxide layer 42, a trapping layer 44 (usually silicon nitride) and a silicon oxide layer 46 (an ONO film); a gate 48 of highly doped poly-silicon is formed between drain 36 and source 38 and connects all the drains 36; with the drain 36 and the shallow p-well 35 the higher voltage is split into two parts. PDF page 7, column 2, from gutter mark 60 to the end of the column: in FIG. 3 the poly-silicon gate 48 of the cell 30 forms a word line 50 and the drain 36 forms a bit line 52; a shallow p-well 35 is implanted below the n-type drain 36 between every two adjacent word lines 50, every two word lines sharing a shallow p-well 35; voltages are applied individually to the shallow p-well 35 and the bit line 52. PDF page 8, column 3, lines 1-5 call layer 42 the trapping layer, while PDF page 7, column 2 calls 42 the silicon oxide layer and 44 the trapping layer; both are kept as printed. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-7, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/5 張，圖面轉四分之一圈印製，圖說印為「FIG. 1」並其下印「(PRIOR ART)」）於圖式簡單說明（PDF 第 7 頁第 2 欄）列為先前技術快閃記憶體之記憶胞結構圖。PDF 第 7 頁第 1 欄第 20 行行號標記之下至近第 45 行說明之。root 見基板 10 上兩個 N+ 區 12、14 位於閘堆疊兩端；堆疊自表面向上為白色層 16、細斜線層 18、白色層 20 與粗斜線閘極 22。與所引段落（源極 12、汲極 14、二氧化矽層 16、捕捉層 18、二氧化矽層 20、控制閘 22）一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 1\" over \"(PRIOR ART)\") is listed in the brief description (PDF page 7, column 2) as a diagram of the memory cell structure of a prior art flash memory. PDF page 7, column 1, from just below gutter mark 20 to near mark 45 describe it. Root found two N+ regions 12 and 14 on the substrate 10 at the two ends of a gate stack, which from the surface up is a white layer 16, a finely hatched layer 18, a white layer 20 and a thick hatched gate 22. This is consistent with the cited passage (source 12, drain 14, silicon dioxide layer 16, trapping layer 18, silicon dioxide layer 20, control gate 22)."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 7,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/5 張，圖面轉四分之一圈印製，圖說印為「FIG. 2」）於圖式簡單說明列為本發明快閃記憶胞結構圖。PDF 第 7 頁第 2 欄第 30 行行號標記之下至近第 60 行說明之。root 見記憶胞 30（箭頭）：P-Substrate 32 上之 N-Well 34；兩端各有 P 區（一端標 35）內含 N+ 區（同端標 36）；兩閘堆疊之間為 N+ 區 38；靠近 36 之堆疊自表面向上標 44（細斜線層）、46（白色薄層）與 48（粗斜線閘極），括號 40 涵蓋各薄層，42 之引線止於堆疊下方之表面。說明書稱 42 為最下層氧化矽層、44 為捕捉層、46 為氧化矽層；root 於 42 引線所指處未見另繪之層，此點列為不確定。其餘與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as a diagram of the flash memory cell structure of the invention. PDF page 7, column 2, from just below gutter mark 30 to near mark 60 describe it. Root found cell 30 (arrow): an N-Well 34 on a P-Substrate 32; at each end a P region (35 at one end) holding an N+ region (36 at the same end); an N+ region 38 between two gate stacks; the stack beside 36 is labelled from the surface up 44 (thin hatched layer), 46 (thin white layer) and 48 (thick hatched gate), a brace 40 spans the thin layers, and the leader of 42 ends at the surface under the stack. The specification calls 42 the lowest silicon oxide layer, 44 the trapping layer and 46 a silicon oxide layer; root could not see a separate layer drawn where the leader of 42 ends, which is kept as an uncertainty. The rest is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 7,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/5 張，圖面轉四分之一圈印製，圖說印為「FIG. 3」）於圖式簡單說明列為本發明記憶體陣列圖。PDF 第 7 頁第 2 欄第 60 行至該欄末說明之。root 依印製方向見：數條兩端呈波浪之寬帶橫越圖面（其一標 52），另一方向數條長條（其一標 50）；兩個虛線矩形各圍住一條斜線條（其一標 35）；寬帶與斜線條交會處及兩虛線矩形之間有 N+ 方塊（其一標 36）。與所引段落（閘極 48 構成字線 50、汲極 36 構成位元線 52、淺 p 井 35）一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a diagram of the memory array of the invention. PDF page 7, column 2, from gutter mark 60 to the end of the column describe it. As printed, root found wide bands with wavy ends running across the sheet (52 on one) and long strips running the other way (50 on one); two dashed rectangles each enclose a hatched strip (35 on one); N+ squares lie where the bands cross the hatched strips and between the two dashed rectangles (36 on one). This is consistent with the cited passage (gate 48 forming word line 50, drain 36 forming bit line 52, shallow p-well 35)."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "ememory",
@@ -6660,7 +6753,94 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/3a/56/9d/290ba97afedf9e/US6490196.pdf",
         "note": "Actual downloaded Google-hosted copy of USPTO grant PDF page1 visually checked for US6490196B1, complete title, application US10/064,047, filing 2002-06-04, grant 2002-12-03, complete printed inventor list Ching-Hsiang Hsu; Kung-Hong Lee; Ching-Sung Yang, and printed (73) assignee eMemory Technology Inc.. Original PDF bytes fingerprinted. Page1 (30) prints foreign priority TW 89126176 A dated 2000-12-08; this verifies printed bibliography, not priority entitlement or complete earliest-family priority. Bibliography/abstract review does not verify current title, legal status, expiry, Claim1, figures, product mapping or complete global family."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6490196B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 13,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/3a/56/9d/290ba97afedf9e/US6490196.pdf",
+          "pdfSHA256": "865b95bd0be474d1768ef1254eba698ec26cdca24f6547135febf41be1047189",
+          "date": "2002-12-03",
+          "dateKind": "published",
+          "page": 12,
+          "printedColumn": 6
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch56-audit.json#US6490196B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6490196B1 請求項 1 界定一種對可儲存兩位元（「左」位元與「右」位元）資訊之快閃記憶胞進行程式化、讀取與抹除之方法；該記憶胞包含形成於基板溝槽中、以沉積於溝槽內表面之 ONO 層與基板隔離之嵌入式閘電極，位於基板表面且鄰接嵌入式閘電極之 N 型汲極區，位於溝槽下方基板中且與汲極區相距一段距離之 N 型源極區，以及分別形成於基板中、嵌入式閘電極左右兩側、汲極區與源極區之間之左、右 P 型摻雜區。該方法包含：執行程式化程序（於閘電極施加負字線電壓、於汲極區施加正位元線電壓、將源極區與第一摻雜區接地、於第二摻雜區施加負電壓）；執行抹除程序（於閘電極施加正字線電壓、使汲極區浮接、將源極區與第一及第二摻雜區其中之一接地、於另一者施加負電壓）；以及執行讀取程序（於閘電極施加正字線電壓、將汲極區與第一摻雜區接地、於源極區施加低於字線電壓之正源極線電壓、於第二摻雜區施加負電壓）。",
+            "limitations": [
+              "前言：一種對可儲存兩位元（「左」位元與「右」位元）資訊之快閃記憶胞進行程式化、讀取與抹除之方法；該記憶胞包含形成於基板溝槽中、以沉積於溝槽內表面之 ONO 層與基板隔離之嵌入式閘電極，位於基板表面且鄰接該嵌入式閘電極之 N 型汲極區，位於溝槽下方之基板中且與汲極區相距一段距離之 N 型源極區，以及分別形成於基板中、嵌入式閘電極左右兩側、汲極區與源極區之間之左、右 P 型摻雜區。",
+              "執行程式化程序，步驟包含：於閘電極施加負字線電壓；於汲極區施加正位元線電壓；將源極區與第一摻雜區接地；於第二摻雜區施加負電壓。",
+              "執行抹除程序，步驟包含：於閘電極施加正字線電壓；使汲極區浮接；將源極區與第一摻雜區及第二摻雜區其中之一接地；於第一摻雜區及第二摻雜區之另一者施加負電壓。",
+              "執行讀取程序，步驟包含：於閘電極施加正字線電壓；將汲極區與第一摻雜區接地；於源極區施加低於字線電壓之正源極線電壓；於第二摻雜區施加負電壓。"
+            ],
+            "dependentClaimBoundary": "全部 4 項請求項印於 PDF 第 12–13 頁（印刷第 6–8 欄）；請求項 1 始於 PDF 第 12 頁第 6 欄「What is claimed is:」之下一行（第 20 行行號標記之上），止於第 60 行行號標記之下一行。root 從原頁影像讀取其編號與依附關係：請求項 1 與 3 為獨立請求項；請求項 2 依附請求項 1，4 依附 3。請求項 3 界定相同之方法，用於具 P 型汲極區、P 型源極區與左、右 N 型摻雜區之記憶胞，電壓極性相反：程式化時施加正字線電壓、負位元線電壓並於第二摻雜區施加正電壓；抹除時施加負字線電壓並於另一摻雜區施加正電壓；讀取時施加負字線電壓、低於字線電壓之負源極線電壓並於第二摻雜區施加正電壓。附屬項界定抹除程序中汲極區可接地（請求項 2、4）。請求項 1 之程式化與讀取步驟稱「doping region」，抹除步驟稱「doped region」，照原文保留。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（標題印為「BRIEF DESCRIPTION OF DRAWINGS」，始於 PDF 第 10 頁印刷第 2 欄末，續於 PDF 第 11 頁第 3 欄）將第 1 圖列為先前技術之電可抹除可程式化 ROM 結構示意圖；第 2 圖為本發明記憶胞結構示意圖；第 3 圖為本發明一記憶胞結構示意圖。PDF 第 10 頁第 1 欄近第 45 行至第 2 欄第 14 行：如第 1 圖所示，於儲存兩位元之先前技術記憶胞中，源極 12 與汲極 14 形成於半導體基板 10，其間為通道 16；基板上依序形成氧化矽層 18、捕捉層 20（例如氮化矽）與氧化矽層 22，閘極 24 位於層 22 上；以熱電子注入於汲極 14 附近之捕捉層 20 程式化，每一位元之讀取與程式化方向相反、源極與汲極交替，增加周邊電路。PDF 第 11 頁第 3 欄第 20 行行號標記之下至近第 50 行：第 2 圖之記憶胞結構：P 型基板 30 中具 N 型摻雜之第二井 32 作為源極端；作為字線之嵌入式閘結構 34 與具 P 型摻雜之第一井 36 交替排列於其表面；具 N 型摻雜之擴散汲極 38 形成於第一井 36 上；每一閘結構 34 包含作為閘極之導電層 40，以及由第一氧化層 42、捕捉層 44 與第二氧化層 46 構成之 ONO 膜；導電層 48（例如摻雜多晶矽）作為位元線連接各擴散汲極 38，並以絕緣層 50 與閘結構 34 隔離。PDF 第 11 頁第 3 欄第 50 行至第 4 欄第 9 行：第 3 圖之記憶胞包含 P 型基板 30 中之第二井 32；第一 P 型井 52、嵌入式閘結構 34 與第二 P 型井 54 並列於第二井 32 上；閘結構下方之 N 型摻雜區 56 作為源極端；井 52 與 54 上之擴散汲極 38 由導電層 48 連接；閘結構側壁之一對間隙壁 58 將其與層 48 隔離；閘結構包含導電層 40、第一氧化層 42、捕捉層 44 與第二氧化層 46，絕緣層 50 位於層 40 上；捕捉層 44 位於左右兩側之部分為儲存左位元 60 與右位元 62 之電荷捕捉區。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–4 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6490196B1 claims a method of programming, reading and erasing a flash memory cell capable of storing two bits (“left” bit and “right” bit) of information, the cell comprising an embedded gate electrode formed in a trench of a substrate and isolated from it by an ONO layer deposited on an interior surface of the trench, an N-type drain region on the substrate surface next to the embedded gate electrode, an N-type source region beneath the trench in the substrate at a distance from the drain region, and left and right P-type doping regions formed in the substrate between the drain and source regions on the left and right sides of the embedded gate electrode; the method comprises executing a programming process (a negative word line voltage on the gate electrode, a positive bit line voltage on the drain region, the source region and first doping region grounded, a negative voltage on the second doping region), an erase process (a positive word line voltage on the gate electrode, the drain region floating, the source region and one of the first and second doped regions grounded, a negative voltage on the other) and a read process (a positive word line voltage on the gate electrode, the drain region and first doping region grounded, a positive source line voltage lower than the word line voltage on the source region, a negative voltage on the second doping region).",
+            "limitations": [
+              "Preamble: a method of programming, reading and erasing a flash memory cell capable of storing two bits (“left” bit and “right” bit) of information, the cell comprising an embedded gate electrode formed in a trench of a substrate and isolated from the substrate by an ONO layer deposited on an interior surface of the trench, an N-type drain region located on the surface of the substrate next to the embedded gate electrode, an N-type source region located beneath the trench in the substrate and at a distance from the drain region, and left and right P-type doping regions formed, respectively, between the drain region and the source region on the left and right sides of the embedded gate electrode in the substrate.",
+              "Executing a programming process comprising the steps of: applying a negative word line voltage on the gate electrode; applying a positive bit line voltage on the drain region; grounding the source region and the first doping region; and applying a negative voltage on the second doping region.",
+              "Executing an erase process comprising the steps of: applying a positive word line voltage on the gate electrode; floating the drain region; grounding the source region and one of the first doped region and the second doped region; and applying a negative voltage on the other one of the first doped region and the second doped region.",
+              "Executing a read process comprising the steps of: applying a positive word line voltage on the gate electrode; grounding the drain region and the first doping region; applying a positive source line voltage that is lower than the word line voltage on the source region; and applying a negative voltage on the second doping region."
+            ],
+            "dependentClaimBoundary": "All 4 claims are printed on PDF pages 12-13 (printed columns 6-8); Claim 1 starts on PDF page 12, column 6, the line after \"What is claimed is:\" (just above gutter mark 20), and ends on the line after gutter mark 60. Root read their numbering and dependency from the original page images: Claims 1 and 3 are independent; Claim 2 depends on Claim 1 and Claim 4 on Claim 3. Claim 3 recites the same method for a cell with a P-type drain region, a P-type source region and left and right N-type doped regions, with the voltage signs reversed: programming with a positive word line voltage, a negative bit line voltage and a positive voltage on the second doping region; erasing with a negative word line voltage and a positive voltage on the other doping region; reading with a negative word line voltage, a negative source line voltage lower than the word line voltage and a positive voltage on the second doping region. The dependent claims recite that the drain region may be grounded during the erase process (Claims 2 and 4). Claim 1 names the regions \"doping region\" in the programming and read steps and \"doped region\" in the erase steps; kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (heading printed \"BRIEF DESCRIPTION OF DRAWINGS\", starting at the foot of PDF page 10, printed column 2, and continued on PDF page 11, column 3) lists FIG. 1 as a schematic diagram depicting the structure of an electrically erasable programmable ROM according to the prior art; FIG. 2 as a schematic diagram depicting the structure of the memory cells according to the invention; and FIG. 3 as a schematic diagram depicting the structure of a memory cell according to the invention. PDF page 10, column 1, near gutter mark 45 to column 2, line 14: as shown in FIG. 1, in a prior art memory cell storing two binary bits, a source 12 and a drain 14 are formed in a semiconductor substrate 10 with a channel 16 between them; a silicon oxide layer 18, a trapping layer 20 (such as silicon nitride) and a silicon oxide layer 22 are formed on the substrate and a gate 24 on layer 22; programming is by hot electron injection into the trapping layer 20 near the drain 14, and reading and programming are performed in opposite directions for each bit, with the source and drain alternating, which adds to the periphery circuits. PDF page 11, column 3, from just below gutter mark 20 to near mark 50: in the cell structure of FIG. 2 a second well 32 with an N-type dopant in a P-type substrate 30 serves as a source terminal; embedded gate structures 34 serving as word lines and first wells 36 with a P-type dopant alternate on its surface; a diffusion drain 38 with an N-type dopant is formed on the first well 36; each gate structure 34 comprises a conductive layer 40 serving as a gate and an ONO film of a first oxide layer 42, a trapping layer 44 and a second oxide layer 46; a conductive layer 48 (such as doped polysilicon) serves as a bit line connecting the diffusion drains 38 and is isolated from the gate structure 34 by an insulating layer 50. PDF page 11, column 3, line 50 to column 4, line 9: the cell of FIG. 3 comprises a second well 32 in a P-type substrate 30; a first P-type well 52, an embedded gate structure 34 and a second P-type well 54 lie in parallel on the well 32; an N-type doped region 56 beneath the gate structure serves as a source terminal; diffusion drains 38 on the wells 52 and 54 are connected by a conductive layer 48; a pair of spacers 58 on the sidewalls of the gate structure isolate it from layer 48; the gate structure comprises a conductive layer 40, a first oxide layer 42, a trapping layer 44 and a second oxide layer 46, with an insulating layer 50 on layer 40; the portions of the trapping layer 44 on the left and right sides are charge-trapping regions storing a left bit 60 and a right bit 62. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-4, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 10,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/8 張，圖說印為「Fig. 1  Prior art」）於圖式簡單說明（PDF 第 10 頁第 2 欄）列為先前技術之電可抹除可程式化 ROM 結構示意圖。PDF 第 10 頁第 1 欄近第 45 行至第 2 欄第 14 行說明之。root 見基板 10 上左側 N+ 區 12 與右側 N+ 區 14；其間閘堆疊自表面向上為薄層 18、斜線層 20、白色層 22 與粗斜線閘極 24；兩個虛線圓標示層 20 位於通道 16 上方之兩端；堆疊下方兩組相反箭頭，一組 Program（向右）與 Read（向左）旁印「Right bit」，另一組 Program（向左）與 Read（向右）旁印「Left bit」。與所引段落（每一位元之讀取與程式化方向相反）一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 8; caption printed \"Fig. 1  Prior art\") is listed in the brief description (PDF page 10, column 2) as a schematic diagram depicting the structure of an electrically erasable programmable ROM according to the prior art. PDF page 10, column 1, near gutter mark 45 to column 2, line 14 describe it. Root found an N+ region 12 at the left and an N+ region 14 at the right on the substrate 10; between them a gate stack, from the surface up a thin layer 18, a hatched layer 20, a white layer 22 and a thick hatched gate 24; two dashed circles mark the two ends of layer 20 over the channel 16; under the stack two pairs of opposite arrows, Program (rightward) and Read (leftward) beside the words Right bit, and Program (leftward) and Read (rightward) beside the words Left bit. This is consistent with the cited passage (reading and programming in opposite directions for each bit)."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 11,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/8 張，圖說印為「Fig. 2」）於圖式簡單說明（PDF 第 11 頁第 3 欄）列為本發明記憶胞結構示意圖。PDF 第 11 頁第 3 欄第 20 行行號標記之下至近第 50 行說明之。root 見兩側為波浪斷線之剖面：底部基板 30 上之井 32；三個溝槽閘結構（左者以箭頭標 34）自表面沉入井 32，各具點狀導電填充（中者標 40），內襯斜線層（右者標 42、44、46），頂部為白色方塊（中者標 50）；溝槽之間為區域 36 及表面薄區（標 38）；層 48 覆蓋於三者之上。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 8; caption printed \"Fig. 2\") is listed in the brief description (PDF page 11, column 3) as a schematic diagram depicting the structure of the memory cells according to the invention. PDF page 11, column 3, from just below gutter mark 20 to near mark 50 describe it. Root found a cross-section with wavy break lines at both sides: a well 32 on a substrate 30 at the bottom; three trench gate structures (34 by an arrow on the left one) sunk from the surface into well 32, each with a dotted conductive fill (40 on the middle one), lined by hatched layers (42, 44 and 46 on the right one) and capped by a white block (50 on the middle one); between the trenches a region 36 and thin surface regions (38); a layer 48 spans the top over all three. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 11,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/8 張，圖說印為「Fig. 3」）於圖式簡單說明列為本發明一記憶胞結構示意圖。PDF 第 11 頁第 3 欄第 50 行至第 4 欄第 9 行說明之。root 見兩側虛線之間之單一記憶胞剖面：底部基板 30、其上井 32，再上為溝槽閘結構左右兩側之井 52（左）與 54（右）；溝槽閘具點狀填充，內襯層 42、44、46，頂部方塊 50，頂角有深色間隙壁 58；兩側表面薄區 38；溝槽底部下方區域 56；頂部層 48；沿溝槽左右壁之兩個虛線橢圓以箭頭 60（左）與 62（右）標示。與所引段落（左位元 60、右位元 62 之電荷捕捉區）一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 8; caption printed \"Fig. 3\") is listed in the brief description as a schematic diagram depicting the structure of a memory cell according to the invention. PDF page 11, column 3, line 50 to column 4, line 9 describe it. Root found a cross-section of one cell between dashed side lines: a substrate 30 at the bottom, a well 32 above it, then wells 52 (left) and 54 (right) on either side of one trench gate structure with a dotted fill, lined by layers 42, 44 and 46 and capped by block 50 with dark spacers 58 at its top corners; thin surface regions 38 at both sides; a region 56 under the trench bottom; a layer 48 at the top; two dashed ovals along the left and right trench walls are marked by arrows 60 (left) and 62 (right). This is consistent with the cited passage (charge-trapping regions of the left bit 60 and the right bit 62)."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "ememory",
@@ -8122,7 +8302,94 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/5f/5f/71/357c409c2d99db/US6487116.pdf",
         "note": "Actual Google-hosted copy of the USPTO grant PDF page 1 visually checked for US6487116B2, kind B2, full title, application number, filing/grant dates, complete inventor list Sakhawat M. Khan; George J. Korsh and printed (73) assignee Silicon Storage Technology, Inc. Actual PDF bytes fingerprinted. Page 1 prints the related-application chain listed here. priorityDate summarizes its earliest printed filing date, not an entitlement finding. Claim 1, figure meaning, current ownership, legal status, expiry, product mapping, priority entitlement and complete global family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6487116B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 16,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/5f/5f/71/357c409c2d99db/US6487116.pdf",
+          "pdfSHA256": "e26d3112d3a07fdfc931b4723e3a6e67de32da647c91c731865e332de0ebc22d",
+          "date": "2002-11-26",
+          "dateKind": "published",
+          "page": 16,
+          "printedColumn": 13
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch56-audit.json#US6487116B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6487116B2 請求項 1 界定一種積體電路記憶體系統，包含：控制該系統操作之控制方塊；多個記憶胞，每一記憶胞包含源極、汲極、控制閘與浮動閘，浮動閘能儲存電荷，記憶胞可依輸入至該系統之輸入信號，以熱載子注入將電荷注入浮動閘而程式化；以及回應控制方塊之電路手段，以一組定時關係對所選記憶胞之源極、汲極與控制閘施加預選電壓，並提供與輸入信號無關之定電流，該電流流經所選記憶胞之源極與汲極之間，以判定其浮動閘所儲存之電荷量，從而讀出對應該電荷量之信號。",
+            "limitations": [
+              "前言：一種積體電路記憶體系統。",
+              "控制該積體電路記憶體系統操作之控制方塊。",
+              "多個記憶胞，每一記憶胞包含源極、汲極、控制閘與浮動閘；浮動閘能儲存電荷；記憶胞可依輸入至該積體電路記憶體系統之輸入信號，以熱載子注入將電荷注入浮動閘而程式化。",
+              "回應控制方塊之電路手段，用以一組定時關係對所選記憶胞之源極、汲極與控制閘施加預選電壓，並提供與輸入信號無關之定電流，該電流流經所選記憶胞之源極與汲極之間，以判定所選記憶胞浮動閘所儲存之電荷量，從而讀出對應所儲存電荷量之信號。"
+            ],
+            "dependentClaimBoundary": "全部 8 項請求項印於 PDF 第 16 頁（印刷第 13–14 欄）；請求項 1 始於第 13 欄「What is claimed is:」之下一行（第 45 行行號標記之上），延續至第 14 欄第 15 行行號標記之行。root 從原頁影像讀取其編號與依附關係：請求項 1 與 5 為獨立請求項；請求項 2 與 3 依附請求項 1，4 依附 3；6 與 7 依附 5，8 依附 7。請求項 5 界定於此類記憶體系統中讀取記憶胞之方法：以一組定時關係對所選記憶胞之源極、汲極與控制閘施加電壓，並提供與輸入信號無關、流經源極與汲極之間之定電流，以判定浮動閘所儲存之電荷量並讀出對應信號。附屬項界定：定時關係取決於記憶胞特性（請求項 2、4）或由控制方塊控制（請求項 3）；由記憶胞特性設定定時關係（請求項 6、8）或由系統中之控制方塊設定（請求項 7）。請求項 2 印為「The new integrated circuit memory system of claim 1」，照原文保留。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 11 頁印刷第 3 欄）將第 1 圖列為先前技術已知之非揮發性記憶胞熱載子注入程式化原理之概括說明；第 2A–2D 圖（印為「FIGS. 2A–2D sows」）為依熱載子注入原理程式化之各種記憶胞製程設計之四個先前技術例；第 3 圖為依本發明一實施例使用之非揮發性記憶胞熱載子注入程式化原理之概括說明。PDF 第 10 頁第 1 欄近第 45 行至第 2 欄第 8 行：第 1 圖之非揮發性記憶胞 100：電荷儲存於由二氧化矽包圍之浮動閘 105，浮動閘形成於源極 115 與汲極 120 擴散區間之矽通道 110 附近，其電壓由儲存電荷及與控制閘 125、源極 115、汲極 120 與通道 110 之電容耦合決定；程式化經氧化層 130 以熱載子注入進行，需通道中之高電場區 Eh 135 使電子變熱（源極電流 Is 140、汲極電流 Id 145），以及吸引熱電子至浮動閘之垂直電場 Ev 150，形成浮動閘充電電流 Ig 155。PDF 第 10 頁第 2 欄第 10–24 行：第 2A–2D 圖為使用熱載子注入之記憶胞例：偏壓於飽和模式之通道熱電子注入（CHEI）記憶胞 200A，高電場區 Eh 235A 位於汲極 220A 與通道飽和點 260A 之間；將控制閘 225B 延伸於源極端 215B 之通道 210B 上方而於通道中段產生高 Eh 235B 之記憶胞 200B，或以同樣方式（Eh 235C、控制閘 225C、通道 210C、源極端 215C）並具額外閘極 270C 之高效率源極側通道熱電子注入（HESSCHEI）記憶胞 200C（原句將 B 與 C 標號並列）；以及於源極 215D 附近產生高 Eh 235D 之源極側注入（SSI）記憶胞 200D。PDF 第 11 頁第 4 欄第 25 行行號標記至近第 65 行：第 3 圖之非揮發性記憶胞 300 以熱載子注入程式化（假設為 n 通道，電子加入浮動閘 305）；控制閘 325 可代表多個控制閘；通道 310 中自源極 315 流向汲極 320 之電子形成源極電流 Is 340 與汲極電流 Id 345；高電場區 Eh 335 產生熱電子；垂直電場 Ev 350 吸引部分熱電子經氧化層 330 至浮動閘 305，形成充電電流 Ig 355，其相對 Is 340 或 Id 345 甚小且與之成比例；Ig 355 僅在電荷變化小（Ig 355 小或程式化時間短）時可視為常數，假設程式化期間 Ig 355 維持不變，電荷變化與 Ig 355 乘以程式化時間直接相關。第 2C 圖圖面印「HESSCHE」，說明書文字為「HESSCHEI」，兩者照原文保留。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–8 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6487116B2 claims an integrated circuit memory system comprising: a control block controlling operations of the system; a plurality of memory cells, each comprising a source, drain, control gate and floating gate, the floating gate capable of storing electric charge, the memory cells programmable by hot carrier injection of electric charge to the floating gate corresponding to input signals to the system; and circuit means, responsive to the control block, for applying preselected voltages to the source, drain and control gate of a selected memory cell in a set of timed relationships and for providing a constant current independently of the input signals, the current flowing between the source and drain of the selected cell to determine the amount of charge stored in its floating gate to read signals corresponding to the stored amount of charge.",
+            "limitations": [
+              "Preamble: an integrated circuit memory system.",
+              "A control block controlling operations of the integrated circuit memory system.",
+              "A plurality of memory cells, each comprising a source, drain, control gate and floating gate; the floating gate capable of storing electric charge; the memory cells programmable by hot carrier injection of electric charge to the floating gate corresponding to input signals to the integrated circuit memory system.",
+              "Circuit means, responsive to the control block, for applying preselected voltages to the source, drain and control gate of a selected memory cell in a set of timed relationships and for providing a constant current independently of the input signals, the current flowing between the source and drain of the selected memory cell to determine an amount of charge stored in its floating gate to read signals corresponding to the stored amount of charge."
+            ],
+            "dependentClaimBoundary": "All 8 claims are printed on PDF page 16 (printed columns 13-14); Claim 1 starts in column 13 on the line after \"What is claimed is:\" (just above gutter mark 45) and continues to the line at gutter mark 15 of column 14. Root read their numbering and dependency from the original page image: Claims 1 and 5 are independent; Claims 2 and 3 depend on Claim 1 and Claim 4 on Claim 3; Claims 6 and 7 depend on Claim 5 and Claim 8 on Claim 7. Claim 5 recites, in such a memory system, a method for reading the memory cells: applying voltages to the source, drain and control gate of a selected cell in a set of timed relationships and providing a constant current independently of the input signals, flowing between source and drain, to determine the charge stored on the floating gate and read signals corresponding to it. The dependent claims recite: timed relationships dependent upon characteristics of the memory cells (Claims 2 and 4) or controlled by the control block (Claim 3); setting the timed relationships from characteristics of the cells (Claims 6 and 8) or by a control block in the system (Claim 7). Claim 2 is printed \"The new integrated circuit memory system of claim 1\"; kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 11, printed column 3) lists FIG. 1 as a generalized description of the principles of hot carrier injection programming in a nonvolatile memory cell, as is known in the prior art; FIGS. 2A-2D (printed \"FIGS. 2A–2D sows\") as four prior art examples of various cell process designs which program on the principle of hot carrier injection; and FIG. 3 as a generalized description of the principles of hot carrier injection programming in a nonvolatile memory cell used in accordance with one embodiment of the invention. PDF page 10, column 1, near gutter mark 45 to column 2, line 8: in the nonvolatile memory cell 100 of FIG. 1 charge is stored on a floating gate 105 surrounded by silicon dioxide and formed near a silicon channel 110 between a source 115 and a drain 120 diffusion region; its voltage is set by the stored charge and the capacitive coupling to a control gate 125, source 115, drain 120 and channel 110; programming passes charge through an oxide 130 by hot carrier injection, which needs a high electric field region Eh 135 in the channel to make the electrons hot (source current Is 140, drain current Id 145) and a vertical field Ev 150 attracting them to the floating gate, creating a floating gate charging current Ig 155. PDF page 10, column 2, lines 10-24: FIGS. 2A-2D show cells using hot carrier injection: a Channel Hot Electron injection (CHEI) cell 200A biased in saturation, with a high field region Eh 235A between a drain 220A and a point of channel saturation 260A; a cell 200B generating a high Eh 235B midway in the channel by extending a control gate 225B over a channel 210B on a source end 215B, or a High Efficiency Source Side Channel Hot Electron Injection (HESSCHEI) cell 200C doing the same (Eh 235C, control gate 225C, channel 210C, source end 215C) with an additional gate 270C (the printed sentence lists the B and C numerals together); and a Source Side injection (SSI) cell 200D with a high Eh 235D near a source 215D. PDF page 11, column 4, from gutter mark 25 to near mark 65: the nonvolatile memory cell 300 of FIG. 3 is programmed by hot carrier injection (assumed n-channel, electrons added to a floating gate 305); a control gate 325 may represent several control gates; electrons flowing in a channel 310 from a source 315 to a drain 320 form a source current Is 340 and a drain current Id 345; a high field region Eh 335 produces hot electrons; a vertical field Ev 350 attracts some of them through an oxide 330 to the floating gate 305, creating a charging current Ig 355, small compared with and proportional to Is 340 or Id 345; Ig 355 can be assumed constant only for small charge changes (small Ig 355 or a short programming time), and assuming Ig 355 stays constant during programming, the charge change is directly related to Ig 355 times the programming time. The drawing of FIG. 2C prints \"HESSCHE\" and the specification writes \"HESSCHEI\"; both are kept as printed. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-8, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 10,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/7 張，與第 2A、2B 圖同頁，圖說以斜體印為「Prior Art」與「FIG._1」）於圖式簡單說明（PDF 第 11 頁第 3 欄）列為先前技術已知之非揮發性記憶胞熱載子注入程式化原理之概括說明。PDF 第 10 頁第 1 欄近第 45 行至第 2 欄第 8 行說明之。root 見記憶胞 100：Control Gate 125 位於 Floating Gate 105 之上；下方左為 Source 115、右為 Drain 120，其間通道 110；箭頭 130 指向浮動閘下之間隙（氧化層）；粗黑箭頭沿通道自源極指向汲極，近源極標 Is 140、近汲極標 Id 145，其下標 Eh 135；近汲極處自通道箭頭升起向上箭頭 Ig 155 至浮動閘，旁有向下短箭頭 Ev 150。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 7, which also holds FIGS. 2A and 2B; caption printed in italics \"Prior Art\" over \"FIG._1\") is listed in the brief description (PDF page 11, column 3) as a generalized description of the principles of hot carrier injection programming in a nonvolatile memory cell, as is known in the prior art. PDF page 10, column 1, near gutter mark 45 to column 2, line 8 describe it. Root found cell 100: Control Gate 125 above Floating Gate 105; below, Source 115 at the left and Drain 120 at the right with the channel 110 between them; an arrow 130 points to the gap under the floating gate (the oxide); a thick black arrow runs along the channel from source to drain, labelled Is 140 near the source and Id 145 near the drain, with Eh 135 under it; near the drain an upward arrow Ig 155 rises from the channel arrow to the floating gate beside a short downward arrow Ev 150. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 10,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2A–2D 圖（第 2A、2B 圖在 PDF 第 3 頁第 1/7 張，第 2C、2D 圖在 PDF 第 4 頁第 2/7 張，圖說各以斜體印為「Prior Art」與「FIG._2A」至「FIG._2D」）於圖式簡單說明以一項（印為「FIGS. 2A–2D sows」）列為依熱載子注入原理程式化之各種記憶胞製程設計之四個先前技術例。PDF 第 10 頁第 2 欄第 10–24 行說明之。root 見：第 2A 圖記憶胞 200A，通道為朝汲極 220A 變薄之黑色楔形，260A 標於楔形細端，Eh 235A 位於近汲極之間隙下，其下印「CHEI」；第 2B 圖記憶胞 200B，階梯狀控制閘 225B 跨於源極側通道與浮動閘之上，源極端 215B，黑色通道 210B 中段有間隙，Eh 235B 位於其下；第 2C 圖記憶胞 200C，如第 2B 圖另有小閘極方塊 270C，標 225C、215C、210C、Eh 235C，其下印「HESSCHE」；第 2D 圖記憶胞 200D，於源極端 215D 有向上小箭頭至浮動閘，Eh 235D 位於其下，其下印「SSI」。說明書稱第 2C 圖記憶胞為「HESSCHEI」，圖面印「HESSCHE」，兩者照原文保留；其餘與所引段落一致。",
+              "en": "FIGS. 2A-2D (FIGS. 2A and 2B on PDF page 3, sheet 1 of 7; FIGS. 2C and 2D on PDF page 4, sheet 2 of 7; each caption printed in italics \"Prior Art\" over \"FIG._2A\" to \"FIG._2D\") are listed in the brief description in one entry (printed \"FIGS. 2A–2D sows\") as four prior art examples of various cell process designs which program on the principle of hot carrier injection. PDF page 10, column 2, lines 10-24 describe them. Root found: in FIG. 2A cell 200A, a channel drawn as a black wedge thinning toward the drain 220A, 260A at the thin end of the wedge and Eh 235A under the gap near the drain, with the word CHEI printed below; in FIG. 2B cell 200B, a stepped control gate 225B over the source-side channel and the floating gate, source end 215B, a black channel 210B with a gap midway and Eh 235B under it; in FIG. 2C cell 200C, as FIG. 2B with a further small gate box 270C, labelled 225C, 215C, 210C and Eh 235C, with the word HESSCHE printed below; in FIG. 2D cell 200D, a small upward arrow to the floating gate at the source end 215D with Eh 235D under it and the word SSI printed below. The specification calls the FIG. 2C cell \"HESSCHEI\" and the drawing prints \"HESSCHE\"; both are kept as printed; the rest is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 11,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 2/7 張，與第 2C、2D 圖同頁，圖說以斜體印為「FIG._3」，未印「Prior Art」）於圖式簡單說明列為依本發明一實施例使用之非揮發性記憶胞熱載子注入程式化原理之概括說明。PDF 第 11 頁第 4 欄第 25 行行號標記至近第 65 行說明之。root 見記憶胞 300，畫法同第 1 圖但通道箭頭為細線：Control Gate 325、Floating Gate 305、Source 315、Drain 320、通道 310、氧化層箭頭 330，通道箭頭標 Is 340 與 Id 345，其下 Eh 335，向上箭頭 Ig 355 與向下箭頭 Ev 350。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 2 of 7, which also holds FIGS. 2C and 2D; caption printed in italics \"FIG._3\" without the words Prior Art) is listed in the brief description as a generalized description of the principles of hot carrier injection programming in a nonvolatile memory cell used in accordance with one embodiment of the invention. PDF page 11, column 4, from gutter mark 25 to near mark 65 describe it. Root found cell 300, drawn as FIG. 1 but with a thin channel arrow: Control Gate 325, Floating Gate 305, Source 315, Drain 320, channel 310 and the oxide arrow 330; the channel arrow is labelled Is 340 and Id 345 with Eh 335 under it, and the upward arrow Ig 355 stands beside the downward arrow Ev 350. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
@@ -8176,7 +8443,98 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/95/4e/9f/b45854d3b8fb01/US6529409.pdf",
         "note": "Actual Google-hosted copy of the USPTO grant PDF page 1 visually checked for US6529409B1, kind B1, full title, application number, filing/grant dates, complete inventor list Tam Nguyen; Michael Briner and printed (73) assignee Silicon Storage Technology, Inc. Actual PDF bytes fingerprinted. No earlier-priority statement is printed on the visually reviewed front page; priorityDate is null, not replaced by the filing date. Claim 1, figure meaning, current ownership, legal status, expiry, product mapping, priority entitlement and complete global family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6529409B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+        "reviewedOn": "2026-11-15",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 8,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/95/4e/9f/b45854d3b8fb01/US6529409.pdf",
+          "pdfSHA256": "a52838bb5740e8ca04705a4e880c570549d55e74204a3f83f5cb777d4e010e38",
+          "date": "2003-03-04",
+          "dateKind": "published",
+          "page": 8,
+          "printedColumn": 7
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch56-audit.json#US6529409B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6529409B1 請求項 1 界定一種積體記憶體電路，包含：具第一數量非揮發性記憶胞之第一陣列；具第二數量非揮發性記憶胞之第二陣列；具第三數量非揮發性記憶胞之第三陣列；以及具第四數量非揮發性記憶胞之第四陣列；其中第三數量不同於第一數量，第一至第四陣列以協同連結方式，使包含其中至少一個陣列之第一記憶胞庫被讀取時，包含其餘陣列之第二記憶胞庫同時被程式化或抹除，且每一陣列皆可動態選擇用於讀取及程式化或抹除操作。",
+            "limitations": [
+              "前言：一種積體記憶體電路。",
+              "具第一數量非揮發性記憶胞之第一陣列。",
+              "具第二數量非揮發性記憶胞之第二陣列。",
+              "具第三數量非揮發性記憶胞之第三陣列。",
+              "具第四數量非揮發性記憶胞之第四陣列。",
+              "第三數量不同於第一數量；第一、第二、第三與第四陣列以協同連結之方式，使包含其中至少一個陣列之第一記憶胞庫被讀取時，包含其餘陣列之第二記憶胞庫同時被程式化或抹除；且第一、第二、第三與第四陣列每一者皆可動態選擇用於讀取及程式化或抹除操作。"
+            ],
+            "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 8 頁（印刷第 7–8 欄）；請求項 1 始於第 7 欄「What is claimed is:」之下一行（第 25 行行號標記之上），止於第 40 行行號標記之下一行。root 從原頁影像讀取其編號與依附關係：請求項 1、10 與 14 為獨立請求項；請求項 2、5、6、7、8 依附請求項 1，3 依附 2，4 依附 3，9 依附 8；11、12、13 依附 10；15、16、18 依附 14，17 依附 16，19 依附 18，20 依附 19。請求項 10 界定一種並行快閃記憶體積體電路：第一至第四快閃記憶胞陣列，第一與第二陣列為第一大小、第三與第四陣列為不同之第二大小，耦接使第一陣列庫被選擇進行第一操作時，第二陣列庫同時被選擇進行第二操作，且架構相對第一軸對稱。請求項 14 界定於並行快閃記憶體電路中執行同時操作之方法：提供第一大小之第一、第二陣列與不同第二大小之第三、第四陣列；選擇包含至少一個陣列之第一陣列庫與包含其餘陣列之第二陣列庫；對第一陣列庫執行讀取，同時對第二陣列庫執行程式化／抹除，每一陣列可動態選擇。附屬項界定：各數量或大小之關係（請求項 2–4、11、16）與所列大小組合 1X、2X、4X、3X 或 1X、1X、2X、4X 或 1X、1X、3X、3X、8X（請求項 5、6、9）；相對第一軸對稱（請求項 7、15）或相對第二軸不對稱（請求項 12）之架構；第五陣列與第三、第四記憶胞庫（請求項 8）或第三大小之第五陣列（請求項 18–19）；各陣列具 X 解碼器方塊與 Y 解碼器方塊（請求項 13）；第一、第二大小約為八與二十四百萬位元（請求項 17）；第一、第二、第三大小約為八、二十四與六十四百萬位元（請求項 20）。這些請求項之範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 6 頁印刷第 3 欄）將第 1 圖列為先前技術並行快閃記憶體電路示意圖；第 2 圖為依本發明較佳實施例之並行快閃記憶體積體電路示意圖；第 3 圖為依本發明第二實施例之並行快閃記憶體積體電路示意圖。PDF 第 5 頁第 1 欄第 25 行至該欄末：第 1 圖之先前技術並行快閃記憶體電路 10 具四個相同大小（1X）之陣列 12、14、16 與 18；X 解碼器方塊 20、22、24、26 與 Y 解碼器方塊 28、30、32、34 耦接各陣列，並經邏輯電路 44、46 耦接位址匯流排 36、38；感測放大器方塊 48、50、52、54 經邏輯電路 56、58 耦接資料匯流排 40、42；暫存器 60 決定哪些陣列構成記憶庫 1 與 2；位址匯流排 36 與資料匯流排 40 存取記憶庫 1，位址匯流排 38 與資料匯流排 42 存取記憶庫 2，故一記憶庫可在另一記憶庫程式化或抹除時被讀取。PDF 第 6 頁第 3 欄第 45 行行號標記之下至 PDF 第 7 頁第 5 欄第 31 行：第 2 圖之並行快閃記憶體積體電路 110 具四個陣列 112、114、116 與 118，X 解碼器方塊 120、122、124、126 與 Y 解碼器方塊 128、130、132、134，各解碼器方塊耦接位址匯流排 136；各陣列記憶胞數量不同：112 與 114 實質相同大小（1X），116 與 118 各為其三倍（3X），架構不均等但相對第一（縱向）軸 138 對稱（例如 64M 電路中之 8M 與 24M 陣列），提供 1X/7X 至 7X/1X 之讀取與程式化／抹除記憶庫大小組合。PDF 第 7 頁第 5 欄第 30 行行號標記之下至近第 60 行：第 3 圖之並行快閃電路 150 與電路 110 實質相同，惟增加大小 8X 之陣列 140、X 解碼器方塊 142 與 Y 解碼器方塊 144，耦接位址匯流排 136（例如具 8M、24M 與 64M 陣列之 128M 電路），提供 1X/15X 至 15X/1X 之記憶庫大小組合。說明書稱第 2 圖之軸為「axis 138」；圖面兩半之間之虛線標為 128，該標號亦印於陣列 112 之 Y 解碼器，兩者照原文保留。說明書內容僅限上述揭露段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6529409B1 claims an integrated memory circuit comprising: a first array having a first amount of non-volatile memory cells; a second array having a second amount; a third array having a third amount; and a fourth array having a fourth amount; wherein the third amount is different from the first amount, and the first, second, third and fourth arrays are cooperatively linked in a manner which allows a first bank of memory cells including at least one of the arrays to be read while a second bank of memory cells including the remaining arrays is simultaneously programmed or erased, and wherein each of the arrays is dynamically selectable for read and program or erase operations.",
+            "limitations": [
+              "Preamble: an integrated memory circuit.",
+              "A first array having a first amount of non-volatile memory cells.",
+              "A second array having a second amount of non-volatile memory cells.",
+              "A third array having a third amount of non-volatile memory cells.",
+              "A fourth array having a fourth amount of non-volatile memory cells.",
+              "The third amount is different from the first amount; the first, second, third and fourth arrays are cooperatively linked in a manner which allows a first bank of memory cells including at least one of the arrays to be read, while a second bank of memory cells including the remaining arrays is simultaneously programmed or erased; and each of the first, second, third and fourth arrays is dynamically selectable for read and program or erase operations."
+            ],
+            "dependentClaimBoundary": "All 20 claims are printed on PDF page 8 (printed columns 7-8); Claim 1 starts in column 7 on the line after \"What is claimed is:\" (just above gutter mark 25) and ends on the line after gutter mark 40. Root read their numbering and dependency from the original page image: Claims 1, 10 and 14 are independent; Claims 2, 5, 6, 7 and 8 depend on Claim 1, Claim 3 on Claim 2, Claim 4 on Claim 3 and Claim 9 on Claim 8; Claims 11, 12 and 13 depend on Claim 10; Claims 15, 16 and 18 depend on Claim 14, Claim 17 on Claim 16, Claim 19 on Claim 18 and Claim 20 on Claim 19. Claim 10 recites an integrated circuit for concurrent flash memory: first to fourth arrays of flash memory cells, the first and second of a first size and the third and fourth of a different second size, coupled so that a first bank of arrays is selected for a first operation while a second bank is simultaneously selected for a second operation, with an architecture symmetrical about a first axis. Claim 14 recites a method of performing simultaneous operations within a concurrent flash memory circuit: providing first and second arrays of a first size and third and fourth arrays of a different second size; selecting a first bank including at least one array and a second bank of the remaining arrays; and reading the first bank while simultaneously performing a program/erase operation on the second, each array dynamically selectable. The dependent claims recite: relations of the amounts or sizes (Claims 2-4, 11 and 16) and the listed size sets 1X, 2X, 4X and 3X, or 1X, 1X, 2X and 4X, or 1X, 1X, 3X, 3X and 8X (Claims 5, 6 and 9); an architecture symmetrical about a first axis (Claims 7 and 15) or asymmetrical about a second axis (Claim 12); a fifth array with third and fourth banks (Claim 8) or a fifth array of a third size (Claims 18-19); an X-decoder block and a Y-decoder block in each array (Claim 13); first and second sizes of about eight and 24 megabits (Claim 17); first, second and third sizes of about eight, twenty-four and sixty-four megabits (Claim 20). The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 6, printed column 3) lists FIG. 1 as a schematic diagram illustrating a prior art concurrent flash memory circuit; FIG. 2 as a schematic diagram illustrating an integrated circuit for concurrent flash memory in accordance with a preferred embodiment of the invention; and FIG. 3 as a schematic diagram illustrating an integrated circuit for concurrent flash memory in accordance with a second embodiment of the invention. PDF page 5, column 1, line 25 to the end of the column: the prior art concurrent flash memory circuit 10 of FIG. 1 has four arrays 12, 14, 16 and 18 of equal size (1X); X-decoder blocks 20, 22, 24 and 26 and Y-decoder blocks 28, 30, 32 and 34 are coupled to the arrays and, through logic circuitry 44, 46, to address buses 36, 38; sense amplifier blocks 48, 50, 52 and 54 are coupled to data buses 40, 42 through logic circuitry 56, 58; a register 60 determines which arrays form memory banks 1 and 2; address bus 36 and data bus 40 access bank 1 and address bus 38 and data bus 42 bank 2, so one bank can be read while the other is programmed or erased. PDF page 6, column 3, from just below gutter mark 45 to PDF page 7, column 5, line 31: the integrated circuit 110 for concurrent flash memory of FIG. 2 has four arrays 112, 114, 116 and 118, X-decoder blocks 120, 122, 124 and 126 and Y-decoder blocks 128, 130, 132 and 134, each decoder block coupled to an address bus 136; the arrays contain different amounts of cells: 112 and 114 substantially the same size (1X), 116 and 118 each three times that (3X), the architecture uneven but symmetrical about a first (longitudinal) axis 138 (for example 8M and 24M arrays in a 64M circuit), giving bank size combinations from 1X/7X to 7X/1X for reading and programming/erasing. PDF page 7, column 5, from just below gutter mark 30 to near mark 60: the concurrent flash circuit 150 of FIG. 3 is substantially identical to circuit 110 except that an additional array 140 of size 8X, an X-decoder block 142 and a Y-decoder block 144 coupled to the address bus 136 have been added (for example a 128M circuit with 8M, 24M and 64M arrays), giving bank size combinations from 1X/15X to 15X/1X. The specification calls the axis of FIG. 2 \"axis 138\"; in the drawing the dashed line between the two halves is labelled 128, the label also printed on the Y-decoder of array 112; both are kept as printed. The description is limited to these disclosed passages.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 5,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/3 張，圖面轉四分之一圈印製，圖說印為「FIG. 1 (PRIOR ART)」）於圖式簡單說明（PDF 第 6 頁第 3 欄）列為先前技術並行快閃記憶體電路示意圖。PDF 第 5 頁第 1 欄第 25 行至該欄末說明之。root 見電路 10（箭頭）之四個陣列方塊，各為 S/A、1X、Y-DECODER 三格並旁接 X-DECODER：48、12、28 與 20；50、14、30 與 22；32、16、52 與 24；34、18、54 與 26；中央匯流排以雙向箭頭接各解碼器，並接 LOGIC 44（ADDRESS 輸入 36）與 LOGIC 46（ADDRESS 輸入 38）；感測放大器方塊經外側線接 LOGIC 56（DATA 40）與 LOGIC 58（DATA 42）；REGISTER 60 接至邏輯方塊；接 LOGIC 56 與 LOGIC 58 之線旁印 BANK1 與 BANK2。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 3, printed a quarter turn on the sheet; caption printed \"FIG. 1 (PRIOR ART)\") is listed in the brief description (PDF page 6, column 3) as a schematic diagram illustrating a prior art concurrent flash memory circuit. PDF page 5, column 1, line 25 to the end of the column describe it. Root found four array blocks of circuit 10 (arrow), each a row of S/A, 1X and Y-DECODER boxes with an X-DECODER beside it: 48, 12, 28 with 20; 50, 14, 30 with 22; 32, 16, 52 with 24; 34, 18, 54 with 26; a central bus with double-headed arrows to every decoder joins LOGIC 44 (ADDRESS input 36) and LOGIC 46 (ADDRESS input 38); the sense amplifier blocks connect by outer lines to LOGIC 56 (DATA 40) and LOGIC 58 (DATA 42); a REGISTER 60 is wired to the logic blocks; the words BANK1 and BANK2 are printed by the lines to LOGIC 56 and LOGIC 58. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 6,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/3 張，與第 3 圖同頁，圖面轉四分之一圈印製，圖說印為「FIG. 2」）於圖式簡單說明列為依本發明較佳實施例之並行快閃記憶體積體電路示意圖。PDF 第 6 頁第 3 欄第 45 行行號標記之下至 PDF 第 7 頁第 5 欄第 31 行說明之。root 見虛線框內之電路 110（箭頭）：陣列 112（1X）配 Y-DECODER 128 與 X-DECODER 120、114（1X）配 130 與 122、116（3X）配 132 與 124、118（3X）配 134 與 126，3X 方塊畫得較大；位址匯流排 136 自框外進入並以雙向箭頭分接各解碼器；一條兩端具箭頭之虛線於兩半之間穿越外框，標為 128。標號 128 印兩次，一在陣列 112 之 Y-DECODER，一在該虛線；說明書稱此軸為「axis 138」，兩者照原文保留。其餘與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 3, which also holds FIG. 3, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as a schematic diagram illustrating an integrated circuit for concurrent flash memory in accordance with a preferred embodiment of the invention. PDF page 6, column 3, from just below gutter mark 45 to PDF page 7, column 5, line 31 describe it. Root found circuit 110 (arrow) inside a dashed outline: array 112 (1X) with Y-DECODER 128 and X-DECODER 120, 114 (1X) with 130 and 122, 116 (3X) with 132 and 124, and 118 (3X) with 134 and 126, the 3X blocks drawn larger; an address bus 136 enters from outside the outline and branches with double-headed arrows to every decoder; a dashed line with arrowheads at both ends crosses the outline between the two halves and is labelled 128. The label 128 is printed twice, on the Y-DECODER of array 112 and on the dashed line; the specification calls this axis \"axis 138\"; both are kept as printed. The rest is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 7,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 2/3 張，與第 2 圖同頁，圖面轉四分之一圈印製，圖說印為「FIG. 3」）於圖式簡單說明列為依本發明第二實施例之並行快閃記憶體積體電路示意圖。PDF 第 7 頁第 5 欄第 30 行行號標記之下至近第 60 行說明之。root 見虛線框內之電路 150（箭頭）：第 2 圖之四個陣列與解碼器（112、114 為 1X，116、118 為 3X，解碼器 120–134），另於一側有大陣列 140（8X）配 Y-DECODER 144 與 X-DECODER 142；位址匯流排 136 分接所有解碼器，包括至 142 與 144 之箭頭；未繪第 2 圖之虛線軸。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 2 of 3, which also holds FIG. 2, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a schematic diagram illustrating an integrated circuit for concurrent flash memory in accordance with a second embodiment of the invention. PDF page 7, column 5, from just below gutter mark 30 to near mark 60 describe it. Root found circuit 150 (arrow) inside a dashed outline: the four arrays and decoders of FIG. 2 (112 and 114 1X, 116 and 118 3X, decoders 120-134) and, to one side, a large array 140 (8X) with Y-DECODER 144 and X-DECODER 142; the address bus 136 branches to all decoders, including arrows to 142 and 144; the dashed axis line of FIG. 2 is not drawn. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",

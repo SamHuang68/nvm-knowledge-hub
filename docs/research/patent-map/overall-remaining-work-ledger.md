@@ -1,3 +1,25 @@
+Claim56 實際進度 — 2026-11-15T16:31:03.853Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批為 A2 組第三批，在既有公報 US6441443B1、US6490196B1（eMemory，index-batch04）與 US6487116B2、US6529409B1（SST，index-batch05）各加上一筆有界的 Claim 1 review，Claim review 數由 246 增為 250；沒有新增公報或 metadata 紀錄。其餘 133 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim55 提交（a6d0d07）後的 R 為基準產生，隔離候選以 Claim55 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim55 的實際收據與交付紀錄）。依主控 2026-11-15 裁決 (a)，本批續取 A2 組第 17–24 案，資格判斷沿用 Claim42 已隔離審查的 A 組條件，未放寬其他檢查。8 案中四案擱置：US6369420B1、US6429075B2 只印第 1、2 圖，US6396742B1 有 148 項請求項（claims 審查封包估計超過 40,000 bytes 上限，未建封包），三案列入缺口表，未補值、未放寬；US6396743B1 的 AGY Claim 1 讀值漏一字（原頁印「each first transistor」），稽核閘門要求 AGY 與 root 逐字相符而不放寬，依主控裁決移出本批、併入 Claim53 的 root-api-claim1 分支（OpenAI 讀值與 root 逐字相符），AGY 讀值照實保留為異議紀錄。第一觀察者為既有 OpenAI 讀值（第 4、6 輪；其灰階圖與 root 讀的 RGB 渲染每個像素灰階值相同）；AGY gemini-4-hydrogen-high 為第二觀察者：每案 Claim 1 一次、圖 1–3 與圖式簡單說明頁各一次（含已擱置的 US6396743B1 共 23 次，皆為 attempt-1 完成，逐一執行）。Claude API 已停用，文字審查依主控指示改用 OpenAI API（gpt-6.1-sol，與作者 Claude 跨供應商），以 send-text-parallel.py 送出（第一個請求單獨實測後才平行），r1 10 份、r2 10 份、r3 4 份、r4 4 份，共 28 次請求；結案閘門為 bounded-review API 結案審查，以 review-providers.json 的允許清單與審查帳冊核對輪次、供應商與模型。送審封包的文字副本由 PDF 的文字層依各頁行號位置分欄；root 讀原頁是唯一依據。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim56-root-check/provenance-statements-v4-20261115.json）。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 246 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim56-20261115T163059Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：四案的 Claim 1 都由 root 讀原頁（150 dpi 渲染圖）並與兩位觀察者逐字比對，四案都逐字元一致。圖 1–3 與圖式簡單說明共 15 頁，每頁有一次 AGY 讀圖與 OpenAI 既有讀圖，root 與兩者比對；差異 root 都回原頁重看後維持自己的讀法（例如 US6487116B2 的圖說以斜體印「Prior Art」與「FIG._1」，觀察者省略或改寫；US6529409B1 第 1 圖的「(PRIOR ART)」API 未列）。root 的 Claim 1 邊界紀錄有兩處位置不精確（US6441443B1 終點、US6490196B1 起點），以勘誤更正，原紀錄不改寫。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
+
+文字審查：r1 十五項 Required 在 r2 處置；r2 六項 Required（US6396743B1、US6487116B2）在 r3 修正；隔離審查第 1 輪指出 US6441443B1 的 Claim 1 終點位置有誤，該案與 US6490196B1 因 root 勘誤出 r4，r3、r4 皆 Required 0。定稿：US6529409B1 為 r2，US6487116B2 為 r3，US6441443B1、US6490196B1 為 r4，最後一輪各部分 Required 0。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。印刷原文依原樣記錄（例如 US6487116B2 請求項 2 印「The new integrated circuit memory system」、圖式簡單說明印「sows」；US6441443B1 請求項 7 引用請求項 1 未記載的「said trapping layer」）。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+已知限制：隔離審查為完整兩輪（OpenAI，各四位審查者），第 2 輪的六項 Required 皆屬說明文字與紀錄精確度；依主控裁決修正後，另加一次限定範圍的確認輪（只審這六項與其修正），結果 Required 0。root 比對紀錄器在本批有三處有紀錄的放寬讀取規則（字母標號、圖號前的「Prior Art」、圖式簡單說明動詞「sows」），比對仍為精確集合比對。
+
+選案說明：依主控 2026-11-15 指示，自 132 案清單依序每批取 8 案；A2 組共 74 案，本批為第 17–24 案（4 案擱置）。B3／B4／B5 組不在本批處理，未放寬閘門。Claim53 批號保留給四個待決案（US10255980B2、US10964388B2、US9373398B1、US6396743B1）。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim56-apply-receipt.json（SHA256 ab421d36b6894d02f1751f031741c9477bf5d76a3e6c95c3a6ace675e66a3391）；claim56-post-apply-check.json（SHA256 96e472bae17f6a7846ba9806e0b583d333993e12f674d4adc05f7076e9bf32a3）；claim-review-batch56/local-test-receipt.json（SHA256 da38da8009897aa54129de84cd5264f90be81423543d241d20bf532ae3f81eb0）；claim-review-batch56/manifest.json（SHA256 9b00a8594490969859ad18583d916bb6cd3912e6480f28493d9234688ec331fe）；claim56-integration/candidate/apply-manifest.json（SHA256 f3e1a8f2df42839df6e122dc2f63de93fc86ca85d78abc3ac5e5ecef7eb1a9f9）；claim56-root-verification.json。
+
+---
+
 Claim55 實際進度 — 2026-11-15T12:06:20.788Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批為 A2 組第二批，在既有公報 US5289411A、US6141251A（SST，index-batch07）、US5373467A、US5475634A（SST，index-batch08）與 US5479609A、US5982665A（SST，index-batch11）各加上一筆有界的 Claim 1 review，Claim review 數由 240 增為 246；沒有新增公報或 metadata 紀錄。其餘 137 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
