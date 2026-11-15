@@ -82938,7 +82938,98 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 11724412
               },
-              "filingDate": "2004-06-09"
+              "filingDate": "2004-06-09",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7211854B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+                "reviewedOn": "2026-11-14",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 184,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/de/7b/d7/cfe88ddd88f90f/US7211854.pdf",
+                  "pdfSHA256": "7ec65c3686cc0b5ee110d39271bab6e881d016ffba58e54d537eb98f8c5e955b",
+                  "date": "2007-05-01",
+                  "dateKind": "published",
+                  "page": 184,
+                  "printedColumn": 87
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch50-audit.json#US7211854B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US7211854B2 請求項 1 界定一種非揮發性電晶體元件，包含：第一半導體類型材料之源極區與汲極區，各與相應端子電性連通；第二半導體類型材料之通道區，設於源極區與汲極區之間；閘極結構，設於通道區上方之絕緣體上並具有相應端子；以及奈米管開關元件，回應第一控制端子與第二控制端子，電性串接於閘極結構與其相應端子之間，可機電操作至開啟或閉合狀態，藉以開啟或閉合閘極結構與其相應端子之間的電性連通路徑；其中奈米管開關元件處於閉合狀態時，元件之通道導電性與運作回應源極區、汲極區與閘極結構所對應端子之電性刺激。",
+                    "limitations": [
+                      "前言：一種非揮發性電晶體元件。",
+                      "第一半導體類型材料之源極區與汲極區，各與相應端子電性連通。",
+                      "第二半導體類型材料之通道區，設於源極區與汲極區之間。",
+                      "閘極結構，設於通道區上方之絕緣體上，並具有相應端子。",
+                      "奈米管開關元件，回應第一控制端子與第二控制端子，電性串接於閘極結構與其相應端子之間，可機電操作至開啟或閉合狀態，藉以開啟或閉合閘極結構與其相應端子之間的電性連通路徑。",
+                      "其中奈米管開關元件處於閉合狀態時，元件之通道導電性與運作回應源極區、汲極區與閘極結構所對應端子之電性刺激。"
+                    ],
+                    "dependentClaimBoundary": "全部 13 項請求項印於 PDF 第 184 頁（印刷第 87–88 欄）；請求項 1 自 PDF 第 184 頁第 87 欄第 2 行至第 23 行。root 從原頁影像讀取其編號與依附關係：唯一獨立請求項為 1；請求項 2、4、5、7–10、13 依附請求項 1，請求項 3、6 依附請求項 2，請求項 11、12 依附請求項 9。附屬項界定：奈米管開關元件包含由奈米管布構成之物件（多孔奈米管布；奈米管為單壁碳奈米管）；控制端子具有於形成非揮發開啟狀態時與開關元件接觸之介電表面；源極、汲極與閘極可在接地至供應電壓之任意電壓受刺激，第一與第二控制端子則在接地至量值大於供應電壓之切換臨界電壓之任意電壓受刺激；通道區之調變包含反轉其導電類型；依原文印作「the fabric is substantially a monolayer of nanotubes」（請求項 1 並未引入 fabric）；第一控制端子為參考端子、第二控制端子為以靜電將開關元件拉離閘極結構（或閘極端子所對應之端子）而形成非揮發開啟狀態之釋放電極，並以閘極結構端子或閘極結構作為將其拉入接觸而形成非揮發閉合狀態之設定電極；元件具有固有電容網路，開關元件可回應其間之電荷耦合而偏折。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 142 頁印刷第 4 欄）將第 1 圖列為先前技術場效電晶體之示意圖，第 2A–L 圖為本發明三種較佳實施模型之示意圖，第 3A–C 圖為具可控源極之場效元件於其中兩種 FED 組態之運作。說明書 PDF 第 141 頁第 1 欄第 46–52 行：先前技術場效電晶體 10 具閘極節點 12、汲極節點 14 與源極節點 18。PDF 第 144 頁第 7 欄第 13 行至 PDF 第 146 頁第 11 欄第 10 行：第 2A–2D 圖為具可控源極之 FED1–FED4（20、40、60、80，亦稱 NT-on-Source），第 2E–2H 圖為具可控汲極之 FED5–FED8（100、120、140、160），第 2I–2L 圖為具可控閘極之 FED9–FED12（180、200、220、240）；各元件有一個由一或多根碳奈米管構成之開關（30、50、…、250），可被位移而接觸開關板，或連至端子 T4 之釋放板（部分為釋放板之介電表面）；FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極，開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極；各段皆印「the controllable gate」維持其開啟或閉合狀態。PDF 第 146 頁第 11 欄第 26–59 行：第 3A 圖將 FED 元件 80 與電阻 302（值 R）及電源端子 304 組成電路 300；第 3B 圖之電路 310 中開關 90 位於 90′ 位置，使開關板 88 與接點 92 連接，可控源極 86 經此連至端子 T3；第 3C 圖之電路 310′ 中開關 90 位於 90″ 位置而接觸釋放板介電表面 96，源極 86 呈電性開路。說明書內容僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–13 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US7211854B2 claims a non-volatile transistor device comprising: a source region and a drain region of a first semiconductor type of material, each in electrical communication with a respective terminal; a channel region of a second semiconductor type of material disposed between the source and drain region; a gate structure disposed over an insulator over the channel region and having a corresponding terminal; and a nanotube switching element, responsive to a first control terminal and a second control terminal, electrically positioned in series between the gate structure and the terminal corresponding to the gate structure, the nanotube switching element being electromechanically operable to one of an open and closed state to thereby open or close an electrical communication path between the gate structure and its corresponding terminal; wherein, when the nanotube switching element is in the closed state, the channel conductivity and operation of the device is responsive to electrical stimulus at the terminals corresponding to the source and drain regions and the gate structure.",
+                    "limitations": [
+                      "Preamble: a non-volatile transistor device.",
+                      "A source region and a drain region of a first semiconductor type of material, each in electrical communication with a respective terminal.",
+                      "A channel region of a second semiconductor type of material disposed between the source and drain region.",
+                      "A gate structure disposed over an insulator over the channel region and having a corresponding terminal.",
+                      "A nanotube switching element, responsive to a first control terminal and a second control terminal, electrically positioned in series between the gate structure and the terminal corresponding to the gate structure, being electromechanically operable to one of an open and closed state to thereby open or close an electrical communication path between the gate structure and its corresponding terminal.",
+                      "Wherein, when the nanotube switching element is in the closed state, the channel conductivity and operation of the device is responsive to electrical stimulus at the terminals corresponding to the source and drain regions and the gate structure."
+                    ],
+                    "dependentClaimBoundary": "All 13 claims are printed on PDF page 184 (printed columns 87-88); Claim 1 is PDF page 184, column 87, lines 2-23. Root read their numbering and dependency from the original page image: the only independent claim is 1; Claims 2, 4, 5, 7-10 and 13 depend on Claim 1, Claims 3 and 6 on Claim 2, and Claims 11 and 12 on Claim 9. The dependent claims recite: the nanotube switching element including an article formed of nanotube fabric (a porous nanotube fabric; the nanotubes being single-walled carbon nanotubes); the control terminal having a dielectric surface for contact with the switching element when creating a non-volatile open state; the source, drain and gate may be stimulated at any voltage level from ground to supply voltage, and the first and second control terminals are stimulated at any voltage level from ground to a switching threshold voltage larger in magnitude than the supply voltage; modulation of the channel region including inverting its conductivity type; as printed, \"the fabric is substantially a monolayer of nanotubes\" (Claim 1 introduces no fabric); the first control terminal being a reference terminal and the second a release electrode for electrostatically pulling the switching element out of contact with the gate structure (or with the terminal corresponding to the gate terminal) to form a non-volatile open state, with the gate structure terminal or the gate structure as a set electrode pulling it into contact to form a non-volatile closed state; and the device having a network of inherent capacitances, the switching element being deflectable in response to charge coupling among them. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 142, printed column 4) lists FIG. 1 as a schematic of a prior art field effect transistor, FIGS. 2A-L as schematics of three models of preferred embodiments, and FIGS. 3A-C as the operation of field effect devices with controllable sources for two of the FED configurations. The description at PDF page 141, column 1, lines 46-52 describes prior art field effect transistor 10 with a gate node 12, a drain node 14 and a source node 18. PDF page 144, column 7, line 13 to PDF page 146, column 11, line 10 describe FIGS. 2A-2D as FED1-FED4 (20, 40, 60, 80) with controllable sources (NT-on-Source), FIGS. 2E-2H as FED5-FED8 (100, 120, 140, 160) with controllable drains, and FIGS. 2I-2L as FED9-FED12 (180, 200, 220, 240) with controllable gates; each device has a switch of one or more carbon nanotubes (30, 50, ..., 250) that may be displaced to contact a switch-plate or a release-plate (in some, the dielectric surface of a release-plate) connected to terminal T4; in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate; each passage prints that \"the controllable gate\" retains its open or closed state. PDF page 146, column 11, lines 26-59: in FIG. 3A, FED device 80 is combined with resistor 302 (value R) and power supply terminal 304 to form circuit 300; in circuit 310 of FIG. 3B switch 90 is in position 90', connecting switch-plate 88 with contact 92 so that controllable source 86 is connected to terminal T3; in circuit 310' of FIG. 3C switch 90 is in position 90\" against release-plate dielectric surface 96 and source 86 is open circuited. The description is limited to these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-13, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 3,
+                    "discussionPage": 141,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 3 頁，第 1/138 張，圖說印為「Figure 1 (Prior Art)」，橫印）於圖式簡單說明（PDF 第 142 頁第 4 欄）列為先前技術場效電晶體之示意圖。PDF 第 141 頁第 1 欄第 46–52 行說明電晶體 10 具閘極節點 12、汲極節點 14 與源極節點 18。root 見電晶體符號 10：12 指向閘極線，14 與 18 指向通道兩側之線。與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 3, sheet 1 of 138; caption printed \"Figure 1 (Prior Art)\", printed a quarter turn) is listed in the brief description (PDF page 142, column 4) as a schematic of a prior art field effect transistor. PDF page 141, column 1, lines 46-52 describe transistor 10 with a gate node 12, a drain node 14 and a source node 18. Root found transistor symbol 10 with 12 at the gate line and 14 and 18 at the lines on the two sides of the channel. These are consistent with the description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 4,
+                    "discussionPage": 144,
+                    "discussionColumn": 7,
+                    "note": {
+                      "zh": "第 2A–2L 圖（PDF 第 4–9 頁，第 2–7/138 張，圖說印為「Figure 2A」至「Figure 2L」，橫印）於圖式簡單說明列為三種較佳實施模型之示意圖（條目印作「FIGS. 2A–L」）。PDF 第 144 頁第 7 欄第 13 行至 PDF 第 146 頁第 11 欄第 10 行說明具可控源極（2A–2D）、可控汲極（2E–2H）與可控閘極（2I–2L）之 FED1–FED12，各有一個奈米管開關，可接觸開關板或連至 T4 之釋放板（開關板於 FED1、3、5、7、9、11 連至端子，於 FED2、4、6、8、10、12 連至可控源極、汲極或閘極）。root 見具端子 T1–T4 之電晶體示意圖：第 2A–2D 圖之斜開關片位於通道出口線與通往 T3 之線之間，第 2E–2H 圖位於通道入口與通往 T2 之線之間，第 2I–2L 圖位於閘極板與通往 T1 之線之間；開關片於 2A、2C、2E、2G、2I、2K 接在電晶體側，於 2B、2D、2F、2H、2J、2L 接在端子側；T4 上之板（第 2A 圖畫成 T 形）面向開關片，於 2C、2D、2G、2H、2K、2L 其面上另有一條細線。標號（例如第 2A 圖之 28、30、32、34）與段落所述一致。",
+                      "en": "FIGS. 2A-2L (PDF pages 4-9, sheets 2-7 of 138; captions printed \"Figure 2A\" to \"Figure 2L\", printed a quarter turn) are listed in the brief description as schematics of three models of preferred embodiments (entry printed \"FIGS. 2A–L\"). PDF page 144, column 7, line 13 to PDF page 146, column 11, line 10 describe FED1-FED12 with controllable sources (2A-2D), drains (2E-2H) and gates (2I-2L), each with a nanotube switch that may contact a switch-plate or a release-plate connected to T4 (the switch-plate is connected to the terminal in FED1, 3, 5, 7, 9 and 11 and to the controllable source, drain or gate in FED2, 4, 6, 8, 10 and 12). Root found transistor schematics with terminals T1-T4: in FIGS. 2A-2D a slanted switch blade lies between the channel exit line and the line to T3, in FIGS. 2E-2H between the channel entry and the line to T2, and in FIGS. 2I-2L between the gate plate and the line to T1; the blade is attached on the transistor side in 2A, 2C, 2E, 2G, 2I and 2K and on the terminal side in 2B, 2D, 2F, 2H, 2J and 2L; a plate on T4 (drawn T-shaped in FIG. 2A) faces the blade, with a second thin line on its face in 2C, 2D, 2G, 2H, 2K and 2L. The labels (e.g. 28, 30, 32 and 34 in FIG. 2A) agree with the passages."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 10,
+                    "discussionPage": 146,
+                    "discussionColumn": 11,
+                    "note": {
+                      "zh": "第 3A–3C 圖（PDF 第 10–11 頁，第 8–9/138 張，圖說印為「Figure 3A」至「Figure 3C」，橫印）於圖式簡單說明列為具可控源極之場效元件於其中兩種 FED 組態之運作。PDF 第 146 頁第 11 欄第 26–59 行說明電路 300（元件 80 與電阻 302、端子 304）、電路 310（開關 90 位於 90′ 連接 88 與 92）與電路 310′（開關位於 90″ 接觸表面 96）。root 見虛線框中之第 2D 圖電路（第 3A 圖標 80），框外電阻 R（302）自端子 304 接至 T2（VOUT），旁有電流箭號 I；第 3B 圖開關片 90′ 平直連接 88 與 92；第 3C 圖開關片 90″ 彎靠於板 94 上之細線 96。與上述說明一致。",
+                      "en": "FIGS. 3A-3C (PDF pages 10-11, sheets 8-9 of 138; captions printed \"Figure 3A\" to \"Figure 3C\", printed a quarter turn) are listed in the brief description as the operation of field effect devices with controllable sources for two of the FED configurations. PDF page 146, column 11, lines 26-59 describe circuit 300 (device 80 with resistor 302 and terminal 304), circuit 310 (switch 90 at position 90' connecting 88 and 92) and circuit 310' (the switch at 90\" against surface 96). Root found the FIG. 2D circuit in a dashed box (labeled 80 in FIG. 3A), with a resistor R (302) outside it from terminal 304 to T2 (VOUT) and a current arrow I; in FIG. 3B the blade 90' lies straight between 88 and 92; in FIG. 3C the blade 90\" bends against line 96 on plate 94. These are consistent with the description."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7245520B2",
@@ -83320,7 +83411,96 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 3230788
               },
-              "filingDate": "2004-12-13"
+              "filingDate": "2004-12-13",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7264990B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+                "reviewedOn": "2026-11-14",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 39,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/48/07/d2/680675f5fa5227/US7264990B2.pdf",
+                  "pdfSHA256": "291c2dadca0f0dc4b37bc6f9a5294b6a8ef55dba05bfacb0171eba643d74a22f",
+                  "date": "2007-09-04",
+                  "dateKind": "published",
+                  "page": 39,
+                  "printedColumn": 17
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch50-audit.json#US7264990B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US7264990B2 請求項 1 界定一種於基板上製作導電物件的方法，包含：於基板上形成奈米管膜，該膜具有以不同取向延伸但平行於基板面向表面之複數奈米管；於奈米管膜上沉積遮罩層；於遮罩層中界定對應導電物件形狀之圖案；以及依遮罩層之圖案移除奈米管，使剩餘之奈米管膜形成導電物件，其中剩餘之奈米管膜沿導電物件之主軸包含至少一條導電路徑。",
+                    "limitations": [
+                      "前言：一種於基板上製作導電物件的方法。",
+                      "於基板上形成奈米管膜，該膜具有以不同取向延伸但平行於基板面向表面之複數奈米管。",
+                      "於奈米管膜上沉積遮罩層。",
+                      "於遮罩層中界定圖案，該圖案對應導電物件之形狀。",
+                      "依遮罩層之圖案移除奈米管，使剩餘之奈米管膜形成導電物件，其中剩餘之奈米管膜沿導電物件之主軸包含至少一條導電路徑。"
+                    ],
+                    "dependentClaimBoundary": "全部 18 項請求項印於 PDF 第 39 頁（印刷第 17–18 欄）；請求項 1 自 PDF 第 39 頁第 17 欄第 9 行至第 21 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1、4、7 與 18；請求項 2 依附請求項 1，請求項 3 依附請求項 2，請求項 5 依附請求項 4，請求項 6 依附請求項 5，請求項 8–10 依附請求項 7，請求項 11–17 依附請求項 8。附屬項界定：奈米管膜（或奈米管堆積）以沉積懸浮奈米管溶液形成，並旋轉該溶液形成旋塗；奈米管以旋塗操作施加；布具受控密度或實質為奈米管單層；布之厚度經由調整旋塗參數、旋轉曲線、旋塗速度、基板表面之官能化、基板表面 pH、旋塗環境溫度或旋塗時間控制。獨立請求項 4 不強制奈米管排列、以微影圖案化遮罩層；獨立請求項 7 提供預形成奈米管之實質平面布；獨立請求項 18 以具預定取向之預定形狀圖案化遮罩層，奈米管彼此電性接觸且不各自受限於該取向。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 32 頁印刷第 3 欄）將第 1 圖列為奈米管帶交叉開關記憶體元件，第 2A–B 圖為記憶單元之兩種狀態，第 3–3a 圖（依原文印作「FIGS. 3-3a illustrates」）為製作記憶體元件之動作。說明書 PDF 第 32 頁第 4 欄第 30–62 行：第 1 圖之機電記憶體陣列 100 具可處於「on」狀態 105 或「off」狀態 106 之非揮發記憶單元 103，各含由支撐 102 懸於跡線 104 上方之奈米管帶 101，帶與跡線之交叉形成交叉開關接面；電極 112；支撐 102 由氮化矽層 108 構成，其下為閘極氧化層 109 與矽晶圓 110；參照第 1–2B 圖，接面 106 為帶與跡線 104 分離（開路），接面 105 為帶朝跡線 104 偏折（整流接面）。PDF 第 33 頁第 5 欄第 15–35 行：帶寬約 180 nm，間隔 208 約 5–50 nm（依原文印作至「electrode 206 (see FIG. 2B)」）。PDF 第 33 頁第 5 欄第 60 行至第 6 欄第 58 行說明第 3 圖之方法：結構 302 具支撐 102、跡線 104 與界定平面 306 之犧牲層 304；觸媒 308 形成結構 310；成長奈米管毯層 312 形成結構 314；圖案化為帶 101 形成露出部分 320 之結構 318；以 HF 等酸移除犧牲層 304 形成懸浮帶之陣列 322；其後可以金屬化形成電極 112。說明書內容僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–18 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US7264990B2 claims a method of making a conductive article on a substrate comprising: forming a nanotube film on the substrate, the film having a plurality of nanotubes extending in varying orientations but parallel to a facing surface of the substrate; depositing a mask layer over the nanotube film; defining a pattern in the mask layer, the pattern corresponding to the shape of the conductive article; and removing nanotubes in accordance with the pattern of the mask layer so that the remaining nanotube film forms the conductive article, wherein the remaining nanotube film includes at least one conductive pathway along a major axis of the conductive article.",
+                    "limitations": [
+                      "Preamble: a method of making a conductive article on a substrate.",
+                      "Forming a nanotube film on the substrate, the film having a plurality of nanotubes extending in varying orientations but parallel to a facing surface of the substrate.",
+                      "Depositing a mask layer over the nanotube film.",
+                      "Defining a pattern in the mask layer, the pattern corresponding to the shape of the conductive article.",
+                      "Removing nanotubes in accordance with the pattern of the mask layer so that the remaining nanotube film forms the conductive article, wherein the remaining nanotube film includes at least one conductive pathway along a major axis of the conductive article."
+                    ],
+                    "dependentClaimBoundary": "All 18 claims are printed on PDF page 39 (printed columns 17-18); Claim 1 is PDF page 39, column 17, lines 9-21. Root read their numbering and dependency from the original page image: the independent claims are 1, 4, 7 and 18; Claim 2 depends on Claim 1, Claim 3 on Claim 2, Claim 5 on Claim 4, Claim 6 on Claim 5, Claims 8-10 on Claim 7, and Claims 11-17 on Claim 8. The dependent claims recite: the nanotube film (or accumulation) being formed by depositing a solution of suspended nanotubes, which is spun to create a spin-coating; the nanotubes being applied via a spin-coating operation; the fabric having controlled density or being substantially a monolayer of nanotubes; and the thickness of the fabric being controlled via adjusting parameters of the spin coating operation, a spin profile, a spin-coating speed, a surface functionalization of the substrate surface, a surface pH of the substrate, the temperature of the spin coating environment, or the duration of the spin coating. Independent Claim 4 forms the accumulation without forcing the nanotubes in alignment and lithographically patterns the mask layer; independent Claim 7 provides a substantially planar fabric of pre-formed nanotubes; independent Claim 18 patterns the mask layer with a predefined shape having a predefined orientation, the nanotubes being in electrical contact and not individually constrained to that orientation. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 32, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device, FIGS. 2A-B as two states of a memory cell, and FIGS. 3-3a (printed \"FIGS. 3-3a illustrates\") as acts of making memory devices. The description at PDF page 32, column 4, lines 30-62 describes the electromechanical memory array 100 of FIG. 1: non-volatile memory cells 103 in an \"on\" state 105 or \"off\" state 106, each including a nanotube ribbon 101 suspended by supports 102 over traces 104, the crossing of a ribbon and a trace forming a crossbar junction; electrodes 112; supports 102 made from a silicon nitride layer 108 over a gate oxide layer 109 on a silicon wafer 110; and, referring to FIGS. 1-2B, junction 106 (ribbon separated from trace 104, an open circuit) and junction 105 (ribbon deflected toward trace 104, a rectified junction). PDF page 33, column 5, lines 15-35 give a ribbon width of about 180 nm and a separation 208 of approximately 5-50 nm (as printed, to \"electrode 206 (see FIG. 2B)\"). PDF page 33, column 5, line 60 to column 6, line 58 describe the method of FIG. 3: structure 302 with supports 102, traces 104 and sacrificial layers 304 defining a planar surface 306; a catalyst 308 forming structure 310; a matted nanotube layer 312 grown to form structure 314; patterning ribbons 101 to form structure 318 with exposed portions 320; removing the sacrificial layer 304 with an acid such as HF to form an array 322 of suspended ribbons; subsequent metalization may form electrodes 112. The description is limited to these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-18, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 11,
+                    "discussionPage": 32,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 11 頁，第 1/20 張，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 32 頁第 3 欄）列為奈米管帶交叉開關記憶體元件。PDF 第 32 頁第 4 欄第 30–51 行說明陣列 100、處於狀態 105 或 106 之記憶單元 103、由支撐 102 懸於跡線 104 上方之帶 101、電極 112 與層 108、109、110。root 見陣列 100（彎箭號）之立體圖：由層 110、109、108 構成之塊體，頂面有斜線脊；三條帶 101 跨越諸脊，各於左端接圓盤 112，並於脊間下陷（105 指向一下陷處）；106、103、104 指向頂面後方；三個 102 指向層 108 中各塊之底部。與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 11, sheet 1 of 20; caption printed \"FIG. 1\") is listed in the brief description (PDF page 32, column 3) as a nanotube belt crossbar memory device. PDF page 32, column 4, lines 30-51 describe array 100, memory cells 103 in states 105 and 106, ribbons 101 suspended by supports 102 over traces 104, electrodes 112, and layers 108, 109 and 110. Root found a perspective view of array 100 (curved arrow): a block of layers 110, 109 and 108 with hatched ridges on top; three ribbons 101 run across the ridges, each ending at the left in a disc 112, and dip between ridges (105 at a dip); 106, 103 and 104 point to the back of the top surface; three labels 102 point to the bottom of the blocks of layer 108. These are consistent with the description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 12,
+                    "discussionPage": 32,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A、2B 圖（PDF 第 12 頁，第 2/20 張）於圖式簡單說明列為記憶單元之兩種狀態（條目印作「FIGS. 2A-B」）。PDF 第 32 頁第 4 欄第 52–62 行與 PDF 第 33 頁第 5 欄第 15–35 行說明接面 106（帶 101 與跡線 104 分離）與接面 105（帶朝跡線偏折），帶寬約 180 nm、間隔 208 約 5–50 nm。root 見第 2A 圖之單元：平坦片 101 跨於兩側塊 102 之間，其下凹槽底為塊 104，106 指向片之後緣，208 指向凹槽中之垂直線；第 2B 圖之片 101 向下彎向 104，105 指向彎曲處。與上述說明一致；段落另印「electrode 206 (see FIG. 2B)」，第 2B 圖未印標號 206。",
+                      "en": "FIGS. 2A and 2B (PDF page 12, sheet 2 of 20) are listed in the brief description as two states of a memory cell (entry printed \"FIGS. 2A-B\"). PDF page 32, column 4, lines 52-62 and PDF page 33, column 5, lines 15-35 describe junction 106 (ribbon 101 separated from trace 104) and junction 105 (ribbon deflected toward the trace), a ribbon width of about 180 nm and a separation 208 of approximately 5-50 nm. Root found in FIG. 2A a cell with a flat sheet 101 spanning between two blocks 102 over a recess whose floor is block 104, 106 at the back edge of the sheet and 208 at a vertical line in the recess; in FIG. 2B the sheet 101 is bent down toward 104, with 105 at the bend. These are consistent with the description; the passage also prints \"electrode 206 (see FIG. 2B)\", a label FIG. 2B does not print."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 13,
+                    "discussionPage": 33,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖與第 3a 圖（PDF 第 13 頁，第 3/20 張）於圖式簡單說明列為製作記憶體元件之動作（條目印作「FIGS. 3-3a」）。PDF 第 33 頁第 5 欄第 60 行至第 6 欄第 58 行說明結構 302、310、314、318 與陣列 322（支撐 102、跡線 104、犧牲層 304、平面 306、觸媒 308、層 312、露出部分 320）。root 見以大括號相連之五個疊放立體圖（未印視圖標記）：302 具條紋 304 與表面 306；310 具小圓 308；314 具點狀層 312 與標「3a」之虛線圓；318 具四條帶 101 與標號 320；322 具 101、102、104；並見插圖第 3a 圖，為標 312 之圓形顯微影像，附比例尺，其文字首位數字因顯微影像紋理模糊（可讀為 5 或 8）。與上述說明一致；所引段落未討論第 3a 圖。",
+                      "en": "FIG. 3 and FIG. 3a (PDF page 13, sheet 3 of 20) are listed in the brief description as acts of making memory devices (entry printed \"FIGS. 3-3a\"). PDF page 33, column 5, line 60 to column 6, line 58 describe structures 302, 310, 314 and 318 and array 322 (supports 102, traces 104, sacrificial layers 304, surface 306, catalyst 308, layer 312, portions 320). Root found five stacked perspective views joined by a brace (no view markers are printed): 302 with stripes 304 and surface 306; 310 with small circles 308; 314 with a stippled layer 312 and a dashed circle marked \"3a\"; 318 with four strips 101 and labels 320; 322 with 101, 102 and 104; and inset FIG. 3a, a round micrograph labeled 312 with a scale bar whose text has a first digit blurred by the micrograph texture (it reads as 5 or 8). These are consistent with the description; the cited passages do not discuss FIG. 3a."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7268044B2",
@@ -83397,7 +83577,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 11325018
               },
-              "filingDate": "2006-10-02"
+              "filingDate": "2006-10-02",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7268044B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+                "reviewedOn": "2026-11-14",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 184,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/62/f8/01/9e37d37c853425/US7268044B2.pdf",
+                  "pdfSHA256": "3fd1672f6371e6166e493362ea375794375f72af7abc6adafb35efd33b91a114",
+                  "date": "2007-09-11",
+                  "dateKind": "published",
+                  "page": 184,
+                  "printedColumn": 87
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch50-audit.json#US7268044B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US7268044B2 請求項 1 界定一種製作奈米管開關元件的方法，包含：形成第一與第二犧牲層；形成奈米管布，其界定區域位於第一與第二犧牲層之間；形成第三犧牲層，其至少一部分鄰接第一與第二犧牲層之一；形成材料層，其至少一部分鄰接第三犧牲層；實質移除第三犧牲層，以於材料層之該至少一部分旁形成間隙；以及以流經該間隙之蝕刻劑實質移除第一與第二犧牲層，使布之界定區域懸浮。",
+                    "limitations": [
+                      "前言：一種製作奈米管開關元件的方法。",
+                      "形成第一與第二犧牲層。",
+                      "形成奈米管布，該布之界定區域位於第一與第二犧牲層之間。",
+                      "形成第三犧牲層，其至少一部分鄰接第一與第二犧牲層之一。",
+                      "形成材料層，其至少一部分鄰接第三犧牲層。",
+                      "實質移除第三犧牲層，以於材料層之該至少一部分旁形成間隙。",
+                      "以流經該間隙之蝕刻劑實質移除第一與第二犧牲層，使布之界定區域懸浮。"
+                    ],
+                    "dependentClaimBoundary": "全部 23 項請求項印於 PDF 第 184 頁（印刷第 87–88 欄）；請求項 1 自 PDF 第 184 頁第 87 欄第 43 行至第 59 行。root 從原頁影像讀取其編號與依附關係：唯一獨立請求項為 1；請求項 2–4、6、7、10–18 依附請求項 1，請求項 5 依附請求項 4，請求項 8、9 依附請求項 7，請求項 19 依附請求項 18，請求項 20 依附請求項 19，請求項 21–23 依附請求項 20。附屬項界定：第三犧牲層與間隙於至少一維具次微影厚度，第三犧牲層厚約 50 至 100 nm，並與布之界定區域橫向錯開（且於錯開處接觸第一犧牲層），以蝕刻移除；密封間隙（封裝開關元件或沉積絕緣材料）；提供含閘極、源極與汲極之場效元件，其至少之一與奈米管布呈間隔關係；第一、第二犧牲層對第三者可選擇性蝕刻，蝕刻劑流經奈米管布；布為多孔；奈米管層厚約 0.5 至 5 nm；第一、第二犧牲層各厚約 5 至 40 nm，且其中至少一層含矽、Si3N4 或 TiW；材料層含絕緣體或光阻；提供與界定區域呈間隔關係之電極（鎢、鋁、銅、金、鎳、鉻、鉑、鈀或其混合物），電極於面向奈米管布之表面另含絕緣層（SiO2、Al2O3、SiN 或其混合物，厚約 5 至 50 nm，可對第一犧牲層選擇性蝕刻）。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 143 頁印刷第 5 欄）將第 1 圖列為先前技術場效電晶體之示意圖，第 2A-L 圖為本發明三種較佳實施模型之示意圖，第 3A-C 圖為具可控源極之場效元件於其中兩種 FED 組態之運作。說明書 PDF 第 141 頁第 1 欄第 52–58 行：先前技術場效電晶體 10 具閘極節點 12、汲極節點 14 與源極節點 18。PDF 第 144 頁第 7 欄第 28 行至 PDF 第 146 頁第 11 欄第 25 行：第 2A–2D 圖為具可控源極之 FED1–FED4（20、40、60、80，亦稱 NT-on-Source），第 2E–2H 圖為具可控汲極之 FED5–FED8（100、120、140、160），第 2I–2L 圖為具可控閘極之 FED9–FED12（180、200、220、240）；各元件有一個由一或多根碳奈米管構成之開關（30、50、…、250），可被位移而接觸開關板，或連至端子 T4 之釋放板（部分為釋放板之介電表面）；FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極，開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極；各段皆印「the controllable gate」維持其開啟或閉合狀態。PDF 第 146 頁第 11 欄第 41 行至第 12 欄第 7 行：第 3A 圖將 FED 元件 80 與電阻 302（值 R）及電源端子 304 組成電路 300；第 3B 圖之電路 310 中開關 90 位於 90′ 位置，使開關板 88 與接點 92 連接，可控源極 86 經此連至端子 T3；第 3C 圖之電路 310′ 中開關 90 位於 90″ 位置而接觸釋放板介電表面 96，源極 86 呈電性開路。說明書內容僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落（包括可能描述製法之段落），以及請求項 2–23 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US7268044B2 claims a method of fabricating a nanotube switching element comprising: forming first and second sacrificial layers; forming a nanotube fabric, a defined region of the fabric being positioned between the first and second sacrificial layers; forming a third sacrificial layer, at least a portion of the third sacrificial layer being adjacent one of the first and second sacrificial layers; forming a material layer, at least a portion of the material layer being adjacent the third sacrificial layer; substantially removing the third sacrificial layer to create a gap adjacent the at least a portion of the material layer; and substantially removing the first and second sacrificial layers by flowing an etchant through the gap to suspend the defined region of the fabric.",
+                    "limitations": [
+                      "Preamble: a method of fabricating a nanotube switching element.",
+                      "Forming first and second sacrificial layers.",
+                      "Forming a nanotube fabric, a defined region of the fabric being positioned between the first and second sacrificial layers.",
+                      "Forming a third sacrificial layer, at least a portion of the third sacrificial layer being adjacent one of the first and second sacrificial layers.",
+                      "Forming a material layer, at least a portion of the material layer being adjacent the third sacrificial layer.",
+                      "Substantially removing the third sacrificial layer to create a gap adjacent the at least a portion of the material layer.",
+                      "Substantially removing the first and second sacrificial layers by flowing an etchant through the gap to suspend the defined region of the fabric."
+                    ],
+                    "dependentClaimBoundary": "All 23 claims are printed on PDF page 184 (printed columns 87-88); Claim 1 is PDF page 184, column 87, lines 43-59. Root read their numbering and dependency from the original page image: the only independent claim is 1; Claims 2-4, 6, 7 and 10-18 depend on Claim 1, Claim 5 on Claim 4, Claims 8 and 9 on Claim 7, Claim 19 on Claim 18, Claim 20 on Claim 19, and Claims 21-23 on Claim 20. The dependent claims recite: the third sacrificial layer and the gap having a sublithographic thickness in at least one dimension; the third sacrificial layer being about 50 to 100 nm thick, laterally displaced from the defined region of the fabric (and contacting the first sacrificial layer there), and removed by etching; sealing the gap (encapsulating the switching element or depositing insulator material); providing a field effect device with a gate, a source and a drain, at least one in spaced relation to the nanotube fabric; the first and second sacrificial layers being etchable selective to the third, the etchant flowing through the nanotube fabric; the fabric being porous; the nanotube layer being about 0.5 to 5 nm thick; the first and second sacrificial layers each being about 5 to 40 nm thick, at least one of them comprising silicon, Si3N4 or TiW; the material layer comprising an insulator or a photoresist; and an electrode in spaced relation to the defined region (tungsten, aluminum, copper, gold, nickel, chrome, platinum, palladium, or mixtures thereof) that also comprises an insulator layer on a surface facing the nanotube fabric (SiO2, Al2O3, SiN or mixtures thereof, about 5 to 50 nm thick, etchable selective to the first sacrificial layer). The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 143, printed column 5) lists FIG. 1 as a schematic of a prior art field effect transistor, FIGS. 2A-L as schematics of three models of preferred embodiments, and FIGS. 3A-C as the operation of field effect devices with controllable sources for two of the FED configurations. The description at PDF page 141, column 1, lines 52-58 describes prior art field effect transistor 10 with a gate node 12, a drain node 14 and a source node 18. PDF page 144, column 7, line 28 to PDF page 146, column 11, line 25 describe FIGS. 2A-2D as FED1-FED4 (20, 40, 60, 80) with controllable sources (NT-on-Source), FIGS. 2E-2H as FED5-FED8 (100, 120, 140, 160) with controllable drains, and FIGS. 2I-2L as FED9-FED12 (180, 200, 220, 240) with controllable gates; each device has a switch of one or more carbon nanotubes (30, 50, ..., 250) that may be displaced to contact a switch-plate or a release-plate (in some, the dielectric surface of a release-plate) connected to terminal T4; in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate; each passage prints that \"the controllable gate\" retains its open or closed state. PDF page 146, column 11, line 41 to column 12, line 7: in FIG. 3A, FED device 80 is combined with resistor 302 (value R) and power supply terminal 304 to form circuit 300; in circuit 310 of FIG. 3B switch 90 is in position 90', connecting switch-plate 88 with contact 92 so that controllable source 86 is connected to terminal T3; in circuit 310' of FIG. 3C switch 90 is in position 90\" against release-plate dielectric surface 96 and source 86 is open circuited. The description is limited to these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages (including any passage that may describe the fabrication method), and the scope of Claims 2-23, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 3,
+                    "discussionPage": 141,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 3 頁，第 1/138 張，圖說印為「Figure 1 (Prior Art)」，橫印）於圖式簡單說明（PDF 第 143 頁第 5 欄）列為先前技術場效電晶體之示意圖。PDF 第 141 頁第 1 欄第 52–58 行說明電晶體 10 具閘極節點 12、汲極節點 14 與源極節點 18。root 見電晶體符號 10：12 指向閘極線，14 與 18 指向通道兩側之線。與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 3, sheet 1 of 138; caption printed \"Figure 1 (Prior Art)\", printed a quarter turn) is listed in the brief description (PDF page 143, column 5) as a schematic of a prior art field effect transistor. PDF page 141, column 1, lines 52-58 describe transistor 10 with a gate node 12, a drain node 14 and a source node 18. Root found transistor symbol 10 with 12 at the gate line and 14 and 18 at the lines on the two sides of the channel. These are consistent with the description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 4,
+                    "discussionPage": 144,
+                    "discussionColumn": 7,
+                    "note": {
+                      "zh": "第 2A–2L 圖（PDF 第 4–9 頁，第 2–7/138 張，圖說印為「Figure 2A」至「Figure 2L」，橫印）於圖式簡單說明列為三種較佳實施模型之示意圖（條目印作「FIGS. 2A-L」）。PDF 第 144 頁第 7 欄第 28 行至 PDF 第 146 頁第 11 欄第 25 行說明具可控源極（2A–2D）、可控汲極（2E–2H）與可控閘極（2I–2L）之 FED1–FED12，各有一個奈米管開關，可接觸開關板或連至 T4 之釋放板（開關板於 FED1、3、5、7、9、11 連至端子，於 FED2、4、6、8、10、12 連至可控源極、汲極或閘極）。root 見具端子 T1–T4 之電晶體示意圖：第 2A–2D 圖之斜開關片位於通道出口線與通往 T3 之線之間，第 2E–2H 圖位於通道入口與通往 T2 之線之間，第 2I–2L 圖位於閘極板與通往 T1 之線之間；開關片於 2A、2C、2E、2G、2I、2K 接在電晶體側，於 2B、2D、2F、2H、2J、2L 接在端子側；T4 上之板（第 2A 圖畫成 T 形）面向開關片，於 2C、2D、2G、2H、2K、2L 其面上另有一條細線。標號（例如第 2A 圖之 28、30、32、34）與段落所述一致。",
+                      "en": "FIGS. 2A-2L (PDF pages 4-9, sheets 2-7 of 138; captions printed \"Figure 2A\" to \"Figure 2L\", printed a quarter turn) are listed in the brief description as schematics of three models of preferred embodiments (entry printed \"FIGS. 2A-L\"). PDF page 144, column 7, line 28 to PDF page 146, column 11, line 25 describe FED1-FED12 with controllable sources (2A-2D), drains (2E-2H) and gates (2I-2L), each with a nanotube switch that may contact a switch-plate or a release-plate connected to T4 (the switch-plate is connected to the terminal in FED1, 3, 5, 7, 9 and 11 and to the controllable source, drain or gate in FED2, 4, 6, 8, 10 and 12). Root found transistor schematics with terminals T1-T4: in FIGS. 2A-2D a slanted switch blade lies between the channel exit line and the line to T3, in FIGS. 2E-2H between the channel entry and the line to T2, and in FIGS. 2I-2L between the gate plate and the line to T1; the blade is attached on the transistor side in 2A, 2C, 2E, 2G, 2I and 2K and on the terminal side in 2B, 2D, 2F, 2H, 2J and 2L; a plate on T4 (drawn T-shaped in FIG. 2A) faces the blade, with a second thin line on its face in 2C, 2D, 2G, 2H, 2K and 2L. The labels (e.g. 28, 30, 32 and 34 in FIG. 2A) agree with the passages."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 10,
+                    "discussionPage": 146,
+                    "discussionColumn": 11,
+                    "note": {
+                      "zh": "第 3A–3C 圖（PDF 第 10–11 頁，第 8–9/138 張，圖說印為「Figure 3A」至「Figure 3C」，橫印）於圖式簡單說明列為具可控源極之場效元件於其中兩種 FED 組態之運作。PDF 第 146 頁第 11 欄第 41 行至第 12 欄第 7 行說明電路 300（元件 80 與電阻 302、端子 304）、電路 310（開關 90 位於 90′ 連接 88 與 92）與電路 310′（開關位於 90″ 接觸表面 96）。root 見虛線框中之第 2D 圖電路（第 3A 圖標 80），框外電阻 R（302）自端子 304 接至 T2（VOUT），旁有電流箭號 I；第 3B 圖開關片 90′ 平直連接 88 與 92；第 3C 圖開關片 90″ 彎靠於板 94 上之細線 96。與上述說明一致。",
+                      "en": "FIGS. 3A-3C (PDF pages 10-11, sheets 8-9 of 138; captions printed \"Figure 3A\" to \"Figure 3C\", printed a quarter turn) are listed in the brief description as the operation of field effect devices with controllable sources for two of the FED configurations. PDF page 146, column 11, line 41 to column 12, line 7 describe circuit 300 (device 80 with resistor 302 and terminal 304), circuit 310 (switch 90 at position 90' connecting 88 and 92) and circuit 310' (the switch at 90\" against surface 96). Root found the FIG. 2D circuit in a dashed box (labeled 80 in FIG. 3A), with a resistor R (302) outside it from terminal 304 to T2 (VOUT) and a current arrow I; in FIG. 3B the blade 90' lies straight between 88 and 92; in FIG. 3C the blade 90\" bends against line 96 on plate 94. These are consistent with the description."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7269052B2",
@@ -83474,7 +83747,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 1376550
               },
-              "filingDate": "2006-10-10"
+              "filingDate": "2006-10-10",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7269052B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; API (Anthropic) review by the same vendor as the author (isolated context) recorded separately",
+                "reviewedOn": "2026-11-14",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 23,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/18/c5/f6/6660a2067cf83f/US7269052B2.pdf",
+                  "pdfSHA256": "9a13b770e57358024cb4c708ff99d36e109a3882e5a35a33a453def527555d14",
+                  "date": "2007-09-11",
+                  "dateKind": "published",
+                  "page": 23,
+                  "printedColumn": 12
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch50-audit.json#US7269052B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US7269052B2 請求項 1 界定一種電路中之定址元件，包含：開關元件；控制該開關元件之控制邏輯；以及奈米管帶，其包含奈米管之不織布，並構成為於該控制邏輯與該開關元件之間提供電性連通路徑。",
+                    "limitations": [
+                      "前言：一種電路中之定址元件。",
+                      "開關元件。",
+                      "控制該開關元件之控制邏輯。",
+                      "奈米管帶，包含奈米管之不織布，並構成為於控制邏輯與開關元件之間提供電性連通路徑。"
+                    ],
+                    "dependentClaimBoundary": "全部 19 項請求項印於 PDF 第 23 頁（印刷第 12 欄）；請求項 1 自 PDF 第 23 頁第 12 欄第 15 行至第 22 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1 與 13；請求項 2、3、5–12 依附請求項 1，請求項 4 依附請求項 3，請求項 14、17、18、19 依附請求項 13，請求項 15、16 依附請求項 14。附屬項界定：奈米管帶之奈米管於控制邏輯與開關元件間提供複數導電路徑；開關元件包含至少一根奈米管或奈米管之不織布、奈米管帶之一段包含開關元件之一部分、開關元件可回應控制邏輯之電性刺激而機電操作、包含記憶單元或為非揮發性；控制邏輯包含解碼電路或至少一根奈米管，或為非揮發性；奈米管帶之一段包含控制邏輯之至少一部分。獨立請求項 13 界定傳送電性信號之定址跡線，該跡線包含奈米管帶；其附屬項界定不織布、毯層、實質平面之纏結奈米管層、於平面內取向實質不受限而於法向高度受限之奈米管、冗餘導電路徑與不連續膜。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 19 頁印刷第 3 欄）將第 1 圖列為奈米管帶交叉開關記憶體元件，第 2A-B 圖為記憶單元之兩種狀態，第 3 與 3A 圖（圖面印作「FIG. 3a」）為製作記憶體元件之動作。說明書 PDF 第 19 頁第 4 欄第 1–33 行：第 1 圖之機電記憶體陣列 100 具可處於「on」狀態 105 或「off」狀態 106 之非揮發記憶單元 103，各含由支撐 102 懸於跡線 104 上方之奈米管帶 101，帶與跡線之交叉形成交叉開關接面；電極 112；支撐 102 由氮化矽層 108 構成，其下為閘極氧化層 109 與矽晶圓 110；參照第 1–2B 圖，接面 106 為帶與跡線 104 分離（開路），接面 105 為帶朝跡線 104 偏折（整流接面）。PDF 第 19 頁第 4 欄第 53 行至 PDF 第 20 頁第 5 欄第 6 行：帶寬約 180 nm，間隔 208 約 5–50 nm（依原文印作至「electrode 206 (see FIG. 2B)」）。PDF 第 20 頁第 5 欄第 31 行至第 6 欄第 29 行說明第 3 圖之方法：結構 302 具支撐 102、跡線 104 與界定平面 306 之犧牲層 304；觸媒 308 形成結構 310；成長奈米管毯層 312 形成結構 314；圖案化為帶 101 形成露出部分 320 之結構 318；以 HF 等酸移除犧牲層 304 形成懸浮帶之陣列 322；其後可以金屬化形成電極 112。說明書內容僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–19 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US7269052B2 claims an addressing element in a circuit comprising: a switching element; control logic to control the switching element; and a nanotube ribbon comprising a non-woven fabric of nanotubes and configured to provide an electrical communication path between the control logic and the switching element.",
+                    "limitations": [
+                      "Preamble: an addressing element in a circuit.",
+                      "A switching element.",
+                      "Control logic to control the switching element.",
+                      "A nanotube ribbon comprising a non-woven fabric of nanotubes and configured to provide an electrical communication path between the control logic and the switching element."
+                    ],
+                    "dependentClaimBoundary": "All 19 claims are printed on PDF page 23 (printed column 12); Claim 1 is PDF page 23, column 12, lines 15-22. Root read their numbering and dependency from the original page image: the independent claims are 1 and 13; Claims 2, 3 and 5-12 depend on Claim 1, Claim 4 on Claim 3, Claims 14, 17, 18 and 19 on Claim 13, and Claims 15 and 16 on Claim 14. The dependent claims recite: the ribbon's nanotubes providing a plurality of conductive pathways between the control logic and the switching element; the switching element comprising at least one nanotube or a non-woven fabric of nanotubes, a section of the ribbon comprising a portion of the switching element, the switching element being electromechanically operable in response to electrical stimulus by the control logic, comprising a memory cell, or being non-volatile; the control logic comprising a decoder circuit or at least one nanotube, or being non-volatile; and a section of the ribbon comprising at least a portion of the control logic. Independent Claim 13 claims an addressing trace to carry an electrical signal, the trace comprising a nanotube ribbon; its dependents recite a non-woven fabric, a matted layer, a substantially planar layer of entangled nanotubes, nanotubes with an orientation substantially unconstrained in a plane and highly constrained normal to it, redundant conductive pathways, and a non-contiguous film. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 19, printed column 3) lists FIG. 1 as a nanotube belt crossbar memory device, FIG. 2A-B as two states of a memory cell, and FIGS. 3 and 3A (the drawing caption prints \"FIG. 3a\") as acts of making memory devices. The description at PDF page 19, column 4, lines 1-33 describes the electromechanical memory array 100 of FIG. 1: non-volatile memory cells 103 in an \"on\" state 105 or \"off\" state 106, each including a nanotube ribbon 101 suspended by supports 102 over traces 104, the crossing of a ribbon and a trace forming a crossbar junction; electrodes 112; supports 102 made from a silicon nitride layer 108 over a gate oxide layer 109 on a silicon wafer 110; and, referring to FIGS. 1-2B, junction 106 (ribbon separated from trace 104, an open circuit) and junction 105 (ribbon deflected toward trace 104, a rectified junction). PDF page 19, column 4, line 53 to PDF page 20, column 5, line 6 give a ribbon width of about 180 nm and a separation 208 of approximately 5-50 nm (as printed, to \"electrode 206 (see FIG. 2B)\"). PDF page 20, column 5, line 31 to column 6, line 29 describe the method of FIG. 3: structure 302 with supports 102, traces 104 and sacrificial layers 304 defining a planar surface 306; a catalyst 308 forming structure 310; a matted nanotube layer 312 grown to form structure 314; patterning ribbons 101 to form structure 318 with exposed portions 320; removing the sacrificial layer 304 with an acid such as HF to form an array 322 of suspended ribbons; subsequent metalization may form electrodes 112. The description is limited to these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-19, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 19,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/16 張，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 19 頁第 3 欄）列為奈米管帶交叉開關記憶體元件。PDF 第 19 頁第 4 欄第 1–22 行說明陣列 100、處於狀態 105 或 106 之記憶單元 103、由支撐 102 懸於跡線 104 上方之帶 101、電極 112 與層 108、109、110。root 見陣列 100（彎箭號）之立體圖：由層 110、109、108 構成之塊體，頂面有斜線脊；三條帶 101 跨越諸脊，各於左端接圓盤 112，並於脊間下陷（105 指向一下陷處）；106、103、104 指向頂面後方；三個 102 指向層 108 中各塊之底部。與上述說明一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 16; caption printed \"FIG. 1\") is listed in the brief description (PDF page 19, column 3) as a nanotube belt crossbar memory device. PDF page 19, column 4, lines 1-22 describe array 100, memory cells 103 in states 105 and 106, ribbons 101 suspended by supports 102 over traces 104, electrodes 112, and layers 108, 109 and 110. Root found a perspective view of array 100 (curved arrow): a block of layers 110, 109 and 108 with hatched ridges on top; three ribbons 101 run across the ridges, each ending at the left in a disc 112, and dip between ridges (105 at a dip); 106, 103 and 104 point to the back of the top surface; three labels 102 point to the bottom of the blocks of layer 108. These are consistent with the description."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 19,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A、2B 圖（PDF 第 3 頁，第 2/16 張）於圖式簡單說明列為記憶單元之兩種狀態（條目印作「FIG. 2A-B」）。PDF 第 19 頁第 4 欄第 23–33 行與第 53 行至 PDF 第 20 頁第 5 欄第 6 行說明接面 106（帶 101 與跡線 104 分離）與接面 105（帶朝跡線偏折），帶寬約 180 nm、間隔 208 約 5–50 nm。root 見第 2A 圖之單元：平坦片 101 跨於兩側塊 102 之間，其下凹槽底為塊 104，106 指向片之後緣，208 指向凹槽中之垂直線；第 2B 圖之片 101 向下彎向 104，105 指向彎曲處。與上述說明一致；段落另印「electrode 206 (see FIG. 2B)」，第 2B 圖未印標號 206。",
+                      "en": "FIGS. 2A and 2B (PDF page 3, sheet 2 of 16) are listed in the brief description as two states of a memory cell (entry printed \"FIG. 2A-B\"). PDF page 19, column 4, lines 23-33 and line 53 to PDF page 20, column 5, line 6 describe junction 106 (ribbon 101 separated from trace 104) and junction 105 (ribbon deflected toward the trace), a ribbon width of about 180 nm and a separation 208 of approximately 5-50 nm. Root found in FIG. 2A a cell with a flat sheet 101 spanning between two blocks 102 over a recess whose floor is block 104, 106 at the back edge of the sheet and 208 at a vertical line in the recess; in FIG. 2B the sheet 101 is bent down toward 104, with 105 at the bend. These are consistent with the description; the passage also prints \"electrode 206 (see FIG. 2B)\", a label FIG. 2B does not print."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 20,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖與第 3a 圖（PDF 第 4 頁，第 3/16 張）於圖式簡單說明列為製作記憶體元件之動作（條目印作「FIGS. 3 and 3A」）。PDF 第 20 頁第 5 欄第 31 行至第 6 欄第 29 行說明結構 302、310、314、318 與陣列 322（支撐 102、跡線 104、犧牲層 304、平面 306、觸媒 308、層 312、露出部分 320）。root 見以大括號相連之五個疊放立體圖（右側印 (i) 至 (v)）：302 具條紋 304 與表面 306；310 具小圓 308；314 具點狀層 312 與標「3a」之虛線圓；318 具四條帶 101 與標號 320；322 具 101、102、104；並見插圖第 3a 圖，為標 312 之圓形顯微影像，附標「500 nm」之比例尺。與上述說明一致；所引段落未討論第 3a 圖。",
+                      "en": "FIG. 3 and FIG. 3a (PDF page 4, sheet 3 of 16) are listed in the brief description as acts of making memory devices (entry printed \"FIGS. 3 and 3A\"). PDF page 20, column 5, line 31 to column 6, line 29 describe structures 302, 310, 314 and 318 and array 322 (supports 102, traces 104, sacrificial layers 304, surface 306, catalyst 308, layer 312, portions 320). Root found five stacked perspective views joined by a brace (marked (i) to (v) at the right): 302 with stripes 304 and surface 306; 310 with small circles 308; 314 with a stippled layer 312 and a dashed circle marked \"3a\"; 318 with four strips 101 and labels 320; 322 with 101, 102 and 104; and inset FIG. 3a, a round micrograph labeled 312 with a scale bar marked \"500 nm\". These are consistent with the description; the cited passages do not discuss FIG. 3a."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7274064B2",
