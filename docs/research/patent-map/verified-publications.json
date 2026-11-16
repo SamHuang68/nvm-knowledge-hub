@@ -7255,7 +7255,96 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/5c/f7/c4/90f91944d1568f/US6580645.pdf",
         "note": "Actual downloaded Google-hosted copy of USPTO grant PDF page1 visually checked for US6580645B1, complete title, application US10/065,660, filing 2002-11-07, grant 2003-06-17, complete printed inventor list Yen-Tai Lin; Chien-Hung Ho, and printed (73) assignee eMemory Technology Inc.. Original PDF bytes fingerprinted. Page1 (30) prints foreign priority TW 091110959 A dated 2002-05-23; this verifies printed bibliography, not priority entitlement or complete earliest-family priority. Bibliography/abstract review does not verify current title, legal status, expiry, Claim1, figures, product mapping or complete global family."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6580645B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-16",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 10,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/5c/f7/c4/90f91944d1568f/US6580645.pdf",
+          "pdfSHA256": "e8ce90d7de26a3bd59061e4b8211cd92d99224bb94574273c9c20655c865135d",
+          "date": "2003-06-17",
+          "dateKind": "published",
+          "page": 10,
+          "printedColumn": 9
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch58-audit.json#US6580645B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6580645B1 請求項 1 界定一種依輸入訊號更新快閃記憶體之記憶胞中所儲存資料之頁緩衝器，包含：輸出第一電壓與第二電壓之電源供應器；具第一端子與第二端子之閂鎖電路，其一端子趨近高電壓位準時另一端子趨近低電壓位準，依輸入至第一或第二端子之輸入訊號閂鎖兩端子之電壓位準；以及多個開關：電性連接於電源供應器與閂鎖電路第一端子之間之第一開關、電性連接至閂鎖電路第二端子之第二開關、電性連接至閂鎖電路第一端子之第三開關、一端電性連接電源供應器而另一端電性連接第二與第三開關之第四開關，以及電性連接於閂鎖電路第二端子與記憶胞之間之第五開關；其中第一開關於第一期間受控以將閂鎖電路第一與第二端子分別驅動至不同之預定電壓，第二與第四開關於第一期間後之第二期間受控以依輸入訊號調整兩端子之電壓位準，第四開關於第二期間後之第三期間受控以依輸入訊號更新所存資料，第三與第四開關於第三期間後之第四期間受控以驗證所存資料是否與輸入訊號相同；所存資料與輸入訊號相同時記憶胞已依輸入訊號成功更新，若不相同則重新開始第三與第四期間所進行之各操作，直到所存資料與輸入訊號相同為止。",
+            "limitations": [
+              "前言：一種依輸入訊號更新快閃記憶體之記憶胞中所儲存資料之頁緩衝器。",
+              "電源供應器，用以輸出第一電壓與第二電壓。",
+              "閂鎖電路，包含第一端子與第二端子，其中一端子趨近高電壓位準時另一端子趨近低電壓位準；閂鎖電路用以依輸入至第一端子或第二端子之輸入訊號閂鎖第一與第二端子之電壓位準。",
+              "多個開關，包含：電性連接於電源供應器與閂鎖電路第一端子之間之第一開關；電性連接至閂鎖電路第二端子之第二開關；電性連接至閂鎖電路第一端子之第三開關；一端電性連接至電源供應器、另一端電性連接至第二開關與第三開關之第四開關；以及電性連接於閂鎖電路第二端子與記憶胞之間之第五開關。",
+              "其中第一開關受控以於第一期間分別將閂鎖電路之第一與第二端子驅動至不同之預定電壓；第二與第四開關受控以於第一期間後之第二期間依輸入訊號調整閂鎖電路第一與第二端子之電壓位準；第四開關受控以於第二期間後之第三期間依輸入訊號更新記憶胞中所儲存之資料；第三與第四開關受控以於第三期間後之第四期間驗證記憶胞中所儲存之資料是否與輸入訊號相同；若相同則記憶胞已依輸入訊號成功更新，若不相同則重複開始第三與第四期間之各操作，直到記憶胞中所儲存之資料與輸入訊號相同為止。"
+            ],
+            "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 10 頁（印刷欄 9–10）；請求項 1 始於第 9 欄「What is claimed is:」之下一行（第 15 行號標記處），止於第 60 行號標記之後一行。root 從原頁影像讀取編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2、12、13、14、15、16 依附請求項 1；3 依附 2；4、5、9 依附 3；6 依附 5，7 依附 6，8 依附 7；10 依附 9，11 依附 10。附屬項界定：偵測電路讀取所存資料並與輸入訊號比較以決定第四開關是否導通（請求項 2）；第一期間第一開關導通，電源供應器輸出第一電壓至閂鎖電路第一端子，使第一端子趨近一電壓位準、第二端子趨近第二電壓位準（請求項 3），第一位準為高、第二位準為低（請求項 4）；資料與輸入訊號不同時於第三期間進行程式化（請求項 5–6）、第四期間驗證（請求項 7）並重複至相同（請求項 8）；資料相同而無需程式化時之第二至第四期間操作（請求項 9–11）；各開關為 PMOS 電晶體（請求項 12）或 NMOS 電晶體（請求項 13）；閂鎖電路包含連接於其兩端子間之多個反相器（請求項 14）；位於同一位元線之各記憶胞各對應一頁緩衝器（請求項 15）；快閃記憶體另含產生第一電壓之電荷泵電路（請求項 16）。原文請求項 1 印為「is identical to input signal during a fourth period」（無「the」），請求項 3 印為「approaches a voltage level and the second terminal approaches a second voltage level」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 7 頁第 4 欄）將第 1 圖列為先前技術 EEPROM 之結構圖；第 2 圖為先前技術快閃記憶體裝置之方塊圖；第 3 圖為本發明快閃記憶體之方塊圖。PDF 第 6 頁第 1 欄第 33–45 行：第 1 圖之先前技術 EEPROM 10 具基板 12、源極 14、汲極 16、浮動閘極 18 與控制閘極 20；浮動閘極 18 以氧化層 24 與基板 12 中之通道 22 隔開；基板 12 接參考電壓 Vbb；NMOS 結構時基板 12 為 p 型摻雜、源極 14 與汲極 16 為 n 型摻雜，PMOS 結構則相反。PDF 第 6 頁第 2 欄第 44 行至 PDF 第 7 頁第 3 欄第 14 行：第 2 圖之先前技術快閃記憶體裝置 30 具控制器 32、感測放大器 34、狀態暫存器 36、電荷泵電路 38、X 解碼器 40、Y 解碼器 42，以及以矩陣排列記憶胞 46 之記憶體 44；控制器 32 控制存取，狀態暫存器 36 記錄操作狀態，感測放大器 34 讀取並放大，電荷泵電路 38 提供程式化、讀取與抹除所需電壓，X 解碼器 40 與 Y 解碼器 42 定位各記憶胞 46，再依電荷泵電壓程式化該列記憶胞。PDF 第 7 頁第 4 欄第 55 行至 PDF 第 8 頁第 5 欄第 38 行：第 3 圖之本發明快閃記憶體 50 具控制器 52、感測放大器 54、狀態暫存器 56、電荷泵電路 58、X 解碼器 60、Y 解碼器 62、記憶體 64、緩衝器 68 與偵測電路 71；記憶體 64 具以矩陣排列之記憶胞（原文印為「memory cells 64」，他處為記憶胞 66）；緩衝器 68 具多個頁緩衝器 70，各對應同一字線上之一記憶胞 66（例如每條字線 1024 個記憶胞即 1024 個頁緩衝器）；位於記憶體 64 與緩衝器 68 之間之偵測電路 71 讀取記憶胞 66，於程式化後告知各頁緩衝器 70 其記憶胞之狀態，僅程式化未成功之記憶胞對應之頁緩衝器再次程式化，直到所有記憶胞皆程式化成功。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–16 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6580645B1 claims a page buffer for updating a data stored in a memory cell of a flash memory according to an input signal, comprising: a power supply for outputting a first voltage and a second voltage; a latch circuit comprising a first terminal and a second terminal, one approaching a high voltage level when the other approaches a low voltage level, used for latching the voltage levels of the two terminals according to the input signal inputted into either terminal; and a plurality of switches: a first switch electrically connected between the power supply and the first terminal of the latch circuit, a second switch electrically connected to its second terminal, a third switch electrically connected to its first terminal, a fourth switch with one end electrically connected to the power supply and the other end to the second and third switches, and a fifth switch electrically connected between the second terminal of the latch circuit and the memory cell; wherein the first switch is controlled to drive the first and second terminals of the latch circuit to different predetermined voltages respectively during a first period, the second and fourth switches are controlled to adjust the voltage levels of the two terminals based on the input signal during a second period after the first period, the fourth switch is controlled to update the stored data based on the input signal during a third period after the second period, and the third and fourth switches are controlled to verify whether the stored data is identical to the input signal during a fourth period after the third period; the memory cell has been successfully updated if the stored data is identical to the input signal, and if it is not, each operation performed during the third and fourth periods is started repeatedly until it is.",
+            "limitations": [
+              "Preamble: a page buffer for updating a data stored in a memory cell of a flash memory according to an input signal.",
+              "A power supply for outputting a first voltage and a second voltage.",
+              "A latch circuit comprising a first terminal and a second terminal, one of the first and second terminals approaching a high voltage level when another one approaches a low voltage level; the latch circuit is used for latching voltage levels of the first and second terminals according to the input signal inputted into either the first terminal or the second terminal.",
+              "A plurality of switches comprising: a first switch electrically connected between the power supply and the first terminal of the latch circuit; a second switch electrically connected to the second terminal of the latch circuit; a third switch electrically connected to the first terminal of the latch circuit; a fourth switch, one end of which is electrically connected to the power supply and another end of which is electrically connected to the second switch and the third switch; and a fifth switch electrically connected between the second terminal of the latch circuit and the memory cell.",
+              "Wherein the first switch is controlled to drive the first and second terminals of the latch circuit to different predetermined voltages respectively during a first period; the second and fourth switches are controlled to adjust voltage levels of the first and second terminals of the latch circuit based on the input signal during a second period after the first period; the fourth switch is controlled to update the data stored in the memory cell based on the input signal during a third period after the second period; the third and fourth switches are controlled to verify whether the data stored in the memory cell is identical to input signal during a fourth period after the third period; the memory cell has been successfully updated according to the input signal if the data stored in the memory cell is identical to the input signal; and if the data stored in the memory cell is not identical to the input signal, each operation performed during the third and fourth periods is started repeatedly until the data stored in the memory cell is identical to the input signal."
+            ],
+            "dependentClaimBoundary": "All 16 claims are printed on PDF page 10 (printed columns 9-10); Claim 1 starts in column 9 on the line after \"What is claimed is:\" (at gutter mark 15) and ends on the line just after gutter mark 60. Root read their numbering and dependency from the original page image: Claim 1 is the only independent claim; Claims 2, 12, 13, 14, 15 and 16 depend on Claim 1; Claim 3 on Claim 2; Claims 4, 5 and 9 on Claim 3; Claim 6 on Claim 5, Claim 7 on Claim 6 and Claim 8 on Claim 7; Claim 10 on Claim 9 and Claim 11 on Claim 10. The dependent claims recite: a detecting circuit reading the stored data and comparing it with the input signal to determine whether the fourth switch is turned on (Claim 2); the first switch turned on during the first period and the power supply outputting the first voltage to the first terminal of the latch circuit so that the first terminal approaches a voltage level and the second terminal a second voltage level (Claim 3), the first level high and the second low (Claim 4); programming in the third period when the data differs from the input signal (Claims 5-6), verifying in the fourth period (Claim 7) and repeating until identical (Claim 8); the operations of the second to fourth periods when the data is identical and no programming is needed (Claims 9-11); each switch a PMOS transistor (Claim 12) or an NMOS transistor (Claim 13); the latch circuit comprising a plurality of inverters connected between its terminals (Claim 14); each memory cell at the same bit line corresponding to one page buffer (Claim 15); and the flash memory further comprising a charge pump circuit generating the first voltage (Claim 16). Claim 1 is printed \"is identical to input signal during a fourth period\" (no \"the\") and Claim 3 \"approaches a voltage level and the second terminal approaches a second voltage level\"; kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 7, printed column 4) lists FIG. 1 as a structure diagram of a prior art EEPROM; FIG. 2 as a block diagram of a prior art flash memory device; and FIG. 3 as a block diagram of a flash memory according to the invention. PDF page 6, column 1, lines 33-45: the prior art EEPROM 10 of FIG. 1 has a substrate 12, a source 14, a drain 16, a floating gate 18 and a control gate 20; the floating gate 18 is separated from a channel 22 in the substrate 12 by an oxide layer 24; the substrate 12 is connected to a reference voltage Vbb; with an NMOS structure the substrate 12 is p-doped and the source 14 and drain 16 n-doped, with a PMOS structure the reverse. PDF page 6, column 2, line 44 to PDF page 7, column 3, line 14: the prior art flash memory device 30 of FIG. 2 has a controller 32, a sense amplifier 34, a status register 36, a charge pump circuit 38, an X decoder 40, a Y decoder 42 and a memory 44 of memory cells 46 in a matrix; the controller 32 controls access, the status register 36 records the operating status, the sense amplifier 34 reads and amplifies, the charge pump circuit 38 provides the programming, reading and erasing voltages, and the X decoder 40 and Y decoder 42 locate each cell 46, which is then programmed at its row according to the charge pump voltage. PDF page 7, column 4, line 55 to PDF page 8, column 5, line 38: the flash memory 50 of FIG. 3 has a controller 52, a sense amplifier 54, a status register 56, a charge pump circuit 58, an X decoder 60, a Y decoder 62, a memory 64, a buffer 68 and a detecting circuit 71; the memory 64 has memory cells in a matrix (printed \"memory cells 64\"; cells 66 elsewhere); the buffer 68 has page buffers 70, each connected to one memory cell 66 of a word line (for example, 1024 page buffers for 1024 cells per word line); the detecting circuit 71, between the memory 64 and the buffer 68, reads the cells 66 and gives each page buffer 70 the status of its cell after programming, so that only the page buffer of a cell that was not programmed successfully programs it again, until all cells are programmed. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-16, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/4 張，圖面旋轉四分之一圈印製，圖說印「Fig. 1 Prior art」）於圖式簡單說明（PDF 第 7 頁第 4 欄）列為先前技術 EEPROM 之結構圖。PDF 第 6 頁第 1 欄第 33–45 行說明之。root 讀到 EEPROM 10（彎箭頭）：基板 12（加底線）表面兩個圓角摻雜區 14（左）與 16（右），其間薄通道區 22（引線）；通道上方隔著層 24（加底線）為浮動閘極方框 18，其上為控制閘極方框 20（皆加底線）；端子 Vs 自 14、Vcg 自 20、Vd 自 16 以箭頭線引出；兩層於左右兩側以波浪線截斷。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 4, printed a quarter turn on the sheet; caption printed \"Fig. 1 Prior art\") is listed in the brief description (PDF page 7, column 4) as a structure diagram of a prior art EEPROM. PDF page 6, column 1, lines 33-45 describe it. Root found EEPROM 10 (curved arrow): a substrate 12 (underlined) with two rounded doped regions 14 (left) and 16 (right) at its surface and a thin channel region 22 (lead line) between them; over the channel, separated by layer 24 (underlined), a floating gate box 18 and above it a control gate box 20 (both underlined); terminals Vs from 14, Vcg from 20 and Vd from 16 drawn as lines ending in arrows; both layers cut off by wavy lines at the left and right. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 6,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/4 張，圖面旋轉四分之一圈印製，圖說印「Fig. 2 Prior art」）於圖式簡單說明列為先前技術快閃記憶體裝置之方塊圖。PDF 第 6 頁第 2 欄第 44 行至 PDF 第 7 頁第 3 欄第 14 行說明之。root 讀到快閃記憶體裝置 30（外框）：記憶體 44 內五個「Memory cell」方框（其一標 46），其間以點列表示行列；記憶體下方「X decoder」40、右方「Y decoder」42；另有「Status register」36、「Charge pump circuit」38、「Controller」32 與「Sense amplifier」34；控制器以線連至狀態暫存器、電荷泵電路、感測放大器與兩解碼器，電荷泵電路與感測放大器亦以線連至解碼器線。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 4, printed a quarter turn on the sheet; caption printed \"Fig. 2 Prior art\") is listed in the brief description as a block diagram of a prior art flash memory device. PDF page 6, column 2, line 44 to PDF page 7, column 3, line 14 describe it. Root found flash memory device 30 (outer box): a memory 44 holding five boxes \"Memory cell\" (one marked 46) with dotted rows and columns between them; an \"X decoder\" box 40 below the memory and a \"Y decoder\" box 42 to its right; boxes \"Status register\" 36, \"Charge pump circuit\" 38, \"Controller\" 32 and \"Sense amplifier\" 34; lines join the controller to the status register, the charge pump circuit, the sense amplifier and both decoders, and the charge pump circuit and the sense amplifier to the decoder lines. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 7,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/4 張，圖面旋轉四分之一圈印製，圖說印「Fig. 3」）於圖式簡單說明列為本發明快閃記憶體之方塊圖。PDF 第 7 頁第 4 欄第 55 行至 PDF 第 8 頁第 5 欄第 38 行說明之。root 讀到快閃記憶體 50（外框）：記憶體 64 四角各一「Memory cell」方框（其一標 66），其間點列表示行列；記憶體旁之方框 68 內有兩個「Page buffer」方框（其一標 70），其間以點表示；「Detecting circuit」71 連至記憶體與頁緩衝器方框；記憶體下方「X decoder」60、頁緩衝器旁「Y decoder」62；「Status register」56、「Charge pump circuit」58、「Controller」52 與「Sense amplifier」54 之連接同第 2 圖。說明書印為「memory cells 64」，圖中記憶胞標 66，依原樣保留。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 4, printed a quarter turn on the sheet; caption printed \"Fig. 3\") is listed in the brief description as a block diagram of a flash memory according to the invention. PDF page 7, column 4, line 55 to PDF page 8, column 5, line 38 describe it. Root found flash memory 50 (outer box): a memory 64 with a box \"Memory cell\" at each corner (one marked 66) and dotted rows and columns between them; a box 68 beside the memory holding two boxes \"Page buffer\" (one marked 70) with dots between them; a box \"Detecting circuit\" 71 joined to the memory and to the page buffer box; an \"X decoder\" box 60 below the memory and a \"Y decoder\" box 62 beside the page buffers; boxes \"Status register\" 56, \"Charge pump circuit\" 58, \"Controller\" 52 and \"Sense amplifier\" 54 joined as in FIG. 2. The specification prints \"memory cells 64\" while the drawing labels a cell 66; kept as printed. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "ememory",
@@ -7310,7 +7399,98 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/f1/b3/ed/a4d3562622499b/US6628548.pdf",
         "note": "Actual downloaded Google-hosted copy of USPTO grant PDF page1 visually checked for US6628548B1, complete title, application US10/248,044, filing 2002-12-12, grant 2003-09-30, complete printed inventor list Yu-Ming Hsu; Ling-Chang Hu, and printed (73) assignee eMemory Technology Inc.. Original PDF bytes fingerprinted. Page1 (30) prints foreign priority TW 91107377 A dated 2002-04-11; this verifies printed bibliography, not priority entitlement or complete earliest-family priority. Bibliography/abstract review does not verify current title, legal status, expiry, Claim1, figures, product mapping or complete global family."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6628548B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-16",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 16,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/f1/b3/ed/a4d3562622499b/US6628548.pdf",
+          "pdfSHA256": "51ac80518594010c815cd186fb53fbb274eaaae3b661be29eec333a16344b1bb",
+          "date": "2003-09-30",
+          "dateKind": "published",
+          "page": 15,
+          "printedColumn": 9
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch58-audit.json#US6628548B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6628548B1 請求項 1 界定一種記憶體，包含：至少一個具資料端之記憶胞，儲存資料並依資料產生流經資料端之資料電流；具連接至資料端之第一比較端之感測器，依第一比較端電壓與參考電壓之電壓差產生對應之資料訊號；具連接至第一比較端之第一端之第一負載單元，依輸入第一端之電流於第一端產生電壓；以及具連接至第一比較端之第二端、可被致能或停用之第二負載單元，致能時依輸入第二端之電流於第二端產生對應電壓，使任一輸入電流對應一相異電壓，停用時停止輸入電流至第二端；其中記憶胞提供資料電流時，先致能第二負載單元，使資料電流可經第一比較端流至第一負載單元與第二負載單元；第二負載單元致能經預定期間後予以停用，使資料電流流經第一負載單元而不流經第二負載單元；感測器依第一比較端電壓與參考電壓之電壓差產生資料訊號，使記憶體可存取記憶胞中所存資料，此時第二端之電壓與參考電壓不同。",
+            "limitations": [
+              "前言：一種記憶體。",
+              "至少一個記憶胞，具資料端，用以儲存資料並依資料產生流經資料端之資料電流。",
+              "感測器，具連接至資料端之第一比較端，用以依第一比較端之電壓與參考電壓之間的電壓差產生對應之資料訊號。",
+              "第一負載單元，具連接至第一比較端之第一端，用以依經由第一端輸入之電流於第一端產生電壓。",
+              "第二負載單元，具連接至第一比較端之第二端，可被致能或停用；致能時依經由第二端輸入之電流於第二端產生對應電壓，使任一輸入電流對應一個不同電壓；停用時停止經由第二端輸入電流。",
+              "其中記憶胞提供資料電流時，第二負載單元先被致能，使資料電流可經第一比較端流至第一負載單元與第二負載單元；第二負載單元致能經過預定期間後被停用，使資料電流流經第一負載單元而不流經第二負載單元；感測器依第一比較端電壓與參考電壓之間的電壓差產生資料訊號，使記憶體可存取記憶胞中所存資料；第二負載單元停用且感測器依第一比較端與參考電壓之電壓差產生資料訊號時，第二端之電壓將不同於參考電壓。"
+            ],
+            "dependentClaimBoundary": "全部 18 項請求項印於 PDF 第 15–16 頁（印刷欄 9–12）；請求項 1 始於第 9 欄「What is claimed is:」之下一行（第 5 行號標記之後），止於第 45 行號標記之後一行。root 從原頁影像讀取編號與依附關係：請求項 1 與 11 為獨立請求項；請求項 2、6、7、8、9、10 依附請求項 1，3、4、5 依附 2；請求項 12、15、16、17、18 依附請求項 11，13、14 依附 12。請求項 11 界定一種存取記憶體所存資料之方法，該記憶體具有資料端之記憶胞、第一端連接資料端之第一負載單元，以及第二端連接第一端、致能時依流經第二端之電流於第二端產生對應電壓而停用時停止經第二端輸入電流之第二負載單元：提供資料電流至資料端並致能第二負載單元；經預定期間後停用第二負載單元，使資料電流僅流至第一負載單元；依參考電壓與第一端電壓判定所存資料，此時第二端電壓不等於參考電壓。附屬項界定：提供參考電流之參考單元與產生參考電壓之第三負載單元，請求項 2 另含感測器之第二比較端（請求項 2、12）；第二負載單元停用時不短接、致能時短接兩比較端或第一與第三端之等化單元或步驟（請求項 3、13）；第四負載單元（請求項 4）；負載隔離單元（請求項 5、6、14、15）；記憶胞為浮動閘極或 ONO 閘極 MOS 電晶體或遮罩唯讀記憶體（請求項 7、16）；等電壓下第一負載單元電流小於第二負載單元電流（請求項 8、17）；第二負載單元在兩種資料間提供之電壓差小於第一負載單元者（請求項 9、18）；第二負載單元包含負載電晶體與開關電晶體（請求項 10）。原文請求項 1 印為「according a voltage difference」（無「to」）、請求項 2 印為「wherein the sensor further comprising」、請求項 11 印為「cell-is disabled」、請求項 13 印為「furthering comprising」、請求項 16 印為「The method of claim of 11」、請求項 17 印為「a current flowing the second end」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 13 頁第 5 欄）將第 1 圖列為第一種先前技術電路之示意圖；第 2 圖為第 1 圖記憶體讀取資料時之電壓對時間圖；第 3 圖為第二種先前技術電路之示意圖。PDF 第 11 頁第 1 欄第 23 行至第 2 欄第 32 行：第 1 圖之先前技術快閃記憶體 10 以直流電流 Vdd 偏壓，具記憶單元 11A 與 11B（具浮動閘極之 MOS 電晶體 Ma1、Ma2，以及 TA1、TA2）、兩個負載隔離單元 12A 與 12B（反相器 Iva1、Iva2 與 p 型 MOS 電晶體 Ta5、Ta6）、感測單元 SA1、作為負載單元之 p 型 MOS 電晶體 Ta1 與 Ta3，以及作為參考單元之 p 型 MOS Ta7；SA1 為差動感測放大器，比較第一比較端 N1a（節點 Na1）與第二比較端 N2a（節點 Na3）以產生資料訊號 Vrp1；讀取記憶單元 11A 時，Ma1 產生資料電流 If1，經 TA1 與節點 Na5 流至節點 Na1 及負載單元 Ta1，Ta7 產生參考電流 Ir1 注入 Ta3，SA1 比較 Na1 與 Na3 之電壓以讀出資料。PDF 第 11 頁第 2 欄第 33 行至 PDF 第 12 頁第 3 欄第 21 行：第 2 圖（原文「Please refer to FIG. 2 and FIG. 3」）為記憶體 10 讀取資料時比較端 N1a 與 N2a 之電壓對時間圖：ta0 之前兩端均充電至高電壓；ta0 之後曲線 V(N1a)H 或 V(N1a)L（資料電流 If1 較大或較小）分別下降至穩態電壓 VaH 或 VaL，V(N2a) 下降至 VaR；反相器 Iva1、Iva2 偏壓 Ta5、Ta6 以減輕 Na1、Na3 之負載效應並加速轉態；節點 Na1 之大電容使轉態緩慢，若 SA1 於 ta1 比較，因 N1a 仍高於 N2a 而判斷錯誤。PDF 第 12 頁第 3 欄第 22–35 行：第 3 圖為先前技術記憶體 20 之電路圖，元件編號同第 1 圖；差異在於 N1a 與 N2a 之間另有等化單元 24：p 型 MOS 電晶體 Tta、n 型 MOS 電晶體 Ttb 與反相器 Ivb3 組成由 Veq0 控制之傳輸閘，導通時短接節點 Na1 與 Na3。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–18 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6628548B1 claims a memory comprising: at least a memory cell having a data end, for storing data and generating a data current that flows through the data end according to the data; a sensor having a first comparing end connected to the data end, for generating a corresponding data signal according to a voltage difference between a voltage of the first comparing end and a reference voltage; a first load cell having a first end connected to the first comparing end, for generating a voltage at the first end according to a current input through it; and a second load cell having a second end connected to the first comparing end, capable of being enabled or disabled, which when enabled generates a corresponding voltage at the second end according to a current input through the second end so as to make any input current correspond to a distinct voltage, and when disabled stops inputting current to the second end; wherein when the memory cell provides the data current, the second load cell is enabled first so as to make the data current capable of flowing through the first comparing end to the first load cell and to the second load cell, and after it has been enabled over a predetermined period it is disabled so that the data current flows through the first load cell but not through the second load cell; the sensor generates the data signal according to a voltage difference between a voltage of the first comparing end and the reference voltage so as to make the memory capable of accessing a data stored in the memory cell, a voltage of the second end then differing from the reference voltage.",
+            "limitations": [
+              "Preamble: a memory.",
+              "At least a memory cell having a data end, the memory cell being used for storing data and for generating a data current that flows through the data end according to the data.",
+              "A sensor having a first comparing end connected to the data end, the sensor being used for generating a corresponding data signal according to a voltage difference occurring between a voltage of the first comparing end and a reference voltage.",
+              "A first load cell having a first end connected to the first comparing end, the first load cell being used for generating a voltage at the first end according to a current input through the first end.",
+              "A second load cell having a second end connected to the first comparing end, the second load cell capable of being enabled or disabled; when enabled, the second load cell generates a corresponding voltage at the second end according to a current input through the second end so as to make any input current correspond to a distinct voltage, and when disabled, the second load cell stops inputting current to the second end.",
+              "Wherein when the memory cell provides the data current, the second load cell is enabled first so as to make the data current be capable of flowing through the first comparing end to the first load cell and to the second load cell; when the second load cell has been enabled over a predetermined period, it is disabled so as to make the data current flow through the first load cell but not through the second load cell; the sensor generates the data signal according a voltage difference occurring between a voltage of the first comparing end and the reference voltage so as to make the memory be capable of accessing a data stored in the memory cell; when the second load cell is disabled and the sensor generates the data signal due to a voltage difference occurring between the first comparing end and the reference voltage, a voltage of the second end will differ from the reference voltage."
+            ],
+            "dependentClaimBoundary": "All 18 claims are printed on PDF pages 15-16 (printed columns 9-12); Claim 1 starts in column 9 on the line after \"What is claimed is:\" (just after gutter mark 5) and ends on the line after gutter mark 45. Root read their numbering and dependency from the original page images: Claims 1 and 11 are independent; Claims 2, 6, 7, 8, 9 and 10 depend on Claim 1 and Claims 3, 4 and 5 on Claim 2; Claims 12, 15, 16, 17 and 18 depend on Claim 11 and Claims 13 and 14 on Claim 12. Claim 11 recites a method of a memory for accessing data stored in the memory, the memory having a memory cell with a data end, a first load cell with a first end connected to the data end and a second load cell with a second end connected to the first end that generates a corresponding voltage at the second end according to a current flowing through it when enabled and stops inputting current through the second end when disabled: providing the data current to the data end while enabling the second load cell; disabling it after a predetermined period so that the data current flows to the first load cell only; and determining the stored data from a reference voltage and the voltage of the first end, the voltage at the second end then not equal to the reference voltage. The dependent claims recite: a reference cell providing a reference current and a third load cell generating the reference voltage, with a second comparing end of the sensor in Claim 2 (Claims 2 and 12); an equalizing cell or step that does not short the comparing ends (or the first and third ends) when the second load cell is disabled and shorts them when it is enabled (Claims 3 and 13); a fourth load cell (Claim 4); load isolating cells (Claims 5, 6, 14 and 15); the memory cell being a MOS transistor with a floating gate or an ONO gate or a mask ROM (Claims 7 and 16); at equal voltages a current through the first load cell less than that through the second load cell (Claims 8 and 17); the voltage difference the second load cell gives between two data being less than that of the first load cell (Claims 9 and 18); and the second load cell comprising a load transistor and a switching transistor (Claim 10). Claim 1 is printed \"according a voltage difference\" (no \"to\"), Claim 2 \"wherein the sensor further comprising\", Claim 11 \"cell-is disabled\", Claim 13 \"furthering comprising\", Claim 16 \"The method of claim of 11\" and Claim 17 \"a current flowing the second end\"; kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 13, printed column 5) lists FIG. 1 as a schematic diagram of a first prior art circuitry; FIG. 2 as a graph of voltage versus time when the memory of FIG. 1 is reading data; and FIG. 3 as a schematic diagram of a second prior art circuit. PDF page 11, column 1, line 23 to column 2, line 32: the prior art flash memory 10 of FIG. 1 is biased by DC current Vdd and has memory units 11A and 11B (MOS transistors Ma1 and Ma2 with floating gates, and TA1 and TA2), two on-load isolating units 12A and 12B (inverters Iva1 and Iva2 and p-type MOS transistors Ta5 and Ta6), a sensor unit SA1, p-type MOS transistors Ta1 and Ta3 as load units and a p-type MOS Ta7 as reference unit; SA1 is a differential sensing amplifier comparing a first comparing end N1a (node Na1) with a second comparing end N2a (node Na3) to generate a data signal Vrp1; when memory unit 11A is read, Ma1 generates a data current If1 that flows through TA1 and node Na5 to node Na1 and the load unit Ta1, Ta7 generates a reference current Ir1 injected into Ta3, and SA1 compares the voltages at Na1 and Na3 to read the data. PDF page 11, column 2, line 33 to PDF page 12, column 3, line 21: FIG. 2 (introduced as \"Please refer to FIG. 2 and FIG. 3\") is a graph of voltage versus time at the comparing ends N1a and N2a while memory 10 reads data: before ta0 both ends are charged high; after ta0 the curves V(N1a)H or V(N1a)L (larger or smaller data current If1) fall to the steady-state voltages VaH or VaL and V(N2a) falls to VaR; the inverters Iva1 and Iva2 bias Ta5 and Ta6 to lighten the load effect at Na1 and Na3 and accelerate the transition; the large capacitance at node Na1 makes the transition slow, and if SA1 compares at ta1 it decides wrongly, N1a then still being above N2a. PDF page 12, column 3, lines 22-35: FIG. 3 is a circuit diagram of a prior art memory 20 with item numbers as in FIG. 1; the difference is an additional equalizing unit 24 between N1a and N2a: a p-type MOS transistor Tta, an n-type MOS transistor Ttb and an inverter Ivb3 forming a transmission gate controlled by Veq0, which shorts nodes Na1 and Na3 when on. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-18, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 11,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/9 張，直立印製，圖說印「Fig. 1 Prior art」）於圖式簡單說明（PDF 第 13 頁第 5 欄）列為第一種先前技術電路之示意圖。PDF 第 11 頁第 1 欄第 23 行至第 2 欄第 32 行說明之。root 讀到快閃記憶體 10（箭頭）：兩個虛線框記憶單元 11A（電晶體 Ma1 輸入 Vma1、接 Vdd，電晶體 TA1 輸入 Vd1）與 11B（Ma2 與 Vma2、TA2 與 Vd2）驅動載有電流 If1（向下箭頭）之資料線，進入虛線框 12A（反相器 Iva1、電晶體 Ta5、節點 Na5）至節點 Na1，電晶體 Ta1 接地 G；右側電晶體 Ta7（輸入 Vca）自 Vdd 給出電流 Ir1，進入虛線框 12B（節點 Na6、反相器 Iva2、電晶體 Ta6）至節點 Na3，電晶體 Ta3 接地 G；方框 SA1（加底線）接 N1a（來自 Na1）與 N2a（來自 Na3），輸出 Vrp1。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 9, drawn upright; caption printed \"Fig. 1 Prior art\") is listed in the brief description (PDF page 13, column 5) as a schematic diagram of a first prior art circuitry. PDF page 11, column 1, line 23 to column 2, line 32 describe it. Root found flash memory 10 (arrow): two dashed boxes, memory units 11A (transistor Ma1 with input Vma1 and supply Vdd, and transistor TA1 with input Vd1) and 11B (Ma2 with Vma2, TA2 with Vd2), drive a data line carrying the current If1 (downward arrow) into a dashed box 12A (inverter Iva1, transistor Ta5, node Na5) and on to node Na1, with transistor Ta1 to ground G; at the right, transistor Ta7 (input Vca) from Vdd gives a current Ir1 into a dashed box 12B (node Na6, inverter Iva2, transistor Ta6) and on to node Na3, with transistor Ta3 to ground G; a box SA1 (underlined) takes N1a (from Na1) and N2a (from Na3) and outputs Vrp1. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 11,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/9 張，直立印製，圖說印「Fig. 2 Prior art」）於圖式簡單說明列為第 1 圖記憶體讀取資料時之電壓對時間圖。PDF 第 11 頁第 2 欄第 33 行至 PDF 第 12 頁第 3 欄第 21 行說明之。root 讀到 Voltage（縱軸）對 Time（橫軸）圖：三條曲線自同一高位準於虛線時間 ta0 之後下降並趨平：V(N2a)（實線，最陡）於 ta1 後不久平於 VaR；V(N1a)H（實線）平於較高之 VaH、V(N1a)L（點線）平於較低之 VaL，皆在 ta2 之前；水平虛線標示 VaH、VaR、VaL；上方跨距 Ta（雙箭頭）自 ta0 至 ta2。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 9, drawn upright; caption printed \"Fig. 2 Prior art\") is listed in the brief description as a graph of voltage versus time when the memory of FIG. 1 is reading data. PDF page 11, column 2, line 33 to PDF page 12, column 3, line 21 describe it. Root found a graph of Voltage (vertical axis) against Time (horizontal axis): three curves start at the same high level, begin to fall after the dashed time line ta0 and level off: V(N2a) (solid, the steepest) at VaR soon after ta1, V(N1a)H (solid) at the higher VaH and V(N1a)L (dotted) at the lower VaL, both before ta2; horizontal dashed lines mark VaH, VaR and VaL; a span Ta (double arrow) runs from ta0 to ta2 above the plot. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 12,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 3 圖（PDF 第 4 頁，第 3/9 張，直立印製，圖說印「Fig. 3 Prior art」）於圖式簡單說明列為第二種先前技術電路之示意圖。PDF 第 12 頁第 3 欄第 22–35 行說明之。root 讀到先前技術記憶體 20（箭頭）：第 1 圖之電路，另在 Na1 與 Na3 引出之線之間加入虛線框 24（等化單元）：輸入 Veq0 驅動反相器 Ivb3 及兩電晶體 Tta 與 Ttb 之閘極，兩者構成兩線間之傳輸閘；其餘同第 1 圖。兩個虛線隔離框皆印為 12B（左框含 Iva1、Ta5、Na5，於第 1 圖為 12A），依原樣保留。傳輸閘電晶體標號字小，root 讀為 Tta 與 Ttb（與說明書一致），第二字元亦可能讀為數字 1。其餘與所引段落一致。",
+              "en": "FIG. 3 (PDF page 4, sheet 3 of 9, drawn upright; caption printed \"Fig. 3 Prior art\") is listed in the brief description as a schematic diagram of a second prior art circuit. PDF page 12, column 3, lines 22-35 describe it. Root found prior art memory 20 (arrow): the circuit of FIG. 1 with an added dashed box 24 (equalizing unit) between the lines from Na1 and Na3: an input Veq0 drives an inverter Ivb3 and the gates of two transistors Tta and Ttb joined as a transmission gate between the two lines; the rest as in FIG. 1. Both dashed isolating boxes are labelled \"12B\" (the left one, with Iva1, Ta5 and Na5, is \"12A\" in FIG. 1); kept as printed. The transmission-gate labels are small; root reads them as Tta and Ttb (as the specification names them), the second character possibly the digit 1. The rest is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "ememory",
@@ -10532,7 +10712,96 @@
         "sourceUrl": "https://patentimages.storage.googleapis.com/83/b9/82/cd047398990004/US6639818.pdf",
         "note": "Actual Google-hosted copy of original USPTO grant PDF page 1 visually checked for US6639818B1, kind B1, full title, application number as printed, filing/grant dates, complete inventor list Isao Nojima and printed (73) assignee Silicon Storage Technology, Inc. Actual PDF bytes fingerprinted. No earlier-priority statement is printed on the visually reviewed front page; priorityDate is null and is not replaced by the filing date. Claim 1, figure meaning, current owner, legal status, expiry, product mapping, priority entitlement and complete global family remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6639818B1",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-16",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 6,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/83/b9/82/cd047398990004/US6639818.pdf",
+          "pdfSHA256": "15584386f5788206c3e07feb4c98c74c89a6523d42835f3826da246ca4c44298",
+          "date": "2003-10-28",
+          "dateKind": "published",
+          "page": 5,
+          "printedColumn": 4
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch58-audit.json#US6639818B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6639818B1 請求項 1 界定一種差動非揮發性內容可定址記憶胞，包含：一對非揮發性儲存元件，各具第一端子、第二端子及控制第一端子與第二端子間電流之控制端子，每一儲存元件可處於兩種非揮發性狀態之一：第一電流流經第一與第二端子之第一狀態，以及小於第一電流之第二電流流經其間之第二狀態；一對差動資料線，各用以連接至該對非揮發性儲存元件之一的第一端子；一條匹配線，連接至該對非揮發性儲存元件各自之第二端子；以及一條字線，連接至該對非揮發性儲存元件各自之控制端子。",
+            "limitations": [
+              "前言：一種差動非揮發性內容可定址記憶胞。",
+              "一對非揮發性儲存元件，各具第一端子、第二端子及控制第一端子與第二端子間電流之控制端子；每一儲存元件可處於兩種非揮發性狀態之一：第一電流流經第一端子與第二端子之第一狀態，以及小於第一電流之第二電流流經第一端子與第二端子之第二狀態。",
+              "一對差動資料線，各用以連接至該對非揮發性儲存元件之一的第一端子。",
+              "一條匹配線，連接至該對非揮發性儲存元件各自之第二端子。",
+              "一條字線，連接至該對非揮發性儲存元件各自之控制端子。"
+            ],
+            "dependentClaimBoundary": "全部 10 項請求項印於 PDF 第 5–6 頁（印刷欄 4–6）；請求項 1 始於第 4 欄「What is claimed is:」之下一行（第 10 行號標記之下），止於第 30 行號標記之後一行。root 從原頁影像讀取編號與依附關係：請求項 1 與 6 為獨立請求項；請求項 2、4、5 依附請求項 1，3 依附 2；請求項 7、9、10 依附請求項 6，8 依附 7。請求項 6 界定一種差動非揮發性內容可定址記憶體陣列：以列與行排列之此類記憶胞，每一記憶胞為具相同端子與兩種狀態之一對非揮發性儲存元件；每列一條字線用以連接該列記憶胞之控制端子；每行一對差動資料線，各用以連接該行每一記憶胞中一儲存元件之第一端子；每列一條匹配線用以連接該列記憶胞之第二端子。附屬項界定：以負載連接匹配線至電壓源（請求項 2、7）；第二電流實質為零（請求項 3、8）；各儲存元件具半導體基板中之第一與第二端子及其間之通道，浮動閘極位於通道第一部分與第二端子之上並與之絕緣，控制閘極第一段位於通道第二部分之上、第二段位於浮動閘極之上，皆與之絕緣（請求項 4、9）；各儲存元件具相同之端子與通道，浮動閘極位於通道之上、控制閘極位於浮動閘極之上，皆與之絕緣（請求項 5、10）。原文請求項 1 與 6 印為「is characterized by capable of being」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 4 頁第 2 欄）將第 1 圖列為先前技術之差動非揮發性內容可定址記憶體陣列、但可使用本發明差動非揮發性內容可定址記憶胞之示意方塊圖；第 2 圖為使用一對非揮發性儲存元件之本發明差動非揮發性內容可定址記憶胞之電路圖；第 3 圖為可用於第 2 圖記憶胞之習知分離閘極浮動閘極非揮發性記憶胞剖面圖。PDF 第 4 頁第 1 欄第 22–41 行：第 1 圖（U.S. Pat. No. 5,930,161 之第 1 圖）之先前技術陣列 8 具以列與行排列之記憶胞 10（圖中 4 列 4 行）；字線 WL0…WL3 連接同列記憶胞，匹配線 ML0…ML3 連接同列記憶胞並接至編碼器 12；差動位元線對 BL0、BLN0…BL3、BLN3 連接同行記憶胞；待比對資料送入參考字儲存與位元線驅動器 14，再沿各位元線對送出；比對相符時編碼器 12 輸出命中訊號及相符記憶胞 10 之位址。第 2 欄第 30–35 行亦說明本發明記憶胞 20 可用於第 1 圖之陣列 8。PDF 第 4 頁第 2 欄第 36–65 行：第 2 圖之記憶胞 20 包含一對非揮發性儲存元件 22a 與 22b，各為三端子元件（第一端子、第二端子及控制端子），為分離閘極或堆疊閘極之浮動閘極型；第一狀態有第一電流，第二狀態之第二電流小於第一電流（通常極小、實質為零）；字線 WLx 連接 22a 與 22b 之控制端子；匹配線 MLx 連接其第二端子，並經阻抗元件 24（例如電阻）接至電壓源 Vdd；資料線 BL 連接 22a 之第一端子，印有上橫線之 BL 連接 22b 之第一端子。PDF 第 4 頁第 2 欄第 66 行至 PDF 第 5 頁第 3 欄第 21 行：第 3 圖為儲存元件 22 之第一實施例剖面圖（詳見 U.S. Pat. No. 5,029,130）：半導體基板中之第一端子 30 與第二端子 32，其間為通道 34；浮動閘極 36 位於通道 34 之第一部分及第二端子 32 之上並與之絕緣；控制閘極 38 之第一段位於通道 34 之第二部分之上、第二段位於浮動閘極 36 之上並與之絕緣；抹除狀態時浮動閘極電子被移除，控制閘極加正電壓即可使通道 34 導通；程式化狀態時電子注入浮動閘極，通道不導通。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–10 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6639818B1 claims a differential non-volatile content addressable memory cell comprising: a pair of non-volatile storage elements, each having a first terminal, a second terminal and a control terminal for controlling the flow of current between the first and second terminals, each storage element being capable of being in one of two non-volatile states, a first state in which a first current flows between the first and second terminals and a second state in which a second current, less than the first current, flows between them; a pair of differential data lines, each for connecting to the first terminal of one of the pair of non-volatile storage elements; a match line connecting to the second terminals of each of the pair of non-volatile storage elements; and a word line connecting to the control terminals of each of the pair of non-volatile storage elements.",
+            "limitations": [
+              "Preamble: a differential non-volatile content addressable memory cell.",
+              "A pair of non-volatile storage elements, each having a first terminal, a second terminal, and a control terminal for controlling the flow of current between the first terminal and the second terminal; each storage element is capable of being in one of two non-volatile states: a first state in which a first current flows between the first terminal and the second terminal, and a second state in which a second current, less than the first current, flows between the first terminal and the second terminal.",
+              "A pair of differential data lines, each for connecting to the first terminal of one of the pair of non-volatile storage elements.",
+              "A match line connecting to the second terminals of each of the pair of non-volatile storage elements.",
+              "A word line connecting to the control terminals of each of the pair of non-volatile storage elements."
+            ],
+            "dependentClaimBoundary": "All 10 claims are printed on PDF pages 5-6 (printed columns 4-6); Claim 1 starts in column 4 on the line after \"What is claimed is:\" (just below gutter mark 10) and ends on the line after gutter mark 30. Root read their numbering and dependency from the original page images: Claims 1 and 6 are independent; Claims 2, 4 and 5 depend on Claim 1 and Claim 3 on Claim 2; Claims 7, 9 and 10 depend on Claim 6 and Claim 8 on Claim 7. Claim 6 recites a differential non-volatile content addressable memory array: such memory cells arranged in rows and columns, each a pair of non-volatile storage elements with the same terminals and two states; a word line in each row for connecting to the control terminals of the cells of the row; a pair of differential data lines in each column, each for connecting to the first terminal of one storage element of each cell of the column; and a match line in each row for connecting to the second terminals of the cells of the row. The dependent claims recite: a load connecting the match line to a voltage source (Claims 2 and 7); the second current being substantially zero (Claims 3 and 8); storage elements each with a first and a second terminal in a semiconductor substrate and a channel between them, a floating gate over a first portion of the channel and the second terminal, insulated therefrom, and a control gate with a first section over a second portion of the channel and a second section over the floating gate, each section insulated (Claims 4 and 9); and storage elements each with the same terminals and channel, a floating gate over the channel and a control gate over the floating gate, each insulated (Claims 5 and 10). Claims 1 and 6 are printed \"is characterized by capable of being\"; kept as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 4, printed column 2) lists FIG. 1 as a schematic block level diagram of a differential non-volatile content addressable memory array of the prior art but to which the differential non-volatile content addressable memory cell of the invention can be used; FIG. 2 as a circuit diagram of a differential non-volatile content addressable memory cell of the invention using a pair of non-volatile storage elements; and FIG. 3 as a cross-sectional view of a conventional split-gate floating gate non-volatile memory cell which can be used in the memory cell of FIG. 2. PDF page 4, column 1, lines 22-41: the prior art array 8 of FIG. 1 (FIG. 1 of U.S. Pat. No. 5,930,161) has memory cells 10 in rows and columns (4 by 4 in FIG. 1); a word line (WL0 ... WL3) connects the cells of a row; a match line (ML0 ... ML3) connects the cells of a row and runs to an encoder 12; a pair of differential bit lines (BL0, BLN0 ... BL3, BLN3) connects the cells of a column; the data to be compared is supplied to the reference word storage and bit line drivers 14 and then along the bit line pairs; on a match the encoder 12 indicates a hit and the address of the cell 10 where the match occurred. Column 2, lines 30-35 add that the memory cell 20 of the invention can be used in the array 8 of FIG. 1. PDF page 4, column 2, lines 36-65: the cell 20 of FIG. 2 comprises a pair of non-volatile storage elements 22a and 22b, each a three-terminal device (first terminal, second terminal and a control terminal) of a floating gate type, split-gate or stacked-gate; in a first state a first current flows between the first and second terminals and in a second state a second current less than the first (typically minuscule and substantially zero); the word line WLx connects to the control terminals of 22a and 22b; the match line MLx connects to their second terminals and through an impedance element 24 such as a resistor to a voltage source Vdd; the data line BL connects to the first terminal of 22a and the data line BL printed with an overbar to the first terminal of 22b. PDF page 4, column 2, line 66 to PDF page 5, column 3, line 21: FIG. 3 is a cross-sectional view of a first embodiment of a storage element 22 (fully disclosed in U.S. Pat. No. 5,029,130): a first terminal 30 and a second terminal 32 in a semiconductor substrate with a channel 34 between them; a floating gate 36 over a first portion of the channel 34 and over the second terminal 32, insulated therefrom; a control gate 38 with a first section over a second portion of the channel 34 and a second section over the floating gate 36, insulated therefrom; in the erase state electrons are removed from the floating gate 36 and a positive voltage on the control gate lets electrons flow in the channel 34; in the programmed state electrons are injected onto the floating gate 36 and no current flows. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-10, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 2 頁，第 1/2 張，圖面旋轉四分之一圈印製，圖說印「FIG. 1 (PRIOR ART)」）於圖式簡單說明（PDF 第 4 頁第 2 欄）列為先前技術之差動非揮發性內容可定址記憶體陣列、但可使用本發明記憶胞之示意方塊圖。PDF 第 4 頁第 1 欄第 22–41 行（及第 2 欄第 30–35 行）說明之。root 讀到陣列 8（彎箭頭）：四列四行共十六個「CORE CELL」方框（其一標 10）；每行由位元線對 BL0/BLN0 至 BL3/BLN3 連接其記憶胞上下；每列具字線與匹配線（WL0/ML0 至 WL3/ML3）連接記憶胞側邊；四條匹配線接至梯形「ENCODER」12，輸出 HIT 與 ADDRESS（箭頭；ADDRESS 線有斜線）；位元線止於長方框「REFERENCE WORD STORAGE AND BIT LINE DRIVERS」14，其輸入 D（有斜線之箭頭）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 2, sheet 1 of 2, printed a quarter turn on the sheet; caption printed \"FIG. 1 (PRIOR ART)\") is listed in the brief description (PDF page 4, column 2) as a schematic block level diagram of a prior art differential non-volatile content addressable memory array to which the memory cell of the invention can be used. PDF page 4, column 1, lines 22-41 (and column 2, lines 30-35) describe it. Root found array 8 (curved arrow) of sixteen boxes \"CORE CELL\" in four rows and four columns, one marked 10; each column has a bit line pair BL0/BLN0 to BL3/BLN3 joined to the top and bottom of its cells; each row has a word line and a match line (WL0/ML0 to WL3/ML3) joined to the side of its cells; the four match lines run to a trapezoid \"ENCODER\" 12 with outputs HIT and ADDRESS (arrows; a slash on the ADDRESS line); the bit lines end in a long box \"REFERENCE WORD STORAGE AND BIT LINE DRIVERS\" 14 with an input D (arrow with a slash). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 2/2 張，與第 3 圖同張，圖面旋轉四分之一圈印製，圖說印「FIG. 2」）於圖式簡單說明列為使用一對非揮發性儲存元件之本發明記憶胞電路圖。PDF 第 4 頁第 2 欄第 36–65 行說明之。root 讀到記憶胞 20（箭頭）：兩方框儲存元件 22a 與 22b 串接於位元線 BLn 與印有上橫線之 BLn 之間；字線 WLx 與匹配線 MLx 橫越兩位元線（跨線處以跳線繪製）；22a 與 22b 間之節點接字線；各方框另一側接匹配線 MLx；MLx 經方框 24（阻抗元件）接 Vdd。下標 x、n、a、b 印為下標。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 2 of 2, which also holds FIG. 3, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as a circuit diagram of a memory cell of the invention using a pair of non-volatile storage elements. PDF page 4, column 2, lines 36-65 describe it. Root found memory cell 20 (arrow): two boxes, storage elements 22a and 22b, in series between the bit line BLn and the bit line BLn printed with an overbar; the word line WLx and the match line MLx cross both bit lines (drawn hopping over them); the node between 22a and 22b joins the word line; the other side of each box joins the match line MLx; MLx is tied through a box 24 (impedance element) to Vdd. The subscripts x, n, a and b are printed as subscripts. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 4,
+            "discussionColumn": 2,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 2/2 張，與第 2 圖同張，圖面旋轉四分之一圈印製，圖說印「FIG. 3」）於圖式簡單說明列為可用於第 2 圖記憶胞之習知分離閘極浮動閘極非揮發性記憶胞剖面圖。PDF 第 4 頁第 2 欄第 66 行至 PDF 第 5 頁第 3 欄第 21 行說明之。root 讀到儲存元件 22（箭頭）剖面：基板表面線下兩個圓頂形區 30（左）與 32（右），其間為通道 34；扁平之浮動閘極 36 位於通道右側部分與區 32 之上；控制閘極 38 之較低平段位於通道左側部分之上，斜向上升後延伸至浮動閘極 36 之上（分離閘極）。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 2 of 2, which also holds FIG. 2, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a cross-sectional view of a conventional split-gate floating gate non-volatile memory cell which can be used in the memory cell of FIG. 2. PDF page 4, column 2, line 66 to PDF page 5, column 3, line 21 describe it. Root found a cross-section of storage element 22 (arrow): two dome-shaped regions 30 (left) and 32 (right) under the substrate surface line with the channel 34 between them; a flat floating gate 36 over the right part of the channel and the region 32; a control gate 38 with a lower flat section over the left part of the channel, rising at a slant and running on over the floating gate 36 (split gate). This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sst",
