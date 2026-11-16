@@ -7944,7 +7944,110 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 854939
               },
-              "filingDate": "2002-01-22"
+              "filingDate": "2002-01-22",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6534817B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 21,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/ee/9d/3b/0f88cd434f6bd8/US6534817.pdf",
+                  "pdfSHA256": "45813eeedacf2e01a75af62255efc2372645e03ab9d18d950b22f647d4b5ec03",
+                  "date": "2003-03-18",
+                  "dateKind": "published",
+                  "page": 20,
+                  "printedColumn": 6
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch57-audit.json#US6534817B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6534817B2 請求項 1 界定一種無接觸窗通道寫入／抹除快閃記憶胞，包含：多層基板；形成於多層基板上之穿隧氧化層；作為汲極位於基板中之第一離子摻雜區；形成於基板上方並鄰接第一離子摻雜區之浮動閘極；形成於第一離子摻雜區周圍區域之第二離子摻雜區；形成於浮動閘極下方並與第二離子摻雜區接觸之第三離子摻雜區；作為源極位於基板中並與第三離子摻雜區接觸之第四離子摻雜區；形成於第一與第四離子摻雜區上方之兩層隔離氧化層；形成於浮動閘極與隔離氧化層上之介電層；以及形成於浮動閘極與隔離氧化層上方之控制閘極；其中浮動閘極包含形成於第三離子摻雜區上方、兩層隔離氧化層之間之第一浮動閘極，以及與第一浮動閘極短路、形成於其上方並部分覆蓋兩層隔離氧化層之第二浮動閘極。",
+                    "limitations": [
+                      "前言：一種無接觸窗通道寫入／抹除快閃記憶胞。",
+                      "多層基板。",
+                      "穿隧氧化層，形成於多層基板上。",
+                      "第一離子摻雜區，作為汲極位於基板中。",
+                      "浮動閘極，形成於基板上方並鄰接第一離子摻雜區。",
+                      "第二離子摻雜區，形成於第一離子摻雜區之周圍區域。",
+                      "第三離子摻雜區，形成於浮動閘極下方並與第二離子摻雜區接觸。",
+                      "第四離子摻雜區，作為源極位於基板中並與第三離子摻雜區接觸。",
+                      "兩層隔離氧化層，形成於第一離子摻雜區與第四離子摻雜區上方。",
+                      "介電層，形成於浮動閘極與隔離氧化層上。",
+                      "控制閘極，形成於浮動閘極與隔離氧化層上方。",
+                      "其中浮動閘極包含形成於第三離子摻雜區上方、位於兩層隔離氧化層之間之第一浮動閘極，以及與第一浮動閘極短路、形成於第一浮動閘極上方並部分覆蓋兩層隔離氧化層之第二浮動閘極。"
+                    ],
+                    "dependentClaimBoundary": "全部 17 項請求項印於 PDF 第 20–21 頁（印刷欄 6–8）；請求項 1 始於 PDF 第 20 頁第 6 欄「What is claimed is:」之下一行（第 40 行號標記之下），止於該欄最後一行（第 65 行號標記之後）；請求項 2 起印於 PDF 第 21 頁第 7 欄。root 從原頁影像讀取編號與依附關係：請求項 1 與 10 為獨立請求項；請求項 2、3、7 依附請求項 1，4、5、6 依附 3，8、9 依附 7；請求項 11–17 依附請求項 10。請求項 10 界定一種設於半導體晶圓、沿一線方向排列多個快閃記憶胞之快閃記憶體陣列，每一記憶胞包含：浮動閘極；其上之控制閘極；第一導電型、位於浮動閘極一側第一區域之源極；第一導電型、位於另一側第二區域、沿位元線方向延伸並與相鄰記憶胞汲極相連之汲極；相反之第二導電型、位於汲極下方並環繞汲極、亦沿位元線方向延伸之第一離子摻雜區；第二導電型、位於浮動閘極下方並連接第一離子摻雜區之第二離子摻雜區；位於浮動閘極上方並與之接觸之第三摻雜區；汲極與第一離子摻雜區以至少一個遠離各第二區域設置之金屬接觸窗短路。附屬項界定：多層基板為 N 基板、深 P 井與 N 井（請求項 2）；第一與第四區摻雜 N 型、第二與第三區摻雜 P 型（請求項 3），第二區接面深度大於第三區（請求項 4），磷或砷（請求項 5），硼（請求項 6）；第一與第二區短路（請求項 7），以穿過其接面之金屬接觸窗（請求項 8）或跨越其外露表面之金屬接觸窗（請求項 9）；線方向為位元線方向（請求項 11）或字線方向（請求項 12）；第一離子摻雜區接面深度大於第二離子摻雜區（請求項 13）；第一導電型為 N、第二為 P（請求項 14）；金屬接觸窗設於穿過汲極與第一離子摻雜區接面之通孔（請求項 15）、設於晶圓表面（請求項 16），或僅以一個穿過汲極與第一離子摻雜區接面之金屬接觸窗短路（請求項 17）。原文請求項 10 印為「each cell of the memory-array comprising」、「in a second area of the semiconductor next to the floating gate」與「the first ion doped region extended along the bit line direction」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 19 頁第 3 欄）將第 1 圖列為習知快閃記憶胞結構之剖面圖；第 2 圖為與習知快閃記憶胞結構相關之金屬接觸窗結構剖面圖；第 3 圖為本發明第一實施例之寫入／抹除快閃記憶胞結構剖面圖。PDF 第 18 頁第 1 欄第 14–47 行：第 1 圖之習知快閃記憶胞 10 建於 P 基板 11 上，具 N 井 12 與堆疊閘極 14；N+ 摻雜區 16 與 18 為堆疊閘極兩側 N 井中之源極與汲極；P 摻雜區 20 環繞 N+ 摻雜區 18，P 摻雜區 22 位於堆疊閘極 14 下方；堆疊閘極 14 具控制閘極 24（字線電壓 VWL）與浮動閘極 26；源極電壓 VSL 加於區 16、汲極電壓 VBL 加於區 18；電子以邊緣 Fowler-Nordheim 效應自浮動閘極 26 射至區 18，其外之空乏區與熱電洞問題可藉短路區 18 與 P 摻雜區 20 防止。PDF 第 18 頁第 1 欄第 14–15 行與第 48–59 行：第 2 圖為與習知記憶胞相關之金屬接觸窗結構：金屬接觸窗 30 穿過各汲極端之 N+ 摻雜區 32 進入 P 摻雜區 34，施加位元線電壓 VBL 並使區 32 與 34 短路；金屬接觸窗 30 與堆疊閘極 36 間須保持預定距離 38，限制記憶胞密度。PDF 第 19 頁第 3 欄第 51 行至第 4 欄第 22 行：第 3 圖為無接觸窗通道寫入／抹除快閃記憶胞之剖面圖；每一記憶胞含多層基板 100（由下而上為 N 基板 120、深 P 井 122 與 N 井 124）、第一離子摻雜區 102（汲極，N+ 植入）、穿隧氧化層 103、浮動閘極 104、第二離子摻雜區 106（P 型離子植入區 102 底部及周圍）、第三離子摻雜區 108（P 型離子植入浮動閘極下方，一側連接區 106，深度小於 106）、第四離子摻雜區 110（源極）、位於區 102 與 110 上之兩層隔離氧化層 112 與 114、位於浮動閘極與氧化層上之介電層 116，以及其上方之控制閘極 118。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–17 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6534817B2 claims a contactless channel write/erase flash memory cell comprising: a multi-level substrate; a tunnel oxide layer formed on the multi-level substrate; a first ion doped region as a drain located in the substrate; a floating gate formed above the substrate and next to the first ion doped region; a second ion doped region formed in the surrounding area of the first ion doped region; a third ion doped region formed under the floating gate and in contact with the second ion doped region; a fourth ion doped region as a source located in the substrate and in contact with the third ion doped region; two isolating oxide layers formed over the first and fourth ion doped regions; a dielectric layer formed on the floating gate and the isolating oxide layer; and a control gate formed over the floating gate and the isolating oxide layer; wherein the floating gate comprises a first floating gate formed above the third ion doped region between the two isolating oxide layers, and a second floating gate that is short-circuited with the first floating gate, formed above it and partially covering the two isolating oxide layers.",
+                    "limitations": [
+                      "Preamble: a contactless channel write/erase flash memory cell.",
+                      "A multi-level substrate.",
+                      "A tunnel oxide layer formed on the multi-level substrate.",
+                      "A first ion doped region as a drain located in the substrate.",
+                      "A floating gate formed above the substrate and next to the first ion doped region.",
+                      "A second ion doped region formed in the surrounding area of the first ion doped region.",
+                      "A third ion doped region formed under the floating gate and being in contact with the second ion doped region.",
+                      "A fourth ion doped region as a source located in the substrate and being in contact with the third ion doped region.",
+                      "Two isolating oxide layers formed over the first ion doped region and the fourth ion doped region.",
+                      "A dielectric layer formed on the floating gate and the isolating oxide layer.",
+                      "A control gate formed over the floating gate and the isolating oxide layer.",
+                      "Wherein the floating gate comprises a first floating gate formed above the third ion doped region between the two isolating oxide layers, and a second floating gate that is short-circuited with the first floating gate, formed above the first floating gate and partially covering the two isolating oxide layers."
+                    ],
+                    "dependentClaimBoundary": "All 17 claims are printed on PDF pages 20-21 (printed columns 6-8); Claim 1 starts on PDF page 20, column 6, on the line after \"What is claimed is:\" (just below gutter mark 40) and ends on the last line of the column (after gutter mark 65); Claim 2 onward is printed on PDF page 21, column 7. Root read their numbering and dependency from the original page images: Claims 1 and 10 are independent; Claims 2, 3 and 7 depend on Claim 1, Claims 4, 5 and 6 on Claim 3, and Claims 8 and 9 on Claim 7; Claims 11-17 depend on Claim 10. Claim 10 recites a flash memory array installed in a semiconductor wafer with flash memory cells arranged along a line direction, each cell comprising: a floating gate; a control gate above it; a source of a first conductivity type in a first area next to the floating gate; a drain of the first conductivity type in a second area on the opposite side, extending along a bit line direction and connected with the drain of a neighbouring cell; a first ion doped region of the opposite second conductivity type under and surrounding the drain, also extending along the bit line direction; a second ion doped region of the second type under the floating gate and connected to the first; and a third doped region above and in contact with the floating gate; the drain and the first ion doped region being short-circuited by at least one metal contact installed away from the second areas. The dependent claims recite: the multi-level substrate of an N substrate, a deep P well and an N well (Claim 2); the first and fourth regions doped N type and the second and third P type (Claim 3), the second region with a junction depth greater than the third (Claim 4), phosphorus or arsenic (Claim 5) and boron (Claim 6); the first and second regions short-circuited (Claim 7), by a metal contact penetrating their junction (Claim 8) or across their exposed surfaces (Claim 9); the line direction a bit line direction (Claim 11) or a word line direction (Claim 12); the first ion doped region with a junction depth greater than the second (Claim 13); the first conductivity type N and the second P (Claim 14); the metal contact in a via hole through the junction between the drain and the first ion doped region (Claim 15), on the wafer surface (Claim 16), or only one metal contact penetrating the junction between the drain and the first ion doped region short-circuiting them (Claim 17). Claim 10 is printed \"each cell of the memory-array comprising\", \"in a second area of the semiconductor next to the floating gate\" and \"the first ion doped region extended along the bit line direction\"; kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 19, printed column 3) lists FIG. 1 as a cross-section view illustrating a conventional flash memory cell structure; FIG. 2 as a cross-section view illustrating a metal contact structure associated with the conventional flash memory cell structure; and FIG. 3 as a cross-section view illustrating a write/erase flash memory cell structure according to the first embodiment of the invention. PDF page 18, column 1, lines 14-47: the conventional flash memory cell 10 of FIG. 1 is built on a P-substrate 11 with an N-well 12 and a stacked gate 14; N+-doped regions 16 and 18 are the source and drain on the two sides of the stacked gate in the N-well 12; a P-doped region 20 surrounds the N+-doped region 18 and a P-doped region 22 lies beneath the stacked gate 14; the stacked gate 14 has a control gate 24 (word line voltage VWL) and a floating gate 26; a source voltage VSL is applied to region 16 and a drain voltage VBL to region 18; electrons eject from the floating gate 26 to region 18 by the edge Fowler-Nordheim effect, and the depletion region and hot holes outside region 18 are prevented by short-circuiting region 18 and the P-doped region 20. PDF page 18, column 1, lines 14-15 and 48-59: FIG. 2 shows a metal contact structure associated with the conventional cell: a metal contact 30 penetrates through an N+-doped region 32 of each drain terminal into a P-doped region 34, applying the bit line voltage VBL so that regions 32 and 34 are short-circuited; a predetermined distance 38 between the metal contact 30 and the stacked gate 36 has to be maintained, which limits cell density. PDF page 19, column 3, line 51 to column 4, line 22: FIG. 3 is a cross-sectional view of a contactless channel write/erase flash memory cell; each cell includes a multi-level substrate 100 (from bottom to top an N-substrate 120, a deep P-well 122 and an N-well 124), a first ion doped region 102 (drain, N+ implant), a tunnel oxide layer 103, a floating gate 104, a second ion doped region 106 (P-ions into the bottom and surrounding area of region 102), a third ion doped region 108 (P-ions beneath the floating gate, one side connected to region 106, shallower than 106), a fourth ion doped region 110 (source), two isolating oxide layers 112 and 114 on regions 102 and 110, a dielectric layer 116 on the floating gate and the oxides, and a control gate 118 above them. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-17, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 18,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/16 張，圖說印「Fig. 1 Prior Art」）於圖式簡單說明（PDF 第 19 頁第 3 欄）列為習知快閃記憶胞結構之剖面圖。PDF 第 18 頁第 1 欄第 14–47 行說明之。root 讀到快閃記憶胞 10（箭頭）：P 基板 11（加底線）上之 N 井 12（加底線），兩者以波浪線截斷；表面左側之摻雜區 18 位於較深之區 20 內，右側為摻雜區 16，閘極下方為區 22；堆疊閘極 14（大括號）由控制閘極 24 疊於浮動閘極 26 之上，頂端接端子 VWL；區 18 上方接 VBL、區 16 上方接 VSL（小圓圈端子）。與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 16; caption printed \"Fig. 1 Prior Art\") is listed in the brief description (PDF page 19, column 3) as a cross-section view illustrating a conventional flash memory cell structure. PDF page 18, column 1, lines 14-47 describe it. Root found flash memory cell 10 (arrow): an N-well 12 (underlined) over a P-substrate 11 (underlined), both cut off by wavy lines; at the surface a doped region 18 at the left inside a deeper region 20 and a doped region 16 at the right, with region 22 under the gate; a stacked gate 14 (brace) of the control gate 24 over the floating gate 26, joined at the top to a terminal VWL; terminals VBL over region 18 and VSL over region 16 (small circles). This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 18,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/16 張，圖說印「Fig. 2 Prior art」）於圖式簡單說明列為與習知快閃記憶胞結構相關之金屬接觸窗結構剖面圖。PDF 第 18 頁第 1 欄第 14–15 行及第 48–59 行說明之。root 讀到：層 11 與 12（加底線）上之四個堆疊閘極 36（箭頭）；其上之金屬層 30 接端子 VBL；兩個金屬接觸窗自層 30 向下穿入閘極對之間之摻雜區 32，各位於較深之區 34 內；接觸窗與相鄰堆疊閘極之間標示距離 38（兩箭頭）。與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 16; caption printed \"Fig. 2 Prior art\") is listed in the brief description as a cross-section view illustrating a metal contact structure associated with the conventional flash memory cell structure. PDF page 18, column 1, lines 14-15 and 48-59 describe it. Root found four stacked gates 36 (arrows) on layers 11 and 12 (underlined); a metal layer 30 over them with a terminal VBL; two metal contacts drop from layer 30 between pairs of gates into doped regions 32, each inside a deeper region 34; a distance 38 (two arrows) is marked between a contact and the next stacked gate. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 19,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/16 張，圖說印「Fig. 3」）於圖式簡單說明列為本發明第一實施例之寫入／抹除快閃記憶胞結構剖面圖。PDF 第 19 頁第 3 欄第 51 行至第 4 欄第 22 行說明之。root 讀到：多層基板 100（大括號）由層 120、122、124（加底線）組成，以波浪線截斷；表面左側之區 102 位於點狀區 106 內，閘極下方為點狀區 108，右側為區 110；浮動閘極 104（方框）位於區 108 上之薄層上；其兩側為斜線之隔離氧化層 112（左）與 114（右）；薄的斜線介電層 116 覆蓋氧化層與浮動閘極；控制閘極 118 覆蓋全部，於浮動閘極上方隆起。與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 16; caption printed \"Fig. 3\") is listed in the brief description as a cross-section view illustrating a write/erase flash memory cell structure according to the first embodiment of the invention. PDF page 19, column 3, line 51 to column 4, line 22 describe it. Root found a multi-level substrate 100 (brace) of layers 120, 122 and 124 (underlined), cut off by wavy lines; at the surface a region 102 at the left inside a dotted region 106, a dotted region 108 under the gate and a region 110 at the right; a floating gate 104 (box) on a thin layer over region 108; hatched isolating oxide layers 112 (left) and 114 (right) beside it; a thin hatched dielectric layer 116 over the oxides and the floating gate; a control gate 118 over everything, its top bulging over the floating gate. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6570809B1",
@@ -50521,7 +50624,102 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 768430
               },
-              "filingDate": "1999-06-22"
+              "filingDate": "1999-06-22",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6591327B1",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 10,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/5c/fb/7d/a9401e0f174857/US6591327.pdf",
+                  "pdfSHA256": "44263eb812a6f302b1bd3fa3121d72bba5f2b771be844c2e5373fa7ae550420c",
+                  "date": "2003-07-08",
+                  "dateKind": "published",
+                  "page": 9,
+                  "printedColumn": 6
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch57-audit.json#US6591327B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6591327B1 請求項 1 界定一種快閃記憶體，包含：位址匯流排；資料匯流排；連接至位址與資料匯流排之可定址非揮發性記憶胞陣列；儲存來自位址與資料匯流排之訊號之閂鎖器；解碼器，解碼閂鎖器中之訊號，因應其第一組合選擇各具第一大小之多個第一非揮發性記憶胞區段，因應其第二組合選擇各具不同之第二大小之多個第二非揮發性記憶胞區段；以及控制電路，分別因應第一與第二訊號組合控制記憶體陣列中所選多個第一區段之至少一個與所選多個第二區段之至少一個之抹除；其中每一第二區段包含多個第一區段。",
+                    "limitations": [
+                      "前言：一種快閃記憶體。",
+                      "位址匯流排。",
+                      "資料匯流排。",
+                      "可定址非揮發性記憶胞陣列，連接至位址匯流排與資料匯流排。",
+                      "閂鎖器，用以儲存來自位址匯流排與資料匯流排之訊號。",
+                      "解碼器，用以解碼閂鎖器中所儲存之訊號；因應閂鎖器中訊號之第一組合，解碼器選擇各具第一大小之多個第一非揮發性記憶胞區段；因應閂鎖器中訊號之第二組合，解碼器選擇各具與第一大小不同之第二大小之多個第二非揮發性記憶胞區段。",
+                      "控制電路，分別因應第一與第二訊號組合，控制記憶體陣列中所選多個第一區段之至少一個與所選多個第二區段之至少一個之抹除。",
+                      "其中每一第二區段包含多個第一區段。"
+                    ],
+                    "dependentClaimBoundary": "全部 9 項請求項印於 PDF 第 9–10 頁（印刷欄 6–8）；請求項 1 始於 PDF 第 9 頁第 6 欄「What is claimed is:」之下一行（第 65 行號標記處），續至 PDF 第 10 頁第 7 欄，止於第 20 行號標記之後一行。root 從原頁影像讀取編號與依附關係：請求項 1 與 4 為獨立請求項；請求項 2、3 依附請求項 1；請求項 5、6、7、9 依附請求項 4，8 依附 7。請求項 4 界定一種快閃記憶體區塊系統：第一區塊與實體分離之第二區塊可定址非揮發性記憶胞；連接兩區塊之位址匯流排；連接兩區塊之雙向資料匯流排；分別啟動兩區塊之區塊訊號；每一區塊另含自身之陣列、閂鎖器、解碼器（如請求項 1 之第一與第二區段大小）及抹除控制電路，每一第二區段包含多個第一區段。附屬項界定：解碼器因應第二組合將多個位址訊號送至各第一區段（請求項 2、5）；閂鎖器包含存位址匯流排訊號之第一閂鎖器與存資料匯流排訊號之第二閂鎖器（請求項 3、6）；系統連接至微處理器（請求項 7），一區塊之控制電路另含服務來自微處理器之中斷命令之手段（請求項 8）；實體分離之第三區塊，位址匯流排、雙向資料匯流排與區塊訊號亦連接或啟動第三區塊（請求項 9）。原文請求項 7–9 開頭印為「The memory system of claim」，而請求項 4 請求的是「A flash memory bank system」；請求項 9 末句印為「wherein said bank signal for separately activating said first, second and third banks.」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 7 頁第 2 欄）將第 1 圖列為先前技術之區塊快閃記憶體系統；第 2 圖為本發明快閃記憶體之示意方塊圖；第 3 圖為第 2 圖快閃記憶體之預解碼器部分之詳細電路圖。PDF 第 7 頁第 1 欄第 57 行至第 2 欄第 9 行：第 1 圖之先前技術快閃記憶體系統 1 具兩個大小不同之記憶體區塊 2a 與 2b（例如區塊 2a 為 1 Megabit、最小抹除區段 4K 位元組，區塊 2b 為 7 Megabits、抹除區段 32K 位元組；區塊 2a 常放開機與參數區塊）；區塊 2b 具晶片致能（CE，上橫線）線與寫入致能（WE，上橫線）線；兩區塊以不同位址線（位址匯流排 3，位址位元 A0–A18）實體分離，位址範圍可虛擬連續，各具獨立之位址線閂鎖器與位元線。PDF 第 8 頁第 3 欄第 6–56 行：第 2 圖之快閃記憶體 20 具資料匯流排 50 之第一閂鎖器 52 與位址匯流排 40 之第二閂鎖器 54；閂鎖之訊號送至解碼電路 56，判斷其是否為須執行之命令（JEDEC 標準之 SDP 命令）；閂鎖器 52 之訊號送至行位址解碼器 62（或資料輸出時由感測放大器 58 送至閂鎖器 52），閂鎖器 54 之訊號送至列位址解碼器 60 與行位址解碼器 62，以定址非揮發性記憶體陣列 64；控制電路 70 接收解碼器 56 之輸出與致能訊號 BE、WE、OE（上橫線），控制感測放大器 58 與解碼器 60、62；陣列 64 採 U.S. Pat. Nos. 5,029,130 與 5,572,054 之記憶胞，以 Fowler-Nordheim 穿隧抹除，最小抹除單位為一條字線，故可選擇不同區段大小；解碼器 56 亦接行預解碼器 61 與列預解碼器 59，以抹除所命令大小之區段。PDF 第 8 頁第 3 欄第 57 行至第 4 欄第 12 行：第 3 圖為列預解碼器 59 一部分與列解碼器 60 之詳細示意圖（原文印為行預解碼器 61「with the column decoder 60」）；陣列 64 分為 1K 個 16 位元字之區段，各具列解碼器 60 與預解碼器 59；512K 字之陣列需 19 條位址線（A0–A18），可依區塊組（bank）、區塊（block，32K 字）或區段（sector，1K 字）模式抹除；A7–A9 由位址匯流排 40 送至列解碼器 60，A0–A6 送至行解碼器 61，A10–A18 由解碼器 56 送至列預解碼器 59；區段選擇用 A10–A18，區塊選擇用 A15–A18，解碼器 56 之區塊組選擇訊號優先於所有位址訊號。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–9 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6591327B1 claims a flash memory comprising: an address bus; a data bus; an array of addressable nonvolatile memory cells connected to the address bus and the data bus; a latch for storing signals supplied from the address bus and the data bus; a decoder for decoding the signals stored in the latch, which in response to a first combination of the signals selects a plurality of first nonvolatile memory cell sectors each of a first size and in response to a second combination selects a plurality of second nonvolatile memory cell sectors each of a second size different from the first; and control circuitry for controlling the erasure of at least one of the selected plurality of first sectors and at least one of the selected plurality of second sectors of the memory array in response to the first and second signal combinations, respectively; wherein each of the second sectors comprises a plurality of the first sectors.",
+                    "limitations": [
+                      "Preamble: a flash memory.",
+                      "An address bus.",
+                      "A data bus.",
+                      "An array of addressable nonvolatile memory cells, connected to the address bus and the data bus.",
+                      "A latch for storing signals supplied from the address bus and the data bus.",
+                      "A decoder for decoding the signals stored in the latch; in response to a first combination of the signals stored in the latch, the decoder selects a plurality of first nonvolatile memory cell sectors each of a first size, and in response to a second combination of the signals stored in the latch, the decoder selects a plurality of second nonvolatile memory cell sectors each of a second size, different from the first size.",
+                      "Control circuitry for controlling the erasure of at least one of the selected plurality of first sectors and at least one of the selected plurality of second sectors of the memory array in response to the first and second signal combinations, respectively.",
+                      "Wherein each of the second sectors comprises a plurality of the first sectors."
+                    ],
+                    "dependentClaimBoundary": "All 9 claims are printed on PDF pages 9-10 (printed columns 6-8); Claim 1 starts on PDF page 9, column 6, on the line after \"What is claimed is:\" (at gutter mark 65), continues on PDF page 10, column 7, and ends on the line just after gutter mark 20. Root read their numbering and dependency from the original page images: Claims 1 and 4 are independent; Claims 2 and 3 depend on Claim 1; Claims 5, 6, 7 and 9 depend on Claim 4 and Claim 8 on Claim 7. Claim 4 recites a flash memory bank system: a first bank and a physically separate second bank of addressable nonvolatile memory cells; an address bus connected to both banks; a bi-directional data bus connected to both banks; a bank signal for separately activating them; each bank further comprising its own array, latch, decoder (first and second sector sizes as in Claim 1) and erase control circuitry, each second sector comprising a plurality of first sectors. The dependent claims recite: the decoder supplying address signals to the first sectors in response to the second combination (Claims 2 and 5); the latch comprising a first latch for the address bus signals and a second latch for the data bus signals (Claims 3 and 6); the system connected to a microprocessor (Claim 7), the control circuitry of one bank further comprising means for servicing an interrupt command from the microprocessor (Claim 8); and a physically separate third bank, the address bus, the bi-directional data bus and the bank signal also connected to or activating the third bank (Claim 9). Claims 7-9 begin \"The memory system of claim\" although Claim 4 claims \"A flash memory bank system\", and Claim 9 ends \"wherein said bank signal for separately activating said first, second and third banks.\"; kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 7, printed column 2) lists FIG. 1 as a bank flash memory system of the prior art; FIG. 2 as a schematic block diagram of a flash memory of the invention; and FIG. 3 as a detailed circuit diagram of a pre-decoder portion of the flash memory shown in FIG. 2. PDF page 7, column 1, line 57 to column 2, line 9: the prior art flash memory system 1 of FIG. 1 has two memory banks 2a and 2b of different sizes (for example bank 2a of 1 Megabit with a minimum erase sector of 4K bytes and bank 2b of 7 Megabits with 32K byte erase sectors; bank 2a often holds boot and parameter blocks); bank 2b has a chip enable (CE, printed with an overbar) line and a write enable (WE, printed with an overbar) line; the banks are physically separated by different address lines (address bus 3, address bits A0-A18), may be virtually continuous in the address range, and each has separate address line latches and bit lines. PDF page 8, column 3, lines 6-56: the flash memory 20 of FIG. 2 has a first latch 52 for the data bus 50 and a second latch 54 for the address bus 40; the latched signals go to a decoder circuit 56, which determines whether they are commands to execute (the SDP commands of the JEDEC standard); signals from latch 52 go to the column address decoder 62 (or from the sense amplifier 58 to latch 52 for data output) and from latch 54 to the row address decoder 60 and the column address decoder 62, which address the nonvolatile memory array 64; a control circuit 70 receives the output of the decoder 56 and the enable signals BE, WE and OE (printed with overbars) and controls the sense amplifier 58 and the decoders 60 and 62; the array 64 is of the cells of U.S. Pat. Nos. 5,029,130 and 5,572,054, erased by Fowler-Nordheim tunneling, so the minimum erase element is a word line and different sector sizes can be chosen; the decoder 56 also feeds a column pre-decoder 61 and a row pre-decoder 59 so that a sector of the commanded size is erased. PDF page 8, column 3, line 57 to column 4, line 12: FIG. 3 is a detailed schematic of a portion of the row pre-decoder 59 with the row decoder 60 (the column pre-decoder 61 is printed \"with the column decoder 60\"); the array 64 is divided into sectors of 1K 16-bit words, each with a row decoder 60 and a pre-decoder 59; the 512K-word array needs 19 address lines (A0-A18) and can be erased in bank, block (32K words) or sector (1K word) mode; A7-A9 go from the address bus 40 to the row decoders 60, A0-A6 to the column decoders 61, and A10-A18 from the decoder 56 to the row pre-decoders 59; sector selection uses A10-A18, block selection A15-A18, and the bank selection signal of the decoder 56 over-rides all address signals. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-9, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 7,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/5 張，直立印製，圖說印「FIG. 1 (Prior Art)」）於圖式簡單說明（PDF 第 7 頁第 2 欄）列為先前技術之區塊快閃記憶體系統。PDF 第 7 頁第 1 欄第 57 行至第 2 欄第 9 行說明之。root 讀到：一個矩形以垂直線分為左側較大之記憶體區塊 2b（箭頭「Bank 2」，標「14-32Kword Sectors (7Megabits)」）與右側較窄之區塊 2a（箭頭「Bank 1」，標「(1Megabits)」）；下方箭頭：CEO 與 WEO 進入區塊 2b，位址線 A0-A18（匯流排 3，波浪引線）來自「Addresses」方框，「Boot and Parameter Blocks」進入區塊 2a；圖下印「Note: Banks have separate Bit Lines」。與所引段落一致，惟圖中區塊 2b 之區段標為「Kword」，段落則為 32K 位元組抹除區段；圖印「CEO」與「WEO」，段落則為各印有上橫線之晶片致能（CE）線與寫入致能（WE）線。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 5, drawn upright; caption printed \"FIG. 1 (Prior Art)\") is listed in the brief description (PDF page 7, column 2) as a bank flash memory system of the prior art. PDF page 7, column 1, line 57 to column 2, line 9 describe it. Root found one rectangle divided by a vertical line into a large left part, memory bank 2b (arrow \"Bank 2\"), marked \"14-32Kword Sectors (7Megabits)\", and a narrow right part, bank 2a (arrow \"Bank 1\"), marked \"(1Megabits)\"; arrows from below: CEO and WEO into bank 2b, the address lines A0-A18 (bus 3, wavy lead) from a box \"Addresses\", and \"Boot and Parameter Blocks\" into bank 2a; under the drawing \"Note: Banks have separate Bit Lines\". This is consistent with the cited passage, except that the figure marks the bank 2b sectors \"Kword\" where the passage gives 32K byte erase sectors, and prints \"CEO\" and \"WEO\" where the passage names the chip enable (CE) and write enable (WE) lines, each printed with an overbar."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 8,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/5 張，圖面旋轉四分之一圈印製，圖說印「FIG. 2」）於圖式簡單說明列為本發明快閃記憶體之示意方塊圖。PDF 第 8 頁第 3 欄第 6–56 行說明之。root 讀到快閃記憶體 20（加底線）：資料匯流排 50 進入「Latch」52、位址匯流排 40 進入「Latch」54（雙線匯流排）；兩閂鎖器接「Decoder」56；解碼器輸出（多位元線以斜線標示）接「Control Circuitry」70（輸入 WE、BE、OE，皆有上橫線）及各預解碼器；陣列區塊一列為「Pre Decoder」61、「Col. Add. Decoder」62 與「Non Volatile Memory Array」64，陣列下方為「Row Add. Decoder」60 與列預解碼器 59（分印「Pre」與「Decoder」）；「Sense Amp.」58 連接資料匯流排與行側。與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as a schematic block diagram of a flash memory of the invention. PDF page 8, column 3, lines 6-56 describe it. Root found flash memory 20 (underlined): data bus 50 into a box \"Latch\" 52 and address bus 40 into a box \"Latch\" 54 (double-line buses); both latches feed a box \"Decoder\" 56; its outputs (slash marks for multi-bit lines) go to a box \"Control Circuitry\" 70 with inputs WE, BE and OE (each printed with an overbar) and to the pre-decoders; the array block holds \"Pre Decoder\" 61, \"Col. Add. Decoder\" 62 and \"Non Volatile Memory Array\" 64 in one row, with \"Row Add. Decoder\" 60 and a row pre-decoder 59 (printed \"Pre\" and \"Decoder\") below the array; a box \"Sense Amp.\" 58 joins the data bus to the column side. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 8,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/5 張，圖面旋轉四分之一圈印製，圖說印「FIG. 3」）於圖式簡單說明列為第 2 圖快閃記憶體之預解碼器部分詳細電路圖。PDF 第 8 頁第 3 欄第 57 行至第 4 欄第 12 行說明之。root 讀到：三個「Add. Latch」方框由位址匯流排 40 供入，受「Decoder」56 控制（線「Control」）；第一閂鎖器送 A15 - A18 及其互補（上橫線）至分為「Block Decode 1 of 16 (A15 - A18)」與「Sector Decode 1 of 32 (A10 - A14)」之方框（箭頭 59）；第二閂鎖器送 A10 - A14 及其互補至區段解碼；第三閂鎖器送 A7 - A9 至「Row Decode 1 of 8 (A7 - A9)」方框（箭頭 60）；列解碼驅動一排「1K」方框（各標 64，加底線），其間三點。說明書印為行預解碼器 61「with the column decoder 60」，依原樣保留。列側與所引段落一致；段落另述 A0-A6 送至行解碼器 61，第 3 圖未繪出。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a detailed circuit diagram of a pre-decoder portion of the flash memory shown in FIG. 2. PDF page 8, column 3, line 57 to column 4, line 12 describe it. Root found three boxes \"Add. Latch\" fed from the address bus 40 and controlled by a box \"Decoder\" 56 (line \"Control\"); the first latch passes A15 - A18 and their complements (printed with an overbar) to a box split into \"Block Decode 1 of 16 (A15 - A18)\" and \"Sector Decode 1 of 32 (A10 - A14)\" (arrow 59); the second latch passes A10 - A14 and their complements to the sector decode; the third latch passes A7 - A9 to a box \"Row Decode 1 of 8 (A7 - A9)\" (arrow 60); the row decode drives a row of boxes \"1K\", each marked 64 (underlined), with three dots between them. The specification prints the column pre-decoder 61 \"with the column decoder 60\"; kept as printed. This is consistent with the cited passage for the row side; the passage also sends A0-A6 to the column decoders 61, which FIG. 3 does not show."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US5289411A",
