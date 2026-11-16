@@ -18108,7 +18108,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 1853424
               },
-              "filingDate": "2018-02-26"
+              "filingDate": "2018-02-26",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US10255980B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-15",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 20,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/0e/79/7f/3bac16674324c3/US10255980.pdf",
+                  "pdfSHA256": "a030709f01180d08ebf68db74a282d4ba990eb1fd2b06a3ba59e3f2970ff880b",
+                  "date": "2019-04-09",
+                  "dateKind": "published",
+                  "page": 20,
+                  "printedColumn": 11
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch53-audit.json#US10255980B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US10255980B2 請求項 1 界定一種記憶體陣列，包含複數記憶頁，各記憶頁包含複數記憶胞。各記憶胞包含：浮閘模組，包含浮閘電晶體（具第一端、第二端與浮閘），並經配置以依源極線、位元線與字元線控制該浮閘電晶體；該浮閘模組另包含源極電晶體（第一端耦接源極線，第二端耦接浮閘電晶體之第一端，控制端耦接字元線）以及位元電晶體（第一端耦接浮閘電晶體之第二端，第二端耦接位元線，控制端耦接字元線）；控制元件（本體端耦接控制線，第一端與第二端耦接本體端，控制端耦接浮閘）；以及抹除元件（本體端經配置於記憶胞之程式化操作與程式化抑制時接收第一電壓、於抹除操作時接收第二電壓，第一端耦接抹除線，第二端耦接抹除元件之第一端或為浮接，控制端耦接浮閘）。浮閘模組、抹除元件與控制元件分別設於第一、第二與第三井，三井設於一深摻雜區，所有記憶頁之記憶胞皆設於該深摻雜區。程式化操作時控制線為第一電壓；不同記憶頁之記憶胞耦接不同之控制線、字元線與抹除線。抹除操作時，抹除線為第二電壓，控制線為第五電壓，源極線與位元線同為第四電壓或第五電壓，而字元線為第四電壓或第五電壓；第二電壓大於第四電壓，第四電壓大於第五電壓，且第四電壓與第五電壓之差小於第二電壓與第五電壓之差的一半。",
+                    "limitations": [
+                      "前言：一種記憶體陣列，包含複數記憶頁，各記憶頁包含複數記憶胞。",
+                      "各記憶胞之浮閘模組包含浮閘電晶體（具第一端、第二端與浮閘），並經配置以依源極線、位元線與字元線控制該浮閘電晶體；該浮閘模組另包含源極電晶體，其第一端耦接源極線、第二端耦接浮閘電晶體之第一端、控制端耦接字元線；以及位元電晶體，其第一端耦接浮閘電晶體之第二端、第二端耦接位元線、控制端耦接字元線。",
+                      "控制元件之本體端耦接控制線，第一端與第二端皆耦接本體端，控制端耦接浮閘。",
+                      "抹除元件之本體端經配置以於記憶胞之程式化操作與程式化抑制時接收第一電壓、於抹除操作時接收第二電壓；第一端耦接抹除線；第二端耦接抹除元件之第一端或為浮接；控制端耦接浮閘。",
+                      "浮閘模組設於第一井、抹除元件設於第二井、控制元件設於第三井；第一、第二與第三井設於一深摻雜區，複數記憶頁之記憶胞皆設於該深摻雜區。",
+                      "程式化操作時控制線為第一電壓；不同記憶頁之記憶胞耦接不同之控制線、字元線與抹除線。",
+                      "抹除操作時：抹除線為第二電壓；控制線為第五電壓；源極線與位元線同為第四電壓或第五電壓，而字元線為第四電壓或第五電壓；第二電壓大於第四電壓，第四電壓大於第五電壓；且第四電壓與第五電壓之差小於第二電壓與第五電壓之差的一半。"
+                    ],
+                    "dependentClaimBoundary": "本專利共 2 項請求項，印於 PDF 第 20 頁（印刷第 11–12 欄），其後印有一列五個星號；請求項 1 自 PDF 第 20 頁第 11 欄（「What is claimed is:」之下一行）至第 12 欄第 49 行。root 從原頁影像讀取其編號與依附關係：請求項 2 依附請求項 1，界定於抹除操作時，耦接未選取記憶頁中未選取記憶胞之抹除線為第三電壓、耦接該記憶胞之控制線為第六電壓；第二電壓大於第三電壓、第三電壓大於第六電壓、第六電壓大於第五電壓；第三電壓與第五電壓之差大於第二電壓與第五電壓之差的一半，第六電壓與第五電壓之差小於該差的一半。請求項 2 之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 15 頁印刷第 2 欄第 19–24 行）將第 1 圖列為依本發明一實施例之記憶體陣列，第 2 圖為依本發明一實施例之第 1 圖記憶體陣列之佈局，第 3 圖為依第 2 圖佈局之抹除元件剖面圖。說明書 PDF 第 15 頁第 2 欄第 46 行至 PDF 第 16 頁第 4 欄第 2 行：第 1 圖之記憶體陣列 10 具 M 個記憶頁 MP1 至 MPM，各含 N 個記憶胞（MP1 中為 100_1,1 至 100_1,N，MPM 中為 100_M,1 至 100_M,N）；同一記憶頁之記憶胞可耦接同一控制線、抹除線與字元線（CL1、EL1、WL1），但耦接不同源極線與位元線，同欄不同頁之記憶胞耦接同一源極線與位元線；各記憶胞含浮閘模組 110（浮閘電晶體 112、源極電晶體 114、位元電晶體 116）、控制元件 120 與抹除元件 130（第一端 134 耦接抹除線，第二端 136 耦接 134 或浮接，控制端 138 耦接浮閘，本體端 132 耦接井偏壓線 WBL）。PDF 第 16 頁第 4 欄第 3–14 行：第 2 圖之佈局中，記憶胞（印作「memory cell 110_1,1」）之浮閘模組 110 可設於第一 P 井 PW1 之主動區 AAF1，抹除元件 130 設於第一 N 井 NW1 之主動區 AAE1，控制元件 120 設於第二 P 井 PW2 之主動區 AAC1；PW1、NW1 與 PW2 設於同一深摻雜區 DR，可為深 N 井或 N 型埋層。PDF 第 16 頁第 4 欄第 15–35 行：第 3 圖為依第 2 圖佈局之抹除元件 130 剖面，結構類似 P 型金氧半電晶體；本體端 132 位於 N 井 NW，第一端 134 與第二端 136 為 NW 中之兩個 P 型摻雜區 P+；井偏壓線 WBL 直接耦接本體端 132（部分實施例經接點或 NW 中之 N 型摻雜區）；浮閘電晶體 112 之浮閘耦接控制端 138 形成閘極結構；因抹除線 EL 耦接第一端 134，各記憶胞之本體端 132 可共用同一井偏壓線 WBL 而正常運作，並設於同一深摻雜區 DR。PDF 第 16 頁第 4 欄第 36 行至 PDF 第 17 頁第 5 欄第 8 行：第 2 圖中記憶胞（印作「110_1,N」）之浮閘模組 110 可設於第三 P 井 PW3 之主動區 AAF2，抹除元件 130 設於第二 N 井 NW2 之主動區 AAE2，控制元件 120 設於 PW2 之 AAC1，PW3 與 NW2 仍在同一深摻雜區 DR；全部 M 個記憶頁之記憶胞可設於 DR，使深摻雜區間之間距規則不再限制電路面積、佈局更具彈性；部分實施例中一記憶頁各記憶胞之浮閘模組 110 可設於同一 P 井、抹除元件 130 設於同一 N 井。本次說明書審查範圍僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US10255980B2 claims a memory array comprising a plurality of memory pages, each comprising a plurality of memory cells. Each memory cell comprises: a floating gate module comprising a floating gate transistor (having a first terminal, a second terminal and a floating gate) and configured to control the floating gate transistor according to a source line, a bit line and a word line, a source transistor (first terminal coupled to the source line, second terminal coupled to the first terminal of the floating gate transistor, control terminal coupled to the word line) and a bit transistor (first terminal coupled to the second terminal of the floating gate transistor, second terminal coupled to the bit line, control terminal coupled to the word line); a control element (body terminal coupled to a control line, first and second terminals coupled to the body terminal, control terminal coupled to the floating gate); and an erase element (body terminal configured to receive a first voltage during a program operation and a program inhibit of the memory cell and a second voltage during an erase operation of the memory cell, first terminal coupled to an erase line, second terminal coupled to the first terminal of the erase element or being floating, control terminal coupled to the floating gate). The floating gate module, the erase element and the control element are disposed in a first, a second and a third well, which are disposed in a deep doped region, and the memory cells of all the memory pages are disposed in the deep doped region. The control line is at the first voltage during the program operation; memory cells in different memory pages are coupled to different control lines, word lines and erase lines. During the erase operation the erase line is at the second voltage, the control line at a fifth voltage, the source line and the bit line both at a fourth voltage or at the fifth voltage while the word line is at the fourth voltage or at the fifth voltage; the second voltage is greater than the fourth voltage, the fourth voltage is greater than the fifth voltage, and the difference between the fourth and the fifth voltage is smaller than half of the difference between the second and the fifth voltage.",
+                    "limitations": [
+                      "Preamble: a memory array comprising a plurality of memory pages, each memory page comprising a plurality of memory cells.",
+                      "The floating gate module of each memory cell comprises a floating gate transistor (having a first terminal, a second terminal and a floating gate) and is configured to control it according to a source line, a bit line and a word line; the floating gate module further comprises a source transistor having a first terminal coupled to the source line, a second terminal coupled to the first terminal of the floating gate transistor and a control terminal coupled to the word line; and a bit transistor having a first terminal coupled to the second terminal of the floating gate transistor, a second terminal coupled to the bit line and a control terminal coupled to the word line.",
+                      "A control element has a body terminal coupled to a control line, a first terminal and a second terminal both coupled to the body terminal, and a control terminal coupled to the floating gate.",
+                      "An erase element has a body terminal configured to receive a first voltage during a program operation and a program inhibit of the memory cell and a second voltage during an erase operation of the memory cell, a first terminal coupled to an erase line, a second terminal coupled to the first terminal of the erase element or being floating, and a control terminal coupled to the floating gate.",
+                      "The floating gate module is disposed in a first well, the erase element in a second well and the control element in a third well; the first, second and third wells are disposed in a deep doped region, and the memory cells of the plurality of memory pages are all disposed in the deep doped region.",
+                      "The control line is at the first voltage during the program operation; memory cells in different memory pages are coupled to different control lines, different word lines and different erase lines.",
+                      "During the erase operation: the erase line is at the second voltage; the control line is at a fifth voltage; the source line and the bit line are both at a fourth voltage or at the fifth voltage, while the word line is at the fourth voltage or at the fifth voltage; the second voltage is greater than the fourth voltage and the fourth voltage greater than the fifth voltage; and the difference between the fourth voltage and the fifth voltage is smaller than half of the difference between the second voltage and the fifth voltage."
+                    ],
+                    "dependentClaimBoundary": "The patent has 2 claims, printed on PDF page 20 (printed columns 11-12) and followed by a row of five asterisks; Claim 1 runs from PDF page 20, column 11 (the line after \"What is claimed is:\") to column 12, line 49. Root read their numbering and dependency from the original page image: Claim 2 depends on Claim 1 and recites that, during the erase operation, an erase line coupled to an unselected memory cell in an unselected page is at a third voltage and a control line coupled to that cell at a sixth voltage; the second voltage is greater than the third, the third greater than the sixth and the sixth greater than the fifth; the difference between the third and the fifth voltage is greater than half of the difference between the second and the fifth voltage, and the difference between the sixth and the fifth voltage is smaller than that half. The scope of Claim 2 is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 15, printed column 2, lines 19-24) lists FIG. 1 as a memory array according to one embodiment of the present invention, FIG. 2 as a layout of the memory array in FIG. 1 according to one embodiment, and FIG. 3 as a section view of the erase elements according to the layout in FIG. 2. The description at PDF page 15, column 2, line 46 to PDF page 16, column 4, line 2 describes memory array 10 of FIG. 1 with M memory pages MP1 to MPM of N memory cells each (100_1,1 to 100_1,N in MP1, 100_M,1 to 100_M,N in MPM); cells in the same page may be coupled to the same control line, erase line and word line (CL1, EL1, WL1) but to different source lines and bit lines, and cells in the same column of different pages to the same source line and bit line; each cell includes a floating gate module 110 (floating gate transistor 112, source transistor 114, bit transistor 116), a control element 120 and an erase element 130 (first terminal 134 coupled to an erase line, second terminal 136 coupled to 134 or floating, control terminal 138 coupled to the floating gate, body terminal 132 coupled to a well bias line WBL). PDF page 16, column 4, lines 3-14: in the layout of FIG. 2 the floating gate module 110 of the memory cell (printed \"memory cell 110_1,1\") can be disposed in an active region AAF1 of a first P-well PW1, the erase element 130 in an active region AAE1 of a first N-well NW1 and the control element 120 in an active region AAC1 of a second P-well PW2; PW1, NW1 and PW2 are in the same deep doped region DR, which can be a deep N-well or an N-type buried layer. PDF page 16, column 4, lines 15-35: FIG. 3 is a section view of the erase element 130 according to the layout of FIG. 2, with a structure similar to a P-type metal-oxide semiconductor transistor; its body terminal 132 is at the N-well NW and its first terminal 134 and second terminal 136 are two P-type doped regions P+ in NW; the well bias line WBL is coupled to the body terminal 132 directly (in some embodiments through a contact or an N-type doped region in NW); the floating gate of transistor 112 is coupled to the control terminal 138, forming a gate structure; since the erase line EL is coupled to the first terminal 134, the memory cells can function correctly with their body terminals 132 on the same well bias line WBL and be disposed in the same deep doped region DR. PDF page 16, column 4, line 36 to PDF page 17, column 5, line 8: in FIG. 2 the floating gate module 110 of the memory cell printed \"110_1,N\" can be disposed in an active region AAF2 of a third P-well PW3 and its erase element 130 in an active region AAE2 of a second N-well NW2, its control element 120 in AAC1 of PW2, PW3 and NW2 still in the same deep doped region DR; the cells of all M memory pages can be disposed in DR, so the spacing rules between deep doped regions no longer limit the circuit area and the layout can be more flexible; in some embodiments the floating gate modules 110 of the cells in one page can be disposed in one P-well and their erase elements 130 in one N-well. This review of the description covers only these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claim 2, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 3,
+                    "discussionPage": 15,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 3 頁，Sheet 1 of 12）：記憶體陣列 10，記憶頁 MP1 至 MPM，記憶胞 100_1,1、100_1,N、100_M,1、100_M,N（下標印刷），各含浮閘模組 110（112、114、116）、控制元件 120 與抹除元件 130（132、134、136、138）；線 SL1、SLN、BL1、BLN、WBL、CL1、CLM、EL1、ELM、WL1、WLM。說明見 PDF 第 15 頁第 2 欄第 46 行起。",
+                      "en": "FIG. 1 (PDF page 3, Sheet 1 of 12): memory array 10 with memory pages MP1 to MPM and memory cells 100_1,1, 100_1,N, 100_M,1 and 100_M,N (indices printed as subscripts), each with a floating gate module 110 (112, 114, 116), a control element 120 and an erase element 130 (132, 134, 136, 138); lines SL1, SLN, BL1, BLN, WBL, CL1, CLM, EL1, ELM, WL1 and WLM. Discussed from PDF page 15, column 2, line 46."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 4,
+                    "discussionPage": 16,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 4 頁，Sheet 2 of 12，橫印）：第 1 圖記憶體陣列 10 之佈局，深摻雜區 DR 內之 P 井 PW1、PW2、PW3、N 井 NW1、NW2 與主動區 AAF1、AAE1、AAC1、AAE2、AAF2，記憶胞 100_1,1、100_1,N、100_M,1、100_M,N 及元件 110、112、114、116、120、130。說明見 PDF 第 16 頁第 4 欄第 3 行起。",
+                      "en": "FIG. 2 (PDF page 4, Sheet 2 of 12, printed a quarter turn): layout of memory array 10 of FIG. 1, with P-wells PW1, PW2, PW3, N-wells NW1, NW2 and active regions AAF1, AAE1, AAC1, AAE2, AAF2 in the deep doped region DR, memory cells 100_1,1, 100_1,N, 100_M,1 and 100_M,N and elements 110, 112, 114, 116, 120 and 130. Discussed from PDF page 16, column 4, line 3."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 5,
+                    "discussionPage": 16,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 5 頁，Sheet 3 of 12，橫印）：依第 2 圖佈局之抹除元件 130 剖面，深 N 井 DNW 中之 N 井 NW、P+ 摻雜區，標號 130（括號涵蓋 134、138、136）、132、134、136、138，以及 EL、WBL。說明見 PDF 第 16 頁第 4 欄第 15–35 行。",
+                      "en": "FIG. 3 (PDF page 5, Sheet 3 of 12, printed a quarter turn): section view of the erase element 130 according to the layout of FIG. 2, with the N-well NW in the deep N-well DNW and P+ doped regions, reference numerals 130 (a brace over 134, 138 and 136), 132, 134, 136 and 138, and EL and WBL. Discussed at PDF page 16, column 4, lines 15-35."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US10181342B2",
@@ -53471,7 +53564,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 510625
               },
-              "filingDate": "2001-05-18"
+              "filingDate": "2001-05-18",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6396743B1",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 6,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/85/fa/2c/6069332272ed99/US6396743.pdf",
+                  "pdfSHA256": "4eaab27deb8bcd14b99677d2bd10f19f979a33cc210ab6746645d507859c5789",
+                  "date": "2002-05-28",
+                  "dateKind": "published",
+                  "page": 5,
+                  "printedColumn": 4
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch53-audit.json#US6396743B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6396743B1 請求項 1 界定一種用於非揮發性記憶體陣列之控制電路，該陣列具有多個區段，每一區段具有以一條線連接之多個非揮發性記憶胞；該控制電路接收第一電壓（V）並將其分配至各區段，包含：多個第一電晶體，每一第一電晶體具第一端子、第二端子、其間之通道及控制兩端子間電流之閘極，每一第一電晶體之第一端子連接至不同區段之線，各第一電晶體之第二端子連接在一起以接收第一電壓；一第二電晶體，具第一端子、第二端子、其間之通道及控制兩端子間電流之閘極，其第一端子連接至各第一電晶體之第二端子，各第一電晶體之閘極與第二電晶體之閘極連接在一起並連接至第二電晶體之第二端子；以及一限流電路，連接至第二電晶體之第二端子，用以限制供應至各區段之電流（I）。",
+                    "limitations": [
+                      "前言：一種用於具有多個區段之非揮發性記憶體陣列之控制電路，每一區段具有以一條線連接之多個非揮發性記憶胞；該控制電路用以接收第一電壓（V）並將第一電壓分配至該多個區段。",
+                      "多個第一電晶體，每一第一電晶體具第一端子、第二端子、其間之通道，以及控制第一與第二端子間電流之閘極；每一第一電晶體之第一端子連接至不同區段之線；該多個第一電晶體之第二端子連接在一起以接收第一電壓。",
+                      "一第二電晶體，具第一端子、第二端子、其間之通道，以及控制第一與第二端子間電流之閘極；第二電晶體之第一端子連接至該多個第一電晶體之第二端子；該多個第一電晶體之閘極與第二電晶體之閘極連接在一起，並連接至第二電晶體之第二端子。",
+                      "一限流電路，連接至第二電晶體之第二端子，用以限制供應至各區段之電流（I）。"
+                    ],
+                    "dependentClaimBoundary": "全部 18 項請求項印於 PDF 第 5–6 頁（印刷第 4–6 欄）；請求項 1 始於 PDF 第 5 頁第 4 欄「What is claimed is:」之下一行（第 20 行行號標記之下），止於第 45 行行號標記之下一行。root 從原頁影像讀取其編號與依附關係：請求項 1、8、14 與 16 為獨立請求項；請求項 2、6、7 依附請求項 1，3 依附 2，4 依附 3，5 依附 4；9 依附 8，10 與 12 依附 9，11 依附 10，13 依附 12；15 依附 14；17 依附 16，18 依附 17。請求項 8 界定一種配合電荷泵之分配電路：多個實質相同之電流鏡電路，各具第一區段及鏡射其電流之第二區段，並聯連接，每一第一區段連接至不同區段之記憶胞，且共用同一第二區段；一電流源連接至該共同第二區段；電荷泵連接至每一電流鏡電路之第一區段與共同第二區段間之節點。請求項 14 界定控制非揮發性記憶體陣列電流之方法：提供並聯之多個電流鏡電路（各連接一區段，具第一區段及共同第二區段，皆連接至一節點）、提供連接共同第二區段之限流電路，並將高電壓供應至該節點。請求項 16 界定控制供應至積體電路元件中具電容（c）之電路群組之電壓（v）速率之方法：將電流鏡電路連接至該群組，該電流鏡電路具寬長比 m 之第一電晶體，於一節點連接寬長比 M 之第二電晶體；將用以限制流經其本身之電流（I）之限流電路連接至第二電晶體；將電壓（v）供應至該節點，速率依所印公式決定。附屬項界定：每一區段具電容（c）、各第一電晶體實質相同且寬長比為 m、第二電晶體寬長比 M，以及依所印公式控制第一電壓 V 供應至各區段之速率（請求項 2–5）；限制供應至各區段之最大電流（請求項 6）；第一與第二電晶體皆為 PMOS 型（請求項 7、13）；第一區段之第一電晶體、字線與第二區段之第二電晶體之連接（請求項 9–12）；以電荷泵將電壓升至高電壓（請求項 15）；電路群組為非揮發性記憶胞區段（請求項 17）；將第一電壓升壓以產生泵升電壓，該泵升電壓即供應至該區段之電壓（v），未指定電荷泵（請求項 18）。請求項 3 與 16 所印「ration」照原文保留。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 4 頁印刷第 2 欄）將第 1 圖列為可使用本發明控制電路之先前技術非揮發性記憶體陣列積體電路裝置之方塊圖；第 2 圖為先前技術控制電路之詳細電路圖；第 3 圖為本發明控制電路之詳細電路圖。PDF 第 4 頁第 1 欄第 50 行至該欄末：第 1 圖之先前技術非揮發性記憶體裝置 10 含分為區段 S1、S2…Sn 之非揮發性記憶胞陣列 12，各區段具字線；列解碼器 18 與行解碼器 16 解碼位址信號並存取陣列 12 之記憶胞；感測放大器 20 接收陣列 12 之信號並提供裝置 10 之輸出；高電壓電荷泵 14 產生高電壓，經各區段之字線供應至該區段。PDF 第 4 頁第 2 欄第 1–10 行：參照第 2 圖，先前技術控制電路 30 介於高電壓電荷泵 14 與各區段字線之間，需大量電晶體而占用面積，故宜減少電晶體數並同時限制流入缺陷區段之電流。PDF 第 4 頁第 2 欄第 54 行至 PDF 第 5 頁第 4 欄第 11 行：第 3 圖之控制電路 40 連接至區段 S1…SN，各區段具連接同列記憶胞控制閘之字線（WL1）；對每一區段，控制電路 40 含由第一電晶體（T1）與共同電晶體 MT 組成之電流鏡電路，較佳實施例中兩者皆為 PMOS；T1 之第一端子接字線 WL1、第二端子接共同節點 42；MT 之第一端子接節點 42、第二端子接其本身閘極與 T1 之閘極；限制流經 MT 電流之電流源 44 連接至 MT 之第二端子；高電壓電荷泵 14 之輸出連接至節點 42；每一區段（例如具 T2 之 S2）有其電流鏡電路，全部並聯；區段短路時之電流受經 MT 鏡射之電流所限；依區段電容 C、電荷泵電壓 V、T1…TN 之寬長比 m、MT 之寬長比 M 與限流器 44 之電流 I，升壓時間與速率依所印公式決定，故速率由寬長比設定。本次說明書審查範圍僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–18 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6396743B1 claims a control circuit for a non-volatile memory array having a plurality of sectors, each sector having a plurality of non-volatile memory cells connected by a line, the control circuit receiving a first voltage (V) and distributing it to the sectors, comprising: a plurality of first transistors, each having a first terminal, a second terminal, a channel therebetween and a gate controlling the current between the terminals, the first terminal of each first transistor connected to the line of a different sector and the second terminals connected together to receive the first voltage; a second transistor having a first terminal, a second terminal, a channel therebetween and a gate controlling the current between the terminals, its first terminal connected to the second terminals of the first transistors, the gates of the first transistors and the gate of the second transistor connected together and to the second terminal of the second transistor; and a current limiter circuit connected to the second terminal of the second transistor for limiting the current (I) supplied to the sectors.",
+                    "limitations": [
+                      "Preamble: a control circuit for a non-volatile memory array having a plurality of sectors, each sector having a plurality of non-volatile memory cells connected by a line, the control circuit for receiving a first voltage (V) and for distributing the first voltage to the plurality of sectors.",
+                      "A plurality of first transistors, each having a first terminal, a second terminal and a channel therebetween, and a gate for controlling the flow of current between the first and second terminals; the first terminal of each first transistor is connected to the line of a different sector; the second terminals of the first transistors are connected together to receive the first voltage.",
+                      "A second transistor having a first terminal, a second terminal and a channel therebetween, and a gate for controlling the flow of current between the first and second terminals; the first terminal of the second transistor is connected to the second terminals of the first transistors; the gate of the first transistors and the gate of the second transistor are connected together and to the second terminal of the second transistor.",
+                      "A current limiter circuit connected to the second terminal of the second transistor for limiting the current (I) supplied to the sectors."
+                    ],
+                    "dependentClaimBoundary": "All 18 claims are printed on PDF pages 5-6 (printed columns 4-6); Claim 1 starts on PDF page 5, column 4, the line after \"What is claimed is:\" (just below gutter mark 20), and ends on the line after gutter mark 45. Root read their numbering and dependency from the original page images: Claims 1, 8, 14 and 16 are independent; Claims 2, 6 and 7 depend on Claim 1, Claim 3 on Claim 2, Claim 4 on Claim 3 and Claim 5 on Claim 4; Claim 9 depends on Claim 8, Claims 10 and 12 on Claim 9, Claim 11 on Claim 10 and Claim 13 on Claim 12; Claim 15 depends on Claim 14; Claim 17 depends on Claim 16 and Claim 18 on Claim 17. Claim 8 recites a distribution circuit for use with a charge pump: substantially identical current mirror circuits, each with a first section and a second section mirroring its current, connected in parallel, each first section connected to a different sector of cells and all having the same second section; a current source connected to that same second section; and the charge pump connected to a node between the first section and the same second section of each current mirror circuit. Claim 14 recites a method of controlling current to a non-volatile memory array: providing current mirror circuits connected in parallel, each connected to a sector and having a first section and a common second section both connected to a node; providing a current limiting circuit to the common second section; and supplying a high voltage to the node. Claim 16 recites a method of controlling the rate of voltage (v) supplied to a group of circuits in an integrated circuit device, the group having a capacitance (c): connecting a current mirror circuit to the group, the current mirror circuit having a first transistor of width to length ratio m connected at a node to a second transistor of ratio M; connecting to the second transistor a current limiter circuit for limiting the amount of current (I) flowing therethrough; supplying the voltage (v) to the node; the rate determined by the printed formula. The dependent claims recite: a sector capacitance (c), first transistors substantially the same with a width to length ratio m, a second-transistor ratio M and control of the rate at which the first voltage V is supplied to each sector by the printed formula (Claims 2-5); limiting the maximum current supplied to each sector (Claim 6); PMOS first and second transistors (Claims 7 and 13); the connections of the first transistor of the first section, the word line and the second transistor of the second section (Claims 9-12); boosting a voltage by a charge pump to the high voltage (Claim 15); the group of circuits being a sector of non-volatile memory cells (Claim 17); boosting a first voltage to produce a pumped voltage, which is the voltage (v) supplied to the sector, with no charge pump named (Claim 18). The word \"ration\" printed in Claims 3 and 16 is kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 4, printed column 2) lists FIG. 1 as a block level diagram of a non-volatile memory array integrated circuit device of the prior art in which the control circuit of the invention can be used; FIG. 2 as a detailed circuit diagram of a control-circuit of the prior art; and FIG. 3 as a detailed circuit diagram of the control circuit of the invention. PDF page 4, column 1, line 50 to the end of the column: the prior art non-volatile memory device 10 of FIG. 1 comprises an array 12 of non-volatile memory cells divided into sectors S1, S2 ... Sn, each with a word line; a row decoder 18 and a column decoder 16 decode address signals and access the cells of array 12; a sense amplifier 20 receives signals from array 12 and provides the output of device 10; a high voltage charge pump 14 generates a high voltage supplied to each sector through its word line. PDF page 4, column 2, lines 1-10: referring to FIG. 2, a prior art control circuit 30 is interposed between the high voltage charge pump 14 and the word line of each sector; it requires a large number of transistors taking up area, so it is desirable to reduce their number while limiting the current flowing into a defective sector. PDF page 4, column 2, line 54 to PDF page 5, column 4, line 11: the control circuit 40 of FIG. 3 is connected to sectors S1 ... SN, each with a word line (WL1) connecting the control gates of the cells in the same row; for each sector the control circuit 40 comprises a current mirror circuit of a first transistor (T1) and a common transistor MT, both PMOS in the preferred embodiment; the first terminal of T1 connects to the word line WL1 and its second terminal to a common node 42; the first terminal of MT connects to node 42 and its second terminal to its own gate and to the gate of T1; a current source 44 limiting the current through MT is connected to the second terminal of MT; the output of the high voltage charge pump 14 is connected to node 42; each sector (for example S2 with T2) has its own current mirror circuit, all connected in parallel; the current into a shorted sector is limited by the current mirrored through MT; with the sector capacitance C, the pump voltage V, the ratio m of T1 ... TN, the ratio M of MT and the current I of limiter 44, the ramp time and rate follow the printed formula, so the rate is set by the width to length ratios. This review of the description covers only these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-18, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 4,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/2 張，與第 3 圖同頁，圖說印為「FIG. 1」並其下印「PRIOR ART」）於圖式簡單說明（PDF 第 4 頁第 2 欄）列為可使用本發明控制電路之先前技術非揮發性記憶體陣列積體電路裝置之方塊圖。PDF 第 4 頁第 1 欄第 50 行至該欄末說明之。root 見裝置 10：COL. DECODER 16 與 ROW DECODER 18 各以空心箭頭接 NON-VOLATILE MEMORY ARRAY 12，陣列框以虛線分列；線 S1、S2、S3 至 SN（S3 與 SN 間以點表示省略）自陣列右側接至 HV CHARGE PUMP 14；陣列向下以空心箭頭接 SENSE AMP 20。與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 2, which also holds FIG. 3; caption printed \"FIG. 1\" over \"PRIOR ART\") is listed in the brief description (PDF page 4, column 2) as a block level diagram of a prior art non-volatile memory array integrated circuit device in which the control circuit of the invention can be used. PDF page 4, column 1, line 50 to the end of the column describe it. Root found device 10: COL. DECODER 16 and ROW DECODER 18 each joined by a hollow arrow to NON-VOLATILE MEMORY ARRAY 12, whose box is divided by dashed lines into rows; lines S1, S2, S3 and SN (dots between S3 and SN) leave the array to HV CHARGE PUMP 14; a hollow arrow leads down from the array to SENSE AMP 20. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 4,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/2 張，圖面轉四分之一圈印製，圖說印為「FIG. 2」並其下印「PRIOR ART」）於圖式簡單說明列為先前技術控制電路之詳細電路圖。PDF 第 4 頁第 2 欄第 1–10 行說明之。root 見先前技術控制電路 30（加底線）：MAIN CHARGE PUMP 14（端子 vep、hv）、CLOCK 方塊（端子 clk_1、clk）、WORD LINE 方塊（端子 wl0、s0、wl1），以及端子 meter、wlhv、shv；電晶體 NH2、NH3、NH5、NH6、NH7、NH8、NH9、NH11、NH12、NH13、NH14，其中 NH12、NH13 標 UPCAP，NH2、NH3、NH14 標 UPHN；另印 UPUN、UPUNBPT、HPUNB、POUNB 及「METAL OPTION TO CONNECT BACK TO TOP DIODE」。所引段落僅述電路 30 介於電荷泵 14 與各區段字線之間且需大量電晶體，圖面與之一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 2, printed a quarter turn on the sheet; caption printed \"FIG. 2\" over \"PRIOR ART\") is listed in the brief description as a detailed circuit diagram of a control-circuit of the prior art. PDF page 4, column 2, lines 1-10 describe it. Root found prior art control circuit 30 (underlined): MAIN CHARGE PUMP 14 (terminals vep and hv), a CLOCK box (terminals clk_1 and clk) and a WORD LINE box (terminals wl0, s0 and wl1), with further terminals meter, wlhv and shv; transistors NH2, NH3, NH5, NH6, NH7, NH8, NH9, NH11, NH12, NH13 and NH14, of which NH12 and NH13 are marked UPCAP and NH2, NH3 and NH14 UPHN; also printed are UPUN, UPUNBPT, HPUNB, POUNB and \"METAL OPTION TO CONNECT BACK TO TOP DIODE\". The cited passage says only that circuit 30 lies between the charge pump 14 and the word line of each sector and needs many transistors; the drawing is consistent with it."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 2,
+                    "discussionPage": 4,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 2 頁，第 1/2 張，與第 1 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為本發明控制電路之詳細電路圖。PDF 第 4 頁第 2 欄第 54 行至 PDF 第 5 頁第 4 欄第 11 行說明之。root 見控制電路 40：區段方塊 S1 與 SN 經字線 WL1、WLN 接 PMOS 電晶體 T1、TN；T1 與共同電晶體 MT 由圓角框 CM1 圍住，TN 與 MT 由斜橢圓 CMN 圍住；T1、TN 之第二端子接於節點 42 之縱線，向下接 MAIN CHARGE PUMP 14；MT 接於節點 42 與右側節點之間，自右側節點經電流源 44 接地；T1、TN 與 MT 之閘極接該右側節點。與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 2, sheet 1 of 2, which also holds FIG. 1; caption printed \"FIG. 3\") is listed in the brief description as a detailed circuit diagram of the control circuit of the invention. PDF page 4, column 2, line 54 to PDF page 5, column 4, line 11 describe it. Root found control circuit 40: sector boxes S1 and SN drive word lines WL1 and WLN to PMOS transistors T1 and TN; T1 with the common transistor MT is enclosed by a rounded outline CM1 and TN with MT by a slanted oval CMN; the second terminals of T1 and TN join a vertical line at node 42, which runs down to MAIN CHARGE PUMP 14; MT joins node 42 to a node on the right, from which current source 44 leads to ground; the gates of T1, TN and MT connect to that node. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6429075B2",
@@ -93074,7 +93254,92 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 4863971
               },
-              "filingDate": "2015-04-14"
+              "filingDate": "2015-04-14",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US9373398B1",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent API (OpenAI) cross-provider review recorded separately",
+                "reviewedOn": "2026-11-15",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 54,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/de/b4/65/80ddd6d8054c09/US9373398.pdf",
+                  "pdfSHA256": "f4013da0e629d16ff5f5e4fe3513ca6099a52e0a546994f23243614f52b743a9",
+                  "date": "2016-06-21",
+                  "dateKind": "published",
+                  "page": 53,
+                  "printedColumn": 40
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch53-audit.json#US9373398B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US9373398B1 請求項 1 界定一種方法，包含：對第一積體電路（IC）裝置中之可程式化電阻元件（PRE）進行程式化，以建立第一 IC 裝置之可配置電路之功能；以及藉由依據第一 IC 裝置之 PRE 之電阻狀態形成不可程式化之連接，建立至少一個第二 IC 裝置，使第二 IC 裝置提供第一 IC 裝置之該等功能。",
+                    "limitations": [
+                      "前言：一種方法。",
+                      "對第一積體電路（IC）裝置中之可程式化電阻元件（PRE）進行程式化，以建立第一 IC 裝置之可配置電路之功能。",
+                      "藉由依據第一 IC 裝置之 PRE 之電阻狀態形成不可程式化之連接，建立至少一個第二 IC 裝置，使第二 IC 裝置提供第一 IC 裝置之該等功能。"
+                    ],
+                    "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 53–54 頁（印刷第 40–42 欄）；請求項 1 自 PDF 第 53 頁第 40 欄第 40 行至第 47 行。root 從原頁影像讀取其編號與依附關係：獨立請求項為 1、8 與 15；請求項 2、3、5、6 依附請求項 1，請求項 4 依附請求項 3，請求項 7 依附請求項 6，請求項 9–12 與 14 依附請求項 8，請求項 13 依附請求項 12，請求項 16–20 依附請求項 15（各印作「The method of claim 15」）。附屬項界定：程式化 PRE 包括程式化可程式化金屬化記憶胞（PMC）；依第一 IC 裝置 PRE 之電阻狀態形成互連層，PRE 位於兩個不同導電圖案之間；複數個 PRE 中之每一個經至少一個對應之存取裝置耦接至程式化電壓源；產生對應 PRE 電阻狀態之程式化資料，並據以建立含介層孔位置光罩之互連光罩。獨立請求項 8 界定以第一組態資料程式化第一 IC 裝置之 PRE 以建立第一 IC 裝置之可配置電路之功能，若第一 IC 裝置於程式化後提供所需功能，則製造具依第一 IC 裝置 PRE 電阻狀態而得之不可程式化互連之第二 IC 裝置；請求項 9 界定若第一 IC 裝置於程式化後未提供所需功能，則以第二組態資料程式化 PRE，並判斷第一 IC 裝置是否提供所需功能；請求項 10 與 11 界定製造具不可程式化互連之第二 IC 裝置包括依 PRE 電阻狀態於各位置形成或不形成接點或介層孔，以及依其形成或不形成互連段；請求項 12 界定製造第一 IC 裝置時於其基板形成邏輯電路並形成將該等邏輯電路與至少 PRE 互連之結構，請求項 13 界定製造第二 IC 裝置時於其基板形成邏輯電路並形成依第一 IC 裝置 PRE 之狀態互連該等邏輯電路之結構；請求項 14 界定形成至少一個對應 PRE 狀態之 IC 製造光罩，並以之製造第二 IC 裝置。獨立請求項 15 界定一組積體電路（IC）裝置：至少一個第一 IC 裝置，包含經配置以回應形成於第一 IC 裝置基板上方之第一 PRE 之狀態提供預定功能之第一電路；以及至少一個第二 IC 裝置，包含經配置以藉由依第一 PRE 電阻狀態而定之不可程式化互連結構提供該預定功能之第二電路；請求項 16 與 17 界定第一與第二電路為邏輯電路或為類比電路；請求項 18 界定第一 IC 裝置另包含以第二 PRE 儲存組態資料之記憶體區段，且第一 PRE 回應該組態資料而配置；請求項 19 界定第一 IC 裝置另包含經配置以選擇性對第一 PRE 施加程式化條件之解碼與程式化電路；請求項 20 界定第一 IC 裝置另包含第一導電圖案、形成於其上方之第二導電圖案，以及形成於兩者之間之第一 PRE。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 34 頁印刷第 1 欄）將第 1 圖列為依一實施例之記憶體裝置方塊圖，第 2A 至 2D 圖（條目印作「FIG. 2A to 2D」）為說明如何以不同寫入能量建立不同記憶體響應類型之一系列圖，第 3 圖為依另一實施例之記憶體裝置方塊示意圖。說明書 PDF 第 35 頁第 3 欄第 65 行至 PDF 第 36 頁第 5 欄第 18 行：第 1 圖之記憶體裝置 100 可包含可於具不同資料保存時間之兩種以上阻抗狀態間程式化之記憶元件陣列（例如 PMC），可配置提供類 DRAM、類 NVM 與類 MTP/OTP 三種響應類型（類 DRAM：讀取較快、保存時間較短、耐久度較高；類 NVM 介於其間；類 MTP/OTP：保存時間最長，可近乎永久，耐久度有限）；組態 (a) 中部分 102-0 含 25% 類 DRAM 記憶元件，另一部分 102-1 含 45% 類 NVM 記憶元件，第三部分印作「102-2」（圖中該處印為 102-3）含 30% 類 MTP/OTP 記憶元件；重新配置為組態 (b) 後，部分 102-4 含 45% 類 DRAM、102-5 含 25% 類 NVM、102-6 含 30% 類 MTP/OTP；百分比僅為例示；重新配置可於製造時、交付後、「in system」或「on the fly」進行，類 OTP/MTP 部分可能無法再配置回去。PDF 第 36 頁第 5 欄第 19 行至第 6 欄第 6 行：第 1 圖之響應差異可藉改變寫入記憶元件之能量實現，以第 2A 至 2D 圖說明：第 2A 圖顯示賦予記憶元件之非揮發程度可隨寫入能量大小而變（低能量對應低資料保存之類 DRAM 響應，較高能量對應高或近乎永久之類 MTP 或 OTP 保存；寫入能量為寫入功率及／或寫入時間之函數）；第 2B 至 2D 圖以時序圖顯示不同能量之寫入操作：第 2B 圖改變脈衝持續時間（t0 時振幅 V0 之短脈衝為低能量，t1 時同振幅 V0 之較長脈衝為高能量），第 2C 圖改變脈衝電壓振幅（t2 時振幅 V0 為低能量，t3 時較大振幅 V1 為高能量），第 2D 圖同樣改變脈衝電流振幅（I0、I1）；可組合使用；低能量程式化／抹除之保存較低、耐久度較高，高能量則保存較長、耐久度較低。PDF 第 36 頁第 6 欄第 7–67 行：第 3 圖之記憶體裝置 300（PMC 陣列 300 之一種版本）之 PMC 元件可經列存取電路與讀寫區段存取：區段 304-0 至 304-3 各含 PMC 區 306-00 至 306-31、列存取電路 308-0 至 308-3 與讀寫區段 310-00 至 310-31；各讀寫區段可依組態資訊 CFG0-CFG3 配置為特定響應類型（例如 CFG0 對應讀寫區段 310-00/01，CFG1 對應 310-10/11）；讀取電路之偵測位準與寫入電路之程式化／抹除脈衝（數量、振幅、持續時間）可依組態資訊而變（類 OTP/MTP 較高，類 DRAM 較低）；該段亦將組態值印作「(CGF0-3)」；其他實施例中，響應類型差異可於設計階段建立，硬接線於讀寫電路區塊。本次說明書審查範圍僅限上述揭露段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US9373398B1 claims a method, comprising: programming programmable resistive elements (PREs) in a first integrated circuit (IC) device to establish functions of configurable circuits of the first IC device; and creating at least one second IC device by forming non-programmable connections based on resistive states of the PREs of the first IC device to provide the functions of the first IC device in the second IC device.",
+                    "limitations": [
+                      "Preamble: a method.",
+                      "Programming programmable resistive elements (PREs) in a first integrated circuit (IC) device to establish functions of configurable circuits of the first IC device.",
+                      "Creating at least one second IC device by forming non-programmable connections based on resistive states of the PREs of the first IC device to provide the functions of the first IC device in the second IC device."
+                    ],
+                    "dependentClaimBoundary": "All 20 claims are printed on PDF pages 53-54 (printed columns 40-42); Claim 1 is PDF page 53, column 40, lines 40-47. Root read their numbering and dependency from the original page images: the independent claims are 1, 8 and 15; Claims 2, 3, 5 and 6 depend on Claim 1, Claim 4 on Claim 3, Claim 7 on Claim 6, Claims 9-12 and 14 on Claim 8, Claim 13 on Claim 12, and Claims 16-20 on Claim 15 (each printed \"The method of claim 15\"). The dependent claims recite: programming the PREs including programming programmable metallization cells (PMCs); forming an interconnect layer based on the resistance states of the PREs of the first IC device, the PREs lying between two different conductive patterns; each of a plurality of the PREs coupled to a programming voltage source by at least one corresponding access device; generating programming data corresponding to the resistance states of the PREs and creating from it an interconnection mask that includes a mask of via locations. Independent Claim 8 recites programming PREs in a first IC device with first configuration data to establish functions of configurable circuits of the first IC device and, if the first IC device provides a desired function after the programming, fabricating a second IC device with non-programmable interconnections derived from resistance states of the PREs of the first IC device; Claim 9 recites, if the first IC device does not provide the desired function after the programming, programming the PREs with second configuration data and determining if the first IC device provides the desired function; Claims 10 and 11 recite that fabricating the second IC device with non-programmable interconnections includes forming or not forming contacts or vias at locations according to resistance states of the PREs, and forming or not forming interconnect segments according to them; Claim 12 recites fabricating the first IC device by forming logic circuits in its substrate and a structure that interconnects them with at least the PREs, and Claim 13 fabricating the second IC device by forming logic circuits in its substrate and a structure that interconnects them based on states of the PREs of the first IC device; Claim 14 recites forming at least one IC fabrication mask corresponding to the states of the PREs and fabricating the second IC device using it. Independent Claim 15 recites an integrated circuit (IC) device set: at least a first IC device comprising first circuits configured to provide a predetermined function in response to states of first PREs formed over a substrate of the first IC device, and at least a second IC device comprising second circuits configured to provide the predetermined function by a non-programmable interconnection structure, which is based on resistive states of the first PREs; Claims 16 and 17 recite that the first and second circuits are logic circuits, or analog circuits; Claim 18 that the first IC device further includes a memory section that stores configuration data in second PREs, the first PREs being configured in response to the configuration data; Claim 19 that the first IC device further includes a decode and program circuit configured to selectively apply programming conditions to the first PREs; and Claim 20 that the first IC device further includes a first conductive pattern, a second conductive pattern formed over it, and first PREs formed between the two. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 34, printed column 1) lists FIG. 1 as block diagrams of a memory device according to one embodiment, FIG. 2A to 2D (printed so) as a series of diagrams showing how different write energies may be used to establish different memory response types, and FIG. 3 as a block schematic diagram of a memory device according to a further embodiment. The description at PDF page 35, column 3, line 65 to PDF page 36, column 5, line 18 describes memory device 100 of FIG. 1, which may include an array of memory elements (e.g., PMCs) programmable between two or more impedance states having different data retention times, configurable to provide DRAM-like, NVM-like and MTP/OTP-like response types (DRAM-like: faster reads, shorter retention, higher endurance; NVM-like: in between; MTP/OTP-like: the longest, possibly substantially permanent, retention and limited endurance); in configuration (a) one portion 102-0 includes 25% of the memory elements with a DRAM-like response, another portion 102-1 45% with an NVM-like response and a third portion printed \"102-2\" (the drawing prints 102-3 there) 30% with an MTP/OTP-like response; after re-configuration to configuration (b), portion 102-4 has 45% DRAM-like, 102-5 25% NVM-like and 102-6 30% MTP/OTP-like elements; the percentages are examples; re-configuration can occur in manufacturing, after delivery, \"in system\" or \"on the fly\", and OTP/MTP-like portions may not be configurable back. PDF page 36, column 5, line 19 to column 6, line 6: the response variations of FIG. 1 may be implemented by varying the energy used to write a memory element, described with reference to FIGS. 2A to 2D: FIG. 2A shows that the extent of non-volatility imparted to a memory element may follow the magnitude of write energy (low energy for a low data retention, DRAM-like response; higher energy for a high or substantially permanent, MTP or OTP-like retention; write energy as a function of write power and/or write time); FIGS. 2B to 2D show write operations of different energies in timing diagrams: FIG. 2B varies the pulse duration (at t0 a short pulse of amplitude V0, low energy; at t1 a longer pulse of the same amplitude V0, high energy), FIG. 2C the pulse voltage amplitude (at t2 amplitude V0, low energy; at t3 a greater amplitude V1, high energy) and FIG. 2D the pulse current amplitude (I0, I1) in the same way; combinations can be used; low energy program/erase gives lower retention and higher endurance, higher energy longer retention and less endurance. PDF page 36, column 6, lines 7-67: in memory device 300 of FIG. 3 (one version of a PMC array 300) the PMC elements may be accessed via row access circuits and read/write sections: sections 304-0 to 304-3, each with PMC areas 306-00 to 306-31, a row access circuit 308-0 to 308-3 and read/write sections 310-00 to 310-31; each read/write section may be configured for a particular response type by configuration information CFG0-CFG3 (e.g., CFG0 for read/write sections 310-00/01, CFG1 for 310-10/11); the detection levels of the read circuits and the program/erase pulses (number, amplitude, duration) of the write circuits may vary with the configuration information (higher for OTP/MTP-like, lower for DRAM-like); the passage also prints \"(CGF0-3)\" for the configuration values; in other embodiments the response-type differences can be established in a design stage and hardwired in the read/write circuit blocks. This review of the description covers only these disclosed passages.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 35,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/32 張，與第 2A–2D 圖同頁，圖說印為「FIG. 1」）於圖式簡單說明（PDF 第 34 頁第 1 欄）列為依一實施例之記憶體裝置方塊圖。PDF 第 35 頁第 3 欄第 65 行至 PDF 第 36 頁第 5 欄第 18 行說明記憶體裝置 100 之組態 (a) 與 (b) 及各部分之響應類型與比例。root 見兩個方框 (a)「PMC ARRAY (CONFIG 1)」與 (b)「PMC ARRAY (CONFIG 2)」，各以鋸齒引線標 100，以兩條虛線分為三區：(a) 為「MTP and/or OTP-Like (e.g., 30%)」（其下虛線標 102-3）、「NVM-Like (e.g., 45%)」（其下虛線標 102-1）與「DRAM-Like (e.g., 25%)」（底部標 102-0）；(b) 為 30%（102-6）、「NVM-Like (e.g., 25%)」（102-5）與「DRAM-Like (e.g., 45%)」（102-4）；兩框間空心箭號標「Reconfigure」。與上述說明一致，惟標號不同：段落將組態 (a) 之第三部分稱為「102-2」，圖中該處印 102-3，且圖中未印 102-2。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 32, shared with FIGS. 2A-2D; caption printed \"FIG. 1\") is listed in the brief description (PDF page 34, column 1) as block diagrams of a memory device according to one embodiment. PDF page 35, column 3, line 65 to PDF page 36, column 5, line 18 describe configurations (a) and (b) of memory device 100 with the response type and share of each portion. Root found two boxes, (a) \"PMC ARRAY (CONFIG 1)\" and (b) \"PMC ARRAY (CONFIG 2)\", each marked 100 by a zigzag leader and divided by two dashed lines into three regions: in (a) \"MTP and/or OTP-Like (e.g., 30%)\" (102-3 at the dashed line below it), \"NVM-Like (e.g., 45%)\" (102-1 at the dashed line below it) and \"DRAM-Like (e.g., 25%)\" (102-0 at its foot); in (b) 30% (102-6), \"NVM-Like (e.g., 25%)\" (102-5) and \"DRAM-Like (e.g., 45%)\" (102-4); an open arrow marked \"Reconfigure\" between the boxes. These are consistent with the description except for a label: the passage names the third portion of configuration (a) \"102-2\", where the drawing prints 102-3, and no 102-2 is printed."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 36,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 2A–2D 圖（PDF 第 2 頁，第 1/32 張，與第 1 圖同頁，圖說印為「FIG. 2A」至「FIG. 2D」）於圖式簡單說明列為說明如何以不同寫入能量建立不同記憶體響應類型之一系列圖（條目印作「FIG. 2A to 2D」）。PDF 第 36 頁第 5 欄第 19 行至第 6 欄第 6 行說明第 2A 圖之寫入能量與非揮發程度之關係，以及第 2B、2C、2D 圖分別改變脈衝持續時間、電壓振幅與電流振幅。root 見：第 2A 圖為水平線段，左端上方印「HIGH ENDURANCE / LOW DATA RETENTION / LOW SIGNAL RANGE」、下方印「LOW ENERGY / PROG/ERASE / DRAM-Like」，右端上方印「LOW (NO) ENDURANCE / HIGH DATA RETENTION / HIGH SIGNAL RANGE」、下方印「HIGH ENERGY / PROG/ERASE / MTP/OTP-Like」；第 2B 圖電壓－時間圖中 t0 之窄脈衝與 t1 之寬脈衝皆達虛線位準 V0（LOW ENERGY、HIGH ENERGY）；第 2C 圖 t2 之脈衝達 V0、t3 之脈衝達較高之 V1；第 2D 圖電流－時間圖中 t4 之脈衝達 I0、t5 之脈衝達較高之 I1。與上述說明一致。",
+                      "en": "FIGS. 2A-2D (PDF page 2, sheet 1 of 32, shared with FIG. 1; captions printed \"FIG. 2A\" to \"FIG. 2D\") are listed in the brief description as a series of diagrams showing how different write energies may be used to establish different memory response types (the entry is printed \"FIG. 2A to 2D\"). PDF page 36, column 5, line 19 to column 6, line 6 describe the relation of write energy and non-volatility in FIG. 2A, and FIGS. 2B, 2C and 2D as varying the pulse duration, the voltage amplitude and the current amplitude. Root found: in FIG. 2A a horizontal line with \"HIGH ENDURANCE / LOW DATA RETENTION / LOW SIGNAL RANGE\" above and \"LOW ENERGY / PROG/ERASE / DRAM-Like\" below its left end, and \"LOW (NO) ENDURANCE / HIGH DATA RETENTION / HIGH SIGNAL RANGE\" above and \"HIGH ENERGY / PROG/ERASE / MTP/OTP-Like\" below its right end; in the voltage-time graph of FIG. 2B a narrow pulse at t0 and a wide one at t1, both reaching the dashed level V0 (LOW ENERGY, HIGH ENERGY); in FIG. 2C a pulse at t2 reaching V0 and one at t3 reaching the higher V1; in the current-time graph of FIG. 2D a pulse at t4 reaching I0 and one at t5 reaching the higher I1. These are consistent with the description."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 3,
+                    "discussionPage": 36,
+                    "discussionColumn": 6,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 3 頁，第 2/32 張，與第 4 圖同頁，圖說印為「FIG. 3」）於圖式簡單說明列為依另一實施例之記憶體裝置方塊示意圖。PDF 第 36 頁第 6 欄第 7–67 行說明 PMC 陣列 300 之區段 304-0 至 304-3、PMC 區 306-00 至 306-31、列存取電路 308-0 至 308-3、讀寫區段 310-00 至 310-31 與組態資訊 CFG0-CFG3。root 見陣列 300（鋸齒引線）分為兩塊，其間有垂直省略號，各塊上下兩區段（SECTION 0 與 1、SECTION 2 與 3）；窄欄「ROW」（308-0 至 308-3）將各區段分為左半（306-00、306-10、306-20、306-30）與右半（306-01 至 306-31），各半下方有 READ/WRITE 條（310-00 與 310-01 至 310-30 與 310-31）；左側標 CFGk 與「(MPT/OTP-Like, NVM-Like, DRAM-Like)」之箭號進入各區段左側讀寫條，另一箭號越過 ROW 欄至右側讀寫條；右側括號標區段 304-0 至 304-3。與上述說明一致；圖中印「MPT/OTP-Like」（原文如此）。",
+                      "en": "FIG. 3 (PDF page 3, sheet 2 of 32, shared with FIG. 4; caption printed \"FIG. 3\") is listed in the brief description as a block schematic diagram of a memory device according to a further embodiment. PDF page 36, column 6, lines 7-67 describe sections 304-0 to 304-3, PMC areas 306-00 to 306-31, row access circuits 308-0 to 308-3, read/write sections 310-00 to 310-31 and configuration information CFG0-CFG3 of PMC array 300. Root found array 300 (zigzag leader) drawn as two blocks with a vertical ellipsis between them, each two sections high (SECTION 0 and 1, SECTION 2 and 3); a narrow column \"ROW\" (308-0 to 308-3) splits each section into a left half (306-00, 306-10, 306-20, 306-30) and a right half (306-01 to 306-31), each half with a READ/WRITE strip below it (310-00 and 310-01 to 310-30 and 310-31); an arrow from the left marked CFGk and \"(MPT/OTP-Like, NVM-Like, DRAM-Like)\" enters the left read/write strip of each section and a further arrow crosses the ROW column to the right strip; braces at the right mark the sections 304-0 to 304-3. These are consistent with the description; the drawing prints \"MPT/OTP-Like\" (printed so)."
+                    }
+                  }
+                ]
+              }
             }
           ]
         }
