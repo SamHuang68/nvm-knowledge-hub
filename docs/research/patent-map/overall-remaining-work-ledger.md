@@ -1,3 +1,25 @@
+Claim59 實際進度 — 2026-11-16T19:11:48.355Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim59 在既有公報 US6639842B1（SST）、US6735115B2 與 US6750504B2（eMemory，皆為 index-batch07）各加上一筆有界的 Claim 1 review，Claim review 數由 258 增為 261；沒有新增公報或 metadata 紀錄。其餘 122 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim58 提交（ab94ef0）後的 R 為基準產生；批次腳本由 Claim57 實際執行的腳本（AGY 文字審查範本、AGY 三方 Claim 1 分支）以計數的逐字替換衍生，root approval 的權限文字逐字保留 Claim54–57 歷史並接上 Claim58 原句與 Claim59 句。Claim 1 走 AGY 三方分支：三案 root 讀原頁的 Claim 1 與 AGY 讀值、OpenAI 第 4 輪讀值皆逐字一致。三案的 root 紀錄與衍生紀錄都在 claim59 資料夾；各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 258 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim59-20261116T191143Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：三案的 Claim 1 由 root 讀原頁（150 dpi 渲染圖，與 API 所用灰階圖逐點同灰階）後與兩個觀察者逐字比對。圖 1–3 與圖式簡單說明頁每頁有一次 AGY 讀圖與一次 OpenAI 讀圖（第 4、6 輪），差異 root 都回原頁重看後維持自己的讀法。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+文字審查：AGY gemini-4-hydrogen-high（Gemini，與作者 Claude 跨供應商），每案每輪一次、一次一個執行。r1–r3 草稿的 auditRef 誤指 Claim57 稽核檔（衍生時批號未改），依主控裁決 (a) 三案各出 r4，只改 auditRef 一個欄位（腳本逐案證明），每案一次 AGY 結案審查，三案 Required 0 定稿（US6750504B2 的 Optional 1 項與 r3 相同，不採納）。OpenAI 與 Claude API 停用，未使用 API 文字審查。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。
+
+已知限制：隔離審查由 Codex 執行（與作者跨供應商）一輪，封包壓在 150 KB 以內，reviewComplete 為 false（六個因大小未送的檔以 SHA-256 綁定）；唯一 Required（US6735115B2 一條案件限制只取到句尾片段）已改為定稿草稿的整句，修正 diff 由主控審核可，未送第二輪。US6639842B1 FIG. 2 註記「The label 28 is printed at both the junction and the n-type transistor; kept as printed.」因無引號、請求項範圍或行號錨點，未列入案件限制，仍在定稿草稿的 FIG. 2 註記中。選取階段的 baseline addendum 所記 265 是原八案的預估，三案實際為 261。image-identity 檢查依主控裁決改為只斷言有效案件，擱置案的影像另列為 held, not asserted。
+
+擱置：US6768678B1（請求項封包估計超過上限）；US6654284B2、US6740556B1（兩個觀察者與 root 僅上／下標寫法不同，比對規則未涵蓋）；US6770950B2、US6788595B2（API 圖式簡單說明頁影像為同一 PDF 的另一渲染尺寸，image-identity 檢查不接受）；皆記入缺口表，已做紀錄保留。Claim57 起的缺口表其餘項目不變。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim59-apply-receipt.json（SHA256 70f4b51ace8b563cd22e3b031bd07bbb83f843858d19c6f21a06e21822e33d2c）；claim59-post-apply-check.json（SHA256 b48a2e56f3bfdf5a32619ca0a17e6d58dac1aa460936b90d6c1f080e40b6cb70）；claim-review-batch59/local-test-receipt.json（SHA256 d283dbaf4e9c6bc407643dad8eeccd23e84fb891df6ccea07c26d602f69639d4）；claim-review-batch59/manifest.json（SHA256 b8d9cce7c521f41c26a14851fa93a8ebbef2a68bfc45d54718b41d5146fde205）；claim59-integration/candidate/apply-manifest.json（SHA256 08941b45e2de966fc9f1a8eb8e6ef34b8900960199ae9739f647509306aca900）；claim59-root-verification.json。
+
+---
+
 Claim58 實際進度 — 2026-11-16T14:14:06.529Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim58 在既有公報 US6580645B1、US6628548B1（eMemory，index-batch04）與 US6639818B1（SST，index-batch07）各加上一筆有界的 Claim 1 review，Claim review 數由 255 增為 258；沒有新增公報或 metadata 紀錄。其餘 125 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。

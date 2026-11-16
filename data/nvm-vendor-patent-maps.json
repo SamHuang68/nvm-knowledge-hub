@@ -8777,7 +8777,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 904720
               },
-              "filingDate": "2001-09-18"
+              "filingDate": "2001-09-18",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6735115B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/13/92/49/d9eddf4ad34e03/US6735115.pdf",
+                  "pdfSHA256": "9855e594c260c1162721cc46a921c40154c681189596ec45130f12cad00eb2de",
+                  "date": "2004-05-11",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch59-audit.json#US6735115B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6735115B2 請求項 1 界定一種具分割位元線之非揮發性半導體記憶裝置，包含：由下而上具 N 型區、深 P 井與 N 井之基板；位於 N 井內之複數記憶胞，其中指定數量之記憶胞構成一扇區；至少一位元線選擇裝置，位於 N 井內並位於各記憶胞扇區之間以控制任一扇區之操作；至少一隔離結構，位於記憶胞扇區與位元線選擇裝置之間；電性連接位元線選擇裝置一端之主位元線；以及至少一子位元線，分別將各扇區之所有記憶胞電性連接至位元線選擇裝置之另一端。",
+                    "limitations": [
+                      "前言：一種具分割位元線之非揮發性半導體記憶裝置。",
+                      "一基板，由下而上包含 N 型區、深 P 井與 N 井。",
+                      "複數記憶胞，位於 N 井內，其中指定數量之記憶胞構成一扇區。",
+                      "至少一位元線選擇裝置，位於 N 井內並位於各記憶胞扇區之間，以控制任一扇區之操作。",
+                      "至少一隔離結構，位於記憶胞扇區與位元線選擇裝置之間。",
+                      "一主位元線，電性連接至位元線選擇裝置之一端。",
+                      "至少一子位元線，分別將各扇區之所有記憶胞電性連接至位元線選擇裝置之另一端。"
+                    ],
+                    "dependentClaimBoundary": "全部 34 項請求項印於 PDF 第 13–14 頁（印刷欄 7–10）；請求項 1 始於第 7 欄「What is claimed is:」之下一行（第 10 行號標記之後），止於第 30 行號標記之前「selection device, respectively.」。root 從原頁影像讀取編號與依附關係：請求項 1 與 18 為獨立請求項；請求項 2、10–14 依附請求項 1，3、6–9 依附 2，4、5 依附 3，15–17 依附 14；請求項 19、27–31 依附請求項 18，20、23–26 依附 19，21、22 依附 20，32–34 依附 31。請求項 18 為同一裝置但於深 P 井之上具組合井（並列之 P 井與 N 井）：記憶胞位於 N 井內、位元線選擇裝置位於 P 井內並位於扇區之間、隔離結構位於 P 井與 N 井之間，主位元線與子位元線同請求項 1。附屬項界定：源極為被 P 型離子區包圍之 N 型離子區及其與 P 型離子區之短路連接與金屬層形式（請求項 2–5、19–22）；汲極之各種形式（請求項 6–9、23–26）；子位元線與主位元線之材料（請求項 10、11、27、28）；扇區之記憶胞數（請求項 12、13、29、30）；抹除、程式化與讀取之電壓關係及其範圍（請求項 14–17、31–34）。原文請求項 14 與 31 印為「a bit line voltage relatively lower the drain voltage」（無 than），請求項 9 與 26 印為「wherein the drain region comprises」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 11 頁第 4 欄）將第 1A 圖列為習知快閃記憶體之位元線配置；第 1B 圖為習知快閃記憶體之電路佈局；第 2A 與 2B 圖為依本發明一較佳實施例之具分割位元線之非揮發性半導體記憶裝置；第 3A 與 3B 圖為依本發明另一較佳實施例之同類裝置（原文印為「according another」，無 to，依印刷原樣保留）。PDF 第 10 頁第 1 欄第 21–48 行：第 1A 圖為習知快閃記憶體之位元線配置、第 1B 圖為其電路示意：N 型基板 10、深 P 井 12 與 N 井 14；記憶胞 16 具汲極 18、閘極 20（控制閘極 24 位於浮動閘極 26 之上）及被 P 型離子區 28 包圍之源極 22；位元線 30 穿過源極 22 與區 28；程式化一記憶胞會干擾同一 N 井之其他記憶胞；源極與 P 型區之連接形成寄生電容 32（第 1B 圖），於讀取時加重位元線負載。PDF 第 11 頁第 4 欄第 35 行至 PDF 第 12 頁第 5 欄第 17 行：第 2A、2B 圖之第一實施例：基板 50（N 型區 62、深 P 井 64、N 井 66）；記憶胞 52 與 54 構成扇區 70、記憶胞 74 與 76 構成扇區 72，皆位於 N 井內；扇區間之位元線選擇裝置 56（例如 P 通道 MOS 電晶體）、隔離結構 68、接於其端 78 之主位元線 58 及自扇區（記憶胞 52 之源極 84）接至其端 80 之子位元線 60；讀取記憶胞 52 時導通裝置 56、關閉裝置 82，使子位元線 60 與主位元線 58 同電壓，子位元線 86 則懸空。PDF 第 12 頁第 5 欄第 18–58 行：第 3A、3B 圖之第二實施例：基板 100 具 N 型區 114、深 P 井 116 與組合井區 118（並列之 P 井 120 與 N 井 122）；記憶胞 102 與 104 位於 N 井 122 內構成扇區 124；位元線選擇裝置 106（例如 N 通道 MOS 電晶體）位於 P 井 120 內；隔離結構 108 位於 P 井 120 與 N 井 122 之間；主位元線 110 接於端 126、子位元線 112 接於端 128；P 井 120 亦隔離 N 井 122 與 130，使各扇區位於各自之 N 井。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–34 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6735115B2 claims a non-volatile semiconductor memory device having divided bit lines comprising: a substrate comprising an N-type region, a deep P-well and an N-well, from bottom to top; a plurality of memory cells located inside the N-well, wherein a designated number of the memory cells form a sector; at least a bit line selection device located inside the N-well and between each sector of the memory cells to control operation of any sector; at least an isolation structure located between the sector of the memory cells and the bit line selection device; a main bit line electrically connected to one end of the bit line selection device; and at least a sub bit line electrically connecting all memory cells in each sector to another end of the bit line selection device, respectively.",
+                    "limitations": [
+                      "Preamble: a non-volatile semiconductor memory device having divided bit lines.",
+                      "A substrate comprising an N-type region, a deep P-well and an N-well, from bottom to top.",
+                      "A plurality of memory cells located inside the N-well, wherein a designated number of the memory cells form a sector.",
+                      "At least a bit line selection device located inside the N-well and between each sector of the memory cells to control operation of any sector.",
+                      "At least an isolation structure located between the sector of the memory cells and the bit line selection device.",
+                      "A main bit line electrically connected to one end of the bit line selection device.",
+                      "At least a sub bit line electrically connecting all memory cells in each sector to another end of the bit line selection device, respectively."
+                    ],
+                    "dependentClaimBoundary": "All 34 claims are printed on PDF pages 13-14 (printed columns 7-10); Claim 1 starts in column 7 on the line after \"What is claimed is:\" (just after gutter mark 10) and ends just before gutter mark 30 with \"selection device, respectively.\". Root read their numbering and dependency from the original page images: Claims 1 and 18 are independent; Claims 2 and 10-14 depend on Claim 1, Claims 3 and 6-9 on Claim 2, Claims 4 and 5 on Claim 3 and Claims 15-17 on Claim 14; Claims 19 and 27-31 depend on Claim 18, Claims 20 and 23-26 on Claim 19, Claims 21 and 22 on Claim 20 and Claims 32-34 on Claim 31. Claim 18 recites the same device with a combined well (a P-well and an N-well in parallel) above the deep P-well: the memory cells inside the N-well, the bit line selection device inside the P-well between sectors, the isolation structure between the P-well and the N-well, and the main and sub bit lines as in Claim 1. The dependent claims recite the source as an N-type ion region surrounded by a P-type ion region, its short circuit connection with the P-type region and the metal-layer forms of it (Claims 2-5 and 19-22); forms of the drain (Claims 6-9 and 23-26); the material of the sub and main bit lines (Claims 10, 11, 27 and 28); the number of cells in a sector (Claims 12, 13, 29 and 30); and the erasing, programming and reading voltage relations and their ranges (Claims 14-17 and 31-34). Claims 14 and 31 are printed \"a bit line voltage relatively lower the drain voltage\" (no \"than\"), and Claims 9 and 26 \"wherein the drain region comprises\"; kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 11, printed column 4) lists FIG. 1A as showing a configuration of bit lines of a conventional flash memory; FIG. 1B as showing a circuit layout of a conventional flash memory; FIGS. 2A and 2B as showing a non-volatile semiconductor memory device having divided bit lines according to one preferred embodiment of the present invention; and FIGS. 3A and 3B as showing such a device according to another preferred embodiment (printed \"according another\", no \"to\"; kept as printed). PDF page 10, column 1, lines 21-48: FIG. 1A shows the bit line configuration of a conventional flash memory and FIG. 1B its circuit schematic: an N-type substrate 10, a deep P-well 12 and an N-well 14; a memory cell 16 has a drain 18, a gate 20 (control gate 24 over floating gate 26) and a source 22 surrounded by a P-type ion region 28; the bit line 30 penetrates the source 22 and the region 28; programming one cell disturbs the others on the same N-well; the connection of the source with the P-type region forms a parasitic capacitance 32 (FIG. 1B) that burdens the bit line in reading. PDF page 11, column 4, line 35 to PDF page 12, column 5, line 17: in the first embodiment of FIGS. 2A and 2B, a substrate 50 (N-type region 62, deep P-well 64, N-well 66); memory cells 52 and 54 form a sector 70 and cells 74 and 76 a sector 72 inside the N-well; a bit line selection device 56 (for example a P channel MOS transistor) between sectors, an isolation structure 68, a main bit line 58 on its end 78 and a sub bit line 60 from the sector (source 84 of cell 52) to its end 80; reading cell 52 turns on device 56 and turns off device 82, so that the sub bit line 60 and the main bit line 58 have the same voltage while the sub bit line 86 is suspended. PDF page 12, column 5, lines 18-58: in the second embodiment of FIGS. 3A and 3B, a substrate 100 has an N-type region 114, a deep P-well 116 and a combined well region 118 (a P-well 120 and an N-well 122 in parallel); memory cells 102 and 104 inside the N-well 122 form a sector 124; the bit line selection device 106 (for example an N channel MOS transistor) is in the P-well 120; the isolation structure 108 is between the P-well 120 and the N-well 122; the main bit line 110 is on end 126 and the sub bit line 112 on end 128; the P-well 120 also isolates the N-wells 122 and 130, so that each sector has its own N-well. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-34, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 10,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1A、1B 圖（PDF 第 2 頁，第 1/8 張，圖說分別印「FIG. 1A(PRIOR ART)」與「FIG. 1B(PRIOR ART)」）於圖式簡單說明（PDF 第 11 頁第 4 欄）各有一則說明（見說明書邊界欄）。PDF 第 10 頁第 1 欄第 21–48 行說明之。root 讀到：第 1A 圖為三層 10（加底線，最下）、12、14 之剖面，表面一列記憶胞各繪為兩小方框之堆疊閘極；斜線位元線 30 橫越頂部，斜線垂直接觸下伸入記憶胞；一記憶胞以虛線框 16 標示，其接觸處標 22，閘極 20（括號含 24、26），旁標區 28 與 18。第 1B 圖：上方橫線 30、下方線 DL（末端圓點）；直線間成對之電晶體符號（雙閘極線）；各共用節點下為電容符號，經虛線至接地符號（其一標 32）；一對記憶胞以虛線框 16 標示。與所引段落一致。",
+                      "en": "FIGS. 1A and 1B (PDF page 2, sheet 1 of 8; captions printed \"FIG. 1A(PRIOR ART)\" and \"FIG. 1B(PRIOR ART)\") each have an entry in the brief description (PDF page 11, column 4; see the specification boundary field). PDF page 10, column 1, lines 21-48 describe them. Root found: FIG. 1A, a cross-section of three layers 10 (underlined, bottom), 12 and 14 with a row of memory cells along the surface, each a stacked gate drawn as two small boxes; a hatched bit line 30 across the top with hatched vertical contacts down into the cells; one cell boxed by a dashed outline 16, with 22 at the contact, the gate 20 (brace over 24 and 26) and 28 and 18 marking regions beside it. FIG. 1B: a horizontal line 30 at the top and a line DL at the bottom (dot at its end); pairs of transistor symbols (double gate lines) between vertical lines; under each shared node a capacitor symbol and a dotted line to a ground symbol (one marked 32); one cell pair boxed by a dashed outline 16. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 11,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A、2B 圖（PDF 第 3 頁，第 2/8 張，圖說分別印「FIG. 2A」與「FIG. 2B」）於圖式簡單說明合列一則說明。PDF 第 11 頁第 4 欄第 35 行至 PDF 第 12 頁第 5 欄第 17 行說明之。root 讀到：第 2A 圖為基板 50（括號含由上而下之層 66、64、62）剖面；表面記憶胞分兩扇區，左側 72（虛線記憶胞 76、74）、右側 70（虛線記憶胞 52、54）；斜線主位元線 58 橫越頂部，中央一接觸；其下為斜線子位元線 86（左）與 60（右）接至記憶胞；中央兩橢圓隔離區（右者標 68）夾兩圓圈電晶體 82 與 56，旁標區 78、80、84。第 2B 圖：上方主位元線 58 下接圓圈電晶體 56，其另一側接子位元線 60；沿線 60 一列電晶體符號（前二者 52、54 以虛線框標示），末一個前有點線間隔；其另一端接下方線 DL（末端圓點）。與所引段落一致。",
+                      "en": "FIGS. 2A and 2B (PDF page 3, sheet 2 of 8; captions printed \"FIG. 2A\" and \"FIG. 2B\") share one entry in the brief description. PDF page 11, column 4, line 35 to PDF page 12, column 5, line 17 describe them. Root found: FIG. 2A, a cross-section of substrate 50 (brace over layers 66, 64 and 62 from top to bottom) with memory cells along the surface in two sectors, 72 at the left (dashed cells 76 and 74) and 70 at the right (dashed cells 52 and 54); a hatched main bit line 58 across the top with one central contact; below it hatched sub bit lines 86 (left) and 60 (right) with contacts to the cells; in the middle two oval isolation regions (68 on the right one) flank two circled transistors 82 and 56, with regions 78, 80 and 84 marked near them. FIG. 2B: the main bit line 58 at the top drops to a circled transistor 56 whose other side joins the sub bit line 60; along line 60 a row of transistor symbols (the first two, 52 and 54, boxed by dashed outlines) with a dotted gap before the last; their other ends join a line DL at the bottom (dot at its end). This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 12,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3A、3B 圖（PDF 第 4 頁，第 3/8 張，圖說分別印「FIG. 3A」與「FIG. 3B」）於圖式簡單說明合列一則說明。PDF 第 12 頁第 5 欄第 18–58 行說明之。root 讀到：第 3A 圖為基板 100（括號含 116、118、114）剖面；組合井 118（括號含 130、120、122）之中段 120 以直線與左段 130、右段 122 分隔；記憶胞位於 130 與 122 之上；段 120 上兩圓圈電晶體（下標 106，接觸處標 126、128，左者下標 132）位於兩橢圓隔離區之間（右者標 108）；斜線主位元線 110 橫越頂部，中央一接觸；斜線子位元線 112 位於右側記憶胞上方；右側記憶胞 104 與 102 以虛線框標示，括號 124 含 104 與 102。第 3B 圖繪法同第 2B 圖：上方主位元線 110 下接圓圈電晶體 106，再接子位元線 112；沿線 112 一列電晶體符號（前二者 102、104 以虛線框標示，末一個前有點線間隔），另一端接下方線 DL。與所引段落一致。",
+                      "en": "FIGS. 3A and 3B (PDF page 4, sheet 3 of 8; captions printed \"FIG. 3A\" and \"FIG. 3B\") share one entry in the brief description. PDF page 12, column 5, lines 18-58 describe them. Root found: FIG. 3A, a cross-section of substrate 100 (brace over 116, 118 and 114) in which the middle part 120 of the combined well 118 (brace over 130, 120 and 122) is separated from the left part 130 and the right part 122 by vertical lines; memory cells on parts 130 and 122; on part 120 two circled transistors (106 marked below, 126 and 128 at the contacts, 132 below the left one) between two oval isolation regions (108 on the right one); a hatched main bit line 110 across the top with a central contact; a hatched sub bit line 112 over the right-hand cells; at the right, cells 104 and 102 in a dashed outline with a brace 124 over 104 and 102. FIG. 3B is drawn as FIG. 2B: the main bit line 110 at the top drops to a circled transistor 106 joined to the sub bit line 112; a row of transistor symbols along line 112 (the first two, 102 and 104, boxed by dashed outlines; a dotted gap before the last); their other ends join a line DL at the bottom. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6740556B1",
@@ -8929,7 +9022,104 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 873224
               },
-              "filingDate": "2002-04-24"
+              "filingDate": "2002-04-24",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6750504B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 13,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/12/08/e4/da58431e2693a0/US6750504.pdf",
+                  "pdfSHA256": "e01c7f1f2557cfbd608a0df9e976d6fa4cbadc94b2079ead5eaa699a61c66215",
+                  "date": "2004-06-15",
+                  "dateKind": "published",
+                  "page": 12,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch59-audit.json#US6750504B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6750504B2 請求項 1 界定一種低電壓單層多晶矽快閃記憶體陣列，包含：第一導電型之深離子井；形成於深離子井上之第一導電型第一離子井；形成於深離子井上並與第一離子井接觸之第二導電型第二離子井；包含複數記憶胞之記憶胞扇區，每一記憶胞包含位於第二離子井上、包含第一絕緣層、捕捉層與第二絕緣層之電荷儲存層，位於電荷儲存層上之閘極，位於第二離子井中並與電荷儲存層接觸之第二導電型源極，形成於源極下方並包圍源極及第一絕緣層底部至少一部分之第一導電型離子摻雜區，以及位於第二離子井中並與離子摻雜區及電荷儲存層接觸之第二導電型汲極；具第一端、第二端與閘極端以控制對應記憶胞扇區之選擇位元線裝置，其第一端與第二端形成於第一離子井內、閘極端形成於第一離子井上；形成於選擇位元線裝置與對應記憶胞扇區間之隔離區；電性連接選擇位元線裝置第一端之主位元線；以及電性連接選擇位元線裝置第二端與對應扇區記憶胞之子位元線。",
+                    "limitations": [
+                      "前言：一種低電壓單層多晶矽快閃記憶體陣列。",
+                      "第一導電型之深離子井。",
+                      "形成於深離子井上之第一導電型第一離子井。",
+                      "形成於深離子井上並與第一離子井接觸之第二導電型第二離子井。",
+                      "包含複數記憶胞之記憶胞扇區，每一記憶胞包含：位於第二離子井上、包含第一絕緣層、捕捉層與第二絕緣層之電荷儲存層；位於電荷儲存層上之閘極；位於第二離子井中並與電荷儲存層接觸之第二導電型源極；形成於源極下方並包圍源極及第一絕緣層底部至少一部分之第一導電型離子摻雜區；以及位於第二離子井中並與離子摻雜區及電荷儲存層接觸之第二導電型汲極。",
+                      "具第一端、第二端與閘極端以控制對應記憶胞扇區之選擇位元線裝置，其第一端與第二端形成於第一離子井內，閘極端形成於第一離子井上。",
+                      "形成於選擇位元線裝置與對應記憶胞扇區間之隔離區。",
+                      "電性連接至選擇位元線裝置第一端之主位元線。",
+                      "電性連接至選擇位元線裝置第二端與對應扇區記憶胞之子位元線。"
+                    ],
+                    "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 12–13 頁（印刷欄 7–10）；請求項 1 始於第 7 欄「What is claimed is:」之下一行（第 10 行號標記之後），止於第 50 行號標記上方「corresponding sector of memory cells.」。root 從原頁影像讀取編號與依附關係：請求項 1、6、11 與 16 為獨立請求項；請求項 2–5 依附請求項 1，7–10 依附 6，12–15 依附 11，17–20 依附 16。請求項 6 為一種低電壓單層多晶矽快閃記憶體陣列：第一導電型深離子井、其上第一導電型第一離子井、其上與第一離子井一側接觸之第二導電型第二離子井，及位於第二離子井上之第一導電型淺離子井；每一記憶胞之電荷儲存層位於淺離子井上，具閘極及位於淺離子井中、各與電荷儲存層一側接觸之第二導電型源極與汲極，以及形成於汲極下方並包圍汲極、穿過淺離子井進入第二離子井以連接汲極與第二離子井之第二導電型離子摻雜區；選擇位元線裝置、隔離區、主位元線與子位元線同請求項 1；請求項 11 為具 ONO 層與閘極之記憶胞扇區位於第二導電型基板中第一導電型第一離子井上、與之接觸之第二導電型第二離子井、位於第二離子井內扇區一端之選擇位元線裝置（第一端經子位元線接各記憶胞源極、第二端接主位元線），且各源極由第一導電型第一離子摻雜區與包圍之並與之短路之第二導電型第二離子摻雜區構成之快閃記憶體；請求項 16 為第一導電型基板中第一導電型第一離子井、與之接觸之第二導電型第二離子井、其上第一導電型第三離子井、位於第三離子井上之記憶胞（ONO 層、閘極、源極與汲極，形成於汲極下方並包圍汲極之離子摻雜區連接汲極與第二離子井）及位於第一離子井內扇區一端之選擇位元線裝置（第一端經子位元線接各記憶胞源極、第二端接主位元線）之快閃記憶體。附屬項界定：穿過源極之金屬接觸（請求項 2、7）、與源極及離子摻雜區電性連接之金屬接觸（請求項 3）或與源極及淺離子井電性連接之金屬接觸（請求項 8）；絕緣層為氧化矽、捕捉層為氮化物（請求項 4、5、9、10）；選擇位元線裝置之閘極端（請求項 12、19）；導電型（請求項 13、17）；隔離區（請求項 14、20）；以金屬接觸短路（請求項 15、18）。原文請求項 9 開頭印為「The by voltage single-poly flash memory array of claim 6」（應為 low voltage），請求項 18 稱「the third well」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 10 頁第 3–4 欄）將第 1 圖列為說明習知快閃記憶胞熱電子注入模式之示意圖；第 2 圖為說明習知快閃記憶胞 FN 穿隧模式之剖面圖；第 3A 圖為說明習知快閃記憶胞位元線連接模式之剖面圖；第 3B 圖為第 3A 圖之對應電路圖。PDF 第 9 頁第 1 欄第 23–48 行：第 1 圖之習知快閃記憶胞 10 之熱電子注入模式：控制閘極 12 與汲極 14 加正電壓使記憶胞導通；源極 16 之載子於汲極 14 附近受通道電場加速，與晶格碰撞產生電子電洞對；部分載子穿過氧化矽層 18 注入浮動閘極 20；通道電流耗電。PDF 第 9 頁第 1 欄第 49 行至第 2 欄第 3 行：第 2 圖為習知快閃記憶胞 30 之 FN 穿隧模式剖面：深 P 井 26 作為基板、N 井 28、控制閘極 34、浮動閘極 36 與氧化矽層 38 之閘極結構、N 井中之源極 41 與汲極 32、位於源極 41 及閘極氧化層 38 底部至少一部分之下方並包圍之 P 型離子摻雜區 42；金屬接觸 VS 穿過源極 41 連接區 42，金屬接觸 VD 接汲極 32；程式化時通道中之電子 40 注入浮動閘極 36。PDF 第 9 頁第 2 欄第 4–43 行：第 3A、3B 圖：由記憶胞 30 構成之快閃記憶體陣列（第 3A 圖為位元線連接之剖面、第 3B 圖為其電路），皆建於 N 井 11 中；位元線 13 連接各記憶胞，程式化一記憶胞會干擾同一位元線之其他記憶胞（選定扇區 M-1 次干擾、其他扇區 M*P/E 週期次數*(N-1) 次）；抹除亦生干擾；位元線 13 將源極與 P 型離子摻雜區 15 連接而形成寄生電容 17（第 3B 圖），於讀取時加重位元線負載。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6750504B2 claims a low voltage single-poly flash memory array comprising: a deep ion well of a first conductivity type; a first ion well of the first conductivity type formed on the deep ion well; a second ion well of a second conductivity type formed on the deep ion well and in contact with the first ion well; a sector of memory cells comprising a plurality of memory cells, each comprising a charge storage layer comprising a first insulating layer, a trapping layer and a second insulating layer, located on the second ion well, a gate on the charge storage layer, a source of the second conductivity type in the second ion well in contact with the charge storage layer, an ion doped region of the first conductivity type formed under and surrounding the source and at least a portion of a bottom of the first insulating layer, and a drain of the second conductivity type in the second ion well in contact with the ion doped region and the charge storage layer; a selection bit line device having a first end, a second end and a gate end for controlling the corresponding sector of memory cells, the first and second ends formed within the first ion well and the gate end formed on the first ion well; an isolating region formed between the selection bit line device and the corresponding sector of memory cells; a main bit line electrically connected to the first end of the selection bit line device; and a sub-bit line electrically connected to the second end of the selection bit line device and memory cells of the corresponding sector of memory cells.",
+                    "limitations": [
+                      "Preamble: a low voltage single-poly flash memory array.",
+                      "A deep ion well of a first conductivity type.",
+                      "A first ion well of the first conductivity type formed on the deep ion well.",
+                      "A second ion well of a second conductivity type formed on the deep ion well and being in contact with the first ion well.",
+                      "A sector of memory cells comprising a plurality of memory cells, each memory cell comprising: a charge storage layer comprising a first insulating layer, a trapping layer and a second insulating layer, located on the second ion well; a gate located on the charge storage layer; a source of the second conductivity type located in the second ion well and being in contact with the charge storage layer; an ion doped region of the first conductivity type formed under and surrounding the source and at least a portion of a bottom of the first insulating layer; and a drain of the second conductivity type located in the second ion well and being in contact with the ion doped region and the charge storage layer.",
+                      "A selection bit line device having a first end, a second end and a gate end for controlling the corresponding sector of memory cells, wherein the first end and the second end of the selection bit line device are formed within the first ion well, and the gate end is formed on the first ion well.",
+                      "An isolating region formed between the selection bit line device and the corresponding sector of memory cells.",
+                      "A main bit line electrically connected to the first end of the selection bit line device.",
+                      "A sub-bit line electrically connected to the second end of the selection bit line device and memory cells of the corresponding sector of memory cells."
+                    ],
+                    "dependentClaimBoundary": "All 20 claims are printed on PDF pages 12-13 (printed columns 7-10); Claim 1 starts in column 7 on the line after \"What is claimed is:\" (just after gutter mark 10) and ends just above gutter mark 50 with \"corresponding sector of memory cells.\". Root read their numbering and dependency from the original page images: Claims 1, 6, 11 and 16 are independent; Claims 2-5 depend on Claim 1, Claims 7-10 on Claim 6, Claims 12-15 on Claim 11 and Claims 17-20 on Claim 16. Claim 6 recites a low voltage single-poly flash memory array with a deep ion well of a first conductivity type, a first ion well of that type on it, a second ion well of the second conductivity type on it in contact with one side of the first ion well and a shallow ion well of the first conductivity type on the second ion well; each cell has its charge storage layer on the shallow ion well, a gate, and a source and a drain of the second conductivity type in the shallow ion well, each in contact with one side of the charge storage layer, and an ion doped region of the second conductivity type under and surrounding the drain and penetrating the shallow ion well into the second ion well to connect the drain with the second ion well; the selection bit line device, isolating region, main bit line and sub-bit line are as in Claim 1; Claim 11 recites a flash memory with a sector of cells (ONO layer and gate) on a first ion well of a first conductivity type in a substrate of a second conductivity type, a second ion well of the second type in contact with it, and a selection bit line device in the second ion well at one end of the sector (its first end on the cell sources through a sub-bit line, its second end on a main bit line), each source being a first ion doped region of the first type surrounded by and short-circuited with a second ion doped region of the second type; Claim 16 recites a flash memory with a first ion well of a first conductivity type in a substrate of the first type, a second ion well of the second type in contact with it, a third ion well of the first type on the second, cells on the third well (ONO layer, gate, source and drain, an ion doped region under and surrounding the drain connecting it with the second ion well) and a selection bit line device in the first ion well at one end of the sector, its first end on the cell sources through a sub-bit line and its second end on a main bit line. The dependent claims recite a metal contact penetrating the source (Claims 2 and 7), electrically connected with the source and the ion doped region (Claim 3) or with the source and the shallow ion well (Claim 8); silicon oxide insulating layers and a nitride trapping layer (Claims 4, 5, 9 and 10); the gate end of the selection bit line device (Claims 12 and 19); the conductivity types (Claims 13 and 17); an isolating region (Claims 14 and 20); and the short circuit by a metal contact (Claims 15 and 18). Claim 9 is printed beginning \"The by voltage single-poly flash memory array of claim 6\" (for low voltage), and Claim 18 names \"the third well\"; kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 10, printed columns 3-4) lists FIG. 1 as a schematic diagram illustrating a hot electron injection mode of a conventional flash memory cell; FIG. 2 as a cross-sectional diagram illustrating a FN tunneling mode of a conventional flash memory cell; FIG. 3A as a cross-sectional diagram illustrating a bit line connection mode of a conventional flash memory cell; and FIG. 3B as a corresponding circuit diagram shown in FIG. 3A. PDF page 9, column 1, lines 23-48: in the hot electron injection mode of the conventional flash memory cell 10 of FIG. 1, a positive voltage on the control gate 12 and the drain 14 opens the cell; carriers from the source 16 are sped up near the drain 14 by the channel field, collide with the lattice and form electron-hole pairs; some carriers eject through the silicon oxide layer 18 into the floating gate 20; the channel current dissipates power. PDF page 9, column 1, line 49 to column 2, line 3: FIG. 2 is a cross-section of the FN tunneling mode of a conventional flash memory cell 30: a deep P-well 26 as substrate, an N-well 28, a gate structure of control gate 34, floating gate 36 and silicon oxide layer 38, a source 41 and a drain 32 in the N-well, and a P-type ion doped region 42 under and surrounding the source 41 and at least a portion of a bottom of the gate oxide layer 38; a metal contact VS penetrates the source 41 to the region 42 and a metal contact VD is on the drain 32; programming ejects electrons 40 from the channel into the floating gate 36. PDF page 9, column 2, lines 4-43: FIGS. 3A and 3B show a flash memory array of cells 30 (FIG. 3A the cross-section of the bit line connection, FIG. 3B its circuit) built in an N-well 11; a bit line 13 joins the cells, so programming one cell disturbs the others on the same bit line (M-1 interferences in a selected sector and M*P/E cycle times*(N-1) in the others); erasing disturbs too; the connection of a source with a P-type ion doped region 15 by the bit line 13 forms a parasitic capacitance 17 (FIG. 3B) that burdens the bit line in reading. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 9,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/7 張，與第 2 圖同張，圖說印「Fig. 1 Prior art」）於圖式簡單說明（PDF 第 10 頁第 3 欄）列為說明習知快閃記憶胞熱電子注入模式之示意圖。PDF 第 9 頁第 1 欄第 23–48 行說明之。root 讀到習知快閃記憶胞 10（加底線，位於圖下）：本體 22（加底線），左側源極區 16、右側汲極區 14（皆加底線），兩者下方有一條虛線空乏線；通道上方之堆疊閘極（上為 12、一薄層、20、底部薄層 18）；汲極邊緣附近有斜線與空心小圓（載子）及箭頭：一向上入 20、一向右入汲極、一向下。與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 7, which also holds FIG. 2; caption printed \"Fig. 1 Prior art\") is listed in the brief description (PDF page 10, column 3) as a schematic diagram illustrating a hot electron injection mode of a conventional flash memory cell. PDF page 9, column 1, lines 23-48 describe it. Root found the conventional flash memory cell 10 (underlined, below the drawing): a body 22 (underlined) with a source region 16 at the left and a drain region 14 at the right (both underlined) and a dashed depletion line under both; a stacked gate over the channel (12 on top, a thin layer, 20, and a thin bottom layer 18); near the drain edge small hatched and open circles (carriers) with arrows: one up into 20, one to the right into the drain and one down. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 9,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 2 頁，第 1/7 張，與第 1 圖同張，圖說印「Fig. 2 Prior art」）於圖式簡單說明（PDF 第 10 頁第 4 欄）列為說明習知快閃記憶胞 FN 穿隧模式之剖面圖。PDF 第 9 頁第 1 欄第 49 行至第 2 欄第 3 行說明之。root 讀到習知快閃記憶胞 30（加底線，右下）：層 26（下）與 28（皆加底線）；左側區 42 於閘極下呈曲線升起；其中源極 41 被斜線垂直接觸 VS 穿過；右側汲極 32 上有斜線接觸 VD；閘極疊層（上為 34、一薄層、36、薄層 38），頂部斜線接觸 Vcg；閘極下三個斜線載子 40（括號）及上下箭頭。V 後之字母印為下標。與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 2, sheet 1 of 7, which also holds FIG. 1; caption printed \"Fig. 2 Prior art\") is listed in the brief description (PDF page 10, column 4) as a cross-sectional diagram illustrating a FN tunneling mode of a conventional flash memory cell. PDF page 9, column 1, line 49 to column 2, line 3 describe it. Root found the conventional flash memory cell 30 (underlined, lower right): layers 26 (bottom) and 28 (both underlined); a region 42 at the left rising in a curve under the gate; a source 41 in it, pierced by a hatched vertical contact VS; a drain 32 at the right with a hatched contact VD; a gate stack (34 on top, a thin layer, 36, a thin layer 38) with a hatched contact Vcg on top; under the gate three hatched carriers 40 (brace) with arrows up and down. The letters after V are printed as subscripts. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 3,
+                    "discussionPage": 9,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 3A、3B 圖（PDF 第 3、4 頁，第 2/7 與 3/7 張，圖說分別印「Fig. 3A Prior art」與「Fig. 3B Prior art」）於圖式簡單說明各有一則說明（見說明書邊界欄）。PDF 第 9 頁第 2 欄第 4–43 行說明之。root 讀到：第 3A 圖為習知陣列剖面，由下而上「N-substrate」（印為「N-su bstrate」，中有空隙）、「Deep P-well」與「N-well」11；表面一列記憶胞，各繪為兩小方框之堆疊閘極；斜線位元線 13 橫越頂部，斜線接觸下伸於記憶胞對之間；一記憶胞以虛線框 30 標示，其接觸下方區域標 15。第 3B 圖為其電路：上方橫線 13、下方線 DL（圓點）；直線間成對之電晶體符號（雙閘極線），共用節點上接線 13；各共用節點下為電容符號接接地符號（其一標 17）；一記憶胞以虛線框 30 標示。與所引段落一致。",
+                      "en": "FIGS. 3A and 3B (PDF pages 3 and 4, sheets 2 and 3 of 7; captions printed \"Fig. 3A Prior art\" and \"Fig. 3B Prior art\") each have an entry in the brief description (see the specification boundary field). PDF page 9, column 2, lines 4-43 describe them. Root found: FIG. 3A, a cross-section of a conventional array with the layers \"N-substrate\" (printed \"N-su bstrate\" with a gap), \"Deep P-well\" and \"N-well\" 11 from the bottom; a row of cells along the top surface, each a stacked gate of two small boxes; a hatched bit line 13 across the top with hatched contacts down between cell pairs; one cell boxed by a dashed outline 30, with 15 marking the region under its contact. FIG. 3B, its circuit: a horizontal line 13 near the top and a line DL at the bottom (dots); pairs of transistor symbols (double gate lines) between vertical lines, the shared nodes joined up to line 13; under each shared node a capacitor symbol over a ground symbol (one marked 17); one cell boxed by a dashed outline 30. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6770950B2",
@@ -51551,7 +51741,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 898845
               },
-              "filingDate": "2002-05-15"
+              "filingDate": "2002-05-15",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6639842B1",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-16",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 12,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/8e/32/63/95de1648e17ba8/US6639842.pdf",
+                  "pdfSHA256": "60fa14871957b4c0eaec8551f30c4d74661c1f217a711077cdb1097d188f0f69",
+                  "date": "2003-10-28",
+                  "dateKind": "published",
+                  "page": 11,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch59-audit.json#US6639842B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6639842B1 請求項 1 界定一種程式化陣列中非揮發性記憶胞之方法，該陣列包含複數位元線、複數字線、複數源極線，以及可設定以供應所需狀態、用於涉及指定非揮發性記憶胞之操作之複數暫存電路，每一暫存電路經相關之字線與源極線與不同之一組非揮發性記憶胞通訊；該方法包含：作為程式化操作之一部分，將未選定位元線預充電至程式抑制位準；於預充電步驟之第一部分期間抑制該複數暫存電路之操作；以及於預充電步驟之第一部分之後，將該複數暫存電路中之若干設定至所需狀態。",
+                    "limitations": [
+                      "前言：一種程式化陣列中非揮發性記憶胞之方法；該陣列包含複數位元線、複數字線、複數源極線，以及可設定以供應所需狀態、用於涉及指定非揮發性記憶胞之操作之複數暫存電路，每一暫存電路經相關之字線與源極線與不同之一組非揮發性記憶胞通訊。",
+                      "作為程式化操作之一部分，將未選定位元線預充電至程式抑制位準。",
+                      "於預充電步驟之第一部分期間，抑制該複數暫存電路之操作。",
+                      "於預充電步驟之第一部分之後，將該複數暫存電路中之若干設定至所需狀態。"
+                    ],
+                    "dependentClaimBoundary": "全部 12 項請求項印於 PDF 第 11–12 頁（印刷欄 7–10）；請求項 1 始於第 7 欄「What is claimed is:」之下一行（第 50 行號標記之前），止於該欄底「precharging step.」，前言末印為「the method comprising the steps of」，無冒號。root 從原頁影像讀取編號與依附關係：請求項 1、4、6 與 8 為獨立請求項；請求項 2、3 依附請求項 1，5 依附 4，7 依附 6，9–12 依附 8。請求項 4 為同類陣列之程式化方法：以選定之速率將未選定位元線預充電至程式抑制位準以降低其與字線或源極線之耦合，並依暫存電路之狀態程式化選定記憶胞；請求項 6 為於選定扇區中程式化之方法：安排每一暫存電路於未選定位元線預充電期間回應該扇區最少數量之字線、將未選定位元線預充電至程式抑制位準，並程式化選定記憶胞；請求項 8 結合請求項 4 之速率預充電、請求項 1 之抑制、請求項 6 之安排與請求項 1 之設定並程式化。附屬項界定：暫存電路以致能訊號設定，抑制步驟於預充電初期將源極線置於參考電位並扣住致能訊號（請求項 2、9）；扣住步驟施加停用訊號（請求項 3、10）；調整預充電速率使位元線約於程式初始化期間達到抑制位準（請求項 5、11）；每一暫存電路僅回應選定扇區之一條字線（請求項 7、12）。原文請求項 3 依附請求項 1 卻稱「the withholding step」（該步驟由請求項 2 引入），請求項 4 與 8 印為「the unselected bits lines」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 8 頁第 2 欄）將第 1 圖列為說明耦合機制之非揮發性記憶胞陣列簡化示意圖；第 2 圖為可用以實現第 1 圖所示源極線高電壓閂鎖與驅動功能之暫存電路簡化示意圖；第 3 圖為說明第 1 圖非揮發性記憶胞之程式化操作及其對字線所生雜訊／耦合效應之時序圖。PDF 第 8 頁第 2 欄第 65 行至 PDF 第 9 頁第 3 欄第 35 行：第 1 圖為非揮發性記憶胞 12（索引印為下標，12 0,0 至 12 x,n）之陣列 10；同列記憶胞共用字線 WL，成對之列共用源極線 SL，成對之記憶胞共用位元線 BL；八列（四對列）構成一扇區；X 解碼器方塊 14 供應字線；SL HV Latch and Driver 方塊 16 以暫存電路（例如閂鎖 20）供應各源極線，第 1 圖中一閂鎖 20 驅動該扇區八列之 SL<0> 至 SL<3>。PDF 第 9 頁第 3 欄第 35 行至第 4 欄第 13 行：第 2 圖為閂鎖電路 20 之例：交叉耦合之 p 型與 n 型電晶體對 22、24 與 26、28；VSHV 施加於 p 型電晶體；接點 28 接源極線及 n 型電晶體 30，其閘極接 PGMEXT#（為高時接點 28 被拉至參考電位）；接點 32 經由 PRGST 控制之閘控 n 型電晶體 34 接至閘極分別接 WL<1>、WL<3>、WL<4>、WL<6> 之 n 型電晶體 36、38、40、42，構成或閘功能；其後為電晶體尺寸表。PDF 第 10 頁第 5 欄第 6–60 行：第 3 圖為程式化操作之時序：PROG 轉高；PROGI 為程式初始化期間（約 t0 至 t2），未選定位元線預充電至 Vcc 或抑制位準，約於 t1 達到；第四波形為耦合至字線之雜訊／耦合；預充電開始時 PGMEXT# 轉低、PRGST 轉高；選定扇區之字線於 t2 前為高以設定閂鎖 20；之後選定記憶胞之 WL(n) 升至 VPWL。原文第 5 欄第 28 行印為「the transition of PGMXT# from high to low」、第 6 欄第 53–54 行印為「the signal PGEXT# controls」，而第 2、3 圖標為 PGMEXT#，依印刷原樣保留。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–12 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6639842B1 claims a method for programming non-volatile memory cells in an array of the type which includes a plurality of bit lines, a plurality of word lines, a plurality of source lines, and a plurality of temporary storage circuits which can be set to supply a desired state for use in connection with operations involving designated non-volatile memory cells, each temporary storage circuit communicating with a different one of a plurality of groupings of the non-volatile memory cells by way of associated word and source lines, the method comprising: precharging unselected bit lines to a program inhibit level, as a part of a programming operation; inhibiting the operation of the plurality of temporary storage circuits during a first portion of the precharging step; and setting ones of the plurality of temporary storage circuits to desired states following the first portion of the precharging step.",
+                    "limitations": [
+                      "Preamble: a method for programming non-volatile memory cells in an array of the type which includes a plurality of bit lines, a plurality of word lines, a plurality of source lines, and a plurality of temporary storage circuits which can be set to supply a desired state for use in connection with operations involving designated non-volatile memory cells, wherein each of the plurality of temporary storage circuits communicates with a different one of a plurality of groupings of the non-volatile memory cells by way of associated word and source lines.",
+                      "Precharging unselected bit lines to a program inhibit level, as a part of a programming operation.",
+                      "Inhibiting the operation of the plurality of temporary storage circuits during a first portion of the precharging step.",
+                      "Setting ones of the plurality of temporary storage circuits to desired states following the first portion of the precharging step."
+                    ],
+                    "dependentClaimBoundary": "All 12 claims are printed on PDF pages 11-12 (printed columns 7-10); Claim 1 starts in column 7 on the line after \"What is claimed is:\" (just before gutter mark 50) and ends at the foot of the column with \"precharging step.\"; its preamble ends \"the method comprising the steps of\" with no colon. Root read their numbering and dependency from the original page images: Claims 1, 4, 6 and 8 are independent; Claims 2 and 3 depend on Claim 1, Claim 5 on Claim 4, Claim 7 on Claim 6 and Claims 9-12 on Claim 8. Claim 4 recites a programming method for the same array that precharges unselected bit lines to a program inhibit level at a rate selected to reduce coupling with word lines or source lines and programs selected cells according to the states of the storage circuits; Claim 6 recites programming in a selected sector: arranging each storage circuit to respond to a minimum number of word lines of that sector during a period in which unselected bit lines are precharged, precharging unselected bit lines to a program inhibit level, and programming selected cells; Claim 8 combines the rate-selected precharging of Claim 4, the inhibiting of Claim 1, the arranging of Claim 6 and the setting of Claim 1 with programming. The dependent claims recite setting the storage circuits by an enable signal, the inhibiting step setting the source lines at a reference potential and withholding the enable signal during an initial portion of the precharging (Claims 2 and 9); the withholding step applying a disable signal (Claims 3 and 10); adjusting the precharge rate so that the bit lines reach the inhibit level in about a program initialize period (Claims 5 and 11); and each storage circuit responding to only one word line of the selected sector (Claims 7 and 12). Claim 3 depends on Claim 1 but refers to \"the withholding step\", which Claim 2 introduces, and Claims 4 and 8 are printed \"the unselected bits lines\"; kept as printed. The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 8, printed column 2) lists FIG. 1 as a simplified schematic of an array of non-volatile memory cells illustrating coupling mechanisms; FIG. 2 as a simplified schematic diagram of a temporary storage circuit that can be used for implementing the source line high voltage latch and driver function indicated in FIG. 1; and FIG. 3 as a timing diagram illustrating a programming operation of the non-volatile memory cells of FIG. 1 and the resulting noise/coupling effects on the word lines. PDF page 8, column 2, line 65 to PDF page 9, column 3, line 35: FIG. 1 is an array 10 of non-volatile memory cells 12 (indices printed as subscripts, 12 0,0 through 12 x,n); the cells of a row share a word line WL, pairs of rows share a source line SL and pairs of cells share a bit line BL; eight rows (four pairs) form a sector; the X-decoder block 14 supplies the word lines; the SL HV Latch and Driver block 16 supplies each source line from a temporary storage circuit such as a latch 20, which in FIG. 1 drives SL<0> to SL<3> of the eight rows of the sector. PDF page 9, column 3, line 35 to column 4, line 13: FIG. 2 is an example of a latch circuit 20: cross-coupled p-type and n-type transistor pairs 22, 24 and 26, 28; VSHV on the p-type transistors; junction 28 joined to the source line and to n-type transistor 30, whose gate takes PGMEXT# (when it is high, junction 28 is forced to the reference potential); junction 32 joined through a gating n-type transistor 34 controlled by PRGST to n-type transistors 36, 38, 40 and 42 with gates on WL<1>, WL<3>, WL<4> and WL<6>, an OR function; a table of transistor sizes follows. PDF page 10, column 5, lines 6-60: FIG. 3 illustrates the timing of a programming operation: PROG goes high; PROGI is the program initialize period (about t0 to t2) in which the unselected bit lines are precharged to Vcc or an inhibit level, reached about t1; the fourth waveform shows noise/coupling onto the word lines; at the start of precharging PGMEXT# goes low and PRGST goes high; the word lines of the selected sector are high until t2 to set the latch 20; WL(n) of the selected cell is then brought to VPWL. Column 5, line 28 prints \"the transition of PGMXT# from high to low\" and column 6, lines 53-54 \"the signal PGEXT# controls\" where FIGS. 2 and 3 label the signal PGMEXT#; kept as printed. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-12, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 8,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/6 張，圖面旋轉四分之一圈印製，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 8 頁第 2 欄）列為說明耦合機制之非揮發性記憶胞陣列簡化示意圖。PDF 第 8 頁第 2 欄第 65 行至 PDF 第 9 頁第 3 欄第 35 行說明之。root 讀到陣列 10（箭頭）：方框「X- DECODER」14 驅動字線 WL <0>、WL <1>、WL <6>、WL <7>、WL <x -1> 與 WL <x>（括號「1 SECTOR」涵蓋 WL <0> 至 WL <7>）；位元線 BL <0>、BL <k> 與 BL <n> <2047> 與之交叉；交點各為記憶胞 12（行列索引印為下標），成對之列共用源極線；源極線 SL <0> 至 SL <3> 以箭頭入方框「SL HV LATCH & DRIVER」16，其內方框「LATCH」20 接收 WL<1>、WL<3>、WL<4>、WL<6>（有斜線之輸入）並連接 SL <0> 至 SL <3>；BL <k> 處三個電容 CBLWL、CWLSL 與 CBLSL（C 後之字母印為下標）及穿過記憶胞之箭頭 18 標示耦合；虛線表示省略之列。與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 6, printed a quarter turn on the sheet; caption printed \"FIG. 1\") is listed in the brief description (PDF page 8, column 2) as a simplified schematic of an array of non-volatile memory cells illustrating coupling mechanisms. PDF page 8, column 2, line 65 to PDF page 9, column 3, line 35 describe it. Root found array 10 (arrow): a box \"X- DECODER\" 14 drives word lines WL <0>, WL <1>, WL <6>, WL <7>, WL <x -1> and WL <x> (a brace \"1 SECTOR\" over WL <0> to WL <7>); bit lines BL <0>, BL <k> and BL <n> <2047> cross them; at each crossing a memory cell 12 (row and column indices printed as subscripts), pairs of rows sharing a source line; the source lines SL <0> to SL <3> run with arrows into a box \"SL HV LATCH & DRIVER\" 16 holding a box \"LATCH\" 20, which takes WL<1>, WL<3>, WL<4> and WL<6> (slashed input) and joins SL <0> to SL <3>; at BL <k> three capacitors CBLWL, CWLSL and CBLSL (the letters after C printed as subscripts) and an arrow 18 through a cell show the coupling; dashed lines stand for omitted rows. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 9,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/6 張，圖面旋轉四分之一圈印製，圖說印「FIG. 2」）於圖式簡單說明列為可用以實現第 1 圖源極線高電壓閂鎖與驅動功能之暫存電路簡化示意圖。PDF 第 9 頁第 3 欄第 35 行至第 4 欄第 13 行說明之。root 讀到閂鎖電路 20（箭頭）：VSHV 接 p 型電晶體 22 與 26（閘極圓圈）之源極；22 在 n 型 24 之上、26 在 n 型 28 之上，交叉耦合；22 與 24 間之接點 28 接源極線 SL 及 n 型電晶體 30 之汲極，30 之閘極接 PGMEXT#、源極接地（三角形）；26 與 28 間之接點 32 經 n 型電晶體 34（閘極 PRGST）接至 n 型電晶體 36、38、40、42 之汲極，其閘極分別接 WL <1>、WL <3>、WL <4>、WL <6>，源極接地。標號 28 同時印於接點與 n 型電晶體，依印刷原樣保留。與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 6, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as a simplified schematic diagram of a temporary storage circuit that can be used for implementing the source line high voltage latch and driver function indicated in FIG. 1. PDF page 9, column 3, line 35 to column 4, line 13 describe it. Root found latch circuit 20 (arrow): VSHV feeds the sources of p-type transistors 22 and 26 (gate circles); 22 is over n-type 24 and 26 over n-type 28, cross-coupled; the junction 28 between 22 and 24 joins the source line SL and the drain of n-type transistor 30, whose gate takes PGMEXT# and whose source goes to ground (triangle); the junction 32 between 26 and 28 joins, through n-type transistor 34 (gate PRGST), the drains of n-type transistors 36, 38, 40 and 42, whose gates take WL <1>, WL <3>, WL <4> and WL <6> and whose sources go to ground. The label 28 is printed at both the junction and the n-type transistor; kept as printed. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 10,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/6 張，圖說印「FIG. 3」）於圖式簡單說明列為說明第 1 圖非揮發性記憶胞程式化操作及其對字線所生雜訊／耦合效應之時序圖。PDF 第 10 頁第 5 欄第 6–60 行說明之。root 讀到時序圖，於 t0、t1、t2（數字印為下標）及右側另一處有垂直虛線：PROG 於 t0 上升並維持高；PROGI 於 t0 後上升、於 t2 下降；BL's (unsel) 於 t0 後自 0（印為斜線零）升至「Vcc (or Inh. Level)」，約於 t1 達到（虛線位準）；t0 與 t1 間有標「noise/coupling (WL's)」之突起；PGMEXT# 於 t0 下降、於右側虛線上升；PRGST 於 t0 後上升（自 PGMEXT# 之彎箭頭）、於右側虛線下降；「WL's of Selected Sector」自 t0 後至 t2 為高（「High to set SL HV Latch」）；WL (n) 於 t2 升至「~ 2V to VPWL」，於右側虛線下降。與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 6; caption printed \"FIG. 3\") is listed in the brief description as a timing diagram illustrating a programming operation of the non-volatile memory cells of FIG. 1 and the resulting noise/coupling effects on the word lines. PDF page 10, column 5, lines 6-60 describe it. Root found a timing diagram with dashed vertical lines at t0, t1 and t2 (digits printed as subscripts) and one more at the right: PROG rises at t0 and stays high; PROGI rises just after t0 and falls at t2; BL's (unsel) rises after t0 from 0 (printed as a slashed zero) to \"Vcc (or Inh. Level)\", reached about t1 (dashed level line); a bump labelled \"noise/coupling (WL's)\" lies between t0 and t1; PGMEXT# falls at t0 and rises at the right line; PRGST rises just after t0 (curved arrow from PGMEXT#) and falls at the right line; \"WL's of Selected Sector\" is high from just after t0 to t2 (\"High to set SL HV Latch\"); WL (n) rises at t2 to \"~ 2V to VPWL\" and falls at the right line. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6788595B2",
