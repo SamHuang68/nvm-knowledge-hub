@@ -1,3 +1,25 @@
+Claim62 實際進度 — 2026-11-19T20:16:19.586Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim62 在既有公報 US6768678B1、US6770950B2、US6812083B2、US6822286B2、US6829166B2（eMemory）與 US6788595B2、US6839277B2（SST）各加上一筆有界的 Claim 1 review，Claim review 數由 271 增為 278；沒有新增公報或 metadata 紀錄。其餘 105 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim61 提交（150677b）後的 R 為基準產生；批次腳本由已執行的腳本（AGY 文字審查範本、AGY 三方 Claim 1 分支、Claim60 root approval）以計數的逐字替換衍生，root approval 的權限文字逐字保留既有歷史並接上 Claim62 句。案件依主控 2026-11-20 裁決取自缺口表渲染尺寸類（A2 第 38–45 位，渲染尺寸第 1 批）：各案 OpenAI 第 6 輪圖式簡單說明頁影像為 1272×1639，root 讀的渲染圖為 1280×1650。本批首次使用已放行的工具變更 (i)、(iii)、(iii-b)，未用 (ii)：(i) 這類另一渲染尺寸的簡要說明頁 API 影像只列出、不進觀察者，該頁的圖像觀察者為 root 與 AGY，每頁在案件限制寫一句說明；(iii)/(iii-b) 為共用的上／下標正規化。放行條件「既有產出逐位元不變」由 identity-proof 紀錄以變更後工具重算 Claim61 產出證明（比對前移除的時間、產生器欄位與新增欄位清單固定在證明腳本中）。主控 2026-11-20 另兩項裁決：root approval 的 AGY Claim 1 斷言採 Claim43 形式（'match'，或 root 註記指名空白時的 'match-after-whitespace-normalization'），以及 Run 3 只以整句相等豁免 (i) 句並反向核對；兩項都寫入放行補充紀錄。Claim 1 走 AGY 三方分支：五案兩個觀察者與 root 逐字一致；US6770950B2 的 OpenAI 第 4 輪讀值多一個頁面未印的 in（root 回原頁重看，AGY 讀值與 root 逐字一致，差異連同 root 註記記錄）；US6829166B2 兩個觀察者與 root 只差換行（root 註記指名空白，公開文字寫明只在空白正規化後相符）。七案的 root 紀錄與衍生紀錄都在 claim62 資料夾，來源在 claim62-source；各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生。agy.exe 維持鎖定的 397f0acb。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 271 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim62-20261119T201613Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：七案的 Claim 1 由 root 讀原頁後與兩個觀察者比對。圖 1–3 每頁有一次 AGY 讀圖與一次 OpenAI 第 4 輪讀圖（與 root 渲染圖逐點同灰階）；圖式簡單說明頁只有 root 與 AGY 兩個圖像觀察者（OpenAI 第 6 輪影像為另一渲染尺寸，不逐點比對、不進觀察者）。差異 root 都回原頁重看後維持自己的讀法。root 另有兩份事後紀錄：原頁補核 root-facts-addendum-20261120.json（含 root 自己紀錄中 US6770950B2 的 Claim 1 結束行與 US6812083B2 請求項 6–7 摘要兩處更正）與 root-facts-addendum-2-20261120.json（US6839277B2 第 3 圖段落第 4 欄第 59 行等頁面影像核對）。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+文字審查：AGY gemini-4-hydrogen-high（Gemini，與作者 Claude 跨供應商），每案每輪一次、一次一個執行。r1 七案共 11 項 Required，全部採納。r2 七案 Required 0。r3 第 2 次執行七案（草稿自此在說明書邊界末尾加上 (i) 句）共 13 項 Required，都指 (i) 句在封包中沒有依據；不採並記理由（依據是 root 的 image-identity 與 API 圖像紀錄），r4 起封包的 SOURCE D1 列入 root 對該頁的 API 與 AGY 圖像紀錄。r4 五案 Required 0；US6788595B2 的 1 項（第 3 圖說把冗餘胞陣列 104 歸給未提到它的段落）與 US6839277B2 的 2 項（第 3 圖說漏記第 4 欄第 59 行的標號不符）採納後進 r5，r5 兩案 Required 0。r3 第 1 次執行（只含 US6822286B2）已作廢並保留。五案於 r4、US6788595B2 與 US6839277B2 於 r5 定稿。OpenAI 與 Claude API 停用，未使用 API 文字審查。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。
+
+已知限制：隔離審查由 Codex 執行（與作者跨供應商）一輪，封包壓在 150 KB 以內，reviewComplete 為 true。Required 2 項屬實，皆為 docstring 文字：組裝腳本說明誤寫簡要說明影像也進入（改由 write-specs 第 2 次執行修正，管線第 2–3 步重跑，20 個目標中只有該腳本改變）；root approval 說明把衍生基準寫成 Claim62 檔本身（改回 Claim60 已執行版本）。可選 1 項（權限句漏列 (iii)）已修正；另 1 項（選案腳本的斷言訊息仍寫 Claim60）只是訊息，該腳本已作為管線第 1 步執行，不改，列入下次衍生的修正清單。審查後修正（70 行 diff）由主控以 diff 逐段審查通過，未再送 Codex 第二輪。
+
+擱置：US6801456B1 在 root 紀錄後擱置（AGY Claim 1 執行遭 Gemini 內容過濾、轉錄為空，未重試、未改提示），依常設裁決移至下一個 API 分支批；已做紀錄保留。US7259410B2 依主控裁決續擱置。缺口表其餘項目不變。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim62-apply-receipt.json（SHA256 65c193507005a3021f4ff9ec2a795c893d6339502a691cfed651fd6bac7901c8）；claim62-post-apply-check.json（SHA256 2eac0b74b45c588bd08202b3a5c3682933100c85806a9c08ecd4663cd62ccb92）；claim-review-batch62/local-test-receipt.json（SHA256 92cd6d3c117b3b38d59c0535babcd64152d38958a2dc46eb74204b1fdd0970eb）；claim-review-batch62/manifest.json（SHA256 ca3a450c63779be99683051afa47a6b3d39ac579839874f495d887ddac5465ed）；claim62-integration/candidate/apply-manifest.json（SHA256 71003a4eeaf3208e5bd554cf5548a759304143030e605e44c18b9c90c5cfc6ee）；claim62-root-verification.json。
+
+---
+
 Claim61 實際進度 — 2026-11-19T16:55:58.283Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim61（工作資料夾 claim61r）在既有公報 US6282145B1、US6590825B2（SST）與 US9552849B2、US9552863B1（Everspin）各加上一筆有界的 Claim 1 review，Claim review 數由 267 增為 271；沒有新增公報或 metadata 紀錄。其餘 112 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
