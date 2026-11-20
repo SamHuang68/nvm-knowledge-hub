@@ -23357,7 +23357,98 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy independently visually checked. The complete page-1 inventor list and printed (73) assignee Sidense Corp. are transcribed; this is not current ownership evidence. The priorityDate is the earliest provisional date printed on page 1, not verified legal entitlement. The field labeled PCT Filed is 2007-12-20. The separately printed US section 371(c)(1),(2),(4) date is 2008-12-30. The filingDate field retains the labeled PCT date, with both typed events preserved. Page 1 prints a 129-day term adjustment only. Claim 1, substantive figure interpretation, current rights, complete families and commercial 1T-Fuse mapping remain unverified. The complete typed printed date/relationship observations are retained in the source audit; this metadata UI does not expand every relationship. Applicant is not inferred from the printed assignee."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7940595B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-20",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 35,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/06/ef/28/622ffbda970194/US7940595.pdf",
+          "pdfSHA256": "587d700069d2e22257200905bbbd18758839dcc055c497fcd6a26aad9522861b",
+          "date": "2011-05-10",
+          "dateKind": "published",
+          "page": 34,
+          "printedColumn": 23
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch67-audit.json#US7940595B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US7940595B2 請求項 1 界定一種上電偵測系統，包含：儲存第一預定資料字之第一列記憶胞，以及儲存將第一預定資料字移位單一位元之第二預定資料字之第二列記憶胞，兩列之各記憶胞皆接於對應位元線；耦接對應位元線、於第一讀取操作感測第一列之第一讀取字並於第二讀取操作感測第二列之第二讀取字之感測放大器；於第一讀取操作將第一讀取字接收至第一閂鎖並移入第二閂鎖、並將第二讀取字接收至第一閂鎖之串列資料暫存器；以及比較第一與第二閂鎖資料並提供表示資料相符訊號之資料比較邏輯。",
+            "limitations": [
+              "前言：一種上電偵測系統。",
+              "儲存第一預定資料字之第一列記憶胞，其各記憶胞接於對應位元線。",
+              "儲存第二預定資料字之第二列記憶胞，其各記憶胞接於對應位元線，第二預定資料字為移位單一位元之第一預定資料字。",
+              "耦接於對應位元線之感測放大器，於第一讀取操作自第一列感測第一讀取字，於第二讀取操作自第二列感測第二讀取字。",
+              "串列資料暫存器，於第一讀取操作將第一讀取字接收至第一閂鎖並將其移入第二閂鎖，並將第二讀取字接收至第一閂鎖。",
+              "資料比較邏輯，比較第一閂鎖與第二閂鎖之資料，並提供表示第一與第二閂鎖資料相符之訊號。"
+            ],
+            "dependentClaimBoundary": "全部 24 項請求項印於 PDF 第 34–35 頁（印刷欄 23–26）；請求項 1 始於 PDF 第 34 頁第 23 欄「What is claimed is:」之下一行（約第 37 行），止於同欄「and the second latches.」（約第 59 行），請求項 2 隨後開始（第 60 行號標記處）。請求項 2–24 之編號與依附關係取自 PDF 文字層（原頁影像核對請求項 1、請求項 2 開頭，並於 r2 審查後核對 PDF 第 35 頁之請求項 16–24（root 增補紀錄））：請求項 1 與 18 為獨立請求項；請求項 2–17 直接或間接依附請求項 1，請求項 19–24 直接或間接依附請求項 18。請求項 18 為一種上電偵測方法：自程式化為第一預定位元樣式之第一列讀取第一資料並存入資料暫存器、於暫存器內朝預設方向移位單一位元、自儲存移位後樣式之第二列讀取第二資料並存入暫存器，兩者相符時提供上電訊號。依附請求項 1 者界定：兩列含光罩程式化記憶胞（請求項 2），臨界電壓較高（請求項 3），具長通道與通道佈植（請求項 4）；每位元一暫存級、各含一對第一與第二閂鎖（請求項 5）；由第一與第二時脈控制之兩閘控元件（請求項 6）；整合於各暫存級之局部比較電路（請求項 7），含第一與第二邏輯電路並結合前一級之局部狀態訊號（請求項 8）；兩列整合於記憶體陣列、位元線接可程式化記憶胞（請求項 9）；選擇開關（請求項 10）；程式禁止電路（請求項 11）；記憶胞含具擴散區與多晶矽閘極之電晶體（請求項 12），以附加擴散區之有無光罩程式化（請求項 13），第二種省略通道區（請求項 14）；記憶胞含存取電晶體與串聯電晶體（請求項 15），以第三擴散區之有無光罩程式化（請求項 16），第二種省略第二多晶矽閘極下之通道區（請求項 17）。依附請求項 18 者界定：以從屬閂鎖存第一資料（請求項 19）；移位時將從屬閂鎖耦接後一級之主閂鎖（請求項 20），最後一級之位元移至第一級（請求項 21）；第二資料存於從屬閂鎖（請求項 22）；比較各對主從閂鎖（請求項 23）並結合前一級之局部相符結果（請求項 24）。本審查不評估依附請求項之範圍。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 26 頁第 7 欄第 63–67 行）將第 1 圖列為反熔絲記憶胞之電路圖；第 2 圖為第 1 圖反熔絲記憶胞之平面佈局；第 3 圖為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖（各條目以分號結束，依印刷原樣）。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行（發明背景一節）：第 1 圖為說明反熔絲記憶胞基本概念之電路圖，第 2 與第 3 圖分別為其平面與剖面圖；記憶胞含將位元線 BL 耦接至反熔絲元件 12 下極板之傳輸（存取）電晶體 10，字線 WL 耦接存取電晶體 10 之閘極，記憶胞極板電壓 Vcp 耦接反熔絲元件 12 之上極板以程式化之；存取電晶體 10 之閘極 14 與反熔絲元件 12 之上極板 16 以同一多晶矽層構成並橫越主動區 18；各多晶矽層下之主動區形成薄閘極氧化層 20；閘極 14 兩側為擴散區 22 與 24，擴散區 24 耦接位元線。圖式簡單說明之列表續於第 8 欄，止於 PDF 第 27 頁第 9 欄之第 25 圖條目。圖式簡單說明頁（PDF 第 27 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–24 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US7940595B2 claims a power up detection system comprising: a first row of memory cells storing a first predetermined data word and a second row storing a second predetermined data word that is the first word shifted by a single bit, each memory cell of both rows being connected to the corresponding bitlines; sense amplifiers coupled to the corresponding bitlines sensing a first read word from the first row in a first read operation and a second read word from the second row in a second read operation; a serial data register receiving the first read word into first latches and shifting it into second latches in the first read operation, and receiving the second read word into the first latches; and data comparison logic comparing the data of the first and second latches and providing a signal indicating matching data.",
+            "limitations": [
+              "Preamble: a power up detection system.",
+              "A first row of memory cells storing a first predetermined data word, each memory cell being connected to corresponding bitlines.",
+              "A second row of memory cells storing a second predetermined data word, each memory cell being connected to the corresponding bitlines, the second predetermined data word being a single bit shifted first predetermined data word.",
+              "Sense amplifiers coupled to the corresponding bitlines for sensing a first read word from the first row in a first read operation and a second read word from the second row in a second read operation.",
+              "A serial data register for receiving the first read word into first latches and shifting it into second latches in the first read operation, the register receiving the second read word into the first latches.",
+              "A data comparison logic for comparing data between the first latches and the second latches and providing a signal indicating matching data between them."
+            ],
+            "dependentClaimBoundary": "All 24 claims are printed on PDF pages 34-35 (printed columns 23-26); Claim 1 starts on PDF page 34 in column 23 on the line after \"What is claimed is:\" (about line 37) and ends in the same column with \"and the second latches.\" (about line 59); Claim 2 follows at gutter mark 60. The numbering and dependency of Claims 2-24 are taken from the PDF text layer (the page images were checked for Claim 1, the start of Claim 2 and, after the r2 review, PDF page 35 with Claims 16-24 (root addendum)): Claims 1 and 18 are independent; Claims 2-17 depend directly or indirectly on Claim 1 and Claims 19-24 on Claim 18. Claim 18 recites a power up detection method: read first data from a first row programmed with a first predetermined bit pattern and store it in a data register, shift it by a single bit position in a preset direction in the register, read second data from a second row holding the shifted pattern and store it in the register, and provide a power up signal when they match. The claims on Claim 1 add mask programmed memory cells in both rows (Claim 2) with a higher threshold voltage (Claim 3) from a long channel and a channel implantation (Claim 4); one register stage per bit, each with a pairing of a first and a second latch (Claim 5); two gating devices controlled by first and second clock signals (Claim 6); local comparison circuits integrated in each register stage (Claim 7) with first and second logic circuits combining the previous local status signal (Claim 8); rows integrated with a memory array whose bitlines connect programmable cells (Claim 9); a selector switch (Claim 10); a program inhibit circuit (Claim 11); cells that include a transistor with a diffusion region and a polysilicon gate (Claim 12), mask programmed by the presence or absence of an additional diffusion region (Claim 13), the second kind omitting the channel region (Claim 14); cells that include an access transistor and a series transistor (Claim 15), mask programmed by the presence or absence of a third diffusion region (Claim 16), the second kind omitting the channel under the second polysilicon gate (Claim 17). The claims on Claim 18 add slave latches for the first data (Claim 19); shifting by coupling them to the master latches of following stages (Claim 20), the last bit to the first stage (Claim 21); the second data in the slave latches (Claim 22); comparing each master and slave pairing (Claim 23) and combining the previous local match result (Claim 24). The scope of the dependent claims is not assessed here.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 26, printed column 7, lines 63-67) lists FIG. 1 as a circuit diagram of an anti-fuse memory cell; FIG. 2 as a planar layout of the anti-fuse memory cell of FIG. 1; and FIG. 3 as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x (each entry ends with a semicolon, as printed). PDF page 23, column 1, line 57 to column 2, line 12 (under BACKGROUND OF THE INVENTION): FIG. 1 is a circuit diagram of the basic concept of an anti-fuse memory cell, and FIGS. 2 and 3 its planar and cross-sectional views; the cell has a pass, or access, transistor 10 coupling a bitline BL to the bottom plate of anti-fuse device 12, a wordline WL coupled to the gate of access transistor 10, and a cell plate voltage Vcp coupled to the top plate of anti-fuse device 12 for programming it; the gate 14 of access transistor 10 and the top plate 16 of anti-fuse device 12 are of the same polysilicon layer and extend across active area 18; a thin gate oxide 20 lies under each polysilicon layer in the active area; diffusion regions 22 and 24 are on either side of gate 14, diffusion region 24 being coupled to a bitline. The list of the brief description continues in column 8 and ends on PDF page 27, column 9, with the FIG. 25 entry. The brief-description page (PDF27) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-24, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為反熔絲記憶胞之電路圖。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 1 圖位於同一圖頁左上（三圖同印於一張正立圖頁），圖說印「Figure 1 (Prior Art)」。root 讀到電晶體 10，其閘極由 WL（左側箭頭）驅動，上端以圓點接於頂部雙箭頭垂直線 BL，下端接電容符號 12，其另一極板接 Vcp（底部箭頭）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a circuit diagram of an anti-fuse memory cell. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 1 is at the upper left of the sheet (all three figures on one upright sheet); caption printed \"Figure 1 (Prior Art)\". Root found a transistor 10 with its gate driven from WL (arrowhead from the left), its upper terminal joined at a dot to a vertical double-arrowed line BL at the top, and its lower terminal to a capacitor symbol 12 whose other plate goes to Vcp (arrowhead at the bottom). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 1 圖反熔絲記憶胞之平面佈局。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 2 圖位於圖頁右上，圖說印「Figure 2 (Prior Art)」。root 讀到平面佈局：寬斜線垂直帶 16（上標 Vcp）與較窄斜線垂直帶 14（上標 WL）橫越水平矩形 18，矩形右端有打叉之方形接觸窗；虛線剖面線沿矩形延伸，兩端各有向上箭頭與「x」；箭號 10 指向 WL 交叉處、箭號 12 指向 Vcp 交叉處。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a planar layout of the anti-fuse memory cell of FIG. 1. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 2 is at the upper right of the sheet; caption printed \"Figure 2 (Prior Art)\". Root found a planar layout: a wide hatched vertical strip 16 (Vcp above it) and a narrower hatched vertical strip 14 (WL above it) cross a horizontal rectangle 18 that ends at the right with a square contact marked with an X; a dashed section line runs along the rectangle with an upward arrow and \"x\" at each end; arrow 10 points to the crossing at WL and arrow 12 to the crossing at Vcp. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 3 圖位於圖頁下半，圖說印「Figure 3 (Prior Art)」。root 讀到沿表面線之剖面：寬斜線閘極 16（端子 Vcp）與較窄斜線閘極 14（端子 WL）各位於薄層 20（標示兩次）之上；兩閘極之間為擴散區 22，右側擴散區 24 具端子 BL；結構下方有括號 18。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 3 is in the lower half of the sheet; caption printed \"Figure 3 (Prior Art)\". Root found a cross-section along a surface line: a wide hatched gate 16 (terminal Vcp) and a narrower hatched gate 14 (terminal WL), each on a thin layer 20 (labelled twice); a diffusion region 22 between them and a diffusion region 24 at the right with the terminal BL; a bracket 18 under the structure. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sidense",
@@ -23740,7 +23831,98 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy independently visually checked. The complete page-1 inventor list and printed (73) assignee Sidense Corp. are transcribed; this is not current ownership evidence. The priorityDate is the earliest provisional date printed on page 1, not verified legal entitlement. PCT Filed is 2007-12-20 and the separate section 371(c)(1),(2),(4) date is 2009-03-20; these events are not collapsed. Page 1 prints a terminal disclaimer and a 171-day term adjustment, which are preserved as historical notices without a current-expiration finding. Claim 1, substantive figure interpretation, current rights, complete families and commercial 1T-Fuse mapping remain unverified. The complete typed printed date/relationship observations are retained in the source audit; this metadata UI does not expand every relationship. Applicant is not inferred from the printed assignee."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US8082476B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-20",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 34,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/3b/6a/45/23539a2cccdc57/US8082476.pdf",
+          "pdfSHA256": "768cea111fc2101df453827f54f6f6faa54456712046c1369fc2557718eaabaf",
+          "date": "2011-12-20",
+          "dateKind": "published",
+          "page": 33,
+          "printedColumn": 22
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch67-audit.json#US8082476B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US8082476B2 請求項 1 界定一種執行程式驗證操作之方法，包含：將程式資料載入耦接於記憶體陣列至少一位元線之暫存級的第一閂鎖；程式化記憶體陣列中耦接於該至少一條位元線之記憶胞；將耦接於該至少一條位元線之記憶胞資料讀入暫存級之第二閂鎖；比較第一閂鎖所存程式資料之邏輯狀態與第二閂鎖所存資料之邏輯狀態，以提供記憶胞程式化成功或失敗之指示；以及若第二閂鎖儲存對應已程式化記憶胞之資料狀態，則反轉第一閂鎖所存之程式資料。",
+            "limitations": [
+              "前言：一種執行程式驗證操作之方法。",
+              "將程式資料載入耦接於記憶體陣列至少一條位元線之暫存級的第一閂鎖。",
+              "程式化記憶體陣列中耦接於該至少一條位元線之記憶胞。",
+              "將耦接於該至少一條位元線之記憶胞資料讀入暫存級之第二閂鎖。",
+              "比較第一閂鎖所存程式資料之邏輯狀態與第二閂鎖所存資料之邏輯狀態，以提供記憶胞程式化成功或失敗之指示。",
+              "若第二閂鎖儲存對應已程式化記憶胞之資料狀態，則反轉第一閂鎖所存之程式資料。"
+            ],
+            "dependentClaimBoundary": "全部 10 項請求項印於 PDF 第 33–34 頁（印刷欄 22–24）；請求項 1 始於 PDF 第 33 頁第 22 欄「What is claimed is:」之下一行（約第 56 行），止於 PDF 第 34 頁第 23 欄第 1–3 行「grammed memory cell.」，請求項 2 隨後開始。請求項 2–10 之編號與依附關係取自 PDF 文字層（原頁影像僅核對請求項 1 與請求項 2 開頭）：請求項 1 為唯一獨立請求項；請求項 3 依附請求項 2、請求項 5 依附請求項 4、請求項 7 依附請求項 6、請求項 9 依附請求項 8，其餘依附請求項 1。依附者界定：以串列移位載入、兩閂鎖為主從正反器組態（請求項 2），程式化前第一閂鎖耦接一條位元線（請求項 3）；以並列方式載入、主從正反器組態（請求項 4），以感測放大器感測並送至第二閂鎖（請求項 5）；提供單一位元輸出作為指示（請求項 6），並與對應前一暫存級比較結果之先前局部狀態訊號結合以提供局部狀態訊號（請求項 7）；比較第一閂鎖與前一級另一第一閂鎖之資料狀態（請求項 8），兩者為對應反轉程式資料之同一預定狀態時提供另一局部狀態訊號（請求項 9）；兩閂鎖存相反資料狀態時提供程式通過之局部狀態訊號（請求項 10）。本審查不評估依附請求項之範圍。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 26 頁第 7 欄第 17–21 行）將第 1 圖列為反熔絲記憶胞之電路圖；第 2 圖為第 1 圖反熔絲記憶胞之平面佈局；第 3 圖為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖（各條目以分號結束，依印刷原樣）。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行（發明背景一節）：第 1 圖為說明反熔絲記憶胞基本概念之電路圖，第 2 與第 3 圖分別為其平面與剖面圖；記憶胞含將位元線 BL 耦接至反熔絲元件 12 下極板之傳輸（存取）電晶體 10，字線 WL 耦接存取電晶體 10 之閘極，記憶胞極板電壓 Vcp 耦接反熔絲元件 12 之上極板以程式化之；存取電晶體 10 之閘極 14 與反熔絲元件 12 之上極板 16 以同一多晶矽層構成並橫越主動區 18；各多晶矽層下之主動區形成薄閘極氧化層 20；閘極 14 兩側為擴散區 22 與 24，擴散區 24 耦接位元線。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–10 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US8082476B2 claims a method for executing a program verify operation, comprising: loading program data into a first latch of a register stage coupled to at least one bitline of a memory array; programming a memory cell of the memory array coupled to the at least one bitline; reading data of the memory cell coupled to the at least one bitline into a second latch of the register stage; comparing a logic state of the program data stored in the first latch and a logic state of the data stored in the second latch to provide an indication of successful or unsuccessful programming of the memory cell; and inverting the program data stored in the first latch if the second latch stores a data state corresponding to a programmed memory cell.",
+            "limitations": [
+              "Preamble: a method for executing a program verify operation.",
+              "Loading program data into a first latch of a register stage coupled to at least one bitline of a memory array.",
+              "Programming a memory cell of the memory array coupled to the at least one bitline.",
+              "Reading data of the memory cell coupled to the at least one bitline into a second latch of the register stage.",
+              "Comparing a logic state of the program data stored in the first latch and a logic state of the data stored in the second latch to provide an indication of successful or unsuccessful programming of the memory cell.",
+              "Inverting the program data stored in the first latch if the second latch stores a data state corresponding to a programmed memory cell."
+            ],
+            "dependentClaimBoundary": "All 10 claims are printed on PDF pages 33-34 (printed columns 22-24); Claim 1 starts on PDF page 33 in column 22 on the line after \"What is claimed is:\" (about line 56) and ends on PDF page 34 in column 23, lines 1-3, with \"grammed memory cell.\"; Claim 2 follows. The numbering and dependency of Claims 2-10 are taken from the PDF text layer (the page images were checked for Claim 1 and the start of Claim 2 only): Claim 1 is the only independent claim; Claim 3 depends on Claim 2, Claim 5 on Claim 4, Claim 7 on Claim 6, Claim 9 on Claim 8 and the others on Claim 1. They add loading by shifting the data serially, the two latches in a master-slave flip-flop configuration (Claim 2), the first latch coupled to one of the bitlines before programming (Claim 3); loading in parallel, master-slave flip-flop configuration (Claim 4), sensing with a sense amplifier into the second latch (Claim 5); a single bit output as the indication (Claim 6) combined with a previous local status signal, which corresponds to a comparison result from a previous register stage, to provide the local status signal (Claim 7); comparing the data states of the first latch and another first latch of the previous stage (Claim 8), giving another local status signal when both hold the same predetermined state for inverted program data (Claim 9); a program-pass local status signal when the two latches hold opposite states (Claim 10). The scope of the dependent claims is not assessed here.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 26, printed column 7, lines 17-21) lists FIG. 1 as a circuit diagram of an anti-fuse memory cell; FIG. 2 as a planar layout of the anti-fuse memory cell of FIG. 1; and FIG. 3 as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x (each entry ends with a semicolon, as printed). PDF page 23, column 1, line 57 to column 2, line 12 (under BACKGROUND OF THE INVENTION): FIG. 1 is a circuit diagram of the basic concept of an anti-fuse memory cell, and FIGS. 2 and 3 its planar and cross-sectional views; the cell has a pass, or access, transistor 10 coupling a bitline BL to the bottom plate of anti-fuse device 12, a wordline WL coupled to the gate of access transistor 10, and a cell plate voltage Vcp coupled to the top plate of anti-fuse device 12 for programming it; the gate 14 of access transistor 10 and the top plate 16 of anti-fuse device 12 are of the same polysilicon layer and extend across active area 18; a thin gate oxide 20 lies under each polysilicon layer in the active area; diffusion regions 22 and 24 are on either side of gate 14, diffusion region 24 being coupled to a bitline. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-10, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為反熔絲記憶胞之電路圖。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 1 圖位於同一圖頁左上（三圖同印於一張正立圖頁），圖說印「Figure 1 (Prior Art)」。root 讀到電晶體 10，其閘極由 WL（左側箭頭）驅動，上端以圓點接於頂部雙箭頭垂直線 BL，下端接電容符號 12，其另一極板接 Vcp（底部箭頭）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a circuit diagram of an anti-fuse memory cell. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 1 is at the upper left of the sheet (all three figures on one upright sheet); caption printed \"Figure 1 (Prior Art)\". Root found a transistor 10 with its gate driven from WL (arrowhead from the left), its upper terminal joined at a dot to a vertical double-arrowed line BL at the top, and its lower terminal to a capacitor symbol 12 whose other plate goes to Vcp (arrowhead at the bottom). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 1 圖反熔絲記憶胞之平面佈局。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 2 圖位於圖頁右上，圖說印「Figure 2 (Prior Art)」。root 讀到平面佈局：寬斜線垂直帶 16（上標 Vcp）與較窄斜線垂直帶 14（上標 WL）橫越水平矩形 18，矩形右端有打叉之方形接觸窗；虛線剖面線沿矩形延伸，兩端各有向上箭頭與「x」；箭號 10 指向 WL 交叉處、箭號 12 指向 Vcp 交叉處。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a planar layout of the anti-fuse memory cell of FIG. 1. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 2 is at the upper right of the sheet; caption printed \"Figure 2 (Prior Art)\". Root found a planar layout: a wide hatched vertical strip 16 (Vcp above it) and a narrower hatched vertical strip 14 (WL above it) cross a horizontal rectangle 18 that ends at the right with a square contact marked with an X; a dashed section line runs along the rectangle with an upward arrow and \"x\" at each end; arrow 10 points to the crossing at WL and arrow 12 to the crossing at Vcp. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖。PDF 第 23 頁第 1 欄第 57 行至第 2 欄第 12 行說明之。第 3 圖位於圖頁下半，圖說印「Figure 3 (Prior Art)」。root 讀到沿表面線之剖面：寬斜線閘極 16（端子 Vcp）與較窄斜線閘極 14（端子 WL）各位於薄層 20（標示兩次）之上；兩閘極之間為擴散區 22，右側擴散區 24 具端子 BL；結構下方有括號 18。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x. PDF page 23, column 1, line 57 to column 2, line 12 describe it. FIG. 3 is in the lower half of the sheet; caption printed \"Figure 3 (Prior Art)\". Root found a cross-section along a surface line: a wide hatched gate 16 (terminal Vcp) and a narrower hatched gate 14 (terminal WL), each on a thin layer 20 (labelled twice); a diffusion region 22 between them and a diffusion region 24 at the right with the terminal BL; a bracket 18 under the structure. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "sidense",
@@ -23798,7 +23980,92 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy independently visually checked. The complete page-1 inventor list and printed (73) assignee Sidense Corp. are transcribed; this is not current ownership evidence. The priorityDate is the earliest provisional date printed on page 1, not verified legal entitlement. Page 1 (62) gives parent 12/442,274 filed as PCT/CA2007/002284 on 2007-12-20. Page 23 explicitly distinguishes US parent filing on 2009-03-20 from that PCT filing. Both typed dates are retained. Generic title and vendor identity were insufficient for eligibility; the explicit NVM body statements supply that evidence. The printed term adjustment is zero days. Claim 1, substantive figure interpretation, current rights, complete families and commercial 1T-Fuse mapping remain unverified. The complete typed printed date/relationship observations are retained in the source audit; this metadata UI does not expand every relationship. Applicant is not inferred from the printed assignee."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US8266483B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-20",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 34,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/05/10/9d/e3232ec3441a4d/US8266483.pdf",
+          "pdfSHA256": "cc516fdfa77ef8775fd7105270281d0205db68f9deeff8c5e060868b57103b91",
+          "date": "2012-09-11",
+          "dateKind": "published",
+          "page": 33,
+          "printedColumn": 22
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch67-audit.json#US8266483B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US8266483B2 請求項 1 界定一種操作暫存級之方法，該暫存級具有以主從正反器組態排列、分別儲存第一位元與第二位元資料之第一閂鎖與第二閂鎖，包含：a) 於來源時脈訊號振盪時，同時將第一閂鎖與串列輸入端解耦、並將第二閂鎖與第一閂鎖解耦；以及 b) 於來源時脈之高邏輯位準或低邏輯位準啟動移位操作，以移位第一位元與第二位元資料之一。",
+            "limitations": [
+              "前言：一種操作暫存級之方法，該暫存級具有以主從正反器組態排列、分別儲存第一位元資料與第二位元資料之第一閂鎖與第二閂鎖。",
+              "a) 於來源時脈訊號振盪時，同時將第一閂鎖自串列輸入端解耦，並將第二閂鎖自第一閂鎖解耦。",
+              "b) 於來源時脈之高邏輯位準或低邏輯位準啟動移位操作，以移位第一位元資料與第二位元資料其中之一。"
+            ],
+            "dependentClaimBoundary": "全部 10 項請求項印於 PDF 第 33–34 頁（印刷欄 22–24）；請求項 1 始於 PDF 第 33 頁第 22 欄「What is claimed is:」之下一行（約第 61 行），止於 PDF 第 34 頁第 23 欄第 1–4 行「second bit of data.」，請求項 2 隨後開始。請求項 2–10 之編號與依附關係取自 PDF 文字層（原頁影像僅核對請求項 1 與請求項 2 開頭）：請求項 1 為唯一獨立請求項；請求項 2 依附請求項 1，請求項 3 與 5 依附請求項 2，請求項 4 依附請求項 3（文字層印「claim3」，無空格），請求項 6–10 依次依附前一項。依附者界定：解耦為關閉第一閂鎖與串列輸入端間之第一閘控元件及兩閂鎖間之第二閘控元件（請求項 2）；以第一與第二時脈訊號驅動至非作用位準關閉之（請求項 3），於來源時脈振盪時維持移位致能訊號於非作用位準（請求項 4）；啟動時開啟第一閘控元件、關閉第二閘控元件以移位第二位元（請求項 5），將第一時脈訊號驅動至作用位準以開啟之（請求項 6），於移位致能訊號致能且來源時脈訊號為第一邏輯位準時為之，移位致能訊號致能且反相來源時脈訊號為第二邏輯位準時，第二時脈訊號驅動至非作用位準（請求項 7）；開啟第二閘控元件、關閉第一閘控元件以移位第一位元（請求項 8），將第二時脈訊號驅動至作用位準以開啟之（請求項 9），於移位致能訊號致能且來源時脈訊號為第二邏輯位準時為之，移位致能訊號致能且反相來源時脈訊號為第一邏輯位準時，第一時脈訊號驅動至非作用位準（請求項 10）。文字層之請求項 7 於「first logic level」後印句點再接「the second clock signal」；依文字層原樣記錄，未在原頁影像核對。本審查不評估依附請求項之範圍。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 26 頁第 7 欄第 21–25 行）將第 1 圖列為反熔絲記憶胞之電路圖；第 2 圖為第 1 圖反熔絲記憶胞之平面佈局；第 3 圖為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖（各條目以分號結束，依印刷原樣）。PDF 第 23 頁第 1 欄第 61 行至第 2 欄第 16 行（發明背景一節）：第 1 圖為說明反熔絲記憶胞基本概念之電路圖，第 2 與第 3 圖分別為其平面與剖面圖；記憶胞含將位元線 BL 耦接至反熔絲元件 12 下極板之傳輸（存取）電晶體 10，字線 WL 耦接存取電晶體 10 之閘極，記憶胞極板電壓 Vcp 耦接反熔絲元件 12 之上極板以程式化之；存取電晶體 10 之閘極 14 與反熔絲元件 12 之上極板 16 以同一多晶矽層構成並橫越主動區 18；各多晶矽層下之主動區形成薄閘極氧化層 20；閘極 14 兩側為擴散區 22 與 24，擴散區 24 耦接位元線。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–10 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US8266483B2 claims a method for operating a register stage having a first latch and a second latch arranged in a master-slave flip-flop configuration for storing a first bit of data and a second bit of data respectively, comprising: a) decoupling the first latch from a serial input terminal and decoupling the second latch from the first latch at the same time while a source clock signal oscillates; and b) initiating a shifting operation on either a high logic level of the source clock or a low logic level of the source clock for shifting one of the first bit of data and the second bit of data.",
+            "limitations": [
+              "Preamble: a method for operating a register stage having a first latch and a second latch arranged in a master-slave flip-flop configuration for storing a first bit of data and a second bit of data respectively.",
+              "a) Decoupling the first latch from a serial input terminal and decoupling the second latch from the first latch at the same time while a source clock signal oscillates.",
+              "b) Initiating a shifting operation on either a high logic level of the source clock or a low logic level of the source clock for shifting one of the first bit of data and the second bit of data."
+            ],
+            "dependentClaimBoundary": "All 10 claims are printed on PDF pages 33-34 (printed columns 22-24); Claim 1 starts on PDF page 33 in column 22 on the line after \"What is claimed is:\" (about line 61) and ends on PDF page 34 in column 23, lines 1-4, with \"second bit of data.\"; Claim 2 follows. The numbering and dependency of Claims 2-10 are taken from the PDF text layer (the page images were checked for Claim 1 and the start of Claim 2 only): Claim 1 is the only independent claim; Claim 2 depends on Claim 1, Claims 3 and 5 on Claim 2, Claim 4 on Claim 3 (printed \"claim3\" without a space in the text layer) and Claims 6-10 each on the claim before. They add decoupling by turning off a first gating device between the first latch and the serial input terminal and a second gating device between the two latches (Claim 2); turning them off by driving first and second clock signals to an inactive logic level (Claim 3), keeping a shift enable signal inactive while the source clock oscillates (Claim 4); initiating by turning on the first gating device with the second off to shift the second bit (Claim 5), by driving a first clock signal to an active logic level (Claim 6), when a shift enable signal is enabled while the source clock signal is at a first logic level, the second clock signal being driven to an inactive logic level when the shift enable signal is enabled while an inverted source clock signal is at a second logic level (Claim 7); turning on the second gating device with the first off to shift the first bit (Claim 8), by driving the second clock signal to the active logic level (Claim 9), when the shift enable signal is enabled while the source clock signal is at the second logic level, the first clock signal being driven to the inactive logic level when the shift enable signal is enabled while an inverted source clock signal is at the first logic level (Claim 10). The text layer prints a period after \"first logic level\" in Claim 7 before \"the second clock signal\"; recorded as the text layer gives it, not checked on the page image. The scope of the dependent claims is not assessed here.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 26, printed column 7, lines 21-25) lists FIG. 1 as a circuit diagram of an anti-fuse memory cell; FIG. 2 as a planar layout of the anti-fuse memory cell of FIG. 1; and FIG. 3 as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x (each entry ends with a semicolon, as printed). PDF page 23, column 1, line 61 to column 2, line 16 (under BACKGROUND OF THE INVENTION): FIG. 1 is a circuit diagram of the basic concept of an anti-fuse memory cell, and FIGS. 2 and 3 its planar and cross-sectional views; the cell has a pass, or access, transistor 10 coupling a bitline BL to the bottom plate of anti-fuse device 12, a wordline WL coupled to the gate of access transistor 10, and a cell plate voltage Vcp coupled to the top plate of anti-fuse device 12 for programming it; the gate 14 of access transistor 10 and the top plate 16 of anti-fuse device 12 are of the same polysilicon layer and extend across active area 18; a thin gate oxide 20 lies under each polysilicon layer in the active area; diffusion regions 22 and 24 are on either side of gate 14, diffusion region 24 being coupled to a bitline. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-10, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為反熔絲記憶胞之電路圖。PDF 第 23 頁第 1 欄第 61 行至第 2 欄第 16 行說明之。第 1 圖位於同一圖頁左上（三圖同印於一張正立圖頁），圖說印「Figure 1 (Prior Art)」。root 讀到電晶體 10，其閘極由 WL（左側箭頭）驅動，上端以圓點接於頂部雙箭頭垂直線 BL，下端接電容符號 12，其另一極板接 Vcp（底部箭頭）。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a circuit diagram of an anti-fuse memory cell. PDF page 23, column 1, line 61 to column 2, line 16 describe it. FIG. 1 is at the upper left of the sheet (all three figures on one upright sheet); caption printed \"Figure 1 (Prior Art)\". Root found a transistor 10 with its gate driven from WL (arrowhead from the left), its upper terminal joined at a dot to a vertical double-arrowed line BL at the top, and its lower terminal to a capacitor symbol 12 whose other plate goes to Vcp (arrowhead at the bottom). This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 2 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 1 圖反熔絲記憶胞之平面佈局。PDF 第 23 頁第 1 欄第 61 行至第 2 欄第 16 行說明之。第 2 圖位於圖頁右上，圖說印「Figure 2 (Prior Art)」。root 讀到平面佈局：寬斜線垂直帶 16（上標 Vcp）與較窄斜線垂直帶 14（上標 WL）橫越水平矩形 18，矩形右端有打叉之方形接觸窗；虛線剖面線沿矩形延伸，兩端各有向上箭頭與「x」；箭號 10 指向 WL 交叉處、箭號 12 指向 Vcp 交叉處。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a planar layout of the anti-fuse memory cell of FIG. 1. PDF page 23, column 1, line 61 to column 2, line 16 describe it. FIG. 2 is at the upper right of the sheet; caption printed \"Figure 2 (Prior Art)\". Root found a planar layout: a wide hatched vertical strip 16 (Vcp above it) and a narrower hatched vertical strip 14 (WL above it) cross a horizontal rectangle 18 that ends at the right with a square contact marked with an X; a dashed section line runs along the rectangle with an upward arrow and \"x\" at each end; arrow 10 points to the crossing at WL and arrow 12 to the crossing at Vcp. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 23,
+            "discussionColumn": 1,
+            "note": {
+              "zh": "第 3 圖（PDF 第 3 頁，第 1/20 張）於圖式簡單說明（PDF 第 26 頁第 7 欄）列為第 2 圖反熔絲記憶胞沿 x-x 線之剖面圖。PDF 第 23 頁第 1 欄第 61 行至第 2 欄第 16 行說明之。第 3 圖位於圖頁下半，圖說印「Figure 3 (Prior Art)」。root 讀到沿表面線之剖面：寬斜線閘極 16（端子 Vcp）與較窄斜線閘極 14（端子 WL）各位於薄層 20（標示兩次）之上；兩閘極之間為擴散區 22，右側擴散區 24 具端子 BL；結構下方有括號 18。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 3, sheet 1 of 20) is listed in the brief description (PDF page 26, column 7) as a cross-sectional view of the anti-fuse memory cell of FIG. 2 along line x-x. PDF page 23, column 1, line 61 to column 2, line 16 describe it. FIG. 3 is in the lower half of the sheet; caption printed \"Figure 3 (Prior Art)\". Root found a cross-section along a surface line: a wide hatched gate 16 (terminal Vcp) and a narrower hatched gate 14 (terminal WL), each on a thin layer 20 (labelled twice); a diffusion region 22 between them and a diffusion region 24 at the right with the terminal BL; a bracket 18 under the structure. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "kilopass",
@@ -24004,7 +24271,98 @@
         ],
         "note": "Original USPTO publication in a Google-hosted PDF copy, independently visually checked. Complete inventors and the printed (73) assignee Kilopass Technologies, Inc. are retained, without a present-owner conclusion. Page 1 lists division of 09/982,314 filed 2001-10-17. Page 18 additionally prints 09/995,641 filed 2001-09-18; the literal 995 is retained and not silently changed to 955. priorityDate remains null because this bounded review does not resolve the differing related-application statements into a reliable earliest-priority summary. Certificate pages 27–28, signed 2006-09-26, insert references in title-page item [56]; the reviewed title, inventors, application and grant date are unaffected. The printed 349-day adjustment and terminal disclaimer are historical notices, not current-expiry evidence. Related-application dates are printed observations only, not legal priority or a complete family. The complete typed statements are in the source audit; this metadata UI does not expand every relationship. Claim 1, substantive figure interpretation, current legal status, expiration and commercial product mapping remain unverified."
       },
-      "frontPageBibliography": null
+      "frontPageBibliography": null,
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6956258B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+        "reviewedOn": "2026-11-20",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 28,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/31/d8/f0/180e8512f9e4c1/US6956258.pdf",
+          "pdfSHA256": "4202f2f5773c15e4aa12a665749bca220ef85187f990c34ee4ff67a94de63128",
+          "date": "2005-10-18",
+          "dateKind": "published",
+          "page": 25,
+          "printedColumn": 16
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch67-audit.json#US6956258B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US6956258B2 請求項 1 界定一種可用於具有選擇線與存取線之記憶體陣列的可重複程式化記憶胞，包含：MOS 場效電晶體（閘極、其下之閘極介電層，以及位於兩者之下、彼此間隔以界定通道區之第一與第二摻雜半導體區）；MOS 資料儲存元件（導電結構、其下之超薄介電層，以及位於兩者之下並耦接於電晶體第一摻雜區之第一摻雜半導體區），其超薄介電層可選擇性崩潰為多個崩潰狀態之一；耦接於電晶體閘極之選擇線段；耦接於電晶體第二摻雜區之第一存取線段；以及耦接於儲存元件導電結構之第二存取線段。",
+            "limitations": [
+              "前言：一種可用於具有選擇線與存取線之記憶體陣列的可重複程式化記憶胞。",
+              "MOS 場效電晶體，具有閘極、位於閘極之下之閘極介電層，以及位於閘極介電層與閘極之下、彼此間隔以界定其間通道區之第一與第二摻雜半導體區。",
+              "MOS 資料儲存元件，具有導電結構、位於其下之超薄介電層，以及位於超薄介電層與導電結構之下之第一摻雜半導體區；該第一摻雜區耦接於 MOS 場效電晶體之第一摻雜區；超薄介電層可選擇性崩潰為多個崩潰狀態之一。",
+              "耦接於 MOS 場效電晶體閘極之選擇線段。",
+              "耦接於 MOS 場效電晶體第二摻雜半導體區之第一存取線段。",
+              "耦接於 MOS 資料儲存元件導電結構之第二存取線段。"
+            ],
+            "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 25–26 頁（印刷欄 16–18）；請求項 1 始於 PDF 第 25 頁第 16 欄「What is claimed is:」之下一行（約第 45 行），止於 PDF 第 26 頁第 17 欄第 1–2 行「structure of the MOS data storage element.」，請求項 2 隨後開始。請求項 2–16 之編號與依附關係取自 PDF 文字層（原頁影像僅核對請求項 1 與請求項 2 開頭）：請求項 1、5、8、10 與 12 為獨立請求項；請求項 2–4 依附請求項 1，請求項 6–7 依附請求項 5，請求項 9 依附請求項 8，請求項 11 依附請求項 10，請求項 13、15 與 16 依附請求項 12，請求項 14 依附請求項 13。請求項 5 為一種可重複程式化記憶體陣列：列線、行線、至少一共用線，以及位於交叉點、各含請求項 1 之 MOS 場效電晶體與 MOS 資料儲存元件之記憶胞，一條行線耦接電晶體第二摻雜區或儲存元件導電結構，一條共用線耦接儲存元件導電結構或電晶體第二摻雜區。請求項 8 為一種可重複程式化記憶體陣列，各記憶胞為選擇電晶體與資料儲存元件串聯於行線與共用線之間，選擇電晶體閘極耦接列線，資料儲存元件以可選擇性崩潰為多個崩潰狀態之一的超薄介電層儲存資料。請求項 10 為一種可重複程式化非揮發性記憶胞：選擇電晶體與資料儲存元件（導電結構、超薄介電層與第一摻雜區）串聯，選擇電晶體閘極可受控以定址該記憶胞，超薄介電層可選擇性崩潰為多個崩潰狀態之一。請求項 12 為一種可重複程式化 MOS 資料儲存元件，藉崩潰其超薄介電層程式化，並以感測流經之電流讀取，超薄介電層可選擇性崩潰為多個崩潰狀態之一。依附請求項 1 者界定：與第一摻雜區整合之第二摻雜區（請求項 2）；閘極介電層與超薄介電層由同一超薄閘極氧化層形成（請求項 3）；閘極介電層厚於超薄介電層（請求項 4）。依附請求項 5 者界定相同之第二摻雜區（請求項 6）與共同氧化層（請求項 7）。請求項 9 與 11 界定資料儲存元件為 MOS 電容。依附請求項 12 者界定：超薄介電層為閘極氧化層（請求項 13），其厚度小於 50 埃（請求項 14）；施加可變電壓於選擇電晶體閘極之手段（請求項 15）；以預定臨界值判定程式化之電流感測手段，且記憶胞以改變該臨界值而邏輯抹除（請求項 16）。文字層之請求項 10 讀為「underlying Said conductive for physical Storage of data」，請求項 15 提及選擇電晶體（文字層印「Said Select transistor」）而請求項 12 未引入選擇電晶體；皆依文字層原樣記錄，未在原頁影像核對。PDF 第 27–28 頁為更正證明書，僅於 (56) 項補列參考文獻，未更正任何請求項。本審查不評估依附請求項之範圍。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 19 頁第 3 欄第 39–45 行）將第 1 圖列為依本發明之記憶體陣列一部分之示意電路圖；第 2 圖為第 1 圖所示記憶體陣列一部分之局部佈局圖；第 3 圖為對應第 2 圖之記憶體陣列部分之積體電路結構剖面圖。PDF 第 19 頁第 4 欄第 58 行至 PDF 第 20 頁第 5 欄第 20 行：第 1 圖示出記憶體陣列 100 之任意 4×4 部分，含 16 個記憶胞，各由一 MOS 電晶體與一 MOS 半電晶體構成；以列 R1 與行 C1 交叉點之記憶胞為例，n 通道 MOS 電晶體 115（選擇電晶體）之閘極接列線 R1、源極接源極線 S1、汲極接 MOS 半電晶體 111 之一端，半電晶體 111 之閘極接行線 C1；其餘記憶胞為半電晶體與電晶體對 112/116、113/117、114/118、125/121、126/122、127/123、128/124、131/135、132/136、133/137、134/138、145/141、146/142、147/143 與 148/144。PDF 第 20 頁第 5 欄第 52 行至第 6 欄第 40 行：第 2 圖為記憶體陣列 100 一部分之局部佈局圖 200，第 3 圖為依第 2 圖佈局、對應電晶體與半電晶體對 115/111 與 121/125 之 MOS 積體電路 300 剖面；主動區光罩圖案 213 形成含溝槽 302 與 314 之氧化隔離及 p 井主動區 313；超薄閘極氧化層 312；閘極光罩圖案 211、214、221 與 224 形成半電晶體 111 與 125 之閘極 311 與 301（以及未示出之半電晶體 112、126 與其他半電晶體之閘極），圖案 R1 與 R2 形成兼作選擇電晶體 115、121、116 與 122 閘極之列線；n+ 區 306、308 與 310，其中 308 為擴散源極線之一部分；接觸窗光罩圖案 210、215、220 與 225；虛線金屬圖案 C1 與 C2 形成行線。圖式簡單說明頁（PDF 第 19 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–16 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US6956258B2 claims a reprogrammable memory cell useful in a memory array having select and access lines, comprising: a MOS field effect transistor (a gate, a gate dielectric underlying it, and first and second doped semiconductor regions underlying both, spaced apart to define a channel region); a MOS data storage element (a conductive structure, an ultra-thin dielectric underlying it, and a first doped semiconductor region underlying both and coupled to the transistor's first doped region), whose ultra-thin dielectric can be selectively broken down into one of a plurality of breakdown states; a select line segment coupled to the transistor gate; a first access line segment coupled to the transistor's second doped region; and a second access line segment coupled to the storage element's conductive structure.",
+            "limitations": [
+              "Preamble: a reprogrammable memory cell useful in a memory array having select and access lines.",
+              "A MOS field effect transistor having a gate, a gate dielectric underlying the gate, and first and second doped semiconductor regions underlying both the gate dielectric and the gate in a spaced apart relationship to define a channel region there between.",
+              "A MOS data storage element having a conductive structure, an ultra-thin dielectric underlying it and a first doped semiconductor region underlying both, that first doped region being coupled to the first doped region of the MOS field effect transistor; the ultra-thin dielectric can be selectively broken down into one of a plurality of breakdown states.",
+              "A select line segment coupled to the gate of the MOS field effect transistor.",
+              "A first access line segment coupled to the second doped semiconductor region of the MOS field effect transistor.",
+              "A second access line segment coupled to the conductive structure of the MOS data storage element."
+            ],
+            "dependentClaimBoundary": "All 16 claims are printed on PDF pages 25-26 (printed columns 16-18); Claim 1 starts on PDF page 25 in column 16 on the line after \"What is claimed is:\" (about line 45) and ends on PDF page 26 in column 17, lines 1-2, with \"structure of the MOS data storage element.\"; Claim 2 follows. The numbering and dependency of Claims 2-16 are taken from the PDF text layer (the page images were checked for Claim 1 and the start of Claim 2 only): Claims 1, 5, 8, 10 and 12 are independent; Claims 2-4 depend on Claim 1, Claims 6-7 on Claim 5, Claim 9 on Claim 8, Claim 11 on Claim 10, Claims 13, 15 and 16 on Claim 12 and Claim 14 on Claim 13. Claim 5 recites a reprogrammable memory array of row lines, column lines, at least one shared line and memory cells at the crosspoints, each with the MOS field effect transistor and MOS data storage element of Claim 1, a column line coupled to the transistor's second doped region or to the storage element's conductive structure, and a shared line coupled to the storage element's conductive structure or to the transistor's second doped region. Claim 8 recites a reprogrammable memory array whose cells each have a select transistor in series with a data storage element between a column line and a shared line, the select transistor gate on a row line, the storage element storing data in an ultra-thin dielectric that can be selectively broken down into one of a plurality of breakdown states. Claim 10 recites a reprogrammable non-volatile memory cell: a select transistor in series with a data storage element (conductive structure, ultra-thin dielectric, first doped region), the select transistor gate controllable to address the cell, the ultra-thin dielectric capable of being selectively broken down into one of a plurality of breakdown states. Claim 12 recites a reprogrammable MOS data storage element programmed by breaking down its ultra-thin dielectric and read by sensing a current through it, the dielectric capable of being selectively broken down into one of a plurality of breakdown states. The claims on Claim 1 add a second doped region integrated with the first (Claim 2); the gate dielectric and the ultra-thin dielectric formed from a common layer of ultra-thin gate oxide (Claim 3); a gate dielectric thicker than the ultra-thin dielectric (Claim 4). The claims on Claim 5 add the same second doped region (Claim 6) and common oxide layer (Claim 7). Claims 9 and 11 make the data storage element a MOS capacitor. The claims on Claim 12 add a gate-oxide ultra-thin dielectric (Claim 13) less than 50 angstroms thick (Claim 14); means for applying a variable voltage to the gate of the select transistor (Claim 15); current sensing means that indicate the cell is programmed when the current is above a predetermined threshold, the memory cell being logically erased by changing that threshold (Claim 16). The text layer reads Claim 10 as \"underlying Said conductive for physical Storage of data\", and Claim 15 refers to a select transistor (\"Said Select transistor\" in the text layer), which Claim 12 does not introduce; both recorded as the text layer gives them, not checked on the page image. PDF pages 27-28 are a Certificate of Correction that adds references to item (56) only and corrects no claim. The scope of the dependent claims is not assessed here.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 19, printed column 3, lines 39-45) lists FIG. 1 as a schematic circuit diagram of a portion of a memory array in accordance with the present invention; FIG. 2 as a partial layout diagram of a portion of the memory array represented by FIG. 1; and FIG. 3 as a cross-section diagram of an integrated circuit structure for the portion of the memory array corresponding to FIG. 2. PDF page 19, column 4, line 58 to PDF page 20, column 5, line 20: FIG. 1 shows an arbitrary 4 by 4 portion of memory array 100 with 16 memory cells, each a MOS transistor and a MOS half-transistor; the cell at the crosspoint of row R1 and column C1 has an n-channel MOS transistor 115 (the select transistor) with its gate on row line R1, its source on source line S1 and its drain on one terminal of the MOS half-transistor 111, whose gate is connected to column line C1; the other cells are the half-transistor and transistor pairs 112/116, 113/117, 114/118, 125/121, 126/122, 127/123, 128/124, 131/135, 132/136, 133/137, 134/138, 145/141, 146/142, 147/143 and 148/144. PDF page 20, column 5, line 52 to column 6, line 40: FIG. 2 shows a partial layout diagram 200 for a portion of memory array 100, and FIG. 3 a cross-section of a MOS integrated circuit 300 for the pairs 115/111 and 121/125 per the FIG. 2 layout: the active region mask pattern 213 forms the oxide isolation with trenches 302 and 314 and the p well active region 313; an ultra-thin gate oxide 312; gate mask patterns 211, 214, 221 and 224 form the gates 311 and 301 of half-transistors 111 and 125 (as well as the gates, not shown, of half-transistors 112 and 126 and other half-transistors), and the patterns R1 and R2 the row lines that also serve as the gates of select transistors 115, 121, 116 and 122; n+ regions 306, 308 and 310, region 308 being part of a diffused source line; contact mask patterns 210, 215, 220 and 225; the dashed metal patterns C1 and C2 form the column lines. The brief-description page (PDF19) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-16, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 19,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/15 張，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 19 頁第 3 欄）列為依本發明之記憶體陣列一部分之示意電路圖。PDF 第 19 頁第 4 欄第 58 行至 PDF 第 20 頁第 5 欄第 20 行說明之。root 讀到記憶體陣列 100（左上箭號）：四條垂直行線 C1–C4 與自左延伸之四條水平列線 R1–R4，以及止於右側之水平線 S1（位於 R1 與 R2 之間）與 S2（位於 R3 與 R4 之間），下標數字皆下降印出；每行兩組各四個電晶體符號：自上而下為閘極以圓點接於行線之元件（111–114）、閘極位於 R1 之元件（115–118）、閘極位於 R2 之元件（121–124）及閘極接於行線之元件（125–128），R1 與 R2 元件之接點接至 S1；下組以 131–134、135–138（R3）、141–144（R4）與 145–148 圍繞 S2 重複之。與所引段落一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 15; caption printed \"FIG. 1\") is listed in the brief description (PDF page 19, column 3) as a schematic circuit diagram of a portion of a memory array in accordance with the present invention. PDF page 19, column 4, line 58 to PDF page 20, column 5, line 20 describe it. Root found memory array 100 (arrow at the upper left): four vertical column lines C1 to C4 and four horizontal row lines R1 to R4 drawn from the left, and horizontal lines S1 (between R1 and R2) and S2 (between R3 and R4) ending at the right, all subscript digits printed lowered; in each column two groups of four transistor symbols: from the top a device whose gate is joined to the column line by a dot (111-114), a device whose gate sits on R1 (115-118), a device whose gate sits on R2 (121-124) and a device whose gate is joined to the column line (125-128), the R1 and R2 devices meeting at a node tied to S1; the lower group repeats this with 131-134, 135-138 (on R3), 141-144 (on R4) and 145-148 around S2. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 20,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 2/15 張，圖說印「FIG. 2」）於圖式簡單說明列為第 1 圖所示記憶體陣列一部分之局部佈局圖。PDF 第 20 頁第 5 欄第 52 行至第 6 欄第 40 行說明之。root 讀到佈局 200（左上箭號）：兩條各介於一對虛線之間的垂直帶（左為行線 C1、右為 C2，下標下降印出）；每帶上下各一矩形，內有打叉之方形接觸窗（左上 210 位於圖案 211 上、右上 220 位於 221 上、左下 215 位於 214 上、右下 225 位於 224 上）；三條水平帶 R1、S1 與 R2 橫越兩帶，兩端皆標示；主動區 213（左）與 223（右）標於 R2 之下；成對箭號指向各帶：111 與 112 位於上方矩形之下、115 與 116 指 R1 帶、121 與 122 指 R2 帶、125 與 126 位於下方矩形之上。與所引段落一致。",
+              "en": "FIG. 2 (PDF page 4, sheet 2 of 15; caption printed \"FIG. 2\") is listed in the brief description as a partial layout diagram of a portion of the memory array represented by FIG. 1. PDF page 20, column 5, line 52 to column 6, line 40 describe it. Root found layout 200 (arrow at the upper left): two vertical strips, each between a pair of dashed lines (the column line C1 at the left, C2 at the right; digits lowered); at the top and bottom of each strip a rectangle holding a square contact marked with an X (210 upper left over pattern 211, 220 upper right over 221, 215 lower left over 214, 225 lower right over 224); three horizontal bands R1, S1 and R2 cross both strips, each labelled at both ends; the active regions 213 (left) and 223 (right) are marked below R2; arrow pairs point to the strips: 111 and 112 below the upper rectangles, 115 and 116 at the R1 band, 121 and 122 at the R2 band, 125 and 126 above the lower rectangles. This is consistent with the cited passage."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 20,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 3 圖（PDF 第 5 頁，第 3/15 張，圖說印「FIG. 3」）於圖式簡單說明列為對應第 2 圖之記憶體陣列部分之積體電路結構剖面圖。PDF 第 20 頁第 5 欄第 53 行至第 6 欄第 40 行說明之。圖頁轉印四分之一圈（圖說於右側向上讀，頁首仍正立）。root 讀到剖面 300：基板帶兩端各有斜線溝槽區（一端 302、另一端 314），表面有標示四次之薄斜線氧化層 312；長閘極 301 位於 302 之上、長閘極 311 位於 314 之上，各有端子 VC1；兩者之間為短閘極 R1（端子 VR1）與 R2（端子 VR2）；表面三個 n+ 區：310（311 與 R1 之間）、308（R1 與 R2 之間，具端子 VS1）與 306（R2 與 301 之間）；R1 與 R2 之下各印「p」；井區標號 313 加底線；箭號 111、115、121 與 125 指入 311、R1、R2 與 301 之下的區域。端子之 C、R、S 下降印出。與所引段落一致。",
+              "en": "FIG. 3 (PDF page 5, sheet 3 of 15; caption printed \"FIG. 3\") is listed in the brief description as a cross-section diagram of an integrated circuit structure for the portion of the memory array corresponding to FIG. 2. PDF page 20, column 5, line 53 to column 6, line 40 describe it. The sheet is printed turned a quarter turn (the caption reads upward at the right; the sheet header stays upright). Root found cross-section 300: a substrate band with a hatched trench region at each end (302 at one end, 314 at the other) and a thin hatched oxide layer 312 along the surface, labelled four times; a long gate 301 over 302 and a long gate 311 over 314, each with a terminal VC1; between them the short gates R1 (terminal VR1) and R2 (terminal VR2); three n+ regions at the surface: 310 (between 311 and R1), 308 (between R1 and R2, with the terminal VS1) and 306 (between R2 and 301); a \"p\" under R1 and under R2; the well label 313 printed underlined; arrows 111, 115, 121 and 125 point into the regions under 311, R1, R2 and 301. The C, R and S of the terminals are printed lowered. This is consistent with the cited passage."
+            }
+          }
+        ]
+      }
     },
     {
       "editorialVendorId": "kilopass",

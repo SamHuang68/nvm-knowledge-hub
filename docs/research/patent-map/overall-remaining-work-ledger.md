@@ -1,3 +1,21 @@
+Claim67 實際進度 — 2026-11-20T16:51:05.510Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim67 在既有公報 US6956258B2（Kilopass）與 US7940595B2、US8082476B2、US8266483B2（Sidense）各加上一筆有界的 Claim 1 review，Claim review 數由 293 增為 297；沒有新增公報或 metadata 紀錄。其餘 86 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批四案是 A1（index-batch12：eligible 為 null、decision 為 eligible-metadata-only、有 builderInput），基準為 Claim66 檢查點 0c93340 加上更正批 b92d625（只改稽核 JSON，受綁資料集未變）。四案都走 AGY 三方 Claim 1 分支，AGY 與 OpenAI round-4 讀值都與 root 逐字相符；US7940595B2 Claim 1 一處行尾連字號「bit-|lines」由 root 依同一請求項兩處行內「bitlines」判讀為 bitlines（主控裁示：root 可判定，不屬 G04）。圖像觀察者：四案的 OpenAI 圖頁與 round-5 簡要說明影像都與 root 渲染圖逐點同灰階並進入；US6956258B2 PDF19 與 US7940595B2 PDF27 的 round-6 簡要說明影像是同一 PDF 頁的另一渲染尺寸，保留不進入（已放行的規則 (i)），兩案限制句寫明該頁的影像觀察者為 root 與 AGY。本批另有 US9230813B2 在選案時擱置（簡要說明「FIGS. 1-3 are prior art ...」合併條目，待 G01）。
+
+文字審查為 AGY gemini-4-hydrogen-high（跨供應商），一次一案：US8082476B2、US8266483B2 經 r1–r3 定稿；US6956258B2（r1、r2、r5、r6）與 US7940595B2（r1–r6）以 r6 定稿：r1–r4 草稿缺規則 (i) 句（草稿片段沿用 Claim66 形式，而 Claim66 沒有這類頁），r5 補上，r6 納入 r5 採納的兩項意見；未修訂該案的輪次沒有該案草稿，整批重建的未審草稿另存。US7940595B2 的請求項印在第 23–26 欄，r3 依 r2 審查更正（root 增補紀錄，原紀錄未重寫），r3–r6 皆經完整審查。
+
+隔離審查為 AGY gemini-4-hydrogen-high（Codex 無額度），分兩包各一輪（兩回合形式，依主控常設接受）。Required 5 項：4 項採納（選案腳本 4 處改名殘留：docstring 的範本路徑、folders 字串、前一批選案的註解、task id 註解），1 項不採納（root approval 的範本句在執行時依 BRIEF_NOT_ENTERED 改寫，實際輸出正確）；Optional 採納 1 項。另依主控要求修正前一批指稱被整字改名誤改的 5 處，並以批次名清冊與檢查（凡與 0c93340、claim66-apply-receipt、claim66-integration 同句的批次名須為 Claim66）涵蓋選案腳本、20 支目標檔、root approval 與管線。隔離審查之後的改動只有選案腳本與 root approval（4 份差異，由整合者審閱，未經第二輪隔離審查）及 4 支目標檔的選案 SHA 釘選值。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim67-apply-receipt.json（SHA256 ade2016ef9fbfdcdf1e5c82f842c2c74325757086b1249420eb08ec2a3899339）；claim67-post-apply-check.json（SHA256 c75412c4760cde85c35fc538afe974a2ed31a8709c5ed922ed4724e28424fd1b）；claim-review-batch67/local-test-receipt.json（SHA256 b761f9ce989e84b7bc635e8b152420aaf19e77e70450b9af99f2bc1abe6319ce）；claim-review-batch67/manifest.json（SHA256 9174ccfa7c0a4db5311af81706cfa92959f95c56056ab8a4ee641f1a04802528）；claim67-integration/candidate/apply-manifest.json（SHA256 4b0036e1a72668c14d749e7d8279ad3278b7473125b9ce119eae4704c08e1e3c）；claim67-root-verification.json。
+
+---
+
 Claim66 實際進度 — 2026-11-20T13:56:10.927Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim66 在既有公報 US6654284B2、US6740556B1（eMemory）、US8750019B2（Crossbar）與 US9336849B2（Everspin）各加上一筆有界的 Claim 1 review，Claim review 數由 289 增為 293；沒有新增公報或 metadata 紀錄。其餘 90 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
