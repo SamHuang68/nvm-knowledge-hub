@@ -1,3 +1,25 @@
+Claim65 實際進度 — 2026-11-20T06:03:37.783Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim65 在既有公報 US9230633B2、US9361964B1（Everspin）、US6566706B1（SST）與 US10964388B2（Crossbar）各加上一筆有界的 Claim 1 review，Claim review 數由 285 增為 289；沒有新增公報或 metadata 紀錄。其餘 94 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。批次號 64 未寫入 R（Claim64 結案時沒有成案）。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。測試收據的說明欄誤寫成「four-test plan … 4 pass」（衍生管線腳本把測試數當成案數替換）；實測欄位為 3 通過／共 3，root 另寫勘誤紀錄，收據本身不改。本批候選以 Claim63 提交（d875996）後的 R 為基準產生；批次腳本由已執行的 Claim58 腳本（上一個 API 分支批）以計數的逐字替換衍生，root approval 的權限文字逐字保留既有歷史並接上 Claim59–63 交付紀錄、Claim64 結案與 Claim65 句。案件依主控 2026-11-20 裁決走 API Claim 1 分支：OpenAI Claim 1 讀值（三案第 4 輪、US10964388B2 第 9 輪）是獨立的跨供應商觀察者，四案都與 root 逐字一致；US9230633B2 的 AGY Claim 1 執行失敗、沒有轉寫，未重跑；其餘三案的 AGY 讀值各有一處與 root 不同，root 回原頁重看後維持自己的讀法，AGY 轉寫原樣保留為異議。首次使用已放行的工具變更：(ii) 與 (iii-b) 合併版（(iii-b) 本批無作用）、(iv)（US10964388B2 封包第 37 頁不含 Claim 1）、(iv-b)（選案、source contract、root approval 的第四道封包頁檢查）與每案一種 API 任務家族的斷言；(i)、(iii-c) 與 Claim62 裁決本批未用。圖像觀察者：US9230633B2、US9361964B1、US6566706B1 的 OpenAI 圖頁與簡要說明影像與 root 渲染圖逐點同灰階，照常進入（17 頁）；US10964388B2 的 Claude API cv1 影像（Anthropic，與作者同供應商）為 1700×2200、root 渲染圖為 1275×1650，不逐點比對、不進觀察者，該案圖頁的觀察者是 root 與 AGY。root 紀錄在 claim60、claim61、claim61r、claim52 資料夾，來源在 claim60-source、claim61-source、claim52-source；選案改為每案綁定含有該案的 source receipt（審查前 root 自行找到並修正）。root 勘誤三份（US10964388B2 的 Claim 1 行號、US6566706B1 FIG. 2C 的 W 應為印刷的 w、Claim52 圖紀錄把印刷觀察列為不確定）都只更正紀錄說明，紀錄內容不變，列入 root approval 的 ERRATA。AGY 觀察者執行在 agy.exe 8803c289（claim52 的執行）與 397f0acb（claim60、claim61、claim61r 的執行）；文字審查與隔離審查在 91bd7720。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 285 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim65-20261120T060332Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+
+接受範圍：四案的 Claim 1 由 root 讀原頁後與 OpenAI 觀察者比對。圖 1–3 每頁與簡要說明頁有一次 AGY 讀圖；三案另有 OpenAI 讀圖。差異 root 都回原頁重看：US6566706B1 FIG. 2C 由 root 勘誤更正自己的 W，其餘維持自己的讀法並記錄。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+
+文字審查：AGY gemini-4-hydrogen-high（Gemini，與作者 Claude 跨供應商），每案每輪一次、一次一個執行。r1 四案，US6566706B1 有 3 項 Required，全部採納；r2 四案 Required 0，四案於 r2 定稿。OpenAI 與 Claude API 停用，未使用 API 文字審查。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。
+
+已知限制：隔離審查由 AGY gemini-4-hydrogen-high 執行一輪（Codex 無額度；與作者 Claude 跨供應商；與文字審查者為同一供應商與模型，分開執行、輸入不同）。回答為兩回合，runner 的單回合檢查停下、未寫結果收據；依主控常設接受的形式由腳本檢查通過，runner 檢查不變，未重跑。Required 1 項屬實（assemble-finalization 說明文字），以 write-specs 第 3 次執行修正；可選 3 項：1 項不採（審查附件摘要截取所致）、1 項屬實但列入下次衍生修正清單（已執行腳本的註解）、1 項採納（權限文字補 Claim64 結案）。審查後修正由主控以 diff 審查通過，未再送第二輪隔離審查。
+
+擱置：US5386158A（API 分支且圖數少於 3）、US6801456B1（root 讀印刷減號 U+2212、API 讀連字號，比對規則不改）列入缺口表；US7259410B2 依主控裁決續擱置。缺口表其餘項目不變。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim65-apply-receipt.json（SHA256 1dd6506e5655f42e5a3b437b7c2efa6f179a0524456f83fc9b070a1f52fbb632）；claim65-post-apply-check.json（SHA256 c04e38736bf2395d85a2f8b1f655085764dd492e4303572b5f2ed005a918ab80）；claim-review-batch65/local-test-receipt.json（SHA256 05e668393a24a1969cd07f57e659470f30a5ce0315c4702da7bf56104f7385af）；claim-review-batch65/manifest.json（SHA256 7751fa3e5d26d080f49b8ca9db83477153b9b7f56488df2949278e89bd2afdba）；claim65-integration/candidate/apply-manifest.json（SHA256 37330781a51ce43ed45767703aea9ae2e6407661e503b1663bd93cfa3740926b）；claim65-root-verification.json。
+
+---
+
 Claim63 實際進度 — 2026-11-20T04:03:05.052Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim63 在既有公報 US6882574B2、US6885587B2、US6888190B2、US6922363B2、US6952369B2（eMemory）與 US8411485B2、US8450710B2（Crossbar）各加上一筆有界的 Claim 1 review，Claim review 數由 278 增為 285；沒有新增公報或 metadata 紀錄。其餘 98 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。

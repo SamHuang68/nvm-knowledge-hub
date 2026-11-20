@@ -59826,7 +59826,98 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1926943
                 },
-                "filingDate": "2001-10-31"
+                "filingDate": "2001-10-31",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6566706B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-20",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 26,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/24/f8/20/bbf0269436d26a/US6566706.pdf",
+                    "pdfSHA256": "55f763b3531208516a9e0301e580d48038046dc3c1b7a834bd2465f20ef97b83",
+                    "date": "2003-05-20",
+                    "dateKind": "published",
+                    "page": 24,
+                    "printedColumn": 14
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch65-audit.json#US6566706B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US6566706B1 請求項 1 界定一種電性可程式化可抹除記憶體元件之陣列，包含：具第一導電型之半導體材料基板；形成於基板上之記憶胞陣列；形成於基板上方、電性耦合至記憶胞之第一組多條平行間隔導電材料線；形成於基板上方、電性連接至記憶胞之第二組多條平行間隔導電材料線；以及形成於基板上、鄰接記憶胞陣列之連接帶區（strap region），該連接帶區包含：第一組導電材料線穿越其中並完全穿越連接帶區之第一連接帶單元、各連接至第一連接帶單元之一中一條第一組導電材料線之第一組多個導電金屬接觸窗、第二組導電材料線於其中終止而未完全穿越連接帶區之第二連接帶單元，以及各連接至第二連接帶單元之一中一條第二組導電材料線之第二組多個導電金屬接觸窗。",
+                      "limitations": [
+                        "前言：一種電性可程式化可抹除記憶體元件之陣列。",
+                        "具第一導電型之半導體材料基板。",
+                        "形成於基板上之記憶胞陣列。",
+                        "第一組多條平行間隔之導電材料線，形成於基板上方並電性耦合至記憶胞。",
+                        "第二組多條平行間隔之導電材料線，形成於基板上方並電性連接至記憶胞。",
+                        "連接帶區，形成於基板上並鄰接記憶胞陣列，包含：第一連接帶單元，第一組導電材料線穿越其中並完全穿越連接帶區；第一組多個導電金屬接觸窗，各連接至第一連接帶單元之一中的一條第一組導電材料線；第二連接帶單元，第二組導電材料線於其中終止而未完全穿越連接帶區；以及第二組多個導電金屬接觸窗，各連接至第二連接帶單元之一中的一條第二組導電材料線。"
+                      ],
+                      "dependentClaimBoundary": "全部 38 項請求項印於 PDF 第 24–26 頁（印刷欄 14–18）；請求項 1 始於 PDF 第 24 頁第 14 欄「What is claimed is:」之下一行（第 25 行號標記之上），止於第 50 行號標記之後一行。root 從原頁影像讀取編號與依附關係：請求項 1 與 19 為獨立請求項；請求項 2、4、6、12 依附請求項 1，3 依附 2，5 依附 4，7、9、15、16、17 依附 6，8 依附 7，10 依附 9，11 依附 10，13、14 依附 12，18 依附 17；請求項 20、21、22、24、26、32 依附請求項 19，23 依附 22，25 依附 24，27、29、35、36、37 依附 26，28 依附 27，30 依附 29，31 依附 30，33、34 依附 32，38 依附 37。請求項 19 界定同一陣列但具多個連接帶區，各形成於基板上並交錯設於記憶胞陣列相鄰部分之間，每一連接帶區包含請求項 1 之第一與第二連接帶單元及第一與第二組金屬接觸窗。附屬項界定：每一記憶胞具浮動閘極與第二導電型之第一區，第二組導電線連接至各第一區（請求項 2），第一組導電線具形成控制閘極之部分（請求項 3）；第一方向平行之隔離區與其間主動區（請求項 4），導電線沿垂直之第二方向延伸（請求項 5）；沿第一方向之記憶胞列，各連接帶單元對齊一列（請求項 6），第二連接帶單元對齊並鄰接一列之末端（請求項 7），第一連接帶單元對齊並鄰接第二連接帶單元（請求項 8）；成對記憶胞共用第一區、具一對浮動閘極（請求項 9），每列一對第一組導電線具控制閘極部分（請求項 10），自其延伸之接觸引線與位於兩線間之接觸窗（請求項 11）；接觸引線（請求項 12）為 L 形（請求項 13）或直線形（請求項 14）；接觸窗對齊一列之中心（請求項 15）或位於一列之有效寬度內（請求項 16）；第一組導電線沿列連續延伸、第二組沿第一方向延伸（請求項 17）及第一、第二組金屬導管（請求項 18）；第一組導電線連續穿越陣列部分與連接帶區（請求項 20）；第二組導電線穿越一陣列部分而不完全穿越任何連接帶區（請求項 21）；請求項 22–38 依附請求項 19 重述請求項 2–18 之特徵。原文請求項 9 印為「different from the first conductivity」，請求項 18 與 38 印為「a first plurality of metal conduit each of which extends」，依印刷原樣保留。這些請求項的範圍未在此審查。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 19 頁第 4 欄）將第 1 圖列為非揮發性記憶胞陣列及鄰接之習知連接帶區之上視圖；第 2A 圖為本發明方法第一步驟用以形成隔離區之半導體基板上視圖；第 2B 圖為沿 1—1 線之結構剖面圖，示本發明之初始處理步驟；第 2C 圖為第 2B 圖結構之下一處理步驟（形成隔離區）之上視圖；第 2D 圖為第 2C 圖結構沿 1—1 線之剖面圖，示形成之隔離條；第 2E 圖為第 2C 圖結構沿 1—1 線之剖面圖，示可形成於半導體基板之兩種隔離區：LOCOS 或淺溝槽；第 3A–3M 圖（一則說明涵蓋十三個子圖）為沿第 2C 圖 2—2 線之剖面圖，依序示第 2C 圖結構之後續處理步驟，以形成分離閘極型浮動記憶胞之非揮發性記憶體陣列。PDF 第 18 頁第 1 欄第 52 行至第 2 欄第 7 行：第 1 圖示習知連接帶區設計：記憶胞陣列 2 旁之連接帶區 1，陣列由主動區 3 之行與隔離區 4 之行交錯；成對記憶胞 5 之列具字線 6 與源極線 7，每對兩條字線 6 共用一條源極線 7（字線連接浮動閘極記憶胞之控制閘極）；連接帶單元 8 形成於穿越連接帶區 1 之控制閘極 6 與源極線 7 上；之後以陣列上方、與之絕緣之金屬線形成連至控制閘極線 6 與源極線 7 之電接觸（原文印為「9a and 9a」）。PDF 第 20 頁第 5 欄第 39 行至第 6 欄第 67 行：第 2A 圖之半導體基板 10（宜為 P 型）；沉積第一絕緣層 12（氧化物，約 80 Å）、第一多晶矽層 14（700 至 800 Å）與氮化矽層 18（約 1000 Å）（第 2B 圖）；塗佈光阻 19，以 Y（行）方向條紋 16 蝕刻去除氮化矽 18、多晶矽 14 與絕緣層 12（第 2C 圖），條紋間距 W 可小至最小微影尺寸；第 2D 圖示主動區 17 與隔離區 16 交錯；於溝槽中形成隔離材料 20a（LOCOS）或 20b（淺溝槽，STI）並移除氮化物（第 2E 圖）；另述非自對準之替代方法。PDF 第 21 頁第 7 欄第 14 行至 PDF 第 23 頁第 11 欄第 27 行：第 3A 至 3M 圖為主動區結構與第 2B、2E 圖正交之剖面（連接帶區之第 4A–4M 圖步驟穿插其間）：氮化物層 22（第 3A 圖）；以光阻 23 與遮罩 30（第 5 圖）遮罩並蝕刻氮化物，形成向下至多晶矽 14 之第一溝槽 26（第 3B 圖）；氧化形成透鏡狀氧化物 42 與氧化物間隔物 44（第 3C、3D 圖）；於間隔物間蝕刻多晶矽 14 與氧化物 12 至基板 10（第 3E 圖）；氧化物側壁 48、植入之第一區（源極）50 與絕緣間隔物 52（第 3F 圖）；厚多晶矽層 54（第 3G 圖）；凹陷之多晶矽塊 56 及其上之氧化層 58（第 3H 圖）；移除氮化物 22（原文印為「FIGS. 31 and 41」）及間隔物外之多晶矽 14，形成第二溝槽 60 與尖銳邊緣 62（第 3I、3J 圖）；多晶矽 14 端部之氧化物 64 與厚多晶矽 66（第 3K 圖）；多晶矽間隔物 68（第 3L 圖）；氮化物間隔物 74、第二區（汲極）78、自對準矽化物 80、多晶矽化物 82、BPSG 84、接觸窗 86 與位元線 88（第 3M 圖）；第 3M 圖中區 50/78 為源極與汲極，通道區 92 位於其間，多晶矽間隔物 68 為控制閘極，其下部 94 鄰接浮動閘極 14、上部 96 突出於其尖銳邊緣 62 之上，每對鏡像記憶胞共用一個源極區 50。本審查僅涵蓋上述說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–38 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US6566706B1 claims an array of electrically programmable and erasable memory devices comprising: a substrate of semiconductor material having a first conductivity type; an array of memory cells formed on the substrate; a first plurality of parallel spaced apart lines of a conductive material formed over the substrate and electrically coupled to the memory cells; a second plurality of parallel spaced apart lines of a conductive material formed over the substrate and electrically connected to the memory cells; and a strap region formed on the substrate and adjacent to the memory cell array, the strap region including: first strap cells through which the first lines completely traverse the strap region; a first plurality of conductive metal contacts each connected to one of the first lines in one of the first strap cells; second strap cells in which the second lines terminate without completely traversing the strap region; and a second plurality of conductive metal contacts each connected to one of the second lines in one of the second strap cells.",
+                      "limitations": [
+                        "Preamble: an array of electrically programmable and erasable memory devices.",
+                        "A substrate of semiconductor material having a first conductivity type.",
+                        "An array of memory cells formed on the substrate.",
+                        "A first plurality of parallel spaced apart lines of a conductive material formed over the substrate and electrically coupled to the memory cells.",
+                        "A second plurality of parallel spaced apart lines of a conductive material formed over the substrate and electrically connected to the memory cells.",
+                        "A strap region formed on the substrate and adjacent to the memory cell array, including: first strap cells through which the first plurality of conductive material lines traverse, wherein the first plurality of conductive material lines completely traverse across the strap region; a first plurality of conductive metal contacts each of which is connected to one of the first plurality of conductive material lines in one of the first strap cells; second strap cells in which the second plurality of conductive material lines terminate without completely traversing across the strap region; and a second plurality of conductive metal contacts each of which is connected to one of the second plurality of conductive material lines in one of the second strap cells."
+                      ],
+                      "dependentClaimBoundary": "All 38 claims are printed on PDF pages 24-26 (printed columns 14-18); Claim 1 starts on PDF page 24, column 14, on the line after \"What is claimed is:\" (just above gutter mark 25) and ends on the line just after gutter mark 50. Root read their numbering and dependency from the original page images: Claims 1 and 19 are independent; Claims 2, 4, 6 and 12 depend on Claim 1, Claim 3 on Claim 2, Claim 5 on Claim 4, Claims 7, 9, 15, 16 and 17 on Claim 6, Claim 8 on Claim 7, Claim 10 on Claim 9, Claim 11 on Claim 10, Claims 13 and 14 on Claim 12 and Claim 18 on Claim 17; Claims 20, 21, 22, 24, 26 and 32 depend on Claim 19, Claim 23 on Claim 22, Claim 25 on Claim 24, Claims 27, 29, 35, 36 and 37 on Claim 26, Claim 28 on Claim 27, Claim 30 on Claim 29, Claim 31 on Claim 30, Claims 33 and 34 on Claim 32 and Claim 38 on Claim 37. Claim 19 recites the same array with a plurality of strap regions, each formed on the substrate and disposed in an interlaced fashion between adjacent portions of the memory cell array, each strap region including the first and second strap cells and first and second metal contacts of Claim 1. The dependent claims recite: each cell with a floating gate and a first region of the second conductivity type, the second lines connected to the first regions (Claim 2), and the first lines with portions forming control gates (Claim 3); parallel isolation regions in a first direction with active regions between them (Claim 4), the lines extending in a perpendicular second direction (Claim 5); rows of cells in a first direction with each strap cell aligned with a row (Claim 6), the second strap cells aligned and adjacent to an end of a row (Claim 7) and the first strap cells aligned and adjacent to the second strap cells (Claim 8); pairs of cells sharing a first region with a pair of floating gates (Claim 9), a pair of first lines per row with control-gate portions (Claim 10) and contact leads from them with contacts between the pair (Claim 11); contact leads (Claim 12) that are L-shaped (Claim 13) or linearly shaped (Claim 14); contacts aligned to a center of a row (Claim 15) or within an effective width of a row (Claim 16); the first lines continuous along a row and the second lines in the first direction (Claim 17) with first and second pluralities of metal conduit (Claim 18); the first lines continuously traversing the array portions and the strap regions (Claim 20); the second lines traversing one array portion without completely traversing any strap region (Claim 21); and Claims 22-38 repeating on Claim 19 the features of Claims 2-18. Claim 9 is printed \"different from the first conductivity\" and Claims 18 and 38 \"a first plurality of metal conduit each of which extends\"; kept as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 19, printed column 4) lists FIG. 1 as a top view of an array of non volatile memory cells and a conventional strap region formed adjacent thereto; FIG. 2A as a top view of a semiconductor substrate used in the first step of the method of the invention to form isolation regions; FIG. 2B as a cross sectional view of the structure taken along the line 1—1 showing the initial processing steps; FIG. 2C as a top view of the structure showing the next step in the processing of the structure of FIG. 2B, in which isolation regions are formed; FIG. 2D as a cross sectional view of the structure in FIG. 2C taken along the line 1—1 showing the isolation stripes formed; FIG. 2E as a cross sectional view of the structure in FIG. 2C taken along the line 1—1 showing the two types of isolation regions that can be formed in the semiconductor substrate: LOCOS or shallow trench; and FIGS. 3A–3M (one entry for the thirteen views) as cross sectional views taken along the line 2—2 of FIG. 2C showing in sequence the next steps in the processing of the structure of FIG. 2C, in the formation of a non volatile memory array of floating memory cells of the split gate type. PDF page 18, column 1, line 52 to column 2, line 7: FIG. 1 illustrates a known strap region design: a strap region 1 beside a memory cell array 2 of columns of active regions 3 interlaced with columns of isolation regions 4; rows of memory cell pairs 5 with word lines 6 and source lines 7, each pair having two word lines 6 and sharing a single source line 7 (the word line connected to the control gate of the floating gate memory cell); strap cells 8 are formed on the control gates 6 and source lines 7 as they traverse the strap region 1; electrical contacts (printed \"9a and 9a\") are then formed onto the control gate lines 6 and source lines 7 by metal lines above the array, insulated from it. PDF page 20, column 5, line 39 to column 6, line 67: the semiconductor substrate 10 of FIG. 2A (preferably P type); a first insulation layer 12 (oxide, about 80 Å), a first polysilicon layer 14 (700 to 800 Å) and a silicon nitride layer 18 (about 1000 Å) are deposited (FIG. 2B); photo-resist 19 is applied and the nitride 18, polysilicon 14 and insulation 12 are etched away in stripes 16 in the Y or column direction (FIG. 2C), the distance W between stripes as small as the smallest lithographic feature; FIG. 2D shows active regions 17 interlaced with isolation regions 16; an isolation material 20a (LOCOS) or 20b (shallow trench, STI) is formed in the grooves and the nitride removed (FIG. 2E); a non self-aligned alternative is also described. PDF page 21, column 7, line 14 to PDF page 23, column 11, line 27: FIGS. 3A to 3M show cross sections of the active region structure orthogonal to FIGS. 2B and 2E (the strap region steps of FIGS. 4A-4M interleaved): a nitride layer 22 (FIG. 3A); masking with photo-resist 23 and the mask 30 of FIG. 5 and a nitride etch forming first trenches 26 down to polysilicon 14 (FIG. 3B); oxidation forming a lens shaped oxide 42 and oxide spacers 44 (FIGS. 3C and 3D); etching of polysilicon 14 and oxide 12 between the spacers to the substrate 10 (FIG. 3E); oxide side walls 48, implanted first (source) regions 50 and insulation spacers 52 (FIG. 3F); a thick polysilicon layer 54 (FIG. 3G); recessed poly blocks 56 under an oxide layer 58 (FIG. 3H); removal of the nitride 22 (printed \"FIGS. 31 and 41\") and of polysilicon 14 outside the spacers, forming second trenches 60 and sharp edges 62 (FIGS. 3I and 3J); oxide 64 on the ends of polysilicon 14 and a thick polysilicon 66 (FIG. 3K); poly spacers 68 (FIG. 3L); nitride spacers 74, second (drain) regions 78, salicide 80, polycide 82, BPSG 84, contacts 86 and a bit line 88 (FIG. 3M); in FIG. 3M the regions 50/78 are source and drain, the channel region 92 lies between them, the poly spacers 68 are the control gates with a lower portion 94 beside the floating gate 14 and an upper portion 96 over its sharp edge 62, and each mirror pair of cells shares a single source region 50. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-38, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 18,
+                      "discussionColumn": 1,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/16 張，與第 5 圖同張，圖說印「FIG. 1 (PRIOR ART)」）於圖式簡單說明（PDF 第 19 頁第 4 欄）列為非揮發性記憶胞陣列及鄰接之習知連接帶區上視圖。PDF 第 18 頁第 1 欄第 52 行至第 2 欄第 7 行說明之。root 讀到：左側連接帶區 1（尺寸線）由三個連接帶單元 8（尺寸線）組成，右側為記憶胞陣列 2（箭頭線）；上方箭頭標示交錯之行 3 與 4（3 4 3 4 3 4 3 4 3）；水平之字線 6 與源極線 7 組成成對記憶胞列 5（兩個大括號，各為 6、7、6）；各線自陣列延伸入連接帶區，止於加寬之連接帶單元，其上有方形接觸窗（內有 X 之方框）：H 形加寬端之接觸窗 9a 與窄線上之 9b；陣列中各對之間亦有成列之方形接觸窗。標號 9a 印了兩次，說明書亦印為「9a and 9a」，依原樣保留。與所引段落一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 16, which also holds FIG. 5; caption printed \"FIG. 1 (PRIOR ART)\") is listed in the brief description (PDF page 19, column 4) as a top view of an array of non volatile memory cells and a conventional strap region formed adjacent thereto. PDF page 18, column 1, line 52 to column 2, line 7 describe it. Root found a strap region 1 (dimension line) of three strap cells 8 (dimension lines) at the left and the memory cell array 2 (arrow line) at the right; arrows from the top mark alternating columns 3 and 4 (3 4 3 4 3 4 3 4 3); horizontal word lines 6 and source lines 7 form rows of cell pairs 5 (two braces, each 6, 7, 6); the lines run from the array into the strap region and end in widened strap cells carrying square contacts (boxes with an X): contacts 9a in H-shaped widened ends and 9b on a narrow line; rows of square contacts lie in the array between the pairs. The label 9a is printed twice, as the specification prints \"9a and 9a\"; kept as printed. This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 20,
+                      "discussionColumn": 5,
+                      "note": {
+                        "zh": "第 2A–2E 圖（PDF 第 3 頁，第 2/16 張，圖說分別印「FIG. 2A」至「FIG. 2E」）於圖式簡單說明各有一則說明（見說明書邊界欄）。PDF 第 20 頁第 5 欄第 39 行至第 6 欄第 67 行說明之。root 讀到：第 2A 圖為基板 10（加底線）上視圖，上下緣為波浪線，兩側有剖面箭頭 1；第 2B 圖為基板 10 上由下而上之層 12、14、18；第 2C 圖為基板 10（箭頭）上之垂直條紋 16（三個標號），兩條紋線間標距離 w（雙箭頭；圖中印小寫 w，說明書稱「distance W」），兩側剖面箭頭 1、上下剖面箭頭 2，右下有 x-y 座標；第 2D 圖為基板 10 上三個由層 12、14、18、19 疊成之堆疊，箭頭 17 指堆疊（主動區）、箭頭 16 指其間（隔離區）；第 2E 圖為層 12 與 14 之堆疊，第一、二堆疊間表面有扁圓氧化區 20a（LOCOS），其後堆疊間有嵌入基板之方塊 20b（加底線，淺溝槽）。與所引段落一致。",
+                        "en": "FIGS. 2A-2E (PDF page 3, sheet 2 of 16; captions printed \"FIG. 2A\" to \"FIG. 2E\") each have their own entry in the brief description (see the specification boundary). PDF page 20, column 5, line 39 to column 6, line 67 describe them. Root found: FIG. 2A, a top view of substrate 10 (underlined) with wavy top and bottom edges and section arrows 1 at both sides; FIG. 2B, layers 12, 14 and 18 from the bottom on substrate 10; FIG. 2C, vertical stripes 16 (three labels) across substrate 10 (arrow), a distance w (double arrow; printed lower case, the specification's \"distance W\") between two stripe lines, section arrows 1 at the sides and 2 at top and bottom, and an x-y axis pair at the lower right; FIG. 2D, three stacks of layers 12, 14, 18 and 19 on substrate 10, arrows 17 pointing to the stacks (active regions) and arrows 16 to the gaps (isolation regions); FIG. 2E, stacks of layers 12 and 14 with a flat rounded oxide region 20a at the surface between the first two (LOCOS) and a block 20b (underlined) set into the substrate between the next ones (shallow trench). This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 21,
+                      "discussionColumn": 7,
+                      "note": {
+                        "zh": "第 3A–3M 圖（PDF 第 4–10 頁，第 3/16 至 9/16 張，每張與對應之第 4 圖連接帶區視圖同張，圖面旋轉四分之一圈印製；圖說分別印「FIG. 3A」至「FIG. 3M」）於圖式簡單說明以一則說明（第 3A–3M 圖）列為沿第 2C 圖 2—2 線之剖面圖。PDF 第 21 頁第 7 欄第 14 行至 PDF 第 23 頁第 11 欄第 27 行說明之。root 讀到主動區之十三個步驟（第 3A–3L 圖以箭頭標 17；最終結構之第 3M 圖無標號 17）：第 3A 圖基板 10 上之層 12、14 與厚層 22；第 3B 圖層 22 與光阻 23 之兩塊間形成溝槽 26；第 3C 圖溝槽底部之透鏡狀氧化物 42 與覆蓋層；第 3D 圖溝槽壁之間隔物 44，中央氧化物移除；第 3E 圖溝槽蝕刻至基板；第 3F 圖側壁 48、區 50 與間隔物 52；第 3G 圖填滿之厚層 54；第 3H 圖凹陷之塊 56 與其上之層 58；第 3I 圖移除層 22；第 3J 圖間隔物外之層 14 蝕除，留下邊緣 62 與第二溝槽 60；第 3K 圖氧化物 64 與厚層 66；第 3L 圖間隔物 68，區 50 以虛線表示；第 3M 圖間隔物 74、層 82、虛線之區 78 及其上之層 80、通道區 92、下部 94 與上部 96、層 84、兩側接觸窗 86、位元線 88 與其上之方框 112、114、116，以及剖面箭頭 6。說明書印為「FIGS. 31 and 41」指第 3I 與 4I 圖，依原樣保留。與所引段落一致。",
+                        "en": "FIGS. 3A-3M (PDF pages 4-10, sheets 3 to 9 of 16, each sheet also holding the matching strap-region view of FIG. 4, printed a quarter turn on the sheet; captions printed \"FIG. 3A\" to \"FIG. 3M\") are listed in the brief description in one entry (\"FIGS. 3A–3M\") as cross sectional views taken along the line 2—2 of FIG. 2C. PDF page 21, column 7, line 14 to PDF page 23, column 11, line 27 describe them. Root found thirteen steps of the active region (FIGS. 3A-3L mark it 17 with an arrow; FIG. 3M, the final structure, has no label 17): FIG. 3A, layers 12 and 14 and a thick layer 22 on substrate 10; FIG. 3B, a trench 26 between two blocks of layer 22 with photo-resist 23; FIG. 3C, a lens-shaped oxide 42 at the trench bottom under a covering layer; FIG. 3D, spacers 44 on the trench walls with the oxide centre removed; FIG. 3E, the trench etched to the substrate; FIG. 3F, side walls 48, region 50 and spacers 52; FIG. 3G, a thick filling layer 54; FIG. 3H, a recessed block 56 under a layer 58; FIG. 3I, layer 22 removed; FIG. 3J, layer 14 etched outside the spacers, leaving edges 62 and second trenches 60; FIG. 3K, oxide 64 and a thick layer 66; FIG. 3L, spacers 68 with region 50 drawn dotted; FIG. 3M, spacers 74, layers 82, dotted regions 78 with layers 80, channel regions 92, lower and upper portions 94 and 96, a layer 84, contacts 86 at both sides, a bit line 88 with boxes 112, 114 and 116 above it, and section arrows 6. The specification's \"FIGS. 31 and 41\" refers to FIGS. 3I and 4I; kept as printed. This is consistent with the cited passage."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US6580642B1",
@@ -75795,7 +75886,92 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1264968
                 },
-                "filingDate": "2015-01-13"
+                "filingDate": "2015-01-13",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US9230633B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-20",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 14,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/dc/9b/22/78076bd80730fb/US9230633.pdf",
+                    "pdfSHA256": "7ce439f82e165a4d820fe1784d919480944addf7cc368bed4a89516ec7983b7f",
+                    "date": "2016-01-05",
+                    "dateKind": "published",
+                    "page": 13,
+                    "printedColumn": 12
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch65-audit.json#US9230633B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US9230633B2 請求項 1 界定一種電路，包含：第一元件，用以接收與第一命令相關之第一信號及與第二命令相關之第二信號，第一信號使電路啟動與第一命令相關之第一系列事件，第二信號指示使電路啟動與第二命令相關之第二系列事件；以及重疊元件，配置為延遲第一系列事件之啟動，直到與第二命令相關之第二系列事件完成。",
+                      "limitations": [
+                        "前言：一種電路。",
+                        "第一元件，用以接收與第一命令相關之第一信號及與第二命令相關之第二信號；第一信號使電路啟動與第一命令相關之第一系列事件，第二信號指示使電路啟動與第二命令相關之第二系列事件。",
+                        "重疊元件，配置為延遲第一系列事件之啟動，直到與第二命令相關之第二系列事件完成。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 13–14 頁（印刷欄 12–13）；請求項 1 始於 PDF 第 13 頁第 12 欄「What is claimed is:」之下一行（第 5 與 10 行號標記之間），止於第 20 行號標記上方之「complete.」，其後為「2. The circuit as recited in claim 1」。root 由原頁影像讀取編號與依附關係：請求項 1、7、12 為獨立項；請求項 2、3、5、6 依附請求項 1，請求項 4 依附請求項 3；請求項 8–11 依附請求項 7；請求項 13–15、17–20 依附請求項 12，請求項 16 依附請求項 15。請求項 7 界定一種電路：預充電時序單元執行預充電命令之第一系列事件，啟動時序單元執行啟動命令之第二系列事件，兩系列在外部來源於預充電命令後等待之時脈週期數加上於啟動命令後等待之時脈週期數所構成之期間前完成。請求項 12 界定一種記憶體裝置：命令解譯器轉送來自外部來源之命令；時序單元接收第一命令；重疊電路接收第二命令，並在自時序單元收到完成信號前阻止其操作之啟動。附屬項記載：命令解譯器（請求項 2、8）；第二與第一系列事件之時序單元（請求項 3、4）；第一命令為啟動命令（請求項 5）；第二命令為預充電命令（請求項 6）；快取寫入事件（請求項 9、10）；延遲啟動時序單元之重疊電路（請求項 11）；預充電與啟動命令（請求項 13、14）；由快取至記憶體排之事件系列（請求項 15、16）；致能電路（請求項 17）；AND 閘（請求項 18）；磁性記憶體裝置（請求項 19）；外部來源之種類（請求項 20）。請求項 10 以「wherein the at least one event related to the second series of events」起始，此用語未見於請求項 7；依印刷原樣保留。這些請求項之範圍未審。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 8 頁第 1 欄）將第 1 圖列為包含可於執行操作時接收命令之記憶體裝置的範例系統之部分元件；第 2 圖為包含此種記憶體裝置之另一範例系統之部分元件；第 3 圖為與第 1、2 圖之記憶體裝置相關之時序圖。PDF 第 9 頁第 3 欄第 41 行至第 10 頁第 6 欄第 19 行：第 1 圖之系統 100 含記憶體裝置 102（例如 MRAM 裝置），可於執行操作時接收命令：命令解譯器 104 自外部來源 108 接收命令 106，將預充電命令 110 交給預充電時序單元 112（事件 114(1)–(N)），並將啟動命令 116 經重疊電路 122 交給啟動時序單元 118（事件 120(1)–(N)）；重疊電路（例如 AND 閘）在同時取得啟動命令與事件 114(N) 之後的完成信號 124 前保留啟動事件，使合併期間 tRP+tRCD 同時供預充電與啟動操作使用。PDF 第 10 頁第 6 欄第 20 行至第 11 頁第 8 欄第 52 行：第 2 圖之系統 200 含記憶體裝置 202、命令解譯器 204、來自外部來源 208 之命令 206、交給預充電時序單元 212（事件 214(1)–(N)）之預充電命令 210、交給啟動時序單元 218（事件 220(1)–(N)）之啟動命令 216；OR 閘 226 於完成信號 224 或來自致能電路 232 之致能信號 230 任一者到來時輸出就緒信號 228，重疊電路依就緒信號與啟動命令開始啟動事件。依印刷原樣，第 6 欄第 31 行與圖式皆稱重疊電路為 208，第 7 欄第 54–63 行與第 8 欄則稱 222（第 7 欄第 57 行另作「overlap circuit 122」）；依印刷原樣保留。PDF 第 11 頁第 8 欄第 58 行至第 12 頁第 9 欄第 51 行：第 3 圖之時序圖 300 橫跨時脈週期 302–316：預充電命令 322 啟動內部預充電操作 318 與期間 tRP 326；啟動命令 324 於時脈週期 306 到來，但內部啟動操作 320 等到預充電操作結束（時脈週期 308）才開始，使用合併期間 tRP+tRCD（326 與 328）；讀寫命令 330 於時脈週期 312 到來，啟動操作可延續超過 tRCD 328 再進行讀寫操作 332。本審查僅涵蓋上述說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US9230633B2 claims a circuit comprising: a first component to receive a first signal associated with a first command and a second signal associated with a second command, the first signal to cause the circuit to initiate a first series of events associated with the first command and the second signal indicating to cause the circuit to initiate a second series of events associated with the second command; and an overlap component configured to delay the initialization of the first series of events until the second series of events associated with the second command are complete.",
+                      "limitations": [
+                        "Preamble: a circuit.",
+                        "A first component to receive a first signal associated with a first command and a second signal associated with a second command; the first signal to cause the circuit to initiate a first series of events associated with the first command, and the second signal indicating to cause the circuit to initiate a second series of events associated with the second command.",
+                        "An overlap component configured to delay the initialization of the first series of events until the second series of events associated with the second command are complete."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 13-14 (printed columns 12-13); Claim 1 starts in column 12 on the line after \"What is claimed is:\" (between gutter marks 5 and 10) and ends with \"complete.\" just above gutter mark 20, before \"2. The circuit as recited in claim 1\". Root read their numbering and dependency from the original page images: Claims 1, 7 and 12 are independent; Claims 2, 3, 5 and 6 depend on Claim 1 and Claim 4 on Claim 3; Claims 8-11 depend on Claim 7; Claims 13-15 and 17-20 depend on Claim 12 and Claim 16 on Claim 15. Claim 7 recites a circuit: a precharge timing unit performing a first series of events for a precharge command; an activate timing unit performing a second series of events for an activate command; both series completing before a period equal to the clock cycles an external source waits after the precharge command plus those it waits after the activate command. Claim 12 recites a memory device: a command interpreter routing commands from an external source; a timing unit receiving a first command; an overlap circuit receiving a second command and preventing the initiation of its operations until a completion signal is received from the timing unit. The dependent claims recite: a command interpreter (Claims 2 and 8); timing units for the second and first series (Claims 3 and 4); the first command an activate command (Claim 5); the second command a precharge command (Claim 6); cache writing events (Claims 9 and 10); an overlap circuit delaying the activate timing unit (Claim 11); precharge and activate commands (Claims 13 and 14); the series of events, cache to memory bank (Claims 15 and 16); an enable circuit (Claim 17); an AND gate (Claim 18); a magnetic memory device (Claim 19); and kinds of external source (Claim 20). As printed, Claim 10 begins \"wherein the at least one event related to the second series of events\", which Claim 7 does not introduce; kept as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 8, printed column 1) lists FIG. 1 as select components of an example system including a memory device to receive a command while executing an operation; FIG. 2 as select components of another example system including such a memory device; and FIG. 3 as a timing diagram associated with the memory devices of FIGS. 1 and 2. PDF page 9, column 3, line 41 to PDF page 10, column 6, line 19: FIG. 1 illustrates a system 100 with a memory device 102 (e.g., an MRAM device) able to receive a command while executing an operation: a command interpreter 104 receives commands 106 from an external source 108, gives a precharge command 110 to a precharge timing unit 112 for events 114(1)-(N) and an activate command 116 to an activate timing unit 118, through an overlap circuit 122, for events 120(1)-(N); the overlap circuit (e.g., an AND gate) holds the activate events until it has both the activate command and a completion signal 124 after event 114(N), so that the combined period tRP+tRCD serves both the precharge and the activate operations. PDF page 10, column 6, line 20 to PDF page 11, column 8, line 52: FIG. 2 illustrates a system 200 with a memory device 202: a command interpreter 204, commands 206 from an external source 208, a precharge command 210 to a precharge timing unit 212 (events 214(1)-(N)), an activate command 216 to an activate timing unit 218 (events 220(1)-(N)); an OR gate 226 gives a ready signal 228 on either the completion signal 224 or an enable signal 230 from an enable circuit 232, and the overlap circuit starts the activate events on the ready signal and the activate command. As printed, column 6, line 31 names the overlap circuit 208, as the drawing does, while column 7, lines 54-63 and column 8 name it 222 (and column 7, line 57 \"overlap circuit 122\"); kept as printed. PDF page 11, column 8, line 58 to PDF page 12, column 9, line 51: FIG. 3 illustrates a timing diagram 300 over clock cycles 302-316: a precharge command 322 starts internal precharge operations 318 and the period tRP 326; the activate command 324 arrives during clock cycle 306, but internal activate operations 320 wait until the precharge operations end (clock cycle 308), using the combined period tRP+tRCD (326 and 328); the read/write command 330 comes at clock cycle 312, and the activate operations can run past tRCD 328 before the read/write operation 332. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 3,
+                      "discussionPage": 9,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 3 頁，第 1/5 張，圖於紙上旋轉四分之一圈印製，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 8 頁第 1 欄）列為包含可於執行操作時接收命令之記憶體裝置的範例系統之部分元件。PDF 第 9 頁第 3 欄第 41 行至第 10 頁第 6 欄第 19 行說明之。root 讀得系統 100（箭頭）：虛線框記憶體裝置 102 內，命令解譯器 104 接收來自框外外部來源 108 之命令 106，並將預充電命令 110 送至預充電時序單元 112，後者啟動事件 114(1)、114(2) … 114(N)；啟動命令 116 與事件 114(N) 後之完成 124 一同進入重疊電路 122（閘符號），再送至啟動時序單元 118，後者啟動事件 120(1)、120(2) … 120(N)。方塊文字為小型大寫字母，「Overlap Circuit」為大小寫混排；參考標號加底線。與所引段落一致。",
+                        "en": "FIG. 1 (PDF page 3, sheet 1 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 1\") is listed in the brief description (PDF page 8, column 1) as select components of an example system including a memory device to receive a command while executing an operation. PDF page 9, column 3, line 41 to PDF page 10, column 6, line 19 describe it. Root found system 100 (arrow): inside the dashed memory device 102, a command interpreter 104 takes commands 106 from an external source(s) 108 outside the box and sends a precharge command 110 to a precharge timing unit 112, which starts events 114(1), 114(2) ... 114(N); an activate command 116 and the completion 124 after event 114(N) enter an overlap circuit 122 (a gate symbol) feeding an activate timing unit 118, which starts events 120(1), 120(2) ... 120(N). Block texts are printed in small capitals and \"Overlap Circuit\" in mixed case; reference numerals are underlined. This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 4,
+                      "discussionPage": 10,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 4 頁，第 2/5 張，旋轉四分之一圈印製，圖說印「FIG. 2」）於圖式簡單說明列為包含可於執行操作時接收命令之記憶體裝置的另一範例系統之部分元件。PDF 第 10 頁第 6 欄第 20 行至第 11 頁第 8 欄第 52 行說明之。root 讀得系統 200（箭頭）：與第 1 圖相同之配置，標號改為 200 號段（記憶體裝置 202、命令解譯器 204、命令 206、預充電命令 210、具事件 214(1)–214(N) 之預充電時序單元 212、啟動命令 216、具事件 220(1)–220(N) 之啟動時序單元 218、完成 224），另有 OR 閘 226 接收完成 224 或來自虛線框外致能電路 232 之致能 230，並輸出就緒 228 至重疊電路。標號 208 同時標示重疊電路與外部來源。與所引段落一致（說明書對重疊電路標號之不一致見說明書邊界欄）。",
+                        "en": "FIG. 2 (PDF page 4, sheet 2 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 2\") is listed in the brief description as select components of another example system including a memory device to receive a command while executing an operation. PDF page 10, column 6, line 20 to PDF page 11, column 8, line 52 describe it. Root found system 200 (arrow): the arrangement of FIG. 1 with numerals in the 200s (memory device 202, command interpreter 204, commands 206, precharge command 210, precharge timing unit 212 with events 214(1)-214(N), activate command 216, activate timing unit 218 with events 220(1)-220(N), completion 224), plus an OR gate 226 that takes the completion 224 or an enable 230 from an enable circuit 232 outside the dashed box and gives a ready 228 to the overlap circuit. The numeral 208 labels both the overlap circuit and the external source(s). This is consistent with the cited passage (the specification's numbering of the overlap circuit is noted in the specification boundary)."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 5,
+                      "discussionPage": 11,
+                      "discussionColumn": 8,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 5 頁，第 3/5 張，旋轉四分之一圈印製，圖說印「FIG. 3」）於圖式簡單說明列為與第 1、2 圖之記憶體裝置相關之時序圖。PDF 第 11 頁第 8 欄第 58 行至第 12 頁第 9 欄第 51 行說明之。root 讀得時序圖 300：時脈波形具週期 302、304、306、308、310、312、314、316（其間有省略）；虛線上之圓形分別為預充電命令 322、啟動命令 324 與讀寫命令 330；錯開排列之方塊為內部預充電操作 318、內部啟動操作 320 與內部讀寫操作 332；虛線間之雙箭頭為 tRP 326 與 tRCD 328。與所引段落一致。",
+                        "en": "FIG. 3 (PDF page 5, sheet 3 of 5, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a timing diagram associated with the memory devices of FIGS. 1 and 2. PDF page 11, column 8, line 58 to PDF page 12, column 9, line 51 describe it. Root found timing diagram 300: a clock trace with cycles 302, 304, 306, 308, 310, 312, 314 and 316 (with gaps); circles on dashed lines for a precharge command 322, an activate command 324 and a read/write command 330; staggered boxes for internal precharge operation(s) 318, internal activate operation(s) 320 and internal read/write operation(s) 332; double arrows tRP 326 and tRCD 328 between the dashed lines. This is consistent with the cited passage."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US9293182B2",
@@ -76103,7 +76279,100 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1309719
                 },
-                "filingDate": "2016-02-24"
+                "filingDate": "2016-02-24",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US9361964B1",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-20",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 11,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/0b/9b/27/7eac24cb86a4b9/US9361964.pdf",
+                    "pdfSHA256": "0d49b9ff756c8b4d1ba8030ad148a4b5ea15bedfb7d1f5ae09cf62c21e9f87b8",
+                    "date": "2016-06-07",
+                    "dateKind": "published",
+                    "page": 10,
+                    "printedColumn": 11
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch65-audit.json#US9361964B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US9361964B1 請求項 1 界定一種於裝置上之信號線提供升壓電壓的方法，包含：以電壓產生器於節點產生第一供應電壓，其大小大於該裝置之邏輯供應電壓；偵測一信號轉換，該轉換表示裝置中一項對升壓電壓變動敏感之操作開始；使用節點之第一供應電壓將信號線驅動至升壓電壓；於以節點之第一供應電壓驅動信號線期間，執行該敏感操作；於執行該操作期間，將電壓產生器維持於停用狀態；以及於該敏感操作完成時重新啟用電壓產生器。",
+                      "limitations": [
+                        "前言：一種於裝置上之信號線提供升壓電壓的方法。",
+                        "以電壓產生器於節點產生第一供應電壓，第一供應電壓之大小大於裝置之邏輯供應電壓。",
+                        "偵測一信號轉換，該轉換表示裝置中一項對升壓電壓變動敏感之操作開始。",
+                        "使用節點之第一供應電壓將信號線驅動至升壓電壓。",
+                        "於以節點之第一供應電壓驅動信號線期間，執行裝置中對升壓電壓變動敏感之該操作。",
+                        "於執行該操作期間，將電壓產生器維持於停用狀態。",
+                        "於裝置中對升壓電壓變動敏感之該操作完成時，重新啟用電壓產生器。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 10–11 頁（印刷欄 11–14）；請求項 1 始於 PDF 第 10 頁第 11 欄「What is claimed is:」之下一行（第 40 與 45 行號標記之間），止於第 60 與 65 行號標記之間之「age is complete.」，其後為「2. The method of claim 1」。root 由原頁影像讀取編號與依附關係：請求項 1、8、14 為獨立項；請求項 2–5 依附請求項 1，請求項 6 依附請求項 5，請求項 7 依附請求項 6；請求項 9 依附請求項 8，請求項 10 依附請求項 9，請求項 11–13 依附請求項 10；請求項 15、17、18、20 依附請求項 14，請求項 16 依附請求項 15，請求項 19 依附請求項 18。請求項 8 界定一種電路：具電容、儲存升壓供應電壓電荷之節點；將節點充電至高於邏輯供應電壓之電壓產生器；狀態儲存電路；以及控制電路，偵測表示敏感操作開始之信號轉換、停用電壓產生器、於停用時儲存電壓產生器之狀態資訊，並於操作完成時利用該狀態資訊重新啟用之。請求項 14 界定一種於節點提供升壓電壓之方法：以電壓產生器產生高於邏輯供應電壓之升壓電壓；偵測表示敏感操作開始之信號轉換；據此停用電壓產生器並儲存停用之狀態資訊；於操作完成時利用所儲存之狀態資訊重新啟用電壓產生器。附屬項記載：於驅動信號線前或執行操作前停用電壓產生器（請求項 2、3）；於磁性記憶體裝置中驅動字元線（請求項 4）；停用時儲存狀態資訊並於重新啟用時使用（請求項 5），並於其上記載時脈狀態（請求項 6）與預充電電荷泵內部節點（請求項 7）；與電壓產生器一同停用之電荷泵（請求項 9），並於其上記載停止時脈（請求項 10）及儲存與使用時脈狀態、修改時脈、預充電內部節點（請求項 11–13）；停止時脈並儲存其狀態（請求項 15），請求項 16 依附其上；準備電荷泵以重新啟用（請求項 17）；以節點儲存之電荷驅動信號線（請求項 18），並於其上記載記憶體裝置中之字元線（請求項 19）；重新啟用時提供時脈（請求項 20）。請求項 2 與 3 印「further comprises deactivating」，請求項 18 印「of claim 14 further comprises driving」，請求項 15 提及「the clock signal」而先前請求項未引入；均依印刷原樣保留。這些請求項之範圍未審。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 5 頁第 2 欄）將第 1 圖列為依一示範實施例、含字元線驅動電路之記憶體裝置一部分之方塊圖；第 2 圖為顯示驅動字元線相關信號位準轉換時序之時序圖；第 3 圖為含字元線驅動電路及相關控制電路之記憶體裝置一部分之方塊圖。PDF 第 6 頁第 3 欄第 1 行至第 7 頁第 6 欄第 13 行：第 1 圖為記憶體裝置一部分之方塊圖，含記憶胞之記憶體陣列 110（僅示記憶胞 114），為電阻式元件（如具 MTJ 之 MRAM 記憶胞），各具選擇電晶體 112（薄氧化層、低臨界電壓），串接於位元線與源極線之間；字元線驅動器 120 所驅動之字元線 122 經電晶體 112 選取記憶胞 114；大於邏輯供應電壓之升壓字元線供應電壓產生於節點 130，該節點含作為電荷儲存之電容 132，並由電壓產生器 140（一實施例為電荷泵）供電；為在敏感操作（如啟動操作中之自我參考讀取）期間降低節點 130 之雜訊，電壓產生器 140 被停用，而電容 132 上儲存之電荷提供驅動字元線 122 所需之功率。PDF 第 7 頁第 6 欄第 14–67 行及第 8 頁第 7 欄第 1–52 行：第 2 圖為使用升壓字元線供應電壓之記憶體裝置中啟動操作之時序圖：第一轉換 202 表示自我參考讀取之開始，電壓產生器 140 於期間 244 被停用；字元線 122 於邊緣 212 與 214 之間被驅動時進行自我參考讀取；驅動字元線消耗字元線供應電壓之電荷（以急降 222 表示）；於下降邊緣 204 與 214 之後，電壓產生器 140 於期間 254 重新啟用，供應電壓以抽升步驟 224–227 回升，之後才進行下一操作（邊緣 206 與 216）。PDF 第 8 頁第 7 欄第 53 行至第 8 欄第 67 行：第 3 圖之記憶體裝置 300（一實施例為磁性記憶體裝置）含使用升壓字元線供應電壓之字元線驅動電路 320、記憶胞陣列 310（自旋力矩 MRAM 記憶胞；記憶胞 314）與自我參考讀取電路 360；耦接電壓產生器 340 與字元線驅動電路 320 之控制電路 350，於驅動字元線 322 期間停用電壓產生器 340；電壓產生器 340 含耦接節點 330 之電荷泵 346，節點之電容 332 以接地 334 為參考並儲存字元線供應電壓之電荷；時脈提供器 344 提供時脈給電荷泵 346，控制電路 350 以閘控時脈或停止時脈提供器 344 之方式，使時脈不致令電荷泵步進，以停用電荷泵。本審查僅涵蓋上述說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US9361964B1 claims a method of providing a boosted voltage on a signal line on a device, comprising: generating a first supply voltage at a node using a voltage generator, wherein magnitude of the first supply voltage is greater than that of a logic supply voltage for the device; detecting a signal transition signaling a beginning of an operation in the device that is sensitive to variations of the boosted voltage; driving the signal line to the boosted voltage using the first supply voltage at the node; while driving the signal line using the first supply voltage at the node, performing the operation in the device that is sensitive to variations of the boosted voltage; while performing the operation, maintaining the voltage generator in a deactivated state; and reactivating the voltage generator when the operation in the device that is sensitive to variations of the boosted voltage is complete.",
+                      "limitations": [
+                        "Preamble: a method of providing a boosted voltage on a signal line on a device.",
+                        "Generating a first supply voltage at a node using a voltage generator, wherein magnitude of the first supply voltage is greater than that of a logic supply voltage for the device.",
+                        "Detecting a signal transition signaling a beginning of an operation in the device that is sensitive to variations of the boosted voltage.",
+                        "Driving the signal line to the boosted voltage using the first supply voltage at the node.",
+                        "While driving the signal line using the first supply voltage at the node, performing the operation in the device that is sensitive to variations of the boosted voltage.",
+                        "While performing the operation, maintaining the voltage generator in a deactivated state.",
+                        "Reactivating the voltage generator when the operation in the device that is sensitive to variations of the boosted voltage is complete."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 10-11 (printed columns 11-14); Claim 1 starts in column 11 on the line after \"What is claimed is:\" (between gutter marks 40 and 45) and ends with \"age is complete.\" between gutter marks 60 and 65, before \"2. The method of claim 1\". Root read their numbering and dependency from the original page images: Claims 1, 8 and 14 are independent; Claims 2-5 depend on Claim 1, Claim 6 on Claim 5 and Claim 7 on Claim 6; Claim 9 depends on Claim 8, Claim 10 on Claim 9 and Claims 11-13 on Claim 10; Claims 15, 17, 18 and 20 depend on Claim 14, Claim 16 on Claim 15 and Claim 19 on Claim 18. Claim 8 recites a circuit: a node with capacitance storing charge for a boosted supply voltage; a voltage generator charging the node above a logic supply voltage; state storage circuitry; control circuitry that detects the signal transition beginning a sensitive operation, deactivates the voltage generator, stores state information of the generator when deactivated and reactivates it when the operation is complete using that state information. Claim 14 recites a method of providing a boosted voltage at a node: generating the boosted voltage with a voltage generator (above a logic supply voltage); detecting the signal transition beginning a sensitive operation; in response, deactivating the voltage generator and storing state information of the deactivation; reactivating the generator when the operation is complete, using the stored state information. The dependent claims recite: deactivating the voltage generator before driving the signal line or before performing the operation (Claims 2 and 3); driving a word line in a magnetic memory device (Claim 4); storing state information on deactivation and using it on reactivation (Claim 5), with the clock state (Claim 6) and precharging the charge pump internal nodes (Claim 7) on it; a charge pump deactivated with the generator (Claim 9), with stopping the clock (Claim 10) and storing and using the clock state, modifying the clock and precharging internal nodes (Claims 11-13) on it; stopping the clock and storing its state (Claim 15), with Claim 16 on it; preparing the charge pump for reactivation (Claim 17); driving a signal line with charge stored at the node (Claim 18), with a word line in a memory device (Claim 19) on it; and providing a clock on reactivation (Claim 20). As printed, Claims 2 and 3 read \"further comprises deactivating\" and Claim 18 \"of claim 14 further comprises driving\", and Claim 15 names \"the clock signal\", which no earlier claim introduces; kept as printed. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 5, printed column 2) lists FIG. 1 as a block diagram of a portion of a memory device including word line driver circuitry in accordance with an exemplary embodiment; FIG. 2 as a timing diagram showing timing of signal level transitions associated with driving a word line; and FIG. 3 as a block diagram of a portion of a memory device including word line driver circuitry and related control circuitry. PDF page 6, column 3, line 1 to PDF page 7, column 6, line 13: FIG. 1 is a block diagram of a portion of a memory device that includes a memory array 110 of memory cells (only memory cell 114 shown), resistive elements such as MRAM cells with an MTJ, each with a selection transistor 112 (thin-oxide, low threshold) in series between a bit line and a source line; a word line 122 driven by the word line driver 120 selects memory cell 114 through transistor 112; a boosted word line supply voltage, greater than the logic supply voltage, is generated at node 130, which includes capacitance 132 as a charge reservoir and is fed by a voltage generator 140 (in one embodiment a charge pump); to reduce noise at node 130 during sensitive operations such as the self-referenced read of an activate operation, the voltage generator 140 is deactivated, and the charge stored on capacitance 132 supplies the power needed to drive the word line 122. PDF page 7, column 6, lines 14-67 and PDF page 8, column 7, lines 1-52: FIG. 2 illustrates a timing diagram of activate operations in a memory device using a boosted word line supply voltage: a first transition 202 signals the beginning of a self-referenced read, and the voltage generator 140 is deactivated during the time period 244; while the word line 122 is driven between edges 212 and 214 the self-referenced read takes place; driving the word line depletes charge from the word line supply voltage (shown as an abrupt transition 222); after the falling edges 204 and 214 the voltage generator 140 is reactivated during time period 254 and the supply voltage is built back up in pumping steps 224-227 before a subsequent operation (edges 206 and 216). PDF page 8, column 7, line 53 to column 8, line 67: a memory device 300 (in one embodiment a magnetic memory device) includes word line driver circuitry 320 using a boosted word line supply voltage, an array 310 of memory cells (spin-torque MRAM cells; memory cell 314) and self-referenced read circuitry 360; control circuitry 350, coupled to the voltage generator 340 and the word line driver circuitry 320, deactivates the voltage generator 340 while the word line 322 is driven; the voltage generator 340 includes a charge pump 346 coupled to the node 330, whose capacitance 332 is referenced to ground 334 and stores charge for the word line supply voltage; a clock provider 344 provides a clock to the charge pump 346, and to deactivate the charge pump the control circuitry 350 prevents the clock from causing it to step, by gating off the clock or stopping the clock provider 344. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 6,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/3 張，與第 2 圖同張，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 5 頁第 2 欄）列為含字元線驅動電路之記憶體裝置一部分之方塊圖。PDF 第 6 頁第 3 欄第 1 行至第 7 頁第 6 欄第 13 行說明之。root 讀得方塊圖：方塊電壓產生器 140 供電至節點 130，節點經電容 132 接地並供電至方塊字元線驅動器 120；驅動器輸出 122 進入方塊記憶體陣列 110，接至與可變電阻 114（有箭頭穿過）串接之電晶體 112 之閘極，位於兩虛線之間。與所引段落一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 3, which also holds FIG. 2; caption printed \"FIG. 1\") is listed in the brief description (PDF page 5, column 2) as a block diagram of a portion of a memory device including word line driver circuitry. PDF page 6, column 3, line 1 to PDF page 7, column 6, line 13 describe it. Root found a block diagram: a box voltage generator 140 feeds a node 130, which has a capacitor 132 to ground and feeds a box word line driver 120; the driver output 122 runs into a box memory array 110 to the gate of a transistor 112 in series with a variable resistor 114 (an arrow through it), between dotted lines. This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 2,
+                      "discussionPage": 7,
+                      "discussionColumn": 6,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 2 頁，第 1/3 張，與第 1 圖同張，圖說印「FIG. 2」）於圖式簡單說明列為顯示驅動字元線相關信號位準轉換時序之時序圖。PDF 第 7 頁第 6 欄第 14 行至第 8 頁第 7 欄第 52 行說明之。root 讀得以信號位準對時間繪製之時序圖，含三條波形：ACTIVATE（上升邊緣 202、下降邊緣 204、上升邊緣 206）、WORD LINE 122（上升邊緣 212、下降邊緣 214、上升邊緣 216）與 WORD LINE SUPPLY VOLTAGE (NODE 130)（下降 222，之後以步階 224、225、226、227 回升至下一上升邊緣前）；垂直虛線標示期間 244 與 254（沿時間軸之雙箭頭）。與所引段落一致。",
+                        "en": "FIG. 2 (PDF page 2, sheet 1 of 3, which also holds FIG. 1; caption printed \"FIG. 2\") is listed in the brief description as a timing diagram showing timing of signal level transitions associated with driving a word line. PDF page 7, column 6, line 14 to PDF page 8, column 7, line 52 describe it. Root found a timing diagram of signal levels against time with three traces: ACTIVATE (rising edge 202, falling edge 204, rising edge 206), WORD LINE 122 (rising edge 212, falling edge 214, rising edge 216) and WORD LINE SUPPLY VOLTAGE (NODE 130) (a drop 222, then steps 224, 225, 226 and 227 back up before the next rising edge); vertical dashed lines mark the time periods 244 and 254 (double arrows along the time axis). This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 3,
+                      "discussionPage": 8,
+                      "discussionColumn": 7,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 3 頁，第 2/3 張，旋轉四分之一圈印製，圖說印「FIG. 3」）於圖式簡單說明列為含字元線驅動電路及相關控制電路之記憶體裝置一部分之方塊圖。PDF 第 8 頁第 7 欄第 53 行至第 8 欄第 67 行說明之。root 讀得記憶體裝置 300（加底線，無箭頭）：含時脈提供器 344 與電荷泵 346 之方塊電壓產生器 340 供電至節點 330，節點經電容 332 接至接地 334，並供電至方塊字元線驅動電路 320；其輸出 322 進入方塊記憶體陣列 310，接至與可變電阻 314 串接之電晶體 312；記憶體陣列連接方塊自我參考讀取電路 360；方塊控制電路 350 連接字元線驅動電路與電壓產生器。與所引段落一致。",
+                        "en": "FIG. 3 (PDF page 3, sheet 2 of 3, printed a quarter turn on the sheet; caption printed \"FIG. 3\") is listed in the brief description as a block diagram of a portion of a memory device including word line driver circuitry and related control circuitry. PDF page 8, column 7, line 53 to column 8, line 67 describe it. Root found memory device 300 (underlined, no arrow): a box voltage generator 340 holding a clock provider 344 and a charge pump 346 feeds a node 330 with a capacitor 332 to ground 334, which feeds a box word line driver circuitry 320; its output 322 runs into a box memory array 310 to a transistor 312 in series with a variable resistor 314; the memory array is joined to a box self-referenced read circuitry 360; a box control circuitry 350 is joined to the word line driver circuitry and to the voltage generator. This is consistent with the cited passage."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US9552849B2",
@@ -91289,7 +91558,102 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 4972721
                 },
-                "filingDate": "2018-10-23"
+                "filingDate": "2018-10-23",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US10964388B2",
+                  "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                  "reviewedOn": "2026-11-20",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 37,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/32/a2/bf/b9ddd65d211fec/US10964388.pdf",
+                    "pdfSHA256": "08a08e02612730571692c8d68e8c8a4e5bca1f7577d27ac73657f962709cb91f",
+                    "date": "2021-03-30",
+                    "dateKind": "published",
+                    "page": 36,
+                    "printedColumn": 35
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch65-audit.json#US10964388B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US10964388B2 請求項 1 界定一種形成兩端揮發性電阻切換記憶體元件之方法，包含：提供包含第一金屬材料之第一層結構；提供與第一層結構電性接觸之選擇器材料層；以及提供包含第二金屬材料、並與選擇器材料層電性接觸之第二層結構；其中第一金屬材料配置為因應施加於兩層結構間之電壓而提供導電粒子至選擇器材料；選擇器材料配置為允許第一金屬材料之導電粒子滲入選擇器材料層，並因應電壓超過該兩端電阻切換記憶體元件之啟動電壓而形成穿過選擇器材料之導電細絲；當施加於兩層結構間之電壓改變為大小小於啟動電壓之非零臨界電壓時，導電粒子之導電細絲變形並失去電性連續；第一層結構、選擇器材料層與第二層結構構成該兩端揮發性電阻切換記憶體元件。",
+                      "limitations": [
+                        "前言：一種形成兩端揮發性電阻切換記憶體元件之方法。",
+                        "提供包含第一金屬材料之第一層結構。",
+                        "提供與第一層結構電性接觸之選擇器材料層。",
+                        "提供包含第二金屬材料、並與選擇器材料層電性接觸之第二層結構。",
+                        "第一金屬材料配置為因應施加於第一層結構與第二層結構間之電壓，提供導電粒子至選擇器材料。",
+                        "選擇器材料配置為允許第一金屬材料之導電粒子滲入選擇器材料層，並因應電壓超過兩端電阻切換記憶體元件之啟動電壓，形成穿過選擇器材料之導電細絲。",
+                        "因應施加於第一層結構與第二層結構間之電壓改變為大小小於啟動電壓之非零臨界電壓，導電粒子之導電細絲變形並失去電性連續。",
+                        "第一層結構、選擇器材料層與第二層結構構成該兩端揮發性電阻切換記憶體元件。"
+                      ],
+                      "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 36–37 頁（印刷欄 35–38）；請求項 1 始於 PDF 第 36 頁第 35 欄第 45 行（第 44 行「What is claimed is:」之後），止於第 36 欄第 6 行之「volatile resistive switching memory device.」（root 之勘誤 claim52-root-check/erratum-claim1-lines-20261115.json 將其 Claim 1 紀錄之結束行由第 7 行更正為第 6 行）。root 由原頁影像讀取編號與依附關係：請求項 1 與 14 為獨立項；請求項 2、5、10、11、12 依附請求項 1，請求項 3 依附請求項 2，請求項 4 依附請求項 3，請求項 6、7 依附請求項 5，請求項 8 依附請求項 7，請求項 9 依附請求項 8，請求項 13 依附請求項 12；請求項 15–18、20 依附請求項 14，請求項 19 依附請求項 18。請求項 14 界定一種兩端揮發性電阻切換元件：包含第一含金屬材料之第一導電層；與之電性接觸之選擇器材料絕緣層；包含第二含金屬材料之第二導電層；第一含金屬材料之金屬粒子因應兩導電層間電壓超過與啟動電壓相關之大小而在選擇器層內擴散，並因應該電壓在絕緣層內形成導電細絲結構而造成低電阻；當電壓改變為小於與啟動電壓相關之大小且大於零之非零電壓時，導電細絲結構變形並成為電性不連續。附屬項記載：導電細絲之形成使元件進入高導電狀態（請求項 2），其變形使元件進入低導電狀態（請求項 3），高低導電狀態之比約 10,000:1 至約 10,000,000:1（請求項 4）；第二金屬材料因應第二電壓提供第二導電粒子（請求項 5），第二電壓極性相反且超過第二啟動電壓、並形成第二導電細絲（請求項 6、7），第二細絲於第二電壓降至第二非零臨界電壓時變形（請求項 8），兩細絲皆不連續（請求項 9）；第一、第二金屬材料與選擇器材料之材料群組（請求項 10）；與兩端非揮發性記憶體元件串聯（請求項 11）；第一層結構與選擇器層間之離子導體層（請求項 12）及第二離子導體層（請求項 13）；啟動電壓約 1 伏特與絕緣層厚度範圍（請求項 15）；絕緣層之非化學計量材料（請求項 16）；SiOx/GeTe 或 TiOx/AlOx 堆疊（請求項 17）；離子導體層（請求項 18）及其材料（請求項 19）；第二含金屬材料之金屬粒子因應相反極性之第二電壓形成第二導電細絲結構（請求項 20）。式中下標於此以同行字元書寫。請求項之後印一列五個星號。這些請求項之範圍未審。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 20 頁第 4 欄第 25–33 行）將第 1 圖列為依各揭露實施例提供固態選擇器元件之範例單體結構方塊圖；第 2 圖為因應第一極性電特性之範例選擇器元件行為方塊圖；第 3 圖為因應第二極性電特性之範例選擇器元件行為方塊圖；其後尚有第 4–14 圖之說明（未記錄）。PDF 第 23 頁第 9 欄第 29 行至第 24 頁第 11 欄第 29 行：第 1 圖為範例選擇器元件 100 之方塊圖，為具非線性電流電壓響應之兩端元件（第一電壓大小範圍對應第一電流範圍、第二範圍對應高得多之電流，以臨界電壓或臨界範圍區分）；可與兩端記憶體元件串聯製作；具頂電極 102 與底電極 106，為可含貴金屬、貴金屬合金或快速擴散材料（例如 Ag、Cu、Au、Co、Ni、Al、Fe）之電導體，材料可相同或不同；以及選擇器層 104，為至少對 102 或 106 之粒子具微弱滲透性之電絕緣體或離子導體（例如 SiOx、TiOx、AlOx、WOx、TixNyOz、HfOx、TaOx、NbOx、硫屬化物或固態電解質，或 SiOx/GeTe、TiOx/AlOx 等堆疊），可摻雜金屬；於 102 或 106 施加至少達臨界大小之信號，使元件 100 由不導通之高電阻狀態變為相對導通狀態，電流比至少約 1,000（範圍可達約 10,000,000 以上）。PDF 第 24 頁第 11 欄第 30 行至第 25 頁第 13 欄第 29 行：第 2 圖為選擇器元件 200（頂電極 202、選擇器層 204、底電極 206）操作行為之方塊圖，可實質類似第 1 圖之選擇器元件 100（原文印「infra」）；第 2 圖上方，大於臨界大小之第一信號 202A（例如頂電極電壓 VTE 大於第一極性之第一臨界電壓 VTH1）使 202（或 206）之粒子於 204 內形成導電路徑或細絲並轉為導通狀態；第 2 圖下方，大小小於第一臨界之第二信號 202B（例如 VTE<VTH1，例如 VTE≈0V）使路徑消散，元件 200 以揮發方式回到不導通狀態；與兩端記憶胞串聯時，元件 200 提供抑制漏電流之非線性電流電壓特性。PDF 第 25 頁第 13 欄第 30 行至第 14 欄第 34 行：第 3 圖為範例選擇器元件 300（實質類似元件 100 或 200）因應第二極性（與第一極性相反或近乎相反）信號之操作行為方塊圖；第 3 圖上方，於底電極 306 相對頂電極 302 施加等於或大於第二臨界大小之第一信號 302A，306 之粒子遷移穿過選擇器層 304，形成自 306 至 302 之導電路徑；第二臨界大小可與第一臨界不同（例如電極材料不同時）；第 3 圖下方，於 306 施加小於第二臨界之第二信號 302B，粒子散布於 304 內（或移向或進入 306），至少部分使路徑變形而成為不導通狀態。本審查僅涵蓋上述說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US10964388B2 claims a method for forming a two-terminal volatile resistive switching memory device, comprising: providing a first layer structure comprising a first metal material; providing a layer of selector material in electrical contact with the first layer structure; and providing a second layer structure comprising a second metal material and in electrical contact with the layer of the selector material, wherein the first metal material is configured to provide conductive particles to the selector material in response to a voltage applied across the first layer structure and the second layer structure; the selector material is configured to allow the conductive particles of the first metal material to permeate within the layer of selector material and form a conductive filament through the selector material in response to the voltage exceeding an activation voltage of the two-terminal resistive switching memory device; the conductive filament of the conductive particles deforms and loses electrical continuity in response to the voltage applied across the first layer structure and the second layer structure changing to a non-zero threshold voltage smaller in magnitude than the activation voltage; and the first layer structure, the layer of selector material and the second layer structure form the two-terminal volatile resistive switching memory device.",
+                      "limitations": [
+                        "Preamble: a method for forming a two-terminal volatile resistive switching memory device.",
+                        "Providing a first layer structure comprising a first metal material.",
+                        "Providing a layer of selector material in electrical contact with the first layer structure.",
+                        "Providing a second layer structure comprising a second metal material and in electrical contact with the layer of the selector material.",
+                        "The first metal material is configured to provide conductive particles to the selector material in response to a voltage applied across the first layer structure and the second layer structure.",
+                        "The selector material is configured to allow the conductive particles of the first metal material to permeate within the layer of selector material and form a conductive filament through the selector material in response to the voltage exceeding an activation voltage of the two-terminal resistive switching memory device.",
+                        "The conductive filament of the conductive particles deforms and loses electrical continuity in response to the voltage applied across the first layer structure and the second layer structure changing to a non-zero threshold voltage smaller in magnitude than the activation voltage.",
+                        "The first layer structure, the layer of selector material, and the second layer structure form the two-terminal volatile resistive switching memory device."
+                      ],
+                      "dependentClaimBoundary": "All 20 claims are printed on PDF pages 36-37 (printed columns 35-38); Claim 1 starts in column 35 on line 45, after \"What is claimed is:\" (line 44), and ends in column 36 on line 6 with \"volatile resistive switching memory device.\" (root's erratum claim52-root-check/erratum-claim1-lines-20261115.json corrects the end line of its Claim 1 record from line 7 to line 6). Root read their numbering and dependency from the original page images: Claims 1 and 14 are independent; Claims 2, 5, 10, 11 and 12 depend on Claim 1, Claim 3 on Claim 2, Claim 4 on Claim 3, Claims 6 and 7 on Claim 5, Claim 8 on Claim 7, Claim 9 on Claim 8 and Claim 13 on Claim 12; Claims 15-18 and 20 depend on Claim 14 and Claim 19 on Claim 18. Claim 14 recites a two-terminal volatile resistive switching device: a first conductive layer comprising a first metal-containing material; an insulating layer of selector material in electrical contact with it; a second conductive layer comprising a second metal-containing material; metal particles of the first metal-containing material are diffusive within the selector layer in response to a voltage across the conductive layers exceeding a magnitude associated with an activation voltage and form a conductive filament structure within the insulating layer, causing a low electrical resistance; the filament structure deforms and becomes electrically discontinuous in response to the voltage changing to a non-zero voltage less than the magnitude associated with the activation voltage and greater than zero. The dependent claims recite: formation of the filament causing a high conductivity state (Claim 2), its deformation causing a low conductivity state (Claim 3) and a conductivity ratio of about 10,000:1 to about 10,000,000:1 (Claim 4); second conductive particles from the second metal material in response to a second voltage (Claim 5), the second voltage of opposite polarity exceeding a second activation voltage and forming a second filament (Claims 6 and 7), its deformation at a second non-zero threshold voltage (Claim 8) and both filaments discontinuous (Claim 9); groups of materials for the first and second metal materials and the selector material (Claim 10); a series connection with a two-terminal non-volatile memory device (Claim 11); an ion conductor layer between the first layer structure and the selector layer (Claim 12) and a second one (Claim 13); an activation voltage of about 1 volt and ranges of the insulating layer thickness (Claim 15); non-stoichiometric insulating materials (Claim 16); SiOx/GeTe or TiOx/AlOx stacks (Claim 17); an ion conductor layer (Claim 18) and its materials (Claim 19); and metal particles of the second metal-containing material forming a second conductive filament structure in response to a second voltage of opposite polarity (Claim 20). Subscripts in the formulas are typed on the line here. The claims end with a row of five asterisks. The scope of these claims is not reviewed.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 20, printed column 4, lines 25-33) lists FIG. 1 as a block diagram of an example monolithic structure providing a solid state selector device according to various disclosed embodiments; FIG. 2 as a block diagram of a sample selector device behavior in response to an electrical characteristic of a first polarity; and FIG. 3 as a block diagram of a sample selector device behavior in response to an electrical characteristic of a second polarity; entries for FIGS. 4-14 follow (not recorded). PDF page 23, column 9, line 29 to PDF page 24, column 11, line 29: FIG. 1 illustrates a block diagram of an example selector device 100, a two-terminal device with a non-linear I-V response (current within a first range for a first range of voltage magnitudes and a much higher current for a second range, distinguished by a threshold voltage or threshold range); it can be fabricated in series with a two-terminal memory device; it has a top electrode 102 and a bottom electrode 106, electrical conductors that can comprise a noble metal or noble-metal alloy or fast-diffusing materials (e.g., Ag, Cu, Au, Co, Ni, Al, Fe), the same or different materials; and a selector layer 104, an electrical insulator or ionic conductor at least weakly permeable to particles of 102 or 106 (e.g., SiOx, TiOx, AlOx, WOx, TixNyOz, HfOx, TaOx, NbOx, a chalcogenide or solid-electrolyte, or a stack such as SiOx/GeTe or TiOx/AlOx), which can be doped with a metal; a signal of at least a threshold magnitude at 102 or 106 changes device 100 from a non-conducting, high-resistance state to a relatively conducting state, with a current ratio of at least about 1,000 (ranges up to about 10,000,000 or more). PDF page 24, column 11, line 30 to PDF page 25, column 13, line 29: FIG. 2 illustrates a block diagram depicting operational behavior of a selector device 200 (top electrode 202, selector layer 204, bottom electrode 206), which can be substantially similar to selector device 100 of FIG. 1 (\"infra\", printed so); at the top of FIG. 2 a first signal 202A greater than a threshold magnitude (e.g., top electrode voltage VTE greater than a first threshold voltage VTH1, of a first polarity) causes particles of 202 (or 206) to form a conductive path or filament within 204 and a transition to a conductive state; at the bottom of FIG. 2 a second signal 202B with magnitude less than the first threshold (e.g., VTE<VTH1, e.g., VTE≈0V) lets the path dissipate and device 200 return to the non-conductive state, in a volatile manner; in series with a two-terminal memory cell, device 200 provides a non-linear I-V characteristic that resists leakage current. PDF page 25, column 13, line 30 to column 14, line 34: FIG. 3 illustrates a block diagram depicting operational behavior of an example selector device 300, substantially similar to selector device 100 or 200, in response to signals of a second polarity, opposite or approximately opposite the first; at the top of FIG. 3 a first signal 302A equal to or greater than a second threshold magnitude is applied at bottom electrode 306 relative to top electrode 302 and particles of 306 migrate within and through selector layer 304 to form a conductive path from 306 to 302; the second threshold magnitude can differ from the first (e.g., where the electrodes are different materials); at the bottom of FIG. 3 a second signal 302B with magnitude less than the second threshold is applied at 306 and the particles disperse through 304 (or toward or into 306), at least in part deforming the path and inducing a non-conductive state. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 5,
+                      "discussionPage": 23,
+                      "discussionColumn": 9,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 5 頁，第 1/14 張，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 20 頁第 4 欄）列為提供固態選擇器元件之範例單體結構方塊圖。PDF 第 23 頁第 9 欄第 29 行至第 24 頁第 11 欄第 29 行說明之。root 讀得層疊結構 100（箭頭）：點狀之 TOP ELECTRODE 102 層、其下白色之 SELECTOR LAYER 104 層，再下為內含白色方塊 BOTTOM ELECTRODE 106 之深色點狀層；各層旁以大括號列材料，頂電極與底電極列相同之貴金屬清單（「{e.g., noble metal, noble metal alloy, Cu, Al, Ti, etc.}」），選擇器層列氧化物清單（「{e.g.,SiOx, TiOx, AlOx, WOx, TixNyOz, SixNyOz, etc.}」，「e.g.,」後無空格）。參考標號加底線；式中下標於此以同行字元書寫。與所引段落一致。",
+                        "en": "FIG. 1 (PDF page 5, sheet 1 of 14; caption printed \"FIG. 1\") is listed in the brief description (PDF page 20, column 4) as a block diagram of an example monolithic structure providing a solid state selector device. PDF page 23, column 9, line 29 to PDF page 24, column 11, line 29 describe it. Root found layer stack 100 (arrow): a stippled layer TOP ELECTRODE 102 over a white layer SELECTOR LAYER 104 over a dark stippled layer that holds a white box BOTTOM ELECTRODE 106; beside each layer a material list in braces, the same noble-metal list for the top and the bottom electrode (\"{e.g., noble metal, noble metal alloy, Cu, Al, Ti, etc.}\") and an oxide list for the selector layer (\"{e.g.,SiOx, TiOx, AlOx, WOx, TixNyOz, SixNyOz, etc.}\", printed with no space after \"e.g.,\"). Reference labels are underlined; subscripts in the formulas are typed on the line here. This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 6,
+                      "discussionPage": 24,
+                      "discussionColumn": 11,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 6 頁，第 2/14 張，圖說印「FIG. 2」）於圖式簡單說明列為因應第一極性電特性之範例選擇器元件行為方塊圖。PDF 第 24 頁第 11 欄第 30 行至第 25 頁第 13 欄第 29 行說明之。root 讀得標題「SELECTOR LAYER FILAMENT BEHAVIOR FROM TOP ELECTRODE 200」下兩組層疊，各為點狀 TOP ELECTRODE 層、白色 SELECTOR LAYER、深色點狀 BOTTOM ELECTRODE 層，電壓源 VTE（TE 印為下標；圓形內上 + 下 -）以導線迴路接至頂層與底層。上方一組標「VTE > VTH1 202A」，旁列 TOP ELECTRODE 202、SELECTOR LAYER 204、BOTTOM ELECTRODE 206，電壓源在左；一斑點柱由頂電極向下穿過選擇器層至底電極。下方一組標「VTE < VTH1 202B」，202、204、206 以引線標於左側，電壓源在右；一小團圓點自頂電極垂入選擇器層，未及底電極。VTH1 之 TH1 印為下標，僅見於上述兩則標題內，root 記為其他印刷文字。與所引段落一致。",
+                        "en": "FIG. 2 (PDF page 6, sheet 2 of 14; caption printed \"FIG. 2\") is listed in the brief description as a block diagram of a sample selector device behavior in response to an electrical characteristic of a first polarity. PDF page 24, column 11, line 30 to PDF page 25, column 13, line 29 describe it. Root found, under the heading \"SELECTOR LAYER FILAMENT BEHAVIOR FROM TOP ELECTRODE 200\", two stacks, each a stippled TOP ELECTRODE layer over a white SELECTOR LAYER over a dark stippled BOTTOM ELECTRODE layer, with a voltage source VTE (TE printed as a subscript; a circle with + above -) joined to the top and the bottom layer by a loop of wire. The upper stack, headed \"VTE > VTH1 202A\", has TOP ELECTRODE 202, SELECTOR LAYER 204 and BOTTOM ELECTRODE 206 beside it and the source at the left; a speckled column runs from the top electrode down through the selector layer to the bottom electrode. The lower stack, headed \"VTE < VTH1 202B\", has 202, 204 and 206 by leaders at the left and the source at the right; a small cluster of circles hangs from the top electrode into the selector layer and stops short of the bottom electrode. VTH1 (TH1 printed as a subscript) is printed only within these two headings, which root records as other printed text. This is consistent with the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 7,
+                      "discussionPage": 25,
+                      "discussionColumn": 13,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 7 頁，第 3/14 張，圖說印「FIG. 3」）於圖式簡單說明列為因應第二極性電特性之範例選擇器元件行為方塊圖。PDF 第 25 頁第 13 欄第 30 行至第 14 欄第 34 行說明之。root 讀得標題「SELECTOR LAYER FILAMENT BEHAVIOR FROM BOTTOM ELECTRODE 300」下兩組與第 2 圖畫法相同之層疊，電壓源 VBE（BE 印為下標；圓形內上 - 下 +）。上方一組標「VBE > VTH2 302A」，旁列 TOP ELECTRODE 302、SELECTOR LAYER 304、BOTTOM ELECTRODE 306，電壓源在左；一錐形深色點群由底電極穿過選擇器層升至頂電極。下方一組標「VBE < VTH2 302B」，302、304、306 以引線標於左側，電壓源在右；一低矮深色點堆位於選擇器層內之底電極上。VTH2 之 TH2 印為下標，僅見於上述兩則標題內，root 記為其他印刷文字。與所引段落一致。",
+                        "en": "FIG. 3 (PDF page 7, sheet 3 of 14; caption printed \"FIG. 3\") is listed in the brief description as a block diagram of a sample selector device behavior in response to an electrical characteristic of a second polarity. PDF page 25, column 13, line 30 to column 14, line 34 describe it. Root found, under the heading \"SELECTOR LAYER FILAMENT BEHAVIOR FROM BOTTOM ELECTRODE 300\", two stacks drawn as in FIG. 2, with a voltage source VBE (BE printed as a subscript; a circle with - above +). The upper stack, headed \"VBE > VTH2 302A\", has TOP ELECTRODE 302, SELECTOR LAYER 304 and BOTTOM ELECTRODE 306 beside it and the source at the left; a cone of dark dots rises from the bottom electrode through the selector layer to the top electrode. The lower stack, headed \"VBE < VTH2 302B\", has 302, 304 and 306 by leaders at the left and the source at the right; a low mound of dark dots sits on the bottom electrode inside the selector layer. VTH2 (TH2 printed as a subscript) is printed only within these two headings, which root records as other printed text. This is consistent with the cited passage."
+                      }
+                    }
+                  ]
+                }
               }
             ]
           }
