@@ -10197,7 +10197,98 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 652183
               },
-              "filingDate": "2003-09-17"
+              "filingDate": "2003-09-17",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6882574B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 15,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/4d/60/d8/0e7cd3dd84461d/US6882574.pdf",
+                  "pdfSHA256": "35fff4d50795f35f9207eb4c58a0963be316b55fa07285b10d73453ddfb845d3",
+                  "date": "2005-04-19",
+                  "dateKind": "published",
+                  "page": 15,
+                  "printedColumn": 5
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US6882574B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6882574B2 請求項 1 界定一種可抹除可程式唯讀記憶體，包含兩個串聯之 P 型金氧半（MOS）電晶體：第一 P 型 MOS 電晶體作為選擇電晶體，其閘極耦接選擇閘極電壓，第一節點連接源極線電壓，第二節點連接第二 P 型 MOS 電晶體之第一節點；第二 P 型 MOS 電晶體之第二節點連接位元線電壓，其閘極作為浮動閘極；該記憶體程式化時不需在控制閘極上施加特定電壓即可將熱載子注入浮動閘極；且該記憶體以可透過紫外線（UV）之介電材料覆蓋。",
+                    "limitations": [
+                      "前言：一種可抹除可程式唯讀記憶體。",
+                      "兩個串聯之 P 型金氧半（MOS）電晶體；第一 P 型 MOS 電晶體作為選擇電晶體，其閘極耦接選擇閘極電壓。",
+                      "第一 P 型 MOS 電晶體之第一節點連接源極線電壓，第二節點連接第二 P 型 MOS 電晶體之第一節點。",
+                      "第二 P 型 MOS 電晶體之第二節點連接位元線電壓；其閘極作為浮動閘極。",
+                      "該記憶體不需在控制閘極上施加特定電壓即可程式化，從而將熱載子注入該浮動閘極。",
+                      "該記憶體以可透過紫外線（UV）之介電材料覆蓋。"
+                    ],
+                    "dependentClaimBoundary": "全部 9 項請求項印於 PDF 第 15 頁（印刷欄 5–6）；請求項 1 始於第 5 欄「What is claimed is:」之下一行（第 60 行號標記之下，該欄最末數行），止於第 6 欄第 20 行號標記之上「transparent to ultraviolet (UV) light.」，請求項 2 隨後開始。請求項 1 與 6 印為「transistors,wherein」（逗號後無空格），依印刷原樣。root 從原頁影像讀取編號與依附關係：請求項 1 與 6 為獨立請求項；請求項 2 依附請求項 1，請求項 3–5 依附 2；請求項 7–9 依附請求項 6。依附請求項 1 者界定：抹除模式中以 UV 光經所覆介電材料移除浮動閘極中之載子（請求項 2），介電材料為氮氧化矽、二氧化矽或任何可透 UV 之材料（請求項 3–5）。請求項 6 之選擇閘極為「electrically coupled」，未含不需控制閘極偏壓之子句（見請求項 7），並以「ultraviolet light.」結束；請求項 8 與 9 界定 UV 抹除與任何可透 UV 之材料。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 14 頁第 3 欄）將第 1 圖列為依先前技術之佈局；第 2 圖為依先前技術之另一佈局；第 3 圖為依本發明之電路。PDF 第 13 頁第 2 欄第 14 行至第 21 行：第 1 圖顯示先前單層多晶矽非揮發性記憶體之佈局，其 n+ 摻雜區位於浮動閘極下並埋於基底中，結構占用過多面積；第 2 圖顯示依先前技術之另一種層（印為「another type of layer」），由電容與 PMOS 構成，須提供形成電容之空間。PDF 第 14 頁第 3 欄第 60 行至第 4 欄第 8 行：第 3 圖之電路包含兩個串聯之 PMOS 電晶體；第一 PMOS 電晶體為選擇電晶體，其閘極連接選擇閘極電壓（VSG），第一端（源極）偏壓至源極線電壓（VSL），第二端（汲極）連接第二 PMOS 電晶體之第一端；第二 PMOS 電晶體之第二端連接位元線電壓（VBL）；兩電晶體之 N 井（NW）偏壓至 N 井電壓（VNW）；第二 PMOS 電晶體之閘極作為浮動閘極；記憶胞省略控制閘極；施加適當偏壓時通道熱載子注入浮動閘極。下標印為下標。圖式簡單說明頁（PDF 第 14 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–9 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6882574B2 claims an erasable programmable read only memory comprising two serially connected P-type metal-oxide semiconductor (MOS) transistors: a first P-type MOS transistor acts as a select transistor, its gate coupled to a select gate voltage, its first node connected to a source line voltage and its second node to a first node of a second P-type MOS transistor; the second node of the second P-type MOS transistor is connected to a bit line voltage and its gate serves as a floating gate; the memory does not need to bias a certain voltage on a control gate for programming and thereby injecting hot carriers onto the floating gate; and the memory is capped by dielectric materials transparent to ultraviolet (UV) light.",
+                    "limitations": [
+                      "Preamble: an erasable programmable read only memory.",
+                      "Two serially connected P-type metal-oxide semiconductor (MOS) transistors; a first P-type MOS transistor acts as a select transistor, its gate coupled to a select gate voltage.",
+                      "A first node of the first P-type MOS transistor is connected to a source line voltage and its second node to a first node of a second P-type MOS transistor.",
+                      "A second node of the second P-type MOS transistor is connected to a bit line voltage; its gate serves as a floating gate.",
+                      "The memory does not need to bias a certain voltage on a control gate for programming and thereby injecting hot carriers onto the floating gate.",
+                      "The memory is capped by dielectric materials which are transparent to ultraviolet (UV) light."
+                    ],
+                    "dependentClaimBoundary": "All 9 claims are printed on PDF page 15 (printed columns 5-6); Claim 1 starts in column 5 on the line after \"What is claimed is:\" (below gutter mark 60, the last lines of the column) and ends in column 6 just above gutter mark 20 with \"transparent to ultraviolet (UV) light.\"; Claim 2 follows. Claims 1 and 6 print \"transistors,wherein\" without a space after the comma; kept as printed. Root read their numbering and dependency from the original page image: Claims 1 and 6 are independent; Claim 2 depends on Claim 1 and Claims 3-5 on 2; Claims 7-9 depend on Claim 6. The claims on Claim 1 add: UV erase removing the carriers of the floating gate through the capped dielectric materials (Claim 2), the dielectric materials being silicon oxy-nitride, silicon dioxide or any UV-transparent material (Claims 3-5). In Claim 6 the select gate is \"electrically coupled\", the no-control-gate-bias clause is absent (it follows in Claim 7) and the claim ends \"ultraviolet light.\"; Claims 8 and 9 add the UV erase and any UV-transparent material. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 14, printed column 3) lists FIG. 1 as a layout according to the prior art; FIG. 2 as another layout according to the prior art; and FIG. 3 as the circuit according to the present invention. PDF page 13, column 2, lines 14-21: FIG. 1 shows the layout of a prior single poly non-volatile memory with an n+ doped region under the floating gate, buried in the substrate, which occupies too much area; FIG. 2 shows another type of layer according to the prior art, consisting of a capacitor and a PMOS, which has to provide space for forming the capacitor. PDF page 14, column 3, line 60 to column 4, line 8: the circuit of FIG. 3 has two serially connected PMOS transistors; the first PMOS transistor is a select transistor with its gate connected to the select gate voltage (VSG), its first terminal (source) biased to the source line voltage (VSL) and its second terminal (drain) connected to the first terminal of the second PMOS transistor, whose second terminal is connected to the bit line voltage (VBL); the N-well (NW) of the two transistors is biased to an N-well voltage (VNW); the gate of the second PMOS transistor acts as the floating gate; the cell omits the control gate; channel hot carriers inject onto the floating gate under suitable bias. The subscripts are printed lowered. The brief-description page (PDF14) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-9, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 13,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/11 張，圖說印「Fig. 1 Prior Art」）於圖式簡單說明（PDF 第 14 頁第 3 欄）列為依先前技術之佈局。PDF 第 13 頁第 2 欄第 14 行至第 21 行說明之。root 讀到直式印製之佈局平面圖：一直條於左側與兩橫條交叉；上方橫條標「C. G.」，橫貫全寬；下方橫條向右擴大為標「F. G.」之大矩形，位於下緣標「n+」（n 加底線）之虛線框內；引線「PMOS or NMOS」指向直條與下方橫條之交叉處。無參考標號。此與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 11; caption printed \"Fig. 1 Prior Art\") is listed in the brief description (PDF page 14, column 3) as a layout according to the prior art. PDF page 13, column 2, lines 14-21 describe it. Root found an upright layout plan: a vertical strip crossing two horizontal strips at the left; the upper horizontal strip, labelled \"C. G.\", runs the full width; the lower one widens to the right into a large rectangle labelled \"F. G.\", inside a dashed outline marked \"n+\" (the n underlined) at its bottom edge; a leader \"PMOS or NMOS\" to the crossing of the vertical strip and the lower strip. There are no reference numerals. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 13,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/11 張，圖說印「Fig. 2 Prior Art」）於圖式簡單說明列為依先前技術之另一佈局。PDF 第 13 頁第 2 欄第 14 行至第 21 行說明之。root 讀到直式印製：上方為佈局平面圖，一長橫條左側與一高直條交叉（引線「PMOS or NMOS」），右側與一較短直條交叉（引線「PMOS」），其右端位於標「n+」之虛線框內；下方為等效電路，閘極端子 SG 之電晶體與閘極經電容連至端子 WL 之第二電晶體位於同一線上，第二電晶體與電容外圍以虛線圓圈，空心箭號向下指向一具雙閘極線、兩端有端子之單一電晶體。無參考標號。段落稱此結構由「a capacitor and a PMOS」構成，圖中左側電晶體標「PMOS or NMOS」；其餘與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 11; caption printed \"Fig. 2 Prior Art\") is listed in the brief description as another layout according to the prior art. PDF page 13, column 2, lines 14-21 describe it. Root found, upright: at the top a layout plan, one long horizontal strip crossed by a tall vertical strip at the left (leader \"PMOS or NMOS\") and by a shorter vertical strip at the right (leader \"PMOS\"), whose right end lies inside a dashed outline marked \"n+\"; below it an equivalent circuit with a transistor with gate terminal SG and a second transistor whose gate connects through a capacitor to a terminal WL, both on one line, a dashed circle around the second transistor and the capacitor, and a hollow arrow down to a single transistor with a double gate line and terminals at both ends. There are no reference numerals. The passage says the structure consists of \"a capacitor and a PMOS\", where the drawing labels the left transistor \"PMOS or NMOS\"; otherwise this is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 14,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/11 張，圖說印「Fig. 3」）於圖式簡單說明列為依本發明之電路。PDF 第 14 頁第 3 欄第 60 行至第 4 欄第 8 行說明之。root 讀到直式印製之電路：端子 VSL（左）與 VBL（右）間兩個串聯電晶體，各於閘極線上畫一小圓圈（P 型符號）；左側閘極連至端子 VSG；兩電晶體之井（本體）以括弧連至下方端子 VNW。下標 SG、SL、BL 與 NW 印為較小之下標。無參考標號。此與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 11; caption printed \"Fig. 3\") is listed in the brief description as the circuit according to the present invention. PDF page 14, column 3, line 60 to column 4, line 8 describe it. Root found an upright circuit: two transistors in series between a terminal VSL (left) and a terminal VBL (right), each drawn with a small circle on its gate line (P-type symbol); the left gate is connected to a terminal VSG; the wells (bodies) of both transistors are joined by a bracket to a terminal VNW below. The subscripts SG, SL, BL and NW are printed lowered and smaller. There are no reference numerals. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6885587B2",
@@ -10274,7 +10365,96 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 596002
               },
-              "filingDate": "2003-08-18"
+              "filingDate": "2003-08-18",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6885587B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 15,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/5c/63/40/62fbcf67b6cd84/US6885587.pdf",
+                  "pdfSHA256": "6b31263c820df559056a88e7eaf98bc456469ce089aa91a258670996d0654e6d",
+                  "date": "2005-04-26",
+                  "dateKind": "published",
+                  "page": 15,
+                  "printedColumn": 5
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US6885587B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6885587B2 請求項 1 界定一種省略控制閘極之可抹除可程式唯讀記憶體，包含：於基底中以離子佈植形成之摻雜區；覆於基底上之第一導電區，形成具第一重疊面積之第一交叉結構，作為選擇電晶體閘極並連接選擇閘極電壓（VSG）；位於第一導電區一側並於基底上之第二導電區，形成具第二重疊面積之第二交叉結構，作為浮動閘極；其特徵為省略與浮動閘極電容耦合之控制閘極或埋入式控制閘極，從而縮小元件尺寸並可與 CMOS 製程整合。",
+                    "limitations": [
+                      "前言：一種省略控制閘極之可抹除可程式唯讀記憶體。",
+                      "於基底中以離子佈植形成之摻雜區。",
+                      "覆於基底上之第一導電區，形成具第一重疊面積之第一交叉結構，作為選擇電晶體閘極，並連接選擇閘極電壓（VSG）。",
+                      "位於第一導電區一側並於基底上之第二導電區，形成具第二重疊面積之第二交叉結構，作為浮動閘極。",
+                      "其特徵為省略與浮動閘極電容耦合之控制閘極或埋入式控制閘極，從而縮小元件尺寸並可與 CMOS 製程整合。"
+                    ],
+                    "dependentClaimBoundary": "全部 5 項請求項印於 PDF 第 15 頁（印刷欄 5–6）；請求項 1 始於第 5 欄「What is claimed is:」之下一行（第 25 與 30 行號標記之間），止於第 6 欄第 2 行「with CMOS process.」，請求項 2 隨後開始。VSG 之 SG 印為下標（PDF 文字層讀作「(Vs)」）；請求項 1 兩度印「to acts as」，依印刷原樣。root 從原頁影像讀取編號與依附關係：請求項 1 為唯一獨立請求項；請求項 2–5 依附請求項 1。依附者界定：寫入「digital one」時選擇之字元線與位元線接地、未選擇者與源極節點及 N 井約為第一電壓，將熱通道載子注入浮動閘極（請求項 2）；以第二電壓寫入「digital zero」，選擇電晶體關閉（請求項 3）；以第三與第四電壓讀取（請求項 4）；胞陣列中未選擇電晶體不受汲極干擾與閘極干擾（請求項 5）。請求項 2 所稱「said selected transistor」與「said second P-type metal-oxide semiconductor transistor」於請求項 1 無前置基礎；請求項 3 印「a second voltages」與「about said first second voltage」；請求項 4 印「a third voltages」與「a forth voltage」；皆依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 13 頁第 2 欄，續至 PDF 第 14 頁第 3 欄）將第 1 圖列為依先前技術之佈局；第 2 圖為依先前技術之另一佈局；第 3 圖為依本發明之電路。PDF 第 13 頁第 2 欄第 11 行至第 17 行：第 1 圖顯示先前單層多晶矽非揮發性記憶體之佈局，其 n+ 摻雜區位於浮動閘極下並埋於基底中，結構占用過多面積；第 2 圖顯示依先前技術之另一種層（印為「another type of layer」），由電容與 PMOS 構成，須提供形成電容之空間。PDF 第 14 頁第 3 欄第 28 行至第 44 行：第 3 圖之電路包含兩個串聯之 PMOS 電晶體；第一 PMOS 電晶體為選擇電晶體，其閘極連接選擇閘極電壓（VSG），第一端（源極）偏壓至源極線電壓（VSL），第二端（汲極）連接第二 PMOS 電晶體之第一端；第二 PMOS 電晶體之第二端連接位元線電壓（VBL）；兩電晶體之 N 井（NW）偏壓至 N 井電壓（VNW）；第二 PMOS 電晶體之閘極作為浮動閘極；記憶胞省略控制閘極；施加適當偏壓時通道熱載子注入浮動閘極。下標印為下標。圖式簡單說明頁（PDF 第 13 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。圖式簡單說明頁（PDF 第 14 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–5 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6885587B2 claims an erasable programmable read only memory that omits a control gate, comprising: a doped region formed by ion implantation in a substrate; a first conductive region covered on the substrate forming a first cross structure with a first overlap area to act as a select transistor gate, connected to a select gate voltage (VSG); a second conductive region located at a side of the first conductive region and on the substrate forming a second cross structure with a second overlap area to act as a floating gate; wherein a feature of the memory is that a control gate or buried control gate capacitively coupled to the floating gate is omitted, thereby reducing device size and integratable with CMOS process.",
+                    "limitations": [
+                      "Preamble: an erasable programmable read only memory that omits a control gate.",
+                      "A doped region formed by ion implantation in a substrate.",
+                      "A first conductive region covered on the substrate, forming a first cross structure with a first overlap area to act as a select transistor gate and connected to a select gate voltage (VSG).",
+                      "A second conductive region located at a side of the first conductive region and on the substrate, forming a second cross structure with a second overlap area to act as a floating gate.",
+                      "A feature that a control gate or buried control gate capacitively coupled to the floating gate is omitted, thereby reducing device size and integratable with CMOS process."
+                    ],
+                    "dependentClaimBoundary": "All 5 claims are printed on PDF page 15 (printed columns 5-6); Claim 1 starts in column 5 on the line after \"What is claimed is:\" (between gutter marks 25 and 30) and ends in column 6, line 2, \"with CMOS process.\"; Claim 2 follows. The SG of VSG is printed lowered (the PDF text layer reads \"(Vs)\"); Claim 1 prints \"to acts as\" twice; kept as printed. Root read their numbering and dependency from the original page image: Claim 1 is the only independent claim; Claims 2-5 depend on Claim 1. They claim: writing \"digital one\" with the selected word line and bit line grounded and the unselected lines, the source node and the N well at about a first voltage, injecting hot channel carriers onto the floating gate (Claim 2); writing \"digital zero\" with a second voltage, the select transistor turned off (Claim 3); reading with a third and a fourth voltage (Claim 4); an unselected transistor of a cell array free of drain disturbance and gate disturbance (Claim 5). Claim 2 names \"said selected transistor\" and \"said second P-type metal-oxide semiconductor transistor\" without an antecedent in Claim 1; Claim 3 reads \"a second voltages\" and \"about said first second voltage\"; Claim 4 reads \"a third voltages\" and \"a forth voltage\"; all kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 13, printed column 2, continued on PDF page 14, column 3) lists FIG. 1 as a layout according to the prior art; FIG. 2 as another layout according to the prior art; and FIG. 3 as the circuit according to the present invention. PDF page 13, column 2, lines 11-17: FIG. 1 shows the layout of a prior single poly non-volatile memory with an n+ doped region under the floating gate, buried in the substrate, which occupies too much area; FIG. 2 shows another type of layer according to the prior art, consisting of a capacitor and a PMOS, which has to provide space for forming the capacitor. PDF page 14, column 3, lines 28-44: the circuit of FIG. 3 has two serially connected PMOS transistors; the first PMOS transistor is a select transistor with its gate connected to the select gate voltage (VSG), its first terminal (source) biased to the source line voltage (VSL) and its second terminal (drain) connected to the first terminal of the second PMOS transistor, whose second terminal is connected to the bit line voltage (VBL); the N-well (NW) of the two transistors is biased to an N-well voltage (VNW); the gate of the second PMOS transistor acts as the floating gate; the cell omits the control gate; channel hot carriers inject onto the floating gate under suitable bias. The subscripts are printed lowered. The brief-description page (PDF13) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. The brief-description page (PDF14) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-5, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 13,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/11 張，圖說印「Fig. 1 Prior Art」）於圖式簡單說明（PDF 第 13 頁第 2 欄）列為依先前技術之佈局。PDF 第 13 頁第 2 欄第 11 行至第 17 行說明之。root 讀到直式印製之佈局平面圖：一直條於左側與兩橫條交叉；上方橫條標「C. G.」，橫貫全寬；下方橫條向右擴大為標「F. G.」之大矩形，位於下緣標「n+」（n 加底線）之虛線框內；引線「PMOS or NMOS」指向直條與下方橫條之交叉處。無參考標號。此與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 11; caption printed \"Fig. 1 Prior Art\") is listed in the brief description (PDF page 13, column 2) as a layout according to the prior art. PDF page 13, column 2, lines 11-17 describe it. Root found an upright layout plan: a vertical strip crossing two horizontal strips at the left; the upper horizontal strip, labelled \"C. G.\", runs the full width; the lower one widens to the right into a large rectangle labelled \"F. G.\", inside a dashed outline marked \"n+\" (the n underlined) at its bottom edge; a leader \"PMOS or NMOS\" to the crossing of the vertical strip and the lower strip. There are no reference numerals. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 13,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/11 張，圖說印「Fig. 2 Prior Art」）於圖式簡單說明列為依先前技術之另一佈局。PDF 第 13 頁第 2 欄第 11 行至第 17 行說明之。root 讀到直式印製：上方為佈局平面圖，一長橫條左側與一高直條交叉（引線「PMOS or NMOS」），右側與一較短直條交叉（引線「PMOS」），其右端位於標「n+」之虛線框內；下方為等效電路，閘極端子 SG 之電晶體與閘極經電容連至端子 WL 之第二電晶體位於同一線上，第二電晶體與電容外圍以虛線圓圈，空心箭號向下指向一具雙閘極線、兩端有端子之單一電晶體。無參考標號。段落稱此結構由「a capacitor and a PMOS」構成，圖中左側電晶體標「PMOS or NMOS」；其餘與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 11; caption printed \"Fig. 2 Prior Art\") is listed in the brief description as another layout according to the prior art. PDF page 13, column 2, lines 11-17 describe it. Root found, upright: at the top a layout plan, one long horizontal strip crossed by a tall vertical strip at the left (leader \"PMOS or NMOS\") and by a shorter vertical strip at the right (leader \"PMOS\"), whose right end lies inside a dashed outline marked \"n+\"; below it an equivalent circuit with a transistor with gate terminal SG and a second transistor whose gate connects through a capacitor to a terminal WL, both on one line, a dashed circle around the second transistor and the capacitor, and a hollow arrow down to a single transistor with a double gate line and terminals at both ends. There are no reference numerals. The passage says the structure consists of \"a capacitor and a PMOS\", where the drawing labels the left transistor \"PMOS or NMOS\"; otherwise this is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 14,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/11 張，圖說印「Fig. 3」）於圖式簡單說明列為依本發明之電路。PDF 第 14 頁第 3 欄第 28 行至第 44 行說明之。root 讀到直式印製之電路：端子 VSL（左）與 VBL（右）間兩個串聯電晶體，各於閘極線上畫一小圓圈（P 型符號）；左側閘極連至端子 VSG；兩電晶體之井（本體）以括弧連至下方端子 VNW。下標 SG、SL、BL 與 NW 印為較小之下標。無參考標號。此與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 11; caption printed \"Fig. 3\") is listed in the brief description as the circuit according to the present invention. PDF page 14, column 3, lines 28-44 describe it. Root found an upright circuit: two transistors in series between a terminal VSL (left) and a terminal VBL (right), each drawn with a small circle on its gate line (P-type symbol); the left gate is connected to a terminal VSG; the wells (bodies) of both transistors are joined by a bracket to a terminal VNW below. The subscripts SG, SL, BL and NW are printed lowered and smaller. There are no reference numerals. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6888190B2",
@@ -10351,7 +10531,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 1688481
               },
-              "filingDate": "2003-11-20"
+              "filingDate": "2003-11-20",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6888190B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 37,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/25/d3/2b/77f5d2a1cc0a33/US6888190.pdf",
+                  "pdfSHA256": "6c8231cae0e5ac042e92c8ce618b79c95e71c4b1a47ff1aec80d80727ef62c45",
+                  "date": "2005-05-03",
+                  "dateKind": "published",
+                  "page": 36,
+                  "printedColumn": 12
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US6888190B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6888190B2 請求項 1 界定一種具源極線電壓穩定機制之電性可抹除可程式唯讀記憶體（印為「EERPOM」），包含：具記憶區之第一導電型半導體基底；形成於該半導體基底中之第二導電型深離子井；位於記憶區內、該半導體基底中、深離子井上方之第一導電型胞離子井；摻雜於胞離子井內、作為埋入式位元線之第二導電型淺離子井，以 STI 層隔離，STI 層厚度大於淺離子井之井深；形成於淺離子井上、具堆疊閘極、源極與汲極之至少一記憶體電晶體，其源極電性耦接胞離子井，於讀取操作時在胞離子井與深離子井之間感應電容，從而避免讀取電流反彈或潛在之電源崩潰；以及覆於記憶體電晶體上之位元線，經使汲極與淺離子井短路之位元線接觸插塞電性連接至該汲極。",
+                    "limitations": [
+                      "前言：一種具源極線電壓穩定機制之電性可抹除可程式唯讀記憶體（印為「EERPOM」）。",
+                      "具記憶區之第一導電型半導體基底。",
+                      "形成於該半導體基底中之第二導電型深離子井。",
+                      "位於記憶區內、該半導體基底中之第一導電型胞離子井，位於深離子井上方。",
+                      "摻雜於胞離子井內、作為埋入式位元線之第二導電型淺離子井，以 STI 層隔離；STI 層厚度大於淺離子井之井深。",
+                      "形成於淺離子井上、具堆疊閘極、源極與汲極之至少一記憶體電晶體；其源極電性耦接胞離子井，於讀取操作時在胞離子井與深離子井之間感應電容，從而避免讀取電流反彈或潛在之電源崩潰。",
+                      "覆於記憶體電晶體上之位元線，經使汲極與淺離子井短路之位元線接觸插塞電性連接至記憶體電晶體之汲極。"
+                    ],
+                    "dependentClaimBoundary": "全部 15 項請求項印於 PDF 第 36–37 頁（印刷欄 12–14）；請求項 1 始於 PDF 第 36 頁第 12 欄「What is claimed is:」之下一行（第 50 行號標記處），止於 PDF 第 37 頁第 13 欄第 10 行號標記之上「memory transistor and said shallow ion well.」，請求項 2 隨後開始；「at least one memory transistor ...」一項於第 13 欄頂端以縮排之續行「wherein said source」接續，非新項。各請求項皆印「EERPOM」，依印刷原樣。PDF 文字層於深離子井一項與電源崩潰一項二處讀作逗號，原頁印為分號，root 依原頁。root 從原頁影像讀取編號與依附關係：請求項 1、6 與 11 為獨立請求項；請求項 2、3 與 5 依附請求項 1，請求項 4 依附 3；請求項 7、8 與 10 依附請求項 6，請求項 9 依附 8；請求項 12、13 與 15 依附請求項 11，請求項 14 依附 13。依附請求項 1 者界定：第一導電型為 N 型、第二導電型為 P 型（請求項 2）；堆疊閘極含浮動閘極與其上之控制閘極（請求項 3），控制閘極連接字元線（請求項 4）；讀取時於源極線施加正讀取電壓、深離子井接地（請求項 5）。請求項 6 另含位於淺離子井上、第二端耦接源極線之選擇電晶體，由源極線耦接胞離子井以感應電容；請求項 11 為同樣之 EERPOM 與各離子井，含至少一個串列記憶胞之記憶胞區塊，一端為耦接源極線之選擇電晶體，源極線耦接胞離子井以感應電容，另一端經位元線接觸插塞連接位元線。請求項 6 印「a second conductivity typeformed」；請求項 14 所稱「said memory transistor」未見於請求項 11 與 13；皆依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 32 頁第 3 欄，續至第 4 欄）將第 1 圖列為傳統 NAND 型 EEPROM 之剖面圖；第 2(a) 圖為依第一較佳實施例之 EEPROM 一部分之剖面示意圖，第 2(b) 圖為第 2(a) 圖 EEPROM 記憶體佈局之放大俯視圖，第 2(c) 圖為沿第 2(b) 圖線 AA\" 之剖面圖；第 3(a) 圖為依第二較佳實施例之 EEPROM 之剖面示意圖，第 3(b) 圖為第 3(a) 圖之對應等效電路。PDF 第 31 頁第 1 欄第 42 行至第 2 欄第 3 行：第 1 圖之傳統 NAND 型 EEPROM 10 具 N 型半導體基底 12、P 型半導體井 14、井 14 上一行之 NAND 胞區塊 B1、B2~BN 及其上之區域位元線 BL1；另一行區塊共用井 14，其井深大於 STI 區；各區塊之可重寫 NMOS 記憶體電晶體沿 BL1 方向串聯，各為具上方控制閘極 20 與下方浮動閘極 22 之堆疊閘極；字元線列連接控制閘極 20；各區塊兩端為位元線選擇電晶體 SGB（連 BL1）與源極線選擇電晶體 SGS（連源極線 SL）。該段落另印「(B1, B2BN)」（無波浪號）與「(M0~MN)」，依印刷原樣。PDF 第 32 頁第 4 欄第 58 行至 PDF 第 33 頁第 5 欄第 67 行：第 2(a) 圖之 EEPROM 100 具深 P 井 DPW、胞 N 井 CNW 及以 STI 區隔離、作為埋入式區域位元線之淺 P 井 SPW 行；區域位元線 LBL 覆於 SPW1 行上；記憶胞 M0~M15 為堆疊閘極（上方字元線 WL0~WL15）；SGS1 位於 B1 一端並連接 M15 與源極線 SL；接觸插塞 102 連接 B1 之 M0 之汲極 106 並穿入 SPW1（圓圈區），連至 LBL；接觸插塞 202 使 LBL 連至切換主位元線 MBL 訊號之主位元線選擇電晶體 SGBM；SGS2 位於 B2 一端；接觸插塞 104 連接 B2 之 M15 之汲極 108。第 2(b) 圖為放大俯視圖、第 2(c) 圖為沿線 AA\" 之剖面圖：區塊行 C1、C2、C3 各位於以 STI 隔離之 SPW（SPW1–SPW3）上；堆疊閘極為上方字元線 WLn 與浮動閘極 F1、F2、F3；DPW 形成於 N 型基底上。該段落印「ovelies」與「ajunction」，依印刷原樣。PDF 第 33 頁第 6 欄第 15 行至第 67 行：第 3(a) 與 3(b) 圖之 EEPROM 300 具 N 基底上之 DPW、DPW 上之 CNW、CNW 內之隔離 SPW、SPW 上之 NAND 區塊 B 及其上之 LBL；八個堆疊閘極記憶胞 M0~M7（字元線 WL0~WL7）；源極線選擇電晶體 SGS 之控制閘極與浮動閘極電性連接，連至區塊 B 之記憶體電晶體源極（印為「M」，無下標）與源極線 SL；如虛線所示，源極線經連線與拾取元件（未顯示）耦接至深 P 井 DPW，故於源極線施加讀取電壓（如 1.5V）時，於 CNW 與 DPW 之接面產生感應電容 CCNW/DPW，穩定源極線電壓；接觸插塞 302 連接 M0 之汲極並穿入 SPW，連至 LBL；接觸插塞 202 連至 SGBM；第 3(b) 圖中 SGBM 控制主位元線訊號，SGS 控制源極線訊號。圖式簡單說明頁（PDF 第 32 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–15 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6888190B2 claims an electrically erasable programmable read only memory (printed \"EERPOM\") with source line voltage stabilization mechanism, comprising: a semiconductor substrate of a first conductivity type having a memory region; a deep ion well of a second conductivity type formed in the semiconductor substrate; a cell ion well of the first conductivity type within the memory region in the semiconductor substrate, situated above the deep ion well; a shallow ion well of the second conductivity type serving as a buried bit line doped within the cell ion well, isolated by an STI layer thicker than the well depth of the shallow ion well; at least one memory transistor with a stacked gate, a source and a drain formed on the shallow ion well, the source electrically coupled to the cell ion well to induce a capacitor between the cell ion well and the deep ion well during a read operation, thereby avoiding read current bounce or potential power crash; and a bit line overlying the memory transistor, electrically connected to its drain via a bit line contact plug short-circuiting the drain and the shallow ion well.",
+                    "limitations": [
+                      "Preamble: an electrically erasable programmable read only memory (printed \"EERPOM\") with source line voltage stabilization mechanism.",
+                      "A semiconductor substrate of a first conductivity type having a memory region.",
+                      "A deep ion well of a second conductivity type formed in the semiconductor substrate.",
+                      "A cell ion well of the first conductivity type located within the memory region in the semiconductor substrate, situated above the deep ion well.",
+                      "A shallow ion well of the second conductivity type serving as a buried bit line doped within the cell ion well, isolated by an STI layer; the STI layer has a thickness greater than a well depth of the shallow ion well.",
+                      "At least one memory transistor comprising a stacked gate, a source and a drain formed on the shallow ion well; its source is electrically coupled to the cell ion well to induce a capacitor between the cell ion well and the deep ion well during a read operation, thereby avoiding read current bounce or potential power crash.",
+                      "A bit line overlying the memory transistor and electrically connected to its drain via a bit line contact plug short-circuiting the drain and the shallow ion well."
+                    ],
+                    "dependentClaimBoundary": "All 15 claims are printed on PDF pages 36-37 (printed columns 12-14); Claim 1 starts on PDF page 36 in column 12 on the line after \"What is claimed is:\" (at gutter mark 50) and ends on PDF page 37 in column 13 just above gutter mark 10 with \"memory transistor and said shallow ion well.\"; Claim 2 follows. The element \"at least one memory transistor ...\" continues at the top of column 13 with the indented line \"wherein said source\", not a new element. Every claim prints \"EERPOM\"; kept as printed. The PDF text layer reads commas after the deep-ion-well and power-crash elements where the page prints semicolons; root follows the page. Root read their numbering and dependency from the original page images: Claims 1, 6 and 11 are independent; Claims 2, 3 and 5 depend on Claim 1 and Claim 4 on 3; Claims 7, 8 and 10 depend on Claim 6 and Claim 9 on 8; Claims 12, 13 and 15 depend on Claim 11 and Claim 14 on 13. The claims on Claim 1 add: the first conductivity type N and the second P (Claim 2); a floating gate and a control gate stacked on it (Claim 3), the control gate connected to a word line (Claim 4); a positive read voltage on the source line and the deep ion well grounded (Claim 5). Claim 6 adds a selection transistor on the shallow ion well whose second terminal is coupled to a source line, the source line coupled to the cell ion well to induce the capacitor; Claim 11 claims the same EERPOM and wells with at least one memory cell block of serially connected memory cells, a selection transistor coupled to a source line at one end, the source line coupled to the cell ion well to induce the capacitor, and, at the other end, a bit line connected through a bit line contact plug. Claim 6 reads \"a second conductivity typeformed\" and Claim 14 names \"said memory transistor\", which Claims 11 and 13 do not introduce; both kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 32, printed column 3, continued in column 4) lists FIG. 1 as a cross-sectional view of a conventional NAND type EEPROM; FIG. 2(a) as a cross-sectional schematic diagram of a portion of an EEPROM according to the first preferred embodiment, FIG. 2(b) as an enlarged top view of the memory layout of FIG. 2(a) and FIG. 2(c) as a cross-sectional view along line AA\" of FIG. 2(b); FIG. 3(a) as a cross-sectional schematic diagram of an EEPROM according to the second preferred embodiment and FIG. 3(b) as its corresponding equivalent circuit. PDF page 31, column 1, line 42 to column 2, line 3: the conventional NAND type EEPROM 10 of FIG. 1 has an N-type semiconductor substrate 12, a P-type semiconductor well 14, NAND cell blocks B1, B2~BN in one column on the well 14 and a local bit line BL1 over them; another column shares the well 14, deeper than the STI regions; each block has rewritable NMOS memory transistors in series along BL1, each a stacked gate with an upper control gate 20 and a lower floating gate 22; rows of word lines connect to the control gates 20; a bit line selection transistor SGB (to BL1) and a source line selection transistor SGS (to a source line SL) at the two ends of each block. The passage also prints \"(B1, B2BN)\" without the tilde and \"(M0~MN)\"; kept as printed. PDF page 32, column 4, line 58 to PDF page 33, column 5, line 67: the EEPROM 100 of FIG. 2(a) has a deep P-well DPW, a cell N-well CNW and columns of shallow P-wells SPW serving as buried local bit lines isolated by STI regions; a local bit line LBL over the column SPW1; memory cells M0~M15 with stacked gates (upper word lines WL0~WL15); SGS1 at one end of B1 connected to M15 and the source line SL; a contact plug 102 with the drain 106 of M0 of B1 penetrating into SPW1 (the circle region) and connected to the LBL; a contact plug 202 connecting the LBL to a main bit line selection transistor SGBM that switches signals from a main bit line MBL; SGS2 at one end of B2; a contact plug 104 with the drain 108 of M15 of B2. FIG. 2(b) is an enlarged top view and FIG. 2(c) a cross-sectional view along line AA\": columns of blocks C1, C2, C3, each on an SPW (SPW1-SPW3) isolated by STI; stacked gates with upper word lines WLn and floating gates F1, F2, F3; the DPW over an N-type substrate. The passage prints \"ovelies\" and \"ajunction\"; kept as printed. PDF page 33, column 6, lines 15-67: the EEPROM 300 of FIGS. 3(a) and 3(b) has a DPW on an N-substrate, a CNW on the DPW, isolated SPW in the CNW, a NAND block B on the SPW and an LBL over it; eight stacked-gate memory cells M0~M7 (word lines WL0~WL7); a source line selection transistor SGS whose control gate and floating gate are electrically connected, connected to the source of a memory transistor of block B (printed \"M\" without an index) and to the source line SL; as indicated with a dash line, the source line is coupled to the deep P well DPW through an interconnection and a pick up device (not shown), so that a read voltage on the source line (say 1.5V) creates an induced capacitor CCNW/DPW at the CNW/DPW junction, stabilizing the source line voltage; a contact plug 302 with the drain of M0 penetrating into the SPW and connected to the LBL; a contact plug 202 to SGBM; in FIG. 3(b) SGBM controls the main bit line signals and SGS the source line signals. The brief-description page (PDF32) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-15, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 31,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/29 張，圖說印「Fig. 1 Prior art」）於圖式簡單說明（PDF 第 32 頁第 3 欄）列為傳統 NAND 型 EEPROM 之剖面圖。PDF 第 31 頁第 1 欄第 42 行至第 2 欄第 3 行說明之。root 讀到直式印製（圖位於頁面中段）之先前技術 NAND 型 EEPROM 10（箭號）剖面：基底 12（加底線，最下層）之上為井 14（加底線）；頂部為斜線之區域位元線 BL1，兩端與區塊之間下折至接點；NAND 胞區塊 B1、B2 與 BN（大括號），B2 與 BN 之間為一列點；選擇閘 SGB 與 SGS 之間為堆疊閘極記憶胞，含斷線記號；B1 中記憶胞標為 M0、M1、M2、M3···Mn-1 與 Mn，B2 標為「Mn···M0」；兩條 SL 引線指向源極擴散區；20 以弧形引線指向記憶胞 M0 之上閘極，22 指向其下部。此與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 29; caption printed \"Fig. 1 Prior art\") is listed in the brief description (PDF page 32, column 3) as a cross-sectional view of a conventional NAND type EEPROM. PDF page 31, column 1, line 42 to column 2, line 3 describe it. Root found, upright (the drawing in the middle of the page), a cross section of prior art NAND type EEPROM 10 (arrow): substrate 12 (underlined, the bottom layer) under well 14 (underlined); a hatched local bit line BL1 across the top, stepping down to contacts at both ends and between the blocks; NAND cell blocks B1, B2 and BN (braces) with a dotted row between B2 and BN; stacked-gate cells between select gates SGB and SGS, with break marks; in B1 the cells are marked M0, M1, M2, M3···Mn-1 and Mn, in B2 \"Mn···M0\"; two leaders SL to source diffusions; 20 a curved leader to the upper gate of cell M0 and 22 to its lower part. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 32,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2 圖由第 2(a) 圖（PDF 第 3 頁，第 2/29 張，圖說印「Fig. 2 (a)」）、第 2(b) 圖（PDF 第 4 頁，第 3/29 張，圖說印「Fig. 2 (b)」）與第 2(c) 圖（PDF 第 5 頁，第 4/29 張，圖說印「Fig. 2 (c)」）組成，皆直式印製；圖式簡單說明（PDF 第 32 頁第 3 欄）分列三圖。PDF 第 32 頁第 4 欄第 58 行至 PDF 第 33 頁第 5 欄第 67 行說明之。root 讀到：第 2(a) 圖之 EEPROM 100（箭號）剖面，底部為 DPW 與 CNW，CNW 上為 SPW1；表面為 N+ 擴散區（左側一處印淡，似「N-」）；兩 NAND 區塊 B1、B2（大括號）之堆疊閘極記憶胞位於字元線 WL0、WL1····WL14、WL15（下標，含斷線記號）下，兩端記憶胞以箭號標 M0 與 M15；源極接點 SL（小圓圈）兩側為選擇閘 SGS1 與 SGS2；區塊上方為區域位元線 LBL，其上為主位元線 MBL；接觸插塞 102（左）與 104（右）穿過汲極入井；106（左插塞處虛線圓圈）與 108（右插塞處）；202 引線指向右側接點，旁為印「SGSM」（M 為下標）之閘極。第 2(b) 圖為俯視佈局：WL0、WL1···WLn-1、WLn 四條直向斜線字元線與四條橫向斜線隔離帶 STI 交錯，其間為 SPW1–SPW3，箭號 C1–C3 指向三井；WLn 下有虛線輪廓 F1–F3；剖面線 A–A'。第 2(c) 圖為剖面：由下而上 N-Sub、DPW、CNW；CNW 上四塊斜線隔離 STI 間為 SPW1–SPW3；浮動閘極 F1–F3 位於各井上，上覆字元線 WLn。第 2(b)、2(c) 圖無參考標號。圖中接觸插塞 202 處之閘極印為「SGSM」，段落稱之為 SGBM；圖式簡單說明與段落印「line AA\"」，圖中標 A 與 A'；其餘與所引段落一致。",
+                      "en": "FIG. 2 consists of FIG. 2(a) (PDF page 3, sheet 2 of 29; caption printed \"Fig. 2 (a)\"), FIG. 2(b) (PDF page 4, sheet 3 of 29; caption printed \"Fig. 2 (b)\") and FIG. 2(c) (PDF page 5, sheet 4 of 29; caption printed \"Fig. 2 (c)\"), all upright; the brief description (PDF page 32, column 3) lists the three separately. PDF page 32, column 4, line 58 to PDF page 33, column 5, line 67 describe them. Root found: in FIG. 2(a), a cross section of EEPROM 100 (arrow) with DPW and CNW at the bottom and SPW1 above CNW; N+ diffusions along the surface (one at the left printed faintly, like \"N-\"); two NAND blocks B1 and B2 (braces) of stacked-gate cells under word lines WL0, WL1····WL14 and WL15 (indices lowered, with break marks), the end cells marked M0 and M15 with arrows; select gates SGS1 and SGS2 on either side of a source contact SL (a small circle); a local bit line LBL above the blocks and a main bit line MBL above it; contact plugs 102 (left) and 104 (right) through the drains into the well; 106 (a dashed circle at the left plug) and 108 (at the right plug); 202 a leader to a contact at the right, next to a gate printed \"SGSM\" (M lowered). FIG. 2(b) is a top-view layout: four vertical hatched word lines WL0, WL1···WLn-1, WLn crossing four horizontal hatched isolation strips STI that alternate with SPW1-SPW3, arrows C1-C3 at the three wells; dashed outlines F1-F3 under WLn; a section line A-A'. FIG. 2(c) is a cross section: from the bottom N-Sub, DPW and CNW; four hatched isolation blocks STI on CNW between SPW1-SPW3; floating gates F1-F3 over the wells under the word line WLn. FIGS. 2(b) and 2(c) have no reference numerals. The drawing prints \"SGSM\" at the gate by contact plug 202, where the passage names it SGBM; the brief description and the passage print \"line AA\"\", where the drawing marks A and A'; otherwise this is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 6,
+                    "discussionPage": 33,
+                    "discussionColumn": 6,
+                    "note": {
+                      "zh": "第 3 圖由第 3(a) 圖（PDF 第 6 頁，第 5/29 張，圖說印「Fig. 3 (a)」）與第 3(b) 圖（PDF 第 7 頁，第 6/29 張，圖說印「Fig. 3 (b)」）組成，皆直式印製；圖式簡單說明列為第二較佳實施例之 EEPROM 剖面示意圖及其等效電路。PDF 第 33 頁第 6 欄第 15 行至第 67 行說明之。root 讀到：第 3(a) 圖之 EEPROM 300（箭號）剖面，由下而上 N-sub、DPW、CNW；右為井 SPW、左為井 PW，以隔離塊 STI 分開；區塊 B（大括號）之八個堆疊閘極記憶胞 M0–M7（箭號）與字元線 WL0–WL7，右端為選擇閘 SGS 與斜線接點 SL；上方為斜線之 LBL 與 MBL；區塊左端接點 302 入井；PW 中為閘極 SGBM（M 為下標）與接點 202；自 SL 沿右側向下之虛線框連至 CNW 與 DPW 之間標「CCNW/DPW」之小電容符號（CNW/DPW 印為較小之下標）。第 3(b) 圖為等效電路：MBL 經電晶體 SGBM 連至 LBL，LBL 供應閘極 WL0–WL7 之八個浮動閘極電晶體與選擇電晶體 SGS 之串列，至右側源極線 SL（斷線記號）；底部共同線連接各電晶體下端。第 3(b) 圖無參考標號。第 3(a) 圖另標段落未提及之 PW 與 STI；其餘與所引段落一致。",
+                      "en": "FIG. 3 consists of FIG. 3(a) (PDF page 6, sheet 5 of 29; caption printed \"Fig. 3 (a)\") and FIG. 3(b) (PDF page 7, sheet 6 of 29; caption printed \"Fig. 3 (b)\"), both upright; the brief description lists them as a cross-sectional schematic diagram of the EEPROM of the second preferred embodiment and its equivalent circuit. PDF page 33, column 6, lines 15-67 describe them. Root found: in FIG. 3(a), a cross section of EEPROM 300 (arrow): from the bottom N-sub, DPW and CNW; well SPW at the right and well PW at the left, separated by an isolation block STI; block B (brace) of eight stacked-gate cells M0-M7 (arrows) with word lines WL0-WL7, a select gate SGS and a hatched contact SL at the right end; hatched LBL and MBL above; a contact 302 at the left end of the block into the well; a gate SGBM (M lowered) with contact 202 in PW; a dotted outline from SL down the right side to a small capacitor symbol between CNW and DPW labelled \"CCNW/DPW\" (CNW/DPW lowered and smaller). FIG. 3(b) is an equivalent circuit: MBL through transistor SGBM to LBL, which feeds a series string of eight floating gate transistors with gates WL0-WL7 and the select transistor SGS to a source line SL (a break mark) at the right; a common line along the bottom joins their lower terminals. FIG. 3(b) has no reference numerals. FIG. 3(a) also marks PW and STI, which the passage does not name; otherwise this is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6922363B2",
@@ -10428,7 +10701,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 741367
               },
-              "filingDate": "2003-12-22"
+              "filingDate": "2003-12-22",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6922363B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/7c/9f/61/0653c9771bcfba/US6922363.pdf",
+                  "pdfSHA256": "5bd5b83e5a5cc2b534ac593648e80b2c1f0faae7c158e07232736cc4e94742fc",
+                  "date": "2005-07-26",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 6
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US6922363B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6922363B2 請求項 1 界定一種寫入記憶體模組之方法，包含：提供多個記憶胞，各記憶胞儲存 2 位元資料並包含基底、P 型汲極、P 型源極、堆疊介電層與閘極，記憶胞排成矩陣，同列記憶胞之閘極連至同一字元線，同行記憶胞之汲極連至同一位元線，同列記憶胞之源極連至同一源極線；對記憶胞之源極線施加源極線電壓；對待寫入記憶胞之字元線施加第一字元線電壓以導通其 P 型通道；對不寫入記憶胞之字元線施加第二字元線電壓以關閉其 P 型通道；對待寫入記憶胞之位元線施加位元線電壓，使其 P 型通道中之熱電洞誘發熱電子注入該記憶胞之堆疊介電層；以及對記憶胞之基底施加基底電壓。",
+                    "limitations": [
+                      "前言：一種寫入記憶體模組之方法。",
+                      "提供多個記憶胞：各記憶胞儲存 2 位元資料，包含基底、P 型汲極、P 型源極、堆疊介電層與閘極；記憶胞排成矩陣，同列之閘極連至同一字元線，同行之汲極連至同一位元線，同列之源極連至同一源極線。",
+                      "對記憶胞之源極線施加源極線電壓。",
+                      "對待寫入記憶胞之字元線施加第一字元線電壓，以導通該記憶胞之 P 型通道。",
+                      "對不寫入記憶胞之字元線施加第二字元線電壓，以關閉該記憶胞之 P 型通道。",
+                      "對待寫入記憶胞之位元線施加位元線電壓，使該記憶胞 P 型通道中之熱電洞誘發熱電子注入其堆疊介電層。",
+                      "對記憶胞之基底施加基底電壓。"
+                    ],
+                    "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 13–14 頁（印刷欄 6–8）；請求項 1 始於 PDF 第 13 頁第 6 欄「What is claimed is:」之下一行（第 5 行號標記之下），止於同欄第 30 行號標記之下「rality of memory cells.」，請求項 2 隨後開始。root 從原頁影像讀取編號與依附關係：請求項 1、8 與 15 為獨立請求項；請求項 2–5 依附請求項 1，請求項 6 與 7 依附 5；請求項 9–12 依附請求項 8，請求項 13 與 14 依附 12；請求項 16–18 依附請求項 15，請求項 19 與 20 依附 18。依附請求項 1 者界定：源極線電壓大於（請求項 2）或小於（請求項 3）位元線電壓，於鄰近 P 型汲極處注入熱電子以產生第一或第二位元資料；矩陣為 NOR 陣列（請求項 4）；堆疊介電層由二氧化矽層、電荷儲存層與另一二氧化矽層構成（請求項 5），電荷儲存層為氮化矽 Si3N4（請求項 6）或氮氧化矽 SixNyOz（請求項 7；下標印為下標）。請求項 8 為讀取方法（第二字元線電壓大於第一字元線電壓；基底施加等於第一字元線電壓之電壓；位元線電壓擴大 P 型汲極或源極與基底間之空乏區），請求項 15 為抹除方法（源極線電壓大於字元線電壓，基底施加等於源極線電壓之電壓）。請求項 2 與 3 皆將注入位置寫為「adjacent to the P-type drain」；請求項 15 印「arranged in matrix」與「the same bit line,and」；請求項 17 印「to erase the electrons limited in the gate」；皆依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 11 頁第 2 欄末，續至 PDF 第 12 頁第 3 欄）將第 1 圖列為依本發明之 P 型記憶胞之剖面圖；第 2 圖為依本發明之記憶體模組；第 3 圖為依本發明之 P 型記憶胞之寫入操作。PDF 第 12 頁第 3 欄第 19 行至第 43 行：第 1 圖之 P 型記憶胞 10 包含 N 型井 12、其上之堆疊介電層 14、堆疊介電層上之閘極 16、一側之 P 型源極 18 與另一側之 P 型汲極 20；N 型井 12 形成於 P 型半導體基底上；閘極 16 可為多晶矽層、多晶矽化物層或金屬層；堆疊介電層 14 含下方二氧化矽層 22、電荷儲存層 24（氮化矽 Si3N4 或氮氧化矽 SixNyOz）與上方二氧化矽層 22（ONO 層）；注入之電子被捕而不移動，故記憶胞可於鄰近汲極 20 與源極 18 處儲存 2 位元資料。PDF 第 12 頁第 3 欄第 45 行至第 55 行：第 2 圖之記憶體模組 30 含排成矩陣之 P 型記憶胞 10；同列閘極連至同一字元線 32，同行汲極連至同一位元線 34，同列源極連至同一源極線 36（NOR 陣列），適於儲存程式碼。PDF 第 12 頁第 3 欄第 56 行至第 4 欄第 17 行：第 3 圖之寫入以通道熱電洞誘發熱電子注入進行：欲於鄰近汲極 20 處注入電子時，N 型井 12 施加 0V、閘極 16 施加 −2V 以導通 P 型通道 26、源極 18 施加 0V、汲極 20 施加 −6V；通道 26 中之電洞被加速、撞擊 N 型井 12 產生電子電洞對，部分電子注入電荷儲存層 24（右位元寫入）；左位元則將源極與汲極電壓互換（源極 18 施加 6V、汲極 20 施加 0V）。圖式簡單說明頁（PDF 第 11 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。圖式簡單說明頁（PDF 第 12 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6922363B2 claims a method for writing a memory module comprising: providing a plurality of memory cells, each storing 2-bit data and comprising a substrate, a P-type drain, a P-type source, a stack dielectric layer and a gate, arranged in a matrix with the gates of a row connected to the same word line, the drains of a column to the same bit line and the sources of a row to the same source line; applying a source line voltage to the source lines of the memory cells; applying a first word line voltage to the word line of the memory cell to be written to turn on its P-type channel; applying a second word line voltage to the word line of the memory cell not to be written to turn off its P-type channel; applying a bit line voltage to the bit line of the memory cell to be written so that a hot hole in its P-type channel induces hot electrons to be injected into its stack dielectric layer; and applying a substrate voltage to the substrate of the memory cells.",
+                    "limitations": [
+                      "Preamble: a method for writing a memory module.",
+                      "Providing a plurality of memory cells, each storing 2-bit data and comprising a substrate, a P-type drain, a P-type source, a stack dielectric layer and a gate; the cells are arranged in a matrix with the gates of a row connected to the same word line, the drains of a column to the same bit line and the sources of a row to the same source line.",
+                      "Applying a source line voltage to the source lines of the memory cells.",
+                      "Applying a first word line voltage to the word line of the memory cell to be written in order to turn on a P-type channel of that cell.",
+                      "Applying a second word line voltage to the word line of the memory cell not to be written in order to turn off the P-type channel of that cell.",
+                      "Applying a bit line voltage to the bit line of the memory cell to be written so that a hot hole in its P-type channel induces hot electrons to be injected into its stack dielectric layer.",
+                      "Applying a substrate voltage to the substrate of the memory cells."
+                    ],
+                    "dependentClaimBoundary": "All 20 claims are printed on PDF pages 13-14 (printed columns 6-8); Claim 1 starts on PDF page 13 in column 6 on the line after \"What is claimed is:\" (just below gutter mark 5) and ends in the same column just below gutter mark 30 with \"rality of memory cells.\"; Claim 2 follows. Root read their numbering and dependency from the original page images: Claims 1, 8 and 15 are independent; Claims 2-5 depend on Claim 1 and Claims 6 and 7 on 5; Claims 9-12 depend on Claim 8 and Claims 13 and 14 on 12; Claims 16-18 depend on Claim 15 and Claims 19 and 20 on 18. The claims on Claim 1 add: the source line voltage larger (Claim 2) or less (Claim 3) than the bit line voltage, injecting hot electrons adjacent to the P-type drain to generate first or second bit data; a NOR-array (Claim 4); a stack of a silicon dioxide layer, a charge storage layer and another silicon dioxide layer (Claim 5), the charge storage layer silicon nitride Si3N4 (Claim 6) or silicon oxy-nitride SixNyOz (Claim 7; the indices printed lowered). Claim 8 is a reading method (a second word line voltage larger than the first; a voltage equal to the first word line voltage on the substrates; a bit line voltage enlarging a depletion region between the P-type drain or source and the substrate), and Claim 15 an erasing method (a source line voltage larger than the word line voltage, and a voltage equal to it on the substrates). Claims 2 and 3 both place the injection \"adjacent to the P-type drain\"; Claim 15 reads \"arranged in matrix\" and \"the same bit line,and\"; Claim 17 reads \"to erase the electrons limited in the gate\"; all kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (the foot of PDF page 11, printed column 2, continued on PDF page 12, column 3) lists FIG. 1 as a cross-sectional view of a P-type memory cell according to the present invention; FIG. 2 as a memory module according to the present invention; and FIG. 3 as the write operation of a P-type memory cell according to the present invention. PDF page 12, column 3, lines 19-43: the P-type memory cell 10 of FIG. 1 has an N-type well 12, a stack dielectric layer 14 on it, a gate 16 on the stack, a P-type source 18 on one side and a P-type drain 20 on the other; the N-type well 12 is formed on a P-type semiconductor substrate; the gate 16 can be polysilicon, polycide or metal; the stack 14 has a lower silicon dioxide layer 22, a charge storage layer 24 (silicon nitride Si3N4 or silicon oxy-nitride SixNyOz) and an upper silicon dioxide layer 22 (an ONO layer); injected electrons are trapped and do not migrate, so the cell stores 2-bit data next to the drain 20 and the source 18. PDF page 12, column 3, lines 45-55: the memory module 30 of FIG. 2 has P-type memory cells 10 in a matrix; the gates of a row connected to the same word line 32, the drains of a column to the same bit line 34 and the sources of a row to the same source line 36 (a NOR-array), suited to storing program code. PDF page 12, column 3, line 56 to column 4, line 17: the write operation of FIG. 3 uses channel hot hole induced hot electron injection: to inject electrons next to the drain 20, 0V on the N-type well 12, -2V on the gate 16 to turn on a P-type channel 26, 0V on the source 18 and -6V on the drain 20; holes in the channel 26 are accelerated, collide with the N-type well 12 and generate electron-hole pairs, and some electrons inject into the charge storage layer 24 (right-bit writing); for the left bit the source and drain voltages are interchanged (6V on the source 18, 0V on the drain 20). The brief-description page (PDF11) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. The brief-description page (PDF12) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/9 張，圖說印「Fig. 1」）於圖式簡單說明（PDF 第 11 頁第 2 欄）列為依本發明之 P 型記憶胞之剖面圖。PDF 第 12 頁第 3 欄第 19 行至第 43 行說明之。root 讀到直式印製之 P 型記憶胞 10（箭號）剖面：N 井區塊 12，下方為端子 VNW；左右為 p+ 區（+ 印為上標）；堆疊 14（大括號）由印「O」、「N」、「O」之三層構成，引線 22 指向上、下 O 層，24 指向 N 層；堆疊上為閘極 16，端子 VG；表面左右為端子 VS 與 VD；18 引線指向左側表面（VS 旁），20 指向區塊右緣。下標 G、S、D 與 NW 印為下標。此與所引段落一致（段落稱 18 為 P 型源極、20 為 P 型汲極）。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 9; caption printed \"Fig. 1\") is listed in the brief description (PDF page 11, column 2) as a cross-sectional view of a P-type memory cell according to the present invention. PDF page 12, column 3, lines 19-43 describe it. Root found an upright cross section of P-type memory cell 10 (arrow): an N-well block 12 with terminal VNW below; p+ regions at the left and right (+ printed raised); a stack 14 (brace) of three layers printed \"O\", \"N\" and \"O\", with leaders 22 to the upper and lower O layers and 24 to the N layer; a gate 16 on the stack with terminal VG; terminals VS at the left and VD at the right on the surface; 18 with a leader to the surface at the left (by VS) and 20 at the right edge of the block. The subscripts G, S, D and NW are printed lowered. This is consistent with the cited passage (which calls 18 the P-type source and 20 the P-type drain)."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/9 張，圖說印「Fig. 2」）於圖式簡單說明列為依本發明之記憶體模組。PDF 第 12 頁第 3 欄第 45 行至第 55 行說明之。root 讀到直式印製之記憶體模組 30（箭號）：四列三行共十二個記憶胞之矩陣；直向位元線 BL1、BL2、BL3（34 引線指向 BL1）；橫向字元線 WL1–WL4（32 引線指向 WL1）連至記憶胞閘極；各列下方為源極線 SL（36 引線指向第一條）；各記憶胞以具堆疊閘極符號之電晶體表示，汲極連位元線、源極連 SL；10 引線指向第一個記憶胞。此與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 9; caption printed \"Fig. 2\") is listed in the brief description as a memory module according to the present invention. PDF page 12, column 3, lines 45-55 describe it. Root found an upright memory module 30 (arrow): a matrix of twelve cells in four rows and three columns; vertical bit lines BL1, BL2 and BL3 (34 a leader to BL1); horizontal word lines WL1-WL4 (32 a leader to WL1) connected to the cell gates; a source line SL under each row (36 a leader to the first); each cell drawn as a transistor with a stacked gate symbol, its drain to the bit line and its source to the SL; 10 a leader to the first cell. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/9 張，圖說印「Fig. 3」）於圖式簡單說明列為依本發明之 P 型記憶胞之寫入操作。PDF 第 12 頁第 3 欄第 56 行至第 4 欄第 17 行說明之。root 讀到直式印製之第 1 圖記憶胞 10（箭號）於寫入偏壓下：閘極 16 為 −2V，左端子與 N 井 12（下方端子）為 0V，右端子為 −6V；堆疊 14（大括號）印 O、N、O，引線 22 與 24；N 層右側有四個斜線圓點（儲存電荷）；通道 26（引線）畫為自左側 p+ 區向右延伸於堆疊下之細楔形；一虛線（空乏區輪廓）自左側 p+ 區向右下延伸；18 位於區塊左緣、20 位於右緣。此與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 9; caption printed \"Fig. 3\") is listed in the brief description as the write operation of a P-type memory cell according to the present invention. PDF page 12, column 3, line 56 to column 4, line 17 describe it. Root found the cell 10 (arrow) of FIG. 1, upright, under write bias: -2V on the gate 16, 0V on the left terminal and on the N-well 12 (terminal below), -6V on the right terminal; the stack 14 (brace) printed O, N and O with leaders 22 and 24; four hatched dots in the N layer at the right (stored charge); a channel 26 (leader) drawn as a thin wedge from the left p+ region toward the right under the stack; a dashed line (a depletion outline) dropping from the left p+ region to the lower right; 18 at the left edge of the block and 20 at the right edge. This is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6952369B2",
@@ -10505,7 +10871,100 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 837084
               },
-              "filingDate": "2003-12-22"
+              "filingDate": "2003-12-22",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6952369B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 15,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/df/22/98/7acd666d83a1b8/US6952369B2.pdf",
+                  "pdfSHA256": "6faf59c27b73c6d8b4eb3d3659f57453e16672f6c7d637543aed2c7cb957c7fe",
+                  "date": "2005-10-04",
+                  "dateKind": "published",
+                  "page": 14,
+                  "printedColumn": 6
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US6952369B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6952369B2 請求項 1 界定一種寫入記憶體模組之方法，包含：提供多個記憶胞，各記憶胞儲存 2 位元資料並包含基底、第一 P 型摻雜區、第二 P 型摻雜區、氧化物-氮化物-氧化物（ONO）層與閘極，記憶胞排成矩陣，同列閘極連至同一字元線，同行相鄰記憶胞共用同一 P 型摻雜區，各行第一個記憶胞之第一 P 型摻雜區連至該行之第一傳輸線，最後一個記憶胞之第二 P 型摻雜區連至該行之第二傳輸線；對待寫入記憶胞所屬行之第一傳輸線施加第一傳輸線電壓；導通待寫入記憶胞與第一傳輸線之間記憶胞之 P 型通道，以將第一傳輸線電壓傳至待寫入記憶胞之第一 P 型摻雜區；關閉待寫入記憶胞與第二傳輸線之間至少一記憶胞之 P 型通道；對連接待寫入記憶胞之字元線施加字元線電壓，以帶對帶穿隧（BTBT）注入將基底與第一 P 型摻雜區接面上之熱電子注入該記憶胞之氮化矽層；以及對記憶胞之基底施加基底電壓。",
+                    "limitations": [
+                      "前言：一種寫入記憶體模組之方法。",
+                      "提供多個記憶胞：各記憶胞儲存 2 位元資料，包含基底、第一 P 型摻雜區、第二 P 型摻雜區、氧化物-氮化物-氧化物（ONO）層與閘極；記憶胞排成矩陣，同列閘極連至同一字元線，同行相鄰記憶胞共用同一 P 型摻雜區；各行第一個記憶胞之第一 P 型摻雜區連至該行之第一傳輸線，最後一個記憶胞之第二 P 型摻雜區連至該行之第二傳輸線。",
+                      "對待寫入記憶胞所屬行之第一傳輸線施加第一傳輸線電壓。",
+                      "導通待寫入記憶胞與該行第一傳輸線之間記憶胞之 P 型通道，以將第一傳輸線電壓傳至待寫入記憶胞之第一 P 型摻雜區。",
+                      "關閉待寫入記憶胞與該行第二傳輸線之間至少一記憶胞之 P 型通道。",
+                      "對連接待寫入記憶胞之字元線施加字元線電壓，以帶對帶穿隧（BTBT）注入，將基底與第一 P 型摻雜區接面上之熱電子注入該記憶胞之氮化矽層。",
+                      "對記憶胞之基底施加基底電壓。"
+                    ],
+                    "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 14–15 頁（印刷欄 6–8）；請求項 1 始於 PDF 第 14 頁第 6 欄「What is claimed is:」之下一行（第 50 行號標記處），止於 PDF 第 15 頁第 7 欄約第 19 行「plurality of memory cells.」，請求項 2 隨後開始。請求項 1 印「arranged in matrix」（無冠詞），依印刷原樣。root 從原頁影像讀取編號與依附關係：請求項 1、6 與 12 為獨立請求項；請求項 2–5 依附請求項 1；請求項 7–11 依附請求項 6；請求項 13–16 依附請求項 12。依附請求項 1 者界定：第一摻雜區為汲極或源極，第一傳輸線 4V、字元線 6V，以 BTBT 注入形成第一或第二位元資料（請求項 2、3）；矩陣為 NAND 陣列（請求項 4）；相鄰行之傳輸線相連形成虛擬接地（請求項 5）。請求項 6 為讀取方法（第一傳輸線電壓與較低之第二傳輸線電壓；待讀取記憶胞之字元線與基底施加等於第一傳輸線電壓之電壓；其餘字元線施加字元線電壓以導通通道、傳遞第二電壓並擴大空乏區），請求項 7–11 界定汲極或源極、0V／1.5V／3.3V、NAND 陣列與虛擬接地；請求項 12 為抹除方法（字元線電壓、較大之第一傳輸線電壓及基底施加等於第一傳輸線電壓之電壓），請求項 13–16 界定 6V 與 6V、NAND 陣列、Fowler-Nordheim 穿隧與虛擬接地。請求項 2 與 3 以「form a first-bit data」與「form a second-bit data」結束，依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 13 頁第 3 欄）將第 1 圖列為依本發明之 P 型記憶胞之剖面圖；第 2 圖為依本發明之記憶體模組；第 3 圖為 P 型記憶胞之寫入操作。PDF 第 13 頁第 3 欄第 42 行至第 62 行：第 1 圖之 P 型記憶胞 10 包含 N 型井 12、其上之氧化物-氮化物-氧化物（ONO）層 14、閘極 16、ONO 層一側之第一 P 型摻雜區（汲極）18 與另一側之第二 P 型摻雜區（源極）20；N 型井 12 形成於 P 型半導體基底上；閘極可為多晶矽層、多晶矽化物層或金屬層；ONO 層 14 含下方二氧化矽層 22、氮化矽層 24 與上方二氧化矽層 22；注入之電子受限而不移動，故記憶胞可於鄰近區 18 與 20 處儲存 2 位元資料。PDF 第 13 頁第 3 欄第 62 行至第 4 欄第 10 行：第 2 圖之記憶體模組 30 含排成矩陣之 P 型記憶胞 10；同列閘極 16 連至同一字元線 32；同行相鄰記憶胞共用一 P 型摻雜區（一記憶胞之源極 20 與前一記憶胞之汲極 18 共用，依此類推）；各行第一個記憶胞之第一 P 型摻雜區（汲極）18 連至第一傳輸線（位元線）34；此為 NAND 陣列。PDF 第 13 頁第 4 欄第 11 行至第 35 行：第 3 圖之寫入以帶對帶穿隧熱電子注入氮化矽層 24：欲於鄰近第一 P 型摻雜區 18 處注入時，基底 12（VNW）施加 2V、閘極 16（VG）施加 6V、第一 P 型摻雜區 18 施加 4V，第二 P 型摻雜區 20（V2）接浮接節點（FL）；電子受區 18 之橫向電場排斥至通道表面，部分穿過二氧化矽層 22 進入層 24（左位元寫入）；右位元則對區 20 施加 4V，區 18 浮接。段落於區 18 寫 4V，圖中該端子標「-4V」，依印刷原樣保留。圖式簡單說明頁（PDF 第 13 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–16 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6952369B2 claims a method for writing a memory module comprising: providing a plurality of memory cells, each storing 2-bit data and comprising a substrate, a first P-type doped region, a second P-type doped region, an oxide-nitride-oxide (ONO) layer and a gate, arranged in matrix with the gates of a row connected to the same word line, neighboring cells of a column sharing the same P-type doped region, the first P-type doped region of the first cell of each column connected to a first transmission line of the column and the second P-type doped region of the last cell of each column to a second transmission line of the column; applying a first transmission line voltage to the first transmission line of the column of the memory cell to be written; turning on a P-type channel of the memory cell between that cell and the first transmission line of the column to transmit the first transmission line voltage to its first P-type doped region; turning off the P-type channel of at least one memory cell between that cell and the second transmission line of the column; applying a word line voltage to the word line connected to that cell to inject hot electrons on the junction between the substrate and the first P-type doped region into its silicon nitride layer by band-to-band tunneling (BTBT) injection; and applying a substrate voltage to the substrates of the memory cells.",
+                    "limitations": [
+                      "Preamble: a method for writing a memory module.",
+                      "Providing a plurality of memory cells, each storing 2-bit data and comprising a substrate, a first P-type doped region, a second P-type doped region, an oxide-nitride-oxide (ONO) layer and a gate; arranged in matrix with the gates of a row connected to the same word line and neighboring cells of a column sharing the same P-type doped region; the first P-type doped region of the first cell of each column connected to a first transmission line of the column and the second P-type doped region of the last cell to a second transmission line of the column.",
+                      "Applying a first transmission line voltage to the first transmission line of the column which a memory cell to be written belongs to.",
+                      "Turning on a P-type channel of the memory cell between the memory cell to be written and the first transmission line of its column, to transmit the first transmission line voltage to the first P-type doped region of the memory cell to be written.",
+                      "Turning off the P-type channel of at least one memory cell between the memory cell to be written and the second transmission line of its column.",
+                      "Applying a word line voltage to a word line connected to the memory cell to be written, to inject hot electrons on a junction between the substrate and the first P-type doped region into a silicon nitride layer of that cell by band-to-band tunneling (BTBT) injection.",
+                      "Applying a substrate voltage to the substrates of the memory cells."
+                    ],
+                    "dependentClaimBoundary": "All 16 claims are printed on PDF pages 14-15 (printed columns 6-8); Claim 1 starts on PDF page 14 in column 6 on the line after \"What is claimed is:\" (at gutter mark 50) and ends on PDF page 15 in column 7 at about line 19 with \"plurality of memory cells.\"; Claim 2 follows. Claim 1 reads \"arranged in matrix\" without an article, as printed. Root read their numbering and dependency from the original page images: Claims 1, 6 and 12 are independent; Claims 2-5 depend on Claim 1; Claims 7-11 on Claim 6; Claims 13-16 on Claim 12. The claims on Claim 1 add: the first doped region a drain or a source, 4V on the first transmission line and 6V on the word line, forming first-bit or second-bit data by BTBT injection (Claims 2 and 3); a NAND-array (Claim 4); the transmission lines of neighboring columns connected to form a virtual ground (Claim 5). Claim 6 is a reading method (a first transmission line voltage and a lower second one; a voltage equal to the first on the word line of the cell to be read and on the substrates; a word line voltage on the remaining word lines turning on their channels, passing the second voltage and enlarging a depletion region), with Claims 7-11 (drain or source; 0V, 1.5V and 3.3V; a NAND-array; a virtual ground); Claim 12 is an erasing method (a word line voltage, a larger first transmission line voltage and a voltage equal to it on the substrates), with Claims 13-16 (6V and 6V; a NAND-array; Fowler-Nordheim tunneling; a virtual ground). Claims 2 and 3 end \"form a first-bit data\" and \"form a second-bit data\"; kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 13, printed column 3) lists FIG. 1 as a cross section view of a P-type memory cell according to the present invention; FIG. 2 as a memory module according to the present invention; and FIG. 3 as the write operation of the P-type memory cell. PDF page 13, column 3, lines 42-62: the P-type memory cell 10 of FIG. 1 has an N-type well 12, an oxide-nitride-oxide (ONO) layer 14 on it, a gate 16, a first P-type doped region (drain) 18 on one side of the ONO layer and a second P-type doped region (source) 20 on the other; the N-type well 12 is formed on a P-type semiconductor substrate; the gate can be polysilicon, polycide or metal; the ONO layer 14 has a lower silicon dioxide layer 22, a silicon nitride layer 24 and an upper silicon dioxide layer 22; injected electrons stay put, so the cell stores 2-bit data next to the regions 18 and 20. PDF page 13, column 3, line 62 to column 4, line 10: the memory module 30 of FIG. 2 has P-type memory cells 10 in a matrix; the gates 16 of a row connected to the same word line 32; neighboring cells of a column share a P-type doped region (the source 20 of one cell with the drain 18 of the previous, and so on); the first P-type doped region (drain) 18 of the first cell of each column connected to a first transmission line (bit line) 34; a NAND-array. PDF page 13, column 4, lines 11-35: the write operation of FIG. 3 injects electrons into the silicon nitride layer 24 by band-to-band tunneling hot electron injection: to inject next to the first P-type doped region 18, 2V on the substrate 12 (VNW), 6V on the gate 16 (VG) and 4V on the first P-type doped region 18, the second P-type doped region 20 (V2) at a floating node (FL); electrons are expelled to the channel surface by the lateral field of region 18 and some break through the silicon dioxide layer 22 into the layer 24 (left-bit writing); for the right bit 4V goes to region 20 and region 18 floats. The passage gives 4V on region 18 where the drawing marks that terminal \"-4V\"; kept as printed. The brief-description page (PDF13) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-16, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 13,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/10 張，圖說印「Fig. 1」）於圖式簡單說明（PDF 第 13 頁第 3 欄）列為依本發明之 P 型記憶胞之剖面圖。PDF 第 13 頁第 3 欄第 42 行至第 62 行說明之。root 讀到直式印製之 P 型記憶胞 10（箭號）剖面：N 井區塊 12，下方為端子 VNW；左右為 p+ 區（+ 印為上標）；堆疊 14（大括號）由印「O」、「N」、「O」之三層構成，引線 22 指向上、下 O 層，24 指向 N 層；堆疊上為閘極 16，端子 VG；表面左右為端子 V1 與 V2；18 引線指向左側表面（V1 旁），20 指向區塊右緣。下標 G、1、2 與 NW 印為下標。此與所引段落一致（段落稱 14 為 ONO 層、18 為第一 P 型摻雜區（汲極）、20 為第二 P 型摻雜區（源極））。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 10; caption printed \"Fig. 1\") is listed in the brief description (PDF page 13, column 3) as a cross section view of a P-type memory cell according to the present invention. PDF page 13, column 3, lines 42-62 describe it. Root found an upright cross section of P-type memory cell 10 (arrow): an N-well block 12 with terminal VNW below; p+ regions at the left and right (+ printed raised); a stack 14 (brace) of three layers printed \"O\", \"N\" and \"O\", with leaders 22 to the upper and lower O layers and 24 to the N layer; a gate 16 on the stack with terminal VG; terminals V1 at the left and V2 at the right on the surface; 18 with a leader to the surface at the left (by V1) and 20 at the right edge of the block. The subscripts G, 1, 2 and NW are printed lowered. This is consistent with the cited passage (which calls 14 the ONO layer, 18 the first P-type doped region (drain) and 20 the second P-type doped region (source))."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 13,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 3 頁，第 2/10 張，圖說印「Fig. 2」）於圖式簡單說明列為依本發明之記憶體模組。PDF 第 13 頁第 3 欄第 62 行至第 4 欄第 10 行說明之。root 讀到直式印製之記憶體模組 30（箭號）：三行各四個記憶胞串聯（NAND 串），自上方位元線 BL1、BL2 或 BL3（34 引線指向第一行頂端）至各行底部之線 SL（36 引線指向第一條）；橫向字元線 WL1–WL4 跨越各行並連至記憶胞閘極（32 引線指向 WL1）；各記憶胞以堆疊閘極符號表示；10 引線指向第一個記憶胞。段落稱 34 為第一傳輸線（位元線），未於此段為 36 命名；其餘與所引段落一致。",
+                      "en": "FIG. 2 (PDF page 3, sheet 2 of 10; caption printed \"Fig. 2\") is listed in the brief description as a memory module according to the present invention. PDF page 13, column 3, line 62 to column 4, line 10 describe it. Root found an upright memory module 30 (arrow): three columns of four cells each connected in series (a NAND string), from a bit line BL1, BL2 or BL3 at the top (34 a leader to the top of the first column) to a line SL at the bottom of each column (36 a leader to the first); horizontal word lines WL1-WL4 cross the columns and connect to the cell gates (32 a leader to WL1); each cell drawn with a stacked gate symbol; 10 a leader to the first cell. The passage names 34 the first transmission line (bit line) and does not name 36 in this passage; otherwise this is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 13,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 4 頁，第 3/10 張，圖說印「Fig. 3」）於圖式簡單說明列為 P 型記憶胞之寫入操作。PDF 第 13 頁第 4 欄第 11 行至第 35 行說明之。root 讀到直式印製之第 1 圖記憶胞 10（箭號）於寫入偏壓下：閘極 16 為 6V，左端子（18 旁）為 -4V，右端子為 FL，N 井 12（下方端子）為 2V；堆疊 14（大括號）印 O、N、O，引線 22 與 24；N 層左端有四個斜線圓點（儲存電荷）；一虛線（空乏區輪廓）圍繞左側 p+ 區；20 位於區塊右緣。段落於第一 P 型摻雜區 18 寫 4V，圖中該端子標「-4V」；其餘與所引段落一致。",
+                      "en": "FIG. 3 (PDF page 4, sheet 3 of 10; caption printed \"Fig. 3\") is listed in the brief description as the write operation of the P-type memory cell. PDF page 13, column 4, lines 11-35 describe it. Root found the cell 10 (arrow) of FIG. 1, upright, under write bias: 6V on the gate 16, -4V on the left terminal (by 18), FL on the right terminal, 2V on the N-well 12 (terminal below); the stack 14 (brace) printed O, N and O with leaders 22 and 24; four hatched dots at the left end of the N layer (stored charge); a dashed line (a depletion outline) around the left p+ region; 20 at the right edge of the block. The passage gives 4V on the first P-type doped region 18, where the drawing marks that terminal \"-4V\"; otherwise this is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6489202B1",
@@ -76209,7 +76668,96 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 1191023
               },
-              "filingDate": "2010-06-14"
+              "filingDate": "2010-06-14",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8411485B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/6d/05/36/f271e12ab72c69/US8411485.pdf",
+                  "pdfSHA256": "fd1fc45962ed3d94d9a57c34bb3cf81851aa3fc9e3a817a42f9f799e6c39efc1",
+                  "date": "2013-04-02",
+                  "dateKind": "published",
+                  "page": 14,
+                  "printedColumn": 11
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US8411485B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8411485B2 請求項 1 界定一種非揮發性可變電容元件，包含：定義於基底上、具上電極之電容元件；以及具第一電極、第二電極與設於兩電極間之切換層之電阻式記憶胞，該記憶胞經配置以依所接收之電性訊號置於第一與第二電阻狀態，並經配置以於第一狀態實質上作為電阻、於第二狀態實質上作為電容；其中電容元件之上電極耦接該電阻式記憶胞之第二電極，且該電阻式記憶胞為二端元件。",
+                    "limitations": [
+                      "前言：一種非揮發性可變電容元件。",
+                      "定義於基底上之電容元件，具上電極。",
+                      "電阻式記憶胞，具第一電極、第二電極及設於第一與第二電極間之切換層；經配置以依所接收之電性訊號置於第一與第二電阻狀態；經配置以於第一狀態實質上作為電阻，於第二狀態實質上作為電容。",
+                      "電容元件之上電極耦接電阻式記憶胞之第二電極。",
+                      "電阻式記憶胞為二端元件。"
+                    ],
+                    "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 14 頁（印刷欄 11–12）；請求項 1 始於第 11 欄「What is claimed is:」之下一行（第 10 行號標記之下），止於同欄第 25 行號標記之下「wherein the resistive memory cell is a two-terminal device.」，請求項 2 隨後開始。root 從原頁影像讀取編號與依附關係：請求項 1 與 14 為獨立請求項；請求項 2、5、6 與 9–13 依附請求項 1，請求項 3 與 4 依附 2，請求項 7 與 8 依附 6；請求項 15–20 依附請求項 14。依附請求項 1 者界定：兩者串聯共用節點，第一狀態為單一電容加電阻、第二狀態為兩電容串聯（請求項 2），二端或三端元件（請求項 3、4）；以導電細絲形成或回收改變電阻（請求項 5）；作為非揮發性記憶元件，電容元件之上電極為電晶體之浮動閘極且兩者串聯（請求項 6），閘極氧化層不大於 50 Å 或 30 Å（請求項 7、8）；程式電壓不大於 5 伏特（請求項 9）；比值至少 10E3，第一狀態為 ON、第二狀態為 OFF（請求項 10）；第二狀態電阻至少 10E7 歐姆（請求項 11）；非晶態矽之切換層（請求項 12）；銀、非晶矽與 p 型多晶矽（請求項 13）。請求項 14 與請求項 1 不同：電容元件具上下電極且未述基底，記憶胞（未稱電阻式）具絕緣層而非切換層並置於第一與第二狀態，且未界定二端；請求項 15–20 界定二端電阻式記憶胞、二端電容元件、三端元件、非晶矽絕緣層與 p 型摻雜矽上電極、缺陷密度梯度、銀或鎢。請求項 2 印「the resistive memory cells are connected in series」，請求項 17 印「the device is a three-terminal having a terminal shared」，請求項 18 印「wherein insulating layer comprises」；皆依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 9 頁第 2 欄，續至 PDF 第 10 頁第 3 欄）將第 1 圖列為依一實施例之含底電極、切換介質與頂電極之非揮發性固態電阻元件；第 2 圖為依一實施例之元件電阻切換特性；第 3A 圖為於頂電極與底電極之間施加程式電壓 Vpth 而置於 ON 狀態之二端元件（條目無結尾標點）；第 3B 圖為施加抹除電壓 Veth 而置於 OFF 狀態之二端元件（條目以「the bottom electron;」結束）。PDF 第 10 頁第 3 欄第 32 行至第 64 行：第 1 圖之非揮發性固態電阻元件 100 具底電極 102、切換介質 104 與頂電極 106；切換介質 104 之電阻可設定與重設；元件 100 為二端奈米級電阻式隨機存取記憶體（RRAM）；本實施例為非晶矽基，導電細絲於 a-Si 介質中形成或回收；頂電極 106 含銀（Ag），為形成細絲之離子來源（亦可用其他金屬）；底電極 102 為硼摻雜或其他 p 型多晶矽電極。段落將之寫為「polysilicon electrode 130」，第 1 圖之底電極標為 102，依印刷原樣保留。PDF 第 10 頁第 3 欄第 65 行至第 4 欄第 19 行：第 2 圖顯示元件 100 之電阻切換特性：雙極切換；於大於或等於程式臨界電壓 Vpth 之正電壓（2 至 5 伏特，另一實施例 1 伏特）轉為 ON（低電阻），於大小大於或等於抹除臨界電壓 Veth 之負電壓（−2 至 −5 伏特）轉為 OFF（高電阻）；兩臨界值間狀態不受影響，可低電壓讀取；無電源下保持狀態。PDF 第 10 頁第 4 欄第 20 行至 PDF 第 11 頁第 5 欄第 13 行：第 3A 與 3B 圖顯示元件 100 於 ON 與 OFF 狀態之切換機制：第 3A 圖於頂電極施加程式電壓 Vpth；a-Si 切換介質 104 位於底電極 102 與頂電極 106 之間；上部金屬區（導電路徑）302 自頂電極延伸至底電極上方約 10 nm，以電鑄形成連續導電路徑 303；下部細絲區 304 中於 Vpth 下形成金屬粒子之細絲 305；最接近底電極之金屬粒子 306；第 3B 圖施加抹除電壓 Veth 回收部分細絲，最接近之粒子 308 離底電極較遠，使元件 100 處於高電阻狀態。圖式簡單說明頁（PDF 第 10 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8411485B2 claims a non-volatile variable capacitive device comprising: a capacitive device defined over a substrate, having an upper electrode; and a resistive memory cell having a first electrode, a second electrode and a switching layer between them, configured to be placed in first and second resistive states according to electrical signals received and to behave substantially as a resistor in the first state and substantially as a capacitor in the second state; wherein the upper electrode of the capacitive device is coupled to the second electrode of the resistive memory cell, and the resistive memory cell is a two-terminal device.",
+                    "limitations": [
+                      "Preamble: a non-volatile variable capacitive device.",
+                      "A capacitive device defined over a substrate, having an upper electrode.",
+                      "A resistive memory cell having a first electrode, a second electrode and a switching layer provided between the first and second electrodes; configured to be placed in first and second resistive states according to electrical signals received; configured to behave substantially as a resistor in the first state and substantially as a capacitor in the second state.",
+                      "The upper electrode of the capacitive device is coupled to the second electrode of the resistive memory cell.",
+                      "The resistive memory cell is a two-terminal device."
+                    ],
+                    "dependentClaimBoundary": "All 20 claims are printed on PDF page 14 (printed columns 11-12); Claim 1 starts in column 11 on the line after \"What is claimed is:\" (just below gutter mark 10) and ends in the same column just below gutter mark 25 with \"wherein the resistive memory cell is a two-terminal device.\"; Claim 2 follows. Root read their numbering and dependency from the original page image: Claims 1 and 14 are independent; Claims 2, 5, 6 and 9-13 depend on Claim 1, Claims 3 and 4 on 2 and Claims 7 and 8 on 6; Claims 15-20 depend on Claim 14. The claims on Claim 1 add: the two in series sharing a common node, a single capacitor with a resistor in the first state and two capacitors in series in the second (Claim 2), a two-terminal or a three terminal device (Claims 3 and 4); the resistance changed by formation or retrieval of a conductive filament (Claim 5); a non-volatile memory device, the upper electrode of the capacitive device being a floating gate of a transistor and the two connected in series (Claim 6), with a gate oxide of no more than 50 Å or 30 Å (Claims 7 and 8); a program voltage of no more than 5 volts (Claim 9); a ratio of at least 10E3, the first state ON and the second OFF (Claim 10); at least 10E7 Ohms in the second state (Claim 11); a non-crystalline silicon switching layer (Claim 12); silver, amorphous silicon and p-type polysilicon (Claim 13). Claim 14 differs from Claim 1: a capacitive device with upper and lower electrodes and no substrate recitation, a memory cell (not stated resistive) with an insulating layer rather than a switching layer and first and second states, and no two-terminal recitation; Claims 15-20 add a two-terminal resistive memory cell, a two-terminal capacitive device, a three-terminal device, an amorphous silicon insulating layer with a p-type doped silicon upper electrode, a defect density gradient, and silver or tungsten. Claim 2 reads \"the resistive memory cells are connected in series\", Claim 17 \"the device is a three-terminal having a terminal shared\" and Claim 18 \"wherein insulating layer comprises\"; all kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 9, printed column 2, continued on PDF page 10, column 3) lists FIG. 1 as a non-volatile solid state resistive device including a bottom electrode, a switching medium and a top electrode according an embodiment; FIG. 2 as resistance switching characteristics of the device; FIG. 3A as a two-terminal device placed in an ON state by applying a program voltage Vpth between the top electrode and the bottom electrode (the entry ends without punctuation); and FIG. 3B as a two-terminal device placed in an OFF state by applying an erase voltage Veth (the entry ends \"the bottom electron;\"). PDF page 10, column 3, lines 32-64: the non-volatile solid state resistive device 100 of FIG. 1 has a bottom electrode 102, a switching medium 104 and a top electrode 106; the resistance of the switching medium 104 can be set and reset; device 100 is a two-terminal nanoscale resistive random-access memory (RRAM); in this embodiment amorphous-silicon-based, with a conductive filament formed or retrieved in the a-Si medium; the top electrode 106 contains silver (Ag) as the source of filament-forming ions (other metals possible); the bottom electrode 102 is a boron-doped or other p-type polysilicon electrode. The passage writes it \"polysilicon electrode 130\", where FIG. 1 marks the bottom electrode 102; kept as printed. PDF page 10, column 3, line 65 to column 4, line 19: FIG. 2 shows the resistance switching characteristics of device 100: bipolar switching; the device turns ON (low resistance) at a positive voltage equal to or greater than a program threshold voltage Vpth (2 to 5 volts; 1 volt in another embodiment) and OFF (high resistance) at a negative voltage of equal or greater magnitude than an erase threshold voltage Veth (-2 to -5 volts); between the two thresholds the state is not affected, enabling a low-voltage read; the state is retained without power. PDF page 10, column 4, line 20 to PDF page 11, column 5, line 13: FIGS. 3A and 3B show the switching mechanism of device 100 in the ON and OFF states: in FIG. 3A a program voltage Vpth on the top electrode; the a-Si switching medium 104 between the bottom electrode 102 and the top electrode 106; an upper metallic region (conductive path) 302 extending from the top electrode to about 10 nm above the bottom electrode, formed by electroforming into a continuous conductive path 303; a lower filament region 304 in which a filament 305 of metal particles forms under Vpth; the metal particle 306 closest to the bottom electrode; in FIG. 3B an erase voltage Veth retrieves part of the filament and the closest particle 308 is farther from the bottom electrode, placing device 100 in a high resistance state. The brief-description page (PDF10) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 10,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/7 張，圖說印「FIG. 1」）於圖式簡單說明（PDF 第 9 頁第 2 欄）列為依一實施例之含底電極、切換介質與頂電極之非揮發性固態電阻元件。PDF 第 10 頁第 3 欄第 32 行至第 64 行說明之。root 讀到直式印製（頁面上半）之元件 100（箭號）立體圖：下方條 102（底電極）與其上交叉之上方條 106（頂電極），交叉處兩者間為短圓柱 104（切換介質）。段落將底電極另寫為「polysilicon electrode 130」，圖中無 130；其餘與所引段落一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 7; caption printed \"FIG. 1\") is listed in the brief description (PDF page 9, column 2) as a non-volatile solid state resistive device including a bottom electrode, a switching medium and a top electrode according an embodiment. PDF page 10, column 3, lines 32-64 describe it. Root found, upright (the upper half of the sheet), device 100 (arrow) in perspective: a lower bar 102 (bottom electrode) and an upper bar 106 (top electrode) crossing above it, with a short cylinder 104 (switching medium) between them at the crossing. The passage also writes the bottom electrode as \"polysilicon electrode 130\", and the drawing has no 130; otherwise this is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 10,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 2 頁下半，第 1/7 張，圖說印「FIG. 2」）於圖式簡單說明列為依一實施例之元件電阻切換特性。PDF 第 10 頁第 3 欄第 65 行至第 4 欄第 19 行說明之。root 讀到直式印製之電流對電壓圖，軸標 I 與 V：粗線遲滯迴路；正 V 軸上「off」分支水平延伸至 Vpth，垂直箭號「off → on」上升至「on」線，該線經原點返回；負側「on」線向下延伸至 Veth，垂直箭號「on → off」返回軸上；細箭號表示掃描方向。下標 eth 與 pth 印為下標。無參考標號。此與所引段落一致。",
+                      "en": "FIG. 2 (the lower half of PDF page 2, sheet 1 of 7; caption printed \"FIG. 2\") is listed in the brief description as resistance switching characteristics of the device according to an embodiment. PDF page 10, column 3, line 65 to column 4, line 19 describe it. Root found an upright current-voltage graph with axes I and V: a thick hysteresis loop; along the positive V axis the \"off\" branch runs flat to Vpth, a vertical arrow \"off → on\" rises to the \"on\" line, which runs back through the origin; on the negative side the \"on\" line runs down to Veth, where a vertical arrow \"on → off\" returns to the axis; thin arrows show the sweep direction. The subscripts eth and pth are printed lowered. There are no reference numerals. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 3,
+                    "discussionPage": 10,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 3 圖由第 3A 圖（PDF 第 3 頁上半，第 2/7 張，圖說印「FIG. 3A」）與第 3B 圖（同頁下半，圖說印「FIG. 3B」）組成；圖式簡單說明分列為 ON 與 OFF 狀態之二端元件。PDF 第 10 頁第 4 欄第 20 行至 PDF 第 11 頁第 5 欄第 13 行說明之。root 讀到：第 3A 圖之元件 100（箭號）剖面，層 106（頂部，上緣呈波狀）、104 與 102（底部）；層 104 中自頂電極垂下之緻密三角形粒子團（大括號 303），其下為延伸至接近層 102 之少數稀疏粒子（大括號 305），最下方之粒子 306（引線）；右側雙箭號標示層 104 之上部範圍 302 與下部範圍 304。第 3B 圖為同一剖面：層 106、中間層（無標號）與 102；粒子團自頂電極垂下，最下方之粒子 308（引線）距層 102 較第 3A 圖為遠，其下無稀疏粒子。段落稱 302 為金屬區（導電路徑）、304 為細絲區，圖中二者以雙箭號標示範圍；其餘與所引段落一致。",
+                      "en": "FIG. 3 consists of FIG. 3A (the upper half of PDF page 3, sheet 2 of 7; caption printed \"FIG. 3A\") and FIG. 3B (the lower half of the same page; caption printed \"FIG. 3B\"); the brief description lists them as a two-terminal device in an ON and in an OFF state. PDF page 10, column 4, line 20 to PDF page 11, column 5, line 13 describe them. Root found: in FIG. 3A, a cross section of device 100 (arrow) with layers 106 (top, a wavy upper edge), 104 and 102 (bottom); in layer 104 a dense triangular cluster of particles hanging from the top electrode (brace 303) and below it a few sparse particles (brace 305) reaching nearly to layer 102, the lowest particle 306 (leader); double arrows at the right mark the upper extent 302 and the lower extent 304 of layer 104. FIG. 3B shows the same cross section with layers 106, the middle layer (no numeral) and 102; the cluster hangs from the top electrode with its lowest particle 308 (leader) farther from layer 102 than in FIG. 3A, and no sparse particles below it. The passage calls 302 the metallic region (conductive path) and 304 the filament region, which the drawing marks as extents with double arrows; otherwise this is consistent with the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8450209B2",
@@ -76362,7 +76910,106 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 1668669
               },
-              "filingDate": "2011-05-27"
+              "filingDate": "2011-05-27",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8450710B2",
+                "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; AGY Gemini 4 Hydrogen cross-provider review recorded separately",
+                "reviewedOn": "2026-11-19",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 16,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/a4/bf/e6/66907c70d92bd5/US8450710.pdf",
+                  "pdfSHA256": "d7e5342b95133da0e30454f00a9a97ab34595dfe4fbd62d62c547825cc79aa7e",
+                  "date": "2013-05-28",
+                  "dateKind": "published",
+                  "page": 15,
+                  "printedColumn": 9
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch63-audit.json#US8450710B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8450710B2 請求項 1 界定一種以約 400 至約 450 攝氏度之低溫製程形成非揮發性記憶元件之方法，包含：提供具表面區之半導體基底；於表面區上形成第一介電材料；於第一介電材料上形成第一佈線結構；於至少第一佈線結構上沉積具實質非晶特性、實質未摻雜之第一矽材料；於約 450 攝氏度或更低之沉積溫度，在第一矽材料上沉積含鋁材料；以約 450 攝氏度或更低之退火溫度對至少含鋁材料與第一矽材料退火，將至少部分第一矽材料轉為具 p+ 雜質特性之多晶矽材料，該特性係由含鋁材料之鋁物種佔據第一矽材料空間區內之位置所致；於多晶矽材料上沉積含非晶矽材料之電阻切換材料；以及於電阻切換材料上形成含金屬材料之第二佈線結構；其中電阻切換元件至少包含第一佈線結構、多晶矽材料、電阻切換材料與第二佈線結構。",
+                    "limitations": [
+                      "前言：一種以低溫製程形成非揮發性記憶元件之方法，低溫範圍約 400 至約 450 攝氏度。",
+                      "提供具表面區之半導體基底。",
+                      "於表面區上形成第一介電材料。",
+                      "於第一介電材料上形成第一佈線結構。",
+                      "於至少第一佈線結構上沉積具實質非晶特性之第一矽材料，該第一矽材料實質未摻雜。",
+                      "於約 450 攝氏度或更低之沉積溫度，在第一矽材料上沉積含鋁材料。",
+                      "以約 450 攝氏度或更低之退火溫度，對至少含鋁材料與第一矽材料進行退火，將至少部分第一矽材料轉為具 p+ 雜質特性之多晶矽材料；p+ 雜質特性係由含鋁材料之鋁物種佔據第一矽材料空間區內之位置所致。",
+                      "於多晶矽材料上沉積含非晶矽材料之電阻切換材料。",
+                      "於電阻切換材料上形成含金屬材料之第二佈線結構。",
+                      "電阻切換元件至少包含第一佈線結構、多晶矽材料、電阻切換材料與第二佈線結構。"
+                    ],
+                    "dependentClaimBoundary": "全部 30 項請求項印於 PDF 第 15–16 頁（印刷欄 9–12）；請求項 1 始於 PDF 第 15 頁第 9 欄「What is claimed is:」之下一行（第 20 行號標記處），止於同欄第 55 行號標記之上「wiring structure.」，請求項 2 隨後開始。前言印為「the low temperature ranging」（請求項 19 為「the low temperature process ranging」），依印刷原樣。root 從原頁影像讀取編號與依附關係：請求項 1、19 與 21 為獨立請求項；請求項 2–12 與 15–17 依附請求項 1，請求項 13 依附 12，請求項 14 依附 13，請求項 18 依附 17；請求項 20 依附 19；請求項 22–26、28 與 29 依附請求項 21，請求項 27 依附 26；請求項 30 為依請求項 1 之製程所形成之非揮發性記憶元件。依附請求項 1 者界定：厚度關係（請求項 2）；以化學氣相或物理氣相沉積於約 380–450 攝氏度沉積第一矽材料（請求項 3、4）；非晶態（請求項 5）；退火溫度與時間（請求項 6）及所退火材料之退火溫度（請求項 7）；鋁矽複合材料（請求項 8）；基底種類（請求項 9）；控制電晶體（請求項 10）；金屬材料之選擇（請求項 11）；金屬區（請求項 12）與其細絲結構及電阻（請求項 13、14）；第一佈線材料（請求項 15）；佈線之延伸方向（請求項 16）；蝕刻成柱狀結構（請求項 17），以及第二介電、平坦化與第二佈線材料（請求項 18）。請求項 19 先沉積含鋁材料再沉積未摻雜非晶矽，退火形成 p+ 多晶矽及其上之鋁矽複合材料，並選擇性移除該複合材料；請求項 21 為含非揮發性記憶元件與驅動電路之元件。請求項 18 印「to from a plurality of a second wiring structures」，請求項 19 印「overlying a the first dielectric material」，請求項 22 將第二方向稱為「antiparallel to the first direction」；皆依印刷原樣保留。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式之說明標題印為「SUMMARY OF THE DRAWINGS」（PDF 第 11 頁第 2 欄，續至 PDF 第 12 頁第 3 欄），第 1–3 圖僅以一筆範圍條目列出：「FIGS. 1-11」為說明依本發明實施例形成非揮發性記憶元件之方法之簡化圖；無各圖之個別條目。PDF 第 12 頁第 3 欄第 33 行至第 46 行：「FIG. 1-11」（範圍印為單數「FIG.」）為形成電阻切換元件方法之簡化圖；如第 1 圖所示，提供具表面區 104 之半導體基底 102（單晶矽晶圓、矽鍺材料、絕緣層上矽等），其上可形成作為控制電路或其他功能之 MOS 元件。PDF 第 12 頁第 3 欄第 47 行至第 59 行：如第 2 圖所示（印為「As illustrates in FIG. 2」），於半導體基底上沉積第一介電材料 202：氧化矽、氮化矽、ONO 堆疊、低 K 或高 K 介電質或其組合，以化學氣相沉積（低壓或電漿增強）、原子層沉積或物理氣相沉積形成。PDF 第 12 頁第 3 欄第 60 行至第 4 欄第 12 行：參照第 3 圖，於第一介電材料 202 上沉積第一佈線材料 302（鎢、鋁、銅或銀等金屬，或適當摻雜之半導體，以物理氣相沉積、化學氣相沉積、電鍍或無電鍍沉積）；某些實施例中先於第一介電材料 202 上形成第一黏著材料 304，並可於第一佈線材料 302 上形成擴散阻障材料 306。圖式簡單說明頁（PDF 第 12 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁之影像觀察者為 root 與 AGY。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–30 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8450710B2 claims a method for forming a non-volatile memory device using a low temperature process from about 400 to about 450 Degrees Celsius, comprising: providing a semiconductor substrate having a surface region; forming a first dielectric material over the surface region; forming a first wiring structure over the first dielectric material; depositing a substantially undoped first silicon material having a substantially amorphous characteristic over at least the first wiring structure; depositing an aluminum containing material over the first silicon material at a deposition temperature of about 450 Degrees Celsius or lower; annealing at least the aluminum containing material and the first silicon material at about 450 Degrees Celsius or lower to convert at least a portion of the first silicon material to a polycrystalline silicon material having a p+ impurity characteristic, caused by an aluminum species from the aluminum containing material occupying a site within a spatial region of the first silicon material; depositing a resistive switching material comprising an amorphous silicon material over the polycrystalline silicon material; and forming a second wiring structure comprising a metal material over the resistive switching material; wherein a resistive switching device includes at least the first wiring structure, the polycrystalline silicon material, the resistive switching material and the second wiring structure.",
+                    "limitations": [
+                      "Preamble: a method for forming a non-volatile memory device using a low temperature process, the low temperature ranging from about 400 Degrees Celsius to about 450 Degrees Celsius.",
+                      "Providing a semiconductor substrate having a surface region.",
+                      "Forming a first dielectric material overlying the surface region.",
+                      "Forming a first wiring structure overlying the first dielectric material.",
+                      "Depositing a first silicon material having a substantially amorphous characteristic overlying at least the first wiring structure, the first silicon material being substantially undoped.",
+                      "Depositing an aluminum containing material overlying the first silicon material at a deposition temperature of about 450 Degrees Celsius or lower.",
+                      "Subjecting at least the aluminum containing material and the first silicon material to an anneal process at an anneal temperature of about 450 Degrees Celsius or lower to convert at least a portion of the first silicon material to a polycrystalline silicon material having a p+ impurity characteristic, the p+ impurity characteristic caused by an aluminum species from the aluminum containing material occupying a site within a spatial region of the first silicon material.",
+                      "Depositing a resistive switching material comprising an amorphous silicon material overlying the polycrystalline silicon material.",
+                      "Forming a second wiring structure comprising a metal material overlying the resistive switching material.",
+                      "A resistive switching device includes at least the first wiring structure, the polycrystalline silicon material, the resistive switching material and the second wiring structure."
+                    ],
+                    "dependentClaimBoundary": "All 30 claims are printed on PDF pages 15-16 (printed columns 9-12); Claim 1 starts on PDF page 15 in column 9 on the line after \"What is claimed is:\" (at gutter mark 20) and ends in the same column just above gutter mark 55 with \"wiring structure.\"; Claim 2 follows. The preamble reads \"the low temperature ranging\" (Claim 19 reads \"the low temperature process ranging\"), as printed. Root read their numbering and dependency from the original page images: Claims 1, 19 and 21 are independent; Claims 2-12 and 15-17 depend on Claim 1, Claim 13 on 12, Claim 14 on 13 and Claim 18 on 17; Claim 20 depends on Claim 19; Claims 22-26, 28 and 29 depend on Claim 21 and Claim 27 on 26; Claim 30 claims a non-volatile memory device formed according to the process of Claim 1. The claims on Claim 1 add: a thickness relation (Claim 2); chemical or physical vapor deposition of the first silicon material at about 380-450 Degree Celsius (Claims 3 and 4); non-crystalline silicon (Claim 5); an anneal temperature and an anneal time (Claim 6) and an anneal temperature of the annealed layers (Claim 7); an aluminum silicon composite (Claim 8); substrate types (Claim 9); controlling transistors (Claim 10); choices of metal material (Claim 11); a metal region (Claim 12) and its filament structure and resistance (Claims 13 and 14); first wiring materials (Claim 15); the directions of the wiring (Claim 16); etching into pillar structures (Claim 17), and a second dielectric, planarizing and a second wiring material (Claim 18). Claim 19 deposits the aluminum containing material first and the undoped amorphous silicon over it, anneals into p+ polycrystalline silicon with an aluminum-silicon composite over it, and selectively removes the composite; Claim 21 claims a device with a non-volatile memory device and a driving circuit. Claim 18 reads \"to from a plurality of a second wiring structures\", Claim 19 \"overlying a the first dielectric material\" and Claim 22 calls the second direction \"antiparallel to the first direction\"; all kept as printed. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The drawings section is headed \"SUMMARY OF THE DRAWINGS\" (PDF page 11, printed column 2, continued on PDF page 12, column 3) and lists FIGS. 1-3 only in one range entry: \"FIGS. 1-11\" are simplified diagrams illustrating methods for forming non-volatile memory device according to embodiments of the present invention; there is no separate entry for each figure. PDF page 12, column 3, lines 33-46: \"FIG. 1-11\" (the range printed with the singular \"FIG.\") are simplified diagrams of methods for forming a resistive switching device; as shown in FIG. 1, a semiconductor substrate 102 having a surface region 104 is provided (a single crystal silicon wafer, a silicon germanium material, a silicon on insulator or the like), on which MOS devices can be formed as controlling circuitry or for other functions. PDF page 12, column 3, lines 47-59: as illustrated in FIG. 2 (printed \"As illustrates in FIG. 2\"), a first dielectric material 202 is deposited over the semiconductor substrate: silicon oxide, silicon nitride, an ONO stack, a low K or high K dielectric or a combination, by chemical vapor deposition (low pressure or plasma enhanced), atomic layer deposition or physical vapor deposition. PDF page 12, column 3, line 60 to column 4, line 12: referring to FIG. 3, a first wiring material 302 is deposited over the first dielectric material 202 (a metal such as tungsten, aluminum, copper or silver, or a suitably doped semiconductor, by physical vapor deposition, chemical vapor deposition, electroplating or electrodeless deposition); in certain embodiments a first adhesion material 304 is formed first over the first dielectric material 202, and a diffusion barrier material 306 may be formed over the first wiring material 302. The brief-description page (PDF12) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the image observers of that page are root and the AGY. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-30, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 5,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 5 頁上三分之一，第 1/6 張，圖說印「Fig. 1」）僅於「FIGS. 1-11」範圍條目（PDF 第 11 頁第 2 欄）列為形成非揮發性記憶元件方法之簡化圖。PDF 第 12 頁第 3 欄第 33 行至第 46 行說明之。root 讀到直式圖紙上三分之一處之單純矩形（基底 102，引線位於右側），104 引線指向其上表面。此與所引段落一致。",
+                      "en": "FIG. 1 (the top third of PDF page 5, sheet 1 of 6; caption printed \"Fig. 1\") is listed only in the range entry \"FIGS. 1-11\" (PDF page 11, column 2) as a simplified diagram of methods for forming a non-volatile memory device. PDF page 12, column 3, lines 33-46 describe it. Root found, in the top third of the upright sheet, a plain rectangle (the substrate 102, leader at its right side) with 104 a leader to its upper surface. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 5,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 5 頁中三分之一，圖說印「Fig. 2」）僅於「FIGS. 1-11」範圍條目列出。PDF 第 12 頁第 3 欄第 47 行至第 59 行說明之。root 讀到第 1 圖之矩形上加一點狀層 202（引線）。此與所引段落一致。",
+                      "en": "FIG. 2 (the middle third of PDF page 5; caption printed \"Fig. 2\") is listed only in the range entry \"FIGS. 1-11\". PDF page 12, column 3, lines 47-59 describe it. Root found the rectangle of FIG. 1 with a dotted layer 202 (leader) on top. This is consistent with the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 5,
+                    "discussionPage": 12,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 5 頁下三分之一，圖說印「Fig. 3」）僅於「FIGS. 1-11」範圍條目列出。PDF 第 12 頁第 3 欄第 60 行至第 4 欄第 12 行說明之。root 讀到第 2 圖之堆疊（基底與點狀層）上再加三層：薄層（304，引線）、較厚之斜線層（302，引線）與頂部薄層（306，引線）。此與所引段落一致（段落稱 302 為第一佈線材料、304 為第一黏著材料、306 為擴散阻障材料）。",
+                      "en": "FIG. 3 (the bottom third of PDF page 5; caption printed \"Fig. 3\") is listed only in the range entry \"FIGS. 1-11\". PDF page 12, column 3, line 60 to column 4, line 12 describe it. Root found the stack of FIG. 2 (substrate and dotted layer) with three further layers on top: a thin layer (304, leader), a thicker hatched layer (302, leader) and a thin top layer (306, leader). This is consistent with the cited passage (which calls 302 the first wiring material, 304 the first adhesion material and 306 the diffusion barrier material)."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8467227B1",
