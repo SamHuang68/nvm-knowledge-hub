@@ -1,3 +1,21 @@
+Claim68 實際進度 — 2026-11-21T11:09:43.505Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim68 在既有公報 US8391049B2、US8399307B2、US8450209B2、US8519485B2（Crossbar，A2）與 US9230813B2（Kilopass，A1）各加上一筆有界的 Claim 1 review，Claim review 數由 297 增為 302；沒有新增公報或 metadata 紀錄。其餘 81 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批五案為 A2 與 A1 混批（四案 Crossbar A2：recordedEligible 為 null、recordedDecision 為 evidence-complete-metadata-eligible、有 builderInput；一案 Kilopass A1 US9230813B2），基準為 Claim67 檢查點 3d06515（845／462／383／297）。五案都走 AGY 三方 Claim 1 分支：五案 AGY 讀值皆與 root 逐字相符；OpenAI round-4 讀值四案 Crossbar 逐字相符，US9230813B2 漏了「no」（將印刷「defined by a width no more than F;」讀為「a width more than F」），root 依原頁維持印刷原文。圖像觀察者：18 張 OpenAI 圖頁與簡要說明影像（含四案 Crossbar 的 round-5 圖頁與簡要說明、US9230813B2 的 round-5 圖頁與 round-6 PDF25 簡要說明）與 root 渲染圖逐點同灰階並進入；US9230813B2 PDF26 的 round-6 簡要說明影像為另一渲染尺寸（1272×1639 對 1280×1650），依已放行規則 (i) 保留不進入，限制句寫明該頁影像觀察者為 root 與 AGY。AGY 圖頁無差異；API 圖頁差異 1 處（US9230813B2 PDF2 FIG. 1 的三個小標號，API 讀「p-」、root 讀「P-」），root 以 600 dpi 複核確認依印刷尺寸無法判定大小寫、root 讀值未改並雙讀並記。US9230813B2 簡要說明有已聲明的曝光（root 看過 API 讀值 fb2d0976… 後寫紀錄；獨立觀察者為事後啟動的 AGY，曝光限制句原樣納入案件限制）。本批另有 US8513636B2 在選案時擱置（來源池 decision 為 evidence-complete-metadata-eligible-with-correction-disclosure，不在現行來源契約接受清單）。
+
+本批放行或改動的規則（2026-11-21）：逗號列舉 regex（comma-list）、共用封包三項（讀取 pages、共有字串扣除、成員清單規則）、AGY 執行數常設斷言、(ii) 多標籤條目窄化略過、rule 7 宣告檔依據、兩個 agy.exe 釘選值（91bd7720 與 34352ef1）、G11 已審未用（六案走一般路徑）。分工：所有 root 讀取與 r1 草稿由 Claude root 撰寫；r2、r3 的修訂與處置，以及後段衍生腳本由 Gemini 4 Neon Medium（Antigravity 執行者）撰寫；所有指令由 Claude 整合主控執行。文字審查為 AGY gemini-4-hydrogen-high，一次一案：四案 Crossbar 於 r2 定稿，US9230813B2 於 r3 定稿（r1 屬跨供應商審查；r2、r3 與後段腳本屬同供應商 Google Gemini 審查，沒有跨供應商審查）。主控看原頁確認三筆 root 增補（US8391049B2 標號 114、US8519485B2 標號 314、US9230813B2 請求項 15／22 的寬度子句），均為 AGY 審查指出後確認，原 root-facts 未重寫。
+
+隔離審查為 AGY gemini-4-hydrogen-high（Codex 無額度），分三包（1a／1b／1c）各一輪，皆為兩回合常設形式（三份形式檢查均通過）。Required 3 項經查證：2 項為審查說明有誤（1a R1、1b R1），1 項不屬實（1c R1，因清冊截斷誤將歷史句當成本批語句），受審檔案未修改（post-review diffs 0）；Optional 5 項皆屬實（已執行腳本 docstring 殘留、build-drafts manifest 固定欄位、addendum 定稿前字樣），不改已執行腳本，列入下次修正清單。對 Gemini 撰寫的 r2／r3 與後段腳本部分，隔離審查屬同供應商（Google Gemini），沒有跨供應商審查。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim68-apply-receipt.json（SHA256 9ed8d75c6e456ed2f89467482223a580cc747497675beb2f68e69015deea3639）；claim68-post-apply-check.json（SHA256 a9264686c91327572fe8b2f0cc7ef1d286e16a864be34cec4b6e868d45534daf）；claim-review-batch68/local-test-receipt.json（SHA256 579c2095312a2add77e18694041e49ac21db6c09cefb138cbab34a8f791e6786）；claim-review-batch68/manifest.json（SHA256 6c4b0cc2ed374edf39b44d82f22d8c324adfc7ee682b3b1aa4caa65c5fcfefb7）；claim68-integration/candidate/apply-manifest.json（SHA256 5be85c3ffe09cdd29b810fdd5d139348b093da35d0cf55e2ee5f4bf955c160e7）；claim68-root-verification.json。
+
+---
+
 Claim67 實際進度 — 2026-11-20T16:51:05.510Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim67 在既有公報 US6956258B2（Kilopass）與 US7940595B2、US8082476B2、US8266483B2（Sidense）各加上一筆有界的 Claim 1 review，Claim review 數由 293 增為 297；沒有新增公報或 metadata 紀錄。其餘 86 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
