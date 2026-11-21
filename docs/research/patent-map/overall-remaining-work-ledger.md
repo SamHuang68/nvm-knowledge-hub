@@ -1,3 +1,21 @@
+Claim69 實際進度 — 2026-11-21T21:44:45Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim69 在既有公報 US6885600B2、US6992937B2、US7158431B2（SST，G13、B1，來源池 index-batch18-sst-independent/review.json）各加上一筆有界的 Claim 1 review，Claim review 數由 302 增為 305；沒有新增公報或 metadata 紀錄。其餘 78 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：管線 27 步全部 exit 0，三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo），候選檢查與 guard-apply 寫入後之 postcheck（雙語 845／383／305、legacy 462、590 檔收據與七項有界產物核對）皆通過，基準為 Claim68 檢查點 9f252c2（845／462／383／302）。本批三案走 AGY 三方 Claim 1 分支：AGY gemini-4-hydrogen-high 分開執行的第二次讀取（同供應商、不同模型，非跨供應商）與既有 OpenAI round-4 歷史讀值於三案皆與原頁讀取逐字相符。圖像觀察：12 張既有 OpenAI 附圖與簡要說明影像（附圖 11 張：US6885600B2 PDF2–6、US6992937B2 PDF2–5、US7158431B2 PDF2–3；加 US7158431B2 PDF14 round-5 簡要說明 1 張）與 150 dpi 渲染圖逐點同灰階並進入；US6885600B2 PDF14 與 US6992937B2 PDF31 之 round-6 簡要說明影像（2 頁）為另一渲染尺寸（1272×1639 對 1280×1650），依已放行規則 (i) 保留不進入，限制句寫明該頁影像由 Gemini 4 Neon Medium 原頁讀取與 AGY gemini-4-hydrogen-high 分開讀取。三案附圖分歧為 AGY 5 頁（US6885600B2 PDF3、5；US6992937B2 PDF3、4、5）與 API 7 頁（US6885600B2 PDF3、5、6；US6992937B2 PDF2、3、4、5），US7158431B2 零分歧；均經主控檢視原頁或紀錄確認並記錄，原頁讀取未改，無法判定字串（O／0、括號形狀等）雙讀並記且不引入公開文字。主控曾誤報 Gemini 原頁讀取漏列三處標號（DAT0、分列 FS／CKT、VP0），核對原紀錄後已更正為原本即有列記、屬寫法或分法不同。三案零曝光；US7158431B2 依裁決補充 3 記錄先前其他讀取者接觸（priorOtherReaderMentions：Claude 一方於 Claim46 曾使用同含本案讀值之共用 API 檔，本批原頁讀取者未接觸）。本批另有兩案改列擱置並記入缺口表（不放寬關卡）：US7161218B2 於第一階段隔離讀取後擱置（全案僅單一請求項、無 Claim 2；另附 Fig. 32B 更正證明書，不涉 Claim 1 與第 1–3 圖；補充 2）；US7116088B2 因既有 OpenAI round-4 API 讀值把請求項 2 行末連字號「low volt-」換行「age」讀成「low-voltage」致三方比對 claim2StartAgrees 為 false（主控看頁確認原頁讀取「low voltage」正確、Claim 1 本文一致），該欄於產生三方比對時即為 false、主控至四案文字審查結案後於收尾關卡始擱置（補充 8），不改讀值、不丟棄 API 讀值，既有讀取、草稿與審查紀錄全數保留；US8513636B2 仍擱置。
+
+分工與審查：原頁隔離讀取（第一階段五案皆通過隔離與 tool log 核對）、全部草稿（r1–r3）、處置與衍生腳本由 Gemini 4 Neon Medium（Google，只讀寫檔案、不執行指令）撰寫；所有指令、裁決、差異審閱與分歧原頁檢視由 Claude 整合主控執行。第二次影像讀取（現行三案實際收據 17 次：Claim 1 3 次＋附圖／簡要說明 14 次；原四案佇列合計 23 次，皆使用驗證釘選之 agy.exe 34352ef1）與文字審查由 AGY gemini-4-hydrogen-high（Google，對 Gemini 4 Neon Medium 產出屬同供應商、不同模型、分開執行，非跨供應商）完成，一次一案：送審四案，現行三案實際收據 8 次、含 US7116088B2 合計 10 次；US6885600B2 於 r2 定稿，US6992937B2 與 US7158431B2 於 r3 定稿（r3 共 5 項 Optional 依主控裁決皆不採納）。US6992937B2 r1 第一次遇 AGY 個人額度錯誤且無模型輸出，額度重置後以同封包不改提示重送一次（補充 5）；十筆文字審查之逐筆紀錄檢查於收尾時補跑，全部通過（補充 9）。主控手改四處腳本（皆在隔離審查範圍內）：prelaunch-check-agy.py 僅計非註解程式碼行、r2_edits_data.py 5 筆錨點去多餘結尾引號（補充 6）、derive-write-specs.py 殘留規則式排除數字相連的 293（補充 9）、derive-root-approval.py 兩行規則來源／出處註解加入排除（補充 9 之二）；另於審查後重跑第 2–4 步時搬移舊 spec diff 後從第 3 步重跑，未改腳本（補充 10）。OpenAI 與 Claude API 停用。
+
+隔離審查為 AGY gemini-4-hydrogen-high（同供應商 Google Gemini，非跨供應商；Codex 無額度），分 14 包（1a–1n）各一輪，皆為兩回合常設形式（14 份形式檢查皆通過）。必改 2 項皆屬實已修（1a R1 check-number-words.py STALE_COUNT_RE 巢狀條件、1b R1 assemble-finalization.py aggregate['scope'] 不實描述改為如實同供應商揭露）；建議 19 項皆屬實，採納修正 4 項（1a O1、1a O2、1b O1、1c O1），其餘 15 項因屬已執行或已雜湊釘選腳本不原地修改，列入下次修正清單。41 列獨立性字樣落點已逐列追查（1 列修正、1 列進 R 既有介面鍵名 independentAudit 保留並加註、11 列歷史／出處不改、28 列本機／已如實揭露／死分支保留）。隔離審查後的 4 支腳本改動與管線重跑只經主控審閱差異摘要，沒有第二輪隔離審查。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim69-apply-receipt.json（SHA256 82681a6671e3301b6a1c8db2369221e708daf40ac3b6e583f66bf8f47ab33fa4）；claim69-post-apply-check.json（SHA256 4e412ffac6558ecd61e198b48b78d4900e252bc50b3240feeb9c7f2e6699d2ad）；claim-review-batch69/local-test-receipt.json（SHA256 9e9aaefe0fb64297b14ab4f8624b67ea09062aa879cf1bf474818deadac24910）；claim-review-batch69/manifest.json（SHA256 89485585bdbbb42a4c9cf826f615390c68c0057a793a1f8d4bd0246bd041e60b）；claim69-integration/candidate/apply-manifest.json（SHA256 bc5c6744999e029fce40add32bb88b29f6703111762228e64c47bce9619a9f12）；claim69-root-verification.json。
+
+---
+
 Claim68 實際進度 — 2026-11-21T11:09:43.505Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim68 在既有公報 US8391049B2、US8399307B2、US8450209B2、US8519485B2（Crossbar，A2）與 US9230813B2（Kilopass，A1）各加上一筆有界的 Claim 1 review，Claim review 數由 297 增為 302；沒有新增公報或 metadata 紀錄。其餘 81 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
