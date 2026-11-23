@@ -1,3 +1,21 @@
+Claim70 實際進度 — 2026-11-23T14:51:23Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim70 在既有公報 US9293182B2（Everspin，A2，來源池 index-batch09-everspin-evidence/everspin-batch09-builder-payload.json）與 US9484068B2（Kilopass，A1，來源池 index-batch12-kilopass-review/kilopass-batch12-builder-payload.json）各加上一筆有界的 Claim 1 review，Claim review 數由 305 增為 307；沒有新增公報或 metadata 紀錄。其餘 76 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：管線 27 步（第 1、5–17 步於隔離審查修正後重跑）exit 0，三個限定測試在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo），候選檢查與 guard-apply 寫入後之 postcheck（雙語 845／383／307、legacy 462、397 檔收據與七項有界產物無多餘變更）皆通過，基準為 Claim69 檢查點 b13b71d（845／462／383／305）。兩案走三方 Claim 1 分支（Claim 1 在 US9293182B2 PDF8、US9484068B2 PDF42）：AGY 第二次讀取與原頁讀取逐字元相符，既有 OpenAI round-4 歷史讀值與原頁讀取逐詞相符（G09 規則）。圖像：既有 OpenAI round-5 附圖與 round-6 簡要說明影像進入 US9293182B2 PDF3、PDF5 與 US9484068B2 PDF2、3、4、31；US9293182B2 PDF6 與 US9484068B2 PDF32 之 briefc-r6b 簡要說明影像為另一渲染尺寸，依規則 (i) 保留不進入。附圖分歧僅一處：既有 API 對 US9293182B2 PDF3 FIG. 3 漏讀刻度，主控看原頁後記錄，原頁讀取未改。兩案零曝光。本批擱置與延後（紀錄全數保留，不放寬現行關卡）：US7112493B2 於選案時擱置（與 US7116088B2 同類：既有 API 請求項 2 讀值於行末斷字處與原頁不同）；US7465589B2 於原頁讀取時被平台內容過濾擋下而擱置（未重試、未繞過）；US6982903B2、US6975539B2、US7139196B2 延到 Claim71（附圖既有影像為另一尺寸、請求項頁無文字層）。
+
+分工與審查：原頁隔離讀取與 r1–r2 草稿由 Gemini 4 Neon Medium（Google）撰寫；第二次影像讀取（10 次）與 r1 文字審查由 AGY gemini-4-hydrogen-high（Google，對 Neon 產出屬同供應商、不同模型、分開執行）完成；r2 處置由 Gemini 4 Argon Medium、r3 修訂由 Codex gpt-6-astra 撰寫；r2 與 r3 文字審查由 Claude API（claude-sonnet-5-5）執行（r2 三次，其中 US9484068B2 第一次於輸出上限截斷、不算審查、紀錄保留，第二次為該案 r2 審查；r3 兩次，兩案必改 0 結案，r3 建議 8 項依主控裁決不採）。至 2026-11-23 20:36 交接前，裁決、差異審閱與指令由 Claude 整合主控執行（七處主控手改留 kept 副本）；交接後由 Grok Bot 執行者（xAI 路徑）代理主控：收尾工具的選案輔助修正（fix1–fix3）、write-specs.py、收尾衍生規格與管線、隔離審查封包，以及第 1、5–27 步、寫入與本機提交。收尾工具另有 Codex gpt-6-astra 撰寫的選案合併規格與衍生器。
+
+隔離審查由 Claude API（claude-opus-5-5）執行兩輪、各三包：第一輪必改 6 項（選案基準綁定 1、根核准規格輔助工具 1、主控手改紀錄 4）、建議 10 項；選案基準綁定改為 fix3（四份 Claim69 紀錄載入時雜湊釘選，並以 b13b71d 的 git 物件與 verify_claim_commit 計數獨立核對）、輔助工具改為來源雜湊釘選與不覆寫寫入、C 包說明更正；已執行且已雜湊釘選之歷史檢查器 check-api-review-record.py 的兩項必改（刪除既有檢查紀錄、啟動綁定只比路徑）依 Host 2026-11-23 22:31 裁決不改：Claim70 自身檢查紀錄未被刪除，改動只會使 final-config.json 與各案稽核 checkerAtReview 已釘選的雜湊失效並需重做 write-final-config 與重跑第 1–17 步，修正移到 Claim71 的衍生工具。修正後舊的第 1、5–17 步輸出移入 superseded-pre-review1-20261123（未刪除）並重跑；第二輪（重審）必改 0、建議 13 項，均不採並列入 Claim71 修正清單。隔離審查者與 Claude 整合主控同供應商（Anthropic）。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim70-apply-receipt.json（SHA256 b7c3b74a37033ea5c995a4d143f2501a685a8b9a4e5f4f6f009bfea110328b90）；claim70-post-apply-check.json（SHA256 6db21ad447b90d67a81b2e0a46d97fcbcdb6f8d53e2dc55352b2d6240c506ef2）；claim-review-batch70/local-test-receipt.json（SHA256 c54050d68455f5d1c488bc2e139dde4823ccda47f21116e9db2153dd9344298a）；claim-review-batch70/manifest.json（SHA256 f49bff755eb81cf04a3a5f17e88dad57f5cb39fa8384ae81e8a2debef68621d4）；claim70-integration/candidate/apply-manifest.json（SHA256 b7b6f1aff226086fdc6c7a9ec2f2365c1130dfd0b3ca95afcb5c2635d0530ecb）；claim70-root-verification.json。
+
+---
+
 Claim69 實際進度 — 2026-11-21T21:44:45Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim69 在既有公報 US6885600B2、US6992937B2、US7158431B2（SST，G13、B1，來源池 index-batch18-sst-independent/review.json）各加上一筆有界的 Claim 1 review，Claim review 數由 302 增為 305；沒有新增公報或 metadata 紀錄。其餘 78 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
