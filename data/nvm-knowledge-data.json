@@ -65726,7 +65726,92 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 1847342
                 },
-                "filingDate": "2003-06-09"
+                "filingDate": "2003-06-09",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US7116088B2",
+                  "reviewer": "Draft by Gemini 4 Neon Medium from its own original-page readings and the specification text; commands run and disputed points checked by the Claude integration controller; AGY gemini-4-hydrogen-high review (same vendor, different model, separate run) recorded separately",
+                  "reviewedOn": "2026-11-21",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 22,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/7b/e7/6f/b1ef252357698c/US7116088.pdf",
+                    "pdfSHA256": "f026b59dccb1526665a70d603dfd8de242954e8b3b4d574f85ede6d3156ac3a0",
+                    "date": "2006-10-03",
+                    "dateKind": "published",
+                    "page": 21,
+                    "printedColumn": 18
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch69-audit.json#US7116088B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "figures-1-to-3-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "US7116088B2 請求項 1 界定一種電荷幫浦高壓並聯穩壓器，包含：耦接至電荷幫浦電路之高壓端子；以及運算放大器，其具有耦接至該高壓端子之第一輸入端、耦接至該高壓端子之電源供應端子、耦接以接收參考電壓之第二輸入端，以及耦接至該高壓端子用以調節該高壓端子上電壓之開汲極輸出端。",
+                      "limitations": [
+                        "前言：一種電荷幫浦高壓並聯穩壓器。",
+                        "耦接至電荷幫浦電路之高壓端子。",
+                        "運算放大器，具有耦接至該高壓端子之第一輸入端、耦接至該高壓端子之電源供應端子、耦接以接收參考電壓之第二輸入端，以及耦接至該高壓端子用以調節該高壓端子上電壓之開汲極輸出端。"
+                      ],
+                      "dependentClaimBoundary": "全部 8 項請求項印於 PDF 第 21–22 頁（印刷欄 18–20）；請求項 1 始於 PDF 第 21 頁第 18 欄「What is claimed is:」之下一行（第 50 行），止於同欄第 60 行「voltage on said high voltage terminal.」，請求項 2 緊接於第 61 行開始（請求項 2 印為行末「low volt-」接次行「age devices」，連接行尾連字號為「low voltage」，經主控檢視原頁確認；請求項 1 文字不受影響）。請求項 2–8 之編號與依附關係取自 PDF 文字層（原頁影像核對請求項 1 與請求項 2）：請求項 1 為唯一獨立請求項；請求項 2–4 直接依附請求項 1，請求項 5–8 依附請求項 4。本審查不評估依附請求項之範圍。",
+                      "specificationBoundary": "圖式簡單說明（PDF 第 13 頁第 2 欄至 PDF 第 14 頁第 3 欄，標題依印刷原樣印為「BRIEF DESCRIPTION OF DRAWINGS」，無「THE」）列出：第 1 圖為非揮發性多階記憶體系統方塊圖；第 2 圖為第 1 圖非揮發性多階記憶體系統高壓電源產生器之高壓並聯穩壓器方塊圖；第 3 圖為習知能隙參考產生器電路圖；其後為第 4 至第 24 圖條目（PDF 第 14 頁僅含第 20–24 圖條目，無第 1–3 圖條目）。PDF 第 14 頁第 3–4 欄：第 1 圖說明非揮發性多階記憶體系統 100，包含記憶體陣列 102 與產生調節高壓供應信號 VSUPHV 103 之高壓電源產生器 104（含電荷幫浦 106、濾波器 108、熔絲電路 110、輸出零溫度係數電壓 116 與電流 118 之能隙產生器 112，以及高壓並聯穩壓器 114）。PDF 第 14 頁第 4 欄至 PDF 第 16 頁第 7 欄：第 2 圖說明高壓並聯穩壓器 114，包含可微調 MOS 分壓器 202（PMOS 電晶體 212–222、NH NMOS 電晶體 223 及選擇電路 225–238）、追蹤電容分壓器 204（電容 240–244 與 NH NMOS 切換電晶體 245–250）、運算放大器 206（放大級 257 與含高壓緩衝電容 280 之控制／並聯級 258）、選擇電路 208（283–287）及反相器 210。PDF 第 16 頁第 7–8 欄：第 3 圖說明習知先前技術能隙參考產生器 300（運算放大器 302、PMOS 電晶體 303–305、PNP 雙極電晶體 306–308、電阻 310–311），並記載其需大於 1.2 伏特電源電壓且易受通道長度調變（CLM）、汲極誘導位障降低（DIBL）及近崩潰效應影響。圖式簡單說明頁（PDF 第 14 頁）沒有 API 影像觀察者：API 影像為同一 PDF 頁之另一渲染尺寸，不逐像素比較；該頁影像由原頁讀取者（Gemini 4 Neon Medium）與同供應商、不同模型、分開執行的 AGY gemini-4-hydrogen-high 第二次讀取判讀。本審查僅涵蓋上述說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–8 之範圍未在此審查。\n原頁讀取（Gemini 4 Neon Medium）與第二次讀取及文字審查（AGY gemini-4-hydrogen-high）屬同供應商、不同模型、分開執行，本案未進行新的跨供應商獨立觀察。\n既有 OpenAI API 讀值為先前輪次之跨供應商歷史紀錄，其附圖文字有多處誤讀或漏字，已由 Claude 整合主控檢視原頁影像確認並保留於稽核紀錄。\n主控一方（Claude）先前於 Claim46 處理他案（US7138832B2）時，曾使用同時含有本案請求項 1 與圖式簡單說明之共用 API 輸出檔；本案原頁讀取者於隔離封包內讀取，未接觸該等檔案，但主控對本案所作之原頁確認不得稱為未受影響之確認。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 of US7116088B2 claims a charge pump high voltage shunt regulator comprising: a high voltage terminal coupled to a charge pump circuit; and an operational amplifier having a first input coupled to the high voltage terminal, a power supply terminal coupled to the high voltage terminal, a second input coupled to receive a reference voltage, and an open drain output coupled to the high voltage terminal for regulating the voltage on the high voltage terminal.",
+                      "limitations": [
+                        "Preamble: a charge pump high voltage shunt regulator.",
+                        "A high voltage terminal coupled to a charge pump circuit.",
+                        "An operational amplifier having a first input coupled to the high voltage terminal, having a power supply terminal coupled to the high voltage terminal, having a second input coupled to receive a reference voltage, and having an open drain output coupled to the high voltage terminal for regulating the voltage on said high voltage terminal."
+                      ],
+                      "dependentClaimBoundary": "All 8 claims are printed on PDF pages 21-22 (printed columns 18-20); Claim 1 starts on PDF page 21 in column 18 at line 50 (immediately below \"What is claimed is:\") and ends in the same column at line 60 with \"voltage on said high voltage terminal.\"; Claim 2 follows at line 61 (printed \"low volt-\" at a line end followed by \"age devices\", joining to \"low voltage\" as confirmed by the controller on the original page; Claim 1 text is unaffected). The numbering and dependency of Claims 2-8 are taken from the PDF text layer (the page image was checked for Claim 1 and Claim 2): Claim 1 is the only independent claim; Claims 2-4 depend directly on Claim 1, and Claims 5-8 depend on Claim 4. The scope of the dependent claims is not assessed here.",
+                      "specificationBoundary": "The brief description of the drawings (PDF page 13, column 2 to PDF page 14, column 3, headed verbatim \"BRIEF DESCRIPTION OF DRAWINGS\" without \"THE\") lists FIG. 1 as a block diagram illustrating a non-volatile multilevel memory system; FIG. 2 as a block diagram illustrating a high voltage shunt regulator of a high voltage power generator of the non-volatile multilevel memory system of FIG. 1; and FIG. 3 as a schematic diagram illustrating a conventional bandgap reference generator; entries for FIGS. 4-24 follow (PDF page 14 holds only FIGS. 20-24, with no FIGS. 1-3 entry). PDF page 14, columns 3-4: FIG. 1 illustrates non-volatile multilevel memory system 100 comprising memory array 102 and high voltage power generator 104 generating regulated high voltage supply signal VSUPHV 103 (charge pump 106, filter 108, fuse circuit 110, bandgap generator 112 outputting zero temperature coefficient voltage 116 and current 118, and high voltage shunt regulator 114). PDF page 14, column 4 to PDF page 16, column 7: FIG. 2 illustrates high voltage shunt regulator 114 comprising trimmable MOS voltage divider 202 (PMOS transistors 212-222, NH NMOS transistor 223, selection circuit 225-238), tracking capacitor divider 204 (capacitors 240-244 and NH NMOS switches 245-250), operational amplifier 206 (amplifier stage 257 and control/shunt stage 258 with HV buffered capacitor 280), selection circuit 208 (283-287), and inverter 210. PDF page 16, columns 7-8: FIG. 3 illustrates conventional prior-art bandgap reference generator 300 (op-amp 302, PMOS transistors 303-305, PNP bipolar junction transistors 306-308, resistors 310-311) and notes its >1.2 V supply voltage requirement and susceptibility to channel length modulation (CLM), drain-induced barrier lowering (DIBL), and near-breakdown conditions. The brief-description page (PDF14) has no API image observer: the API image is another render size of the same PDF page, so it is not compared pixel by pixel; the page images were read by the primary reader (Gemini 4 Neon Medium) and in a separate run by AGY gemini-4-hydrogen-high (same-vendor, different-model second reading). This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-8, are not reviewed here.\nThe original-page reading (Gemini 4 Neon Medium) and the second reading and text review (AGY gemini-4-hydrogen-high) are same-vendor, different-model, separate runs; no new cross-provider independent observation was performed.\nThe existing OpenAI API readings are historical cross-provider records from prior rounds; their figure-page transcriptions contain multiple text misreadings or omissions confirmed against the original page images by the Claude integration controller and preserved in the audit.\nThe controller party (Claude) previously used shared API output files that also held this patent's Claim 1 and brief-description API readings while processing another patent (US7138832B2 in Claim46); the primary reader worked in an isolated packet with no access to those files, but controller original-page confirmations for this patent must not be described as unaffected confirmations."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 14,
+                      "discussionColumn": 3,
+                      "note": {
+                        "zh": "第 1 圖（PDF 第 2 頁，第 1/11 張上半，正立圖頁；圖說印「FIG. 1」）於圖式簡單說明（PDF 第 13 頁第 2 欄）列為非揮發性多階記憶體系統方塊圖。PDF 第 14 頁第 3–4 欄說明之。圖中可見系統 100 包含虛線方塊 104 經輸出線 103（標示 VSUPHV）耦接至 MEMORY 方塊 102；虛線方塊 104 上路包含 CHARGE PUMP 106 連至 FILTER 108 並接至線路 103，下路包含方塊 110 經 FSBITS 連至 BGPC 112，BGPC 112 經兩條信號線 116 與 118 連至 SHREG 114，SHREG 114 輸出接至線路 103。與所引段落之 100–118 一致。",
+                        "en": "FIG. 1 (PDF page 2, sheet 1 of 11, upper half, upright; caption printed \"FIG. 1\") is listed in the brief description (PDF page 13, column 2) as a block diagram illustrating a non-volatile multilevel memory system. PDF page 14, columns 3-4 describe it. The drawing shows system 100 having dashed block 104 coupled via output line 103 (labeled VSUPHV) to MEMORY block 102; inside block 104, the upper path connects CHARGE PUMP 106 to FILTER 108 feeding line 103, and the lower path connects block 110 via FSBITS to BGPC 112, which sends signal lines 116 and 118 to SHREG 114, whose output couples to line 103. Consistent with elements 100-118 of the cited passage."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 3,
+                      "discussionPage": 14,
+                      "discussionColumn": 4,
+                      "note": {
+                        "zh": "第 2 圖（PDF 第 3 頁，第 2/11 張，正立圖頁寬幅電路；圖說印「FIG. 2」）於圖式簡單說明（PDF 第 13 頁第 2 欄）列為高壓並聯穩壓器方塊圖。PDF 第 14 頁第 4 欄至 PDF 第 16 頁第 7 欄說明之。圖中可見五個虛線子方塊：左側方塊 202 接收 VSUPH 103 及選擇信號 SHORTP1–SHORTP3（253–255），經反相器 236–238 與切換電晶體 225–235 耦接十一顆串聯 PMOS 電晶體 212–222 與底部 NMOS 223（閘極 299）；中左方塊 204 含電容／電晶體元件 240–244 與受 SHORTP1B–SHORTP3B 控制之切換電晶體 245–250，連至節點 VF 252；右上主方塊 206 含巢狀子方塊 257（電晶體 259–269 與 281、輸入 VF 252、VRIN、VBP、IBIASN、VSUP）與 258（電容／電晶體 280 CAPN、電晶體 270–279、ENSHRG 297、PD 298）；中右下多工器方塊 208 經開關 283–286 與邏輯閘 287 將分壓抽頭選接至節點 VF 252；右下反相器 210 將 PD 298 反相為 299。與所引段落一致。",
+                        "en": "FIG. 2 (PDF page 3, sheet 2 of 11, wide schematic on upright sheet; caption printed \"FIG. 2\") is listed in the brief description (PDF page 13, column 2) as a block diagram illustrating a high voltage shunt regulator. PDF page 14, column 4 to PDF page 16, column 7 describe it. The drawing shows five dashed sub-blocks: left block 202 receiving VSUPH 103 and selection inputs SHORTP1-SHORTP3 (253-255) via inverters 236-238 and switches 225-235 coupled to eleven series PMOS transistors 212-222 and bottom NMOS 223 (gate 299); middle-left block 204 with capacitive/transistor elements 240-244 and switches 245-250 controlled by SHORTP1B-SHORTP3B coupled to node VF 252; upper-right block 206 containing nested sub-blocks 257 (transistors 259-269 and 281, inputs VF 252, VRIN, VBP, IBIASN, VSUP) and 258 (capacitor/transistor 280 CAPN, transistors 270-279, ENSHRG 297, PD 298); lower-middle-right multiplexer block 208 routing divider taps via switches 283-286 and gate 287 to node VF 252; and lower-right inverter 210 inverting PD 298 to 299. Consistent with the cited passages."
+                      }
+                    },
+                    {
+                      "figure": 3,
+                      "page": 4,
+                      "discussionPage": 16,
+                      "discussionColumn": 7,
+                      "note": {
+                        "zh": "第 3 圖（PDF 第 4 頁，第 3/11 張右上，正立圖頁；圖說印「FIG. 3 (PRIOR ART)」）於圖式簡單說明（PDF 第 13 頁第 2 欄）列為習知能隙參考產生器電路圖。PDF 第 16 頁第 7–8 欄說明之。圖中可見先前技術能隙參考產生器 300：運算放大器 302 驅動三顆接於電源軌之 PMOS 電晶體 303、304、305 閘極；左支路 303 以電流 I 經 PNP 電晶體 306 接地並接至 302 負輸入端「-」；中支路 304 以電流 I310 經電阻 310 與 PNP 電晶體 307 接地並接至 302 正輸入端「+」；右支路 305 提供輸出電壓 VBG 並經電阻 311 與 PNP 電晶體 308 接地。與所引段落之 300–311 一致。",
+                        "en": "FIG. 3 (PDF page 4, sheet 3 of 11, upper right, upright; caption printed \"FIG. 3 (PRIOR ART)\") is listed in the brief description (PDF page 13, column 2) as a schematic diagram illustrating a conventional bandgap reference generator. PDF page 16, columns 7-8 describe it. The drawing shows prior-art bandgap reference generator 300: operational amplifier 302 driving the gates of three PMOS transistors 303, 304, and 305 tied to a supply rail; left branch 303 conducting current I into PNP transistor 306 to ground and connected to the \"-\" input of 302; middle branch 304 conducting current I310 through resistor 310 into PNP transistor 307 to ground and connected to the \"+\" input of 302; right branch 305 providing output voltage VBG and connecting through resistor 311 into PNP transistor 308 to ground. Consistent with elements 300-311 of the cited passage."
+                      }
+                    }
+                  ]
+                }
               },
               {
                 "id": "US7139196B2",

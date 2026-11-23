@@ -1,3 +1,21 @@
+Claim72 實際進度 — 2026-11-23T16:02:04Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim72 在既有公報 US7116088B2（SST）加上一筆有界的 Claim 1 review（claim-review-batch72），Claim review 數由 307 增為 308；沒有新增公報或 metadata 紀錄。其餘 75 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
+
+驗證與內容接受分開記錄：管線 27 步（第 6–17 步於隔離審查修正後重跑）exit 0，三個限定測試在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo），候選檢查與 guard-apply 寫入後之 postcheck（雙語 845／383／308、legacy 462、213 檔收據與七項有界產物無多餘變更）皆通過，基準為 Claim70 檢查點 eb5f016（845／462／383／307）。放寬規則：US7116088B2 於 Claim69 因三方紀錄 claim2StartAgrees 為 False 而擱置（既有 OpenAI API 請求項 2 讀值於行末斷字處與原頁讀取不同）。依 Sam 核准之放寬提案（「8 件提案全部照建議」）與 Host 的 Q1 裁決 (A)：只在行末斷字處恰一處連字號與空格之差、positionsAgree 為 True 且 AGY 起始讀值非空時放行，附字元級對照（root index 105，行末斷字於 110）；Q1 依據的四份檔案以雜湊釘選；請求項 1 不放寬，原頁讀取未改。本案走三方 Claim 1 分支（Claim 1 在 PDF21）：AGY 第二次讀取與原頁讀取逐字元相符；既有 OpenAI round-4 歷史讀值於請求項 2 行末斷字處差一處（如放寬規則）。圖像：既有 OpenAI round-5 附圖影像進入 PDF2、3、4，簡要說明影像進入 PDF13；PDF14 簡要說明影像依既有規則保留不進入。附圖分歧（AGY 於 PDF2、PDF3，既有 API 於 PDF2–4）依 Claim69 原頁檢視紀錄記錄，原頁讀取未改。零曝光。本批未納入（紀錄全數保留，不放寬其他關卡）：US7161218B2 與 US8513636B2 不在本批；US7112493B2、US7465589B2、US6982903B2、US6975539B2、US7139196B2 仍待後續批次。
+
+分工與審查：原頁隔離讀取與 r1–r2 草稿由 Gemini 4 Neon Medium（Google）於 Claim69 撰寫；第二次影像讀取與 r1、r2 文字審查由 AGY gemini-4-hydrogen-high（Google，對 Neon 產出屬同供應商、不同模型、分開執行）完成，r2 必改 0 結案；Claim69 的原頁檢視與附圖分歧紀錄由 Claude 整合主控執行。Claim72 由 Grok Bot 執行者（xAI 路徑）代理主控：Q1 字元級對照與原頁讀取最終核對紀錄、以已執行之 Claim69／Claim70 工具計數替換衍生的根核准與管線工具、隔離審查封包，以及第 1、5–27 步、寫入與本機提交。
+
+隔離審查由 Claude API（claude-opus-5-5）執行一輪與一次重審：第一份請求因封包含本機路徑字樣，於送出前被審查工具在本機拒絕（未送出），改以只替換路徑字樣的編碼副本重送；第一輪必改 3 項（verify-apply 基準 manifest 雜湊仍為 Claim68 值、assemble-finalization 一處程式索引被數字替換規則誤改、根核准對請求項 2 差異的描述不精確）、建議 7 項；三項必改皆修正（manifest 改釘 Claim70 實檔雜湊並掃描其他釘選、索引還原並掃描其他數字替換、描述改依字元級紀錄重寫），建議採用 O1、O2、O4、O5、O7 與 O6 一部分，O3 未採。修正後舊的第 6–17 步輸出移入 superseded-pipeline-v1-20261123（未刪除，含移動收據）並重跑；重審必改 0、建議 6 項，均不採並列入後續修正清單。現有審查路徑未送出 thinking 參數（工具未改）。隔離審查者與 Claim69 主控（Claude）同供應商（Anthropic）。
+
+US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim72-apply-receipt.json（SHA256 34eeab1e3195bda710468a63152bc5ac40251823359412a726a6ff34df92855d）；claim72-post-apply-check.json（SHA256 00495dce5ea6ae24d9daa58a5453ee81718c775a141c2747b33ec611110c115d）；claim-review-batch72/local-test-receipt.json（SHA256 5b190a816ed05696b6b4febf6153ff07836654a1e3b59867ad8362cf2d714fc6）；claim-review-batch72/manifest.json（SHA256 ddf0da7e332111d1f7430aae449af3568a8394ecaa21b4238c33c22d29fd097b）；claim72-integration/candidate/apply-manifest.json（SHA256 5300120e183f208e94395d2763ef8ac411189404b322ab538a730abf486ddb70）；claim72-root-verification.json。
+
+---
+
 Claim70 實際進度 — 2026-11-23T14:51:23Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim70 在既有公報 US9293182B2（Everspin，A2，來源池 index-batch09-everspin-evidence/everspin-batch09-builder-payload.json）與 US9484068B2（Kilopass，A1，來源池 index-batch12-kilopass-review/kilopass-batch12-builder-payload.json）各加上一筆有界的 Claim 1 review，Claim review 數由 305 增為 307；沒有新增公報或 metadata 紀錄。其餘 76 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
