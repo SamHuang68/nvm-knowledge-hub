@@ -1,3 +1,17 @@
+Claim78 實際進度 — 2026-11-26T12:59:23Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim78 在既有一筆公報 US6396742B1（SST，來源池 sst-batch11-builder-payload.json，35 頁，終稿 r3） 加上一筆有界的 Claim 1 review（claim-review-batch78），Claim review 數由 313 增為 314；沒有新增公報或 metadata 紀錄。其餘 69 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。US7112493B2 維持 Claim70 暫置；US10910561B1 維持排除。
+
+重開：本案的原頁讀取、第二次影像讀取與根檢查是 Claim66 的既有紀錄。AGY 的請求項 1 讀值在第三要件多一個「the」，Claude root 於 2026-11-20 以 300 dpi 裁切複核原頁後維持原讀值，案件當時擱置；2026-11-24 與 US6801456B1 一起依「一次只做一案」再度擱置。本批依 2026-11-26 的指示重開，只做本案：採已放行的 API 請求項 1 分支，既有 OpenAI API 讀值與 root 逐字相符，AGY 的讀值保留為不同意見（agyDissent），不新增任何比對或放行規則。US6801456B1 另批。
+
+讀取與比對：原頁初讀（Claude root）、第二次影像讀取（AGY gemini-4-hydrogen-high）、OpenAI API 的請求項、圖與簡要說明歷史讀值都原位沿用、以路徑與雜湊綁定，本批沒有發出任何新的讀取請求。原頁複核紀錄由既有的擱置紀錄與三方紀錄機械轉換而成，不新增事實。簡要說明欄位帶有 Claim61r 已揭露的曝光（root 當時看過一份 API 簡要說明讀值），來源陳述照曝光規則如實寫入；請求項 2–148 的編號與依附關係及 PDF 19–22 的說明書段落取自 PDF 文字層，定稿照實註明。
+
+驗證與內容接受分開記錄：正式管線第 1–27 步全部 exit 0；其中第 6 步第一次執行在寫出任何檔之前停止（核准工具有一行讀取影像檢視紀錄時用了該紀錄沒有的鍵名），主控修正該行並加嚴檢查後重跑通過，第一次的紀錄保留在 kept-pipeline-step6-run1。gate1 限定測試 3／3 通過（0 失敗）、gate2 候選檢查 exit 0、guard-verify 與 guard-apply exit 0（claim78-apply-receipt.json 列 220 個檔案項目，845／462／383／314）、gate3 postcheck 通過（claim78-post-apply-check.json）。未跑全測或全掃描。審查：因為原頁初讀者是 Claude，本案的審查都不用 Claude：r2 文字審查（AGY gemini-4-hydrogen-high）必改 0、建議 2 不採；r3 為與 r2 同位元組的結案輪，必改 0、建議 1 不採（同一處中文措辭，留待文字更正批）。2026-11-24 的一輪 Claude API 文字審查是準備期紀錄，與初讀者同供應商，不計入審查輪次。AGY 隔離審查 19 份全數涵蓋（第 16 份第一次執行遇額度用盡而停，額度重置後以同一份提示第二次執行，失敗紀錄保留）：必改 1、建議 13，逐條查證皆屬實。必改一件是文字審查執行工具的衍生 diff 停在主控修正前的狀態，已用新檔名重新產生；六條「工具讀取但未斷言」的建議以一支只讀的補充檢查逐項驗證（13 項通過）；其餘列入下一批。確認審查必改 0、建議 1；審查者回報其中一個檔的雜湊少一個字元，該檔另送一份補涵蓋，必改 0、建議 2。處置在 agy-isolated-review/iso1-dispositions.json、iso2-dispositions.json 與主控裁決第 13 點。正式提交前讀取：controller-final-read-20261126.md，SHA-256 79b017f6b5d21d2495da84c84f752edace26858f2bff03c5b443b9bf9dbe1b31；final-read-receipt.json，SHA-256 a7c42a4ca4f7982ddc8ff9f8256eae277355c6b1837e0973cd3dbdc7b9953638。
+
+分工與限制：原頁初讀＝Claude root；r1 草稿＝Grok Bot（xAI）；r2 修訂與全部工具撰寫＝Gemini 4 Neon Medium（主控的修正紀錄在 claim78-preparation/helper-fixes）；第二次影像讀取、文字審查、隔離審查、確認審查＝AGY gemini-4-hydrogen-high（與初讀者及主控不同供應商；與 r2 修訂者及工具撰寫者同供應商、不同模型）；裁決、全部指令執行、審查意見處置與正式非模型提交前讀取＝Claude 整合主控（與初讀者同供應商，這次讀取不是獨立審查也不是隔離審查）。審查者與 r2 修訂者、工具撰寫者同為 Google。兩輪文字審查的提示在衍生改寫時少了一個方向的檢查（影像讀值被寫成說明書文字）與頁欄定位說明，由主控的提交前讀取補查兩個方向，未另送文字審查。r2 草稿清單沒有綁審查者設定檔版本（沿用的建置工具不寫），收尾工具因此未帶入前批的對應斷言；補充檢查確認 r3 清單綁現行版且 r2、r3 同位元組。核准工具第 6 步的一行修正是在隔離審查與確認審查之後做的，只經主控檢視。中文說明書範圍有一處少介詞（「各自 504 起」），不涉事實，本批不改。新稽核檔與地圖檔含本機絕對路徑，推送前清理。第 1–3 圖以外的圖、附屬項範圍、法律狀態、家族與實測性能未核實。本機提交；未推送、未部署、未發布。
+
+---
+
 Claim77 實際進度 — 2026-11-26T08:46:52Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim77 在既有一筆 B1 純影像公報 US6982903B2（Nantero，來源池 index-nantero-pretriage08-independent-review.json，184 頁，終稿 r5） 加上一筆有界的 Claim 1 review（claim-review-batch77），Claim review 數由 312 增為 313；沒有新增公報或 metadata 紀錄。其餘 70 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。US7112493B2 維持 Claim70 暫置；US10910561B1 維持排除。

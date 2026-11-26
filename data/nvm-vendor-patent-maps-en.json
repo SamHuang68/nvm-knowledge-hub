@@ -56394,7 +56394,98 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 3972924
               },
-              "filingDate": "2000-07-28"
+              "filingDate": "2000-07-28",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6396742B1",
+                "reviewer": "r1 draft by Grok Bot (xAI) from Claude root-verified Claim 1 transcripts, original page images and specification text; r2 revised by Gemini 4 Neon Medium (Google); preparation-stage r1 text review by Claude API (same vendor as the Claude original-page primary reader, not counted as an independent review); Claim78 r2 text review by AGY (Google gemini-4-hydrogen-high; a different vendor from the Claude primary reader, same vendor as the Gemini 4 Neon Medium r2 reviser, different model) recorded separately (because Claude is the original-page primary reader, Claude does not review this case)",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 35,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/fa/42/c1/6053ae1e425edf/US6396742.pdf",
+                  "pdfSHA256": "605b39caaf34b7af85f50f3a6ea4344526f00851984a73aa091c5d38773558aa",
+                  "date": "2002-05-28",
+                  "dateKind": "published",
+                  "page": 29,
+                  "printedColumn": 28
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch78-audit.json#US6396742B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US6396742B1 請求項 1 界定一種測試多階記憶體之方法，包含：執行抹除操作，使多個記憶胞處於抹除狀態；將該多個記憶胞中一組記憶胞之每一記憶胞狀態程式化至第一電壓範圍內；若該組中一個或多個記憶胞之狀態未驗證於第一電壓範圍內，至少將該一個或多個記憶胞識別為失效；若該組每一記憶胞之狀態均驗證於第一電壓範圍內，則施加預定數目之程式化脈衝，將該組每一記憶胞之狀態進一步程式化至第二電壓範圍內，並驗證該組每一記憶胞之狀態是否被程式化超出第二電壓範圍。",
+                    "limitations": [
+                      "前言：一種測試多階記憶體之方法。",
+                      "執行抹除操作，使多個記憶胞處於抹除狀態。",
+                      "將該多個記憶胞中一組記憶胞之每一記憶胞狀態程式化至第一電壓範圍內。",
+                      "若該組中一個或多個記憶胞之狀態未驗證於第一電壓範圍內，至少將該一個或多個記憶胞識別為失效。",
+                      "若該組每一記憶胞之狀態均驗證於第一電壓範圍內：施加預定數目之程式化脈衝，將該組每一記憶胞之狀態進一步程式化至第二電壓範圍內。",
+                      "並驗證該組每一記憶胞之狀態是否被程式化超出第二電壓範圍。"
+                    ],
+                    "dependentClaimBoundary": "全部 148 項請求項印於 PDF 第 29–35 頁（印刷欄 28–40）；請求項 1 始於 PDF 第 29 頁第 28 欄「What is claimed is:」之下一行（第 50 行號標記處），止於同欄最後一行「is programmed beyond the second range of voltages.」（第 65 行號標記之下），請求項 2 於 PDF 第 30 頁第 29 欄開始。請求項 1 無行尾連字號。root 於原頁影像讀取請求項 1 與請求項 2 之開頭；請求項 2–148 之編號與依附關係係 root 由 PDF 第 29–35 頁之 PDF 文字層整理（文字層漏失「2^N」之上標 N）。獨立請求項為請求項 1、37、47、51、58、77、100、113、128 與 138。依附請求項 1 者為請求項 2–36（直接或間接），其中請求項 2 將被程式化超出第二電壓範圍之記憶胞識別為失效；依附請求項 37 者為 38–46；47 者為 48–50；51 者為 52–57；58 者為 59–76；77 者為 78–99；100 者為 101–112；113 者為 114–127；128 者為 129–137；138 者為 139–148。依 root 之整理：請求項 37 為於施加預定脈衝時關閉反覆驗證程式化之驗證操作後再開啟之測試方法；請求項 47 為偵測多階記憶胞程式化之混疊與過衝之方法；請求項 51 為識別目標範圍失效記憶胞並重新配置電壓範圍之測試方法；請求項 58 為列分成 M 組、以 M 個記憶胞之頁存取之多階記憶體測試方法；請求項 77 為各 2^N 電壓範圍含分布範圍與至少一邊限範圍之測試方法；請求項 100 為設定小於正常程式化之分布電壓範圍之測試方法；請求項 113 為將 2^N 電壓範圍分為兩組之測試方法；請求項 128 與 138 為多階記憶體（具 N 位元記憶胞陣列及第一電路）。這些請求項之範圍未在此審查。",
+                    "specificationBoundary": "圖式簡單說明（PDF 第 18 頁第 6 欄）將第 1 圖列為顯示三個記憶胞 VR 分布及 VR 偏移例，用以說明程式化過衝與混疊；第 2 圖為顯示三個記憶胞 VR 分布及 VR 偏移例，用以說明利用跨越較小記憶胞 VR 分布範圍之第一程式化分布以減少程式化過衝與混疊偵測誤差之實施例；第 3 圖為顯示五個記憶胞 VR 分布及 VR 偏移例，用以說明利用較多程式化脈衝以減少程式化過衝與混疊偵測誤差之另一實施例（VR 之 R 印為下標）。PDF 第 19 頁第 7 欄第 40 行至 PDF 第 21 頁第 12 欄第 49 行：第 1–3 圖之例為每記憶胞 N=4 位元（2^N=16 階）系統；第 1 圖顯示三階 VL(2^N-1)、VL(2^N-2)、VL(2^N-3)（資料 1111、1110、1101）之記憶胞 VR 感測電壓分布：抹除分布 501、第一程式化分布 504（VRD14 505 與 VRD14L 506 之間）、第二程式化分布 508（VRD13 509 與 VRD13L 510 之間）；記憶胞 520 正確程式化至 504 但過衝超過 508（混疊）；三階段測試中記憶胞 500、526、527、528 各自 504 起接受四個程式化脈衝，500 止於 VRD13L 端、526 停於 VRD13 之上、527 被偵測為過衝、528 未被偵測。PDF 第 21 頁第 12 欄第 50 行至 PDF 第 22 頁第 13 欄第 23 行：第 2 圖與第 1 圖類似，但第一程式化分布 534 跨越較小 VR 範圍（VRD14 與介於 VRD14 和 VRD14L 間之 VR 值 531 之間），記憶胞例 530 與 536 接受五個程式化脈衝，其最終 VR 差異顯示較第 1 圖之 500 與 526 為小之 delVerror。PDF 第 22 頁第 13 欄第 24 行至第 14 欄第 40 行：第 3 圖與第 1 圖類似，但另顯示兩階 VL(2^N-4) 與 VL(2^N-5)（第三程式化分布 512、第四程式化分布 516），記憶胞例 521、523、524、525（類比於 500、526、527、528）經三階接受十二個程式化脈衝，第 1 圖中未被偵測之記憶胞 525 於此被偵測為具程式化過衝與混疊之記憶胞。PDF 第 19–22 頁之上述說明書段落內容係 root 取自 PDF 文字層，其行號係由文字層之字位置對照行號標記定位。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–148 之範圍未在此審查。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US6396742B1 claims a method for testing a multilevel memory, comprising: performing an erase operation to place a plurality of memory cells in an erased state; programming a state of each cell in a group of the plurality of cells to within a first range of voltages; if a state of each of one or more of the cells in the group does not verify to within the first range of voltages, identifying at least the one or more cells as failing; and, if a state of each cell in the group verifies to within the first range of voltages, applying a predetermined number of programming pulses to further program the state of each cell in the group to within a second range of voltages, and verifying whether a state of each cell in the group is programmed beyond the second range of voltages.",
+                    "limitations": [
+                      "Preamble: a method for testing a multilevel memory.",
+                      "Performing an erase operation to place a plurality of memory cells in an erased state.",
+                      "Programming a state of each cell in a group of the plurality of cells to within a first range of voltages.",
+                      "If a state of each of one or more of the cells in the group of cells does not verify to within the first range of voltages, identifying at least the one or more cells as failing.",
+                      "If a state of each cell in the group of cells verifies to within the first range of voltages: applying a predetermined number of programming pulses to further program the state of each cell in the group of cells to within a second range of voltages.",
+                      "And verifying whether a state of each cell in the group of cells is programmed beyond the second range of voltages."
+                    ],
+                    "dependentClaimBoundary": "All 148 claims are printed on PDF pages 29-35 (printed columns 28-40); Claim 1 starts on PDF page 29 in column 28 on the line after \"What is claimed is:\" (at gutter mark 50) and ends with \"is programmed beyond the second range of voltages.\" on the last line of that column (below gutter mark 65); Claim 2 opens on PDF page 30 in column 29. Claim 1 has no line-end hyphen. Root read Claim 1 and the start of Claim 2 on the original page images; the numbering and dependency of Claims 2-148 were taken by root from the PDF text layer of PDF pages 29-35 (the text layer drops the raised N of \"2^N\"). The independent claims are Claims 1, 37, 47, 51, 58, 77, 100, 113, 128 and 138. Claims 2-36 depend (directly or indirectly) on Claim 1; Claim 2 identifies as failing the cells programmed beyond the second range of voltages. Claims 38-46 depend on Claim 37, 48-50 on 47, 52-57 on 51, 59-76 on 58, 78-99 on 77, 101-112 on 100, 114-127 on 113, 129-137 on 128 and 139-148 on 138. As root summarized them: Claim 37 is a testing method with the verify operation of the iterative verify-program routine overridden while the predetermined pulses are applied and then enabled; Claim 47 a method for detecting aliasing and overshoot in programming multilevel memory cells; Claim 51 a testing method that identifies cells failing in a target range and reconfigures the ranges; Claim 58 a testing method for a memory whose rows are divided into M groups and accessed by pages of M cells; Claim 77 a testing method in which each of the 2^N voltage ranges comprises a distribution range and at least one margin range; Claim 100 a testing method with a distribution voltage range smaller than the one used in normal programming; Claim 113 a testing method dividing the 2^N voltage ranges into two groups; Claims 128 and 138 a multilevel memory (an array of N-bit cells and a first circuit). The scope of these claims is not reviewed.",
+                    "specificationBoundary": "The brief description of the drawings (PDF page 18, column 6) lists FIG. 1 as showing three cell VR distributions and examples of VR shift used to describe programming overshoot and aliasing; FIG. 2 as showing three cell VR distributions and examples of VR shift used to describe an embodiment utilizing a first programmed cell VR distribution spanning a smaller cell VR distribution range to reduce programming overshoot and aliasing detection error; and FIG. 3 as showing five cell VR distributions and examples of VR shift used to describe another embodiment utilizing a higher number of programming pulses to reduce programming overshoot and aliasing detection error (the R of VR is printed lowered). PDF page 19, column 7, line 40 to PDF page 21, column 12, line 49: the FIGS. 1-3 examples are for an N=4-bit per cell (2^N=16 level) system; FIG. 1 shows the cell VR sensing voltage distributions of the three levels VL(2^N-1), VL(2^N-2) and VL(2^N-3) (data 1111, 1110 and 1101): the erased distribution 501, a first programmed distribution 504 between VRD14 (505) and VRD14L (506) and a second programmed distribution 508 between VRD13 (509) and VRD13L (510); cell 520 programs correctly to 504 but overshoots 508 (aliasing); in the three-phase test the cells 500, 526, 527 and 528 each receive four programming pulses from distribution 504: 500 ends at the VRD13L end, 526 stops short above VRD13, 527 is detected as overshooting and 528 escapes detection. PDF page 21, column 12, line 50 to PDF page 22, column 13, line 23: FIG. 2 is similar to FIG. 1 but shows a first programmed distribution 534 spanning a smaller VR range, between VRD14 and a VR value 531 between VRD14 and VRD14L; the cell examples 530 and 536 receive five programming pulses, and the difference between their final VR values shows a smaller delVerror than cells 500 and 526 in FIG. 1. PDF page 22, column 13, line 24 to column 14, line 40: FIG. 3 is similar to FIG. 1 but shows two more levels VL(2^N-4) and VL(2^N-5) (a third programmed distribution 512 and a fourth 516); the cell examples 521, 523, 524 and 525 (analogous to 500, 526, 527 and 528) receive twelve programming pulses through three levels, and cell 525, not detected in FIG. 1, is detected here as a cell with programming overshoot and aliasing. Root took the content of these specification passages on PDF pages 19-22 from the PDF text layer and located their line numbers from the text-layer word positions against the gutter marks. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-148, are not reviewed here."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 4,
+                    "discussionPage": 19,
+                    "discussionColumn": 7,
+                    "note": {
+                      "zh": "第 1 圖印於 PDF 第 4 頁（第 1/12 張，直式；圖說印為「FIG._1」）：縱軸 CELL VR（R 印為下標）、橫軸 NO. OF CELLS 之圖，三個鐘形記憶胞分布 501（頂部）、504（VRD14 與 VRD14L 之間）與 508（VRD13 與 VRD13L 之間），實線 VR14（503）、VR13（507）、VR12（511）與虛線 VRD15L（502）、VRD14（505）、VRD14L（506）、VRD13（509）、VRD13L（510），邊限箭頭 VMRL15、VMRU14、VMRL14、VMRU13、VMRL13，右側範圍 VL(2N-1)、VL(2N-2)、VL(2N-3)（N 印為上標），中央長箭頭 520 與階梯箭頭列 522、500、526、527、528。PDF 第 19 頁第 7 欄第 40 行起至 PDF 第 21 頁第 12 欄第 49 行說明第 1 圖之程式化過衝與混疊例及三階段測試（見說明書範圍）。",
+                      "en": "FIG. 1 is printed on PDF page 4 (sheet 1 of 12, upright; caption printed \"FIG._1\"): a graph with the vertical axis CELL VR (R printed lowered) and the horizontal axis NO. OF CELLS, with three bell-curve cell distributions 501 (top), 504 (between VRD14 and VRD14L) and 508 (between VRD13 and VRD13L); solid lines VR14 (503), VR13 (507) and VR12 (511) and dotted lines VRD15L (502), VRD14 (505), VRD14L (506), VRD13 (509) and VRD13L (510); margin arrows VMRL15, VMRU14, VMRL14, VMRU13 and VMRL13; at the right the ranges VL(2N-1), VL(2N-2) and VL(2N-3) (N printed raised); in the middle a long arrow 520 and stepped arrow columns 522, 500, 526, 527 and 528. PDF page 19, column 7, line 40 to PDF page 21, column 12, line 49 describe the FIG. 1 overshoot and aliasing examples and the three-phase test (see the specification boundary)."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 5,
+                    "discussionPage": 21,
+                    "discussionColumn": 12,
+                    "note": {
+                      "zh": "第 2 圖印於 PDF 第 5 頁（第 2/12 張，直式；圖說印為「FIG._2」）：與第 1 圖相同之軸與位準線（VR14 503、VR13 507、VR12 511；虛線 VRD15L 502、VRD14 505、VRD14L 506、VRD13 509、VRD13L 510；相同邊限箭頭與 VL(2N-1)、VL(2N-2)、VL(2N-3) 範圍），頂部分布 501 與最低分布 508 同第 1 圖，但 VRD14 與 VRD14L 之間為緊接 VRD14 下方之極窄分布 534，其下緣為虛線 531；兩列階梯箭頭 530 與 536 自約 531 線向下延伸至 VL(2N-3) 範圍。PDF 第 21 頁第 12 欄第 50 行至 PDF 第 22 頁第 13 欄第 23 行說明第 2 圖。",
+                      "en": "FIG. 2 is printed on PDF page 5 (sheet 2 of 12, upright; caption printed \"FIG._2\"): the same axes and level lines as FIG. 1 (VR14 503, VR13 507, VR12 511; dotted VRD15L 502, VRD14 505, VRD14L 506, VRD13 509, VRD13L 510; the same margin arrows and the VL(2N-1), VL(2N-2) and VL(2N-3) ranges); the top distribution 501 and the lowest 508 as in FIG. 1, but between VRD14 and VRD14L a very narrow distribution 534 just below VRD14, with a dotted line 531 at its lower edge; two stepped arrow columns 530 and 536 run from about the 531 line down into the VL(2N-3) range. PDF page 21, column 12, line 50 to PDF page 22, column 13, line 23 describe FIG. 2."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 6,
+                    "discussionPage": 22,
+                    "discussionColumn": 13,
+                    "note": {
+                      "zh": "第 3 圖印於 PDF 第 6 頁（第 3/12 張，直式；圖說印為「FIG._3」）：軸 CELL VR 與 NO. OF CELLS 同第 1 圖，沿縱軸有五個分布：頂部 501，其下 504、508、512 與 516，各位於其 VRDxx 與 VRDxxL 虛線之間（502/505/506、509/510、513/514、517/518）；實線 VR14 503、VR13 507、VR12 511、VR11 515 與 VR10 519；邊限箭頭 VMRL15–VMRL11 與 VMRU14–VMRU11；右側範圍 VL(2N-1) 至 VL(2N-5)（R 印為下標、N 印為上標）；四列長階梯箭頭 521、523、524、525 自 VL(2N-2) 範圍向下延伸至 VL(2N-5) 範圍（524 至 VR10 線）。PDF 第 22 頁第 13 欄第 24 行至第 14 欄第 40 行說明第 3 圖。",
+                      "en": "FIG. 3 is printed on PDF page 6 (sheet 3 of 12, upright; caption printed \"FIG._3\"): the axes CELL VR and NO. OF CELLS as in FIG. 1 with five distributions against the vertical axis: 501 at the top, then 504, 508, 512 and 516, each between its VRDxx and VRDxxL dotted lines (502/505/506, 509/510, 513/514, 517/518); solid lines VR14 503, VR13 507, VR12 511, VR11 515 and VR10 519; margin arrows VMRL15-VMRL11 and VMRU14-VMRU11; at the right the ranges VL(2N-1) to VL(2N-5) (R printed lowered, N printed raised); four long stepped arrow columns 521, 523, 524 and 525 running from the VL(2N-2) range down into the VL(2N-5) range (524 to the VR10 line). PDF page 22, column 13, line 24 to column 14, line 40 describe FIG. 3."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6396743B1",
