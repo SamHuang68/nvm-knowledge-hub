@@ -1,3 +1,21 @@
+Claim71 實際進度 — 2026-11-26T01:06:05Z
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim71 在既有兩筆 B1 SST 純影像公報 US6975539B2（來源池 index-batch18-sst-independent/review.json，115 頁，終稿 r5）與 US7139196B2（來源池 index-batch18-sst-independent/review.json，116 頁，終稿 r4）加上兩筆有界的 Claim 1 review（claim-review-batch71），Claim review 數由 310 增為 312；沒有新增公報或 metadata 紀錄。其餘 71 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。US6982903B2（Nantero，184 頁）依 iso1 後主控裁決（§21）改列本批擱置（claim71-preparation/held-us6982903b2-20261126.json，因簡要說明與引用說明書頁無原生 PDF 文字層）；US7112493B2 維持 Claim70 暫置；US10910561B1 維持排除。
+
+驗證與內容接受分開記錄：正式管線第 1–27 步全部 exit 0（第 1–4 步在修正後重跑）；gate1 限定測試 3／3 通過（0 失敗）、gate2 候選檢查 exit 0、guard-verify 與 guard-apply exit 0（claim71-apply-receipt.json 列 763 個檔案項目，845／462／383／312，added: 0）、gate3 postcheck 通過（claim71-post-apply-check.json），基準為 R HEAD 35e96ca（Claim74，845／462／383／310，候選 411）。兩案皆為純影像 PDF（Claim 1 位於 US6975539B2 PDF114（封包另含 PDF115，該頁沒有請求項 1 的內容）、US7139196B2 PDF115，無內嵌文字層），走 G09 claim-r5c 路線：AGY gemini-4-hydrogen-high 與既有 OpenAI API round5 claim-r5c 抄錄皆與原頁讀取逐字相符，Claim 1 頁影像與 claim70-source 之 150 dpi 渲染逐像素輝度一致（image-identity-20261126.json）。全部 FIGS. 1–3 圖頁與簡要說明頁（US6975539B2 PDF81–82、US7139196B2 PDF81–82）由 AGY 單頁完成第二次讀取；既有 OpenAI API round6 fig13-r6 附圖與 brief-r6c／briefc-r6c 簡要說明影像皆為 1272×1639 對 1280×1650，保留於紀錄但未逐像素比對、未登錄為 API 影像觀察者（G09 提案 (A) 1／4 與 proposal (i)）。主控僅針對已記錄之圖頁差異檢視原頁（controller-page-views-20261126.md，非獨立觀察）：AGY 10 項（8 頁，controller-agy-dispositions-20261126.json）與 API 9 項（9 頁，controller-api-dispositions-20261126.json）均維持原頁讀取不變。
+
+分工與審查：原頁讀取、r1–r5 草稿、處置與收尾工具由 Gemini 4 Neon Medium（Google）撰寫（收尾工具另有 Claude 整合主控的修正，紀錄於 claim71-preparation/helper-fixes）；第二次影像讀取由 AGY gemini-4-hydrogen-high（Google，agy.exe f3b6f4bf…；與原頁讀取者同供應商，非獨立審查）執行；r1–r5 文字審查由 Claude API claude-sonnet-5-5（Anthropic；與整合主控同供應商）執行；全部命令執行、裁決與正式非模型預提交終讀由 Claude 整合主控執行。正式預提交終讀以 record-final-read.py 綁定收據（controller-final-read-20261126.md，SHA-256 de3a566bc6bf4be9b96b98c78f5ff1ca1b7371e3a0ca8b79aae732f12b966b7f；final-read-receipt.json，SHA-256 60c657b149acdf610a175fc92f59cf945e9a0566107f29bc53e9243cecbd2b9d），明確不是獨立審查也不是隔離審查。
+
+文字審查、隔離審查與過程紀錄：文字審查均走 Claude API；US7139196B2 的 r2 回覆因缺 evidence 鍵未通過格式檢查（request b70362b7103d4ef099eba6e2a5c5c459），未採計且未重送（列於 notCountedRounds），於 r4 以必改 0、建議 2 不採結案；US6975539B2 依 iso1 發現修訂至 r5，r5 文字審查必改 0、建議 1 不採（api-r5-dispositions.json）。過程紀錄：input-limit-3 遷移將 bounded-review.py 上限提升至 196,608 bytes（f4a7a88c…）；公開文字禁用詞檢查（check-public-tokens.py，0 hits）、已送 12 封包事後補償檢查（posthoc-check-sent-packets-20261126.json，0 hits）與零暴露掃描（exposures-scan-20261126.json）均納入紀錄。隔離審查（Claude API claude-opus-5-5）：iso1（Packet A–D，64 筆處置於 iso1-dispositions.json）；iso2 確認審查：四包（claim71-iso2a～d，含淨化後的 20 份 .spec.diff）共回報必改 18 筆（合併重複後 13 件）、建議 35 筆；必改 11 件同意並修正、1 件經查不成立（審查日期為 UTC 日期）、1 件同意但不改（已執行的輔助腳本說明過寬），建議類本批不採；C、D 兩包意見的修正只經主控自己的差異檢視，未再送審（iso2-dispositions.json）。
+
+已知限制與排除：AGY 與 Gemini 4 Neon Medium 同供應商、Claude API 與 Claude 主控同供應商、主控原頁核對與正式預提交終讀均非獨立審查；US7139196B2 r2 未採計；fig13-r6 與 brief-r6c／briefc-r6c API 影像為另一渲染尺寸未登錄；US6982903B2 擱置於 Claim71；US10910561B1 仍排除（Claim 1 第三個材料公式字形未解，既有 metadata 不變）。
+
+A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變，也不在此重算為新資產或已解缺口。README 已同步到本檢查點。本機提交、未推送；本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
+
+任務工作區證據：claim71-apply-receipt.json（SHA256 4e50ec2aa77bdcd2d6c71fc95f8a65718c80aa682b9d33465f7d42ef5cd7755f）；claim71-post-apply-check.json（SHA256 995b726b7847022a8094a8cb198fbdde05dd1d5eb7d8523bfe0ea365c442923b）；claim-review-batch71/local-test-receipt.json（SHA256 a01e0677a2023e96f8a673a28406367fa42b39d2781d497e4096a1949431a4b8）；claim-review-batch71/manifest.json（SHA256 d367dcbc36f3ec462d947678e5ffac30a592409f45e30578b7feedfc1f9fc554）；claim71-integration/candidate/apply-manifest.json（SHA256 308465770827e0e4e866519d917bc30cc8e2fb6061c81a2aa04e3aa5584e5e0c）；claim71-root-verification.json（SHA256 60ea5e30ad5dbf95f06c00c0e2bf2efb12a25dec48d131aadf576ae6c42b14d3）。
+
+---
+
 Claim74 實際進度 — 2026-11-25T15:25:49Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim74 在既有公報 US7465589B2（Everspin，A2，G09 claim-r4x，來源池 index-batch09-everspin-evidence/everspin-batch09-builder-payload.json）加上一筆有界的 Claim 1 review（claim-review-batch74），Claim review 數由 309 增為 310；沒有新增公報或 metadata 紀錄。其餘 73 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
