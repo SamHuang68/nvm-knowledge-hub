@@ -77672,7 +77672,104 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 942007
               },
-              "filingDate": "2010-11-05"
+              "filingDate": "2010-11-05",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8088688B1",
+                "reviewer": "Stage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/ea/0f/ee/e47d7a284aa81e/US8088688.pdf",
+                  "pdfSHA256": "8b464d9697cc014eb52b1d2374272d183068ec1f41c13eec61c2398cf67983a9",
+                  "date": "2012-01-03",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch79-audit.json#US8088688B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8088688B1 請求項 1 界定一種形成非揮發性記憶體裝置之方法，包含：提供具表面區域之半導體基板；於該表面區域上方形成第一介電材料；於該第一介電材料上方形成至少包含鋁材料之第一配線材料；於該第一配線材料上方形成矽材料；至少使用退火製程形成混融區，該混融區消耗部分矽材料與部分鋁材料，該退火製程促使由該混融區形成第一合金材料，並於該第一合金材料上方形成具 p+ 雜質特性之多晶矽材料（該具 p+ 雜質之多晶矽材料係衍生自來自該鋁材料之鋁物種與該矽材料）；由至少一部分第一配線材料形成第一配線結構；於具 p+ 雜質特性之多晶矽材料上方形成包含非晶矽材料之電阻式切換元件；以及於該電阻式切換元件上方形成至少包含金屬材料之第二配線結構。",
+                    "limitations": [
+                      "前言：一種形成非揮發性記憶體裝置之方法。",
+                      "提供具表面區域之半導體基板。",
+                      "於該表面區域上方形成第一介電材料。",
+                      "於該第一介電材料上方形成至少包含鋁材料之第一配線材料。",
+                      "於該第一配線材料上方形成矽材料。",
+                      "至少使用退火製程形成混融區，該混融區消耗部分矽材料與部分鋁材料，該退火製程促使由該混融區形成第一合金材料，並於該第一合金材料上方形成具 p+ 雜質特性之多晶矽材料，該具 p+ 雜質之多晶矽材料係衍生自來自該鋁材料之鋁物種與該矽材料。",
+                      "由至少一部分第一配線材料形成第一配線結構。",
+                      "於具 p+ 雜質特性之多晶矽材料上方形成包含非晶矽材料之電阻式切換元件。",
+                      "於該電阻式切換元件上方形成至少包含金屬材料之第二配線結構。"
+                    ],
+                    "dependentClaimBoundary": "全部 25 項請求項印於 PDF 第 13–14 頁（印刷欄 7–10）。請求項 1 與請求項 2 開頭係由 PDF 第 13 頁之原頁影像（150 dpi）讀取；請求項 2–25 之編號與依附關係係取自 PDF 第 13–14 頁之原生 PDF 文字層（獨立項請求項 16 之摘要亦取自 PDF 第 13–14 頁原生文字層，於第二階段、原頁讀取收據記錄之後整理）。請求項 1–8 與請求項 9 開頭位於 PDF 第 13 頁第 7 欄，請求項 9 其餘部分、請求項 10–15 與請求項 16 開頭位於 PDF 第 13 頁第 8 欄，請求項 16 其餘部分與請求項 17–20 位於 PDF 第 14 頁第 9 欄，請求項 21–25 位於 PDF 第 14 頁第 10 欄。本案共有 2 項獨立請求項（請求項 1 與請求項 16）：請求項 2–8 及 11–15 直接依附請求項 1，請求項 9 依附請求項 8，請求項 10 依附請求項 9；請求項 17–23 及 25 直接依附請求項 16，請求項 24 依附請求項 23。請求項 16 界定一種非揮發性記憶體裝置，包含具表面區域之半導體基板、覆蓋該表面區域之第一介電材料、覆蓋第一介電材料且至少包含鋁材料之第一配線結構、覆蓋鋁材料且由矽材料與鋁材料形成之第一合金材料、覆蓋第一合金材料且衍生自矽材料與來自鋁材料之鋁物種之具 p+ 雜質特性多晶矽材料、覆蓋 p+ 多晶矽之包含非晶矽材料之電阻式切換元件，以及覆蓋電阻式切換元件且至少包含金屬材料之第二配線結構。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡要說明之標題（「SUMMARY OF THE DRAWINGS」）與第 1–5 圖範圍條目由 PDF 第 10 頁第 2 欄之原頁影像（150 dpi）讀取，將第 1–5 圖列為說明形成非揮發性記憶體裝置之習知方法部分步驟的簡化圖（原文印作「non volatile」，無連字號）；原頁讀取備註並記載其後另有一則涵蓋第 6–17 圖之條目。原生 PDF 文字層於 PDF 第 10 頁第 2 欄亦顯示同一標題及第 1–5 圖、第 6–17 圖兩則條目。以下說明書段落取自原生 PDF 文字層：PDF 第 11 頁第 3 欄以單一合併段落統稱「FIGS. 1-5」說明形成非揮發性記憶體裝置之習知方法部分步驟（以下第 1、2、3 圖各步驟之對應係依說明書 PDF 第 11 頁第 3 欄該合併段落文字層所載之標號 102／104、202、302 對應）：第 1 圖提供具表面區域 104 之半導體基板 102（可為單晶矽、絕緣層上矽、矽鍺或其他合適材料）；第 2 圖於半導體基板表面區域上方形成第一介電材料 202（可為氧化矽、氮化矽、低介電常數或高介電常數介電材料，或介電堆疊）；第 3 圖於第一介電材料上方沉積第一配線材料 302（常見 CMOS 製程金屬材料，例如銅、鋁或鎢）。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–25 之範圍未在此審查。\n第一階段原頁讀取、先前草稿與本修正版由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（round 4 claim-r4b-c1、round 5 fig-r5 與 round 5 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前版本曾由 Claude API（Anthropic claude-sonnet-5-5）執行文字審查（與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商）；本版為修正後版本，仍指定同一文字審查者，且不宣稱本輪審查結果。\n先前於 Claim67 處理他案時，US8082476B2 之請求項 1 比對紀錄曾使用同時含有本案請求項 1（claim-r4b-c1-us8082476b2-us8088688b1）之共用 API 輸出檔，US7940595B2 與 US8082476B2 之簡要說明比對紀錄曾使用同時含有本案簡要說明（brief-r5-us7940595b2-us8082476b2-us8088688b1-us8102018b2）之共用 API 輸出檔（本案附圖欄無他案共用紀錄），root 當時是否檢視本案條目未有紀錄；本案原頁讀取前沒有既有 AGY 執行，原頁讀取者隔離檢查通過、未申報曝光，且本案未涉及主控原頁分歧確認。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8088688B1 claims a method of forming a non-volatile memory device, comprising: providing a semiconductor substrate having a surface region; forming a first dielectric material overlying the surface region; forming a first wiring material comprising at least an aluminum material overlying the first dielectric material; forming a silicon material overlying the first wiring material; forming an intermix region using at least an anneal process, the intermix region consuming a portion of the silicon material and a portion of the aluminum material, with the annealing process causing formation of a first alloy material from the intermix region and a polycrystalline silicon material having a p+ impurity characteristic overlying the first alloy material (derived from an aluminum species from the aluminum material and the silicon material); forming a first wiring structure from at least a portion of the first wiring material; forming a resistive switching element comprising an amorphous silicon material overlying the p+ polycrystalline silicon material; and forming a second wiring structure comprising at least a metal material overlying the resistive switching element.",
+                    "limitations": [
+                      "Preamble: a method of forming a non-volatile memory device.",
+                      "Providing a semiconductor substrate having a surface region.",
+                      "Forming a first dielectric material overlying the surface region.",
+                      "Forming a first wiring material comprising at least an aluminum material overlying the first dielectric material.",
+                      "Forming a silicon material overlying the first wiring material.",
+                      "Forming an intermix region using at least an anneal process, the intermix region consuming a portion of the silicon material and a portion of the aluminum material, the annealing process causing formation of a first alloy material from the intermix region and a polycrystalline silicon material having a p+ impurity characteristic overlying the first alloy material, the polycrystalline silicon material having the p+ impurity being derived from an aluminum species from the aluminum material and the silicon material.",
+                      "Forming a first wiring structure from at least a portion of the first wiring material.",
+                      "Forming a resistive switching element comprising an amorphous silicon material overlying the polycrystalline silicon material having the p+ impurity characteristic.",
+                      "Forming a second wiring structure comprising at least a metal material overlying the resistive switching element."
+                    ],
+                    "dependentClaimBoundary": "All 25 claims are printed on PDF pages 13-14 (printed columns 7-10). Claim 1 and the start of Claim 2 were read from the original 150 dpi page image (PDF page 13); the numbering and dependencies of Claims 2-25 were taken from the native PDF text layer of PDF pages 13-14 (the summary of independent Claim 16 is likewise taken from the native PDF text layer of PDF pages 13-14, compiled in Stage 2 after the primary-reading receipt was recorded). Claims 1-8 and the start of Claim 9 appear on PDF page 13, column 7; the remainder of Claim 9, Claims 10-15, and the start of Claim 16 appear on PDF page 13, column 8; the remainder of Claim 16 and Claims 17-20 appear on PDF page 14, column 9; and Claims 21-25 appear on PDF page 14, column 10. There are 2 independent claims (Claims 1 and 16): Claims 2-8 and 11-15 depend directly on Claim 1, Claim 9 depends on Claim 8, and Claim 10 depends on Claim 9; Claims 17-23 and 25 depend directly on Claim 16, and Claim 24 depends on Claim 23. Claim 16 recites a non-volatile memory device comprising a semiconductor substrate having a surface region, a first dielectric material overlying the surface region, a first wiring structure comprising at least an aluminum material overlying the first dielectric material, a first alloy material formed from a silicon material and the aluminum material overlying the aluminum material, a polycrystalline silicon material having a p+ impurity characteristic overlying the first alloy material and derived from the silicon material and an aluminum species from the aluminum material, a resistive switching element comprising an amorphous silicon material overlying the p+ polycrystalline silicon material, and a second wiring structure comprising at least a metal material overlying the resistive switching element. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief-description heading (\"SUMMARY OF THE DRAWINGS\") and the FIGS. 1-5 range entry were read from the original 150 dpi page image (PDF page 10, column 2), listing FIGS. 1-5 as simplified diagrams illustrating part of the steps of a conventional method of forming a \"non volatile\" (unhyphenated as printed) memory device; the primary-reading note also records a second entry covering FIGS. 6-17. The native PDF text layer of PDF page 10, column 2 likewise shows the same heading and the two entries for FIGS. 1-5 and FIGS. 6-17. The following specification passages come from the native PDF text layer: PDF page 11, column 3 describes \"FIGS. 1-5\" together in a single combined paragraph as part of the steps of a conventional method for forming a non-volatile memory device (the per-figure mapping of FIGS. 1, 2, and 3 below rests on the reference numerals 102/104, 202, and 302 in that combined paragraph of the PDF page 11, column 3 specification text layer): FIG. 1 provides a semiconductor substrate 102 having a surface region 104 (single crystal silicon, silicon on insulator, silicon germanium, or other suitable material), FIG. 2 forms a first dielectric material 202 (silicon oxide, silicon nitride, low-K, high-K, or a dielectric stack) overlying the surface region, and FIG. 3 deposits a first wiring material 302 (common CMOS metal such as copper, aluminum, or tungsten) overlying the first dielectric material. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-25, are not reviewed here.\nStage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.\nIn prior Claim67 processing of other patents, the Claim 1 comparison record for US8082476B2 used a shared API output file that also held this patent's Claim 1 reading (claim-r4b-c1-us8082476b2-us8088688b1), and the brief-description comparison records for US7940595B2 and US8082476B2 used a shared API output file that also held this patent's brief-description reading (brief-r5-us7940595b2-us8082476b2-us8088688b1-us8102018b2) (no other-case record is listed for this patent's figures field), and whether root then saw this case's entries is not recorded; zero pre-existing AGY runs existed before primary reading, the primary reader passed isolation checks with no exposure declared, and no controller original-page dispute confirmation was required for this patent."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 11,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/8 張，直式圖頁，與第 2、3 圖同頁；圖說分兩行置中印「Fig. 1」「(Prior Art)」）於圖式簡要說明（PDF 第 10 頁第 2 欄）列入第 1–5 圖範圍條目，說明形成非揮發性記憶體裝置之習知方法部分步驟。PDF 第 11 頁第 3 欄（原生 PDF 文字層）於第 1–5 圖合併段落內說明之。圖中可見剖面示意圖，顯示單一矩形區塊（102），並以彎折引線指向其頂面（104）。與所引段落之 102、104 一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 8, portrait, sharing the sheet with FIGS. 2-3; caption printed on two centered lines as \"Fig. 1\" above \"(Prior Art)\") is covered by the FIGS. 1-5 range entry in the brief description (PDF page 10, column 2) as part of the steps of a conventional method of forming a non-volatile memory device. PDF page 11, column 3 (native PDF text layer) describes it within the combined FIGS. 1-5 paragraph. The drawing shows a cross-sectional schematic of a single rectangular block (102) with a bent leader line pointing to its top surface (104). Consistent with elements 102 and 104 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 11,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 2 頁，第 1/8 張，直式圖頁；圖說分兩行置中印「Fig. 2」「(Prior Art)」）於圖式簡要說明（PDF 第 10 頁第 2 欄）列入第 1–5 圖範圍條目。PDF 第 11 頁第 3 欄（原生 PDF 文字層）於第 1–5 圖合併段落內說明之。圖中可見剖面示意圖，顯示雙層矩形堆疊：下方未標號之較厚矩形區塊及覆蓋其上方之較薄矩形層（202）。與所引段落之 202 一致。",
+                      "en": "FIG. 2 (PDF page 2, sheet 1 of 8, portrait; caption printed on two centered lines as \"Fig. 2\" above \"(Prior Art)\") is covered by the FIGS. 1-5 range entry in the brief description (PDF page 10, column 2). PDF page 11, column 3 (native PDF text layer) describes it within the combined FIGS. 1-5 paragraph. The drawing shows a cross-sectional schematic of a two-layer rectangular stack: a lower unlabeled thicker rectangular block and an upper thinner rectangular layer (202) overlying it. Consistent with element 202 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 2,
+                    "discussionPage": 11,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 2 頁，第 1/8 張，直式圖頁；圖說分兩行置中印「Fig. 3」「(Prior Art)」）於圖式簡要說明（PDF 第 10 頁第 2 欄）列入第 1–5 圖範圍條目。PDF 第 11 頁第 3 欄（原生 PDF 文字層）於第 1–5 圖合併段落內說明之。圖中可見剖面示意圖，顯示三層矩形堆疊：下方未標號之較厚矩形區塊、中間未標號之較薄矩形層，以及覆蓋於中間層上方之較薄點狀填充矩形層（302）。與所引段落之 302 一致。",
+                      "en": "FIG. 3 (PDF page 2, sheet 1 of 8, portrait; caption printed on two centered lines as \"Fig. 3\" above \"(Prior Art)\") is covered by the FIGS. 1-5 range entry in the brief description (PDF page 10, column 2). PDF page 11, column 3 (native PDF text layer) describes it within the combined FIGS. 1-5 paragraph. The drawing shows a cross-sectional schematic of a three-layer rectangular stack: a lower unlabeled thicker rectangular block, a middle unlabeled thinner rectangular layer, and a top thinner stippled/dotted rectangular layer (302) overlying the middle layer. Consistent with element 302 of the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8168506B2",
@@ -77824,7 +77921,104 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 2402861
               },
-              "filingDate": "2010-10-27"
+              "filingDate": "2010-10-27",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8187945B2",
+                "reviewer": "Stage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 22,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/ed/8e/a2/1eeb6025d4bdb9/US8187945.pdf",
+                  "pdfSHA256": "60043018aabbfe78eabdddf95da48b960ed1f750d21525056801bccc15589bf5",
+                  "date": "2012-05-29",
+                  "dateKind": "published",
+                  "page": 22,
+                  "printedColumn": 11
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch79-audit.json#US8187945B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8187945B2 請求項 1 界定一種形成包含電阻式記憶胞之半導體裝置的方法，包含：提供具上表面之基板；於該基板上表面上方形成第一導電層；於該第一導電層上方形成非晶矽層；清潔該非晶矽層之表面以移除形成於該非晶矽層表面上之原生氧化物；於執行該清潔步驟移除該原生氧化物後，於該非晶矽層上方沉積銀層；以及蝕刻該非晶矽層與該銀層以於該第一導電層上方形成包含非晶矽與銀之柱狀結構；其中該電阻式記憶胞包含該第一導電層、該非晶矽層與該銀層，且清潔該非晶矽層之表面係用以防止銀於該原生氧化物上發生聚集。",
+                    "limitations": [
+                      "前言：一種形成包含電阻式記憶胞之半導體裝置的方法。",
+                      "提供具上表面之基板。",
+                      "於該基板上表面上方形成第一導電層。",
+                      "於該第一導電層上方形成非晶矽層。",
+                      "清潔該非晶矽層之表面，以移除形成於該非晶矽層表面上之原生氧化物。",
+                      "於執行該清潔步驟移除該原生氧化物後，於該非晶矽層上方沉積銀層。",
+                      "蝕刻該非晶矽層與該銀層，以於該第一導電層上方形成包含非晶矽與銀之柱狀結構。",
+                      "其中，該電阻式記憶胞包含該第一導電層、該非晶矽層與該銀層。",
+                      "且清潔該非晶矽層之表面係用以防止銀於該原生氧化物上發生聚集。"
+                    ],
+                    "dependentClaimBoundary": "全部 16 項請求項印於 PDF 第 22 頁（印刷欄 11–12）。請求項 1 與請求項 2 開頭之逐字內容以第一階段PDF 第 22 頁原頁影像（150 dpi）讀取為準；請求項 2–16 之編號與依附關係係取自 PDF 第 22 頁之原生 PDF 文字層（獨立項請求項 10 之摘要亦取自 PDF 第 22 頁原生文字層，於第二階段、原頁讀取收據記錄之後整理）。請求項 1–5 位於 PDF 第 22 頁第 11 欄，請求項 6–16 位於 PDF 第 22 頁第 12 欄。本案共有 2 項獨立請求項（請求項 1 與請求項 10）：請求項 2、3、4、6 與 9 直接依附請求項 1，請求項 5 依附請求項 4，請求項 7 與 8 依附請求項 6；請求項 11 直接依附請求項 10，請求項 12、13 與 15 依附請求項 11，請求項 14 依附請求項 13，請求項 16 依附請求項 15。請求項 10 界定類似之形成具有電阻式記憶胞之半導體裝置的方法，包含清潔非晶矽層表面以移除其上之氧化物、於執行清潔步驟移除原生氧化物後在非晶矽層上沉積厚度不超過 300 埃之銀層，以及蝕刻非晶矽層與銀層以於第一導電層上方形成柱狀結構，其中清潔該表面以防止銀於該氧化物上聚集。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡要說明之標題（「BRIEF DESCRIPTION OF THE DRAWINGS」）與第 1–3B 圖條目係由 PDF 第 17 頁第 2 欄之原頁影像（150 dpi）讀取（第 3A、3B 圖條目套用僅改寫法之下標更正）：第 1 圖說明包含底部電極、切換介質與頂部電極之記憶胞的非揮發性記憶體裝置；第 2A 圖與第 2B 圖說明電阻式記憶胞之電阻切換特性；第 3A 圖說明於頂部電極施加程式化電壓 Vpth（pth 印為下沉小字）而置於導通（ON）狀態之雙端點記憶胞；第 3B 圖說明於頂部電極施加抹除電壓 Veth（eth 印為下沉小字）而置於關閉（OFF）狀態之雙端點記憶胞；原頁讀取備註並記載該節涵蓋第 1 圖至第 8 圖。原生 PDF 文字層於 PDF 第 17 頁第 2 欄另顯示其餘條目（第 4–8 圖，含第 6A–6P、7A、7B 圖）。以下說明書段落取自原生 PDF 文字層：PDF 第 18 頁第 3 欄說明第 1 圖（非晶矽基雙端點電阻式記憶胞 100［RRAM］，含硼摻雜或其他 p 型多晶矽底部電極 102、非晶矽［a-Si］切換介質 104，以及作為形成絲狀結構之離子源的銀［Ag］頂部電極 106［亦可為 Au、Ni、Al、Cr、Fe、Mn、W、V、Co 等金屬］）；PDF 第 18 頁第 3–4 欄及 PDF 第 19 頁第 5 欄說明第 2A 圖（雙極性非整流電阻切換特性：於一實施例中，施加 2–5 伏特正向程式化臨界電壓［視所用材料而定］切換至 ON 狀態，於一實施例中施加 -2 至 -5 伏特負向抹除臨界電壓切換至 OFF 狀態；原生文字層略去 V 後下標）與第 2B 圖（具類二極體行為之整流切換特性，負偏壓下不產生反向電流；PDF 第 19 頁第 5 欄記載 10 微安培電流臨界值［文字層擷取為「10 LA」］區分第 2A 圖之非整流與第 2B 圖之整流特性）；PDF 第 18 頁第 4 欄至 PDF 第 19 頁第 5 欄說明第 3A–3B 圖（記憶胞 100 之絲狀結構切換機制：第 3A 圖為 ON 狀態，切換介質 104 上部具延伸至距底部電極 102 約 10 奈米之金屬區／導電路徑 302［連續導電路徑 303］，下部絲狀區 304 具由受限於缺陷位置之金屬粒子組成之絲狀結構 305，其中最接近底部電極 102 之金屬粒子 306 主導穿隧電阻；第 3B 圖為施加抹除電壓後之 OFF 狀態，絲狀粒子縮回使最接近底部電極之金屬粒子 308 距底部電極較遠，ON/OFF 電阻比為 10E3 至 10E7）。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–16 之範圍未在此審查。\n第一階段原頁讀取、先前草稿與本修正版由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（round 4 claim-r4b-c1、round 5 fig-r5 與 round 5 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前版本曾由 Claude API（Anthropic claude-sonnet-5-5）執行文字審查（與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商）；本版為修正後版本，仍指定同一文字審查者，且不宣稱本輪審查結果。\n先前於 Claim47 處理他案（US8184476B2）之簡要說明比對紀錄曾使用同時含有本案簡要說明（brief-r5-us8168506b2-us8184476b2-us8187945b2-us8198144b2）之共用 API 輸出檔，root 當時是否檢視本案條目未有紀錄；本案原頁讀取前沒有既有 AGY 執行，封包頁面未變、隔離檢查通過、未申報曝光；簡要說明第 3A／3B 圖條目另有一筆僅改寫法之更正紀錄（依主控 300 dpi 原頁檢視將 V_pth 改為 Vpth、V_eth 改為 Veth），且主控就附圖分歧與下標寫法所作之原頁檢視不宣稱為未受影響之確認。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8187945B2 claims a method for forming a semiconductor device including a resistive memory cell, comprising: providing a substrate having an upper surface; forming a first conductive layer over the upper surface of the substrate; forming an amorphous silicon layer over the first conductive layer; cleaning a surface of the amorphous silicon layer to remove native oxide formed on the surface of the amorphous silicon layer; depositing a silver layer over the amorphous silicon layer after removing the native oxide by performing the cleaning step; and etching the amorphous silicon layer and the silver layer to form a pillar comprising amorphous silicon and silver above the first conductive layer, wherein the resistive memory cell includes the first conductive layer, the amorphous silicon layer, and the silver layer, and wherein the surface of the amorphous silicon layer is cleaned to prevent silver agglomeration on the native oxide.",
+                    "limitations": [
+                      "Preamble: a method for forming a semiconductor device including a resistive memory cell.",
+                      "Providing a substrate having an upper surface.",
+                      "Forming a first conductive layer over the upper surface of the substrate.",
+                      "Forming an amorphous silicon layer over the first conductive layer.",
+                      "Cleaning a surface of the amorphous silicon layer to remove native oxide formed on the surface of the amorphous silicon layer.",
+                      "Depositing a silver layer over the amorphous silicon layer after removing the native oxide by performing the cleaning step.",
+                      "Etching the amorphous silicon layer and the silver layer to form a pillar comprising amorphous silicon and silver above the first conductive layer.",
+                      "Wherein the resistive memory cell includes the first conductive layer, the amorphous silicon layer, and the silver layer.",
+                      "And wherein the surface of the amorphous silicon layer is cleaned to prevent silver agglomeration on the native oxide."
+                    ],
+                    "dependentClaimBoundary": "All 16 claims are printed on PDF page 22 (printed columns 11-12). The verbatim text of Claim 1 and the start of Claim 2 is governed by the Stage 1 primary reading of the original 150 dpi page image (PDF page 22); the numbering and dependencies of Claims 2-16 were taken from the native PDF text layer of PDF page 22 (the summary of independent Claim 10 is likewise taken from the native PDF text layer of PDF page 22, compiled in Stage 2 after the primary-reading receipt was recorded). Claims 1-5 appear on PDF page 22, column 11, and Claims 6-16 appear on PDF page 22, column 12. There are 2 independent claims (Claims 1 and 10): Claims 2, 3, 4, 6, and 9 depend directly on Claim 1, Claim 5 depends on Claim 4, and Claims 7 and 8 depend on Claim 6; Claim 11 depends directly on Claim 10, Claims 12, 13, and 15 depend on Claim 11, Claim 14 depends on Claim 13, and Claim 16 depends on Claim 15. Claim 10 recites a similar method for forming a semiconductor device having a resistive memory cell by cleaning the amorphous silicon surface to remove oxide formed thereon, depositing a silver layer of no more than 300 angstroms in thickness on the amorphous silicon layer after removing the native oxide by performing the cleaning step, and etching the amorphous silicon and silver layers to form a pillar above the first conductive layer, wherein the surface is cleaned to prevent silver agglomeration on the oxide. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief-description heading (\"BRIEF DESCRIPTION OF THE DRAWINGS\") and the FIGS. 1-3B entries were read from the original 150 dpi page image (PDF page 17, column 2; notation-only subscript erratum applied to FIGS. 3A and 3B), listing FIG. 1 as a non-volatile memory device including a memory cell with a bottom electrode, a switching medium, and a top electrode; FIGS. 2A and 2B as resistance switching characteristics of a resistive memory cell; FIG. 3A as a two-terminal memory cell placed in an ON state by applying a program voltage Vpth (pth printed as lowered small letters) to the top electrode; and FIG. 3B as a two-terminal memory cell placed in an OFF state by applying an erase voltage Veth (eth printed as lowered small letters) to the top electrode; the primary-reading note also records that the section covers FIG. 1 through FIG. 8. The native PDF text layer of PDF page 17, column 2 additionally shows the remaining entries (FIGS. 4-8, including FIGS. 6A-6P, 7A, and 7B). The following specification passages come from the native PDF text layer: PDF page 18, column 3 describes FIG. 1 (a two-terminal amorphous-silicon-based resistive memory cell 100 [RRAM] with a boron-doped or other p-type polysilicon bottom electrode 102, an amorphous silicon [a-Si] switching medium 104, and a silver [Ag] top electrode 106 [or other metals such as Au, Ni, Al, Cr, Fe, Mn, W, V, Co] supplying filament-forming ions); PDF page 18, columns 3-4 and PDF page 19, column 5 describe FIG. 2A (bipolar non-rectifying resistance switching of cell 100: ON state at a positive program threshold voltage [in an embodiment, 2-5 V depending on the materials used], OFF state at a negative erase threshold voltage [in an embodiment, -2 to -5 V]; the native text layer drops the subscripts after V) and FIG. 2B (rectifying diode-like switching preventing reverse current flow; PDF page 19, column 5 notes a 10 uA current threshold, extracted in the text layer as \"10 LA\", separating non-rectifying FIG. 2A and rectifying FIG. 2B behavior); and PDF page 18, column 4 to PDF page 19, column 5 describe FIGS. 3A and 3B (filament switching mechanism of cell 100: FIG. 3A shows the ON state with upper metallic region/conductive path 302 [continuous conductive path 303] extending to about 10 nm above bottom electrode 102 and lower filament region 304 containing filament 305 of metal particles trapped in defect sites, with closest metal particle 306 dominating tunneling resistance; FIG. 3B shows the OFF state after applying erase voltage, retracting filament particles so closest metal particle 308 is farther from bottom electrode 102, with an ON/OFF resistance ratio of 10E3 to 10E7). This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-16, are not reviewed here.\nStage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.\nA prior Claim47 brief-description comparison record for another patent (US8184476B2) used a shared API output file that also held this patent's brief-description reading (brief-r5-us8168506b2-us8184476b2-us8187945b2-us8198144b2), and whether root then saw this case's entries is not recorded; zero pre-existing AGY runs existed before primary reading, packet pages were unchanged, isolation was verified, and no exposure was declared; a separate notation-only erratum record was applied to the brief-description FIG. 3A/3B entries (changing V_pth to Vpth and V_eth to Veth based on the controller's 300 dpi original-page check), and controller original-page checks for figure differences and subscript notation are not claimed to be unaffected confirmations."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 18,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/15 張，與第 2A 圖同頁；圖說印「FIG. 1」）於圖式簡要說明（PDF 第 17 頁第 2 欄）列為包含底部電極、切換介質與頂部電極之記憶胞的非揮發性記憶體裝置。PDF 第 18 頁第 3 欄（原生 PDF 文字層）說明之。圖中可見雙端點記憶胞（100）之透視圖，顯示相互垂直交叉之長條狀底部長條（102）與長條狀頂部長條（106），其交會處夾有圓柱狀柱體（104）。與所引段落之 100、102、104、106 一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 15, sharing the sheet with FIG. 2A; caption printed \"FIG. 1\") is listed in the brief description (PDF page 17, column 2) as a non-volatile memory device including a memory cell with a bottom electrode, a switching medium, and a top electrode. PDF page 18, column 3 (native PDF text layer) describes it. The drawing shows a perspective view of a two-terminal memory cell (100) with an elongated bottom bar (102) and an elongated top bar (106) crossing perpendicularly and a cylindrical pillar (104) sandwiched between them at their intersection. Consistent with elements 100, 102, 104, and 106 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 18,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2A–2B 圖（PDF 第 2–3 頁，第 1–2/15 張；圖說分別印「FIG. 2A」、「FIG. 2B」）於圖式簡要說明（PDF 第 17 頁第 2 欄）列為電阻式記憶胞之電阻切換特性。PDF 第 18 頁第 3–4 欄與 PDF 第 19 頁第 5 欄（原生 PDF 文字層）說明之。圖中可見第 2A 圖為縱軸標示 I、橫軸標示 V 之電流-電壓遲滯曲線圖，標示「on」、「off」、「off → on」、「on → off」，正 V 軸標示 Vpth、負 V 軸標示 Veth（原頁讀取記為下標；主控檢視 PDF 第 2 頁確認為 V 後接下移之 pth 與 eth），由原點沿正 V 軸粗水平「off」線段至 Vpth 向上跳升至通過原點延伸入第三象限之斜向線性「on」曲線，並於 Veth 向上跳回負 V 軸「off」線段；第 2B 圖為縱軸 I、橫軸 V 之電流-電壓曲線圖，標示 Vpth 與 Veth（原頁讀取記為下標；主控檢視 PDF 第 3 頁確認為 V 後接下移之 pth 與 eth），於第一象限在 Vpth 向上跳升並斜向返回原點，負 V 軸延伸越過 Veth 且第三象限無電流迴路。圖面無數字標號，與所引段落之非整流／整流電流-電壓切換特性及臨界電壓說明一致（原生文字層略去 V 後下標）。",
+                      "en": "FIGS. 2A-2B (PDF pages 2-3, sheets 1-2 of 15; captions printed \"FIG. 2A\" and \"FIG. 2B\") are listed in the brief description (PDF page 17, column 2) as resistance switching characteristics of a resistive memory cell. PDF page 18, columns 3-4 and PDF page 19, column 5 (native PDF text layer) describe them. The drawing shows in FIG. 2A a current-voltage (I-V) hysteresis plot with vertical axis I and horizontal axis V, labels \"on\", \"off\", \"off → on\", \"on → off\", Vpth on the positive V axis, and Veth on the negative V axis (recorded as subscripts in the primary reading; controller original-page view of PDF page 2 confirmed V with lowered pth and eth), stepping upward at Vpth onto an inclined linear \"on\" curve through the origin into the third quadrant and stepping back to the negative V axis at Veth; and in FIG. 2B an I-V plot with axes I and V and labels Vpth and Veth (recorded as subscripts in the primary reading; controller original-page view of PDF page 3 confirmed V with lowered pth and eth), rising at Vpth and returning diagonally to the origin in the first quadrant with a negative V segment extending past Veth and no third-quadrant loop. No numeric reference labels appear; consistent with the non-rectifying/rectifying I-V switching and threshold descriptions of the cited passages (the native text layer drops subscripts after V)."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 18,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 3A–3B 圖（PDF 第 4 頁，第 3/15 張，兩圖同頁；圖說分別印「FIG. 3A」、「FIG. 3B」）於圖式簡要說明（PDF 第 17 頁第 2 欄，套用下標寫法更正）列為於頂部電極施加程式化電壓 Vpth（pth 印為下沉小字）置於 ON 狀態及施加抹除電壓 Veth（eth 印為下沉小字）置於 OFF 狀態之雙端點記憶胞。PDF 第 18 頁第 4 欄至 PDF 第 19 頁第 5 欄（原生 PDF 文字層）說明之。圖中可見第 3A 圖為雙端點記憶胞（100）剖面示意圖，含底層（102）、中間層（104）與頂面上方中央具微凹之頂層（106），中間層（104）內由小圓形粒子構成向下漸縮之絲狀群集自 106 延伸至 102，分為上方較寬段（大括號 303、垂直雙向箭號 302）與下方較窄尖端段（大括號 305、垂直雙向箭號 304），最底端粒子（306）抵接 102；第 3B 圖顯示記憶胞（100）之底層（102）、未標號中間層與頂層（106），向下漸縮之粒子群集自 106 延伸並止於縮回尖端（308），與 102 間留有明顯間隙。標號（100、102、104、106、302–306、308）與整體結構與所引段落一致（不對 306 與 102 是否接觸作說明書層面之斷言）。",
+                      "en": "FIGS. 3A-3B (PDF page 4, sheet 3 of 15, sharing the sheet; captions printed \"FIG. 3A\" and \"FIG. 3B\") are listed in the brief description (PDF page 17, column 2, with subscript notation erratum applied) as a two-terminal memory cell placed in an ON state by applying program voltage Vpth (pth printed as lowered small letters) and in an OFF state by applying erase voltage Veth (eth printed as lowered small letters) to the top electrode. PDF page 18, column 4 to PDF page 19, column 5 (native PDF text layer) describe them. The drawing shows in FIG. 3A a cross-sectional schematic of cell 100 with bottom layer 102, middle layer 104, and top layer 106 having a slight central depression on its upper surface, containing inside 104 a downward-tapering filament of small circular particles from 106 to 102 divided into an upper wider portion (curly brace 303, vertical double-headed arrow 302) and a lower narrower tip portion (curly brace 305, vertical double-headed arrow 304) with lowest tip 306 reaching 102; and in FIG. 3B cell 100 with bottom layer 102, an unlabeled middle layer, and top layer 106, where the tapering particle cluster extends from 106 and ends at retracted tip 308 separated by a visible gap from 102. Consistent with the cited passage in reference numerals (100, 102, 104, 106, 302-306, and 308) and overall structure (making no specification-level assertion as to whether 306 contacts 102)."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8198144B2",
@@ -77901,7 +78095,116 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 1225518
               },
-              "filingDate": "2011-06-10"
+              "filingDate": "2011-06-10",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8198144B2",
+                "reviewer": "Stage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 18,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/76/de/a4/b62eaeaffe39c0/US8198144.pdf",
+                  "pdfSHA256": "9ea5196f146f9093fbe1b6e286d6c74b04fc8d4e282f75bc98ade2a694a8369b",
+                  "date": "2012-06-12",
+                  "dateKind": "published",
+                  "page": 17,
+                  "printedColumn": 8
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch79-audit.json#US8198144B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8198144B2 請求項 1 界定一種形成記憶體裝置柱狀結構之方法，包含：提供具表面區域之半導體基板；於該半導體基板表面區域上方形成第一介電層；於該第一介電層上方形成至少包含第一導體材料之第一配線結構；於該第一配線結構上方形成第二介電材料；形成平坦化之第二介電層表面以暴露第一配線結構表面；於包含該第一配線結構表面之第二介電層表面上方形成底部金屬阻障材料，該底部金屬阻障與第一配線結構形成金屬對金屬接觸；於該底部金屬阻障材料上方依序沉積接觸材料、切換材料、導電材料與頂部阻障材料；執行圖案化與蝕刻製程，由至少該底部金屬阻障材料、接觸材料、切換材料、導電材料與頂部阻障材料形成複數柱狀結構；於至少該複數柱狀結構上方沉積具非平坦（原文印作 non-planer）表面區域之第三介電材料；將該第三介電材料平坦化以暴露包含該頂部阻障材料表面區域之柱狀結構表面區域；以及於至少該暴露之柱狀結構表面區域上方形成至少包含第二導體材料之頂部配線結構。",
+                    "limitations": [
+                      "前言：一種形成記憶體裝置柱狀結構之方法。",
+                      "提供具表面區域之半導體基板。",
+                      "於該半導體基板表面區域上方形成第一介電層。",
+                      "於該第一介電層上方形成第一配線結構，該第一配線結構至少包含第一導體材料。",
+                      "於該第一配線結構上方形成第二介電材料。",
+                      "形成平坦化之第二介電層表面，暴露第一配線結構表面。",
+                      "於包含第一配線結構表面之第二介電層表面上方形成底部金屬阻障材料，該底部金屬阻障與第一配線結構形成金屬對金屬接觸。",
+                      "於該底部金屬阻障材料上方沉積接觸材料。",
+                      "於該接觸材料上方沉積切換材料。",
+                      "於該切換材料上方沉積導電材料。",
+                      "於該導電材料上方沉積頂部阻障材料。",
+                      "執行圖案化與蝕刻製程，由至少該底部金屬阻障材料、接觸材料、切換材料、導電材料與頂部阻障材料形成複數柱狀結構。",
+                      "於至少該複數柱狀結構上方沉積第三介電材料，該第三介電材料具有非平坦（原文印作 non-planer）表面區域。",
+                      "平坦化該第三介電材料，暴露該柱狀結構之表面區域，該柱狀結構表面區域包含該頂部阻障材料之表面區域。",
+                      "於至少該暴露之柱狀結構表面區域上方形成頂部配線結構，該頂部配線結構至少包含第二導體材料。"
+                    ],
+                    "dependentClaimBoundary": "全部 36 項請求項印於 PDF 第 17–18 頁（印刷欄 8–10）。請求項 1 與請求項 2 開頭係由 PDF 第 17–18 頁之原頁影像（150 dpi）讀取；請求項 2–36 之編號與依附關係係取自 PDF 第 18 頁之原生 PDF 文字層。先前頁碼調查曾把請求項 2 的起點頁一併列為請求項 1 頁（PDF 第 17–18 頁），原頁讀取與原生 PDF 文字層均顯示請求項 1 全在 PDF 第 17 頁第 8 欄，請求項 2 自 PDF 第 18 頁第 9 欄開始（PDF 第 18 頁沒有請求項 1 的內容）；請求項 2–19 位於 PDF 第 18 頁第 9 欄，請求項 20–36 位於 PDF 第 18 頁第 10 欄。請求項 1 為唯一獨立請求項，其餘 35 項（請求項 2–36）皆直接或間接依附請求項 1：請求項 2–7、9、15、21–22、26 與 30–34 直接依附請求項 1；請求項 8 依附請求項 7；請求項 10–14 依附請求項 9；請求項 16–20 依附請求項 15；請求項 23–25 依附請求項 22；請求項 27–29 依附請求項 26；請求項 35 依附請求項 34；請求項 36 依附請求項 35。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡要說明之標題（「SUMMARY OF THE DRAWINGS」）與第 1–17 圖範圍條目係由 PDF 第 14 頁第 2 欄之原頁影像（150 dpi）讀取，列示第 1–17 圖為說明依本發明實施例形成記憶體裝置之方法的簡化圖（未逐一以字母列舉第 3A–3D 圖）；原頁讀取備註並記載全節共兩則條目，第二則為第 18 圖。原生 PDF 文字層於 PDF 第 14 頁第 2 欄亦顯示同一標題、第 1–17 圖條目與第 18 圖條目。以下說明書段落取自原生 PDF 文字層：PDF 第 15 頁第 3 欄說明第 1–17 圖為形成切換元件之方法，其中第 1 圖提供具表面區域 104 之基板 102（單晶矽、矽鍺或絕緣層上矽晶圓，可含電晶體元件）；第 2 圖於半導體基板表面區域上方形成第一介電材料 202（氧化矽、氮化矽或其組合）；緊接於第 4 圖之前的一段（文字層未明印「FIG. 3」）於第一介電材料上方形成第一黏著層 302（鈦、氮化鈦、鉭、氮化鉭、氮化鎢或其組合）。PDF 第 17 頁第 7–8 欄說明第 3A、3B、3C、3D 圖為形成第一配線結構之替代第一鑲嵌製程：第 3A 圖於第一介電材料 202 中形成第一溝槽開口 304 並暴露水平表面區域 306；第 3B 圖共形形成覆蓋溝槽開口與水平表面區域 306 之第一黏著材料 308；第 3C 圖於第一黏著材料上方沉積填滿溝槽開口之第一配線材料（銅、鎢或鋁；文字層此處印作「First wiring material 308」，而第 3C 圖圖面依原頁讀取紀錄標示填滿溝槽之層為 310、共形層為 308，兩者並列不取捨）；第 3D 圖（續至第 8 欄）經化學機械研磨（CMP）形成彼此隔離之第一配線結構 312 並暴露第一介電材料之表面區域 314。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖（含第 3A–3D 圖）以外之圖式及其段落，以及請求項 2–36 之範圍未在此審查。\n第一階段原頁讀取、先前草稿與本修正版由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（round 4 claim-r4b-c1、round 5 fig-r5 與 round 5 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前版本曾由 Claude API（Anthropic claude-sonnet-5-5）執行文字審查（與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商）；本版為修正後版本，仍指定同一文字審查者，且不宣稱本輪審查結果。\n先前於 Claim47 處理他案（US8184476B2）之附圖比對紀錄曾使用同時含有本案簡要說明（brief-r5-us8168506b2-us8184476b2-us8187945b2-us8198144b2）之共用 API 輸出檔，root 當時是否檢視本案條目未有紀錄；本案原頁讀取前沒有既有 AGY 執行，原頁讀取者隔離檢查通過、未申報曝光；請求項 1 三方逐字相同，且圖頁與簡要說明之 AGY、API 比對結果均為一致（match），無主控處置。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8198144B2 claims a method of forming a pillar structure for a memory device, comprising: providing a semiconductor substrate having a surface region; forming a first dielectric layer overlying the surface region of the semiconductor substrate; forming a first wiring structure comprising at least a first conductor material overlying the first dielectric layer; forming a second dielectric material overlying the first wiring structure; forming a planarized second dielectric layer surface exposing a first wiring structure surface; forming a bottom metallic barrier material overlying the second dielectric layer surface including the first wiring structure surface and forming a metal-to-metal contact with the first wiring structure; depositing a contact material, a switching material, a conductive material, and a top barrier material in sequence; performing a patterning and etching process to form a plurality of pillar structures from at least those five materials; depositing a third dielectric material having a non-planer (as printed) surface region overlying at least the pillar structures; planarizing the third dielectric material to expose a surface region of the pillar structure including a surface region of the top barrier material; and forming a top wiring structure comprising at least a second conductor material overlying at least the exposed surface region of the pillar structure.",
+                    "limitations": [
+                      "Preamble: a method of forming a pillar structure for a memory device.",
+                      "Providing a semiconductor substrate having a surface region.",
+                      "Forming a first dielectric layer overlying the surface region of the semiconductor substrate.",
+                      "Forming a first wiring structure overlying the first dielectric layer, the first wiring structure comprising at least a first conductor material.",
+                      "Forming a second dielectric material overlying the first wiring structure.",
+                      "Forming a planarized second dielectric layer surface, exposing a first wiring structure surface.",
+                      "Forming a bottom metallic barrier material overlying the second dielectric layer surface including the first wiring structure surface, the bottom metallic barrier forming a metal-to-metal contact with the first wiring structure.",
+                      "Depositing a contact material overlying the bottom metal barrier material.",
+                      "Depositing a switching material overlying the contact material.",
+                      "Depositing a conductive material overlying the switching material.",
+                      "Depositing a top barrier material overlying the conductive material.",
+                      "Performing a patterning and etching process to form a plurality of pillar structures from at least the bottom metallic barrier material, the contact material, the switching material, the conductive material, and the top barrier material.",
+                      "Depositing a third dielectric material overlying at least the plurality of pillar structures, the third dielectric material having a non-planer (as printed) surface region.",
+                      "Planarizing the third dielectric material, exposing a surface region of the pillar structure, the surface region of the pillar structure including a surface region of the top barrier material.",
+                      "Forming a top wiring structure overlying at least the exposed surface region of the pillar structure, the top wiring structure comprising at least a second conductor material."
+                    ],
+                    "dependentClaimBoundary": "All 36 claims are printed on PDF pages 17-18 (printed columns 8-10). Claim 1 and the start of Claim 2 were read from the original 150 dpi page images (PDF pages 17-18); the numbering and dependencies of Claims 2-36 were taken from the native PDF text layer of PDF page 18. An earlier page survey had listed Claim 2's starting page together with Claim 1 (PDF pages 17-18), whereas both the primary reading and the native PDF text layer show that Claim 1 starts and ends entirely on PDF page 17, column 8, and Claim 2 begins on PDF page 18, column 9 (PDF page 18 contains no part of Claim 1); Claims 2-19 appear on PDF page 18, column 9, and Claims 20-36 appear on PDF page 18, column 10. Claim 1 is the only independent claim, and all remaining 35 claims (Claims 2-36) depend directly or indirectly on Claim 1: Claims 2-7, 9, 15, 21-22, 26, and 30-34 depend directly on Claim 1; Claim 8 depends on Claim 7; Claims 10-14 depend on Claim 9; Claims 16-20 depend on Claim 15; Claims 23-25 depend on Claim 22; Claims 27-29 depend on Claim 26; Claim 35 depends on Claim 34; and Claim 36 depends on Claim 35. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief-description heading (\"SUMMARY OF THE DRAWINGS\") and the FIGS. 1-17 range entry were read from the original 150 dpi page image (PDF page 14, column 2), listing FIGS. 1-17 as simplified diagrams illustrating a method of forming a memory device according to an embodiment of the present invention (without individually enumerating FIGS. 3A-3D by letter); the primary-reading note also records that the section contains two entries in total, the second being FIG. 18. The native PDF text layer of PDF page 14, column 2 likewise shows the same heading, the FIGS. 1-17 entry, and the FIG. 18 entry. The following specification passages come from the native PDF text layer: PDF page 15, column 3 states that FIGS. 1-17 illustrate a method of forming a switching device, where FIG. 1 provides a substrate 102 (single crystal silicon, SiGe, or SOI wafer, optionally with transistor devices) having a surface region 104, FIG. 2 forms a first dielectric material 202 (silicon oxide, silicon nitride, or combinations) overlying the surface region, and the next paragraph (immediately before FIG. 4, without explicitly printing \"FIG. 3\" in the text layer) forms a first adhesion layer 302 (Ti, TiN, Ta, TaN, WN, or combinations) overlying the first dielectric material; PDF page 17, columns 7-8 describe FIGS. 3A, 3B, 3C, and 3D as an alternative first damascene process for forming the first wiring structure, where FIG. 3A forms first trench openings 304 in first dielectric material 202 exposing horizontal surface region 306, FIG. 3B conformably forms first adhesion material 308 overlying the trench openings and surface region 306, FIG. 3C forms first wiring material (Cu, W, or Al; the native PDF text layer prints \"First wiring material 308\", whereas the FIG. 3C drawing per the original-page reading record labels the trench-filling layer as 310 and the conformal layer as 308; both are recorded without choosing between them) filling the trench openings, and FIG. 3D (continuing onto column 8) subjects the stack to chemical mechanical polishing (CMP) to form isolated first wiring structures 312 and expose surface region 314 of the first dielectric material. This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 (including FIGS. 3A-3D) and their passages, and the scope of Claims 2-36, are not reviewed here.\nStage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.\nA prior Claim47 figure comparison record for another patent (US8184476B2) used a shared API output file that also held this patent's brief-description reading (brief-r5-us8168506b2-us8184476b2-us8187945b2-us8198144b2), and whether root then saw this case's entries is not recorded; zero pre-existing AGY runs existed before primary reading, the primary reader passed isolation checks with no exposure declared; Claim 1 matched word for word across all three readers, and the AGY and API comparisons for the figures and brief description recorded match with no controller disposition."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 15,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/12 張，直式圖頁，與第 2、3 圖同頁；圖說印「Fig. 1」）於圖式簡要說明（PDF 第 14 頁第 2 欄）列入第 1–17 圖範圍條目，說明依本發明實施例形成記憶體裝置之方法。PDF 第 15 頁第 3 欄（原生 PDF 文字層）說明之。圖中可見剖面圖，顯示單一水平矩形區塊（102），右側具引線、頂面具箭頭引線（104）。與所引段落之 102、104 一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 12, portrait, sharing the sheet with FIGS. 2-3; caption printed \"Fig. 1\") is covered by the FIGS. 1-17 range entry in the brief description (PDF page 14, column 2) as illustrating a method of forming a memory device. PDF page 15, column 3 (native PDF text layer) describes it. The drawing shows a cross-sectional diagram of a single horizontal rectangular block (102) with a lead line at its right edge and an arrowed lead line (104) pointing to its top surface. Consistent with elements 102 and 104 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 15,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 2 頁，第 1/12 張，直式圖頁；圖說印「Fig. 2」）於圖式簡要說明（PDF 第 14 頁第 2 欄）列入第 1–17 圖範圍條目。PDF 第 15 頁第 3 欄（原生 PDF 文字層）說明之。圖中可見剖面圖，顯示等寬之上下兩層堆疊水平矩形層：下層（102）與直接覆蓋其上之上層（202）。與所引段落之 102、202 一致。",
+                      "en": "FIG. 2 (PDF page 2, sheet 1 of 12, portrait; caption printed \"Fig. 2\") is covered by the FIGS. 1-17 range entry in the brief description (PDF page 14, column 2). PDF page 15, column 3 (native PDF text layer) describes it. The drawing shows a cross-sectional diagram of two stacked horizontal rectangular layers of equal width: lower layer 102 and upper layer 202 directly overlying it. Consistent with elements 102 and 202 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 2,
+                    "discussionPage": 15,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 3 圖與第 3A–3D 圖（PDF 第 2–4 頁，第 1–3/12 張，直式圖頁；圖說分別印「Fig. 3」、「Fig. 3A」至「Fig. 3D」，其中第 3 圖在 PDF 第 2 頁，第 3A–3C 圖在 PDF 第 3 頁，第 3D 圖在 PDF 第 4 頁）於圖式簡要說明（PDF 第 14 頁第 2 欄）涵蓋於第 1–17 圖範圍條目內（未逐一以字母列舉 3A–3D）。PDF 第 15 頁第 3 欄說明 302（該段未明印「FIG. 3」），PDF 第 17 頁第 7–8 欄（原生 PDF 文字層）說明第 3A–3D 圖之替代第一鑲嵌製程。圖中可見第 3 圖為三層等寬水平矩形堆疊（下層 102、中層 202 與點狀薄頂層 302）；第 3A 圖為下層 102 上方具兩道凹陷矩形溝槽開口（304）之圖案化層，中央凸起水平頂面具箭頭引線（306）；第 3B 圖於第 3A 圖結構上方覆蓋連續共形點狀層（308），襯於頂面、側壁與溝槽底部；第 3C 圖於 308 上方覆蓋較密點狀層（310）並完全填滿溝槽成平坦上表面；第 3D 圖為平坦化後結構，兩個鑲嵌結構與暴露之周圍水平頂面（314）齊平，引線 312 指向右側鑲嵌結構頂端。與所引段落之 102、202、302、304、306、308、312、314 一致（第 3C 圖圖面標號 310 於原生文字層印作 308，不計入一致之內）。",
+                      "en": "FIG. 3 and FIGS. 3A-3D (PDF pages 2-4, sheets 1-3 of 12, portrait; captions printed \"Fig. 3\" and \"Fig. 3A\" through \"Fig. 3D\", with FIG. 3 on PDF page 2, FIGS. 3A-3C on PDF page 3, and FIG. 3D on PDF page 4) fall within the FIGS. 1-17 range entry in the brief description (PDF page 14, column 2; 3A-3D are not individually enumerated by letter). PDF page 15, column 3 discusses element 302 (without explicitly printing \"FIG. 3\"), and PDF page 17, columns 7-8 (native PDF text layer) describe FIGS. 3A-3D as an alternative first damascene process. The drawing shows in FIG. 3 three stacked equal-width horizontal layers (lower 102, middle 202, thin stippled top layer 302); in FIG. 3A lower layer 102 with an overlying patterned layer containing two recessed rectangular trench openings (304) and arrowed lead line 306 pointing to the central raised horizontal surface; in FIG. 3B a continuous conformal stippled layer (308) lining top surfaces, sidewalls, and trench bottoms; in FIG. 3C a denser stippled layer (310) overlying 308 and filling both trenches with a flat upper surface; and in FIG. 3D the planarized structure with two recessed inlaid structures flush with exposed horizontal surface 314 and lead line 312 pointing to the top of the right inlaid structure. Consistent with elements 102, 202, 302, 304, 306, 308, 312, and 314 of the cited passages (excluding FIG. 3C label 310, which is printed as 308 in the native text layer)."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8258020B2",
@@ -77977,7 +78280,104 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 1584061
               },
-              "filingDate": "2010-11-04"
+              "filingDate": "2010-11-04",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8258020B2",
+                "reviewer": "Stage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 21,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/04/51/24/4c35fa22bb4e44/US8258020.pdf",
+                  "pdfSHA256": "337d42d237ac918443e78caa2dfb35d2e6323be2f95053c4739966e9aeabbf89",
+                  "date": "2012-09-04",
+                  "dateKind": "published",
+                  "page": 20,
+                  "printedColumn": 9
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch79-audit.json#US8258020B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8258020B2 請求項 1 界定一種形成記憶體裝置垂直互連之方法，包含：提供具表面區域之基板；界定胞區、第一周邊區與第二周邊區；於該表面區域上方形成第一厚度之介電材料；為第一元件陣列於該第一介電材料上方形成配置成沿第一方向延伸之第一底部配線結構；於該第一配線結構上方形成第二厚度之介電材料；於該第一周邊區形成延伸於至少該第一厚度介電材料與第二厚度介電材料之部分區域中的開口區，以暴露部分第一配線結構與部分基板；於該第二厚度介電材料上方沉積第二底部配線材料並填滿該開口區，以於該第一周邊區形成垂直互連結構；以及由該第二配線材料為第二元件陣列形成第二底部配線結構，該第二底部配線結構至少以該第二厚度介電材料與第一底部配線結構分隔並經空間配置成沿第一方向延伸，且該第一配線結構與第二配線結構藉由第一周邊區中之該垂直互連結構電性連接至該基板。",
+                    "limitations": [
+                      "前言：一種形成記憶體裝置垂直互連之方法。",
+                      "提供具表面區域之基板。",
+                      "界定胞區、第一周邊區與第二周邊區。",
+                      "於該表面區域上方形成第一厚度之介電材料。",
+                      "於該第一介電材料上方為第一元件陣列形成配置成沿第一方向延伸之第一底部配線結構。",
+                      "於該第一配線結構上方形成第二厚度之介電材料。",
+                      "於該第一周邊區形成開口區，延伸於至少該第一厚度介電材料與第二厚度介電材料之部分區域中，以暴露部分第一配線結構與部分基板。",
+                      "於該第二厚度介電材料上方沉積第二底部配線材料並填滿該開口區，以於該第一周邊區形成垂直互連結構。",
+                      "由該第二配線材料為第二元件陣列形成第二底部配線結構，該第二底部配線結構至少以該第二厚度介電材料與第一底部配線結構分隔並配置成沿第一方向延伸，且第一配線結構與第二配線結構藉由第一周邊區中之該垂直互連結構電性連接至該基板。"
+                    ],
+                    "dependentClaimBoundary": "全部 22 項請求項印於 PDF 第 20–21 頁（印刷欄 9–12）。請求項 1 與請求項 2 開頭係由 PDF 第 20 頁之原頁影像（150 dpi）讀取；請求項 2–22 之編號與依附關係係取自 PDF 第 20–21 頁之原生 PDF 文字層（PDF 第 21 頁文字層擷取時第 11 與第 12 欄文字交錯，各項皆可判讀）。請求項 1 位於 PDF 第 20 頁第 9 欄，請求項 2–18 與請求項 19 開頭位於 PDF 第 20 頁第 10 欄，請求項 19 其餘部分與請求項 20 位於 PDF 第 21 頁第 11 欄，請求項 21–22 位於 PDF 第 21 頁第 12 欄。請求項 1 為唯一獨立請求項，其餘 21 項（請求項 2–22）皆直接或間接依附請求項 1：請求項 2–10 直接依附請求項 1；請求項 11–14 依附請求項 6（請求項 21 依附請求項 13）；請求項 15–18 依附請求項 7（請求項 22 依附請求項 17）；請求項 19 依附請求項 9；請求項 20 依附請求項 10。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡要說明之標題（「SUMMARY OF THE DRAWINGS」）與全節兩則群組／範圍條目均由 PDF 第 17 頁第 3 欄之原頁影像（150 dpi）讀取：第 1、2 與 2(a) 圖（原頁讀取備註記載「2(a)」之小寫 a 印為斜體）為說明形成堆疊記憶體裝置之習知方法的簡化圖；第 3–14 圖（印作「FIG. 3-14」）為說明依本發明實施例形成記憶體裝置之方法的簡化圖。原生 PDF 文字層於 PDF 第 17 頁第 3 欄亦顯示同一標題與該兩則條目（其中「2(a)」於文字層擷取為「20a)」）。以下說明書段落取自原生 PDF 文字層：PDF 第 17 頁第 4 欄說明第 1 圖（形成記憶體裝置互連之習知方法，含剖面圖與周邊區上視圖：具 CMOS 互連結構 104 之半導體基板 102、第一介電材料 108、以導體材料 112 填滿並平坦化之介層開口 110，以及圖案化形成之底部配線結構 114）與第 2 圖（依習知方法形成頂部配線結構之步驟，含剖面圖與周邊區上視圖：於第二與第一介電材料堆疊 204 中形成第二介層開口 202、以導體材料 206 填滿並平坦化，再圖案化形成頂部配線結構 208，形成第一與第二配線結構及各自介層互連至少需三道光罩）；PDF 第 17 頁第 4 欄至 PDF 第 18 頁第 5 欄說明第 2(a) 圖（圖面圖說印作「Figure 2(a) (Prior Art)」：四層記憶體堆疊之習知介層製程，於第一周邊區 234 形成底部配線 226 之第一介層連接 220，於第二周邊區 232 形成頂部配線結構 228 之第二介層連接 222，交會處設切換元件 230，並連接至基板 224 上之 CMOS 互連，共需八組介層模組）；PDF 第 18 頁第 5 欄說明第 3 圖（提供半導體基板 302，可為單晶矽、矽鍺或 SOI，可含構成控制電路之電晶體元件）。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖（含 Figure 2(a)）以外之圖式及其段落，以及請求項 2–22 之範圍未在此審查。\n第一階段原頁讀取、先前草稿與本修正版由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（round 4 claim-r4b-c1、round 5 fig-r5 與 round 5 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前版本曾由 Claude API（Anthropic claude-sonnet-5-5）執行文字審查（與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商）；本版為修正後版本，仍指定同一文字審查者，且不宣稱本輪審查結果。\n先前於 Claim67 處理他案（US8266483B2）之附圖比對紀錄曾使用同時含有本案簡要說明（brief-r5-us8203187b2-us8258020b2-us8266483b2-us8315079b2）之共用 API 輸出檔，root 當時是否檢視本案條目未有紀錄；本案原頁讀取前沒有既有 AGY 執行，原頁讀取者隔離檢查通過、未申報曝光，且本案未涉及主控原頁分歧確認。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8258020B2 claims a method of forming a vertical interconnect for a memory device, comprising: providing a substrate having a surface region; defining a cell region, a first peripheral region, and a second peripheral region; forming a first thickness of dielectric material overlying the surface region; forming a first bottom wiring structure spatially configured to extend in a first direction overlying the first dielectric material for a first array of devices; forming a second thickness of a dielectric material overlying the first wiring structure; forming an opening region in the first peripheral region extending in a portion of at least the first and second thicknesses of dielectric material to expose a portion of the first wiring structure and a portion of the substrate; depositing a second bottom wiring material overlying the second thickness of dielectric material and filling the opening region to form a vertical interconnect structure in the first peripheral region; and forming a second bottom wiring structure from the second wiring material for a second array of devices, separated from the first bottom wiring structure by at least the second thickness of dielectric material and spatially configured to extend in the first direction, with the first and second wiring structures electrically connected by the vertical interconnect structure in the first peripheral region to the substrate.",
+                    "limitations": [
+                      "Preamble: a method of forming a vertical interconnect for a memory device.",
+                      "Providing a substrate having a surface region.",
+                      "Defining a cell region, a first peripheral region, and a second peripheral region.",
+                      "Forming a first thickness of dielectric material overlying the surface region.",
+                      "Forming a first bottom wiring structure spatially configured to extend in a first direction overlying the first dielectric material for a first array of devices.",
+                      "Forming a second thickness of a dielectric material overlying the first wiring structure.",
+                      "Forming an opening region in the first peripheral region extending in a portion of at least the first thickness of dielectric material and the second thickness of dielectric material to expose a portion of the first wiring structure and to expose a portion of the substrate.",
+                      "Depositing a second bottom wiring material overlying the second thickness of dielectric material and filling the opening region to form a vertical interconnect structure in the first peripheral region.",
+                      "Forming a second bottom wiring structure from the second wiring material for a second array of devices, the second bottom wiring structure being separated from the first bottom wiring structure by at least the second thickness of dielectric material, the second bottom wiring structure being spatially configured to extend in the first direction, the first wiring structure and the second wiring structure being electrically connected by the vertical interconnect structure in the first peripheral region to the substrate."
+                    ],
+                    "dependentClaimBoundary": "All 22 claims are printed on PDF pages 20-21 (printed columns 9-12). Claim 1 and the start of Claim 2 were read from the original 150 dpi page image (PDF page 20); the numbering and dependencies of Claims 2-22 were taken from the native PDF text layer of PDF pages 20-21 (on PDF page 21, columns 11 and 12 are interleaved in text-layer extraction order, with every claim readable). Claim 1 appears on PDF page 20, column 9; Claims 2-18 and the start of Claim 19 appear on PDF page 20, column 10; the remainder of Claim 19 and Claim 20 appear on PDF page 21, column 11; and Claims 21-22 appear on PDF page 21, column 12. Claim 1 is the only independent claim, and all remaining 21 claims (Claims 2-22) depend directly or indirectly on Claim 1: Claims 2-10 depend directly on Claim 1; Claims 11-14 depend on Claim 6 (with Claim 21 on Claim 13); Claims 15-18 depend on Claim 7 (with Claim 22 on Claim 17); Claim 19 depends on Claim 9; and Claim 20 depends on Claim 10. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief-description heading (\"SUMMARY OF THE DRAWINGS\") and both grouped/range entries of the section were read from the original 150 dpi page image (PDF page 17, column 3): FIGS. 1, 2, and 2(a) (the primary-reading note records italic lowercase \"a\" in \"2(a)\") as simplified diagrams illustrating a conventional method of forming a stacked memory device, and FIG. 3-14 as simplified diagrams illustrating a method of forming a memory device according to embodiments of the present invention. The native PDF text layer of PDF page 17, column 3 likewise shows the same heading and the two entries (extracting \"2(a)\" as \"20a)\"). The following specification passages come from the native PDF text layer: PDF page 17, column 4 describes FIG. 1 (conventional interconnect formation, cross-section and top view in the periphery: semiconductor substrate 102 with CMOS interconnect structure 104, first dielectric material 108, via openings 110 filled with conductor material 112 and planarized, and patterned bottom wiring structure 114) and FIG. 2 (conventional top wiring structure formation, cross-section and top view of a peripheral region: second via opening 202 in second/first dielectric stack 204 filled with conductor material 206, planarized, and patterned to form top wiring structure 208, requiring at least three masks for the first/second wiring structures and via interconnects); PDF page 17, column 4 to PDF page 18, column 5 describe FIG. 2(a) (caption printed \"Figure 2(a) (Prior Art)\": a conventional four-layer memory stack with first via connect 220 for bottom wiring 226 in first periphery region 234, second via connect 222 for top wiring structure 228 in second periphery region 232, switching device 230 at intersections in each device layer, connected to CMOS interconnects on substrate 224, requiring a total of eight via modules); and PDF page 18, column 5 describes FIG. 3 (providing a semiconductor substrate 302 of single crystal silicon, silicon germanium, or SOI, optionally including transistor devices for controlling circuitry). This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 (including Figure 2(a)) and their passages, and the scope of Claims 2-22, are not reviewed here.\nStage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.\nA prior Claim67 figure comparison record for another patent (US8266483B2) used a shared API output file that also held this patent's brief-description reading (brief-r5-us8203187b2-us8258020b2-us8266483b2-us8315079b2), and whether root then saw this case's entries is not recorded; zero pre-existing AGY runs existed before primary reading, the primary reader passed isolation checks with no exposure declared, and no controller original-page dispute confirmation was required for this patent."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 3,
+                    "discussionPage": 17,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 3 頁，第 1/13 張，直式圖頁；圖說印「Figure 1 (Prior Art)」）於圖式簡要說明（PDF 第 17 頁第 3 欄）列入第 1、2 與 2(a) 圖條目，說明形成堆疊記憶體裝置之習知方法。PDF 第 17 頁第 4 欄（原生 PDF 文字層）說明之。圖中可見雙欄多步驟圖，左欄標示「Cross Section View」（6 個垂直堆疊步驟：空白底層 102、斜線剖面層 104、空白層 108、兩道矩形開口 110、點狀塞柱 112，以及頂面五個窄-寬-窄-寬-窄交替排列之點狀區塊 114），右欄標示「Top View」（對應下方三步驟之三個上視平面圖，顯示具加寬墊區之斜線條、圓形點狀塞柱及點狀墊塊與方塊）。與所引段落之 102、104、108、110、112、114 一致。",
+                      "en": "FIG. 1 (PDF page 3, sheet 1 of 13, portrait; caption printed \"Figure 1 (Prior Art)\") is covered by the FIGS. 1, 2, and 2(a) entry in the brief description (PDF page 17, column 3) as a conventional method of forming a stacked memory device. PDF page 17, column 4 (native PDF text layer) describes it. The drawing shows a two-column multi-step diagram with a left \"Cross Section View\" column (6 stacked stages: blank base layer 102, diagonal-hatched layer 104, blank layer 108, two rectangular openings 110, stippled plugs 112, and five alternating narrow-wide-narrow-wide-narrow stippled blocks 114) and a right \"Top View\" column (3 plan views corresponding to the bottom three stages, showing a diagonal-hatched strip with widened pads, circular stippled plugs, and stippled pads and squares). Consistent with elements 102, 104, 108, 110, 112, and 114 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 4,
+                    "discussionPage": 17,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2 圖（PDF 第 4 頁，第 2/13 張，橫式圖頁逆時針旋轉 90 度；圖說印「Figure 2 (Prior Art)」，說明書討論位於 PDF 第 17 頁第 4 欄）與第 2(a) 圖（PDF 第 5 頁，第 3/13 張，橫式圖頁逆時針旋轉 90 度；圖說印「Figure 2(a) (Prior Art)」，說明書討論位於 PDF 第 17 頁第 4 欄至 PDF 第 18 頁第 5 欄，均為原生 PDF 文字層）於圖式簡要說明（PDF 第 17 頁第 3 欄）列入第 1、2 與 2(a) 圖條目。圖中可見Figure 2 (Prior Art) 分列「Cross Section View」（三步驟：斜線層與空白底層上方之較厚空白堆疊 204 蝕刻兩道開口 202、以點狀塞柱 206 填充，並於頂面形成五個點狀區塊 208）與「Top View」（三幅對應平面圖）；Figure 2(a) (Prior Art) 含「Top View」（中央 4×4 交叉斜線條陣列，兩側為虛線框周邊區 234 與 232，內含圓形點狀墊）與「Cross sectional view」（左側四層堆疊由斜線底部條 226、深斜線元件 230 與點狀頂部條 228 交替堆疊於底部斜線層 224 上，並以垂直點狀連接 220 連接下層條至底層；右側區域 232 具四根高度遞增之階梯狀垂直點狀連接 222）。與所引段落之 202、204、206、208、220、222、224、226、228、230、232、234 一致。",
+                      "en": "FIG. 2 (PDF page 4, sheet 2 of 13, landscape rotated 90 degrees counterclockwise; caption printed \"Figure 2 (Prior Art)\"; discussed on PDF page 17, column 4) and FIG. 2(a) (PDF page 5, sheet 3 of 13, landscape rotated 90 degrees counterclockwise; caption printed \"Figure 2(a) (Prior Art)\"; discussed on PDF page 17, column 4 to PDF page 18, column 5; both passages in the native PDF text layer) are covered by the FIGS. 1, 2, and 2(a) entry in the brief description (PDF page 17, column 3). The drawing shows in Figure 2 (Prior Art) 3 stages in \"Cross Section View\" (thick blank stack 204 over hatched and base layers with two openings 202, filled by stippled plugs 206, and five stippled top blocks 208) alongside 3 plan views in \"Top View\"; and in Figure 2(a) (Prior Art) a \"Top View\" (central 4x4 crossbar array of intersecting diagonal-hatched strips bordered by dashed peripheral regions 234 and 232 with circular stippled pads) and a \"Cross sectional view\" (left 4-layer stack of alternating hatched bottom strips 226, small dark-hatched elements 230, and stippled top strips 228 over hatched base layer 224 with vertical stippled connects 220, alongside four stepped vertical stippled connects 222 in region 232). Consistent with elements 202, 204, 206, 208, 220, 222, 224, 226, 228, 230, 232, and 234 of the cited passages."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 6,
+                    "discussionPage": 18,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3 圖（PDF 第 6 頁，位於第 4/13 張上方，直式圖頁；圖說印「Figure 3」）於圖式簡要說明（PDF 第 17 頁第 3 欄）列入第 3–14 圖範圍條目，說明依本發明實施例形成記憶體裝置之方法。PDF 第 18 頁第 5 欄（原生 PDF 文字層）說明之。圖中可見剖面圖，顯示單一空白矩形層（302）。與所引段落之 302 一致。",
+                      "en": "FIG. 3 (PDF page 6, at the top of sheet 4 of 13, portrait; caption printed \"Figure 3\") is covered by the FIG. 3-14 range entry in the brief description (PDF page 17, column 3) as illustrating a method of forming a memory device. PDF page 18, column 5 (native PDF text layer) describes it. The drawing shows a cross-sectional diagram showing a single blank rectangular layer labeled 302. Consistent with element 302 of the cited passage."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8274812B2",
@@ -78216,7 +78616,98 @@
                 "reviewTimeZone": "Asia/Taipei",
                 "pdfByteLength": 1347868
               },
-              "filingDate": "2010-10-07"
+              "filingDate": "2010-10-07",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US8315079B2",
+                "reviewer": "Stage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-26",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/45/8a/19/41547d890ca6b7/US8315079.pdf",
+                  "pdfSHA256": "dcd1ca32d951bd1a87fa93e17a519bcc3fa7cdf6d73c87d1aaae16adec2fe908",
+                  "date": "2012-11-20",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 11
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch79-audit.json#US8315079B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "US8315079B2 請求項 1 界定一種非揮發性記憶體裝置，包含：配置於陣列中之複數記憶單元，每一記憶單元具有複數電阻式記憶胞與區域字線，各電阻式記憶單元（原文印作「each resistive memory units」）具有第一端與第二端，各記憶單元中電阻式記憶胞之第二端耦接至對應記憶單元之區域字線；複數條位元線，每一位元線耦接至其中一電阻式記憶胞之第一端；複數個選擇電晶體，每一選擇電晶體指派予其中一記憶單元，且其汲極端耦接至所指派記憶單元之區域字線；第一與第二全域字線，每一全域字線耦接至至少一選擇電晶體之控制端；以及第一與第二源極線，每一源極線耦接至至少一選擇電晶體之源極端；其中該記憶體裝置經組態以同步讀出受選進行讀取操作之其中一記憶單元內的全部電阻式記憶胞。",
+                    "limitations": [
+                      "前言：一種非揮發性記憶體裝置。",
+                      "配置於陣列中之複數記憶單元，每一記憶單元具有複數電阻式記憶胞與區域字線，各電阻式記憶單元（原文印作「each resistive memory units」）具有第一端與第二端，各記憶單元中電阻式記憶胞之第二端耦接至對應記憶單元之區域字線。",
+                      "複數條位元線，每一位元線耦接至其中一電阻式記憶胞之第一端。",
+                      "複數個選擇電晶體，每一選擇電晶體指派予其中一記憶單元，且其汲極端耦接至所指派記憶單元之區域字線。",
+                      "第一與第二全域字線，每一全域字線耦接至至少一選擇電晶體之控制端。",
+                      "第一與第二源極線，每一源極線耦接至至少一選擇電晶體之源極端；其中該記憶體裝置經組態以同步讀出受選進行讀取操作之其中一記憶單元內的全部電阻式記憶胞。"
+                    ],
+                    "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 13–14 頁（印刷欄 11–14）。請求項 1 與請求項 2 開頭係由 PDF 第 13 頁之原頁影像（150 dpi）讀取；請求項 2–20 之編號與依附關係係取自 PDF 第 13–14 頁之原生 PDF 文字層（獨立項請求項 8、17、20 之摘要亦取自 PDF 第 13–14 頁原生文字層，於第二階段、原頁讀取收據記錄之後整理）。請求項 1–7 位於 PDF 第 13 頁第 11 欄，請求項 8–16 與請求項 17 開頭位於 PDF 第 13 頁第 12 欄，請求項 17 其餘部分、請求項 18–19 與請求項 20 開頭位於 PDF 第 14 頁第 13 欄，請求項 20 其餘部分位於 PDF 第 14 頁第 14 欄。本案共有 4 項獨立請求項（請求項 1、8、17 與 20）：請求項 2、3、5 與 7 直接依附請求項 1，請求項 4 依附請求項 3，請求項 6 依附請求項 5；請求項 9、10、11、12、14 與 16 直接依附請求項 8，請求項 13 依附請求項 12，請求項 15 依附請求項 14；請求項 18 與 19 直接依附請求項 17；請求項 20 無依附請求項。請求項 8 界定一種讀取非揮發性記憶體裝置之方法，選擇一記憶單元、對所選記憶單元中各記憶胞施加讀取電壓、感測各記憶胞輸出以判斷程式化或抹除狀態並對耦接至所指派選擇電晶體控制端之全域字線施加電壓，在不預充電至少一個與被選記憶單元相鄰且未被選取的記憶單元位元線之情形下同步讀取所選記憶單元之電阻式記憶胞；請求項 17 界定類似讀取方法，將所指派選擇電晶體之源極端接地以提供導電路徑並同步讀取所選記憶單元之記憶胞；請求項 20 界定類似讀取方法，使用電流感測放大器感測各記憶胞輸出，其耦接至一電阻式記憶胞之輸入端於該記憶胞自第一電阻狀態轉變至第二電阻狀態時壓降不超過 100 毫伏，並同步讀取所選記憶單元之記憶胞。本審查不評估依附請求項之範圍。",
+                    "specificationBoundary": "圖式簡要說明之標題（「BRIEF DESCRIPTION OF THE DRAWINGS」）與第 1–3B 圖條目係由 PDF 第 9 頁第 3 欄之原頁影像（150 dpi）讀取（第 3A、3B 圖條目套用僅改寫法之下標更正）：第 1 圖說明包含底部電極、切換介質與頂部電極之記憶胞的非揮發性記憶體裝置；第 2A 圖與第 2B 圖說明電阻式記憶胞之電阻切換特性；第 3A 圖說明於頂部電極施加程式化電壓 Vpth（pth 印為下沉小字）而置於導通（ON）狀態之雙端點記憶胞；第 3B 圖說明於頂部電極施加抹除電壓 Veth（eth 印為下沉小字）而置於關閉（OFF）狀態之雙端點記憶胞；原頁讀取備註並記載該節其後另列第 5、6、7A、7B 圖。原生 PDF 文字層於 PDF 第 9 頁第 3 欄另顯示第 4–7B 圖條目。以下說明書段落取自原生 PDF 文字層：PDF 第 9 頁第 3–4 欄說明第 1 圖（非晶矽基雙端點電阻式記憶胞 100［RRAM］，含硼摻雜或其他 p 型多晶矽底部電極 102、非晶矽［a-Si］切換介質 104，以及作為形成絲狀結構之離子源的銀［Ag］頂部電極 106［亦可為 Au、Ni、Al、Cr、Fe、Mn、W、V、Co 等金屬］）；PDF 第 9 頁第 4 欄至PDF 第 10 頁第 5–6 欄說明第 2A 圖（雙極性非整流電阻切換特性：於一實施例中正向程式化臨界電壓為 2–5 伏特［視所用材料而定］、於一實施例中負向抹除臨界電壓為 -2 至 -5 伏特；原生文字層略去 V 後下標）與第 2B 圖（具類二極體行為之整流切換特性，防止反向電流流動；PDF 第 10 頁第 6 欄記載 10 微安培電流臨界值［文字層擷取為「10 LA」］區分第 2A 圖之非整流與第 2B 圖之整流特性）；PDF 第 10 頁第 5–6 欄說明第 3A–3B 圖（記憶胞 100 之絲狀結構切換機制：第 3A 圖為 ON 狀態，上部金屬區／導電路徑 302［連續導電路徑 303］延伸至距底部電極 102 約 10 奈米，下部絲狀區 304 含由金屬粒子組成之絲狀結構 305，最接近底部電極之金屬粒子 306 主導穿隧電阻；第 3B 圖為施加抹除電壓後之 OFF 狀態，絲狀粒子縮回使最接近底部電極之金屬粒子 308 距底部電極較遠，ON/OFF 電阻比為 10E3 至 10E7［文字層擷取為「1OE3 to 1 OE7」］）。本審查僅涵蓋上述說明書段落。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。\n第一階段原頁讀取、先前草稿與本修正版由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（round 4 claim-r4b-c1、round 5 fig-r5 與 round 5 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前版本曾由 Claude API（Anthropic claude-sonnet-5-5）執行文字審查（與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商）；本版為修正後版本，仍指定同一文字審查者，且不宣稱本輪審查結果。\n先前於 Claim67 處理他案（US8266483B2）時，該案之請求項 1 比對紀錄曾使用同時含有本案請求項 1（claim-r4b-c1-us8266483b2-us8315079b2）之共用 API 輸出檔，該案之附圖與簡要說明比對紀錄曾使用同時含有本案附圖（fig-r5-us8266483b2-us8315079b2）與簡要說明（brief-r5-us8203187b2-us8258020b2-us8266483b2-us8315079b2）之共用 API 輸出檔，root 當時是否檢視本案條目未有紀錄；本案原頁讀取前沒有既有 AGY 執行，封包頁面未變、隔離檢查通過、未申報曝光；簡要說明第 3A／3B 圖條目另有一筆僅改寫法之更正紀錄（依主控 300 dpi 原頁檢視將 V_pth 改為 Vpth、V_eth 改為 Veth），且主控就下標寫法所作之原頁檢視不宣稱為未受影響之確認。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 of US8315079B2 claims a non-volatile memory device, comprising: a plurality of memory units provided in an array, each memory unit having a plurality of resistive memory cells and a local word line, \"each resistive memory units\" (as printed) having a first end and a second end, with the second ends of the resistive memory cells of each memory unit coupled to the local word line of the corresponding memory unit; a plurality of bit lines each coupled to the first end of one of the resistive memory cells; a plurality of select transistors each assigned to one of the memory units and having a drain terminal coupled to the local word line of the assigned memory unit; first and second global word lines each coupled to a control terminal of at least one select transistor; and first and second source lines each coupled to a source terminal of at least one select transistor, wherein the memory device is configured to concurrently read out all of the resistive memory cells in one of the memory units selected for a read operation.",
+                    "limitations": [
+                      "Preamble: a non-volatile memory device.",
+                      "A plurality of memory units provided in an array, each memory unit having a plurality of resistive memory cells and a local word line, \"each resistive memory units\" (as printed) having a first end and a second end, the second ends of the resistive memory cells of each memory unit being coupled to the local word line of the corresponding memory unit.",
+                      "A plurality of bit lines, each bit line being coupled to the first end of one of the resistive memory cells.",
+                      "A plurality of select transistors, each select transistor being assigned to one of the memory units and having a drain terminal coupled to the local word line of the assigned memory unit.",
+                      "First and second global word lines, each global word line being coupled to a control terminal of at least one select transistor.",
+                      "First and second source lines, each source line being coupled to a source terminal of at least one select transistor, wherein the memory device is configured to concurrently read out all of the resistive memory cells in one of the memory units selected for a read operation."
+                    ],
+                    "dependentClaimBoundary": "All 20 claims are printed on PDF pages 13-14 (printed columns 11-14). Claim 1 and the start of Claim 2 were read from the original 150 dpi page image (PDF page 13); the numbering and dependencies of Claims 2-20 were taken from the native PDF text layer of PDF pages 13-14 (the summaries of independent Claims 8, 17, and 20 are likewise taken from the native PDF text layer of PDF pages 13-14, compiled in Stage 2 after the primary-reading receipt was recorded). Claims 1-7 appear on PDF page 13, column 11; Claims 8-16 and the start of Claim 17 appear on PDF page 13, column 12; the remainder of Claim 17, Claims 18-19, and the start of Claim 20 appear on PDF page 14, column 13; and the remainder of Claim 20 appears on PDF page 14, column 14. There are 4 independent claims (Claims 1, 8, 17, and 20): Claims 2, 3, 5, and 7 depend directly on Claim 1, Claim 4 depends on Claim 3, and Claim 6 depends on Claim 5; Claims 9, 10, 11, 12, 14, and 16 depend directly on Claim 8, Claim 13 depends on Claim 12, and Claim 15 depends on Claim 14; Claims 18 and 19 depend directly on Claim 17; and Claim 20 has no dependent claims. Claim 8 recites a method for reading a non-volatile memory device by selecting a memory unit, applying a read voltage to each memory cell in the selected memory unit, sensing each output to determine programmed/erased state, and applying a voltage to a global word line coupled to a control terminal of the assigned select transistor, concurrently reading the selected memory unit without pre-charging bit lines of at least one of the memory units that is provided adjacent to the selected memory unit and is not selected; Claim 17 recites a similar reading method grounding a source terminal of the assigned select transistor to provide a conducting path while concurrently reading the selected memory unit; Claim 20 recites a similar reading method sensing each output with a current sensing amplifier having an input terminal coupled to a resistive memory cell configured for a voltage drop of no more than 100 mV when transitioning between resistive states while concurrently reading the selected memory unit. The scope of the dependent claims is not assessed here.",
+                    "specificationBoundary": "The brief-description heading (\"BRIEF DESCRIPTION OF THE DRAWINGS\") and the FIGS. 1-3B entries were read from the original 150 dpi page image (PDF page 9, column 3; notation-only subscript erratum applied to FIGS. 3A and 3B), listing FIG. 1 as a non-volatile memory device including a memory cell with a bottom electrode, a switching medium, and a top electrode; FIGS. 2A and 2B as resistance switching characteristics of a resistive memory cell; FIG. 3A as a two-terminal memory cell placed in an ON state by applying a program voltage Vpth (pth printed as lowered small letters) to the top electrode; and FIG. 3B as a two-terminal memory cell placed in an OFF state by applying an erase voltage Veth (eth printed as lowered small letters) to the top electrode; the primary-reading note also records that the section is followed by entries for FIGS. 5, 6, 7A, and 7B. The native PDF text layer of PDF page 9, column 3 additionally shows the entries for FIGS. 4-7B. The following specification passages come from the native PDF text layer: PDF page 9, columns 3-4 describe FIG. 1 (a two-terminal amorphous-silicon-based resistive memory cell 100 [RRAM] with a boron-doped or other p-type polysilicon bottom electrode 102, an amorphous silicon [a-Si] switching medium 104, and a silver [Ag] top electrode 106 [or Au, Ni, Al, Cr, Fe, Mn, W, V, Co] supplying filament-forming ions); PDF page 9, column 4 to PDF page 10, columns 5-6 describe FIG. 2A (bipolar non-rectifying resistance switching: in an embodiment, program threshold 2-5 V depending on the materials used, and in an embodiment, erase threshold -2 to -5 V; the native text layer drops subscripts after V) and FIG. 2B (rectifying diode-like switching preventing reverse current flow; PDF page 10, column 6 notes a 10 uA current threshold, extracted in the text layer as \"10 LA\", separating non-rectifying FIG. 2A and rectifying FIG. 2B behavior); and PDF page 10, columns 5-6 describe FIGS. 3A and 3B (filament switching mechanism of cell 100: FIG. 3A shows the ON state with upper metallic region/conductive path 302 [continuous conductive path 303] extending to about 10 nm above bottom electrode 102 and lower filament region 304 containing filament 305 of metal particles with closest particle 306 dominating tunneling resistance; FIG. 3B shows the OFF state after applying erase voltage, retracting filament particles so closest particle 308 is farther from bottom electrode 102, with an ON/OFF resistance ratio of 10E3 to 10E7, extracted in the text layer as \"1OE3 to 1 OE7\"). This review covers only the passages of the description cited above.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures other than FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here.\nStage 1 primary reading, prior drafts, and this revised draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (round 4 claim-r4b-c1, round 5 fig-r5, and round 5 brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Prior drafts were subject to text review by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this revision is a revised draft assigned to the same reviewer and makes no claim about its review outcome.\nIn prior Claim67 processing of another patent (US8266483B2), that case's Claim 1 comparison record used a shared API output file that also held this patent's Claim 1 reading (claim-r4b-c1-us8266483b2-us8315079b2), and its figure and brief-description comparison record used shared API output files that also held this patent's figure (fig-r5-us8266483b2-us8315079b2) and brief-description (brief-r5-us8203187b2-us8258020b2-us8266483b2-us8315079b2) readings, and whether root then saw this case's entries is not recorded; zero pre-existing AGY runs existed before primary reading, packet pages were unchanged, isolation was verified, and no exposure was declared; a separate notation-only erratum record was applied to the brief-description FIG. 3A/3B entries (changing V_pth to Vpth and V_eth to Veth based on the controller's 300 dpi original-page check), and controller original-page checks for subscript notation are not claimed to be unaffected confirmations."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 9,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "第 1 圖（PDF 第 2 頁，第 1/6 張，與第 2A 圖同頁；圖說印「FIG. 1」）於圖式簡要說明（PDF 第 9 頁第 3 欄）列為包含底部電極、切換介質與頂部電極之記憶胞的非揮發性記憶體裝置。PDF 第 9 頁第 3–4 欄（原生 PDF 文字層）說明之。圖中可見單一雙端點記憶胞（100）之透視圖，顯示相互正交之底部矩形長條（102）與頂部矩形長條（106），其交會處置有圓柱狀結構（104）。與所引段落之 100、102、104、106 一致。",
+                      "en": "FIG. 1 (PDF page 2, sheet 1 of 6, sharing the sheet with FIG. 2A; caption printed \"FIG. 1\") is listed in the brief description (PDF page 9, column 3) as a non-volatile memory device including a memory cell with a bottom electrode, a switching medium, and a top electrode. PDF page 9, columns 3-4 (native PDF text layer) describe it. The drawing shows a perspective view of a single two-terminal memory cell (100) showing a bottom rectangular bar (102) and an orthogonally crossing top rectangular bar (106) with a cylindrical element (104) disposed between them at their intersection. Consistent with elements 100, 102, 104, and 106 of the cited passage."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 9,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "第 2A–2B 圖（PDF 第 2–3 頁，第 1–2/6 張；圖說分別印「FIG. 2A」、「FIG. 2B」）於圖式簡要說明（PDF 第 9 頁第 3 欄）列為電阻式記憶胞之電阻切換特性。PDF 第 9 頁第 4 欄至 PDF 第 10 頁第 5–6 欄（原生 PDF 文字層）說明之。圖中可見第 2A 圖為縱軸 I、橫軸 V 之電流-電壓曲線圖，標示「on」、「off」、「off → on」、「on → off」、Vpth、Veth（原頁讀取記為下標），第一象限沿水平軸至 Vpth 向上跳升至通過原點延伸入第三象限之斜向線性「on」線，並於 Veth 向上跳回水平軸；第 2B 圖為縱軸 I、橫軸 V 之電流-電壓曲線圖，標示 Vpth、Veth（原頁讀取記為下標），第一象限於 Vpth 向上跳升並沿斜線返回原點，負 V 軸延伸越過刻度 Veth 且第三象限無導通迴路。圖面無數字標號，與所引段落之非整流／整流切換特性及臨界電壓說明一致（原生文字層略去 V 後下標）。",
+                      "en": "FIGS. 2A-2B (PDF pages 2-3, sheets 1-2 of 6; captions printed \"FIG. 2A\" and \"FIG. 2B\") are listed in the brief description (PDF page 9, column 3) as resistance switching characteristics of a resistive memory cell. PDF page 9, column 4 to PDF page 10, columns 5-6 (native PDF text layer) describe them. The drawing shows in FIG. 2A a current-voltage (I-V) plot with vertical axis I and horizontal axis V, labels \"on\", \"off\", \"off → on\", \"on → off\", Vpth, and Veth (recorded as subscripts in the primary reading), stepping up at Vpth onto a sloped linear \"on\" line passing through the origin into the third quadrant and returning to the horizontal axis at Veth; and in FIG. 2B an I-V plot with axes I and V and labels Vpth and Veth (recorded as subscripts in the primary reading), rising at Vpth and returning diagonally to the origin in the first quadrant with current remaining at zero along the negative V axis past tick mark Veth and no third-quadrant conduction. No numeric reference labels appear; consistent with the non-rectifying/rectifying switching and threshold descriptions of the cited passages (the native text layer drops subscripts after V)."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 10,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "第 3A–3B 圖（PDF 第 4 頁，第 3/6 張，兩圖同頁；圖說分別印「FIG. 3A」、「FIG. 3B」）於圖式簡要說明（PDF 第 9 頁第 3 欄，套用下標寫法更正）列為於頂部電極施加程式化電壓 Vpth（pth 印為下沉小字）置於 ON 狀態及施加抹除電壓 Veth（eth 印為下沉小字）置於 OFF 狀態之雙端點記憶胞。PDF 第 10 頁第 5–6 欄（原生 PDF 文字層）說明之。圖中可見第 3A 圖為記憶胞（100）剖面圖，顯示底層（102）、中間層（104）與中央具微凹之頂層（106），中間層（104）內漸縮之小圓形群集自 106 向下延伸至接近 102，由雙向箭號垂直分為上區（302，較寬群集以括號標示 303）與下區（304，較窄鏈狀結構以括號標示 305），尖端最底圓形標示為 306；第 3B 圖顯示記憶胞（100）之底層（102）、未標號中間層與頂層（106），漸縮群集自 106 向下延伸並止於尖端（308），與 102 之間具明顯間隙。標號（100、102、104、106、302–306、308）與整體結構與所引段落一致（不對 306 與 102 是否接觸作說明書層面之斷言）。",
+                      "en": "FIGS. 3A-3B (PDF page 4, sheet 3 of 6, sharing the sheet; captions printed \"FIG. 3A\" and \"FIG. 3B\") are listed in the brief description (PDF page 9, column 3, with subscript notation erratum applied) as a two-terminal memory cell placed in an ON state by applying program voltage Vpth (pth printed as lowered small letters) and in an OFF state by applying erase voltage Veth (eth printed as lowered small letters) to the top electrode. PDF page 10, columns 5-6 (native PDF text layer) describe them. The drawing shows in FIG. 3A a cross-sectional view of cell 100 with bottom layer 102, middle layer 104, and top layer 106 having a slight central depression, with a tapered cluster of small circles inside 104 extending downward from 106 to near 102, divided vertically by double-headed arrows into upper region 302 (wider cluster bracketed as 303) and lower region 304 (narrower chain bracketed as 305) with lowermost tip circle 306; and in FIG. 3B cell 100 with bottom layer 102, an unlabeled middle layer, and top layer 106, where the tapered cluster extends from 106 and terminates at tip 308 with a clear gap separating it from 102. Consistent with the cited passage in reference numerals (100, 102, 104, 106, 302-306, and 308) and overall structure (making no specification-level assertion as to whether 306 contacts 102)."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US8391049B2",
