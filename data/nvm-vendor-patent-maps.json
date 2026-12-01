@@ -7133,7 +7133,96 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 888973
               },
-              "filingDate": "2002-01-03"
+              "filingDate": "2002-01-03",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6418060B1",
+                "reviewer": "Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                "reviewedOn": "2026-12-01",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/74/ba/31/fafa03c36bfd38/US6418060.pdf",
+                  "pdfSHA256": "b52c4c9e1c7676dbf1bd9aa61aedc03e99cc95be382d46e1f4dadccca7e563f7",
+                  "date": "2002-07-09",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US6418060B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種選擇性程式化非揮發性記憶體陣列中單一記憶體單元之方法。各單元包含第一導電型井區、位於井區內並由第二導電型局部井區包覆之第一導電型擴散汲極、於井區內橫向鄰接局部井區之第一導電型擴散源極、位於汲極與源極之間並跨於局部井區與井區上方之隔離電荷捕捉層，以及位於電荷捕捉層上方之閘極。程式化時透過選定位元線同時對選定單元之擴散汲極與局部井區施加第一電壓、將其擴散源極浮接，並對其閘極施加第二電壓，以至少在隔離電荷捕捉層與局部井區之間誘發 Fowler-Nordheim（FN）穿隧。",
+                    "limitations": [
+                      "前言：一種選擇性程式化非揮發性記憶體陣列中單一記憶體單元之方法，包含：",
+                      "陣列結構：提供一記憶體單元陣列，每一單元包括第一導電型井區、於該井區內由第二導電型局部井區包覆之第一導電型擴散汲極、於該井區內橫向形成並鄰接該局部井區之第一導電型擴散源極、位於該擴散汲極與擴散源極之間並覆於該局部井區與該井區上方之隔離電荷捕捉層，以及位於該隔離電荷捕捉層上方之閘極；",
+                      "位元線偏壓：透過選定位元線同時對選定該記憶體單元（原文印作「of a selected said memory cell」）之擴散汲極與局部井區施加第一電壓；",
+                      "源極偏壓：浮接該選定記憶體單元之擴散源極；以及",
+                      "閘極偏壓與穿隧：對該選定記憶體單元之閘極施加第二電壓，藉此至少於該隔離電荷捕捉層與該局部井區之間誘發 Fowler-Nordheim（FN）穿隧。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 13–14 頁（第 7–10 欄）原生文字層共列 20 項請求項，含四項獨立項（請求項 1、7、14、18）。依附請求項 1 之請求項 2–6（2→1、3→2、4–6→1）進一步界定 N 型／P 型導電型與正負電壓極性（請求項 2）、約略電壓值（第一電壓約 3 至 7 Volts、第二電壓約 -7 至 -3 Volts；請求項 3）、擴散源極與局部井區部分重疊或不重疊（請求項 4–5）及氮化矽電荷捕捉層（請求項 6）。獨立項 7（附屬項 8–13）為熱電洞注入程式化方法；獨立項 14（附屬項 15–17）為程式化與抹除合併方法；獨立項 18（附屬項 19–20）為 N 井與局部 P 井區之程式化方法。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1–3 說明書正文（PDF 第 10–11 頁第 1–4 欄原生文字層）：背景技術以圖 1、2、2A 說明習知 ONO 型記憶體單元 10（P 型井區 12、N 型源極 14、N 型汲極 16、控制閘極 18、由氧化矽 22／氮化矽 24／氧化矽 26 構成之 ONO 結構 20）及陣列 30（單元 10a、10b、位元線 32、選定位元線 32a、擴散區 34、選定字元線 36a），指出 FN 穿隧時未選定單元受干擾之問題；第一實施例（圖 3）說明 ONO 型記憶體單元 40（井區 42、由局部井區 46 包覆之擴散汲極 44、擴散源極 48、由 54／56／58 構成之 ONO 結構 50、閘極 52 及可用以短路汲極 44 與局部井區 46 之金屬接觸 60）。（二）圖 1–3 以外之實施例與圖式（僅原生文字層，PDF 第 11–12 頁）：圖 4 說明擴散源極 48 與局部井區 46' 部分重疊之第一實施例記憶體單元 40'；圖 5 與圖 5A 說明第一實施例陣列 70 與等效電路及 FN 程式化／抹除電壓表（表 1 與表 2）；圖 6–7 說明採能帶對能帶穿隧熱電洞注入程式化之第二實施例（單元 80／80'，表 3）；圖 8–9 說明採通道熱電子程式化與熱電洞抹除之第三實施例（單元 110／110'，表 4）。（三）未判讀與未核實範圍：由原頁影像讀取的只有 PDF 第 2、3、4、5、10、13 頁；其餘各頁沒有由影像判讀，引用的說明書段落只憑原生 PDF 文字層（依原頁讀取備註，圖 4 與圖 3 同在 Sheet 4 of 8，即 PDF 第 5 頁）。PDF 第 4 頁（圖 2A）於字元線左端多處印有 0V（除 V_WL 與 V_BL 外）；三方讀取均記有 0V（原頁讀取記於圖上其他印刷文字，第二次影像讀取與既有 OpenAI API 讀值記為標號，僅欄位歸類不同，差異已如實記錄）。（四）請求項 1 與說明書邊界：請求項 1 未指定 N 型／P 型導電型的分配、具體電壓值、源極與局部井區重疊關係或氮化矽材料（該等細節載於說明書與附屬項 2–6）。先前批次接觸紀錄：本案第一階段原頁讀取前，與本案共用封包之歷史 OpenAI API 簡要說明輸出曾由先前批次（Claim56）的 root 讀取者（Claude）於 US6441443B1 之簡要說明比對紀錄（API 圖頁紀錄中的簡要說明部分）使用，該先前批次讀取者當時是否檢視本案條目未有紀錄（本案請求項 1 與附圖欄無他案共用紀錄，原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過）。第一階段原頁讀取與先前各版候選草稿由 Gemini 4 Neon Medium 完成；最終修訂（更正特定片語及本撰寫與審查說明）由擔任整合主控的 Grok Bot 撰寫；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4b-c1、fig-r4 與 brief-r6b，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前的文字審查由 Claude API（Anthropic claude-sonnet-5-5）執行，與 Gemini 原頁讀取者及草稿作者不同供應商，與先前的 Claude 整合主控同供應商；最終修訂的文字審查與同位元組結案審查由 Grok Bot 執行，與其撰寫者為同一方（不是另一位審查者），另由撰寫者以外的審查者所做的一次確認審查記於稽核檔；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a method of selectively programming an individual memory cell of a non-volatile memory array. Each cell has a well of a first conductivity type, a diffusion drain of the first conductivity type encompassed by a localized well region of a second conductivity type in the well, a diffusion source of the first conductivity type laterally adjacent to the localized well region in the well, an isolated charge trapping layer between the drain and source over the localized well region and well, and a gate above the charge trapping layer. Programming applies a first voltage simultaneously to the diffusion drain and localized well region of a selected cell through a selected bit line, floats its diffusion source, and applies a second voltage to its gate to induce Fowler-Nordheim (FN) tunneling at least between the isolated charge trapping layer and the localized well region.",
+                    "limitations": [
+                      "Preamble: A method of selectively programming an individual memory cell of a non-volatile memory array, comprising:",
+                      "Array structure: providing an array of memory cells each including a well of a first conductivity type, a diffusion drain of said first conductivity type encompassed by a localized well region of a second conductivity type in said well, a diffusion source of said first conductivity type laterally formed adjacent to said localized well region in said well, an isolated charge trapping layer located between said diffusion drain and diffusion source over said localized well region and said well, and a gate above said isolated charge trapping layer;",
+                      "Bit-line bias: applying a first voltage, simultaneously, to said diffusion drain and said localized well region of a selected said memory cell (as printed) through a selected bit line;",
+                      "Source bias: floating said diffusion source of said selected memory cell; and",
+                      "Gate bias and tunneling: applying a second voltage to said gate of said selected memory cell thereby inducing Fowler-Nordheim (FN) tunneling at least between said isolated charge trapping layer and said localized well region."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF pages 13–14 (columns 7–10) lists 20 claims in total, with four independent claims (Claims 1, 7, 14, and 18). Claims 2–6 depend from Claim 1 (Claim 2 from 1, Claim 3 from 2, and Claims 4–6 from 1), adding N-type/P-type conductivity assignments and positive/negative voltage polarities (Claim 2), approximate voltages (a first voltage of about 3 to 7 Volts and a second voltage of about -7 to -3 Volts; Claim 3), partial overlap or non-overlap between the diffusion source and localized well region (Claims 4–5), and a silicon nitride charge trapping layer (Claim 6). Independent Claim 7 (dependent Claims 8–13) recites a hot-hole-injection programming method; independent Claim 14 (dependent Claims 15–17) recites combined programming and erasing; independent Claim 18 (dependent Claims 19–20) recites a programming method on an N-well with a localized P-well region. Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claims, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1–3 (native PDF text layer, PDF pages 10–11, columns 1–4): the Background describes prior-art ONO-type memory cell 10 (P-type well 12, N-type source 14, N-type drain 16, control gate 18, ONO structure 20 of silicon oxide 22, silicon nitride 24, silicon oxide 26) and array 30 (cells 10a, 10b, bit line 32, selected bit line 32a, diffusion region 34, selected word line 36a), noting unselected-cell interference under FN tunneling; the first embodiment (FIG. 3) describes ONO-type memory cell 40 (well 42, diffusion drain 44 encompassed by localized well region 46, diffusion source 48, ONO structure 50 of layers 54/56/58, gate 52, metal contact 60, which may short-circuit drain 44 and localized well region 46). (2) Other figures and embodiments beyond FIGS. 1–3 (native PDF text layer only, PDF pages 11–12): FIG. 4 describes first-embodiment memory cell 40' in which diffusion source 48 partially overlaps localized well region 46'; FIGS. 5 and 5A describe first-embodiment array 70 and its equivalent circuit with FN tunneling programming/erasing tables (Tables 1 and 2); FIGS. 6–7 describe a second embodiment (cells 80/80') using band-to-band tunneling hot-hole injection programming (Table 3); FIGS. 8–9 describe a third embodiment (cells 110/110') using channel hot-electron programming and hot-hole erasing (Table 4). (3) Unread and unverified scope: only PDF pages 2, 3, 4, 5, 10, and 13 were read from original page images; all other pages were not visually inspected, and cited specification passages rely on the native PDF text layer alone (FIG. 4 shares Sheet 4 of 8, PDF page 5, with FIG. 3 as recorded in the primary reading). On PDF page 4 (FIG. 2A), 0V is printed at the left end of the word lines, several times, in addition to V_WL and V_BL; all three readings record 0V (the primary reading records 0V in other printed text of FIG. 2A, while the second image reading and the historical OpenAI API reading record it as a label; only the field classification differs). (4) Claim 1 versus specification: Claim 1 does not specify the N-type/P-type conductivity assignments (polarities), exact voltage magnitudes, source-to-localized-well overlap, or silicon nitride material disclosed in the specification and dependent Claims 2–6. Prior-batch contact: before Claim80 primary reading, the shared-packet historical OpenAI API brief-description output was used in Claim56's brief-description comparison record (the brief-description part of the API figure record) for US6441443B1 by the prior-batch (Claim56) root reader (Claude); whether that prior-batch reader saw US6418060B1's entries is not recorded (Claim 1 and figure fields have zero other-case shared-output records; no pre-existing AGY run existed; Stage 1 packet isolation passed). Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 10,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 1 of 8（PDF 第 2 頁）逆時針旋轉九十度排版之剖面圖，圖名印作「Fig. 1 Prior art」。下方區域 12 內有間隔配置之表面區域 16（繪圖方向左側）與 14（右側），兩者之間設有由上層 22、中層點狀 24 與下層 26 構成之三層堆疊 20，其上方為斜線閘極層 18，整體單元標示為 10。PDF 第 10 頁第 2 欄圖式簡單說明稱圖 1 為習知 ONO 型記憶體單元之剖面圖。",
+                      "en": "The drawing shows a landscape cross-sectional view rotated 90 degrees counterclockwise on Sheet 1 of 8 (PDF page 2), with caption printed as \"Fig. 1 Prior art\". A lower region 12 contains spaced surface regions 16 (left in drawing orientation) and 14 (right). Between regions 16 and 14 sits a three-layer stack 20 (top layer 22, middle stippled layer 24, bottom layer 26) beneath hatched gate layer 18 in overall cell 10. The brief description on PDF page 10 (col. 2) identifies FIG. 1 as a cross-section view illustrating an ONO-type memory cell according to the prior art."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 10,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "圖中可見兩張習知圖式：圖 2 位於 Sheet 2 of 8（PDF 第 3 頁，圖名印作「Fig. 2 Prior art」），圖 2A 位於 Sheet 3 of 8（PDF 第 4 頁，圖名印作「Fig. 2A Prior art」），兩者皆逆時針旋轉九十度排版。圖 2 為剖面示意圖，連續區域 12 上方配置七處表面區域（含標示區域 34）與七組閘極堆疊（含標示單元 10a）交錯排列，上方由斜線導體線 32 經四支垂直接觸連接至相間表面區域，整體陣列標示為 30。圖 2A 為陣列 30 之等效電路圖，兩條平行線 32a（標示 V_BL）與 32b 分別連接兩列各八個串聯電晶體單元，並與八條線交會：其中七條標示 36b（另端印有 0V）、一條標示 36a（印有 V_WL），36a 上之單元標示 10a 與 10b。PDF 第 4 頁於字元線左端多處印有 0V（除 V_WL 與 V_BL 外）；三方讀取均記有 0V（原頁讀取記於圖 2A 其他印刷文字，第二次影像讀取與既有 OpenAI API 讀值記為標號，僅欄位歸類不同，此差異已如實記錄）。PDF 第 10 頁第 2 欄圖式簡單說明稱圖 2 為習知 ONO 型記憶體單元陣列之剖面示意圖、圖 2A 為該習知陣列之等效電路。",
+                      "en": "The drawing shows two prior-art figures: FIG. 2 on Sheet 2 of 8 (PDF page 3, caption printed as \"Fig. 2 Prior art\") and FIG. 2A on Sheet 3 of 8 (PDF page 4, caption printed as \"Fig. 2A Prior art\"), both landscape drawings rotated 90 degrees counterclockwise. In FIG. 2, continuous region 12 carries seven spaced surface regions (including labeled region 34) interleaved with seven gate stacks (including labeled cell 10a), topped by hatched conductive line 32 with four vertical contacts to alternating surface regions, forming overall array 30. In FIG. 2A, an equivalent-circuit diagram of array 30 shows two parallel lines 32a (labeled V_BL) and 32b connecting to two rows of eight series transistor cells crossed by eight lines: seven labeled 36b (marked 0V at the opposite end) and one labeled 36a (marked V_WL), with cells 10a and 10b on line 36a. On PDF page 4, 0V is printed at the left end of the word lines, several times, in addition to V_WL and V_BL; all three readings record 0V (the primary reading records 0V in other printed text of FIG. 2A rather than its numeric label list, while the second image reading and the historical OpenAI API reading record it as a label; only the field classification differs). The brief description on PDF page 10 (col. 2) identifies FIG. 2 as a cross-section schematic diagram of a prior-art ONO-type memory cell array and FIG. 2A as an equivalent circuit of that prior-art array."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 5,
+                    "discussionPage": 11,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 4 of 8（PDF 第 5 頁）正向排版之剖面圖，圖名印作「Fig. 3」。區域 42 內左側之局部區域 46 包覆表面區域 44 並部分延伸至閘極通道下方，右側表面區域 48 位於區域 42 內且未與區域 46 重疊；垂直接觸 60 向下穿過區域 44 進入區域 46，區域 44 與 48 之間為三層堆疊 50（上層 54、中層點狀 56、下層 58）及上方斜線閘極 52，整體單元標示為 40。PDF 第 10 頁第 2 欄圖式簡單說明稱圖 3 為第一實施例之 ONO 型記憶體單元剖面圖。",
+                      "en": "The drawing shows an upright portrait cross-sectional view on Sheet 4 of 8 (PDF page 5), with caption printed as \"Fig. 3\". Within region 42, localized region 46 on the left encompasses surface region 44 and extends partially under the gate channel, while surface region 48 sits on the right without overlapping region 46. Vertical contact 60 extends down through region 44 into region 46; three-layer stack 50 (top layer 54, middle stippled layer 56, bottom layer 58) sits between regions 44 and 48 beneath hatched gate 52 in memory cell 40. The brief description on PDF page 10 (col. 2) identifies FIG. 3 as an ONO-type memory cell according to the first embodiment."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6448607B1",
@@ -7210,7 +7299,98 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 665907
               },
-              "filingDate": "2001-12-03"
+              "filingDate": "2001-12-03",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6448607B1",
+                "reviewer": "Stage 1 primary reading and this candidate draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. The assigned text reviewer is the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this candidate makes no claim about its review outcome.",
+                "reviewedOn": "2026-11-27",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 10,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/6b/ee/e5/a573e264098178/US6448607.pdf",
+                  "pdfSHA256": "5dceb2a1cef45573f79f27883a74897474e89dee7ea17b54d81bae0cce8c8377",
+                  "date": "2002-09-10",
+                  "dateKind": "published",
+                  "page": 10,
+                  "printedColumn": 5
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US6448607B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種具埋入式字元線之非揮發性記憶體。多列字元線各包含埋入半導體基板預定深度溝槽中之導電層，並以溝槽內表面沉積之 ONO 膜與基板隔離；兩相鄰字元線間之基板內設有第一導電型擴散汲極，其下方設有井深小於預定溝槽深度之第二導電型第一井區；第一井區與溝槽下方設有第一導電型第二井區，與擴散汲極於第一井區內界定垂直通道；基板上方鋪設多行位元線，以絕緣層與字元線隔離，且擴散汲極與其中一條位元線電性連接。",
+                    "limitations": [
+                      "前言：一種具埋入式字元線之非揮發性記憶體，包含：",
+                      "埋入式字元線：多列字元線，每一字元線包含埋入形成於半導體基板中具預定溝槽深度之溝槽內的導電層，其中該導電層藉由沉積於該溝槽內表面之 ONO 膜與該半導體基板隔離；",
+                      "擴散汲極：一第一導電型擴散汲極，形成於兩相鄰該字元線間之該半導體基板內；",
+                      "第一井區：一第二導電型第一井區，形成於兩相鄰該字元線間之該半導體基板內並位於該擴散汲極下方，其中該第一井區之井深小於該預定溝槽深度；",
+                      "第二井區與垂直通道：一第一導電型第二井區，形成於該半導體基板內該第一井區與該溝槽下方，其中該第二井區與該擴散汲極於該第一井區內界定（原文印作「defines」）一垂直通道；以及",
+                      "位元線：鋪設於該半導體基板上之多行位元線，其中該等位元線以絕緣層與該等字元線隔離，且該擴散汲極與其中一條該位元線電性連接。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 10 頁（第 5–6 欄）原生文字層共列 12 項請求項，含三項獨立項（請求項 1、7、8）。依附請求項 1 之請求項 2–6（2→1、3–4→2、5–6→1）進一步限定 ONO 層由第一氧化層、捕捉層與第二氧化層組成（請求項 2）、可局部捕捉電子或電洞以儲存資料之非導電材料捕捉層（請求項 3）或氮化矽捕捉層（請求項 4）、第一導電型為 N 型且第二導電型為 P 型（請求項 5）及絕緣層兩側壁間隔物（請求項 6）。獨立項 7 為具埋入式溝槽閘極電極之雙位元快閃記憶體單元；獨立項 8（附屬項 9–12）為具閘極電極、電子捕捉層、第一／第二汲極區與下方源極區之雙位元快閃記憶體單元。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1–3 說明書正文（PDF 第 8–9 頁第 1–3 欄原生文字層）：背景技術以圖 1 說明習知雙位元 EEPROM 單元（基板 10、源極 12、汲極 14、通道 16、氧化層 18、捕捉層 20、氧化層 22、閘極 24）於讀取時需對調源／汲極而增加周邊電路複雜度；實施方式以圖 2 說明埋入式字元線陣列（P 型基板 30、N 型第二井區 32 作源極、含導電層 40 與 ONO 膜 42／44／46 之埋入式閘極結構 34、P 型第一井區 36、N 型擴散汲極 38、位元線導電層 48、絕緣層 50），並以圖 3 說明單一雙位元單元（含第一／第二 P 型井區 52／54、N 型源極 56、側壁間隔物 58 及左／右位元捕捉區 60／62）。（二）圖 1–3 以外之圖式與操作：圖 1–3 之簡要說明條目於 PDF 第 8 頁第 2 欄由原頁影像讀取；圖 4A–4B、5A–5B 與 6 之條目，原頁讀取只在備註記其存在於同頁同欄，條目文字與操作說明（PDF 第 8–10 頁）取自原生 PDF 文字層：圖 4A–4B 說明利用本體效應讀取左右位元；圖 5A–5B 說明 BTBT 熱電洞程式化與熱電子抹除；圖 6 說明通道誘發二次電子注入抹除。（三）未判讀與未核實範圍：由原頁影像讀取的只有 PDF 第 2、3、4、8、10 頁；原頁讀取者與第二次讀取者沒有由影像判讀其餘各頁，引用的說明書段落只憑原生 PDF 文字層。PDF 第 8 頁第 2 欄圖式簡單說明標題原文印作「BRIED DESCRIPTION OF THE DRAWINGS」；PDF 第 2 頁（圖 1）第二次影像讀取將「Prior art」記於印刷備註欄而非圖名標籤欄（對應同一印刷文字）。（四）請求項 1 與說明書邊界：請求項 1 界定埋入式字元線記憶體結構，未指定三層 ONO 組成（請求項 2）、捕捉層材料（請求項 3–4）、N 型／P 型導電型的分配（請求項 5）或側壁間隔物（請求項 6），亦未限定說明書所載之讀寫抹除電壓條件。先前批次接觸紀錄：本案第一階段原頁讀取前，與本案共用封包之歷史 OpenAI API 請求項 1 輸出曾由先前批次（Claim56）的 root 讀取者（Claude）於 US6487116B2 之請求項 1 比對紀錄使用，共用封包之簡要說明輸出曾由先前批次（Claim56）的 root 讀取者（Claude）於 US6487116B2 與 US6490196B1 之簡要說明比對紀錄（API 圖頁紀錄中的簡要說明部分）使用，該先前批次讀取者當時是否檢視本案條目未有紀錄（本案附圖欄無他案共用紀錄，原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過）。第一階段原頁讀取與本候選草稿由 Gemini 4 Neon Medium 完成；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4b-c1、fig-r4 與 brief-r6b，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。指定文字審查者為 Claude API（Anthropic claude-sonnet-5-5），與 Gemini 原頁讀取者及草稿作者不同供應商，與 Claude 整合主控同供應商；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a nonvolatile memory having embedded word lines. Rows of word lines each comprise a conductive layer embedded in a trench of a predetermined depth in a semiconductor substrate and isolated from the substrate by an ONO film on the trench interior surface. Between two adjacent word lines lie a diffusion drain of a first conductivity type and a first well of a second conductivity type beneath the drain with a well depth less than the trench depth. A second well of the first conductivity type lies beneath the first well and the trench, defining a vertical channel in the first well with the diffusion drain; columns of bit lines laid on the substrate are isolated from the word lines by an insulating layer, and the diffusion drain electrically connects with one of the bit lines.",
+                    "limitations": [
+                      "Preamble: A nonvolatile memory having embedded word lines, comprising:",
+                      "Embedded word lines: rows of word lines, each word line comprising a conductive layer embedded in a trench having a predetermined trench depth formed in a semiconductor substrate, wherein said conductive layer is isolated from said semiconductor substrate by an ONO film deposited on an interior surface of said trench;",
+                      "Diffusion drain: a diffusion drain of a first conductivity type formed in said semiconductor substrate between two adjacent said word lines;",
+                      "First well: a first well of a second conductivity type formed in said semiconductor substrate between two adjacent said word lines and beneath said diffusion drain, wherein said first well has a well depth less than said predetermined trench depth;",
+                      "Second well and vertical channel: a second well of said first conductivity type formed beneath said first well and said trench in said semiconductor substrate, wherein said second well and said diffusion drain defines (as printed) a vertical channel in said first well; and",
+                      "Bit lines: columns of bit lines laid on said semiconductor substrate, wherein said bit lines are isolated from said word lines with an insulating layer and said diffusion drain electrically connects with one of said bit lines."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF page 10 (columns 5–6) lists 12 claims in total, with three independent claims (Claims 1, 7, and 8). Claims 2–6 depend from Claim 1 (Claim 2 from 1, Claims 3–4 from 2, and Claims 5–6 from 1), specifying that the ONO layer consists of a first oxide layer, a trapping layer, and a second oxide layer (Claim 2), a trapping layer made of a nonconductive material capable of locally trapping electrons or holes for storing data (Claim 3) or silicon nitride (Claim 4), first conductivity type N-type and second conductivity type P-type (Claim 5), and spacers on two sidewalls of the insulating layer (Claim 6). Independent Claim 7 recites a two-bit flash memory cell with an embedded gate electrode in a trench; independent Claim 8 (dependent Claims 9–12) recites a two-bit flash memory cell with a gate electrode, electron trapping layer, first and second drain regions, and underlying source region. Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claims, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1–3 (native PDF text layer, PDF pages 8–9, columns 1–3): the Background describes prior-art two-bit EEPROM cell (FIG. 1: substrate 10, source 12, drain 14, channel 16, oxide 18, trapping layer 20, oxide 22, gate 24) that alternates source and drain during reverse reading; Detailed Description describes the embedded-word-line array (FIG. 2: P-type substrate 30, N-type second well 32 serving as source, embedded gate structures 34 with conductive layer 40 and ONO film 42/44/46, P-type first wells 36, N-type diffusion drains 38, bit-line conductive layer 48, insulating layer 50) and single two-bit cell (FIG. 3: adding first/second P-type wells 52/54, N-type source 56, sidewall spacers 58, and left/right charge-trapping bits 60/62). (2) Other figures beyond FIGS. 1–3: brief-description entries for FIGS. 1–3 were read from the original page image (PDF page 8, col. 2); for FIGS. 4A–4B, 5A–5B, and 6, the primary reading only noted in its note that those entries follow on the same page and column, while their entry text and operating descriptions (PDF pages 8–10) are taken from the native PDF text layer: FIGS. 4A–4B illustrate left/right bit reading via body effect; FIGS. 5A–5B illustrate BTBT hot-hole programming and hot-electron erasing; FIG. 6 illustrates channel-initiated secondary electron injection erasing. (3) Unread and unverified scope: only PDF pages 2, 3, 4, 8, and 10 were read from original page images; the primary reader and second image reader did not visually inspect any other pages, and cited specification passages rely on the native PDF text layer alone. The brief-description heading on PDF page 8 (col. 2) is printed verbatim as \"BRIED DESCRIPTION OF THE DRAWINGS\", and on PDF page 2 (FIG. 1) the second image reading placed \"Prior art\" in a printed-as note rather than its label field (same printed caption). (4) Claim 1 versus specification: Claim 1 recites the embedded-word-line memory structure without specifying the three-layer ONO composition (Claim 2), trapping material (Claims 3–4), N-type/P-type conductivity assignments (Claim 5), or sidewall spacers (Claim 6), or the read/program/erase voltage schemes disclosed in the specification. Prior-batch contact: before Claim80 primary reading, the shared-packet historical OpenAI API Claim 1 output was used in Claim56's Claim 1 comparison record for US6487116B2, and the shared-packet brief-description output was used in Claim56's brief-description comparison records (the brief-description part of the API figure records) for US6487116B2 and US6490196B1 by the prior-batch (Claim56) root reader (Claude); whether that prior-batch reader saw US6448607B1's entries is not recorded (the figure field has zero other-case shared-output records; no pre-existing AGY run existed; Stage 1 packet isolation passed). Stage 1 primary reading and this candidate draft were by Gemini 4 Neon Medium; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. The assigned text reviewer is the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the Claude integration controller; this candidate makes no claim about its review outcome.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 8,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 1 of 6（PDF 第 2 頁）逆時針旋轉九十度排版之剖面示意圖，圖名印作「Fig. 1 Prior art」（第二次影像讀取於標籤欄記為「Fig. 1」並於印刷備註加註「Prior art」，兩者對應同一印刷圖名）。基板 10 內有間隔配置之 N+ 區域 12（左）與 14（右）及中央通道 16，上方跨接三層介電堆疊 18、20（斜線）、22 與斜線閘極 24，虛線橢圓標示「Left bit」與「Right bit」，通道內繪有標示「Program」與「Read」之反向箭頭。PDF 第 8 頁第 2 欄圖式簡單說明（標題原文印作「BRIED DESCRIPTION OF THE DRAWINGS」）稱圖 1 為習知電氣可抹除可程式唯讀記憶體結構示意圖。",
+                      "en": "The drawing shows a landscape cross-sectional schematic rotated 90 degrees counterclockwise on Sheet 1 of 6 (PDF page 2), with caption printed as \"Fig. 1 Prior art\" (the second image reading recorded \"Fig. 1\" in its label field with a printed-as note for \"Prior art\"; both correspond to the same printed caption). Substrate 10 contains spaced N+ regions 12 (left) and 14 (right) separated by channel 16, spanned by three-layer dielectric stack 18, 20 (hatched), and 22 beneath hatched gate 24, with dashed ovals labeled \"Left bit\" and \"Right bit\" and opposing arrows labeled \"Program\" and \"Read\". The brief description on PDF page 8 (col. 2, under heading printed verbatim as \"BRIED DESCRIPTION OF THE DRAWINGS\") identifies FIG. 1 as a prior-art electrically erasable programmable ROM."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 9,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 2 of 6（PDF 第 3 頁）逆時針旋轉九十度排版之剖面示意圖，圖名印作「Fig. 2」。底層基板 30 與上方層 32 之上配置三個埋入式閘極結構（最左側以箭頭 34 標示），與下方區域 36 及淺上層區域 38 交錯排列。各埋入式結構含點狀核心 40、包覆底部與側壁之 U 形三層 42、44（斜線）、46 及頂部絕緣蓋層 50；連續上層 48 跨過三個蓋層 50 並接觸區域 38。PDF 第 8 頁第 2 欄圖式簡單說明稱圖 2 為本發明記憶體單元結構示意圖。",
+                      "en": "The drawing shows a landscape cross-sectional schematic rotated 90 degrees counterclockwise on Sheet 2 of 6 (PDF page 3), with caption printed as \"Fig. 2\". Above bottom substrate 30 and layer 32, three embedded gate structures (leftmost indicated by arrow 34) sit in trenches alternating with lower regions 36 and shallow upper regions 38. Each embedded structure has dotted core 40 lined on its bottom and sidewalls by U-shaped layers 42, 44 (hatched), and 46 and topped by insulating cap 50; continuous upper layer 48 runs across all three caps 50 and contacts regions 38. The brief description on PDF page 8 (col. 2) identifies FIG. 2 as a schematic diagram depicting the structure of the memory cells according to the invention."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 9,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 3 of 6（PDF 第 4 頁）逆時針旋轉九十度排版、左右兩側以垂直虛線剖切線界定之放大剖面示意圖，圖名印作「Fig. 3」。基板 30 與層 32 上方中央溝槽內含 U 形三層 42、44（斜線）、46、絕緣蓋層 50 及側壁間隔物（右側標示 58），溝槽下方為區域 56，左右兩側為井區 52、54 及其上淺層（左側標示 38）與連續上層 48；箭頭 60 與 62 指向層 44 左右側壁之虛線橢圓區域。PDF 第 8 頁第 2 欄圖式簡單說明稱圖 3 為本發明記憶體單元結構示意圖。",
+                      "en": "The drawing shows an enlarged landscape cross-sectional schematic rotated 90 degrees counterclockwise on Sheet 3 of 6 (PDF page 4), bounded on the left and right by vertical dashed cut lines, with caption printed as \"Fig. 3\". Above substrate 30 and layer 32, a central trench with U-shaped layers 42, 44 (hatched), and 46, insulating cap 50, and sidewall spacers (right labeled 58) sits above region 56 and between wells 52 (left) and 54 (right) topped by shallow layers (left labeled 38) and upper layer 48; dashed ovals on left and right sides of layer 44 are indicated by arrows 60 and 62. The brief description on PDF page 8 (col. 2) identifies FIG. 3 as a schematic diagram depicting a memory cell structure according to the invention."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6504763B1",
@@ -7287,7 +7467,98 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 637460
               },
-              "filingDate": "2002-02-21"
+              "filingDate": "2002-02-21",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6504763B1",
+                "reviewer": "Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                "reviewedOn": "2026-12-01",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 11,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/fb/af/59/a83699bad80328/US6504763.pdf",
+                  "pdfSHA256": "0bb00eabfcede0025e0e1715bec09e915d013de717d10e35af8ccdcff0066283",
+                  "date": "2003-01-07",
+                  "dateKind": "published",
+                  "page": 11,
+                  "printedColumn": 5
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US6504763B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種可隨機程式化之非揮發性半導體記憶體，包含具記憶體區之第一導電型半導體基板、位於基板記憶體區內之第二導電型深離子井、位於深離子井內並由厚度大於淺離子井深度之 STI 層隔離之第一導電型淺離子井、位於淺離子井內基板上之至少一 NAND 單元區塊，以及位於基板上方之位元線，於資料程式化模式透過與位元線電性連接並向下延伸至淺離子井之導電插塞，提供第一預定電壓予淺離子井。",
+                    "limitations": [
+                      "前言：一種可隨機程式化之非揮發性半導體記憶體，包含：",
+                      "基板：一具記憶體區之第一導電型半導體基板；",
+                      "深離子井：一位於該記憶體區內該半導體基板中之第二導電型深離子井；",
+                      "淺離子井與 STI：一位於該深離子井內由 STI 層隔離之第一導電型淺離子井，其中該 STI 層之厚度大於該淺離子井之井深；",
+                      "NAND 單元區塊：至少一 NAND 單元區塊，位於該淺離子井內之該半導體基板上；以及",
+                      "位元線與導電插塞：一位於該半導體基板上方之位元線，於資料程式化模式經由一與該位元線電性連接並向下延伸至該淺離子井之導電插塞，對該淺離子井提供第一預定電壓。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 11 頁（第 5–6 欄）原生文字層共列 14 項請求項，含兩項獨立項（請求項 1、7）。依附請求項 1 之請求項 2–6（2–3→1、4–6→3）進一步界定 P 型／N 型導電型（請求項 2）、NAND 區塊內含串聯可重寫電晶體陣列與分設兩端之選擇電晶體及插塞（請求項 3）、選擇電晶體接至源極線（請求項 4）、堆疊閘極結構（請求項 5）或 SONOS 記憶體單元（請求項 6）。獨立項 7（附屬項 8–14）界定具淺離子井與深離子井、STI 隔離、複數個 NAND 單元區塊及至少一條經導電插塞連接至淺離子井之位元線的可抹除可程式唯讀記憶體（EPROM），並於附屬項 8–10 限定程式化／抹除位元線偏壓、FN 穿隧及 5V 偏壓。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1–3 說明書正文（PDF 第 9–10 頁第 1–4 欄原生文字層）：背景技術以圖 1 說明習知 NAND 型 EEPROM 10（基板 12、井區 14、擴散區 16／18、具控制閘極 20／浮動閘極 22／絕緣膜 24 之串聯堆疊閘極單元 M114／M115、選擇電晶體 ST、插塞 26、位元線 BL1、源極線 SL）需對未選定字元線施加高壓之缺點；實施方式先以圖 2（等效電路）說明本發明 NAND 記憶體 30 之 NAND 單元區塊 B、串聯電晶體 M、選擇電晶體 ST、源極線 SL 與位元線 BL1，再於圖 3 與圖 4 合併說明段落（佈局與沿 BL1 之剖面圖）說明半導體基板 32、深離子井 34、淺離子井 36、STI 層 38、NAND 單元區塊 B、位元線 BL／BL1 及由 BL1 向下延伸至淺離子井 36 之導電插塞 40；另發明內容載稱導電插塞向下延伸至淺離子井作共用電極，圖 6 操作說明段則明確將淺離子井 36 視為共用電極。（二）圖 1–3 以外之圖式與實施例（僅原生文字層）：圖 4 為沿 BL1 之剖面圖；圖 5 為金屬源極線替代實施例（記憶體 50）；圖 6 與圖 7 分別為堆疊閘極與 SONOS 單元之操作電壓表。（三）未判讀與未核實範圍：原頁讀取者與第二次讀取者由原頁影像讀取的只有 PDF 第 2、3、4、9、11 頁；原頁讀取者與第二次讀取者沒有由影像判讀其餘各頁，引用的說明書段落（含圖 4 說明書正文）只憑原生 PDF 文字層。圖 3（PDF 第 4 頁）上方、BN 括弧左側之標籤中間字元印刷不全，原頁讀取與歷史 API 讀值記作「SLM」、第二次影像讀取記作「S_M」；Claude 整合主控為核對該差異檢視原頁並記錄同案圖 1 與圖 4 對應之源極線標號印為「SLM」（圖 4 不在原頁讀取者與第二次讀取者之待讀頁清單內，且該印刷觀察與僅憑文字層之圖 4 說明書正文分開），圖 3 兩個讀值並列記錄且不下定論。（四）請求項 1 與說明書邊界：請求項 1 僅界定資料程式化模式之第一預定電壓（未含發明內容與實施方式所載之資料抹除模式第二預定電壓），且未指定 P 型／N 型導電型的分配（請求項 2）、堆疊閘極或 SONOS 單元構造（經請求項 3 依附請求項 1 之請求項 5–6；經請求項 11 依附獨立項 7 之請求項 13–14）、FN 穿隧機制（經請求項 8 依附請求項 7 之請求項 9）、抹除浮接位元線（依附請求項 7 之請求項 8）或 5V 位元線電壓（經請求項 8 依附請求項 7 之請求項 10），亦未限定說明書（圖 6–7）所載之完整程式化／抹除／讀取電壓表。先前批次接觸紀錄：本案第一階段原頁讀取前，與本案共用封包之歷史 OpenAI API 請求項 1 輸出曾由先前批次（Claim56）的 root 讀取者（Claude）於 US6490196B1 之請求項 1 比對紀錄使用，共用封包之簡要說明輸出曾由先前批次（Claim56）的 root 讀取者（Claude）於 US6487116B2 與 US6490196B1 之簡要說明比對紀錄（API 圖頁紀錄中的簡要說明部分）使用，該先前批次讀取者當時是否檢視本案條目未有紀錄（本案附圖欄無他案共用紀錄，原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過）。第一階段原頁讀取與先前各版候選草稿由 Gemini 4 Neon Medium 完成；最終修訂（更正特定片語及本撰寫與審查說明）由擔任整合主控的 Grok Bot 撰寫；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4b-c1、fig-r4 與 brief-r6b，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前的文字審查由 Claude API（Anthropic claude-sonnet-5-5）執行，與 Gemini 原頁讀取者及草稿作者不同供應商，與先前的 Claude 整合主控同供應商；最終修訂的文字審查與同位元組結案審查由 Grok Bot 執行，與其撰寫者為同一方（不是另一位審查者），另由撰寫者以外的審查者所做的一次確認審查記於稽核檔；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a nonvolatile semiconductor memory capable of random programming. It comprises a semiconductor substrate of a first conductivity type having a memory region, a deep ion well of a second conductivity type in the substrate within the memory region, a shallow ion well of the first conductivity type isolated by an STI layer within the deep ion well where the STI thickness exceeds the shallow ion well depth, at least one NAND cell block on the substrate within the shallow ion well, and a bit line over the substrate that provides a first predetermined voltage to the shallow ion well during a data program mode through a conductive plug electrically connected to the bit line and extending downward to the shallow ion well.",
+                    "limitations": [
+                      "Preamble: A nonvolatile semiconductor memory capable of random programming comprising:",
+                      "Substrate: a semiconductor substrate of a first conductivity type having a memory region;",
+                      "Deep ion well: a deep ion well of a second conductivity type located in the semiconductor substrate within the memory region;",
+                      "Shallow ion well and STI: a shallow ion well of the first conductivity type isolated by an STI layer within the deep ion well, wherein the STI layer has a thickness greater than well depth of the shallow ion well;",
+                      "NAND cell block: at least one NAND cell block located on the semiconductor substrate within the shallow ion well; and",
+                      "Bit line and conductive plug: a bit line located over the semiconductor substrate used to provide a first predetermined voltage for the shallow ion well during a data program mode via a conductive plug which electrically connects to the bit line and extends downward to the shallow ion well."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF page 11 (columns 5–6) lists 14 claims in total, with two independent claims (Claims 1 and 7). Claims 2–6 depend from Claim 1 (Claims 2–3 from 1; Claims 4–6 from 3), specifying P-type/N-type conductivity assignments (Claim 2), a series array of rewritable memory cell transistors with a selecting transistor at one end and the plug at the other (Claim 3), a source line connected to the selecting transistor (Claim 4), a stacked-gate structure (Claim 5), or a SONOS memory cell (Claim 6). Independent Claim 7 (dependent Claims 8–14) recites an erasable programmable read-only memory (EPROM) with shallow/deep wells, STI isolation, a plurality of NAND cell blocks, and at least one bit line connected to the shallow well via a conductive plug, with Claims 8–10 specifying program/erase bit-line bias, FN tunneling, and 5V bias. Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claims, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1–3 (native PDF text layer, PDF pages 9–10, columns 1–4): the Background describes prior-art NAND EEPROM 10 (FIG. 1: substrate 12, well 14, diffusion regions 16/18, series stacked-gate cells M114/M115 with control gate 20, floating gate 22, insulator 24, selecting transistor ST, plug 26, bit line BL1, source line SL) requiring high voltages on unselected word lines; Detailed Description describes NAND memory 30 in FIG. 2 (equivalent circuit with NAND cell block B, series memory cell transistors M, selecting transistor ST, source line SL, and bit line BL1) and in the combined FIGS. 3 and 4 specification passage (layout and cross-sectional view along BL1: semiconductor substrate 32, deep ion well 34, shallow ion well 36, STI layer 38, NAND cell blocks B, bit line BL / BL1, and conductive plug 40 extending downward from BL1 to shallow ion well 36; separately, the Summary states that a conductive plug extends downward to the shallow ion well to be a common electrode, and the FIG. 6 operation passage explicitly regards shallow ion well 36 as a common electrode). (2) Other figures beyond FIGS. 1–3 (native PDF text layer only): FIG. 4 shows a cross-sectional view along BL1; FIG. 5 shows an alternative metal-wiring source line embodiment (memory 50); FIGS. 6 and 7 show operating voltage tables for stacked-gate and SONOS cells respectively. (3) Unread and unverified scope: only PDF pages 2, 3, 4, 9, and 11 were read from original page images by the primary reader and second image reader; the primary reader and second image reader did not visually inspect any other pages, and cited specification passages (including the FIG. 4 specification text) rely on the native PDF text layer alone. Above FIG. 3 (PDF page 4), left of the BN bracket, the printed label has an incompletely printed middle character (primary reading and historical API record \"SLM\", second image reading records \"S_M\"); the Claude integration controller viewed the original pages to check this discrepancy and recorded that the corresponding source-line label in FIG. 1 and FIG. 4 of this publication is printed \"SLM\" (FIG. 4 is outside the primary and second readers' page list, and this print observation is separate from the text-layer-only FIG. 4 specification text); both readings for FIG. 3 are retained without adopting either. (4) Claim 1 versus specification: Claim 1 recites only the program-mode first predetermined voltage (without the erase-mode second predetermined voltage disclosed in the Summary and Detailed Description), and does not specify the P-type/N-type conductivity assignments (Claim 2), stacked-gate vs. SONOS cell construction (Claims 5–6 depending from Claim 1 via Claim 3; Claims 13–14 depending from independent Claim 7 via Claim 11), FN tunneling mechanism (Claim 9 depending from Claim 7 via Claim 8), floating erase bit line (Claim 8 depending from Claim 7) or 5V bit-line voltage (Claim 10 depending from Claim 7 via Claim 8), or the full programming/erasing/reading voltage tables disclosed in the specification (FIGS. 6–7). Prior-batch contact: before Claim80 primary reading, the shared-packet historical OpenAI API Claim 1 output was used in Claim56's Claim 1 comparison record for US6490196B1, and the shared-packet brief-description output was used in Claim56's brief-description comparison records (the brief-description part of the API figure records) for US6487116B2 and US6490196B1 by the prior-batch (Claim56) root reader (Claude); whether that prior-batch reader saw US6504763B1's entries is not recorded (the figure field has zero other-case shared-output records; no pre-existing AGY run existed; Stage 1 packet isolation passed). Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 9,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 1 of 7（PDF 第 2 頁）正向排版之剖面圖，圖名印作「Fig. 1 Prior art」。整體裝置 10 含基板 12、井區 14、擴散區（含 16、18），以及由串聯堆疊閘極電晶體（M115、M114、M100、M200、M215、M315、MN00、MN15；閘極堆疊 22、24、20）構成之 NAND 單元區塊 B1、B2 至 BN，搭配選擇電晶體 ST1、ST2、STN、源極線 SL1、SLM，以及經插塞（含 26）連接之頂部斜線位元線 BL1。PDF 第 9 頁第 2 欄圖式簡單說明稱圖 1 為習知 NAND 型 EEPROM 剖面圖。",
+                      "en": "The drawing shows an upright portrait cross-sectional view on Sheet 1 of 7 (PDF page 2), with caption printed as \"Fig. 1 Prior art\". Overall device 10 shows substrate 12, well 14, diffusion regions (including 16 and 18), and NAND cell blocks B1, B2, through BN of series stacked-gate transistors (M115, M114, M100, M200, M215, M315, MN00, MN15; gate stack 22, 24, 20) with selecting transistors ST1, ST2, STN, source lines SL1 and SLM, and top hatched bit line BL1 connected via plugs including 26. The brief description on PDF page 9 (col. 2) identifies FIG. 1 as a cross-sectional view illustrating a prior-art NAND type EEPROM."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 10,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 2 of 7（PDF 第 3 頁）正向排版之等效電路圖，圖名印作「Fig. 2」。記憶體 30 呈現區塊 B1（M115、M114、M100、ST1）、B2（ST2、M200、M215）、續接 M315 與 BN（STN、MN00、MN15）之串聯鏈路，頂部位元線 BL1 於三個節點同時連接串聯鏈路與底部電晶體本體共用線，並標示源極線節點 SL1 與 SLM。PDF 第 9 頁第 2 欄圖式簡單說明稱圖 2 為本發明 NAND 型非揮發性半導體記憶體等效電路圖。",
+                      "en": "The drawing shows an upright portrait equivalent-circuit diagram on Sheet 2 of 7 (PDF page 3), with caption printed as \"Fig. 2\". Memory 30 depicts series chains in blocks B1 (M115, M114, M100, ST1), B2 (ST2, M200, M215), continuation M315, and BN (STN, MN00, MN15), with top bit line BL1 tied at three junctions both to the series chains and to a common bottom line coupled to the transistor bodies, plus source line nodes SL1 and SLM. The brief description on PDF page 9 (col. 2) identifies FIG. 2 as an equivalent circuit diagram of a NAND type nonvolatile semiconductor memory according to the invention."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 10,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 3 of 7（PDF 第 4 頁）正向排版之佈局示意圖，圖名印作「Fig. 3」。記憶體 30 呈現三條水平位元線 BL1、BL2、BL3 與分組為區塊 B1（WL115 至 WL100）、B2（WL200 至 WL215）、續接 WL315 及 BN（WLN00 至 WLN15）之直向字元線交會，附九個 X 記號方格接觸符號（三列三行；每一行在 BL1–BL3 各一個，每條位元線共三個；表示導電插塞接觸）及位於 B1 與 B2 之間的源極線 SL1。圖 3 上方、BN 括弧左側之標籤中間字元印刷不全：原頁讀取與歷史 API 讀值記作「SLM」，第二次影像讀取記作「S_M」（依 Claude 整合主控之原頁檢視，同案圖 1 與圖 4 對應之源極線標號印為「SLM」；圖 4 不在原頁讀取者與第二次讀取者之待讀頁清單內），圖 3 兩個讀值並列記錄且不下定論。PDF 第 9 頁第 2 欄圖式簡單說明稱圖 3 為本發明 NAND 型非揮發性半導體記憶體佈局示意圖。",
+                      "en": "The drawing shows an upright portrait schematic layout diagram on Sheet 3 of 7 (PDF page 4), with caption printed as \"Fig. 3\". Memory 30 shows horizontal bit lines BL1, BL2, and BL3 crossing vertical word lines grouped into blocks B1 (WL115 to WL100), B2 (WL200 to WL215), continuation WL315, and BN (WLN00 to WLN15), nine X-marked square contact symbols (3 rows by 3 columns; each column has one on each of bit lines BL1–BL3, three per bit line; indicating conductive plug contacts), and vertical source line SL1 between B1 and B2. For the label above FIG. 3, left of the BN bracket, the middle character is incompletely printed: the primary reading and the historical API reading record \"SLM\" whereas the second image reading records \"S_M\" (per the Claude integration controller's original-page view, the corresponding source-line label in FIG. 1 and FIG. 4 of this publication is printed \"SLM\"; FIG. 4 is outside the primary and second readers' page list); both readings for FIG. 3 are recorded without adopting either. The brief description on PDF page 9 (col. 2) identifies FIG. 3 as a schematic diagram illustrating a layout of a NAND type nonvolatile semiconductor memory according to the present invention."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6710397B1",
@@ -7364,7 +7635,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 776262
               },
-              "filingDate": "2003-07-17"
+              "filingDate": "2003-07-17",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US6710397B1",
+                "reviewer": "Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                "reviewedOn": "2026-12-01",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 13,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/e6/1c/0b/9f5164fe6e68b1/US6710397.pdf",
+                  "pdfSHA256": "f2c278d649683dda894b7bd8e83e86d0922bb7f23a8a76027f9dd26caeaf6d84",
+                  "date": "2004-03-23",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 7
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US6710397B1",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種快閃記憶體，包含形成於第一導電型基板內第一導電型第一離子井上之記憶體單元區段、配置於基板內第一離子井下方之第二導電型第二離子井，以及位於記憶體單元區段一端之選擇電晶體；該選擇電晶體之第一端透過次位元線電性連接各記憶體單元之源極、第二端電性連接主位元線，且各單元之源極由第一導電型第一離子摻雜區及包覆並與其短路之第二導電型第二離子摻雜區組成。",
+                    "limitations": [
+                      "前言：一種快閃記憶體，包含：",
+                      "記憶體單元區段與第一離子井：一形成於第一導電型基板中第一導電型第一離子井上之記憶體單元區段；",
+                      "第二離子井：一配置於該基板中該第一離子井下方之第二導電型第二離子井；以及",
+                      "選擇電晶體、分割位元線與短路源極：一選擇電晶體（原文印作「an selection transistor」），位於該記憶體單元區段之一端，其中該選擇電晶體之第一端透過次位元線電性連接至每一該記憶體單元之源極，第二端電性連接至主位元線，且每一該記憶體單元之源極由第一導電型第一離子摻雜區，以及包覆該第一離子摻雜區並與該第一離子摻雜區短路之第二導電型第二離子摻雜區組成。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 13 頁（第 7–8 欄）原生文字層共列 9 項請求項，僅請求項 1 為獨立項。附屬項 2–9 皆依附請求項 1（2、4、6、7、8、9 直接依附 1；3→2；5→4），進一步界定於第一離子井內形成 PMOS 選擇電晶體（請求項 2–3）、於第二離子井上方實質上鄰接第一離子井之第二導電型第三離子井（P 井）內形成 NMOS 選擇電晶體（請求項 4–5）、N 型／P 型導電型（請求項 6）、穿透式或表面連接式金屬短路結構（請求項 7–8）及位於選擇電晶體與單元區段間之隔離結構（請求項 9）。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1A–3B 說明書正文（PDF 第 10–12 頁第 1–5 欄原生文字層）：背景技術以圖 1A–1B 說明習知快閃記憶體（N 型基板 10、深 P 井 12，所有記憶體單元形成於同一 N 井 14 上，位元線 30 穿透源極 22 與 P 型離子區 28）有位元線過載與干擾問題；實施方式以圖 2A–2B 說明第一分割位元線實施例（基板 50 含 N 型區 62、深 P 井 64 與 N 井 66；位元線選擇元件 56 如 P 通道 MOS 電晶體連接主位元線 58 與次位元線 60，另稱 82 為另一控制位元線選擇元件、讀取記憶體單元 52 時（56 連接、82 斷開）次位元線 86 處於懸置狀態；區段 70／72；隔離結構 68），並以圖 3A–3B 說明第二實施例（基板 100 含 N 型區 114、深 P 井 116 及由 P 井 120 與 N 井 122／130 構成之複合井區 118；P 井 120 內配置位元線選擇元件 106 如 N 通道 MOS 電晶體，連接主位元線 110 與次位元線 112，具隔離結構 108）。（二）圖 1A–3B 以外之圖式與實施例（僅原生文字層）：圖 4A 為圖 3A 記憶體裝置之局部放大圖，圖 4B–4D 為記憶體單元汲極結構變化；圖 5A–5B 為穿透式與表面橋接式金屬短路連接；圖 6A–6C 為抹除、程式化與讀取偏壓操作。（三）未判讀與未核實範圍：由原頁影像讀取的只有 PDF 第 2、3、4、11、13 頁；原頁讀取者與第二次讀取者沒有由影像判讀其餘各頁，引用的說明書段落（含第 10、12 頁及第 11 頁之實施方式段落；第 11 頁僅圖式簡單說明由影像讀取）只憑原生 PDF 文字層。PDF 第 11 頁第 3–4 欄圖式簡單說明原文印作「FIGS. 1A shows」與「according another preferred embodiment」，且圖 2A–2B 與圖 3A–3B 採合併條目。（四）請求項 1 與說明書邊界：請求項 1 未指定選擇電晶體為第一離子井內 PMOS 或第三離子井內 NMOS（請求項 2–5）、N 型／P 型導電型的分配（請求項 6）、金屬短路幾何型態（請求項 7–8）或隔離結構（請求項 9），亦未限定說明書（圖 6A–6C）所載之操作電壓。先前批次接觸紀錄：本案第一階段原頁讀取前，與本案共用封包之歷史 OpenAI API 請求項 1 輸出曾由先前批次（Claim42）的 root 讀取者（Claude）於 US6677198B2 之請求項 1 比對紀錄使用；共用封包之簡要說明輸出曾由先前批次（Claim42、Claim59、Claim66）的 root 讀取者（Claude）於 US6677198B2（Claim42）、US6639842B1（Claim59）及 US6654284B2（Claim59 與 Claim66）之簡要說明比對紀錄（API 圖頁紀錄中的簡要說明部分）使用，該等先前批次讀取者當時是否檢視本案條目未有紀錄（本案附圖欄無他案共用紀錄，原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過）。第一階段原頁讀取與先前各版候選草稿由 Gemini 4 Neon Medium 完成；最終修訂（更正特定片語及本撰寫與審查說明）由擔任整合主控的 Grok Bot 撰寫；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4b-c1、fig-r4 與 brief-r6b，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前的文字審查由 Claude API（Anthropic claude-sonnet-5-5）執行，與 Gemini 原頁讀取者及草稿作者不同供應商，與先前的 Claude 整合主控同供應商；最終修訂的文字審查與同位元組結案審查由 Grok Bot 執行，與其撰寫者為同一方（不是另一位審查者），另由撰寫者以外的審查者所做的一次確認審查記於稽核檔；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a flash memory comprising a sector of memory cells formed on a first ion well of a first conductivity type in a substrate of the first conductivity type, a second ion well of a second conductivity type underneath the first ion well in the substrate, and a selection transistor at one end of the sector having a first end electrically connected to a source of each memory cell through a sub-bit line and a second end electrically connected to a main bit line, where each cell's source consists of a first ion doped region of the first conductivity type surrounded by and short-circuited with a second ion doped region of the second conductivity type.",
+                    "limitations": [
+                      "Preamble: A flash memory comprising:",
+                      "Memory cell sector and first ion well: a sector of memory cells formed on a first ion well of first conductivity type in a substrate of the first conductivity type;",
+                      "Second ion well: a second ion well of second conductivity type disposed underneath the first ion well in the substrate; and",
+                      "Selection transistor, divided bit lines, and short-circuited source: an selection transistor (as printed) located at one end of the sector of memory cells, wherein the selection transistor has a first end electrically connected to a source of each of the memory cells through a sub-bit line and a second end electrically connected to a main bit line, and wherein the source of each of the memory cells consists of a first ion doped region of the first conductivity type and a second ion doped region of the second conductivity type that surrounds the first ion doped region and is short-circuited with the first ion doped region."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF page 13 (columns 7–8) lists 9 claims in total, with Claim 1 as the sole independent claim. Claims 2–9 all depend from Claim 1 (Claims 2, 4, 6, 7, 8, and 9 directly from 1; Claim 3 from 2; Claim 5 from 4), adding formation of a PMOS selection transistor inside the first ion well (Claims 2–3), formation of an NMOS selection transistor inside a third ion well of the second conductivity type (P-well) that substantially abuts upon the first ion well and is formed above the second ion well (Claims 4–5), N-type/P-type conductivity types (Claim 6), metal short-circuit structures penetrating or bridging exposed areas of the two source doped regions (Claims 7–8), and an isolation structure between the selection transistor and the sector (Claim 9). Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claim, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1A–3B (native PDF text layer, PDF pages 10–12, columns 1–5): the Background describes prior-art flash memory (FIGS. 1A–1B: N-type substrate 10, deep P-well 12, and all memory cells formed on the same N-well 14, with bit line 30 penetrating source 22 and P-type ion region 28) suffering from overloading and disturbance; Detailed Description describes the first divided-bit-line embodiment (FIGS. 2A–2B: substrate 50 having N-type region 62, deep P-well 64, and N-well 66; bit line selection device 56 such as a P-channel MOS transistor linking main bit line 58 to sub bit line 60, with 82 described as another control bit line selection device and sub bit line 86 in a suspended state when memory cell 52 is read (device 56 connected and 82 disconnected); sectors 70/72; isolation structure 68) and the second embodiment (FIGS. 3A–3B: substrate 100 having N-type region 114, deep P-well 116, and combined well region 118 of P-well 120 and N-wells 122/130; bit line selection device 106 such as an N-channel MOS transistor in P-well 120 linking main bit line 110 to sub bit line 112 with isolation structure 108). (2) Other figures beyond FIGS. 1A–3B (native PDF text layer only): FIG. 4A shows a locally enlarged view of the memory device of FIG. 3A and FIGS. 4B–4D show memory-cell drain variants; FIGS. 5A–5B show penetrating and surface-bridging metal layers short-circuiting source and P-type ion region; FIGS. 6A–6C show erasing, programming, and reading bias conditions. (3) Unread and unverified scope: only PDF pages 2, 3, 4, 11, and 13 were read from original page images; the primary reader and second image reader did not visually inspect any other pages, and cited specification passages (including PDF pages 10 and 12 and the Detailed Description on PDF page 11, where only the brief description was image-read) rely on the native PDF text layer alone. In the brief description on PDF page 11 (cols. 3–4), the printed text reads \"FIGS. 1A shows\" and \"according another preferred embodiment\" verbatim, and merged entries cover FIGS. 2A–2B and FIGS. 3A–3B. (4) Claim 1 versus specification: Claim 1 does not specify whether the selection transistor is PMOS in the first ion well or NMOS in a third ion well (Claims 2–5), the N-type/P-type conductivity assignments (Claim 6), the metal short-circuit geometry (Claims 7–8), or the isolation structure (Claim 9), nor does it restrict the operating voltages disclosed in the specification (FIGS. 6A–6C). Prior-batch contact: before Claim80 primary reading, the shared-packet historical OpenAI API Claim 1 output was used in Claim42's Claim 1 comparison record for US6677198B2 by the prior-batch (Claim42) root reader (Claude), and the shared-packet brief-description output was used in brief-description comparison records (the brief-description part of the API figure records) for US6677198B2 (Claim42), US6639842B1 (Claim59), and US6654284B2 (Claim59 and Claim66) by the prior-batch (Claim42, Claim59, and Claim66) root readers (Claude); whether those prior-batch readers saw US6710397B1's entries is not recorded (the figure field has zero other-case shared-output records; no pre-existing AGY run existed; Stage 1 packet isolation passed). Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r4, and brief-r6b, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 10,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "本案沒有不帶字母的圖 1–3，圖號照原頁讀取。圖中可見同置於 Sheet 1 of 8（PDF 第 2 頁）直向排版之圖 1A 與圖 1B，圖名分別印作「Fig. 1A Prior art」與「Fig. 1B Prior art」。圖 1A（剖面圖）由下而上標示 N-type substrate（10）、Deep P-well（12）與 N-well（14）三層結構，N-well 14 上方排列十六個堆疊閘極單元（相鄰兩接觸之間各兩個，兩端各一個），並有八支垂直接觸自上方導體線 30 向下延伸，另標示括弧 20（含 24、26）、標號 22、虛線框 16 及區域 28 與 18。圖 1B（電路示意圖）繪有八個浮動閘極電晶體（成四對水平排列），各對共用節點向上連接頂部線 30、向下經二極體／接面符號 32 接地，另端連接底部線 DL，虛線框 16 框出第二對中的一個浮動閘極電晶體及其共用節點。PDF 第 11 頁第 3–4 欄圖式簡單說明（原文印作「FIGS. 1A shows」）稱圖 1A 為習知快閃記憶體位元線配置、圖 1B 為習知快閃記憶體電路配置。",
+                      "en": "This patent has no unlettered FIGS. 1–3; figure labels follow the original-page reading. The drawing shows FIGS. 1A and 1B sharing Sheet 1 of 8 (PDF page 2) in portrait orientation, with captions printed as \"Fig. 1A Prior art\" and \"Fig. 1B Prior art\". In FIG. 1A (cross-sectional view), three stacked layers are labeled N-type substrate (10), Deep P-well (12), and N-well (14); along N-well 14 sit sixteen stacked-gate cells (two between each pair of adjacent contacts and one at each end) with eight vertical contacts descending from upper conductive line 30, with brace 20 grouping 24 and 26, label 22, dashed outline 16, and regions 28 and 18. In FIG. 1B (circuit schematic), eight floating-gate transistors are arranged in four pairs whose shared nodes connect upward to top line 30 and downward through diode/junction symbol 32 to ground, with opposite terminals tied to bottom line DL and dashed box 16 enclosing one floating-gate transistor of the second pair with its shared node. The brief description on PDF page 11 (cols. 3–4, printed verbatim as \"FIGS. 1A shows\") identifies FIG. 1A as a bit-line configuration and FIG. 1B as a circuit layout of a conventional flash memory."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 11,
+                    "discussionColumn": 4,
+                    "note": {
+                      "zh": "本案沒有不帶字母的圖 1–3，圖號照原頁讀取。圖中可見同置於 Sheet 2 of 8（PDF 第 3 頁）直向排版之圖 2A 與圖 2B，圖名分別印作「Fig. 2A」與「Fig. 2B」。圖 2A（剖面圖）以括弧 50 標示 N-type substrate（62）、Deep P-well（64）與 N-well（66）；N-well 66 上設左側區段 72（含單元 76、74，連至次位元線 86）與右側區段 70（含單元 52、54，連至次位元線 60），兩側以橢圓隔離結構（右側標示 68）與中央選擇區域 56（區域 82、78、80）隔開，主位元線 58 經中央插塞連至區域 78 並耦合次位元線 86 與 60。圖 2B（電路示意圖）顯示頂部主位元線 58 經虛線框 PMOS 選擇電晶體 56 連接次位元線 60，次位元線 60 連接七個浮動閘極電晶體（前兩單元以虛線框標示 52、54，最右側單元前有省略號），其另端接至底部線 DL。PDF 第 11 頁圖式簡單說明以合併條目一併說明圖 2A 與 2B。",
+                      "en": "This patent has no unlettered FIGS. 1–3; figure labels follow the original-page reading. The drawing shows FIGS. 2A and 2B sharing Sheet 2 of 8 (PDF page 3) in portrait orientation, with captions printed as \"Fig. 2A\" and \"Fig. 2B\". In FIG. 2A (cross-sectional view), brace 50 groups N-type substrate (62), Deep P-well (64), and N-well (66); on N-well 66 sit left sector 72 (cells including 76, 74) on sub bit line 86 and right sector 70 (cells including 52, 54) on sub bit line 60, separated by oval isolation structures (right labeled 68) from central selection region 56 (regions 82, 78, 80) linking main bit line 58 to sub bit lines 86 and 60. In FIG. 2B (circuit schematic), top main bit line 58 connects through dashed-box PMOS selection transistor 56 to sub bit line 60, which feeds seven depicted floating-gate transistors (first pair boxed as 52 and 54, ellipsis before the rightmost cell) tied on their opposite terminals to bottom line DL. The merged brief-description entry on PDF page 11 covers FIGS. 2A and 2B together."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 4,
+                    "discussionPage": 12,
+                    "discussionColumn": 5,
+                    "note": {
+                      "zh": "本案沒有不帶字母的圖 1–3，圖號照原頁讀取。圖中可見同置於 Sheet 3 of 8（PDF 第 4 頁）直向排版之圖 3A 與圖 3B，圖名分別印作「Fig. 3A」與「Fig. 3B」。圖 3A（剖面圖）以括弧 100 標示 N-type substrate（114）、Deep P-well（116）與複合井 118（含左 N-well 130、中央 P-well 120、右 N-well 122）；左右單元區段（右側含虛線框單元 102、104）以橢圓隔離結構（右側標示 108）與中央 P-well 120 內之選擇電晶體結構（132、106、126、128）隔開，主位元線 110 連接左右次位元線（右側標示 112）。圖 3B（電路示意圖）顯示頂部主位元線 110 經虛線框 NMOS 選擇電晶體 106 連接次位元線 112，次位元線 112 連接六個浮動閘極電晶體（前兩單元以虛線框標示 102、104），其另端連接底部線 DL。PDF 第 11 頁圖式簡單說明（原文印作「according another preferred embodiment」）以合併條目一併說明圖 3A 與 3B。",
+                      "en": "This patent has no unlettered FIGS. 1–3; figure labels follow the original-page reading. The drawing shows FIGS. 3A and 3B sharing Sheet 3 of 8 (PDF page 4) in portrait orientation, with captions printed as \"Fig. 3A\" and \"Fig. 3B\". In FIG. 3A (cross-sectional view), brace 100 groups N-type substrate (114), Deep P-well (116), and combined well 118 comprising left N-well 130, central P-well 120, and right N-well 122; left and right cell sectors (right including dashed-box cells 102, 104) are separated by oval isolation structures (right labeled 108) from selection transistor structures (132, 106, 126, 128) in P-well 120 linking main bit line 110 to sub bit lines (right labeled 112). In FIG. 3B (circuit schematic), top main bit line 110 connects through dashed-box NMOS selection transistor 106 to sub bit line 112, which feeds six floating-gate transistors (first pair boxed as 102 and 104) whose opposite terminals connect to bottom line DL. The merged brief-description entry on PDF page 11 (printed verbatim as \"according another preferred embodiment\") covers FIGS. 3A and 3B together."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US6441443B1",
@@ -65192,7 +65550,94 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 887784
               },
-              "filingDate": "2007-02-23"
+              "filingDate": "2007-02-23",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7447060B2",
+                "reviewer": "Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4x-c1, fig-r5, and brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                "reviewedOn": "2026-12-01",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 8,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/b0/60/f1/15624b14f10395/US7447060.pdf",
+                  "pdfSHA256": "91dc4c44f087a4f5fc1c81798bf4ae96eba10b64a665929b69c871643dfd0cdf",
+                  "date": "2008-11-04",
+                  "dateKind": "published",
+                  "page": 7,
+                  "printedColumn": 8
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US7447060B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種用於磁性穿隧接面（MTJ）位元陣列之方法，該陣列包含具 stuck-at-mid 狀態之第一位元及未具該狀態之第二位元。方法包含將陣列暴露於高於最大規格操作溫度之循環溫度、施加低於造成第一位元產生 stuck-at-mid 狀態之操作電壓的循環電壓，並於維持該循環溫度與循環電壓下循環操作陣列，使具 stuck-at-mid 狀態之第一位元交替（原文印作「alternatingly」）置於第一穩定態與第二穩定態。",
+                    "limitations": [
+                      "前言：於一包含具 stuck-at-mid 狀態之第一位元及未具該 stuck-at-mid 狀態之第二位元的磁性穿隧接面位元陣列中，該方法包含下列步驟：",
+                      "溫度暴露：將該磁性穿隧接面位元陣列暴露於高於最大規格操作溫度之循環溫度；",
+                      "電壓施加：對該磁性穿隧接面位元陣列施加低於造成該第一位元產生該 stuck-at-mid 狀態之操作電壓的循環電壓；以及",
+                      "交替循環：在維持該（原文印作「the the」）循環溫度與該循環電壓之同時，循環操作該磁性穿隧接面位元陣列，使具該 stuck-at-mid 狀態之第一位元交替（原文印作「alternatingly」）置於第一穩定態與第二穩定態。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 7–8 頁（第 8–10 欄）原生文字層共列 20 項請求項，含三項獨立項（請求項 1、8、14）。依附請求項 1 之請求項 2–7（2→1、3→2、4→2、5→4、6→5、7→6）依序新增循環前於高溫高壓進行預燒測試（請求項 2）、預燒後實質上立即開始循環（請求項 3）、exposing、applying、cycling、performing 各步驟皆以預燒測試設備執行（請求項 4）、循環溫度實質上等於預燒高溫（請求項 5）、將第二位元維持於單一穩定態（請求項 6），以及循環與維持操作依序於三小時內完成（請求項 7）。獨立項 8（附屬項 9–13）界定施加強度足以消除 stuck-at-mid 且不致使他位元產生該狀態之磁場；獨立項 14（附屬項 15–20）界定載於一或多個實體媒體之電腦程式產品，用以解除自由磁性層中之不穩定渦旋。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1–3 說明書正文（PDF 第 4 頁第 1 欄原生文字層）：背景技術以圖 1（剖面：固定磁性層 102、穿隧阻障層 104、自由磁性層 106 與讀取電流 108）與圖 2（平面：兩條大致互相垂直的寫入線 202、204 與自由磁性層 106 之磁矩 210）說明習知 MRAM MTJ 100，並以圖 3（平面：寫入線 302、304、自由磁性層 306、主磁矩 310 與具不穩定磁矩之渦旋 308）說明呈現 “stuck-at-mid” 問題（阻值介於 “0” 與 “1” 之間）之另一習知 MTJ 300。（二）圖 1–3 以外之圖式與實施例（僅原生文字層，PDF 第 4–6 頁）：圖 4 為習知測試方法 400（熱測、預燒、冷測、品保）流程圖；圖 5–7 為測試與記憶體調理方法 500 及記憶體調理程序 600、700 之流程圖。（三）未判讀與未核實範圍：由原頁影像讀取的只有 PDF 第 2、4、7 頁；原頁讀取者與第二次讀取者沒有由影像判讀其餘各頁，引用的說明書段落只憑原生 PDF 文字層（依原頁讀取備註，圖 4 與圖 1–3 同在 Sheet 1 of 2，即 PDF 第 2 頁）。請求項 1（PDF 第 7 頁第 8 欄）原頁印作重複詞「the the」（原頁讀取與第二次影像讀取均如實轉寫「the the」，歷史 OpenAI API 讀值省略一個「the」），且第三步驟原頁印作「alternatingly placed」（原頁讀取與第二次影像讀取原作「alternately」，既有 OpenAI 讀值與原生 PDF 文字層同為「alternatingly」，依整合主控的原頁檢視更正此一字為「alternatingly」）；惟因整合主控方（Claude）曾於 Claim74 處理 US7465589B2 時使用與本案共用封包之請求項 1 歷史 API 輸出（任務族 claim-r4x-c1），整合主控就「the the」與「alternatingly」所作之原頁檢視不得稱為不受影響的確認。PDF 第 4 頁第 2 欄圖 3 簡單說明之 “stuck-at-mid” 印為成對彎引號（勘誤表已將原頁讀取之直引號與原頁、第二次影像讀取及歷史 API 讀值對齊）。（四）請求項 1 與說明書邊界：請求項 1 界定溫壓循環方法，未要求事前預燒測試（請求項 2）、預燒後實質上立即開始循環（請求項 3）、exposing、applying、cycling、performing 各步驟皆以預燒測試設備執行（請求項 4）、循環溫度實質上等於預燒高溫（請求項 5）、將第二位元維持於單一穩定態（請求項 6），或於三小時內依序完成循環與維持操作（請求項 7）；另獨立項 8（附屬項 9–13）界定施加強度足以消除 stuck-at-mid 且不致使他位元產生該狀態之磁場的方法，獨立項 14（附屬項 15–20）界定載於一或多個實體媒體之電腦程式產品（其中附屬項 19 界定以預燒測試設備進行事前預燒測試，附屬項 20 依附於請求項 19 並界定於該預燒測試中施加磁場）。先前批次接觸紀錄：本案第一階段原頁讀取前，與本案共用封包之歷史 OpenAI API 請求項 1 輸出（任務族 claim-r4x-c1）曾由先前批次（Claim74）的 root 讀取者（Claude）於 US7465589B2 之請求項 1 比對紀錄使用；共用封包之附圖輸出曾由先前批次（Claim74）的 root 讀取者（Claude）於 US7465589B2 之 API 圖頁紀錄使用；共用封包之簡要說明輸出曾由先前批次（Claim49、Claim74）的 root 讀取者（Claude）於 US7433243B2（Claim49）及 US7465589B2（Claim74）之簡要說明比對紀錄（API 圖頁紀錄中的簡要說明部分）使用，該等先前批次讀取者當時是否檢視本案條目未有紀錄（原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過）。第一階段原頁讀取與先前各版候選草稿由 Gemini 4 Neon Medium 完成；最終修訂（更正特定片語及本撰寫與審查說明）由擔任整合主控的 Grok Bot 撰寫；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4x-c1、fig-r5 與 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前的文字審查由 Claude API（Anthropic claude-sonnet-5-5）執行，與 Gemini 原頁讀取者及草稿作者不同供應商，與先前的 Claude 整合主控同供應商；最終修訂的文字審查與同位元組結案審查由 Grok Bot 執行，與其撰寫者為同一方（不是另一位審查者），另由撰寫者以外的審查者所做的一次確認審查記於稽核檔；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a method in an array of magnetic tunnel junction (MTJ) bits that includes first bits with a stuck-at-mid condition and second bits without it. The method exposes the array to a cycling temperature greater than a maximum specified operating temperature, applies a cycling voltage less than an operating voltage that caused the stuck-at-mid condition of the first bits, and—while maintaining that cycling temperature and cycling voltage—cycles the array so that the first bits with the stuck-at-mid condition are alternatingly placed in a first stable state and a second stable state.",
+                    "limitations": [
+                      "Preamble: In an array of magnetic tunnel junction bits that includes first bits with a stuck-at-mid condition and second bits without the stuck-at-mid condition, the method comprising the steps of:",
+                      "Temperature exposure: exposing the array of magnetic tunnel junction bits to a cycling temperature that is greater than a maximum specified operating temperature;",
+                      "Voltage application: applying a cycling voltage to the array of magnetic tunnel junction bits that is less than an operating voltage that caused the stuck-at-mid condition of the first bits; and",
+                      "Alternating cycling: while maintaining the the (as printed) cycling temperature and the cycling voltage, cycling the array of magnetic tunnel junction bits such that the first bits with the stuck-at-mid condition are alternatingly placed in a first stable state and a second stable state."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF pages 7–8 (columns 8–10) lists 20 claims in total, with three independent claims (Claims 1, 8, and 14). Claims 2–7 depend from Claim 1 (2→1, 3→2, 4→2, 5→4, 6→5, 7→6), adding a prior burn-in test at elevated temperature and elevated supply voltage (Claim 2), starting cycling substantially immediately after burn-in (Claim 3), performing each of the exposing, applying, cycling, and performing steps using burn-in test equipment (Claim 4), having the cycling temperature substantially the same as the elevated temperature (Claim 5), maintaining the second bits in one stable state (Claim 6), and completing cycling and operating sequentially within no more than three hours (Claim 7). Independent Claim 8 (dependent Claims 9–13) recites applying a magnetic field sufficient to eliminate a stuck-at-mid condition without inducing it in other bits; independent Claim 14 (dependent Claims 15–20) recites a computer program product encoded in one or more tangible media to break free an unstable vortex in a free magnetic layer. Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claims, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1–3 (native PDF text layer, PDF page 4, column 1): the Background introduces conventional MRAM MTJ 100 (FIG. 1 sectional view with fixed magnetic layer 102, tunnel barrier layer 104, free magnetic layer 106, and read current 108; FIG. 2 plan view with two substantially perpendicular write lines 202, 204 and magnetic moment 210 of free magnetic layer 106) and describes another conventional MTJ 300 (FIG. 3 plan view with write lines 302, 304, free magnetic layer 306, predominant magnetic moment 310, and vortices 308 having unstable magnetic moments) exhibiting a “stuck-at-mid” problem where resistance stays at an intermediate value between “0” and “1”. (2) Other figures beyond FIGS. 1–3 (native PDF text layer only, PDF pages 4–6): FIG. 4 is a flow diagram of conventional testing method 400 (Hot Test, Burn-In, Cold Test, QA); FIGS. 5–7 are flow diagrams of testing and memory conditioning method 500 and memory conditioning processes 600 and 700. (3) Unread and unverified scope: only PDF pages 2, 4, and 7 were read from original page images; the primary reader and second image reader did not visually inspect any other pages, and cited specification passages rely on the native PDF text layer alone (FIG. 4 shares Sheet 1 of 2, PDF page 2, with FIGS. 1–3 as noted in the primary reading). In Claim 1 (PDF page 7, col. 8), the original page prints duplicate \"the the\" (both primary reading and second image reading transcribe \"the the\" verbatim, whereas the historical OpenAI API reading omits one \"the\") and prints \"alternatingly placed\" in the third step (both the primary reading and the second image reading originally wrote \"alternately\", whereas the existing OpenAI reading and native PDF text layer have \"alternatingly\"; this single word in the primary transcription is corrected to \"alternatingly\" per the Claude integration controller's original-page view). Because the controller party (Claude) previously used the shared-packet historical API Claim 1 output (task family claim-r4x-c1) while processing Claim74 US7465589B2, the controller's original-page view for \"the the\" and \"alternatingly\" must not be described as an unaffected confirmation. In FIG. 3's brief description (PDF page 4, col. 2), “stuck-at-mid” uses paired curly quotation marks (erratum aligned the primary reading's straight quotes with the page, second reading, and historical API reading). (4) Claim 1 versus specification: Claim 1 recites the temperature/voltage cycling method without requiring prior burn-in testing (Claim 2), starting cycling substantially immediately after burn-in (Claim 3), performing each of the exposing, applying, cycling, and performing steps using burn-in test equipment (Claim 4), having the cycling temperature substantially the same as the elevated temperature (Claim 5), maintaining the second bits in one stable state (Claim 6), or completing cycling and operating sequentially within three hours (Claim 7); separately, independent Claim 8 (dependent Claims 9–13) recites a method of applying a magnetic field sufficient to eliminate a stuck-at-mid condition without causing other bits to develop it, and independent Claim 14 (dependent Claims 15–20) recites a computer program product encoded in one or more tangible media (with Claim 19 reciting prior burn-in using burn-in test equipment, and Claim 20 depending from Claim 19 and reciting applying a magnetic field during the burn-in test). Prior-batch contact: before Claim80 primary reading, the shared-packet historical OpenAI API Claim 1 output (task family claim-r4x-c1) was used in Claim74's Claim 1 comparison record for US7465589B2, the shared-packet figure output was used in Claim74's API figure record for US7465589B2, and the shared-packet brief-description output was used in brief-description comparison records (the brief-description part of the API figure records) for US7433243B2 (Claim49) and US7465589B2 (Claim74) by the prior-batch (Claim49 and Claim74) root readers (Claude); whether those prior-batch readers saw US7447060B2's entries is not recorded (no pre-existing AGY run existed; Stage 1 packet isolation passed). Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4x-c1, fig-r5, and brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 4,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見正向排版之剖面示意圖，與圖 2、圖 3 同置於 Sheet 1 of 2（PDF 第 2 頁），圖名印作「FIG. 1 (CONVENTIONAL)」。MTJ 100 由三層水平堆疊構成：頂層 106 內含兩支反向水平箭頭、較薄之中層 104、以及底層 102 內含一支向左箭頭，左側旁有一支向下垂直箭頭 108。PDF 第 4 頁第 2 欄圖式簡單說明稱圖 1 為習知 MRAM 位元單元磁性穿隧接面（MTJ）之簡化剖面圖。",
+                      "en": "The drawing shows an upright portrait sectional diagram sharing Sheet 1 of 2 (PDF page 2) with FIGS. 2 and 3, with caption printed as \"FIG. 1 (CONVENTIONAL)\". MTJ 100 consists of three stacked horizontal layers: top layer 106 with two opposing horizontal arrows, thinner middle layer 104, and bottom layer 102 with one leftward arrow, plus vertical downward arrow 108 along the left side. The brief description on PDF page 4 (col. 2) identifies FIG. 1 as a simplified sectional diagram of a Magnetic Tunnel Junction (MTJ) of a conventional MRAM bit cell."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 2,
+                    "discussionPage": 4,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見正向排版之平面示意圖，與圖 1、圖 3 同置於 Sheet 1 of 2（PDF 第 2 頁），圖名印作「FIG. 2 (CONVENTIONAL)」。習知 MTJ 100 呈現傾斜橢圓 106 置於垂直線 202 與水平線 204 之交點，斜向箭頭 210 沿橢圓長軸指向右上方。PDF 第 4 頁第 2 欄圖式簡單說明稱圖 2 為進一步說明圖 1 MTJ 之簡化平面圖。",
+                      "en": "The drawing shows an upright portrait plan diagram sharing Sheet 1 of 2 (PDF page 2) with FIGS. 1 and 3, with caption printed as \"FIG. 2 (CONVENTIONAL)\". Conventional MTJ 100 shows tilted oval 106 centered at the intersection of vertical line 202 and horizontal line 204, with diagonal arrow 210 extending along the major axis toward the upper right. The brief description on PDF page 4 (col. 2) identifies FIG. 2 as a simplified plan diagram further illustrating the MTJ of FIG. 1."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 2,
+                    "discussionPage": 4,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見正向排版之平面示意圖，與圖 1、圖 2 同置於 Sheet 1 of 2（PDF 第 2 頁），圖名印作「FIG. 3 (CONVENTIONAL)」。習知 MTJ 300 呈現傾斜橢圓 306 置於垂直線 302 與水平線 304 之交點，中央由較陡斜向箭頭 310 穿過，橢圓 306 內繪有三個皆標示 308 之小型彎曲渦旋箭頭。PDF 第 4 頁第 2 欄圖式簡單說明對 “stuck-at-mid” 印出成對彎引號（原頁讀取紀錄之直引號轉寫已由勘誤表更正以與原頁、第二次影像讀取及歷史 API 讀值一致），並稱圖 3 為呈現 “stuck-at-mid” 問題之另一習知 MTJ 簡化平面圖。",
+                      "en": "The drawing shows an upright portrait plan diagram sharing Sheet 1 of 2 (PDF page 2) with FIGS. 1 and 2, with caption printed as \"FIG. 3 (CONVENTIONAL)\". Conventional MTJ 300 shows tilted oval 306 centered at the intersection of vertical line 302 and horizontal line 304, crossed by steeper diagonal arrow 310, with three small curved vortex arrows each labeled 308 inside oval 306. The brief description on PDF page 4 (col. 2) prints paired curly quotation marks around “stuck-at-mid” (the primary reading's straight-quote transcription was corrected by erratum to match the page, the second image reading, and the historical API reading) and identifies FIG. 3 as a simplified plan diagram illustrating another conventional MTJ that exhibits a “stuck-at-mid” problem."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7502253B2",
@@ -65433,7 +65878,102 @@
                 "reviewTimeZone": "Etc/UTC",
                 "pdfByteLength": 1348938
               },
-              "filingDate": "2006-05-22"
+              "filingDate": "2006-05-22",
+              "claimReview": {
+                "schemaVersion": "1.0",
+                "status": "claim1-text-reviewed",
+                "claimNumber": 1,
+                "publicationId": "US7697321B2",
+                "reviewer": "Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r5, and brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                "reviewedOn": "2026-12-01",
+                "reviewTimeZone": "Etc/UTC",
+                "pdfPageCount": 14,
+                "source": {
+                  "url": "https://patentimages.storage.googleapis.com/d6/98/24/0c83bb5e404f1a/US7697321.pdf",
+                  "pdfSHA256": "538eab2b64d3f12eb5ab0ebf8d489171b602039cc695e413e8fc65b7d5d00054",
+                  "date": "2010-04-13",
+                  "dateKind": "published",
+                  "page": 13,
+                  "printedColumn": 12
+                },
+                "auditRef": "docs/research/patent-map/claim-review-batch80-audit.json#US7697321B2",
+                "evidenceScope": {
+                  "claim1": "text-reviewed",
+                  "dependentClaims": "boundary-notes-only",
+                  "figures": "figures-1-to-3-aligned",
+                  "specification": "disclosure-only",
+                  "currentTitle": "unverified",
+                  "legalStatus": "unverified",
+                  "globalFamily": "unverified",
+                  "measuredPerformance": "unverified"
+                },
+                "content": {
+                  "zh": {
+                    "summary": "請求項 1 界定一種具非揮發性儲存之電路，包含由第一磁性穿隧接面（MTJ）元件構成並耦合至第一節點之第一電阻元件、由第二 MTJ 元件構成並耦合至第二節點之第二電阻元件、第一與第二輸入分別耦合至第一與第二節點且具一輸出之感測放大器、用以傳導第一電流以將第一與第二 MTJ 元件設為不同之第一與第二電阻值的第一導體，以及用以傳導第二電流以將第一與第二 MTJ 元件設為不同之第三與第四電阻值的第二導體。",
+                    "limitations": [
+                      "前言：一種具非揮發性儲存之電路，包含：",
+                      "第一電阻元件：一由第一磁性穿隧接面（MTJ）元件構成之第一電阻元件；",
+                      "第一節點：一耦合至該第一電阻元件之第一節點；",
+                      "第二電阻元件：一由第二 MTJ 元件構成之第二電阻元件；",
+                      "第二節點：一耦合至該第二電阻元件之第二節點；",
+                      "感測放大器：一感測放大器，具耦合至該第一節點之第一輸入、耦合至該第二節點之第二輸入及一輸出；",
+                      "第一導體：一配置以傳導第一電流之第一導體，用以將該第一 MTJ 元件設為第一電阻值並將該第二 MTJ 元件設為不同於該第一電阻值之第二電阻值；以及",
+                      "第二導體：一配置以傳導第二電流之第二導體，用以將該第一 MTJ 元件設為第三電阻值並將該第二 MTJ 元件設為不同於該第三電阻值之第四電阻值。"
+                    ],
+                    "dependentClaimBoundary": "PDF 第 13–14 頁（第 12–14 欄）原生文字層共列 17 項請求項，含三項獨立項（請求項 1、9、13）。依附請求項 1 之請求項 2–8（2、3、4、6 直接依附 1；5→4；7→6；8→7）進一步界定電壓差感測（請求項 2）、第一 MTJ 元件相對於第一導體之磁矩向量實質上不同於第二 MTJ 之磁矩向量（請求項 3）、電流差感測與四電晶體感測放大器（請求項 4–5）、耦合至感測放大器輸出之揮發性儲存元件（請求項 6）及程式化模組與三電晶體電路（請求項 7–8）。獨立項 9（附屬項 10–12）界定採第一與第二多 MTJ 電阻梯之儲存裝置；獨立項 13（附屬項 14–17）界定設定 MTJ 電阻值與讀取非揮發性單元狀態（含電源狀態轉換）之方法。請求項 1 全文與請求項 2 開頭由原頁影像讀取；請求項數、依附關係、獨立項及請求項 2 開頭以外之文字取自原生 PDF 文字層之整理，未由影像逐項核實。",
+                    "specificationBoundary": "（一）圖 1–3 說明書正文（PDF 第 8–9 頁第 1–4 欄原生文字層）：實施方式以圖 1 說明記憶體裝置／系統 100（揮發性儲存元件 106、程式化模組 101、非揮發性儲存元件 102、感測放大器 104 及訊號 PGB、LDB、PL0、PL1、DP、DN、NVDB、D、CK、Q、QB、QI、QIB），以圖 2 說明元件 102／200 之部分邏輯與部分電路圖（說明書先逐項記述 MTJ 電阻 208–222 之電極連接，並以 LDB 經反相器 224 控制接於電阻 214 第二電極之電晶體 206，操作段再載明 VDD 經電阻梯 222、220、218、216（輸出 DP）與 208、210、212、214（輸出 DN）分壓），並以圖 3 說明佈局 300（八個 MTJ 元件 306–320，上方配置第一電流線 302、下方配置第二電流線 304，連接 VDD 與 PL0／PL1）。（二）圖 1–3 以外之圖式與實施例（僅原生文字層，PDF 第 9–12 頁）：圖 4–6 說明可與圖 1 之非揮發性儲存元件搭配使用之揮發性儲存元件 400、感測放大器 104 與程式化模組 101 之電晶體電路；圖 7–8 說明電阻元件 700 剖面與約 45 度偏置上視圖；圖 9–10 說明替代感測放大器 900 與雙 MTJ 非揮發性儲存元件 901／1000。（三）未判讀與未核實範圍：由原頁影像讀取的只有 PDF 第 2、3、8、13 頁；原頁讀取者與第二次讀取者沒有由影像判讀其餘各頁，引用的說明書段落只憑原生 PDF 文字層。請求項 1 的三方讀值（原頁讀取、第二次影像讀取、既有 OpenAI API 讀值）逐字相同；範圍內圖頁與圖式簡單說明的各讀值之間沒有紀錄差異。（四）請求項 1 與說明書邊界：請求項 1 界定雙 MTJ 元件、雙導體與感測放大器之電路，未要求電壓差感測（請求項 2）、第一與第二 MTJ 磁矩向量實質不同（請求項 3）、電流差感測或四電晶體感測放大器（請求項 4–5）、揮發性儲存元件（請求項 6），或程式化模組與三電晶體電路（請求項 7–8）；另獨立項 9 界定具第一與第二多 MTJ 電阻梯之儲存裝置（請求項 9 含第一至第四 MTJ、請求項 10 含第五至第八 MTJ、請求項 11 為電壓差感測、請求項 12 為耦合至感測放大器之揮發性儲存元件），獨立項 13（附屬項 14–17）界定設定電阻梯 MTJ 電阻值與讀取單元狀態之方法（含電源狀態轉換與設定揮發性儲存元件）。先前批次接觸紀錄：本案於請求項 1、附圖與圖式簡單說明三欄皆無任何先前批次他案紀錄使用本案歷史 OpenAI API 輸出檔；原頁讀取前無既有 AGY 執行，第一階段封包隔離查核通過。第一階段原頁讀取與先前各版候選草稿由 Gemini 4 Neon Medium 完成；最終修訂（更正特定片語及本撰寫與審查說明）由擔任整合主控的 Grok Bot 撰寫；第二次影像讀取由 AGY gemini-4-hydrogen-high 執行（與原頁讀取者及草稿作者同供應商、不同模型、分開執行）。既有 OpenAI API 讀值（claim-r4b-c1、fig-r5 與 brief-r5，本機 150 dpi 灰階渲染各通道與 API 影像相同）為先前輪次之跨供應商歷史紀錄。先前的文字審查由 Claude API（Anthropic claude-sonnet-5-5）執行，與 Gemini 原頁讀取者及草稿作者不同供應商，與先前的 Claude 整合主控同供應商；最終修訂的文字審查與同位元組結案審查由 Grok Bot 執行，與其撰寫者為同一方（不是另一位審查者），另由撰寫者以外的審查者所做的一次確認審查記於稽核檔；本候選不宣稱審查結果。",
+                    "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。"
+                  },
+                  "en": {
+                    "summary": "Claim 1 recites a circuit with non-volatile storage comprising a first resistive element comprised of a first magnetic tunnel junction (MTJ) element coupled to a first node, a second resistive element comprised of a second MTJ element coupled to a second node, a sense amplifier with first and second inputs coupled to the first and second nodes and an output, a first conductor disposed to conduct a first current to set the first and second MTJ elements to different first and second resistive values, and a second conductor disposed to conduct a second current to set the first and second MTJ elements to different third and fourth resistive values.",
+                    "limitations": [
+                      "Preamble: A circuit with non-volatile storage, comprising:",
+                      "First resistive element: a first resistive element comprised of a first magnetic tunnel junction (MTJ) element;",
+                      "First node: a first node coupled to the first resistive element;",
+                      "Second resistive element: a second resistive element comprised of a second MTJ element;",
+                      "Second node: a second node coupled to the second resistive element;",
+                      "Sense amplifier: a sense amplifier having a first input coupled to the first node, a second input coupled to the second node, and an output;",
+                      "First conductor: a first conductor disposed to conduct a first current to set the first MTJ element to a first resistive value and the second MTJ element to a second resistive value different from the first resistive value; and",
+                      "Second conductor: a second conductor disposed to conduct a second current to set the first MTJ element to a third resistive value and to set the second MTJ element to a fourth resistive value different from the third resistive value."
+                    ],
+                    "dependentClaimBoundary": "The native PDF text layer of PDF pages 13–14 (columns 12–14) lists 17 claims in total, with three independent claims (Claims 1, 9, and 13). Claims 2–8 depend from Claim 1 (Claims 2, 3, 4, and 6 directly from 1; Claim 5 from 4; Claim 7 from 6; Claim 8 from 7), adding voltage-difference sensing (Claim 2), a magnetic moment vector of the first MTJ element relative to the first conductor substantially different from that of the second MTJ (Claim 3), current-difference sensing and four-transistor sense-amplifier structure (Claims 4–5), a volatile storage element coupled to the sense-amplifier output (Claim 6), and a program module and its three-transistor circuit (Claims 7–8). Independent Claim 9 (dependent Claims 10–12) recites a storage device using first and second multi-MTJ resistive ladders; independent Claim 13 (dependent Claims 14–17) recites a method of setting MTJ resistive values and reading the non-volatile cell state, including power-state transitions. Claim 1 in full and the start of Claim 2 were read from the original page image; the claim count, dependency relations, independent claims, and claim text after the start of Claim 2 are taken from a compilation of the native PDF text layer and were not verified item by item on page images.",
+                    "specificationBoundary": "(1) Specification text for FIGS. 1–3 (native PDF text layer, PDF pages 8–9, columns 1–4): Detailed Description describes memory device / system 100 (FIG. 1: volatile storage element 106, program module 101, non-volatile storage element 102, sense amplifier 104, signals PGB, LDB, PL0, PL1, DP, DN, NVDB, D, CK, Q, QB, QI, QIB), partial logic and partial circuit diagram of non-volatile storage element 102 / 200 (FIG. 2: the specification prose lists electrode connections across MTJ resistors 208–222 with transistor 206 coupled to resistor 214's second electrode and controlled by LDB via inverter 224, and in operation states that VDD is divided across the resistor ladder 222, 220, 218, 216 for output DP and the resistor ladder 208, 210, 212, 214 for output DN), and layout 300 (FIG. 3: eight MTJ elements 306–320 with first current line 302 above and second current line 304 underneath, coupled between VDD and PL0/PL1). (2) Other figures beyond FIGS. 1–3 (native PDF text layer only, PDF pages 9–12): FIGS. 4–6 describe transistor-level circuits for volatile storage element 400, sense amplifier 104, and program module 101 that can be used in conjunction with the non-volatile storage element of FIG. 1; FIGS. 7–8 describe resistive element 700 cross-section and approximately 45-degree offset top-down view; FIGS. 9–10 describe alternative sense amplifier 900 and two-MTJ non-volatile storage element 901 / 1000. (3) Unread and unverified scope: only PDF pages 2, 3, 8, and 13 were read from original page images; the primary reader and second image reader did not visually inspect any other pages, and cited specification passages rely on the native PDF text layer alone. For Claim 1, all three readings (primary reading, second image reading, and historical OpenAI API reading) matched word for word; across the in-scope figure pages and brief description, there are zero recorded differences among the readings. (4) Claim 1 versus specification: Claim 1 recites a two-MTJ-element circuit with first and second conductors and a sense amplifier without requiring voltage-difference sensing (Claim 2), a substantially different magnetic moment vector between the first and second MTJs (Claim 3), current-difference sensing or a four-transistor sense amplifier (Claims 4–5), a volatile storage element (Claim 6), or a program module and its three-transistor circuit (Claims 7–8); separately, independent Claim 9 recites a storage device with first and second multi-MTJ resistive ladders (first through fourth MTJs in Claim 9; fifth through eighth MTJs in Claim 10; voltage-difference sensing in Claim 11; a volatile storage element coupled to the sense amplifier in Claim 12), and independent Claim 13 (dependent Claims 14–17) recites a method of setting ladder MTJ resistive values and reading cell state, including power-state transitions and setting a volatile storage element. Prior-batch contact: zero prior-batch root records for other cases named any of US7697321B2's historical OpenAI API outputs across Claim 1, figures, or brief description; no pre-existing AGY run existed; Stage 1 packet isolation passed. Stage 1 primary reading and the earlier candidate drafts were by Gemini 4 Neon Medium; the final revision (corrections of specific phrases and this authorship and review statement) was written by Grok Bot acting as integration controller; second image readings were by AGY gemini-4-hydrogen-high (same vendor as the primary reader and draft author, different model, separate runs). Existing OpenAI API readings (claim-r4b-c1, fig-r5, and brief-r5, greyscale local 150 dpi render matching the API image in each channel) are historical cross-provider records. Earlier text reviews were by the Claude API (Anthropic claude-sonnet-5-5), a different provider from the Gemini primary reader and draft author and the same vendor as the earlier Claude integration controller; the text review and the same-bytes closure review of the final revision were by Grok Bot, the same party as its writer (not a separate reviewer), and a confirmation review by a reviewer other than its writer is recorded in the audit file; this candidate makes no claim about review outcomes.",
+                    "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified."
+                  }
+                },
+                "figureAlignment": [
+                  {
+                    "figure": 1,
+                    "page": 2,
+                    "discussionPage": 8,
+                    "discussionColumn": 1,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 1 of 6（PDF 第 2 頁）逆時針旋轉九十度排版之方塊圖，圖名印作「FIG. 1」。系統 100 包含四個方塊：上方 VOLATILE STORAGE ELEMENT 106，以及下方由左至右之 PROGRAM MODULE 101、NON-VOLATILE STORAGE ELEMENT 102 與 SENSE AMPLIFIER 104；其中方塊 106 接收外部輸入 D、CK 並提供外部輸出 Q、QB，方塊 101 接收外部輸入 PGB，方塊間內部連接包含 106 至 101 之 QI、QIB，101 至 102 之 PL0、PL1，102 至 104 之 DP、DN，及 104 回授至 106 之 NVDB，另以共用控制輸入 LDB 供應 106、102 與 104。PDF 第 8 頁第 1 欄圖式簡單說明稱圖 1 為具非揮發性儲存元件系統之特定實施例方塊圖。",
+                      "en": "The drawing shows a landscape block diagram rotated 90 degrees counterclockwise on Sheet 1 of 6 (PDF page 2), with caption printed as \"FIG. 1\". System 100 comprises four blocks: VOLATILE STORAGE ELEMENT 106 (upper) and PROGRAM MODULE 101, NON-VOLATILE STORAGE ELEMENT 102, and SENSE AMPLIFIER 104 (lower row, left to right). Block 106 receives external inputs D and CK and provides external outputs Q and QB, while block 101 receives external input PGB; internal links route QI and QIB from 106 to 101, PL0 and PL1 from 101 to 102, DP and DN from 102 to 104, and feedback NVDB from 104 to 106, with shared control input LDB supplied to 106, 102, and 104. The brief description on PDF page 8 (col. 1) identifies FIG. 1 as a block diagram of a particular embodiment of a system having a non-volatile storage element."
+                    }
+                  },
+                  {
+                    "figure": 2,
+                    "page": 3,
+                    "discussionPage": 8,
+                    "discussionColumn": 2,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 2 of 6（PDF 第 3 頁）上半部直向排版之部分邏輯與部分電路圖，與圖 3 同頁，圖名印作「FIG. 2」。非揮發性儲存元件 200 於 VDD 與經電晶體 206 接地之底部共用節點間配置兩條並聯四電阻梯形支路：左支路依序為 R1（222，H/L）、R2（220，H/L）、引出節點 DP、R3（218，L/H）、R4（216，L/H）；右支路依序為 R5（208，L/H）、R6（210，L/H）、引出節點 DN、R7（212，H/L）、R8（214，H/L），並由 LDB 經反相器 224（輸出 LOAD）驅動電晶體 206 閘極。PDF 第 8 頁第 1 欄圖式簡單說明稱圖 2 為圖 1 非揮發性儲存元件之部分邏輯與部分電路圖。",
+                      "en": "The drawing shows a portrait-oriented partial-logic and partial-circuit diagram in the upper half of Sheet 2 of 6 (PDF page 3), shared with FIG. 3, with caption printed as \"FIG. 2\". Non-volatile storage element 200 has two parallel four-resistor ladders between VDD and a common bottom node coupled via transistor 206 to ground: left ladder R1 (222, H/L), R2 (220, H/L), tapped node DP, R3 (218, L/H), R4 (216, L/H); right ladder R5 (208, L/H), R6 (210, L/H), tapped node DN, R7 (212, H/L), R8 (214, H/L), with LDB driving inverter 224 (output LOAD) to the gate of transistor 206. The brief description on PDF page 8 (col. 1) identifies FIG. 2 as a partial logic and partial circuit diagram of the non-volatile storage element of FIG. 1."
+                    }
+                  },
+                  {
+                    "figure": 3,
+                    "page": 3,
+                    "discussionPage": 9,
+                    "discussionColumn": 3,
+                    "note": {
+                      "zh": "圖中可見於 Sheet 2 of 6（PDF 第 3 頁）下半部直向排版之上視佈局圖，與圖 2 同頁，圖名印作「FIG. 3」。佈局 300 顯示兩列各四個傾斜橢圓電阻元件（各含斜向雙箭頭）：上列為 306（R1）、308（R2）、310（R8）、312（R7）；下列為 314（R3）、316（R4）、318（R6）、320（R5），由兩條平行折返導體 302（斜線，VDD 至 PL0）與 304（無陰影，VDD 至 PL1）跨越。PDF 第 8 頁第 1 欄圖式簡單說明稱圖 3 為圖 2 非揮發性儲存元件之佈局上視圖。",
+                      "en": "The drawing shows a portrait-oriented top-view layout diagram in the lower half of Sheet 2 of 6 (PDF page 3), shared with FIG. 2, with caption printed as \"FIG. 3\". Layout 300 shows eight tilted oval resistive elements in two rows of four, each with a diagonal double-headed arrow: top row 306 (R1), 308 (R2), 310 (R8), 312 (R7); bottom row 314 (R3), 316 (R4), 318 (R6), 320 (R5), crossed by parallel folded conductors 302 (hatched, VDD to PL0) and 304 (unshaded, VDD to PL1). The brief description on PDF page 8 (col. 1) identifies FIG. 3 as a top view diagram of the layout of the non-volatile storage element of FIG. 2."
+                    }
+                  }
+                ]
+              }
             },
             {
               "id": "US7543211B2",
