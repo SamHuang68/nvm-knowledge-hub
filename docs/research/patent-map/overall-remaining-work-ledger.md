@@ -1,3 +1,53 @@
+文字更正批實際進度 — 2026-12-02
+
+本批不新增公報，也不新增 Claim review；數字維持 845／462／383／330，待深度審查仍為 53 筆。內容是更正已提交的 Claim review 文字與稽核紀錄：38 筆公報、88 項文字更正（241 處），另補 Claim80 稽核檔的確認審查紀錄，並改寫 Claim82 稽核檔的一句話。請求項 1 的逐字內容、來源、圖式清冊與結構化欄位都沒有變動；沒有刪除公開文字中的事實陳述。稽核紀錄在 text-correction-batch-20261202-audit.json，各案原批次稽核檔的紀錄另加 textCorrections 一欄，記更正前後的雜湊。
+
+更正的種類：（一）補回說明書原文有、公開摘要漏掉的限定語（can／may、in a specific embodiment、one or more、depending on the application、for example 等），以 Crossbar 各批為主；（二）把公開文字裡的內部作業代號改成白話說明，代號留在稽核檔；（三）排版、空格與中文語句；（四）把來歷句與審查範圍寫得更準確（Claim78、Claim79、Claim81、Claim82 各案）。Claim80 五筆公報的公開文字稱「撰寫者以外的確認審查記錄於稽核檔」，提交時稽核檔漏了這些紀錄，本批補入，公開句未改。Claim82 稽核檔原有一句把主控審查的涵蓋範圍寫得偏寬，本批改為照實分案敘述。
+
+範圍依專案擁有者 2026-11-27 與 2026-12-02 的核准：2026-12-01 的 70 項提案、Claim81 與 Claim82 累積的項目、Claim80 稽核補記。Claim41 至 Claim59 的 109 組發現留待下一個更正批。US7447060B2 的附屬項 8 敘述（原保留給 Claude 以外的審查者）經 Gemini 對文字層確認有據後採用；該頁影像本批未重看。
+
+撰寫與審查：70 項提案＝Grok Bot（xAI）；補充 19 項與稽核句＝Claude 整合主控（Anthropic）；工具與執行＝整合主控。文字審查＝Gemini 4 Neon Medium（Google），與兩位撰寫者不同供應商，只看文字、不能看原頁影像，其中三筆 Claim82 案件的更正涉及它自己先前寫的草稿。該審查列出必改 15 項、建議 3 項，全部採納；採納後的文字由主控依同一原文句子寫定，沒有再送回審查者。本批沒有隔離審查，也沒有重新讀原頁影像。
+
+驗證：候選檔以計數的逐字替換建立，並反向還原比對；兩份資料檔以儲存庫驗證器驗過，七個衍生產物重新產生並確認專利地圖以外的內容不變；寫入後以既有的套用後檢查器核對 845／383／330。未跑全測或全掃描。工具由整合主控撰寫，沒有經過作者以外的審查。本機提交；未推送。
+
+---
+
+Claim82 實際進度 — 2026-12-02T06:37:45Z（提交時間）
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim82 在三筆既有公報 US6801456B1、US5386158A、US6861315B1（定稿皆為 r5）各加上一筆有界的 Claim 1 review（claim-review-batch82），Claim review 數由 327 增為 330；沒有新增公報或 metadata 紀錄。其餘 53 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。US10910561B1 維持排除。US5386158A 與 US6861315B1 屬「圖數少於三」，附完整圖式清冊；兩案圖紙印的是小寫圖名，公開資料照原頁記載。
+
+程式修改（一行）：scripts/patent-builder-helper.mjs 第 174 行，圖紙標籤的字母類別由 [A-Z] 改為 [A-Za-z]，使驗證器接受原頁印的小寫圖名；依專案擁有者 2026-12-02 的核准，範圍只限這一行。Codex（OpenAI）做過靜態審查（必改 0；未執行）。修改後同一張圖紙若同時記「2A」與「2a」兩個標籤都會被接受；本批資料沒有這種情形。
+
+讀取與比對：原頁第一手讀取＝Grok Bot（xAI）；本批沒有新做影像讀取，第二讀取沿用 2026 年 11 月的讀值（AGY Gemini 4 Hydrogen High、OpenAI 歷史 API 讀值、Claude 原頁讀取）。Grok Bot 的請求項 1 謄錄與 11 月的 Claude 原頁讀取三案皆逐字相同。US5386158A 的 AGY 請求項 1 讀值漏八個詞，留為異議紀錄；US6801456B1 的 AGY 請求項 1 讀取於 11 月因內容過濾中止、沒有讀值，未重送。請求項 1 與 PDF 文字層的收尾比對 116 筆差異皆為文字層問題。提早收尾關卡 81 項通過。
+
+審查狀況：本批沒有隔離文字審查，也沒有 Anthropic 以外的文字審查。r2 由本機 Claude Code 做確認審查（必改 0）；r3 的文字審查、r4 的核對與正式最終讀取由 Claude 整合主控做——主控與 11 月的原頁讀取者、確認審查者同屬一家供應商，且看過三案原頁，所以不是隔離審查。原排定的 Codex 隔離文字審查因用量上限中止，沒有產出結果。主控的審查對 US5386158A、US6861315B1 未變更的說明書敘述沒有逐句回文字層或原頁重核；三案附屬項內容未對原頁核對。
+
+驗證與內容接受分開記錄：收尾管線第 1–27 步通過。Gate 1（三項限定測試）第二次執行通過（第一次 3 項過 2，失敗證據保留並綁入測試收據）；Gate 1 跑的是修改前的驗證器，對兩個小寫圖名案只確認「恰因圖名標籤被拒、其餘皆過」，照印的完整驗證在 Gate 2 與 Gate 3。Gate 2 第三次執行通過（前兩次因主控的衍生與操作失誤在同一斷言失敗，未產生候選）。guard-verify、guard-apply 通過（claim82-apply-receipt.json，325 個檔案項目，845／462／383／330）；Gate 3 postcheck 通過。未跑全測或全掃描。工具前段由 Gemini 4 Neon Medium 與 Codex 撰寫，後段由整合主控自 Claim81 工具以計數替換衍生；都沒有經過作者以外的審查。
+
+任務工作區證據：claim82-apply-receipt.json；claim82-post-apply-check.json；claim-review-batch82/local-test-receipt.json；claim82-integration/gate2-run-history.json。提交 0aa9155（本機；未推送）。
+
+---
+
+Claim81 實際進度 — 2026-12-02T00:28:19Z（提交時間）
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim81 在兩筆既有 Crossbar 公報 USRE46335E1（定稿 r6）與 US8168506B2（定稿 r7）各加上一筆有界的 Claim 1 review（claim-review-batch81），Claim review 數由 325 增為 327；沒有新增公報或 metadata 紀錄。US8168506B2 是 Claim79 因「單一圖名加子圖標記」比對規則未定而擱置的案件，依專案擁有者 2026-11-27 的裁示放行（子圖標記 (a)／(b) 視為涵蓋該圖；公開文字照原頁）；USRE46335E1 依同日裁示的再發證來源規則。
+
+讀取、審查與限制：原頁第一手讀取與 r1–r5＝Grok Bot（xAI）；r6、r7＝Gemini 4 Neon Medium（Google）；USRE46335E1 的第二次影像讀取＝Gemini 4 Neon Medium 透過 AGY 分開執行；US8168506B2 沿用 Claim79 的讀值。確認審查＝本機 Claude Code；隔離文字審查（r5）與再確認（r6）＝Codex（OpenAI，只看文字）。Codex 對 r6 的再確認：USRE46335E1 必改 0，US8168506B2 必改 1；r7 把該句逐字改為審查者建議的文字，另改兩句由主控擬定的來歷句，r7 沒有再送審查者。收尾階段修正後的整套工具沒有再做確認審查。US8168506B2 圖 2 座標軸的小字指數無法確認，公開文字未陳述其數值。
+
+驗證：收尾管線第 1–27 步 exit 0；gate1、gate2、guard-verify、guard-apply（845／462／383／327）、gate3 postcheck 通過。未跑全測或全掃描。任務工作區證據：claim81-apply-receipt.json；claim81-post-apply-check.json。提交 a54f20e（本機；未推送）。
+
+---
+
+Claim80 實際進度 — 2026-12-01T08:15:32Z（提交時間）
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim80 在六筆既有公報 US6418060B1（終稿 r15）、US6448607B1（r5）、US6504763B1（r15）、US6710397B1（r15）、US7447060B2（r13）、US7697321B2（r15）各加上一筆有界的 Claim 1 review（claim-review-batch80），Claim review 數由 319 增為 325；沒有新增公報或 metadata 紀錄。
+
+分工與限制：原頁讀取、較早的草稿與工具＝Gemini 4 Neon Medium；收尾工具＝Codex 與 Claude；文字審查＝Claude API 以及其後修訂的 Grok Bot 審查（與撰寫者同一方）；確認審查＝本機 Claude Code。2026-12-01 起該批由 Grok Bot 擔任整合主控並完成提交。多個審查者與當時的主控或撰寫者同供應商。公開文字稱「撰寫者以外的確認審查記錄於稽核檔」，但提交時稽核檔漏了這些紀錄；已於文字更正批（2026-12-02）補入，公開句未改。
+
+驗證：收尾管線第 1–27 步 exit 0；guard-apply（claim80-apply-receipt.json，845／462／383／325）與 gate3 postcheck 通過。未跑全測或全掃描。提交 da1ecc1（本機；未推送）。
+
+---
+
 Claim79 實際進度 — 2026-11-26T19:42:48Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim79 在既有五筆 Crossbar 一般公報（A3 群組；來源池 crossbar-batch02-builder-payload.json）：US8088688B1（14 頁，終稿 r5）、US8187945B2（22 頁，r5）、US8198144B2（18 頁，r4）、US8258020B2（21 頁，r4）、US8315079B2（14 頁，r5）各加上一筆有界的 Claim 1 review（claim-review-batch79），Claim review 數由 314 增為 319；沒有新增公報或 metadata 紀錄。其餘 64 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。US7112493B2 維持 Claim70 暫置；US10910561B1 維持排除。
