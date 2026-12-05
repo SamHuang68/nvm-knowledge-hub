@@ -1,3 +1,17 @@
+Claim87 實際進度 — 2026-12-05
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim87 在 B5 十五筆與 B3 兩筆既有公報 US7269047B1、US8705282B2、US6747310B2、US6205052B1、US6392923B1、US6418046B1、US6445612B1、US6835591B2、US6911682B2、US7335395B2、US9390790B2、US7187590B2、US7440328B2、US8094493B2、US8374019B2、US7206227B1、US7164603B2（定稿皆為 e2）各加上一筆有界的 Claim 1 review（claim-review-batch87），Claim review 數由 352 增為 369；沒有新增公報或 metadata 紀錄。來源依 2026-11-27 裁決綁定 R 帳冊既有紀錄：十七案在三份 JSON 的 frontPageSource PDF 雜湊一致，且與本機 PDF 相同。其餘 14 筆尚無 Claim 1 review。US10910561B1 維持排除。
+
+讀取與撰寫：原頁第一手讀取（請求項 1 與圖式）與完整稿＝Claude（Anthropic），2026-12-05；reviewer 段由主控以固定短格式產生器依各案紀錄產生。七案另有 2026 年 11 月既存的 OpenAI API 讀值（gpt-6.1-sol）列為第二讀取，其中六案有請求項 1 讀值：四案逐字相同，US6392923B1「includiny」與 US6445612B1「magnotoresistive」兩案原頁照印、與文字層一致；其餘十案只有 2026-11-15 的 Claude API 讀值，影像尺寸不同、不列入。
+
+審查狀況：本批沒有隔離審查。依簡化流程與精簡寫入路線，Gemini 4 Hydrogen (High)（Google，經 Antigravity）對 e2 十七案做一次非作者確認審查：必改 1 項，不採納（US7164603B2 圖式簡單說明行號，原頁行號標記顯示原文「第 3 至 24 行」正確，理由記於稽核檔）；文字沒有任何變更，依 8D 0035「位元組沒變的內容不重驗」未再確認。選改 2 項延到文字更正批。
+
+驗證：寫入前以 R 自己的 validateClaimReview 唯讀驗證定稿 17 案通過；寫入後的結果見提交說明。未跑全測或全掃描。
+
+已知限制：第 1–3 圖以外的圖、附屬項範圍、法律狀態、家族與實測性能都未核實。
+
+---
+
 Claim83 實際進度 — 2026-12-05
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim83 在 B4 其餘十六筆既有公報 US10803931B2、US7623368B2、US7248507B2、US9922715B2、US5572054A、US6329685B1、US7115901B2、US7115960B2、US7161403B2、US7365632B2、US7375369B2、US7566478B2、US7835170B2、US8102018B2、US8426839B1、US8203187B2（定稿皆為 e5）各加上一筆有界的 Claim 1 review（claim-review-batch83），Claim review 數由 336 增為 352；沒有新增公報或 metadata 紀錄。其餘 31 筆尚無 Claim 1 review。US10910561B1 維持排除。

@@ -1,0 +1,1755 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch87",
+  "reviewedOn": "2026-12-05",
+  "recordCount": 17,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch87-audit.json",
+  "process": "simplified process (2026-12-04) with the lean write route (2026-12-05): one non-author review; required points checked against the source; no re-confirmation because no text changed; optional points deferred",
+  "baseline": {
+    "counts": {
+      "catalog": 845,
+      "legacy": 462,
+      "sourceReviewed": 383,
+      "claimReviews": 352
+    }
+  },
+  "isolatedReview": "none in this batch",
+  "records": [
+    {
+      "publicationId": "US7269047B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "452445a23391b4dd9470831bbfb11959d0cd4e7b865b6a8621eba43bc2fcb587",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/7c/97/0e/6f10d2528a831a/US7269047B1.pdf",
+        "pdfSHA256": "b9c61b882fa894c86cedd521c860fea21cd66334ab6c9deae440689ba5fc9982",
+        "page": 14,
+        "printedColumn": 6
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 15,
+      "claim1Text": "A memory addressing system for reducing number of times addressed memory cells are read in an array of memory cell rows and memory cell columns, wherein each memory cell includes a memory element and a switch, the system comprising: read/program lines, wherein each read/program line electrically connects read/program controls of memory elements of one row of memory cells, and wherein data is stored in the memory elements; row-select lines, wherein each row-select line electrically connects controls of switches of one row of memory cells; column-select lines, wherein each column-select line is connected, via switches, to the memory elements of one column of memory cells; a column decoder for decoding addresses of addressed memory cells, wherein the decoded addresses are used to connect a particular column-select line to an output circuit; a row decoder for decoding addresses of addressed memory cells, wherein the decoded addresses are used to apply a turn-on voltage to a particular row-select line and to apply a controlled voltage to a particular read/program line after the decoded address from the row decoder goes through a voltage translator for determination of an appropriate voltage; a voltage translator for applying an appropriate voltage to a read/program line determined by the decoded address, for programming or reading the memory elements of the memory cells of the corresponding row; an output circuit including a current limiter, a sense amplifier, and a latch, wherein data from a memory element, via a corresponding switch and a column-select line, passes through the current limiter and is evaluated by the sense amplifier and is stored as a digital data by the latch and is available at an output of the latch; and an address-transition decoder and comparator for monitoring the addresses of addressed memory cells and for sending control signals to the voltage translator and to the latch, or to the voltage translator, the sense amplifier, and to the latch, to read the addressed memory cell and latch its data content when the addressed memory cell has not been read in the previous read cycle, or to utilize the latched data in place of reading the addressed memory cell when the addressed memory cell data content had been read and latched in the previous read cycle.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              12
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              14,
+              15
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US8705282B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "199cfa06cdbdbe4e2b226f9c574d67341d5f788f26484131096931079ca4ea7e",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/c5/52/4a/3ea1d35bd757df/US8705282.pdf",
+        "pdfSHA256": "626807e8d6c461c2d207580f065e5481f3e397901f448e2ee8be851a17d4c22e",
+        "page": 21,
+        "printedColumn": 9
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 21,
+      "claim1Text": "An integrated circuit die comprising: a first die pad for receiving a first voltage; a second die pad for receiving a second voltage, wherein said second voltage is less than said first voltage; a first circuit operable at said first voltage; a second circuit operable at said second voltage, and connected to the second die pad; a circuit for detecting current flow from said second die pad; a voltage regulator to transform the first voltage to the second voltage; and wherein said circuit for detecting current flow from said second die pad, activates said voltage regulator in response to the detection of current flow.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              21
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              17
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 1,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": [
+        {
+          "field": "figureAlignment[1].note.en",
+          "point": "In FIG. 2 on Sheet 2 of 15, the box label for lead line 30 is printed with an uppercase R as \"VDDReg\" (unlike \"VDDreg\" in FIG. 3). Minor capitalization mismatch."
+        }
+      ]
+    },
+    {
+      "publicationId": "US6747310B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "b5aeaf7045ed39148aef47ce7c7a648d495fbbce3799e26f75bcee360f657b5e",
+      "source": {
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6747310",
+        "pdfSHA256": "2adae022a8ba43a0ea4056328cea76ec4da0793898367f93a8ee51ffab05d199",
+        "page": 20,
+        "printedColumn": 11
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 21,
+      "claim1Text": "A flash memory cell array, comprising: a substrate, a source diffusion in the substrate, vertically stacked pairs of floating gates and control gates on opposite sides of the source diffusion, an erase gate directly above the source diffusion and between the stacked gates, select gates on the sides of the stacked gates opposite the erase gate, programming paths from mid-channel regions in the substrate between the select gates and the stacked gates to the edge portions of the floating gates which face the select gates, and erase paths extending from the edge portions of the floating gates which face the erase gates to the source diffusion and to the erase gate.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [],
+            "notEnteredPages": [
+              15
+            ]
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-10",
+            "enteredPages": [],
+            "notEnteredPages": [
+              20
+            ]
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-10",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": "prior_contact_with_acceptance"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6205052B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "bb113fa37926b2272a9437ec424de5f3382c18bbac3bf6ebba2027e3ba9499e3",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/70/00/0f/3510b6b1caec40/US6205052.pdf",
+        "pdfSHA256": "ff8f455093142b3653d3f1be84bd19ee5bb9920828b680dfebc0b2d76e0c5bee",
+        "page": 6,
+        "printedColumn": 8
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 8,
+      "claim1Text": "A magnetic element comprising: a base metal layer having an uppermost surface; a first electrode positioned on the uppermost surface of the base metal layer, the first electrode including a ferromagnetic layer; a second electrode positioned spaced apart from the first electrode, the second electrode including a ferromagnetic layer; wherein the ferromagnetic layers of the first electrode and the second electrode include in combination a fixed ferromagnetic layer and a free ferromagnetic layer, the fixed ferromagnetic layer having a magnetization that is fixed in a preferred direction in the presence of an applied magnetic field capable of switching the free layer, and the free ferromagnetic layer having a magnetization that is free to rotate between magnetization states in the presence of an applied magnetic field; a spacer layer located between the ferromagnetic layer of the first electrode and the ferromagnetic layer of the second electrode; wherein one of the layers formed below the spacer layer is an x-ray amorphous structure such that reduced topological coupling strength between the free ferromagnetic layer and the fixed ferromagnetic layer is achieved; and a substrate, the base metal layer, the first and second electrodes, and the spacer layer, being formed on the substrate.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              6
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              4
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6392923B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "7aeb9904453a8b689f83bf04c57fa921df7c59f0d1e7c9c7ae8c995dd39ffb02",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/bb/f8/fa/ee1e98bd0bf438/US6392923.pdf",
+        "pdfSHA256": "56631ab9841e55aee8861bcd0598ad042f83e94ca08fb642d848b4be623c01fa",
+        "page": 7,
+        "printedColumn": 6
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 10,
+      "claim1Text": "A magnetoresistive midpoint generator comprising: an input terminal and an output terminal; a first series circuit including a first magnetoresistive element with a resistance equal to Rmax connected in series with a first magnetoresistive element with a resistance equal to Rmin, the first series circuit connected in series between the input terminal and the output terminal; and a second series circuit includiny a second magnetoresistive element with a resistance equal to Rmax connected in series with a second magnetoresistive element with a resistance equal to Rmin, the second series circuit connected in series between the input terminal and the output terminal and in parallel with the first series circuit; a hard axis line positioned below and perpendicular with a first electrically conductive, non-magnetic layer positioned therebetween the hard axis line and in contact with a lower layer of the first magnetoresistive element having a resistance of Rmax, of the first series circuit and a lower layer of the first magnetoresistive element having a resistance of Rmin, of the first series circuit and a second electrically conductive, non-magnetic layer positioned therebetween the hard axis line and in contact with a lower layer of the second magnetoresistive element having a resistance of Rmax, of the second series circuit and the second magnetoresistive element having a resistance of Rmin of the second series circuit; a first easy axis line positioned in contact with the magnetoresistive elements of the first series circuit and a second easy axis line positioned in contact with the magnetoresistive elements of the second series circuit, the hard axis line and the first and second easy axis line magnetically associated with the first and second series circuits for receiving programming current for programming the first magnetoresistive element with the resistance equal to Rmax, in the first series circuit and the second magnetoresistive element with the resistance equal to Rmax, in the second series circuit, whereby a total resistance between the input terminal and the output terminal is a midpoint between Rmax and Rmin.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              5
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              7,
+              8
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": false,
+            "differences": [
+              {
+                "record": "includiny",
+                "storedReading": "including"
+              }
+            ]
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 1,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": [
+        {
+          "field": "content.en.summary",
+          "point": "In the English summary, placing (\"includiny\", as printed) in parentheses without \"including\" leaves the clause without a participle/verb, unlike the Chinese summary (\"包含（原文照印為「includiny」）\")."
+        }
+      ]
+    },
+    {
+      "publicationId": "US6418046B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "7050f265cdab54986b76370081c65cd56fd9c2cf8cdcc6c45e0fce8b7d34e993",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/55/ed/2a/6e05014b944a47/US6418046.pdf",
+        "pdfSHA256": "a0dd4637b370d5e09fe7af13811a870160a3c1f2945e3452a88730fff783f226",
+        "page": 8,
+        "printedColumn": 6
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 11,
+      "claim1Text": "A magnetoresistive memory fabricated on a common substrate, the memory comprising: first and second spaced apart magnetoresistive memory arrays positioned on the substrate and each including a plurality of magnetoresistive memory cells arranged in rows and columns; a plurality of word/digit lines, each one magnetically associated with each row of magnetoresistive memory cells of each of the first and second magnetoresistive memory arrays; switching circuitry positioned on the substrate between the first and second magnetoresistive memory arrays and designed to select a word/digit line of a row of magnetoresistive memory cells in one of the first and second magnetoresistive memory arrays; and a current source positioned on the substrate adjacent the switching circuitry and coupled to the switching circuitry for supplying programming current to the selected word/digit line of the row of magnetoresistive memory cells.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              6
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2,
+              3
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              8
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6445612B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "91dba09bea92dc8547359b715d385a0f4f5ba0b5103381d69cb4275f625f7a5c",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/e0/ff/b5/c7051930c84dbd/US6445612.pdf",
+        "pdfSHA256": "2ad65c1a4fc285c8b0556bdad9b937ed12d1f2664908894987c4137b7778db7d",
+        "page": 13,
+        "printedColumn": 9
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "Magnetoresistive random access memory architecture comprising: at least one data column of memory cells connected to have information stored therein, each memory cell including at least one non-volatile magnotoresistive element programmable to one of a data-Rmax and a data-Rmin state, wherein each memory cell of said data column of memory cells includes a magnetic tunnel junction and a control transistor; and at least one reference column including at least one midpoint generator cell positioned adjacent the data column, the midpoint generator cell including at least a plurality of non-volatile magnetoresistive elements each being set to at least one of reference-Rmax and reference-Rmin and the plurality of non-volatile magnetoresistive elements being connected together to provide a total resistance corresponding to a midpoint resistance between said reference-Rmax and reference-Rmin.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              13
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              9
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": false,
+            "differences": [
+              {
+                "record": "magnotoresistive",
+                "storedReading": "magnetoresistive"
+              }
+            ]
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6835591B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "406f5ae4790a930faf0a89fbce618d805bc3fcb8b283fa9830619aa809dfba34",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/26/fb/db/4401317afab7d2/US6835591.pdf",
+        "pdfSHA256": "3baff35ad349ef15f9847e953dab8859fadc868dc70b5813d88b8a572dea8ffb",
+        "page": 38,
+        "printedColumn": 16
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 39,
+      "claim1Text": "A method of making conductive articles on a substrate, comprising: forming a non-woven nanotube fabric on the substrate; defining a pattern within the non-woven nanotube fabric in which the pattern corresponds to the conductive article; removing a portion of the non-woven nanotube fabric so that the patterned fabric remains on the substrate to form conductive articles.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [],
+            "notEnteredPages": [
+              32
+            ]
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              38,
+              39
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              11,
+              12,
+              13
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6911682B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "9666fb07e27fcbbaf7b65d28f67c7dd9cb741842b4990bcb9403233b3709c96b",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/97/c0/05/ae65ad9c484cbe/US6911682.pdf",
+        "pdfSHA256": "352f1f3ac74b74ed01566ba25287c0c41fec82330e08b37c0f8281215aaaaffe",
+        "page": 41,
+        "printedColumn": 14
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 43,
+      "claim1Text": "A circuit, comprising a first electrically conductive element; a second electrically conductive element; and a nanotube ribbon disposed between the first and second electrically conductive elements, wherein the nanotube ribbon is movable toward at least one of the first and second electrically conductive elements in response to electrical stimulus applied to at least one of the first and second electrically conductive elements and the nanotube ribbon.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              11,
+              12,
+              13
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              41
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [],
+            "notEnteredPages": [
+              36
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only"
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US7335395B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "ed4332b3b6bdb84893b564862e72fb3858b7943d071dc944139b65cb5d341e07",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/8c/9a/ad/386cf3b37a0482/US7335395.pdf",
+        "pdfSHA256": "b605cddc2860fd1f2a8304e7dba75a64101453c707ac695f4451991539527a9f",
+        "page": 58,
+        "printedColumn": 25
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 59,
+      "claim1Text": "A method of making an article, comprising: providing a substrate; applying preformed nanotubes to a surface of the substrate to create a non-woven fabric of carbon nanotubes; selectively removing portions of the non-woven fabric by etching the fabric according to a defined pattern to create the article.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              23,
+              24
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              17
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              15
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              25,
+              26,
+              27
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              48
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              58
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              20
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              47
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              19
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              21
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              22
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              18
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              12,
+              13,
+              14
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US9390790B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "6aca181ca645fb61ed39cb9d4acdcf72bf6a1006563c8c8d18e3e40169385221",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/6d/5b/f8/f2c52c3b10158b/US9390790.pdf",
+        "pdfSHA256": "320cc2f37f5a7f390e628c2a16febbcabb14c0b76f4576db1b11d5f8560057bd",
+        "page": 171,
+        "printedColumn": 105
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 171,
+      "claim1Text": "A diode, comprising: a first multi-layer carbon block, said first multi-layer carbon block comprising at least two carbon layers, each carbon layer comprising multiple, interconnected carbon structures; and a second multi-layer carbon block, said second multi-layer carbon block comprising at least two carbon layers, each carbon layer comprising multiple, interconnected carbon structures; wherein said second multi-layer carbon block is in electrical communication with said first multi-layer carbon block; wherein said first multi-layer carbon block and said second multi-layer carbon block comprise a diode carbon layer; and wherein said diode carbon layer includes a pn junction between said first multi-layer carbon block and said second multi-layer carbon block.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              123
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              121
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              171
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              122
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              124
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US7187590B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "eb9e7cc86c870cdf9146df3fab9c857783d2a67761862fd5592b8baaff77238a",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/70/65/35/23650ce641b868/US7187590.pdf",
+        "pdfSHA256": "e34e8af5ff9300d5a22978c34c35c0f300ad1b104c0c3aefcfb98ed813056b4e",
+        "page": 16,
+        "printedColumn": 9
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 21,
+      "claim1Text": "A method for operating a charge trapping memory cell, the memory cell having a first channel terminal acting as a drain or source, a second channel terminal acting as a source or drain, a charge trapping structure and a gate terminal, the method comprising: establishing a high threshold state in the memory cell by injecting negative charge into the charge trapping structure to set a threshold voltage for the cell above a high state threshold; and establishing a low threshold state in the memory cell by reducing the negative charge in the charge trapping structure to set the threshold voltage for the cell below a specified value for the low threshold state, by applying a bias procedure including a first stage which reduces negative charge in the charge trapping structure at a rate responsive to the amount of negative charge in the charge trapping structure when the amount of negative charge in the charge trapping structure is above the low state threshold, and a second stage which increases negative charge in the charge trapping structure pulse when the amount of negative charge in the charge trapping structure is below the low state threshold, causing convergence of the threshold voltage in the low threshold state toward the specified value.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              13
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US7440328B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "83cc68d8720af9116aef30e2e39b5df18d8f12ae10f40f533972b95af0f36b37",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/56/1f/91/91e70685781bac/US7440328B2.pdf",
+        "pdfSHA256": "199543d3d81874aab5dbaae7ea94892a86ad7818f4fb2e1e10e412d3fcaed15e",
+        "page": 15,
+        "printedColumn": 6
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "A method of reducing gate disturb in a memory array having a plurality of wordlines in parallel, the method comprising: applying a selected voltage to a selected wordline among said wordlines to cause a drain-gate voltage difference, a source-gate voltage difference and a non-zero source-drain voltage difference; applying a first non-selected voltage to said wordlines arranged on one side of said selected wordline to cause a non-selected drain-gate voltage difference; and applying a second non-selected voltage to rest of said wordlines to cause a non-selected source-gate voltage difference, wherein said non-selected drain-gate voltage difference is substantially different from said drain-gate voltage difference, and wherein said non-selected source-gate voltage difference is substantially different from said source-gate voltage difference.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              15
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              14
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US8094493B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "06d64de97a23f3f1f03840333b6d5139973f05b90563a4f4a856c1da24d53c6c",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/20/97/5a/3c06830f8494d4/US8094493.pdf",
+        "pdfSHA256": "bf2323ad0114e71190703463f7bb26cb15d46cdbcb54776fc806741f9669f9d1",
+        "page": 16,
+        "printedColumn": 8
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "A method of operating a memory device including a memory cell and a reference cell, comprising: measuring a reference current of the reference cell; and trimming a word line voltage coupled to the reference cell if the measured reference current falls outside of a target range, the trimmed word line voltage being applied to the reference cell during a normal read mode operation.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              13
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              14
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US8374019B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "e0513ad04afd01c62818e7c5d3cbcb71cafcbc0fbb7fade6f7f7d0b95c24524c",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/7a/ac/28/ddfb19475482f9/US8374019.pdf",
+        "pdfSHA256": "6dfabf923b725f934d7dace3faae726f6f763c240e0838aaa9064dac1ea8c4ae",
+        "page": 22,
+        "printedColumn": 16
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 23,
+      "claim1Text": "An integrated circuit comprising: a plurality of memory cells on a substrate, the plurality of the memory cells having memory elements having in common a selected programmable resistance memory material and a common structure; and a controller configured to apply biasing operations to target memory cells in the plurality of memory cells, and wherein the biasing operations for target memory cells cause the target memory cells to have selected operational characteristics, and to apply a write process to the target memory cells according to the selected operational characteristics.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              22
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US7206227B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "a63cea60552525aaedd883c6151e1b68b3058a835bf51913439c6dc7eb566943",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/60/31/4a/ba6ccb8143144f/US7206227.pdf",
+        "pdfSHA256": "b6e675aa7096d9b113c12a7687bdc208f5ec3875eb4ee74bc3a8a55608b33d17",
+        "page": 16,
+        "printedColumn": 7
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "A non-volatile memory array comprising a plurality of assisted charge memory cells, each of the plurality assisted charge memory cells comprising: an assisted charge side and a data side; and an abrupt electrical field region, formed by the assisted charge side and the data side of each of the plurality of assisted charge memory cells, the assisted charge memory cells arranged into pairs, wherein the assisted charge side for each assisted charge memory cell in a pair of assisted charge memory cells are adjacent.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              13
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              16
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US7164603B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e2",
+      "claimReviewSha256": "2eb3f7238c2fe08c0d2f9127b3019d9e7b1e3efc06db35c7bcd1ee8be440e8e5",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/40/93/a9/fd223a0f7d5ba0/US7164603.pdf",
+        "pdfSHA256": "e0b4b56bf593ad3c037d6281a0d680aa0f72afb1b462b068bdcf66a0b655ba2a",
+        "page": 48,
+        "printedColumn": 29
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 48,
+      "claim1Text": "An integrated circuit device comprising: a substrate; a plurality of memory cells on the substrate, each memory cell of the plurality of memory cells having a threshold voltage and comprising a gate, and source and drain regions in the substrate, and including a top dielectric, a charge trapping structure, and a bottom dielectric between the gate and the channel, wherein the gate comprises a material having a work function higher than n-type polysilicon; and controller circuitry coupled to the plurality of memory cells, including logic to apply a first bias arrangement for establishing a low threshold state in memory cells in the plurality of memory cells, to apply a second bias arrangement for establishing a high threshold state in memory cells in the plurality of memory cells, and to apply a charge balancing bias arrangement which is different from the first and second bias arrangements, and wherein the top dielectric, the charge trapping structure, and the bottom dielectric have a combined effective oxide thickness, and the bottom dielectric has an effective oxide thickness greater than 3 nanometers, and the charge balancing bias arrangement includes a negative voltage from the gate of the memory cell to the substrate in the region of the channel having a magnitude of about 0.7 or higher volts per nanometer of the combined effective oxide thickness.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "claim1",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              48
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "figures",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "vendor": "Anthropic",
+            "model": "claude-fable-5-2",
+            "kind": "brief",
+            "date": "2026-11-15",
+            "enteredPages": [],
+            "notEnteredPages": [
+              37
+            ]
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": null,
+        "priorContactForm": null
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-05",
+          "revision": "e2",
+          "required": 1,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [
+        {
+          "field": "content.*.specificationBoundary",
+          "point": "brief-description line range \"col. 7, about lines 3 to 24\" should read \"about lines 1 to 22\"",
+          "reason": "the page image of PDF page 37 shows line marker 5 beside the line \"FIG. 1B is a simplified diagram of the charge trapping\", marker 20 beside \"memory cell of FIG. 3B undergoing band-to-band tunneling\" and marker 25 beside the first line of the FIG. 4 entry; the FIG. 1A entry therefore starts at line 3 and the FIG. 3D entry ends at line 24, as the text states"
+        }
+      ],
+      "optionalDeferredToTextCorrectionBatch": []
+    }
+  ],
+  "limits": [
+    "No new publication: each record remains Tier2 source-verified metadata with an added optional claimReview.",
+    "Figures other than those aligned, the scope of the dependent claims, legal status, global family, ownership and measured performance are not verified.",
+    "No review in this batch is independent or isolated; Claude (Anthropic) made the first-hand reading and wrote the full text, and the controller (also Claude) generated the reviewer paragraph.",
+    "The reviewer reported which pages it viewed as images; drawing sheets beyond those it lists were checked against the brief description and the front page only."
+  ]
+}
