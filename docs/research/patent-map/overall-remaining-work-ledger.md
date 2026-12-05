@@ -1,3 +1,17 @@
+Claim88 實際進度 — 2026-12-05
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim88 為先前在缺口表保留的十一筆既有公報 US6570809B1、US6717206B2、US7244985B2、US6222765B1、US7543211B2、US9311980B1、US8513636B2、US7112493B2、US7161218B2、US7259410B2、US7304357B2，各加上一筆有界的 Claim 1 review（claim-review-batch88），Claim review 數由 369 增為 380；沒有新增公報或 metadata 紀錄。保留原因多為舊收尾工具不收某類既存讀值，改用原頁第一手讀取後不再適用。來源綁定 R 帳冊既有紀錄：十一案在三份 JSON 的 frontPageSource PDF 雜湊一致，且與本機 PDF 相同。其餘 3 筆尚無 Claim 1 review：US6369420B1、US6429075B2 的圖式頁標籤印為「2A-1」型，R validator 只收「2A」型，依 2026-11-20 G02 裁決回報、不改 validator，待裁決；US10910561B1 維持排除。
+
+讀取與撰寫：原頁第一手讀取（請求項 1 與圖式）與完整稿＝Claude（Anthropic），2026-12-05；reviewer 段由主控以固定短格式產生器依各案紀錄產生，並列出 2026 年 11 月其他既存紀錄（Claude、Gemini、Grok Bot、Codex 讀取或草稿、Windows OCR），均未列入、未交給撰稿者。十案有 2026 年 11 月 OpenAI API 請求項 1 讀值（gpt-6.1-sol）可比：八案逐字相同；US7112493B2「non-volatilely」依原頁；US7259410B2 行末斷字「electro-/mechanically」無法由原頁判定連字號，照摘要連寫並列於未知事項。
+
+審查狀況：本批沒有隔離審查。依簡化流程，Gemini 4 Hydrogen (High)（Google，經 Antigravity）對 e2 十一案做一次非作者確認審查：必改 4 項（3 案）；經原頁行號標記核對，採納 US7259410B2 一處多餘欄號與 US7543211B2 兩處段落行號範圍（以主控計數修正），其餘行號點不採納、理由記於稽核檔。e3 只改這兩案，同一審查者再確認一次：必改 0，並確認不採納之點主控正確。選改 18 項延到文字更正批。
+
+驗證：寫入前以 R 自己的 validateClaimReview 唯讀驗證定稿 11 案通過；寫入後的結果見提交說明。未跑全測或全掃描。
+
+已知限制：對齊圖以外的圖、附屬項範圍、法律狀態、家族與實測性能都未核實。
+
+---
+
 Claim87 實際進度 — 2026-12-05
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim87 在 B5 十五筆與 B3 兩筆既有公報 US7269047B1、US8705282B2、US6747310B2、US6205052B1、US6392923B1、US6418046B1、US6445612B1、US6835591B2、US6911682B2、US7335395B2、US9390790B2、US7187590B2、US7440328B2、US8094493B2、US8374019B2、US7206227B1、US7164603B2（定稿皆為 e2）各加上一筆有界的 Claim 1 review（claim-review-batch87），Claim review 數由 352 增為 369；沒有新增公報或 metadata 紀錄。來源依 2026-11-27 裁決綁定 R 帳冊既有紀錄：十七案在三份 JSON 的 frontPageSource PDF 雜湊一致，且與本機 PDF 相同。其餘 14 筆尚無 Claim 1 review。US10910561B1 維持排除。
