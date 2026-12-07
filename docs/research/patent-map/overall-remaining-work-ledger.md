@@ -1,3 +1,11 @@
+來源稽核檔補提交 — 2026-12-07
+
+本次不改任何資料紀錄；數字維持 845／462／383／380。R 目錄中有 32 筆 source-reviewed 紀錄的 origin.sourceRef 指向 14 個從未提交的來源稽核檔，現依專案擁有者 2026-12-07 的決定補進 docs/research/patent-map/，讓這些參照有對應檔：stage14-nantero-source-audit.json、stage14-nantero-batch02／03／04-source-audit.json、stage14-everspin-source-audit.json、stage14-everspin-batch02-source-audit.json、stage16-source-audit.json、stage16-ememory-batch02-source-audit.json、stage17-additional-source.json、stage17-18-source-audit.json、stage17-sst-batch02-source-audit.json、stage17-kilopass-complete-source-audit.json、final-gap-additions-source-audit.json、crossbar-additional-source.json。
+
+這些是去除本機路徑的版本：原檔共 318 處本機路徑，只把路徑前綴機械替換掉（任務資料夾前綴刪除，只留相對路徑；暫存資料夾改為「[temp]」；工作區改為「[workspace]」），其他內容不變，JSON 結構與非字串值逐一比對相同。檔中的相對路徑指向本機證據檔，這些證據檔沒有公開。原檔保留在本機任務資料夾。legacy 462 筆的 sourceRef 指向 git 提交 aab6e74，該提交存在，不需處理。
+
+---
+
 第三個文字更正批（Claim83、Claim87、Claim88 的選改點）實際進度 — 2026-12-07
 
 本批不新增公報，也不新增 Claim review；數字維持 845／462／383／380，待深度審查仍為 3 筆。範圍是 Claim83、Claim87、Claim88 三批審查延到文字更正批的 35 個選改點（各批稽核檔的 optionalDeferredToTextCorrectionBatch）。採用 7 項、7 筆公報：US10803931B2 未涵蓋範圍的敘述改為與實際引用一致；US7623368B2 圖 1 段落行號範圍；US7161403B2 圖 3A、3D 標號數改為同時寫出現次數與不同標號數；US7365632B2 引句行號；US7566478B2 圖 3F 單位標示改記 300 dpi 讀值；US6392923B1 英文摘要補回「including」；US7543211B2 請求項 22 止行。請求項 1 的逐字內容、來源與結構化欄位都沒有變動；沒有刪除公開文字中的事實陳述。稽核紀錄在 text-correction-batch-3-20261207-audit.json，各案原批次稽核檔的紀錄另加 textCorrections，記更正前後的雜湊。

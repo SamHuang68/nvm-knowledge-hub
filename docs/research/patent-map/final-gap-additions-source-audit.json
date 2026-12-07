@@ -1,0 +1,991 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-06T04:19:30.242692+00:00",
+  "scope": "Exactly three existing source leads: one bounded YMC Full Text HTTP check and two new NSCore/PUFsecurity publication additions. No other unresolved candidates retried.",
+  "summary": {
+    "sourceLeadsChecked": 3,
+    "newPdfVerifiedAdditions": 2,
+    "metadataInputs": 2,
+    "ymcOfficialPdfPending": 1,
+    "otherUnresolvedRetried": 0
+  },
+  "methodology": "One HTTP GET to the exact already observed YMC Full Text URL, content-type and PDF magic-byte check. Two exact Google Patents record pages supplied observed PDF links; original PDF bytes downloaded, SHA256 and physical page counts calculated, rendered first pages visually reviewed. No guessed URLs, hashes, applicant identities, or present ownership.",
+  "records": [
+    {
+      "candidateId": "US12755787B2",
+      "requestedPublicationNumber": "US12755787B2",
+      "requestedVendorId": "ymc",
+      "originalFamilyId": "ymc-mtp-family",
+      "originalCandidateOrdinal": 126,
+      "originalRecord": {
+        "id": "US12755787B2",
+        "title": "具電壓倍增之超低功耗可抹寫非揮發記憶體",
+        "grantDate": "2026-10-06",
+        "publicationDate": "2026-10-06",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2023-04-12",
+        "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
+        "assignee": "Yield Microelectronics Corp.",
+        "url": "https://patents.google.com/patent/US12755787B2/en",
+        "coreProblem": "低供電電壓下傳統電荷泵浦體積過大且轉換效率低。",
+        "mechanism": "共用源極線與多工開關解碼器整合晶片微電容倍增器。",
+        "claimFocus": "權利項 1 界定包含微型儲存電容與低功耗自切換電壓增幅電路。",
+        "patentCategory": "微倍壓項",
+        "patentCategoryEn": "Voltage Booster Claim",
+        "generation": "YMC 先進專利",
+        "generationEn": "YMC Advanced Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「YMC MTP® 對照：邏輯製程多重寫入非揮發記憶體」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US12755787B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/3a/68/bf/3a68bf1cc3f62b/US12755787.pdf",
+            "date": "2026-10-06",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 17 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "3a68bf1cc3f62b0894763c4fbf632da53bf33ca24b4ebe271c901f4eabcd55a1",
+            "page": 17
+          },
+          {
+            "title": "US12755787B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US12755787B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US12755787B2",
+          "url": "https://patents.google.com/patent/US12755787B2/en",
+          "note": "US12755787B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
+          "source": {
+            "title": "US12755787B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/ec/07/39/ec07399dbc899f/US12755787.pdf",
+            "date": "2026-10-06",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordCanonicalSha256": "24184b8ed067efb4a6e91fe94451ee8dcb84011a7798e0f73312a1599c743658",
+      "originalLedgerRecord": {
+        "candidateId": "US12755787B2",
+        "originalVendorId": "ymc",
+        "originalFamilyId": "ymc-mtp-family",
+        "originalCandidateOrdinal": 126,
+        "knownSyntheticSource": {
+          "matched": true,
+          "sourceRef": "takeover-evidence/synthetic-hash-records-zh.json",
+          "jsonPointer": "/125",
+          "record": {
+            "vendor": "ymc",
+            "family": "ymc-mtp-family",
+            "id": "US12755787B2",
+            "url": "https://patentimages.storage.googleapis.com/3a/68/bf/3a68bf1cc3f62b/US12755787.pdf",
+            "page": 17,
+            "pdfSHA256": "3a68bf1cc3f62b0894763c4fbf632da53bf33ca24b4ebe271c901f4eabcd55a1"
+          },
+          "meaning": "原始來源完整性問題的既有清單命中；不等同已完成公報身分查核或證明專利不存在。"
+        },
+        "publicationLookup": {
+          "status": "no-individual-lookup-record-in-listed-audits",
+          "observedPublicationId": null,
+          "retrievalFailure": null
+        },
+        "identityReview": {
+          "status": "no-individual-identity-review-in-listed-audits",
+          "sourceReview": null
+        },
+        "auditedSourceRef": [],
+        "correctedPublicationId": null,
+        "publicationIdRelation": "unknown",
+        "outcome": "not-yet-reviewed",
+        "remainsQuarantined": true,
+        "currentCandidateRecordStatus": "unverified-candidate",
+        "currentResolution": null,
+        "promotedFormalRecord": null,
+        "originalRecordPreservedInCurrentCandidate": true,
+        "originalRecordCanonicalSha256": "24184b8ed067efb4a6e91fe94451ee8dcb84011a7798e0f73312a1599c743658",
+        "originalRecord": {
+          "id": "US12755787B2",
+          "title": "具電壓倍增之超低功耗可抹寫非揮發記憶體",
+          "grantDate": "2026-10-06",
+          "publicationDate": "2026-10-06",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2023-04-12",
+          "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
+          "assignee": "Yield Microelectronics Corp.",
+          "url": "https://patents.google.com/patent/US12755787B2/en",
+          "coreProblem": "低供電電壓下傳統電荷泵浦體積過大且轉換效率低。",
+          "mechanism": "共用源極線與多工開關解碼器整合晶片微電容倍增器。",
+          "claimFocus": "權利項 1 界定包含微型儲存電容與低功耗自切換電壓增幅電路。",
+          "patentCategory": "微倍壓項",
+          "patentCategoryEn": "Voltage Booster Claim",
+          "generation": "YMC 先進專利",
+          "generationEn": "YMC Advanced Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "active",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「YMC MTP® 對照：邏輯製程多重寫入非揮發記憶體」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US12755787B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/3a/68/bf/3a68bf1cc3f62b/US12755787.pdf",
+              "date": "2026-10-06",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 17 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "3a68bf1cc3f62b0894763c4fbf632da53bf33ca24b4ebe271c901f4eabcd55a1",
+              "page": 17
+            },
+            {
+              "title": "US12755787B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US12755787B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US12755787B2",
+            "url": "https://patents.google.com/patent/US12755787B2/en",
+            "note": "US12755787B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
+            "source": {
+              "title": "US12755787B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/ec/07/39/ec07399dbc899f/US12755787.pdf",
+              "date": "2026-10-06",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "checkedOn": "2026-11-06T04:00:34.347539+00:00",
+      "sourceUrl": "https://patents.google.com/patent/US12755787B2/en",
+      "promotionEligible": false,
+      "remainsQuarantined": true,
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "pdf": {
+        "status": "pending",
+        "pdfSHA256": null,
+        "pageCount": null,
+        "frontPageVisuallyReviewed": false,
+        "reason": "The one newly authorized HTTP request returned HTML rather than PDF; no embedded links followed or PDF endpoints guessed."
+      },
+      "observedPublicationId": "US12755787B2",
+      "publicationNumber": "US12755787B2",
+      "completed": true,
+      "reviewState": "official-gazette-reviewed",
+      "evidenceLevel": "official-gazette-reviewed",
+      "disposition": "official-grant-verified-pdf-pending",
+      "outcome": "audited-metadata-pdf-pending",
+      "fields": {
+        "publicationNumber": {
+          "value": "US12755787B2",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "title": {
+          "value": "Low-power programmable erasable nonvolatile memory",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "applicationNumber": {
+          "value": "US19/015,293",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "filingDate": {
+          "value": "2025-01-09",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "priorityDate": {
+          "value": "2024-10-29",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed",
+          "note": "Official Gazette claim of TW113141266 filed 2024-10-29; legal claim-by-claim entitlement unreviewed."
+        },
+        "priorityApplication": {
+          "value": "TW113141266",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "publicationDate": {
+          "value": "2026-10-06",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed",
+          "note": "Date from the official dated Gazette record URL US12755787-20261006.html; not independently checked against the grant PDF."
+        },
+        "grantDate": {
+          "value": "2026-10-06",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed",
+          "note": "Date from the official dated Gazette record URL US12755787-20261006.html; not independently checked against the grant PDF."
+        },
+        "inventors": {
+          "value": [
+            "Yu-Ting Huang",
+            "Chi-Pei Wu",
+            "Ya-Ting Fan"
+          ],
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "originalAssignee": {
+          "value": [
+            "Yield Microelectronics Corp."
+          ],
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed",
+          "note": "Official Gazette explicitly names both Assigned to Yield Microelectronics Corp. and Filed by YIELD MICROELECTRONICS CORP.; original full PDF not yet available."
+        },
+        "publicationAssignee": {
+          "value": [
+            "Yield Microelectronics Corp."
+          ],
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "applicant": {
+          "value": [
+            "YIELD MICROELECTRONICS CORP."
+          ],
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "publicationType": {
+          "value": "grant",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+          "evidenceLevel": "official-gazette-reviewed"
+        }
+      },
+      "comparison": {
+        "title": {
+          "original": "具電壓倍增之超低功耗可抹寫非揮發記憶體",
+          "observed": "Low-power programmable erasable nonvolatile memory",
+          "result": "actual source title retained; translated original not used as proof"
+        },
+        "inventors": {
+          "original": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
+          "observed": [
+            "Yu-Ting Huang",
+            "Chi-Pei Wu",
+            "Ya-Ting Fan"
+          ],
+          "result": "match-normalized"
+        },
+        "priorityDate": {
+          "original": "2023-04-12",
+          "observed": "2024-10-29",
+          "result": "mismatch"
+        },
+        "grantDate": {
+          "original": "2026-10-06",
+          "observed": "2026-10-06",
+          "result": "match"
+        },
+        "publicationDate": {
+          "original": "2026-10-06",
+          "observed": "2026-10-06",
+          "result": "match"
+        },
+        "assignee": {
+          "original": "Yield Microelectronics Corp.",
+          "observedOriginalAssignee": [
+            "Yield Microelectronics Corp."
+          ],
+          "result": "match-normalized"
+        }
+      },
+      "mismatchDetails": [
+        {
+          "field": "priorityDate",
+          "reason": "Original candidate value differs from the official Gazette field."
+        }
+      ],
+      "lookupEvidence": {
+        "firstSource": "https://patents.google.com/patent/US12755787B2/en",
+        "error": "HTTP Error 404: Not Found",
+        "attemptCount": 1,
+        "officialAlternativeQuery": "site:uspto.gov \"12755787\"",
+        "officialAlternativeCount": 1,
+        "officialSource": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+        "officialResult": "Exact official grant identity and YMC attribution found and saved."
+      },
+      "officialEvidence": {
+        "id": "US12755787B2",
+        "url": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+        "checkedOn": "2026-11-06T04:01:40.163677+00:00",
+        "httpStatus": 200,
+        "finalUrl": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+        "localHtmlFile": "stage17-ymc-nscore-impinj-index-evidence\\US12755787B2.official.html",
+        "htmlSha256": "53f4495806959477b5b03c2325c39cc010c13940cd75a555d4e3e75976e69355",
+        "bytes": 6518,
+        "hashContentType": "HTML, not PDF",
+        "visibleText": "﻿ US 12,755,787 B2 Low-power programmable erasable nonvolatile memory Yu-Ting Huang,  Zhubei City (TW);  Chi-Pei Wu,  Zhubei City (TW); and  Ya-Ting Fan,  Zhubei City (TW) Assigned to  Yield Microelectronics Corp.,  Zhubei City (TW) Filed by  YIELD MICROELECTRONICS CORP.,  Zhubei City (TW) Filed on Jan.  9, 2025, as Appl. No. 19/015,293. Claims priority of application No. 113141266 (TW), filed on Oct.  29, 2024. Prior Publication US 2026/0120769 A1, Apr.  30, 2026 Int. Cl. G11C 16/04 (2006.01); G11C 16/08 (2006.01); G11C 16/30 (2006.01) CPC G11C 16/0491 (2013.01) [ G11C 16/08 (2013.01); G11C 16/30 (2013.01)] 20 Claims 1 . A low-power programmable erasable nonvolatile memory comprising: a plurality of common-source lines arranged in parallel; a plurality of word lines arranged in parallel, wherein the plurality of word lines are parallel to the plurality of common-source lines; a plurality of bit lines arranged in parallel, wherein the plurality of bit lines are perpendicular to the plurality of common-source lines; a plurality of memory arrays each coupled to one of the plurality of common-source lines, one of the plurality of word lines, and four of the plurality of bit lines; a first electronic switch and a second electronic switch; a decoding device coupled to the plurality of common-source lines, the plurality of word lines, the plurality of bit lines, a high voltage, a middle voltage, a low voltage, and a grounding voltage, wherein the high voltage is greater than the middle voltage, the middle voltage is greater than the low voltage, and the low voltage is greater than the grounding voltage; at least one first storage capacitor with one end thereof coupled to a reference voltage, and another end of the at least one first storage capacitor is coupled to the decoding device through the first electronic switch; at least one second storage capacitor with one end thereof coupled to a supply voltage, and another end of the at least one second storage capacitor is coupled to the decoding device through the second electronic switch; and a voltage boosting circuit coupled to the at least one first storage capacitor, wherein when the first electronic switch and the second electronic switch are turned off, the voltage boosting circuit receives an input voltage to charge the at least one first storage capacitor to have a charging voltage greater than the reference voltage; wherein when the first electronic switch and the second electronic switch are turned on, the decoding device biases one of the plurality of memory arrays as a target memory array based on voltages coupled to the decoding device, and the at least one first storage capacitor charges the at least one second storage capacitor through the target memory array to perform a programming activity or an erasing activity."
+      },
+      "attributionNote": "Official USPTO Gazette supports YMC applicant/assignee and NVM scope. Do not classify as nonexistent or unrelated based on Google 404. Promotion awaits a real PDF artifact and front-page review.",
+      "technologyScope": {
+        "value": "Low-power programmable erasable nonvolatile memory",
+        "source": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html",
+        "basis": "Official title and claim text; no full claim construction performed."
+      },
+      "unresolvedReason": "Official YMC grant bibliography remains verified; actual PDF remains unavailable from the exact observed Full Text URL.",
+      "priorAuditRef": "stage17-ymc-complete-source-audit.json",
+      "finalBoundedCheckOn": "2026-11-06T04:19:30.242692+00:00",
+      "httpEvidence": {
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12755787.pn.&db=USPAT",
+        "httpStatus": 200,
+        "finalUrl": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12755787.pn.&db=USPAT",
+        "contentType": "text/html",
+        "fetchedAt": "2026-11-06T04:17:40.811930+00:00",
+        "attemptCount": 1,
+        "status": "non-pdf-response",
+        "localFile": "final-gap-additions-evidence\\US12755787B2.full-text-response.bin",
+        "responseSha256": "a5d152f705360663c90b094ad1afacb94fcc5929a93e484fe2d941a2ec9f42ed",
+        "bytes": 986,
+        "isPdf": false,
+        "responseTitle": "Patent Public Search | USPTO",
+        "hashContentType": "HTTP response bytes; not a patent PDF",
+        "followedEmbeddedLinks": false
+      }
+    },
+    {
+      "candidateId": null,
+      "sourceCandidateId": null,
+      "requestedPublicationNumber": "US7248507B2",
+      "observedPublicationId": "US7248507B2",
+      "publicationNumber": "US7248507B2",
+      "requestedVendorId": "nscore",
+      "classification": "new-source-researched-addition",
+      "disposition": "new-source-researched-addition",
+      "reviewState": "pdf-front-page-reviewed",
+      "evidenceLevel": "pdf-front-page-visually-reviewed",
+      "completed": true,
+      "promotionEligible": true,
+      "checkedOn": "2026-11-06T04:19:30.242692+00:00",
+      "baseline477ContainsId": false,
+      "originalCandidateLedgerContainsId": false,
+      "fields": {
+        "publicationNumber": {
+          "value": "US7248507B2",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "title": {
+          "value": "CMIS semiconductor nonvolatile storage circuit",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "applicationNumber": {
+          "value": "US11/637,481",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "filingDate": {
+          "value": "2006-12-12",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "priorityDate": {
+          "value": "2002-12-19",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed",
+          "sourceLocator": "PDF page 1 (30), Japanese application 2002-367648, 2002-12-19",
+          "note": "Printed bibliographic priority claim only; legal claim-by-claim entitlement not adjudicated."
+        },
+        "priorityApplication": {
+          "value": "JP2002-367648",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "grantDate": {
+          "value": "2007-07-24",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "publicationDate": {
+          "value": "2007-07-24",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "inventors": {
+          "value": [
+            "Kazuyuki Nakamura"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "publicationAssignee": {
+          "value": [
+            "Nscore Inc."
+          ],
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed",
+          "sourceLocator": "PDF page 1 (73) Assignee"
+        },
+        "publicationType": {
+          "value": "grant",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "originalAssignee": {
+          "value": [
+            "NSCore Inc"
+          ],
+          "source": "https://patents.google.com/patent/US7248507B2/en",
+          "evidenceLevel": "index-reviewed",
+          "sourceLocator": "Info / Original Assignee"
+        }
+      },
+      "indexEvidence": {
+        "url": "https://patents.google.com/patent/US7248507B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patents.google.com/patent/US7248507B2/en",
+        "contentType": "text/html",
+        "fetchedAt": "2026-11-06T04:17:40.978456+00:00",
+        "attemptCount": 1,
+        "localHtmlFile": "final-gap-additions-evidence\\US7248507B2.html",
+        "htmlSha256": "1cc706c56da61eae427fceb793cf86a3cc2382f4d86a799c1ebf4cbb185bd24c",
+        "bytes": 210732,
+        "hashContentType": "HTML, not PDF"
+      },
+      "pdf": {
+        "url": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "contentType": "application/pdf",
+        "fetchedAt": "2026-11-06T04:17:42.310872+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "localFile": "publication-evidence\\US7248507B2.pdf",
+        "pdfSHA256": "ffdfa4fe13b9c4054a6f33dfa2a29d847c17dab9bb4aad7e66fe478dfb26d7b9",
+        "bytes": 1078854,
+        "pageCount": 15,
+        "firstPageTextFile": "publication-evidence\\US7248507B2.first-page.txt",
+        "firstPageImage": "publication-evidence\\US7248507B2.first-page.png",
+        "frontPageVisuallyReviewed": true,
+        "visuallyReviewedOn": "2026-11-06T04:19:30.242692+00:00",
+        "visualReviewScope": "Actual rendered grant PDF page 1: publication/kind, title, application, filing/grant dates, inventors, (73) assignee, printed priority claim and abstract."
+      },
+      "indexedCurrentAssignee": {
+        "value": [
+          "NSCore Inc"
+        ],
+        "source": "https://patents.google.com/patent/US7248507B2/en",
+        "notLegallyVerified": true
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "technologyScope": {
+        "value": "Nonvolatile semiconductor storage circuit using paired MIS transistors and a latch circuit.",
+        "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "page": 1,
+        "locator": "Title and abstract",
+        "claimScopeReviewed": false
+      },
+      "technicalAbstractZh": {
+        "value": "以兩個 MIS 電晶體及閂鎖電路儲存資料，透過寫入電位造成其中一個電晶體閾值電壓的持續改變。",
+        "source": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "page": 1,
+        "status": "paraphrase-not-claim-construction"
+      },
+      "attributionNote": "Grant front page names Nscore Inc.; this is historical publication attribution. Current ownership and legal status remain unverified.",
+      "comparison": {
+        "indexVsPdf": {
+          "publicationNumber": "match",
+          "title": "match",
+          "inventors": "match",
+          "filingDate": "match",
+          "priorityDate": "match",
+          "grantDate": "match",
+          "assignee": "same named entity; publication spelling preserved"
+        }
+      },
+      "mismatchDetails": [],
+      "metadataInput": {
+        "vendorId": "nscore",
+        "familyId": "nscore-spacer-family",
+        "pdfPath": "publication-evidence\\US7248507B2.pdf",
+        "id": "US7248507B2",
+        "applicationNumber": "US11/637,481",
+        "originalTitle": "CMIS semiconductor nonvolatile storage circuit",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2007-07-24",
+        "grantDate": "2007-07-24",
+        "priorityDate": "2002-12-19",
+        "filingDate": "2006-12-12",
+        "identityRole": "assignee",
+        "assignee": "Nscore Inc.",
+        "inventors": "Kazuyuki Nakamura",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "source-researched-addition",
+          "sourceRef": "final-gap-additions-source-audit.json"
+        },
+        "classification": "new-source-researched-addition",
+        "metadataReview": {
+          "reviewedOn": "2026-11-06",
+          "reviewer": "Codex",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "ffdfa4fe13b9c4054a6f33dfa2a29d847c17dab9bb4aad7e66fe478dfb26d7b9",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "note": "Actual PDF page 1 visually reviewed, including printed priority claim. Search-assignee match alone was not used as proof. Current ownership, legal effect, full statutory family and claims remain unverified."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US7248507B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+          "fetchedOn": "2026-11-06",
+          "reviewedOn": "2026-11-06",
+          "pageCount": 15,
+          "identityNoteZh": "已視讀實際授權公報首頁，核對案號、kind、題名、申請號、申請日、授權日、發明人、受讓人及優先主張；已計算實際 PDF SHA256。公司搜尋命中不當成所有權證據；現權利人、法律效力與完整法定同族未核定。",
+          "identityNoteEn": "Actual grant front page visually checked for publication/kind, title, application, filing/grant dates, inventors, assignee and printed priority claim. Actual PDF SHA256 computed. Current ownership, legal effect and statutory family remain unverified."
+        },
+        "attributionNote": "Grant front page names Nscore Inc.; this is historical publication attribution. Current ownership and legal status remain unverified."
+      }
+    },
+    {
+      "candidateId": null,
+      "sourceCandidateId": null,
+      "requestedPublicationNumber": "US11736285B2",
+      "observedPublicationId": "US11736285B2",
+      "publicationNumber": "US11736285B2",
+      "requestedVendorId": "pufsecurity",
+      "classification": "new-source-researched-addition",
+      "disposition": "new-source-researched-addition",
+      "reviewState": "pdf-front-page-reviewed",
+      "evidenceLevel": "pdf-front-page-visually-reviewed",
+      "completed": true,
+      "promotionEligible": true,
+      "checkedOn": "2026-11-06T04:19:30.242692+00:00",
+      "baseline477ContainsId": false,
+      "originalCandidateLedgerContainsId": false,
+      "fields": {
+        "publicationNumber": {
+          "value": "US11736285B2",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "title": {
+          "value": "Method for controlling device activation and associated electronic device",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "applicationNumber": {
+          "value": "US17/541,260",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "filingDate": {
+          "value": "2021-12-03",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "priorityDate": {
+          "value": "2020-12-11",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed",
+          "sourceLocator": "PDF page 1 (60), provisional application 63/124,085, 2020-12-11",
+          "note": "Printed bibliographic priority claim only; legal claim-by-claim entitlement not adjudicated."
+        },
+        "priorityApplication": {
+          "value": "US63/124,085",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "grantDate": {
+          "value": "2023-08-22",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "publicationDate": {
+          "value": "2023-08-22",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "inventors": {
+          "value": [
+            "Yung-Chih Chen",
+            "Chia-Cho Wu"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "publicationAssignee": {
+          "value": [
+            "PUFsecurity Corporation"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed",
+          "sourceLocator": "PDF page 1 (73) Assignee"
+        },
+        "publicationType": {
+          "value": "grant",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "page": 1,
+          "evidenceLevel": "pdf-front-page-visually-reviewed"
+        },
+        "originalAssignee": {
+          "value": [
+            "Pufsecurity Corp"
+          ],
+          "source": "https://patents.google.com/patent/US11736285B2/en",
+          "evidenceLevel": "index-reviewed",
+          "sourceLocator": "Info / Original Assignee"
+        }
+      },
+      "indexEvidence": {
+        "url": "https://patents.google.com/patent/US11736285B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patents.google.com/patent/US11736285B2/en",
+        "contentType": "text/html",
+        "fetchedAt": "2026-11-06T04:17:42.492292+00:00",
+        "attemptCount": 1,
+        "localHtmlFile": "final-gap-additions-evidence\\US11736285B2.html",
+        "htmlSha256": "912615bda2ab6cffdde3e09b227a1fc79d51e0f79ed20712dc0cf968b3116043",
+        "bytes": 292940,
+        "hashContentType": "HTML, not PDF"
+      },
+      "pdf": {
+        "url": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "contentType": "application/pdf",
+        "fetchedAt": "2026-11-06T04:17:43.699209+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "localFile": "publication-evidence\\US11736285B2.pdf",
+        "pdfSHA256": "5650a0d72cd54f5704f8b18e4ef10e04723619966335a05791a2555ac6067d3e",
+        "bytes": 813218,
+        "pageCount": 16,
+        "firstPageTextFile": "publication-evidence\\US11736285B2.first-page.txt",
+        "firstPageImage": "publication-evidence\\US11736285B2.first-page.png",
+        "frontPageVisuallyReviewed": true,
+        "visuallyReviewedOn": "2026-11-06T04:19:30.242692+00:00",
+        "visualReviewScope": "Actual rendered grant PDF page 1: publication/kind, title, application, filing/grant dates, inventors, (73) assignee, printed priority claim and abstract."
+      },
+      "indexedCurrentAssignee": {
+        "value": [
+          "Pufsecurity Corp"
+        ],
+        "source": "https://patents.google.com/patent/US11736285B2/en",
+        "notLegallyVerified": true
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "technologyScope": {
+        "value": "Security circuitry and device activation using static entropy, an embedded key, a message authentication code operator and a comparison circuit.",
+        "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "page": 1,
+        "locator": "Title and abstract",
+        "claimScopeReviewed": false
+      },
+      "technicalAbstractZh": {
+        "value": "以裝置靜態熵與內嵌金鑰產生參考碼，將外部啟用碼與參考碼比較，再決定是否啟用裝置功能電路。",
+        "source": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "page": 1,
+        "status": "paraphrase-not-claim-construction"
+      },
+      "attributionNote": "Grant front page names PUFsecurity Corporation; this is historical publication attribution. Current ownership and legal status remain unverified.",
+      "comparison": {
+        "indexVsPdf": {
+          "publicationNumber": "match",
+          "title": "match",
+          "inventors": "match",
+          "filingDate": "match",
+          "priorityDate": "match",
+          "grantDate": "match",
+          "assignee": "same named entity; publication spelling preserved"
+        }
+      },
+      "mismatchDetails": [],
+      "metadataInput": {
+        "vendorId": "pufsecurity",
+        "familyId": "pufsecurity-rot-family",
+        "pdfPath": "publication-evidence\\US11736285B2.pdf",
+        "id": "US11736285B2",
+        "applicationNumber": "US17/541,260",
+        "originalTitle": "Method for controlling device activation and associated electronic device",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2023-08-22",
+        "grantDate": "2023-08-22",
+        "priorityDate": "2020-12-11",
+        "filingDate": "2021-12-03",
+        "identityRole": "assignee",
+        "assignee": "PUFsecurity Corporation",
+        "inventors": "Yung-Chih Chen; Chia-Cho Wu",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "source-researched-addition",
+          "sourceRef": "final-gap-additions-source-audit.json"
+        },
+        "classification": "new-source-researched-addition",
+        "metadataReview": {
+          "reviewedOn": "2026-11-06",
+          "reviewer": "Codex",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "5650a0d72cd54f5704f8b18e4ef10e04723619966335a05791a2555ac6067d3e",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "note": "Actual PDF page 1 visually reviewed, including printed priority claim. Search-assignee match alone was not used as proof. Current ownership, legal effect, full statutory family and claims remain unverified."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US11736285B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+          "fetchedOn": "2026-11-06",
+          "reviewedOn": "2026-11-06",
+          "pageCount": 16,
+          "identityNoteZh": "已視讀實際授權公報首頁，核對案號、kind、題名、申請號、申請日、授權日、發明人、受讓人及優先主張；已計算實際 PDF SHA256。公司搜尋命中不當成所有權證據；現權利人、法律效力與完整法定同族未核定。",
+          "identityNoteEn": "Actual grant front page visually checked for publication/kind, title, application, filing/grant dates, inventors, assignee and printed priority claim. Actual PDF SHA256 computed. Current ownership, legal effect and statutory family remain unverified."
+        },
+        "attributionNote": "Grant front page names PUFsecurity Corporation; this is historical publication attribution. Current ownership and legal status remain unverified."
+      }
+    }
+  ],
+  "metadataInputs": [
+    {
+      "vendorId": "nscore",
+      "familyId": "nscore-spacer-family",
+      "pdfPath": "publication-evidence\\US7248507B2.pdf",
+      "id": "US7248507B2",
+      "applicationNumber": "US11/637,481",
+      "originalTitle": "CMIS semiconductor nonvolatile storage circuit",
+      "jurisdiction": "US",
+      "kindCode": "B2",
+      "publicationType": "grant",
+      "publicationDate": "2007-07-24",
+      "grantDate": "2007-07-24",
+      "priorityDate": "2002-12-19",
+      "filingDate": "2006-12-12",
+      "identityRole": "assignee",
+      "assignee": "Nscore Inc.",
+      "inventors": "Kazuyuki Nakamura",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "final-gap-additions-source-audit.json"
+      },
+      "classification": "new-source-researched-addition",
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "ffdfa4fe13b9c4054a6f33dfa2a29d847c17dab9bb4aad7e66fe478dfb26d7b9",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "note": "Actual PDF page 1 visually reviewed, including printed priority claim. Search-assignee match alone was not used as proof. Current ownership, legal effect, full statutory family and claims remain unverified."
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US7248507B2",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/f1/35/32/ea759578cfec1e/US7248507.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 15,
+        "identityNoteZh": "已視讀實際授權公報首頁，核對案號、kind、題名、申請號、申請日、授權日、發明人、受讓人及優先主張；已計算實際 PDF SHA256。公司搜尋命中不當成所有權證據；現權利人、法律效力與完整法定同族未核定。",
+        "identityNoteEn": "Actual grant front page visually checked for publication/kind, title, application, filing/grant dates, inventors, assignee and printed priority claim. Actual PDF SHA256 computed. Current ownership, legal effect and statutory family remain unverified."
+      },
+      "attributionNote": "Grant front page names Nscore Inc.; this is historical publication attribution. Current ownership and legal status remain unverified."
+    },
+    {
+      "vendorId": "pufsecurity",
+      "familyId": "pufsecurity-rot-family",
+      "pdfPath": "publication-evidence\\US11736285B2.pdf",
+      "id": "US11736285B2",
+      "applicationNumber": "US17/541,260",
+      "originalTitle": "Method for controlling device activation and associated electronic device",
+      "jurisdiction": "US",
+      "kindCode": "B2",
+      "publicationType": "grant",
+      "publicationDate": "2023-08-22",
+      "grantDate": "2023-08-22",
+      "priorityDate": "2020-12-11",
+      "filingDate": "2021-12-03",
+      "identityRole": "assignee",
+      "assignee": "PUFsecurity Corporation",
+      "inventors": "Yung-Chih Chen; Chia-Cho Wu",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "final-gap-additions-source-audit.json"
+      },
+      "classification": "new-source-researched-addition",
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "5650a0d72cd54f5704f8b18e4ef10e04723619966335a05791a2555ac6067d3e",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "note": "Actual PDF page 1 visually reviewed, including printed priority claim. Search-assignee match alone was not used as proof. Current ownership, legal effect, full statutory family and claims remain unverified."
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US11736285B2",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/4d/a5/0f/ec5bdf0b80f284/US11736285.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 16,
+        "identityNoteZh": "已視讀實際授權公報首頁，核對案號、kind、題名、申請號、申請日、授權日、發明人、受讓人及優先主張；已計算實際 PDF SHA256。公司搜尋命中不當成所有權證據；現權利人、法律效力與完整法定同族未核定。",
+        "identityNoteEn": "Actual grant front page visually checked for publication/kind, title, application, filing/grant dates, inventors, assignee and printed priority claim. Actual PDF SHA256 computed. Current ownership, legal effect and statutory family remain unverified."
+      },
+      "attributionNote": "Grant front page names PUFsecurity Corporation; this is historical publication attribution. Current ownership and legal status remain unverified."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "US12755787B2",
+      "status": "official-grant-verified-pdf-pending",
+      "reason": "Official YMC grant bibliography remains verified; actual PDF remains unavailable from the exact observed Full Text URL."
+    }
+  ],
+  "sourceSetChecks": [
+    {
+      "path": "takeover-evidence\\baseline-nvm-vendor-patent-maps.json",
+      "sha256": "ef420363801a93cbbad51caca03b0d15ac39cd83f2085eb38d50dae0b74a174a",
+      "count": 477
+    },
+    {
+      "path": "candidate-adjudication-ledger.json",
+      "sha256": "0f8df02426b68c1ee4afee01acea4a2bf359e836c53ac961fa756777bb4fa3a9",
+      "count": 396
+    }
+  ],
+  "familyIdSemantics": "Existing vendor technical display grouping only; not a legal family assertion.",
+  "inputCohortNote": "Audit classification new-source-researched-addition; metadata origin.cohort uses the existing source-researched-addition helper convention. Neither addition requires an original candidate ID.",
+  "canonicalRepoModified": false,
+  "masterLedgerModified": false,
+  "testsRun": false,
+  "paidServicesUsed": false
+}

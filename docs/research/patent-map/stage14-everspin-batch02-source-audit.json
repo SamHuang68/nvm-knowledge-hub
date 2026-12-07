@@ -1,0 +1,1486 @@
+{
+  "schemaVersion": "1.0",
+  "auditDate": "2026-11-06",
+  "scope": "Exactly six Stage 14 Everspin original candidates at script positions 8 through 13, immediately after US6538920B1. No other publication was researched in this batch.",
+  "selectionOrder": [
+    "US6563732B2",
+    "US6597598B1",
+    "US6633498B1",
+    "US6667900B2",
+    "US6707705B2",
+    "US6714444B2"
+  ],
+  "existingLedgerRefs": [
+    "stage14-everspin-source-audit.json",
+    "takeover-evidence/working-nvm-vendor-patent-maps.json"
+  ],
+  "previouslyReviewedSkipped": [
+    "US6205052B1",
+    "US6392923B1",
+    "US6418046B1",
+    "US6445612B1",
+    "US6501678B1"
+  ],
+  "previouslyUnresolvedNotRetried": [
+    "US6487111B1",
+    "US6538920B1"
+  ],
+  "methodology": "Read the six original records, browsed Google Patents, followed its observed PDF URLs, downloaded each PDF with one successful HTTP request, computed SHA-256 from bytes, counted pages with pypdf, extracted text, and visually read the rendered first-page header. Earlier priority dates are explicitly sourced to the index except the German priority shown on US6707705B2 page 1.",
+  "summary": {
+    "reviewed": 6,
+    "downloadedPdfs": 6,
+    "eligibleMetadataInputs": 1,
+    "rejectedOriginalAttributions": 5,
+    "unresolved": 0
+  },
+  "records": [
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6563732B2",
+      "publicationNumber": "US6563732B2",
+      "originalScriptOrdinal": 8,
+      "reviewState": "wrong-original-assignee-confirmed",
+      "recommendedDisposition": "reject-original-vendor-attribution",
+      "recommendedResolution": {
+        "status": "rejected",
+        "reason": "Actual grant assignee contradicts the original Motorola/Everspin attribution.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6563732B2",
+        "artifactSha256": "951a632e8c40fac3bbc0a3706379f55ef3820bd8ab1ce15a7355a7296fec6f8e"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6563732B2",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Redundancy circuit and method for flash memory devices",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US09/922,068",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2001-08-02",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2003-05-13",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2003-05-13",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Stella Matarrese",
+            "Luca Giovanni Fasoli"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "STMicroelectronics, Inc.",
+          "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2001-08-02",
+          "source": "https://patents.google.com/patent/US6563732B2/en",
+          "page": null,
+          "checkedOn": "2026-11-06",
+          "note": "Earliest date listed in the index; the grant front page states the same US filing date and no earlier priority claim was observed there. Not a claim-by-claim priority-entitlement conclusion."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6563732B2/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+      "pdf": {
+        "id": "US6563732B2",
+        "url": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+        "indexSource": "https://patents.google.com/patent/US6563732B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6563732B2.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6563732B2.first-page.txt",
+        "pdfSHA256": "951a632e8c40fac3bbc0a3706379f55ef3820bd8ab1ce15a7355a7296fec6f8e",
+        "bytes": 1221521,
+        "pageCount": 12,
+        "capturedAt": "2026-11-06T03:12:48.574442+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6563732B2.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate",
+        "publicationAssignee"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "具自對準字元線之交叉點磁記憶體",
+          "verified": "Redundancy circuit and method for flash memory devices",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Nicholas D. Rizzo; Bradley N. Engel",
+          "verified": [
+            "Stella Matarrese",
+            "Luca Giovanni Fasoli"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-01-18",
+          "verified": "2001-08-02"
+        },
+        {
+          "field": "publicationAssignee",
+          "original": "Motorola Inc.",
+          "verified": "STMicroelectronics, Inc.",
+          "reason": "The actual grant front page does not name Motorola; this does not support the original Everspin lineage grouping."
+        }
+      ],
+      "originalRecord": {
+        "id": "US6563732B2",
+        "title": "具自對準字元線之交叉點磁記憶體",
+        "grantDate": "2003-05-13",
+        "publicationDate": "2003-05-13",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-01-18",
+        "inventors": "Nicholas D. Rizzo; Bradley N. Engel",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6563732B2/en",
+        "coreProblem": "微影對準偏差導致磁場峰值偏離 MTJ 中心。",
+        "mechanism": "自對準化學機械研磨（CMP）側壁鑲嵌字元線。",
+        "claimFocus": "權利項 1 揭露字元線相對於 MTJ 堆疊自對準邊界公差小於 5nm。",
+        "patentCategory": "自對準製程項",
+        "patentCategoryEn": "Self-Aligned Process Claim",
+        "generation": "Toggle 製程專利",
+        "generationEn": "Toggle Process Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6563732B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/9e/d7/58/9ed7583c499034/US6563732.pdf",
+            "date": "2003-05-13",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "9ed7583c499034e498052bbac92d830300229228cae5078175e7da23f83557c4",
+            "page": 11
+          },
+          {
+            "title": "US6563732B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6563732B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6563732B2",
+          "url": "https://patents.google.com/patent/US6563732B2/en",
+          "note": "US6563732B2 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6563732B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/6e/3c/b5/6e3cb543b6e598/US6563732.pdf",
+            "date": "2003-05-13",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Nicholas D. Rizzo; Bradley N. Engel。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "Flash column redundancy",
+        "source": "https://patentimages.storage.googleapis.com/bb/ce/ab/abf08994d93138/US6563732.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "Do not add to Everspin formal inventory; do not move into another vendor merely to preserve a numeric target.",
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6597598B1",
+      "publicationNumber": "US6597598B1",
+      "originalScriptOrdinal": 9,
+      "reviewState": "wrong-original-assignee-confirmed",
+      "recommendedDisposition": "reject-original-vendor-attribution",
+      "recommendedResolution": {
+        "status": "rejected",
+        "reason": "Actual grant assignee contradicts the original Motorola/Everspin attribution.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6597598B1",
+        "artifactSha256": "9db897da0c90adeafc6b02a0dc285781f67678ef69c65b76e2ac4290dd454a8e"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6597598B1",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B1",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Resistive cross point memory arrays having a charge injection differential sense amplifier",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US10/136,782",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2002-04-30",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2003-07-22",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2003-07-22",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Lung T. Tran",
+            "Frederick A. Perner"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "Hewlett-Packard Development Company, L.P.",
+          "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2002-04-30",
+          "source": "https://patents.google.com/patent/US6597598B1/en",
+          "page": null,
+          "checkedOn": "2026-11-06",
+          "note": "Earliest date listed in the index; the grant front page states the same US filing date and no earlier priority claim was observed there. Not a claim-by-claim priority-entitlement conclusion."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6597598B1/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+      "pdf": {
+        "id": "US6597598B1",
+        "url": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+        "indexSource": "https://patents.google.com/patent/US6597598B1/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6597598B1.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6597598B1.first-page.txt",
+        "pdfSHA256": "9db897da0c90adeafc6b02a0dc285781f67678ef69c65b76e2ac4290dd454a8e",
+        "bytes": 1314969,
+        "pageCount": 14,
+        "capturedAt": "2026-11-06T03:12:49.974998+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6597598B1.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate",
+        "publicationAssignee",
+        "claimPage-out-of-range"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "熱輔助 Toggle 磁記憶體寫入方法",
+          "verified": "Resistive cross point memory arrays having a charge injection differential sense amplifier",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Leonid Savtchenko; Saied Tehrani",
+          "verified": [
+            "Lung T. Tran",
+            "Frederick A. Perner"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-03-29",
+          "verified": "2002-04-30"
+        },
+        {
+          "field": "publicationAssignee",
+          "original": "Motorola Inc.",
+          "verified": "Hewlett-Packard Development Company, L.P.",
+          "reason": "The actual grant front page does not name Motorola; this does not support the original Everspin lineage grouping."
+        },
+        {
+          "field": "claimPage",
+          "original": 16,
+          "verifiedPdfPageCount": 14,
+          "reason": "Original claimed page exceeds the actual PDF length. No replacement Claim 1 reading was created."
+        }
+      ],
+      "originalRecord": {
+        "id": "US6597598B1",
+        "title": "熱輔助 Toggle 磁記憶體寫入方法",
+        "grantDate": "2003-07-22",
+        "publicationDate": "2003-07-22",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-03-29",
+        "inventors": "Leonid Savtchenko; Saied Tehrani",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6597598B1/en",
+        "coreProblem": "室溫下矯頑力過高需要超大寫入電流。",
+        "mechanism": "加熱電流脈衝降低局部阻尼並暫時降低反轉臨界場。",
+        "claimFocus": "權利項 1 界定加熱脈衝先於磁場翻轉脈衝施加且於冷卻前完成鎖定。",
+        "patentCategory": "熱輔助方法項",
+        "patentCategoryEn": "Thermally-Assisted Method",
+        "generation": "Toggle 混合專利",
+        "generationEn": "Toggle Hybrid Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6597598B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/78/2b/c4/782bc48a173f62/US6597598.pdf",
+            "date": "2003-07-22",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 16 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "782bc48a173f6278ea354ea988c253e1e05356cf9faf757b0ee5755e1e7bc591",
+            "page": 16
+          },
+          {
+            "title": "US6597598B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6597598B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6597598B1",
+          "url": "https://patents.google.com/patent/US6597598B1/en",
+          "note": "US6597598B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6597598B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/40/9b/7b/409b7bb577190e/US6597598.pdf",
+            "date": "2003-07-22",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Leonid Savtchenko; Saied Tehrani。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "Resistive cross-point sensing",
+        "source": "https://patentimages.storage.googleapis.com/d1/01/de/f8e7b0099f4b87/US6597598.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "Do not add to Everspin formal inventory; do not move into another vendor merely to preserve a numeric target.",
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6633498B1",
+      "publicationNumber": "US6633498B1",
+      "originalScriptOrdinal": 10,
+      "reviewState": "metadata-conflict-confirmed",
+      "recommendedDisposition": "metadata-eligible-historical-lineage",
+      "recommendedResolution": {
+        "status": "source-verified-metadata-eligible",
+        "reason": "Actual publication bibliography supports a corrected historical Motorola MRAM record.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6633498B1",
+        "artifactSha256": "5bf0e7a48eb15e7ee1e7b63bc7c889e7d65f226d808836a973ed077c924745e4"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6633498B1",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B1",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Magnetoresistive random access memory with reduced switching field",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US10/173,907",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2002-06-18",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2003-10-14",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2003-10-14",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Bradley N. Engel",
+            "Jason Allen Janesky",
+            "Nicholas D. Rizzo"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "Motorola, Inc.",
+          "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2002-06-18",
+          "source": "https://patents.google.com/patent/US6633498B1/en",
+          "page": null,
+          "checkedOn": "2026-11-06",
+          "note": "Earliest date listed in the index; the grant front page states the same US filing date and no earlier priority claim was observed there. Not a claim-by-claim priority-entitlement conclusion."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6633498B1/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+      "pdf": {
+        "id": "US6633498B1",
+        "url": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+        "indexSource": "https://patents.google.com/patent/US6633498B1/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6633498B1.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6633498B1.first-page.txt",
+        "pdfSHA256": "5bf0e7a48eb15e7ee1e7b63bc7c889e7d65f226d808836a973ed077c924745e4",
+        "bytes": 922072,
+        "pageCount": 11,
+        "capturedAt": "2026-11-06T03:12:51.301621+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6633498B1.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "具合成反鐵磁自由層之磁隨機存取單元",
+          "verified": "Magnetoresistive random access memory with reduced switching field",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Bradley N. Engel; Nicholas D. Rizzo",
+          "verified": [
+            "Bradley N. Engel",
+            "Jason Allen Janesky",
+            "Nicholas D. Rizzo"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-05-10",
+          "verified": "2002-06-18"
+        }
+      ],
+      "originalRecord": {
+        "id": "US6633498B1",
+        "title": "具合成反鐵磁自由層之磁隨機存取單元",
+        "grantDate": "2003-10-14",
+        "publicationDate": "2003-10-14",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-05-10",
+        "inventors": "Bradley N. Engel; Nicholas D. Rizzo",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6633498B1/en",
+        "coreProblem": "超順磁效應在次微米節點引起熱擾動失磁。",
+        "mechanism": "利用釕（Ru）耦合層形成 Ruderman-Kittel-Kasuya-Yosida（RKKY）強交換耦合。",
+        "claimFocus": "權利項 1 限制 Ru 厚度在 0.6nm 至 0.9nm 之間以達反鐵磁峰值。",
+        "patentCategory": "RKKY 材料項",
+        "patentCategoryEn": "RKKY Material Claim",
+        "generation": "Toggle 材料專利",
+        "generationEn": "Toggle Material Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6633498B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/0d/e5/4a/0de54ac1ad6d36/US6633498.pdf",
+            "date": "2003-10-14",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 10 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "0de54ac1ad6d3674756e9c589a74bebde1f78f0e3d14b708863d79c3698ef094",
+            "page": 10
+          },
+          {
+            "title": "US6633498B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6633498B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6633498B1",
+          "url": "https://patents.google.com/patent/US6633498B1/en",
+          "note": "US6633498B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6633498B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/14/af/74/14af74ce2d6fc7/US6633498.pdf",
+            "date": "2003-10-14",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Bradley N. Engel; Nicholas D. Rizzo。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "MRAM magnetic switching-field design",
+        "source": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "May add one source-verified metadata record after separate integration; does not prove current Everspin ownership.",
+      "checkedOn": "2026-11-06",
+      "historicalOwnershipEvidence": {
+        "sourceUrl": "https://patents.google.com/patent/US6633498B1/en",
+        "checkedOn": "2026-11-06",
+        "indexEventDate": "2009-04-24",
+        "indexEvent": "Assignment to Everspin Technologies, Inc. from Freescale Semiconductor, Inc.",
+        "scope": "Google assignment timeline observation only. Assignment instruments and present ownership were not reviewed."
+      },
+      "metadataInput": {
+        "vendorId": "everspin",
+        "familyId": "everspin-toggle-family",
+        "pdfPath": "publication-evidence\\stage14-everspin-batch02\\US6633498B1.pdf",
+        "id": "US6633498B1",
+        "applicationNumber": "US10/173,907",
+        "originalTitle": "Magnetoresistive random access memory with reduced switching field",
+        "titleZh": "Magnetoresistive random access memory with reduced switching field",
+        "titleEn": "Magnetoresistive random access memory with reduced switching field",
+        "jurisdiction": "US",
+        "kindCode": "B1",
+        "publicationType": "grant",
+        "publicationDate": "2003-10-14",
+        "grantDate": "2003-10-14",
+        "priorityDate": "2002-06-18",
+        "filingDate": "2002-06-18",
+        "identityRole": "assignee",
+        "assignee": "Motorola, Inc.",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky; Nicholas D. Rizzo",
+        "url": "https://patents.google.com/patent/US6633498B1/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "agy-expansion",
+          "sourceRef": "stage14-everspin-batch02-source-audit.json"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-06",
+          "reviewer": "Codex",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "5bf0e7a48eb15e7ee1e7b63bc7c889e7d65f226d808836a973ed077c924745e4",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "note": "Downloaded PDF front page visually checked for identity, bibliography and filing date; earliest priority date separately checked against the Google index. No current-owner, legal-status, complete-family, product-mapping or Claim 1 conclusion."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6633498B1",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+          "fetchedOn": "2026-11-06",
+          "reviewedOn": "2026-11-06",
+          "pageCount": 11,
+          "reviewTimeZone": "Asia/Taipei",
+          "identityNoteZh": "已視讀實際下載公報首頁之案號、種類碼、題名、申請號、申請日、授權日、三位發明人及 Motorola 受讓人；優先權日期另據索引。僅核對書目，不判定現有所有權、法律效力或 Claim 1。",
+          "identityNoteEn": "The downloaded front page was visually checked for publication number/kind, title, application number, filing date, grant date, three inventors and Motorola as recorded assignee. Priority date was separately checked in the index. Bibliographic review only; current ownership, legal effect and Claim 1 remain unreviewed."
+        },
+        "attributionNote": "The grant names Motorola, Inc. Everspin is an editorial historical-lineage grouping, supported only by an observed 2009 assignment index event; present ownership, Toggle product mapping and legal-family membership are not established."
+      }
+    },
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6667900B2",
+      "publicationNumber": "US6667900B2",
+      "originalScriptOrdinal": 11,
+      "reviewState": "wrong-original-assignee-confirmed",
+      "recommendedDisposition": "reject-original-vendor-attribution",
+      "recommendedResolution": {
+        "status": "rejected",
+        "reason": "Actual grant assignee contradicts the original Motorola/Everspin attribution.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6667900B2",
+        "artifactSha256": "d42e364e44b62a0a594f90522707ecc4a2eab2fba482f4d9e71a8e41f8faa87c"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6667900B2",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Method and apparatus to operate a memory cell",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US10/034,331",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2001-12-28",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2003-12-23",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2003-12-23",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Tyler Lowrey",
+            "Daniel Xu"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "Ovonyx, Inc.",
+          "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2001-12-28",
+          "source": "https://patents.google.com/patent/US6667900B2/en",
+          "page": null,
+          "checkedOn": "2026-11-06",
+          "note": "Earliest date listed in the index; the grant front page states the same US filing date and no earlier priority claim was observed there. Not a claim-by-claim priority-entitlement conclusion."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6667900B2/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+      "pdf": {
+        "id": "US6667900B2",
+        "url": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+        "indexSource": "https://patents.google.com/patent/US6667900B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6667900B2.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6667900B2.first-page.txt",
+        "pdfSHA256": "d42e364e44b62a0a594f90522707ecc4a2eab2fba482f4d9e71a8e41f8faa87c",
+        "bytes": 991103,
+        "pageCount": 11,
+        "capturedAt": "2026-11-06T03:12:52.657805+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6667900B2.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate",
+        "publicationAssignee",
+        "claimPage-out-of-range"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "多位元磁電阻記憶體寫入方法",
+          "verified": "Method and apparatus to operate a memory cell",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Saied Tehrani; Mark F. Deherrera",
+          "verified": [
+            "Tyler Lowrey",
+            "Daniel Xu"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-07-15",
+          "verified": "2001-12-28"
+        },
+        {
+          "field": "publicationAssignee",
+          "original": "Motorola Inc.",
+          "verified": "Ovonyx, Inc.",
+          "reason": "The actual grant front page does not name Motorola; this does not support the original Everspin lineage grouping."
+        },
+        {
+          "field": "claimPage",
+          "original": 14,
+          "verifiedPdfPageCount": 11,
+          "reason": "Original claimed page exceeds the actual PDF length. No replacement Claim 1 reading was created."
+        }
+      ],
+      "originalRecord": {
+        "id": "US6667900B2",
+        "title": "多位元磁電阻記憶體寫入方法",
+        "grantDate": "2003-12-23",
+        "publicationDate": "2003-12-23",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-07-15",
+        "inventors": "Saied Tehrani; Mark F. Deherrera",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6667900B2/en",
+        "coreProblem": "多階阻態讀寫時序窗太窄導致誤讀。",
+        "mechanism": "非對稱磁場向量旋轉角度精確鎖定。",
+        "claimFocus": "權利項 1 限定向量磁場相位角精確分割為 45 度與 135 度。",
+        "patentCategory": "寫入演算法項",
+        "patentCategoryEn": "Write Algorithm Claim",
+        "generation": "Toggle 控制專利",
+        "generationEn": "Toggle Control Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6667900B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/53/d2/d9/53d2d9ec704361/US6667900.pdf",
+            "date": "2003-12-23",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "53d2d9ec7043613ec99c2aef7a22f015541f5a223d30b69995c5a5cb87db465c",
+            "page": 14
+          },
+          {
+            "title": "US6667900B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6667900B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6667900B2",
+          "url": "https://patents.google.com/patent/US6667900B2/en",
+          "note": "US6667900B2 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6667900B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/72/65/4a/72654a90a14540/US6667900.pdf",
+            "date": "2003-12-23",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Saied Tehrani; Mark F. Deherrera。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "Phase-change memory read biasing",
+        "source": "https://patentimages.storage.googleapis.com/ba/c0/5b/77d538700a86a8/US6667900.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "Do not add to Everspin formal inventory; do not move into another vendor merely to preserve a numeric target.",
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6707705B2",
+      "publicationNumber": "US6707705B2",
+      "originalScriptOrdinal": 12,
+      "reviewState": "wrong-original-assignee-confirmed",
+      "recommendedDisposition": "reject-original-vendor-attribution",
+      "recommendedResolution": {
+        "status": "rejected",
+        "reason": "Actual grant assignee contradicts the original Motorola/Everspin attribution.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6707705B2",
+        "artifactSha256": "52da5a472623122595c5eb2bbc1c569763c02ad936ba9aef93f02de9ae92a845"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6707705B2",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Integrated dynamic memory device and method for operating an integrated dynamic memory",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US10/113,413",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2002-04-01",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2004-03-16",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2004-03-16",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Paul Schmölz",
+            "Jean-Marc Dortu",
+            "Robert Feurle",
+            "Andreas Täuber"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "Infineon Technologies AG",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2001-03-30",
+          "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06",
+          "note": "Homepage item (30): German priority application 101 15 816, filed 2001-03-30; independently agrees with the index."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6707705B2/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+      "pdf": {
+        "id": "US6707705B2",
+        "url": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+        "indexSource": "https://patents.google.com/patent/US6707705B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6707705B2.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6707705B2.first-page.txt",
+        "pdfSHA256": "52da5a472623122595c5eb2bbc1c569763c02ad936ba9aef93f02de9ae92a845",
+        "bytes": 532238,
+        "pageCount": 6,
+        "capturedAt": "2026-11-06T03:12:53.719945+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6707705B2.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate",
+        "publicationAssignee",
+        "claimPage-out-of-range"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "磁阻記憶體平衡位元線架構",
+          "verified": "Integrated dynamic memory device and method for operating an integrated dynamic memory",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Bradley N. Engel; Jason Allen Janesky",
+          "verified": [
+            "Paul Schmölz",
+            "Jean-Marc Dortu",
+            "Robert Feurle",
+            "Andreas Täuber"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-09-20",
+          "verified": "2001-03-30"
+        },
+        {
+          "field": "publicationAssignee",
+          "original": "Motorola Inc.",
+          "verified": "Infineon Technologies AG",
+          "reason": "The actual grant front page does not name Motorola; this does not support the original Everspin lineage grouping."
+        },
+        {
+          "field": "claimPage",
+          "original": 13,
+          "verifiedPdfPageCount": 6,
+          "reason": "Original claimed page exceeds the actual PDF length. No replacement Claim 1 reading was created."
+        }
+      ],
+      "originalRecord": {
+        "id": "US6707705B2",
+        "title": "磁阻記憶體平衡位元線架構",
+        "grantDate": "2004-03-16",
+        "publicationDate": "2004-03-16",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-09-20",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6707705B2/en",
+        "coreProblem": "位元線寄生電容不對稱造成感測放大器失調。",
+        "mechanism": "雙絞（Twisted）位元線與動態虛擬負載平衡。",
+        "claimFocus": "權利項 1 要求位元線交叉點位於陣列幾何中點且電容匹配誤差 < 1%。",
+        "patentCategory": "陣列架構項",
+        "patentCategoryEn": "Array Architecture Claim",
+        "generation": "Toggle 感測專利",
+        "generationEn": "Toggle Sensing Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6707705B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/92/3a/6f/923a6fa3247620/US6707705.pdf",
+            "date": "2004-03-16",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "923a6fa3247620b46d41374d3852f3044b9bfe61c93ea2b5d9d9eb05070f044d",
+            "page": 13
+          },
+          {
+            "title": "US6707705B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6707705B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6707705B2",
+          "url": "https://patents.google.com/patent/US6707705B2/en",
+          "note": "US6707705B2 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6707705B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/5d/fc/f1/5dfcf171be7575/US6707705.pdf",
+            "date": "2004-03-16",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Bradley N. Engel; Jason Allen Janesky。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "Dynamic memory timing, not an MRAM grant",
+        "source": "https://patentimages.storage.googleapis.com/ea/35/6a/dd62b8fb6e1dd8/US6707705.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "Do not add to Everspin formal inventory; do not move into another vendor merely to preserve a numeric target.",
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "requestedVendorId": "everspin",
+      "requestedFamilyId": "everspin-toggle-family",
+      "requestedPublicationNumber": "US6714444B2",
+      "publicationNumber": "US6714444B2",
+      "originalScriptOrdinal": 13,
+      "reviewState": "wrong-original-assignee-confirmed",
+      "recommendedDisposition": "reject-original-vendor-attribution",
+      "recommendedResolution": {
+        "status": "rejected",
+        "reason": "Actual grant assignee contradicts the original Motorola/Everspin attribution.",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json",
+        "checkedOn": "2026-11-06",
+        "publicationNumber": "US6714444B2",
+        "artifactSha256": "235bafac035e6bdd8702fd25e167637dc8f94eafc2b09d8e9de2717aa1da5ddd"
+      },
+      "fields": {
+        "publicationNumber": {
+          "value": "US6714444B2",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "jurisdiction": {
+          "value": "US",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "kindCode": {
+          "value": "B2",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "title": {
+          "value": "Magnetic element utilizing spin transfer and an MRAM device using the magnetic element",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "applicationNumber": {
+          "value": "US10/213,537",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "filingDate": {
+          "value": "2002-08-06",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "grantDate": {
+          "value": "2004-03-30",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationDate": {
+          "value": "2004-03-30",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "inventors": {
+          "value": [
+            "Yiming Huai",
+            "Paul P. Nguyen"
+          ],
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "publicationAssignee": {
+          "value": "Grandis, Inc.",
+          "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+          "page": 1,
+          "checkedOn": "2026-11-06"
+        },
+        "priorityDate": {
+          "value": "2002-08-06",
+          "source": "https://patents.google.com/patent/US6714444B2/en",
+          "page": null,
+          "checkedOn": "2026-11-06",
+          "note": "Earliest date listed in the index; the grant front page states the same US filing date and no earlier priority claim was observed there. Not a claim-by-claim priority-entitlement conclusion."
+        }
+      },
+      "indexSource": "https://patents.google.com/patent/US6714444B2/en",
+      "primarySource": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+      "pdf": {
+        "id": "US6714444B2",
+        "url": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+        "indexSource": "https://patents.google.com/patent/US6714444B2/en",
+        "httpStatus": 200,
+        "finalUrl": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+        "retrievalMethod": "one-request-to-observed-public-pdf-url",
+        "status": "downloaded",
+        "localFile": "publication-evidence\\stage14-everspin-batch02\\US6714444B2.pdf",
+        "frontPageText": "publication-evidence\\stage14-everspin-batch02\\US6714444B2.first-page.txt",
+        "pdfSHA256": "235bafac035e6bdd8702fd25e167637dc8f94eafc2b09d8e9de2717aa1da5ddd",
+        "bytes": 1329514,
+        "pageCount": 14,
+        "capturedAt": "2026-11-06T03:12:55.066971+00:00",
+        "hashMethod": "hashlib.sha256 over actual downloaded bytes",
+        "pageMethod": "pypdf PdfReader.pages"
+      },
+      "frontPageVisualEvidence": "publication-evidence\\stage14-everspin-batch02\\US6714444B2.front-page.png",
+      "frontPageVisuallyReviewed": true,
+      "mismatches": [
+        "title",
+        "inventors",
+        "priorityDate",
+        "publicationAssignee"
+      ],
+      "mismatchDetails": [
+        {
+          "field": "title",
+          "original": "具減低寫入串擾之磁記憶體單元陣列",
+          "verified": "Magnetic element utilizing spin transfer and an MRAM device using the magnetic element",
+          "reason": "The original draft title is not the title shown on the actual publication; its additional technical characterization has not been established by this bibliographic review."
+        },
+        {
+          "field": "inventors",
+          "original": "Nicholas D. Rizzo; Saied Tehrani",
+          "verified": [
+            "Yiming Huai",
+            "Paul P. Nguyen"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "original": "2002-11-12",
+          "verified": "2002-08-06"
+        },
+        {
+          "field": "publicationAssignee",
+          "original": "Motorola Inc.",
+          "verified": "Grandis, Inc.",
+          "reason": "The actual grant front page does not name Motorola; this does not support the original Everspin lineage grouping."
+        }
+      ],
+      "originalRecord": {
+        "id": "US6714444B2",
+        "title": "具減低寫入串擾之磁記憶體單元陣列",
+        "grantDate": "2004-03-30",
+        "publicationDate": "2004-03-30",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2002-11-12",
+        "inventors": "Nicholas D. Rizzo; Saied Tehrani",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6714444B2/en",
+        "coreProblem": "密集陣列相鄰單元相互磁屏蔽干擾。",
+        "mechanism": "交錯單元幾何軸向排列與傾斜磁場偏壓。",
+        "claimFocus": "權利項 1 界定相鄰列單元長軸夾角呈 45 度交錯配置。",
+        "patentCategory": "單元佈局項",
+        "patentCategoryEn": "Cell Layout Claim",
+        "generation": "Toggle 陣列專利",
+        "generationEn": "Toggle Array Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6714444B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/cb/bd/79/cbbd79e824f35b/US6714444.pdf",
+            "date": "2004-03-30",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 12 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "cbbd79e824f35b8831a5cc6e07527ddef54b75b5058b5e51e0381c1916cef9f8",
+            "page": 12
+          },
+          {
+            "title": "US6714444B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6714444B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6714444B2",
+          "url": "https://patents.google.com/patent/US6714444B2/en",
+          "note": "US6714444B2 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6714444B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/29/ba/ad/29baadf9205507/US6714444.pdf",
+            "date": "2004-03-30",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Nicholas D. Rizzo; Saied Tehrani。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecordPreserved": true,
+      "baseline477ContainsId": false,
+      "subjectObservation": {
+        "value": "Spin-transfer MRAM",
+        "source": "https://patentimages.storage.googleapis.com/43/31/70/7e898cd67a37af/US6714444.pdf",
+        "page": 1,
+        "scope": "Title and abstract only; no Claim 1 analysis."
+      },
+      "currentOwner": null,
+      "legalStatus": "unverified",
+      "legalFamily": null,
+      "claimAnalysis": null,
+      "countingConsequence": "Do not add to Everspin formal inventory; do not move into another vendor merely to preserve a numeric target.",
+      "checkedOn": "2026-11-06"
+    }
+  ],
+  "metadataInputs": [
+    {
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "pdfPath": "publication-evidence\\stage14-everspin-batch02\\US6633498B1.pdf",
+      "id": "US6633498B1",
+      "applicationNumber": "US10/173,907",
+      "originalTitle": "Magnetoresistive random access memory with reduced switching field",
+      "titleZh": "Magnetoresistive random access memory with reduced switching field",
+      "titleEn": "Magnetoresistive random access memory with reduced switching field",
+      "jurisdiction": "US",
+      "kindCode": "B1",
+      "publicationType": "grant",
+      "publicationDate": "2003-10-14",
+      "grantDate": "2003-10-14",
+      "priorityDate": "2002-06-18",
+      "filingDate": "2002-06-18",
+      "identityRole": "assignee",
+      "assignee": "Motorola, Inc.",
+      "inventors": "Bradley N. Engel; Jason Allen Janesky; Nicholas D. Rizzo",
+      "url": "https://patents.google.com/patent/US6633498B1/en",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "agy-expansion",
+        "sourceRef": "stage14-everspin-batch02-source-audit.json"
+      },
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "5bf0e7a48eb15e7ee1e7b63bc7c889e7d65f226d808836a973ed077c924745e4",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+        "note": "Downloaded PDF front page visually checked for identity, bibliography and filing date; earliest priority date separately checked against the Google index. No current-owner, legal-status, complete-family, product-mapping or Claim 1 conclusion."
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US6633498B1",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/d3/dc/fa/1983e9fdf00ff7/US6633498.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 11,
+        "reviewTimeZone": "Asia/Taipei",
+        "identityNoteZh": "已視讀實際下載公報首頁之案號、種類碼、題名、申請號、申請日、授權日、三位發明人及 Motorola 受讓人；優先權日期另據索引。僅核對書目，不判定現有所有權、法律效力或 Claim 1。",
+        "identityNoteEn": "The downloaded front page was visually checked for publication number/kind, title, application number, filing date, grant date, three inventors and Motorola as recorded assignee. Priority date was separately checked in the index. Bibliographic review only; current ownership, legal effect and Claim 1 remain unreviewed."
+      },
+      "attributionNote": "The grant names Motorola, Inc. Everspin is an editorial historical-lineage grouping, supported only by an observed 2009 assignment index event; present ownership, Toggle product mapping and legal-family membership are not established."
+    }
+  ],
+  "unresolved": [],
+  "limitations": [
+    "Only six specified candidates were reviewed; no conclusion applies to the remaining candidates.",
+    "Publication assignee is historical. Current ownership, enforceability, complete legal families and Claim 1 were not established.",
+    "Google-hosted PDF mirrors were not compared byte-for-byte with independent USPTO downloads.",
+    "No original record, repository source, formal inventory or resolution ledger was modified. Recommended resolutions are research outputs only."
+  ],
+  "canonicalRepoModified": false,
+  "worktreeModified": false,
+  "testsExecuted": false,
+  "published": false
+}
