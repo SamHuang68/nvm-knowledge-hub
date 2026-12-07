@@ -1,3 +1,17 @@
+Claim89 實際進度 — 2026-12-07
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim89 為 Claim88 保留的兩筆既有公報 US6369420B1、US6429075B2，各加上一筆有界的 Claim 1 review（claim-review-batch89），Claim review 數由 380 增為 382；沒有新增公報或 metadata 紀錄。兩案圖式頁標籤印為「2A-1」型，專案擁有者 2026-12-07 裁決窄幅放寬 R validator（scripts/patent-builder-helper.mjs 一行），取代 2026-11-20 G02 裁決中「不改 validator」的部分：圖式頁標籤另可為「數字＋一個字母＋連字號＋數字」，圖號仍取開頭數字，其他規則不變。其餘 1 筆尚無 Claim 1 review：US10910561B1 維持排除。
+
+讀取與撰寫：原頁第一手讀取與完整稿＝Claude（Anthropic），2026-12-05；reviewer 段由主控以 Claim88 產生器衍生的版本產生（審查日 2026-12-07）。兩案請求項 1 與 2026 年 11 月 OpenAI API 讀值（gpt-6.1-sol）逐字相同。validator 改動由 Claude 撰寫。
+
+審查狀況：本批沒有隔離審查。Gemini 4 Hydrogen (High)（Google，經 Antigravity）做兩次非作者審查：validator 改動必改 0、選改 2（說明性）；e2 兩案確認審查必改 0、選改 0，未做再確認。e3 只把 auditRef 指向本批稽核檔，沒有文字改動。
+
+驗證：寫入前以放寬後的 validator 唯讀驗證 e3 兩案通過；以現行 validator 驗證則兩案在標籤處失敗（符合預期）。寫入後的結果見提交說明。未跑全測或全掃描。
+
+已知限制：對齊圖以外的圖、附屬項範圍、法律狀態、家族與實測性能都未核實。
+
+---
+
 來源稽核檔補提交 — 2026-12-07
 
 本次不改任何資料紀錄；數字維持 845／462／383／380。R 目錄中有 32 筆 source-reviewed 紀錄的 origin.sourceRef 指向 14 個從未提交的來源稽核檔，現依專案擁有者 2026-12-07 的決定補進 docs/research/patent-map/，讓這些參照有對應檔：stage14-nantero-source-audit.json、stage14-nantero-batch02／03／04-source-audit.json、stage14-everspin-source-audit.json、stage14-everspin-batch02-source-audit.json、stage16-source-audit.json、stage16-ememory-batch02-source-audit.json、stage17-additional-source.json、stage17-18-source-audit.json、stage17-sst-batch02-source-audit.json、stage17-kilopass-complete-source-audit.json、final-gap-additions-source-audit.json、crossbar-additional-source.json。

@@ -171,7 +171,7 @@ function validateAvailableClaimFigures(p, r, validPage) {
   for (const [index,sheet] of sheets.entries()) {
     if (!sheet || sheet.sheetNumber !== index + 1 || !validPage(sheet.page) || (index > 0 && sheet.page <= sheets[index-1].page) || sheet.visuallyReviewed !== true || !imageHash(sheet.pageImageSHA256) || !Array.isArray(sheet.figureLabels) || sheet.figureLabels.length === 0 || new Set(sheet.figureLabels).size !== sheet.figureLabels.length) throw new Error('Figure inventory has an incomplete, duplicate or invalid drawing sheet');
     for (const label of sheet.figureLabels) {
-      const match = typeof label === 'string' && /^([1-9]\d*)(?:[A-Za-z])?$/u.exec(label);
+      const match = typeof label === 'string' && /^([1-9]\d*)(?:[A-Za-z](?:-[1-9]\d*)?)?$/u.exec(label);
       if (!match || !figures.includes(Number(match[1]))) throw new Error('Drawing-sheet labels disagree with the complete figure inventory');
       observed.add(Number(match[1]));
     }

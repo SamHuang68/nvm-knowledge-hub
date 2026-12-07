@@ -67010,7 +67010,249 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 766971
                 },
-                "filingDate": "1998-07-02"
+                "filingDate": "1998-07-02",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6369420B1",
+                  "reviewer": "Claim 1 and the figures were read first-hand on the original page images of the same PDF (150 dpi, and 300 dpi crops where the text names them) by Claude (Anthropic) on 2026-12-05; the full text of this record (summary, limitations, dependent-claim notes, specification passages and figure notes) was written the same day by Claude (Anthropic) from that reading and the native text layer of the same PDF. Stored OpenAI API readings (gpt-6.1-sol, OpenAI) are entered as second readings: the drawing sheets on PDF pages 6 to 9 (2026-11-09 UTC), the drawing sheets on PDF pages 2 to 5 (2026-11-09 UTC), Claim 1 on PDF page 15 (2026-11-09 UTC), the brief description on PDF page 13 (2026-11-10 UTC) and the drawing sheets on PDF pages 10 to 12 (2026-11-09 UTC); they were not given to the writer of this text. The stored OpenAI reading of Claim 1 and the Claim 1 text of this record are the same word for word after whitespace is normalised. Dependent claims are not part of the second readings. Prior contact: in November 2026 Claude (Anthropic) confirmed on page images which PDF pages hold Claim 1, the figures and the brief description of this publication; those records hold no claim text and are not readings. Earlier records of November 2026 hold draft records by Grok Bot (xAI) of Claim 1, the figures and the brief description; readings by Claude (Anthropic) of the figures of this publication; they are not entered and were not given to the writer of this text. This record does not present any party's reading as corroboration made without prior contact. A confirmation review of the final text by a reviewer other than its writer is recorded in the audit file; this record makes no claim about any review outcome. No isolated review was made in this batch.",
+                  "reviewedOn": "2026-12-07",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 16,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/f9/4f/21/feee7371570f92/US6369420.pdf",
+                    "pdfSHA256": "87031c83499eaaff39585058d83eca2d69271484c514b20ae76da99be14a92b5",
+                    "date": "2002-04-09",
+                    "dateKind": "published",
+                    "page": 15,
+                    "printedColumn": 5
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch89-audit.json#US6369420B1",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "available-figures-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "請求項 1 界定一種電可抹除可程式化記憶體單元之陣列，包含：一半導體基板；以及多個電可抹除可程式化記憶體單元，於該基板中排列成多列與多行。該等記憶體單元之每一者包含：位於該基板中之第一區；位於該基板中之第二區，於行方向上與該第一區間隔開，其間具有通道；位於該通道上方之第一絕緣材料層；一浮動閘極，位於該第一絕緣材料層上，且位於該通道之第一部分上方，並與該第二區之一部分重疊；一第二絕緣材料層，於列方向上連續，且延伸於一記憶體單元之該浮動閘極上方，及同一列中相鄰記憶體單元之該浮動閘極上方；以及一導電間隔物，位於該第一絕緣材料層上，緊鄰於側向並鄰接該第二絕緣材料層，且於該列中連續，並於該列中具有實質上相同之形狀。請求項以下列文字結尾，照印：「said spacer being a control gate, over a second portion of said channel and spaced apart from said floating gate of each memory cell in said row and overlapping a portion of said first region and electrically connecting said control gates of adjacent memory cells in the same row.」（該間隔物為控制閘極，位於該通道之第二部分上方，且與該列中每一記憶體單元之該浮動閘極間隔開，並與該第一區之一部分重疊，且電性連接同一列中相鄰記憶體單元之該等控制閘極。）",
+                      "limitations": [
+                        "前言：一種電可抹除可程式化記憶體單元之陣列，包含：",
+                        "半導體基板：一半導體基板；",
+                        "多個記憶體單元：多個電可抹除可程式化記憶體單元，於該基板中排列成多列與多行；",
+                        "每一記憶體單元：該等記憶體單元之每一者包含：",
+                        "第一區：位於該基板中之第一區；",
+                        "第二區：位於該基板中之第二區，於行方向上與該第一區間隔開，其間具有通道；",
+                        "第一絕緣材料層：位於該通道上方之第一絕緣材料層；",
+                        "浮動閘極：一浮動閘極，位於該第一絕緣材料層上，且位於該通道之第一部分上方，並與該第二區之一部分重疊；",
+                        "第二絕緣材料層：一第二絕緣材料層，於列方向上連續，且延伸於一記憶體單元之該浮動閘極上方，及同一列中相鄰記憶體單元之該浮動閘極上方；以及",
+                        "導電間隔物：一導電間隔物，位於該第一絕緣材料層上，緊鄰於側向並鄰接（contiguous with）該第二絕緣材料層，且於該列中連續，並於該列中具有實質上相同之形狀，",
+                        "控制閘極：該間隔物為控制閘極，位於該通道之第二部分上方，且與該列中每一記憶體單元之該浮動閘極間隔開，並與該第一區之一部分重疊，且電性連接同一列中相鄰記憶體單元之該等控制閘極。"
+                      ],
+                      "dependentClaimBoundary": "請求項印於 PDF 第 15 至 16 頁（第 5 至 8 欄）：請求項 1 自 PDF 第 15 頁第 5 欄約第 23 行、「What is claimed is:」之後起，請求項 13 止於 PDF 第 16 頁第 8 欄約第 4 行。共印 13 項請求項（首頁印「13 Claims, 11 Drawing Sheets」）。獨立項兩項：請求項 1 與 6。請求項 2、3 與 4 印為依附請求項 1：請求項 2，一列之該第二絕緣材料層與相鄰列之第二絕緣材料層隔離；請求項 3，一列之該控制閘極與相鄰列之控制閘極隔離；請求項 4，該第二絕緣材料層約為（on the order of）2070 Å 至 2150 Å。請求項 5 印為依附請求項 4：該第二絕緣材料層為二氧化矽。獨立項 6 為一種電可抹除可程式化記憶體單元之陣列，包含一半導體基板，及於該基板中排列成多列與多行之多個電可抹除可程式化記憶體單元，並具有第一列記憶體單元，其每一記憶體單元包含：位於該基板中之第一區；位於該基板中之第二區，於實質上垂直於該第一列之第一方向上與該第一區間隔開，其間具有第一通道；位於該第一通道上方之第一絕緣材料層；一第一浮動閘極，位於該第一絕緣材料層上，且位於該第一通道之第一部分上方，並與該第二區之一部分重疊；一第二絕緣材料層，於第一列方向上連續，且延伸於一記憶體單元之該第一浮動閘極上方，及該第一列中相鄰記憶體單元之該第一浮動閘極上方；以及一導電第一間隔物，位於該第一絕緣材料層上，緊鄰於側向並鄰接該第二絕緣材料層，且於該第一列中連續，並沿該第一列具有實質上相同之形狀，該第一間隔物為控制閘極，位於該第一通道之第二部分上方，且與該第一列中每一記憶體單元之該第一浮動閘極間隔開；並與該第一區之一部分重疊，且電性連接該第一列中該等相鄰記憶體單元之該等控制閘極（照印為「said first row; and overlapping」，文字層則為「said first row, and overlapping」）；並具有第二列記憶體單元，與該第一列相鄰且實質上平行，該第二列之每一記憶體單元包含：位於該基板中之該第一區；位於該基板中之第三區，於實質上與該第一方向相反、且實質上垂直於該第二列之第二方向上與該第一區間隔開，其間具有第二通道；位於該第二通道上方之第三絕緣材料層；一第二浮動閘極，位於該第三絕緣材料層上，且位於該第二通道之第一部分上方，並與該第三區之一部分重疊；一第四絕緣材料層，於第二列方向上連續，且延伸於一記憶體單元之該第二浮動閘極上方，及該第二列中相鄰記憶體單元之該第二浮動閘極上方；以及一導電第二間隔物，位於該第三絕緣材料層上，緊鄰於側向並鄰接該第四絕緣材料層，且於該第二列中連續，並沿該第二列具有實質上相同之形狀，該第二間隔物為控制閘極，位於該第二通道之第二部分上方，且與該第二列中每一記憶體單元之該第二浮動閘極間隔開，該第二間隔物與該第一間隔物間隔開，並與該第一區之一部分重疊，且電性連接該第二列中該等相鄰記憶體單元之該等控制閘極；且位於該基板中之該第一區位於該第一與第二間隔物之間。請求項 6 未界定「the column direction」；其方向係以實質上垂直於該第一列之第一方向，及實質上與該第一方向相反、且實質上垂直於該第二列之第二方向表示。請求項 7、10 與 12 印為依附請求項 6：請求項 7，位於該基板中之該第一區係於該第一與第二間隔物形成後植入離子而形成；請求項 10，該第二絕緣材料層約為 2070 Å 至 2150 Å；請求項 12，該第四絕緣材料層約為 2070 Å 至 2150 Å。請求項 8 印為依附請求項 7：該第一間隔物為多晶矽。請求項 9 印為依附請求項 8：該第二間隔物為多晶矽。請求項 11 印為依附請求項 10：該第二絕緣材料層為二氧化矽。請求項 13 印為依附請求項 12：該第四絕緣材料層為二氧化矽。請求項 2 至 13 讀自原生文字層，並於 PDF 第 15、16 頁之 150 dpi 頁面影像再讀一次；請求項編號、所依附之請求項編號、Å 符號（文字層讀作「A」）及數字 2070 與 2150 已於影像核對，請求項 6 之標點「said first row; and overlapping」另以 PDF 第 15 頁第 6 欄約第 18 至 27 行之 300 dpi 影像核對；請求項 2 至 13 之其餘文字未逐字母與影像比對。本草稿不評估依附請求項之範圍。",
+                      "specificationBoundary": "（一）圖式簡單說明，印於標題「BRIEF DESCRIPTION OF THE DRAWINGS」之下（PDF 第 13 頁第 1 欄約第 63 行至第 2 欄約第 3 行），共兩條，照印：「FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention.」（第 1 欄約第 65 至 67 行；「electrically and erasable」照印；圖 1 為以本發明方法製成之電及可抹除可程式化記憶體單元之剖面圖）及「FIGS. 2(a–m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate.」（第 2 欄約第 1 至 3 行；圖 2(a–m) 為顯示於半導體基板中製作圖 1 所示類型之記憶體單元陣列之方法步驟之各種視圖）。本公告有兩個圖號；無圖 3。於頁面影像逐一計數，11 張圖式頁（PDF 第 2 至 12 頁）共印 25 個圖名：圖 1，及圖 2 之 24 個分圖，印作 2A-1、2A-2、2B-1、2B-2、2B-3、2C-1、2C-2、2C-3、2D-1、2D-2、2D-3、2E-1、2E-2、2F、2G、2H-1、2H-2、2H-3、2I、2J、2K、2L、2M-1 與 2M-2；字母 a 至 m 均有出現。（二）圖 1（PDF 第 13 頁第 2 欄約第 6 至 35 行）。約第 9 至 12 行：「如本文所述，其尺寸與製程配方係針對 0.18 微米製程。顯然本發明不限於此種製程技術，亦可用於其他製程。」約第 13 至 35 行：「記憶體單元 10 包含一半導體基板 12，通常由矽製成。基板 12 中形成有第一區 14 與第二區 16，其間以通道區 18 分隔。通常第一區 14 為汲極，第二區 16 為源極。當然，區 14 與 16 之指定可以互換。第一絕緣材料層 20 位於基板 12 上。通常，第一絕緣材料層 20 為二氧化矽，厚度約為 50 至 100 埃。由多晶矽製成之浮動閘極 22 位於第一絕緣材料層 20 上。[……] 因此，浮動閘極 22 與基板 12 絕緣，且位於通道 18 之第一部分上方。浮動閘極 22 延伸於基板 12 中之第二區 16 上方，並與其形成電容耦合。最後，亦為多晶矽之控制閘極 24 於側向與浮動閘極 22 間隔開，且位於第一絕緣材料層 20 上。因此，控制閘極 24 亦與基板 12 絕緣，且位於通道 18 之第二部分上方。浮動閘極 22 與控制閘極 24 彼此間隔開，以第二絕緣材料層 32 分隔，該層通常亦為二氧化矽。」（三）圖 2，陣列（PDF 第 13 頁第 2 欄約第 47 至 62 行）：隔離區 40「如圖 2a-1 所示，將同一列 (i) 中之一記憶體單元 10 與另一記憶體單元分隔」，且「於位元線方向上不連續」，使共同源極線 16「得以於字元線方向上平行延伸」；共同源極線 16 分隔同一行中之記憶體單元 10「(e.g. memory cells 10b in the same column)」（例如同一行中之記憶體單元 10b）。（四）圖 2b 至 2h（PDF 第 13 頁第 2 欄約第 63 行至 PDF 第 14 頁第 4 欄約第 6 行）。多晶矽 22 於字元線方向上相鄰記憶體單元之間之部分 50 被移除（圖 2c）。第 3 欄約第 24 至 35 行：「二氧化矽第二層 26 形成於各處。」「藉由以絕緣層 26 填入槽 50，浮動閘極 22 於列方向上自對準於隔離區 [40]。」（「[40];」照印）。第 3 欄約第 52 至 55 行，圖 2f 之非等向性蝕刻後：「其結果為多列互連之二氧化矽第二層 26，於每一列內氧化層 26 連續且互連，但各列氧化層 26 彼此分隔。」等向性蝕刻（圖 2g）及多晶矽 22 之蝕刻後，未被蝕刻之部分「形成浮動閘極」（圖 2h-1）。（五）圖 2i 至 2l（PDF 第 14 頁第 4 欄約第 6 至 56 行）：氧化留下二氧化矽 27 與「尖銳邊緣 29」（圖 2i）；沉積二氧化矽 30（圖 2j）；沉積多晶矽第二層 24（圖 2k）並進行非等向性蝕刻。約第 45 至 56 行：「此留下側壁 24 或間隔物 24，並形成控制閘極 24，示於圖 2-l。[……] 其後移除其中一個間隔物 24 或控制閘極 24。因此，於每一列內，控制閘極 24 為互連之多晶矽 24，但互連之多晶矽 24 於不同列間彼此分隔。浮動閘極 22 隨即於行或位元線方向上與控制閘極 24 自對準。浮動閘極 22 與控制閘極 24 之此一自對準，亦使浮動閘極 22 於行或位元線方向上與隔離區 50 自對準。」（「FIG. 2-l」照印，圖名為「FIG. 2L」；「isolation regions 50」照印，而 50 於他處為槽。）（六）圖 2M-1 與 2M-2（PDF 第 14 頁第 4 欄約第 57 行至 PDF 第 15 頁第 5 欄約第 6 行）：三次植入後，「所得結構示於圖 2M-1，圖 2M-2 為沿線 2—2 之剖面圖。圖 2M-2 中之虛線表示離子植入之結果。」（七）PDF 第 15 頁第 5 欄約第 12 至 19 行：「由圖 2l 所示之所得結構可見，控制閘極 24 不必具有覆於浮動閘極 22 上之部分。控制閘極 24 可僅鄰接浮動閘極 22 並與其間隔開。當然，取決於圖 2g 之等向性蝕刻步驟及 2j 之二氧化矽沉積步驟，記憶體單元 10 之結構可製成使控制閘極 24 具有覆於浮動閘極 22 上之部分。」（八）請求項 1 之用語。下列請求項 1 之用語未出現於上述所引段落；摘要依循請求項，而所引說明書段落未使用該等用語：「electrically conductive spacer」、「immediately laterally adjacent to and contiguous with」、「having substantially the same shape」、「overlapping」（所引段落未稱控制閘極與第一區重疊）、「electrically connecting said control gates」、「the column direction」（所引：「the column or bit line direction」）及「a plurality of rows and columns」。圖 1 段落稱「a second layer 32 of insulating material」，而圖 2 段落稱於每一列內連續之「a second layer 26 of silicon dioxide」；說明書未說明二者何者（或是否有任一者）即請求項 1 之「second layer of insulating material」，本草稿不作判定。請求項 1 之間隔物對應於間隔物 24，係本草稿之解讀。（九）閱讀紀錄。各段落讀自原生文字層，並與 PDF 第 13 至 15 頁之 150 dpi 頁面影像，以及 PDF 第 13 頁第 2 欄約第 1 至 4 行、PDF 第 14 頁第 3 欄約第 32 至 35 行與第 4 欄約第 20 至 56 行、PDF 第 15 頁第 5 欄約第 12 至 28 行之 300 dpi 影像比對。文字層與影像不同之處以影像為準：文字層於四處讀作「2i」，影像則印「2j」；文字層讀作「40;」而無方括號。行號係依每五行之標記計數，可能有一行之差。本審查僅涵蓋上述所引之說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n本公告僅有兩個圖號（圖 1 與圖 2，後者分為 24 個字母分圖）；無圖 3，故僅對齊圖 1 與圖 2。\n圖 1 段落稱浮動閘極與控制閘極之間為「a second layer 32 of insulating material」，而製程段落稱於每一列內連續之「a second layer 26 of silicon dioxide」，且圖 1 之圖面同時標示 26 與 32；二者何者（或是否有任一者）對應於請求項 1 之「second layer of insulating material」，未作判定。\n所引段落未使用請求項 1 之「electrically conductive spacer」、「immediately laterally adjacent to and contiguous with」、「having substantially the same shape」或「electrically connecting said control gates」等用語，亦未稱控制閘極與第一區重疊；本草稿未判定其於說明書中之依據。\n圖式簡單說明印「an electrically and erasable programmable memory cell」；照印保留，未作判定。\n說明書印「isolation regions [40];」含方括號（PDF 第 14 頁第 3 欄）及「isolation regions 50」（第 4 欄），而他處 40 為隔離區、50 為槽；照印保留，未作判定。\n說明書提及「memory cells 10b」，而圖 2A-1 將單元標為 10ia 至 10kc；說明書稱「FIG. 2-l」與「FIG. 2l」，而圖名為「FIG. 2L」；圖 2M-1 印標號 50' 四次，所引段落未提及；其關係未作判定。\n說明書段落之行號係依每五行之標記計數，可能有一行之差。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 recites an array of electrically erasable programmable memory cells comprising: a semiconductor substrate; and a plurality of electrically erasable programmable memory cells arranged in a plurality of rows and columns in said substrate. Each of said memory cells comprises: a first region in said substrate; a second region in said substrate, spaced apart from said first region in the column direction, with a channel therebetween; a first layer of insulating material over said channel; a floating gate on said first layer of insulating material and over a first portion of said channel and overlapping a portion of said second region; a second layer of insulating material continuous in the row direction and extending over said floating gate of one memory cell and over said floating gate of an adjacent memory cell in the same row; and an electrically conductive spacer on said first layer of insulating material, immediately laterally adjacent to and contiguous with said second layer of insulating material and being continuous in said row and having substantially the same shape in said row. The claim ends, as printed: \"said spacer being a control gate, over a second portion of said channel and spaced apart from said floating gate of each memory cell in said row and overlapping a portion of said first region and electrically connecting said control gates of adjacent memory cells in the same row.\"",
+                      "limitations": [
+                        "Preamble: An array of electrically erasable programmable memory cells comprising:",
+                        "Semiconductor substrate: a semiconductor substrate;",
+                        "Plurality of memory cells: a plurality of electrically erasable programmable memory cells arranged in a plurality of rows and columns in said substrate;",
+                        "Each memory cell: each of said memory cells comprising:",
+                        "First region: a first region in said substrate;",
+                        "Second region: a second region in said substrate, spaced apart from said first region in the column direction, with a channel therebetween;",
+                        "First layer of insulating material: a first layer of insulating material over said channel;",
+                        "Floating gate: a floating gate on said first layer of insulating material and over a first portion of said channel and overlapping a portion of said second region;",
+                        "Second layer of insulating material: a second layer of insulating material continuous in the row direction and extending over said floating gate of one memory cell and over said floating gate of an adjacent memory cell in the same row; and",
+                        "Electrically conductive spacer: an electrically conductive spacer on said first layer of insulating material, immediately laterally adjacent to and contiguous with said second layer of insulating material and being continuous in said row and having substantially the same shape in said row,",
+                        "Control gate: said spacer being a control gate, over a second portion of said channel and spaced apart from said floating gate of each memory cell in said row and overlapping a portion of said first region and electrically connecting said control gates of adjacent memory cells in the same row."
+                      ],
+                      "dependentClaimBoundary": "The claims are printed on PDF pages 15 and 16 (columns 5 to 8): Claim 1 starts on PDF page 15, col. 5, at about line 23, after \"What is claimed is:\", and Claim 13 ends on PDF page 16, col. 8, at about line 4. 13 claims are printed (front page: \"13 Claims, 11 Drawing Sheets\"). Two claims are independent: Claims 1 and 6. Claims 2, 3 and 4 are printed as depending from Claim 1: Claim 2, said second layer of insulating material of one row is isolated from the second layer of insulating material in an adjacent row; Claim 3, said control gate of one row is isolated from the control gate of an adjacent row; Claim 4, said second layer of insulating material is on the order of 2070 Å to 2150 Å. Claim 5 is printed as depending from Claim 4: said second layer of insulating material is silicon dioxide. Independent Claim 6 is an array of electrically erasable programmable memory cells comprising a semiconductor substrate and a plurality of electrically erasable programmable memory cells arranged in a plurality of rows and columns in said substrate, with a first row of memory cells, each memory cell comprising: a first region in said substrate; a second region in said substrate, spaced apart from said first region in a first direction substantially perpendicular to said first row, with a first channel therebetween; a first layer of insulating material over said first channel; a first floating gate on said first layer of insulating material and over a first portion of said first channel and overlapping a portion of said second region; a second layer of insulating material continuous in the first row direction and extending over said first floating gate of one memory cell and over said first floating gate of an adjacent memory cell in said first row; and an electrically conductive first spacer on said first layer of insulating material, immediately laterally adjacent to and contiguous with said second layer of insulating material and being continuous in said first row and having substantially the same shape along said first row, said first spacer being a control gate over a second portion of said first channel and spaced apart from said first floating gate of each memory cell in said first row; and overlapping a portion of said first region and electrically connecting said control gates of said adjacent memory cells in said first row (\"said first row; and overlapping\" as printed; the text layer reads \"said first row, and overlapping\"); and with a second row of memory cells, adjacent and substantially parallel to said first row, each memory cell of said second row comprising: said first region in said substrate; a third region in said substrate, spaced apart from said first region in a second direction substantially opposite said first direction and substantially perpendicular to said second row, with a second channel therebetween; a third layer of insulating material over said second channel; a second floating gate on said third layer of insulating material and over a first portion of said second channel and overlapping a portion of said third region; a fourth layer of insulating material continuous in the second row direction and extending over said second floating gate of one memory cell and over said second floating gate of an adjacent memory cell in said second row; and an electrically conductive second spacer on said third layer of insulating material, immediately laterally adjacent to and contiguous with said fourth layer of insulating material and being continuous in said second row and having substantially the same shape along said second row, said second spacer being a control gate over a second portion of said second channel and spaced apart from said second floating gate of each memory cell in said second row, said second spacer spaced apart from said first spacer and overlapping a portion of said first region and electrically connecting said control gates of said adjacent memory cells in said second row; and said first region in said substrate is between said first and second spacers. Claim 6 does not recite \"the column direction\"; it states the directions as a first direction substantially perpendicular to said first row and a second direction substantially opposite said first direction and substantially perpendicular to said second row. Claims 7, 10 and 12 are printed as depending from Claim 6: Claim 7, said first region in said substrate is formed by implanting ions after said first and second spacers are formed; Claim 10, said second layer of insulating material is on the order of 2070 Å to 2150 Å; Claim 12, said fourth layer of insulating material is on the order of 2070 Å to 2150 Å. Claim 8 is printed as depending from Claim 7: said first spacer is polysilicon. Claim 9 is printed as depending from Claim 8: said second spacer is polysilicon. Claim 11 is printed as depending from Claim 10: said second layer of insulating material is silicon dioxide. Claim 13 is printed as depending from Claim 12: said fourth layer of insulating material is silicon dioxide. Claims 2 to 13 were read from the native text layer and read again on the 150 dpi page images of PDF pages 15 and 16; the claim numbers, the parent claim numbers, the Å signs (the text layer reads \"A\") and the numbers 2070 and 2150 were checked on the images, and the punctuation \"said first row; and overlapping\" of Claim 6 on a 300 dpi render of PDF page 15, col. 6, about lines 18 to 27; the remaining words of Claims 2 to 13 were not compared letter by letter with the images. This draft does not assess the scope of the dependent claims.",
+                      "specificationBoundary": "(1) Brief description of the drawings, under the heading \"BRIEF DESCRIPTION OF THE DRAWINGS\" (PDF page 13, col. 1, about line 63, to col. 2, about line 3), with two entries, as printed: \"FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention.\" (col. 1, about lines 65 to 67; \"electrically and erasable\" as printed) and \"FIGS. 2(a–m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate.\" (col. 2, about lines 1 to 3). The publication has two figure numbers; there is no FIG. 3. Counted one by one on the page images, the 11 drawing sheets (PDF pages 2 to 12) carry 25 figure labels: FIG. 1 and 24 parts of FIG. 2, printed as 2A-1, 2A-2, 2B-1, 2B-2, 2B-3, 2C-1, 2C-2, 2C-3, 2D-1, 2D-2, 2D-3, 2E-1, 2E-2, 2F, 2G, 2H-1, 2H-2, 2H-3, 2I, 2J, 2K, 2L, 2M-1 and 2M-2; every letter a to m occurs. (2) FIG. 1 (PDF page 13, col. 2, about lines 6 to 35). About lines 9 to 12: \"As described herein, the dimensions and processing recipe are for a 0.18 micron process. Clearly the invention is not limited to such process technology, and can be used in other processes.\" About lines 13 to 35: \"The memory cell 10 comprises a semiconductor substrate 12 typically made of silicon. The substrate 12 has a first region 14 and a second region 16 formed therein, with a channel region 18 separating therebetween. Typically first region 14 is a drain and second region 16 is a source. Of course, the designations of the regions 14 and 16 can be reversed. A first layer 20 of insulating material is on the substrate 12. Typically, the first layer of insulating material 20 is silicon dioxide and is approximately 50 to 100 Angstroms thick. A floating gate 22, made of polysilicon, is on the first layer 20 of insulating material. [...] Thus, a floating gate 22 is insulated from the substrate 12 and is over a first portion of the channel 18. The floating gate 22 extends over the second region 16 in the substrate 12 and forms a capacitive coupling therewith. Finally, a control gate 24, also of polysilicon, is laterally spaced apart from the floating gate 22 and is on the first layer 20 of insulating material. Thus, a control gate 24 is also insulated from the substrate 12 and is over a second portion of the channel 18. The floating gate 22 and the control gate 24 are spaced apart from one another, separated by a second layer 32 of insulating material, typically also of silicon dioxide.\" (3) FIG. 2, array (PDF page 13, col. 2, about lines 47 to 62): the isolation regions 40 \"separate one memory cell 10 from another in the same row (i) as shown in FIG. 2a-1\" and \"are not continuous in the bit line direction\", permitting a common source line 16 \"to run parallel in the word line direction\"; the common source lines 16 separate memory cells 10 in the same column \"(e.g. memory cells 10b in the same column)\". (4) FIGS. 2b to 2h (PDF page 13, col. 2, about line 63, to PDF page 14, col. 4, about line 6). Portions 50 of the polysilicon 22 between adjacent memory cells in the word line direction are removed (FIG. 2c). Col. 3, about lines 24 to 35: \"A second layer 26 of silicon dioxide is formed everywhere.\" \"By filling the slots 50 with the insulating layer 26, the floating gate 22 is self-aligned to the isolation regions [40]; in the row direction.\" (\"[40];\" as printed). Col. 3, about lines 52 to 55, after the anisotropic etch of FIG. 2f: \"This results in rows of interconnected second layer 26 of silicon dioxide, in which within each row the oxide layer 26 is continuous and interconnected, but with the rows of oxide 26 separated from one another.\" After the isotropic etch (FIG. 2g) and the etch of the polysilicon 22, the part not etched \"forms the floating gate\" (FIG. 2h-1). (5) FIGS. 2i to 2l (PDF page 14, col. 4, about lines 6 to 56): oxidation leaves silicon dioxide 27 and \"a sharp edge 29\" (FIG. 2i); silicon dioxide 30 is deposited (FIG. 2j); a second layer 24 of polysilicon is deposited (FIG. 2k) and anisotropically etched. About lines 45 to 56: \"This leaves a sidewall 24 or a spacer 24 and forms the control gate 24, and is shown in FIG. 2-l. [...] one of the spacers 24 or control gate 24 is subsequently removed. Thus, within each row, the control gate 24 is interconnected polysilicon 24, but the interconnected polysilicon 24 are separated from one another in different rows. The floating gate 22 is then self-aligned with the control gate 24 in the column or bit line direction. This self alignment of the floating gate 22 with the control gate 24 also self-aligns the floating gate 22 with the isolation regions 50 in the column or bit line direction.\" (\"FIG. 2-l\" as printed, caption \"FIG. 2L\"; \"isolation regions 50\" as printed, where 50 is elsewhere the slots.) (6) FIGS. 2M-1 and 2M-2 (PDF page 14, col. 4, about line 57, to PDF page 15, col. 5, about line 6): after three implants, \"The resultant structure is shown in FIG. 2M-1 of which FIG. 2M-2 is a cross-sectional view taken along the line 2—2. The dotted lines in FIG. 2M-2 represent the result of ion implant.\" (7) PDF page 15, col. 5, about lines 12 to 19: \"as can be seen from the resultant structure shown in FIG. 2l, the control gate 24 need not have a portion that overlies the floating gate 22. The control gate 24 can be simply adjacent to and spaced apart from the floating gate 22. Of course, depending upon the isotropic etch step of FIG. 2g, and the deposition of silicon dioxide step of 2j, the structure of the memory cell 10 can be made such that the control gate 24 has a portion which overlies the floating gate 22.\" (8) Wording of Claim 1. The following wording of Claim 1 does not occur in the passages cited above; the summary follows the claim, and the cited passages of the description do not use that wording: \"electrically conductive spacer\", \"immediately laterally adjacent to and contiguous with\", \"having substantially the same shape\", \"overlapping\" (the cited passages do not state that the control gate overlaps the first region), \"electrically connecting said control gates\", \"the column direction\" (cited: \"the column or bit line direction\") and \"a plurality of rows and columns\". The FIG. 1 passage names \"a second layer 32 of insulating material\", whereas the FIG. 2 passages name \"a second layer 26 of silicon dioxide\" that is continuous within each row; the description does not say which, if either, is the \"second layer of insulating material\" of Claim 1, and this draft does not decide it. That the spacer of Claim 1 corresponds to the spacer 24 is the draft's reading. (9) Reading record. The passages were read from the native text layer and compared with the 150 dpi page images of PDF pages 13 to 15 and with 300 dpi renders of PDF page 13, col. 2, about lines 1 to 4, PDF page 14, col. 3, about lines 32 to 35, and col. 4, about lines 20 to 56, and PDF page 15, col. 5, about lines 12 to 28. Where the text layer differs from the image, the image is followed: the text layer reads \"2i\" at four places where the image prints \"2j\", and \"40;\" without the square brackets. Line numbers are counted from the five-line markers and can differ by one line. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nThe publication has only two figure numbers (FIGS. 1 and 2, the latter in 24 lettered parts); there is no FIG. 3, so only FIGS. 1 and 2 are aligned.\nThe FIG. 1 passage names \"a second layer 32 of insulating material\" between the floating gate and the control gate, whereas the process passages name \"a second layer 26 of silicon dioxide\" that is continuous within each row, and the drawing of FIG. 1 labels both 26 and 32; which of them, if either, corresponds to the \"second layer of insulating material\" of Claim 1 is not determined.\nThe cited passages do not use the Claim 1 wording \"electrically conductive spacer\", \"immediately laterally adjacent to and contiguous with\", \"having substantially the same shape\" or \"electrically connecting said control gates\", and do not state that the control gate overlaps the first region; their basis in the description is not determined in this draft.\nThe brief description prints \"an electrically and erasable programmable memory cell\"; kept as printed, not determined.\nThe description prints \"isolation regions [40];\" with square brackets (PDF page 14, col. 3) and \"isolation regions 50\" (col. 4), whereas elsewhere 40 is the isolation regions and 50 the slots; kept as printed, not determined.\nThe description refers to \"memory cells 10b\", whereas FIG. 2A-1 labels the cells 10ia to 10kc; it names \"FIG. 2-l\" and \"FIG. 2l\", whereas the caption is \"FIG. 2L\"; and FIG. 2M-1 prints the numeral 50' four times, which the cited passages do not name; the relations are not determined.\nLine numbers of the description passages are counted from the five-line markers and can differ by one line."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "圖 1 位於 Sheet 1 of 11（PDF 第 2 頁）上半部、圖 2L 之上方，直式排版，圖名印作「FIG. 1」。圖為剖面圖。水平表面線之下，左側為一斜線區（引線 14），右側為一較大之斜線區（引線 16）；一標示 18 之雙向箭頭橫跨二者之間之空間。表面線之上，隔著印有 20（加底線）之狹窄間隙，繪有一結構：其左部為四分之一圓形之斜線體（引線 24），右部為一斜線方塊（引線 26），方塊底部有一斜線方向不同之薄層（引線 22）；薄層 22 止於四分之一圓形體之前，引線 32 指向底部介於薄層 22 端部與四分之一圓形體之間之小區域。依圖面所繪，四分之一圓形體之左端位於區 14 右端之上方，薄層 22 則延伸至區 16 左部之上方。方塊與區 16 之右端、區 14 之左端繪為斷開（波浪線）。結構上方印 10（加底線），各區下方印 12（加底線）。於 150 dpi 頁面影像及該圖之 300 dpi 影像讀得之標號：10 個（10、12、14、16、18、20、22、24、26 與 32），各印一次；全部可辨。所引圖 1 段落提及 10、12、14、16、18、20、22、24 與 32，未提及 26。PDF 第 13 頁第 1 欄之圖式簡單說明稱圖 1 為以本發明方法製成之電及可抹除（照印）可程式化記憶體單元之剖面圖；說明自 PDF 第 13 頁第 2 欄（「Referring to FIG. 1」）開始。",
+                        "en": "FIG. 1 is in the upper half of Sheet 1 of 11 (PDF page 2), above FIG. 2L, drawn upright, with the caption printed as \"FIG. 1\". It is a cross-section. Below a horizontal surface line lie a hatched region at the left (lead line 14) and a larger hatched region at the right (lead line 16); a double-headed arrow labelled 18 spans the space between them. Above the surface line, separated from it by a narrow space in which 20 (underlined) is printed, a structure is drawn whose left part is a quarter-round hatched body (lead line 24) and whose right part is a hatched block (lead line 26) with a thin layer of different hatching along its bottom (lead line 22); layer 22 ends short of the quarter-round body, and lead line 32 points to the small region at the bottom between the end of layer 22 and the quarter-round body. As drawn, the left end of the quarter-round body lies above the right end of region 14, and layer 22 extends above the left part of region 16. The right ends of the block and of region 16, and the left end of region 14, are drawn broken (wavy). 10 (underlined) is printed above the structure and 12 (underlined) below the regions. Numerals read on the 150 dpi page image and on a 300 dpi render of the drawing: 10 (10, 12, 14, 16, 18, 20, 22, 24, 26 and 32), each printed once; all were legible. The cited FIG. 1 passage names 10, 12, 14, 16, 18, 20, 22, 24 and 32, and does not name 26. The brief description on PDF page 13 (col. 1) identifies FIG. 1 as a cross-sectional view of an electrically and erasable (as printed) programmable memory cell made by the method of the present invention; the description starts on PDF page 13 (col. 2, \"Referring to FIG. 1\")."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "圖 2 印為 24 個字母分圖，分布於 Sheet 1 至 11 of 11（PDF 第 2 至 12 頁），圖名印作「FIG. 2A-1」等（大寫字母）。圖 2A-1 至 2E-2（Sheet 2 至 6）、2H-1 至 2H-3（Sheet 8）及 2M-2（Sheet 11）為橫向排版（轉四分之一圈，圖名由下往上讀）；圖 2L（Sheet 1，圖 1 之下方）、圖 2F 與 2G（Sheet 7）、圖 2I、2J 與 2K（Sheet 9，圖名位於各圖左側）及圖 2M-1（Sheet 10）為直式。加底線之標號標示區域，其餘具引線。於 150 dpi 頁面影像逐分圖讀得之標號：2A-1（俯視圖；框內六個矩形，各有引線 40，排成兩排、每排三個，剖面線 2—2 穿過其中一排）：10ia、10ib、10ic、10ja、10jb、10jc、10ka、10kb、10kc（各一次）、40（六次）與 12；2A-2（剖面，三個圓角方塊）：40（三次）與 12；2B-1（俯視圖，邊緣為波浪線之區域覆於六個虛線矩形上，剖面線 2—2 與 3—3）：40、22 與 12；2B-2：40（三次）、12、22 與 20；2B-3：40（兩次）、12、22 與 20；2C-1（俯視圖同 2B-1，虛線矩形內有窄條）：50、40、22 與 12；2C-2：40（三次）、12、22 與 20；2C-3：50（兩次）、40（兩次）、22（三次）、20（三次）與 12；2D-1：40、26 與 12；2D-2：26（兩次）、40（三次）、12、22（位於虛線層）與 20；2D-3：26、40（兩次）、22 與 20；2E-1（俯視圖，有橫越之條紋）：40、28（五次）、26 與 12，剖面線 2—2；2E-2：28（兩次）、26、12、22 與 20；2F（兩個堆疊，各為方塊 28 疊於方塊 26 上，位於 12 之上之層 22 與 20 上，二者之間有斷開）：28（兩次）、26（兩次）、22、20 與 12；2G（同 2F，各方塊 26 繪得較其上方之方塊 28 窄）：28（兩次）、26（兩次）、22、20 與 12；2H-1（俯視圖，剖面線 2—2 與 3—3）：40、20、22（一個標號具兩條引線）、26 與 12；2H-2：26（兩次）、22（兩次）與 12；2H-3：26、40（兩次）、12、22 與 20；2I（單一單元）：26、27、29（兩次）、22、20 與 12；2J：30、26、29、27、22、20 與 12；2K（層 24 覆蓋整個結構）：30、24、26、27、29、22、20 與 12；2L（結構兩側各一間隔物 24）：30、24（兩次）、26、29、22、27、20 與 12；2M-1（俯視圖，剖面線 2—2）：40、24（兩次）、22（六次）、50'（四次）、16 與 12，另有兩個未標號、內畫交叉對角線之小方形；2M-2（剖面，具斜線四分之一圓形體、虛線與虛線橢圓）：24（兩次）、22（兩次）與 16，另有字母標示「n+」（兩次）及其後接短橫之「P」。全部標號可辨；圖 2A-1（單元標示）另以 300 dpi 影像讀取。首頁印有一無圖名之圖，其標號與標示相同（24 兩次、22 兩次、16、「n+」兩次及帶短橫之「P」）；其為直式重現之圖 2M-2，係本草稿之目視比對。PDF 第 13 頁第 2 欄之圖式簡單說明僅以範圍條目「FIGS. 2(a–m)」列出各分圖，稱其為顯示於半導體基板中製作圖 1 所示類型之記憶體單元陣列之方法步驟之各種視圖；說明自 PDF 第 13 頁第 2 欄（「as shown in FIG. 2a-1」）開始，經 PDF 第 14 頁（第 3、4 欄）至 PDF 第 15 頁（第 5 欄）。所引段落提及「memory cells 10b」，而圖 2A-1 印 10ia 至 10kc；所引段落亦未提及圖 2M-1 所印之 50'。",
+                        "en": "FIG. 2 is printed as 24 lettered parts on Sheets 1 to 11 of 11 (PDF pages 2 to 12), with the captions printed as \"FIG. 2A-1\" and so on (upper-case letters). FIGS. 2A-1 to 2E-2 (Sheets 2 to 6), 2H-1 to 2H-3 (Sheet 8) and 2M-2 (Sheet 11) are drawn sideways (turned a quarter turn, captions reading from bottom to top); FIG. 2L (Sheet 1, below FIG. 1), FIGS. 2F and 2G (Sheet 7), FIGS. 2I, 2J and 2K (Sheet 9, captions at the left of each drawing) and FIG. 2M-1 (Sheet 10) are upright. Underlined numerals label areas; the others have lead lines. Numerals read on the 150 dpi page images, part by part: 2A-1 (top view; a frame containing six rectangles, each with lead line 40, in two rows of three, and section line 2—2 through one row): 10ia, 10ib, 10ic, 10ja, 10jb, 10jc, 10ka, 10kb, 10kc (each once), 40 (six times) and 12; 2A-2 (cross section, three rounded blocks): 40 (three times) and 12; 2B-1 (top view, a region with wavy edges over six dashed rectangles, section lines 2—2 and 3—3): 40, 22 and 12; 2B-2: 40 (three times), 12, 22 and 20; 2B-3: 40 (twice), 12, 22 and 20; 2C-1 (top view as 2B-1, with narrow strips inside the dashed rectangles): 50, 40, 22 and 12; 2C-2: 40 (three times), 12, 22 and 20; 2C-3: 50 (twice), 40 (twice), 22 (three times), 20 (three times) and 12; 2D-1: 40, 26 and 12; 2D-2: 26 (twice), 40 (three times), 12, 22 (on a dashed layer) and 20; 2D-3: 26, 40 (twice), 22 and 20; 2E-1 (top view with stripes across): 40, 28 (five times), 26 and 12, section line 2—2; 2E-2: 28 (twice), 26, 12, 22 and 20; 2F (two stacks, each a block 28 on a block 26, on layers 22 and 20 over 12, with a break between them): 28 (twice), 26 (twice), 22, 20 and 12; 2G (as 2F, with each block 26 drawn narrower than the block 28 above it): 28 (twice), 26 (twice), 22, 20 and 12; 2H-1 (top view, section lines 2—2 and 3—3): 40, 20, 22 (one numeral with two lead lines), 26 and 12; 2H-2: 26 (twice), 22 (twice) and 12; 2H-3: 26, 40 (twice), 12, 22 and 20; 2I (one cell): 26, 27, 29 (twice), 22, 20 and 12; 2J: 30, 26, 29, 27, 22, 20 and 12; 2K (a layer 24 over the whole structure): 30, 24, 26, 27, 29, 22, 20 and 12; 2L (a spacer 24 on each side of the structure): 30, 24 (twice), 26, 29, 22, 27, 20 and 12; 2M-1 (top view, section line 2—2): 40, 24 (twice), 22 (six times), 50' (four times), 16 and 12, with two small squares with crossed diagonals that carry no numeral; 2M-2 (cross section with hatched quarter-round bodies, dashed lines and dashed ovals): 24 (twice), 22 (twice) and 16, with the letter labels \"n+\" (twice) and \"P\" followed by a short dash. All numerals were legible; a 300 dpi render was made of FIG. 2A-1 (cell labels). The front page carries an uncaptioned drawing with the same numerals and labels (24 twice, 22 twice, 16, \"n+\" twice and \"P\" with a dash); that it reproduces FIG. 2M-2 upright is the draft's visual comparison. The brief description on PDF page 13 (col. 2) lists the parts only in the range entry \"FIGS. 2(a–m)\" as various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate; the description starts on PDF page 13 (col. 2, \"as shown in FIG. 2a-1\") and runs through PDF page 14 (cols. 3 and 4) to PDF page 15 (col. 5). The cited passages name \"memory cells 10b\", whereas FIG. 2A-1 prints 10ia to 10kc, and do not name 50', which FIG. 2M-1 prints."
+                      }
+                    }
+                  ],
+                  "figureInventory": {
+                    "schemaVersion": "1.0",
+                    "status": "all-drawing-sheets-visually-reviewed",
+                    "auditRef": "docs/research/patent-map/claim-review-batch89-audit.json#US6369420B1",
+                    "figureNumbers": [
+                      1,
+                      2
+                    ],
+                    "source": {
+                      "url": "https://patentimages.storage.googleapis.com/f9/4f/21/feee7371570f92/US6369420.pdf",
+                      "pdfSHA256": "87031c83499eaaff39585058d83eca2d69271484c514b20ae76da99be14a92b5",
+                      "date": "2002-04-09",
+                      "dateKind": "published",
+                      "page": 1
+                    },
+                    "frontPageImageSHA256": "87a7ae5b7f79698f653833bfb0c795f41b6d3ef40e50e90e45a0165ca5b22477",
+                    "absentStandardFigures": [
+                      3
+                    ],
+                    "printedDrawingSheetCount": 11,
+                    "drawingSheets": [
+                      {
+                        "sheetNumber": 1,
+                        "page": 2,
+                        "figureLabels": [
+                          "1",
+                          "2L"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "71b530065c1134bd618b73004a502fc44450a8de151c6810ab1cb483e824ea54"
+                      },
+                      {
+                        "sheetNumber": 2,
+                        "page": 3,
+                        "figureLabels": [
+                          "2A-1",
+                          "2A-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "fc9ad4e8f9a97cbf020ac60614548ba8f34100836e8a41b570660fe685e9dcdb"
+                      },
+                      {
+                        "sheetNumber": 3,
+                        "page": 4,
+                        "figureLabels": [
+                          "2B-1",
+                          "2B-2",
+                          "2B-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "62a134f64c509d3412d0b9729d7a29a464e8b8accad9999f934c8bc1c514c0b5"
+                      },
+                      {
+                        "sheetNumber": 4,
+                        "page": 5,
+                        "figureLabels": [
+                          "2C-1",
+                          "2C-2",
+                          "2C-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "18836497ecaf6dc6c08617273a363c4dfc8c802756da97a3b95e425af29c352f"
+                      },
+                      {
+                        "sheetNumber": 5,
+                        "page": 6,
+                        "figureLabels": [
+                          "2D-1",
+                          "2D-2",
+                          "2D-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "ef6eaaa0fc1f205c3e0052c98e5f94413b8a0648b1744142ae7007705dc83391"
+                      },
+                      {
+                        "sheetNumber": 6,
+                        "page": 7,
+                        "figureLabels": [
+                          "2E-1",
+                          "2E-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "a210b900f75dd16cf09990ded853a31de5b6f4090a157a78d8073dad459aabb8"
+                      },
+                      {
+                        "sheetNumber": 7,
+                        "page": 8,
+                        "figureLabels": [
+                          "2F",
+                          "2G"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "3eba8da1fde45ef5847022e18cbb45ac180e46de5460199bf58507ba7515170d"
+                      },
+                      {
+                        "sheetNumber": 8,
+                        "page": 9,
+                        "figureLabels": [
+                          "2H-1",
+                          "2H-2",
+                          "2H-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "cd3a1cdc04c18374ded443fd075b5686e254682e8fb5d4e661dbd840fd99664e"
+                      },
+                      {
+                        "sheetNumber": 9,
+                        "page": 10,
+                        "figureLabels": [
+                          "2I",
+                          "2J",
+                          "2K"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "f5d3ad257cafdfab1e730c98e9c0d887f959aa0105e3e74fcf84e98f6f5f9cbd"
+                      },
+                      {
+                        "sheetNumber": 10,
+                        "page": 11,
+                        "figureLabels": [
+                          "2M-1"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "a8a9491721d8bbde4026cfa94cddae337210e57d9632a5590c9cea2dc39f722a"
+                      },
+                      {
+                        "sheetNumber": 11,
+                        "page": 12,
+                        "figureLabels": [
+                          "2M-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "f60b8f2fcd4f4445d86a7647399486f58be039fa9ff17be5be1de1964e008a98"
+                      }
+                    ],
+                    "briefDescription": {
+                      "page": 13,
+                      "printedColumn": 1,
+                      "visuallyReviewed": true,
+                      "figureNumbers": [
+                        1,
+                        2
+                      ],
+                      "pageImageSHA256": "41db8e3dd82868e94b37b98505247dc42940d3ff655828d770a55d7e910de41f",
+                      "text": "FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention. FIGS. 2(a–m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate."
+                    },
+                    "note": {
+                      "zh": "已於頁面影像實讀全部 11 張原附圖頁、首頁與圖式簡單說明；原件只印圖 1 與圖 2A-1 至 2M-2（圖 2 之 24 個字母分圖），沒有圖 3，並非省略。圖面圖名印大寫字母；圖式簡單說明印「FIGS. 2(a–m)」，說明書多用小寫字母。圖 2L 與圖 1 同印於 Sheet 1 of 11。",
+                      "en": "All 11 original drawing sheets, the front page and the brief description were read on the page images; the patent prints only FIG. 1 and FIGS. 2A-1 to 2M-2 (24 lettered parts of FIG. 2); there is no FIG. 3, and none is omitted. Drawing captions print upper-case letters; the brief description prints \"FIGS. 2(a–m)\", and the description mostly uses lower-case letters. FIG. 2L is printed on Sheet 1 of 11 with FIG. 1."
+                    }
+                  }
+                }
               },
               {
                 "id": "US6396742B1",
@@ -67428,7 +67670,243 @@
                   "reviewTimeZone": "Etc/UTC",
                   "pdfByteLength": 774959
                 },
-                "filingDate": "2001-03-29"
+                "filingDate": "2001-03-29",
+                "claimReview": {
+                  "schemaVersion": "1.0",
+                  "status": "claim1-text-reviewed",
+                  "claimNumber": 1,
+                  "publicationId": "US6429075B2",
+                  "reviewer": "Claim 1 and the figures were read first-hand on the original page images of the same PDF (150 dpi, and 300 dpi crops where the text names them) by Claude (Anthropic) on 2026-12-05; the full text of this record (summary, limitations, dependent-claim notes, specification passages and figure notes) was written the same day by Claude (Anthropic) from that reading and the native text layer of the same PDF. Stored OpenAI API readings (gpt-6.1-sol, OpenAI) are entered as second readings: the brief description on PDF page 13 (2026-11-10 UTC), the drawing sheets on PDF pages 10 to 12 (2026-11-09 UTC), the drawing sheets on PDF pages 6 to 9 (2026-11-09 UTC), Claim 1 on PDF page 15 (2026-11-09 UTC) and the drawing sheets on PDF pages 2 to 5 (2026-11-09 UTC); they were not given to the writer of this text. The stored OpenAI reading of Claim 1 and the Claim 1 text of this record are the same word for word after whitespace is normalised. Dependent claims are not part of the second readings. Prior contact: in November 2026 Claude (Anthropic) confirmed on page images which PDF pages hold Claim 1, the figures and the brief description of this publication; those records hold no claim text and are not readings. Earlier records of November 2026 hold draft records by Grok Bot (xAI) of Claim 1, the figures and the brief description; readings by Claude (Anthropic) of the figures of this publication; they are not entered and were not given to the writer of this text. This record does not present any party's reading as corroboration made without prior contact. A confirmation review of the final text by a reviewer other than its writer is recorded in the audit file; this record makes no claim about any review outcome. No isolated review was made in this batch.",
+                  "reviewedOn": "2026-12-07",
+                  "reviewTimeZone": "Etc/UTC",
+                  "pdfPageCount": 16,
+                  "source": {
+                    "url": "https://patentimages.storage.googleapis.com/8d/d5/54/34eb3d08b2a65d/US6429075.pdf",
+                    "pdfSHA256": "cd10af02b791f9ce78d182f46be2131b5fa1bad1ee489c162dc6f6ec55e298fb",
+                    "date": "2002-08-06",
+                    "dateKind": "published",
+                    "page": 15,
+                    "printedColumn": 5
+                  },
+                  "auditRef": "docs/research/patent-map/claim-review-batch89-audit.json#US6429075B2",
+                  "evidenceScope": {
+                    "claim1": "text-reviewed",
+                    "dependentClaims": "boundary-notes-only",
+                    "figures": "available-figures-aligned",
+                    "specification": "disclosure-only",
+                    "currentTitle": "unverified",
+                    "legalStatus": "unverified",
+                    "globalFamily": "unverified",
+                    "measuredPerformance": "unverified"
+                  },
+                  "content": {
+                    "zh": {
+                      "summary": "請求項 1 界定一種製造電可抹除可程式化記憶體單元陣列之方法，該等記憶體單元排列成複數列與複數行，每一記憶體單元屬於下述型式：於基板中具有第一與第二間隔開之區域（照印），其間具有通道；浮閘，與該基板絕緣，且位於該通道之第一部分上方；以及控制閘，與該基板絕緣，與該浮閘間隔開，且位於該通道之第二部分上方，該第二部分不同於該第一部分。該製造浮閘與控制閘之方法包含：於該基板上提供第一絕緣材料層；於該第一絕緣材料層上提供第一多晶矽層；於該第一多晶矽層上提供第二絕緣材料層；圖案化並選擇性移除該第二絕緣材料層與該第一多晶矽層之部分，以形成排列於該複數列與複數行之複數個間隔開之浮閘，以及複數列間隔開之第二絕緣材料層，每一列第二絕緣材料層於列方向上連續延伸，並位於沿該列方向排列之該等間隔開之浮閘上；提供複數列間隔開之第三絕緣材料層，每一列第三絕緣材料層於該列方向上連續延伸，且於該列方向上緊鄰側向相鄰於該等浮閘及對應之一列第二絕緣材料層；以及形成複數列間隔開之間隔物，每一列間隔開之間隔物於該列方向上連續延伸，位於該第一絕緣材料層上，且緊鄰側向相鄰於該列第三絕緣材料層。請求項另界定：每一列間隔開之間隔物（原文印單數「spacer」）位於該通道上方之一部分，為對應記憶體單元之控制閘。",
+                      "limitations": [
+                        "前言：一種製造電可抹除可程式化記憶體單元陣列之方法，該等記憶體單元排列成複數列與複數行，每一記憶體單元屬於下述型式：於基板中具有第一與第二間隔開之區域（原文印「a first and a second spaced apart regions」），其間具有通道；浮閘，與該基板絕緣，且位於該通道之第一部分上方；以及控制閘，與該基板絕緣，與該浮閘間隔開，且位於該通道之第二部分上方，該第二部分不同於該第一部分；該製造該浮閘與控制閘之方法包含：",
+                        "第一絕緣材料層：於該基板上提供第一絕緣材料層；",
+                        "第一多晶矽層：於該第一絕緣材料層上提供第一多晶矽層；",
+                        "第二絕緣材料層：於該第一多晶矽層上提供第二絕緣材料層；",
+                        "圖案化與選擇性移除：圖案化並選擇性移除該第二絕緣材料層與該第一多晶矽層之部分，以形成排列於該複數列與複數行之複數個間隔開之浮閘，以及複數列間隔開之第二絕緣材料層，每一列第二絕緣材料層於列方向上連續延伸，並位於沿該列方向排列之該等間隔開之浮閘上；",
+                        "第三絕緣材料層：提供複數列間隔開之第三絕緣材料層，每一列第三絕緣材料層於該列方向上連續延伸，且（原文印「and is」）於該列方向上緊鄰側向相鄰於該等浮閘及對應之一列第二絕緣材料層；以及",
+                        "間隔開之間隔物：形成複數列間隔開之間隔物，每一列間隔開之間隔物於該列方向上連續延伸，位於該第一絕緣材料層上，且（原文印「and is」）緊鄰側向相鄰於該列第三絕緣材料層；",
+                        "控制閘：其中每一列間隔開之間隔物（原文印單數「spacer」）位於該通道上方之一部分，為對應記憶體單元之控制閘。"
+                      ],
+                      "dependentClaimBoundary": "請求項印於 PDF 第 15 與 16 頁（第 5 至 8 欄）：請求項 1 始於 PDF 第 15 頁第 5 欄約第 20 行、標題「What is claimed is:」之後，請求項 10 止於 PDF 第 16 頁第 8 欄約第 9 行。共印 10 項請求項（首頁：「10 Claims, 11 Drawing Sheets」）。獨立項有二：請求項 1 與 6。獨立項 6（PDF 第 15 頁第 6 欄約第 20 行起）之前言與各步驟與請求項 1 相同，惟於請求項 1 印「rows of spaced apart」之兩處印「a plurality of rows spaced apart second layer of insulating material」與「providing a plurality of rows spaced apart third layer of insulating material」（「rows」後無「of」，照印），並於請求項 1 印「immediately」之兩處印「immediatly」（照印）。請求項 2 印為依附請求項 1：該圖案化與選擇性移除步驟進一步包含選擇性遮罩該第二絕緣材料層之部分，以界定該對應之第一多晶矽層中將成為該浮閘之區域；非等向蝕刻該第二絕緣材料層；等向蝕刻該第二絕緣材料層；以及「anistropically」（照印）蝕刻該第一多晶矽層，以由該第一多晶矽層形成該浮閘。請求項 3 印為依附請求項 2：進一步包含氧化該第一多晶矽層之暴露部分以形成尖銳邊緣之步驟。請求項 4 印為依附請求項 3：該提供複數列間隔開之第三絕緣材料層之步驟進一步包含於該第二絕緣材料層及該第一多晶矽層之經氧化暴露部分上沉積第三絕緣材料層。請求項 5 印為依附請求項 4：該形成複數列間隔開之間隔物之步驟進一步包含於該第三絕緣材料層上沉積第二多晶矽層，以及非等向蝕刻該第二多晶矽層。請求項 7 印為依附請求項 6：該圖案化與選擇性移除步驟進一步包含與請求項 2 相同之四個子步驟（選擇性遮罩該第二絕緣材料層之部分，以界定該對應之第一多晶矽層中將成為該浮閘之區域；非等向蝕刻、再等向蝕刻該第二絕緣材料層；以及「anistropically」（照印）蝕刻該第一多晶矽層，以由該第一多晶矽層形成該浮閘）。請求項 8 印為依附請求項 7：進一步包含氧化該第一多晶矽層之暴露部分以形成尖銳邊緣之步驟。請求項 9 印為「The method according to claim 8」：該提供複數列間隔開之第三絕緣材料層之步驟進一步包含於該第二絕緣材料層及該第一多晶矽層之經氧化暴露部分上沉積第三絕緣材料層。請求項 10 印為依附請求項 9：該形成複數列間隔開之間隔物之步驟進一步包含於該第三絕緣材料層上沉積第二多晶矽層，以及非等向蝕刻該第二多晶矽層。請求項 1 係於 PDF 第 15 頁之 150 dpi 頁面影像及請求項 1 區域之 300 dpi 轉繪上讀取。請求項 2 至 10 係自原生文字層讀取，並於 PDF 第 15 與 16 頁之 150 dpi 頁面影像上再讀；請求項編號、所依附之請求項編號及標示「照印」之處均於影像上核對。PDF 第 16 頁之文字層將兩欄交錯混排，故請求項 8 至 10 之順序與文字取自影像。請求項 6 係於文字層上與請求項 1 逐字比對，差異處再於影像上核對；請求項 2 至 5 及 7 至 10 之其餘文字未與影像逐字母比對。本草稿不評估附屬項之範圍。",
+                      "specificationBoundary": "（一）圖式簡單說明，印於標題「BRIEF DESCRIPTION OF THE DRAWINGS」之下（PDF 第 13 頁第 1 欄約第 64 行至第 2 欄約第 3 行）。兩則條目照印為：「FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention.」（第 1 欄約第 65 至 67 行；「electrically and erasable」照印）及「FIGS. 2(a-m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate.」（第 2 欄約第 1 至 3 行）。無圖 3 之條目。於頁面影像上逐一計數，11 張圖式頁（PDF 第 2 至 12 頁，「Sheet 1 of 11」至「Sheet 11 of 11」）於兩個圖號下共印 25 個圖名：圖 1，以及圖 2 之 24 個部分（2A-1、2A-2；2B-1 至 2B-3；2C-1 至 2C-3；2D-1 至 2D-3；2E-1、2E-2；2F；2G；2H-1 至 2H-3；2I；2J；2K；2L；2M-1、2M-2），用及 A 至 M 全部十三個字母。圖 2L 印於 Sheet 1、圖 1 之下方。（二）圖 1（PDF 第 13 頁第 2 欄約第 6 至 46 行）。約第 6 至 12 行：圖 1 為「a cross-sectional view of the memory cell 10」；尺寸與製程配方「are for a 0.18 micron process」。約第 13 至 35 行：基板 12「typically made of silicon」，具有第一區域 14 與第二區域 16，「with a channel region 18 separating therebetween」；「Typically first region 14 is a drain and second region 16 is a source. Of course, the designations of the regions 14 and 16 can be reversed.」第一絕緣材料層 20「Typically」為二氧化矽，「approximately 50 to 100 Angstroms thick」。多晶矽浮閘 22 位於第一層 20 上，「is approximately 300-500 Angstroms thick」，位於通道 18 之第一部分上方，且「extends over the second region 16 in the substrate 12 and forms a capacitive coupling therewith.」同為多晶矽之控制閘 24「is laterally spaced apart from the floating gate 22 and is on the first layer 20 of insulating material」，位於通道 18 之第二部分上方。「The floating gate 22 and the control gate 24 are spaced apart from one another, separated by a second layer 32 of insulating material, typically also of silicon dioxide.」約第 36 至 46 行：控制閘 24 對浮閘 22、浮閘 22 對隔離區之對準問題「can be solved by using the method of the present invention which is a self-aligning process」。本段未提及圖 1 所繪之標號 26。（三）圖 2（PDF 第 13 頁第 2 欄約第 47 行至 PDF 第 15 頁第 5 欄約第 20 行）。第 2 欄約第 47 至 63 行：先形成隔離區 40，將同一列 (i) 之記憶體單元 10 分隔，「as shown in FIG. 2a-1」；隔離區「are not continuous in the bit line direction」，使共同源極線 16 得沿字元線方向延伸；隔離區「can be made by well known LOCOS process or shallow trench process」，於本討論中「are shallow trench」。第 2 欄約第 64 行至第 3 欄約第 8 行（圖 2b-1 至 2b-3）：形成第一二氧化矽層 20，「approximately 80 Angstrom in thickness」，再形成第一多晶矽層 22，「approximately 500 Angstroms in thickness」。第 3 欄約第 9 至 23 行（圖 2c-1 至 2c-3）：「The polysilicon 22 is patterned and portions 50, parallel to the isolation regions 40, between adjacent memory cells 10 in the word line direction are removed.」第 3 欄約第 24 至 34 行（圖 2d-1 至 2d-3）：以 LPCVD 形成之第二二氧化矽層 26，「approximately 2,000 Angstrom in thickness」，填滿溝槽 50，使「the floating gate 22 is self-aligned to the isolation regions 50 in the row direction」（「isolation regions 50」照印）。第 3 欄約第 35 至 54 行（圖 2e-1、2e-2 與 2f）：光阻 28 保留為「in stripes parallel to the word line direction」，以界定「will form the floating gate 22」之區域；非等向蝕刻第二層 26 至多晶矽：「This results in rows of interconnected second layer 26 of silicon dioxide, in which within each row the oxide layer 26 is continuous and interconnected, but with the rows of oxide 26 separated from one another.」第 3 欄約第 55 行至第 4 欄約第 5 行（圖 2g 與 2h-1 至 2h-3）：等向蝕刻第二層 26，移除其「beneath the photoresist 28, under the photoresist overhang」之部分；「Using the same photoresist 28, the polysilicon 22 is anisotropically etched」，未蝕刻之區域「forms the floating gate」。第 4 欄約第 6 至 23 行（圖 2i）：氧化第一層 22 之暴露部分，此「can be done」於低溫「(e.g. 800-900 degrees Celsius)」下進行，以長出「approximately 50-70 Angstroms of silicon dioxide 27」；未暴露部分形成尖銳邊緣 29。第 4 欄約第 24 至 36 行（圖 2j）：「silicon dioxide 30 is then deposited over the second layer 26 of insulating material and over the exposed portion 27 of the floating gate 22 which has been oxidized and over the first layer 20 of insulating material」，「approximately 70-150 Angstroms」；圖 2j 將各二氧化矽層繪為「different」之層，係「for explanatory purpose only」。第 4 欄約第 37 至 56 行（圖 2k 與「FIG. 2-I」）：以 LPCVD 形成之第二多晶矽層 24 覆蓋層 30「as well as the first layer 20 of insulating material」（圖 2k），再予非等向蝕刻，直至二氧化矽 30「on top」之部分移除：「This leaves a sidewall 24 or a spacer 24 and forms the control gate 24, and is shown in FIG. 2-I.」（「FIG. 2-I」照印；兩側各有間隔物 24 之圖面圖名為「FIG. 2L」）。二氧化矽 30 兩側之間隔物 24 之一「is subsequently removed. Thus, within each row, the control gate 24 is interconnected polysilicon 24, but the interconnected polysilicon 24 are separated from one another in different rows.」此自對準「also self-aligns the floating gate 22 with the isolation regions 50' in the column or bit line direction」（50' 照印）。其後之植入段落（第 4 欄約第 57 行至第 5 欄約第 3 行）不予重述。第 5 欄約第 4 至 20 行：「as can be seen from the resultant structure shown in FIG. 2I, the control gate 24 need not have a portion that overlies the floating gate 22. The control gate 24 can be simply adjacent to and spaced apart from the floating gate 22. Of course, depending upon the isotropic etch step of FIG. 2g, and the deposition of silicon dioxide step of 2j, the structure of the memory cell 10 can be made such that the control gate 24 has a portion which overlies the floating gate 22.」（「FIG. 2I」照印；圖名為 FIG. 2I 之圖面未印標號 24）。說明書未以圖名 2L、2M-1 或 2M-2 提及該等圖面。（四）請求項 1 之用語與所引段落。下列請求項 1 之用語未出現於上述所引段落；摘要依請求項撰寫，所引之說明書段落並未使用該等用語：「third layer of insulating material」（所引段落稱「silicon dioxide 30」）、「immediately laterally adjacent」、「a plurality of rows of spaced apart spacers」（所引段落稱「a sidewall 24 or a spacer 24」）、「patterning and selectively removing」，以及「spaced apart regions」（所引段落稱第一區域 14 與第二區域 16）。所引段落稱 26 為「second layer 26 of insulating material」（第 4 欄），亦稱 32 為「a second layer 32 of insulating material」（圖 1 段落）。請求項 1 之第三絕緣材料層對應於二氧化矽 30、其間隔開之間隔物對應於間隔物 24，係本草稿之解讀，並非說明書之陳述。（五）讀取紀錄。所引段落係自原生文字層讀取，並與 PDF 第 13 至 15 頁之 150 dpi 頁面影像，以及 PDF 第 14 頁（第 3 欄約第 24 至 35 行；第 4 欄約第 30 至 49 行）與 PDF 第 15 頁（第 5 欄約第 4 至 16 行）之 300 dpi 轉繪比對。兩者不同處依影像：文字層讀作「2i」之處，影像印「2j」（第 4 欄約第 31、34、38 行；第 5 欄約第 14 行）。以短破折號印出之範圍於此寫作連字號。行號係依兩欄間每五行之標記計數，可能有一行之差。本審查僅涵蓋上述所引之說明書段落。",
+                      "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n請求項 1 印「a first and a second spaced apart regions」、「and is immediately laterally adjacent」（兩處）及「each row of spaced apart spacer positioned over the channel being a control gate」；請求項 6 印「rows spaced apart」（兩處）與「immediatly」（兩處），請求項 2 與 7 印「anistropically」；均照印保留，未作判定。\n圖 1 之段落稱浮閘 22 與控制閘 24「separated by a second layer 32 of insulating material」，而製程段落稱 26 為「second layer 26 of silicon dioxide」及「second layer 26 of insulating material」，且圖 1 之段落未提及圖 1 所繪之標號 26；32 與 26 之關係未作判定。\n說明書稱形成控制閘 24 之間隔物 24「is shown in FIG. 2-I」（第 4 欄），並稱「the resultant structure shown in FIG. 2I」（第 5 欄），而圖名為圖 2I 之圖面未印標號 24，繪有間隔物 24 之圖面圖名為圖 2L；說明書未以圖名 2L、2M-1 或 2M-2 提及該等圖面；未作判定。\n說明書印「isolation regions 50」（第 3 欄），而同欄中隔離區為 40、溝槽為 50；並印「isolation regions 50'」（第 4 欄），此標號於圖面上僅見於圖 2M-1；照印保留，未作判定。\n所引之說明書段落未使用請求項 1 之「third layer of insulating material」、「immediately laterally adjacent」或「a plurality of rows of spaced apart spacers」等用語，亦未陳述二氧化矽 30 或間隔物 24 與之對應；本草稿未判定其於說明書中之依據。\n說明書段落之行號係依每五行之標記計數，可能有一行之差。"
+                    },
+                    "en": {
+                      "summary": "Claim 1 recites a method of making an array of electrically erasable programmable memory cells arranged in a plurality of rows and columns, each memory cell of the type having a first and a second spaced apart regions (as printed) in a substrate with a channel therebetween, a floating gate insulated from the substrate and over a first portion of the channel, and a control gate insulated from the substrate, spaced apart from the floating gate and over a second portion of the channel, different from the first portion. The method for making the floating gate and control gate comprises: providing a first layer of insulating material on the substrate; providing a first layer of polysilicon on the first layer of insulating material; providing a second layer of insulating material on the first layer of polysilicon; patterning and selectively removing portions of the second layer of insulating material and the first layer of polysilicon, to form a plurality of spaced apart floating gates, arranged in the plurality of rows and columns, and a plurality of rows of spaced apart second layer of insulating material, each row of second layer of insulating material extending continuously in a row direction and positioned on the spaced apart floating gates arranged in the row direction; providing a plurality of rows of spaced apart third layer of insulating material, each row of third layer of insulating material extending continuously in the row direction and being immediately laterally adjacent to the floating gates in the row direction and to a corresponding row of second layer of insulating material; and forming a plurality of rows of spaced apart spacers, each row of spaced apart spacers extending continuously in the row direction and positioned on the first layer of insulating material and being immediately laterally adjacent to the row of third layer of insulating material. The claim further recites that a portion of each row of spaced apart spacer (singular as printed) positioned over the channel is a control gate for the corresponding memory cell.",
+                      "limitations": [
+                        "Preamble: A method of making an array of electrically erasable programmable memory cells arranged in a plurality of rows and columns, each memory cell of the type having a first and a second spaced apart regions in a substrate with a channel therebetween, a floating gate insulated from said substrate and over a first portion of said channel, and a control gate insulated from said substrate, spaced apart from said floating gate and over a second portion of said channel, different from said first portion, said method for making said floating gate and control gate comprising:",
+                        "First layer of insulating material: providing a first layer of insulating material on said substrate;",
+                        "First layer of polysilicon: providing a first layer of polysilicon on said first layer of insulating material;",
+                        "Second layer of insulating material: providing a second layer of insulating material on said first layer of polysilicon;",
+                        "Patterning and selectively removing: patterning and selectively removing portions of said second layer of insulating material and said first layer of polysilicon, to form a plurality of spaced apart floating gates, arranged in said plurality of rows and columns, and a plurality of rows of spaced apart second layer of insulating material, each row of second layer of insulating material extending continuously in a row direction and positioned on said spaced apart floating gates arranged in said row direction;",
+                        "Third layer of insulating material: providing a plurality of rows of spaced apart third layer of insulating material, each row of third layer of insulating material extending continuously in said row direction and is immediately laterally adjacent to said floating gates in said row direction and to a corresponding row of second layer of insulating material; and",
+                        "Spaced apart spacers: forming a plurality of rows of spaced apart spacers, each row of spaced apart spacers extending continuously in said row direction and positioned on said first layer of insulating material and is immediately laterally adjacent to said row of third layer of insulating material;",
+                        "Control gate: wherein a portion of each row of spaced apart spacer positioned over the channel being a control gate for the corresponding memory cell."
+                      ],
+                      "dependentClaimBoundary": "The claims are printed on PDF pages 15 and 16 (columns 5 to 8): Claim 1 starts on PDF page 15, col. 5, at about line 20, after the heading \"What is claimed is:\", and Claim 10 ends on PDF page 16, col. 8, at about line 9. 10 claims are printed (front page: \"10 Claims, 11 Drawing Sheets\"). Two claims are independent: Claims 1 and 6. Independent Claim 6 (PDF page 15, col. 6, from about line 20) is printed with the same preamble and the same steps as Claim 1, except that it prints \"a plurality of rows spaced apart second layer of insulating material\" and \"providing a plurality of rows spaced apart third layer of insulating material\" (without \"of\" after \"rows\", as printed) where Claim 1 prints \"rows of spaced apart\", and \"immediatly\" (as printed) at the two places where Claim 1 prints \"immediately\". Claim 2 is printed as depending from Claim 1: the patterning and selectively removing step further comprises selectively masking portions of the second layer of insulating material to define regions in the corresponding first layer of polysilicon which would become the floating gate; anisotropically etching the second layer of insulating material; isotropically etching the second layer of insulating material; and \"anistropically\" (as printed) etching the first layer of polysilicon to form the floating gate from the first layer of polysilicon. Claim 3 is printed as depending from Claim 2: further comprising the step of oxidizing exposed portions of the first layer of polysilicon to form a sharp edge. Claim 4 is printed as depending from Claim 3: the step of providing a plurality of rows of spaced apart third layer of insulating material further comprises depositing a third layer of insulating material on the second layer of insulating material and the oxidized exposed portions of the first layer of polysilicon. Claim 5 is printed as depending from Claim 4: the step of forming a plurality of rows of spaced apart spacers further comprises depositing a second layer of polysilicon on the third layer of insulating material and anisotropically etching the second layer of polysilicon. Claim 7 is printed as depending from Claim 6: the patterning and selectively removing step further comprises the same four sub-steps as Claim 2 (selectively masking portions of the second layer of insulating material to define regions in the corresponding first layer of polysilicon which would become the floating gate; anisotropically etching, then isotropically etching, the second layer of insulating material; and \"anistropically\" (as printed) etching the first layer of polysilicon to form the floating gate from the first layer of polysilicon). Claim 8 is printed as depending from Claim 7: further comprising the step of oxidizing exposed portions of the first layer of polysilicon to form a sharp edge. Claim 9 is printed as \"The method according to claim 8\": the step of providing a plurality of rows of spaced apart third layer of insulating material further comprises depositing a third layer of insulating material on the second layer of insulating material and the oxidized exposed portions of the first layer of polysilicon. Claim 10 is printed as depending from Claim 9: the step of forming a plurality of rows of spaced apart spacers further comprises depositing a second layer of polysilicon on the third layer of insulating material and anisotropically etching the second layer of polysilicon. Claim 1 was read on the 150 dpi page image of PDF page 15 and on 300 dpi renders of the Claim 1 region. Claims 2 to 10 were read from the native text layer and read again on the 150 dpi page images of PDF pages 15 and 16; the claim numbers, the parent claim numbers and the places marked \"as printed\" were checked on the images. The text layer of PDF page 16 interleaves the two columns, so the order and wording of Claims 8 to 10 were taken from the image. Claim 6 was compared word by word with Claim 1 on the text layer, and the differences were checked on the image; the remaining words of Claims 2 to 5 and 7 to 10 were not compared letter by letter with the images. This draft does not assess the scope of the dependent claims.",
+                      "specificationBoundary": "(1) Brief description of the drawings, under the heading \"BRIEF DESCRIPTION OF THE DRAWINGS\" (PDF page 13, col. 1, about line 64, to col. 2, about line 3). Its two entries, as printed: \"FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention.\" (col. 1, about lines 65 to 67; \"electrically and erasable\" as printed) and \"FIGS. 2(a-m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate.\" (col. 2, about lines 1 to 3). There is no entry for a FIG. 3. Counted one by one on the page images, the 11 drawing sheets (PDF pages 2 to 12, \"Sheet 1 of 11\" to \"Sheet 11 of 11\") carry 25 figure captions under two figure numbers: FIG. 1, and 24 parts of FIG. 2 (2A-1, 2A-2; 2B-1 to 2B-3; 2C-1 to 2C-3; 2D-1 to 2D-3; 2E-1, 2E-2; 2F; 2G; 2H-1 to 2H-3; 2I; 2J; 2K; 2L; 2M-1, 2M-2), which use all thirteen letters A to M. FIG. 2L is printed on Sheet 1, below FIG. 1. (2) FIG. 1 (PDF page 13, col. 2, about lines 6 to 46). About lines 6 to 12: FIG. 1 shows \"a cross-sectional view of the memory cell 10\"; the dimensions and processing recipe \"are for a 0.18 micron process\". About lines 13 to 35: substrate 12 is \"typically made of silicon\" and has a first region 14 and a second region 16 \"with a channel region 18 separating therebetween\"; \"Typically first region 14 is a drain and second region 16 is a source. Of course, the designations of the regions 14 and 16 can be reversed.\" The first layer 20 of insulating material is \"Typically\" silicon dioxide \"approximately 50 to 100 Angstroms thick\". Floating gate 22, of polysilicon, on the first layer 20, \"is approximately 300-500 Angstroms thick\", is over a first portion of the channel 18 and \"extends over the second region 16 in the substrate 12 and forms a capacitive coupling therewith.\" Control gate 24, also of polysilicon, \"is laterally spaced apart from the floating gate 22 and is on the first layer 20 of insulating material\" and is over a second portion of the channel 18. \"The floating gate 22 and the control gate 24 are spaced apart from one another, separated by a second layer 32 of insulating material, typically also of silicon dioxide.\" About lines 36 to 46: the alignment issues of control gate 24 to floating gate 22 and of floating gate 22 to the isolation regions \"can be solved by using the method of the present invention which is a self-aligning process\". This passage does not name numeral 26, which FIG. 1 shows. (3) FIG. 2 (PDF page 13, col. 2, about line 47, to PDF page 15, col. 5, about line 20). Col. 2, about lines 47 to 63: isolation regions 40 are formed first, separating memory cells 10 in the same row (i) \"as shown in FIG. 2a-1\"; they \"are not continuous in the bit line direction\", which permits a common source line 16 to run in the word line direction; they \"can be made by well known LOCOS process or shallow trench process\" and for the discussion \"are shallow trench\". Col. 2, about line 64, to col. 3, about line 8 (FIGS. 2b-1 to 2b-3): a first layer 20 of silicon dioxide, \"approximately 80 Angstrom in thickness\", then a first layer of polysilicon 22, \"approximately 500 Angstroms in thickness\". Col. 3, about lines 9 to 23 (FIGS. 2c-1 to 2c-3): \"The polysilicon 22 is patterned and portions 50, parallel to the isolation regions 40, between adjacent memory cells 10 in the word line direction are removed.\" Col. 3, about lines 24 to 34 (FIGS. 2d-1 to 2d-3): a second layer 26 of silicon dioxide, by LPCVD, \"approximately 2,000 Angstrom in thickness\", fills the slots 50, so that \"the floating gate 22 is self-aligned to the isolation regions 50 in the row direction\" (\"isolation regions 50\" as printed). Col. 3, about lines 35 to 54 (FIGS. 2e-1, 2e-2 and 2f): photoresist 28 remains \"in stripes parallel to the word line direction\" to define regions that \"will form the floating gate 22\"; the second layer 26 is anisotropically etched to the polysilicon: \"This results in rows of interconnected second layer 26 of silicon dioxide, in which within each row the oxide layer 26 is continuous and interconnected, but with the rows of oxide 26 separated from one another.\" Col. 3, about line 55, to col. 4, about line 5 (FIGS. 2g and 2h-1 to 2h-3): the second layer 26 is isotropically etched, which removes portions of it \"beneath the photoresist 28, under the photoresist overhang\"; \"Using the same photoresist 28, the polysilicon 22 is anisotropically etched\", and the area not etched \"forms the floating gate\". Col. 4, about lines 6 to 23 (FIG. 2i): the exposed portion of the first layer 22 is oxidized, which \"can be done\" at low temperature \"(e.g. 800-900 degrees Celsius)\" to grow \"approximately 50-70 Angstroms of silicon dioxide 27\"; the unexposed portion forms a sharp edge 29. Col. 4, about lines 24 to 36 (FIG. 2j): \"silicon dioxide 30 is then deposited over the second layer 26 of insulating material and over the exposed portion 27 of the floating gate 22 which has been oxidized and over the first layer 20 of insulating material\", \"approximately 70-150 Angstroms\"; FIG. 2j shows the silicon dioxide layers as \"different\" layers \"for explanatory purpose only\". Col. 4, about lines 37 to 56 (FIG. 2k and \"FIG. 2-I\"): a second layer 24 of polysilicon, by LPCVD, covers the layer 30 \"as well as the first layer 20 of insulating material\" (FIG. 2k) and is anisotropically etched until the portion \"on top\" of the silicon dioxide 30 is removed: \"This leaves a sidewall 24 or a spacer 24 and forms the control gate 24, and is shown in FIG. 2-I.\" (\"FIG. 2-I\" as printed; the drawing with a spacer 24 on each side is captioned \"FIG. 2L\"). One of the spacers 24 on the two sides of the silicon dioxide 30 \"is subsequently removed. Thus, within each row, the control gate 24 is interconnected polysilicon 24, but the interconnected polysilicon 24 are separated from one another in different rows.\" This self alignment \"also self-aligns the floating gate 22 with the isolation regions 50' in the column or bit line direction\" (50' as printed). The implant passage that follows (col. 4, about line 57, to col. 5, about line 3) is not restated. Col. 5, about lines 4 to 20: \"as can be seen from the resultant structure shown in FIG. 2I, the control gate 24 need not have a portion that overlies the floating gate 22. The control gate 24 can be simply adjacent to and spaced apart from the floating gate 22. Of course, depending upon the isotropic etch step of FIG. 2g, and the deposition of silicon dioxide step of 2j, the structure of the memory cell 10 can be made such that the control gate 24 has a portion which overlies the floating gate 22.\" (\"FIG. 2I\" as printed; the drawing captioned FIG. 2I carries no numeral 24). The description does not refer to FIGS. 2L, 2M-1 or 2M-2 by those labels. (4) Wording of Claim 1 and the cited passages. The following wording of Claim 1 does not occur in the passages cited above; the summary follows the claim, and the cited passages of the description do not use that wording: \"third layer of insulating material\" (the passages name \"silicon dioxide 30\"), \"immediately laterally adjacent\", \"a plurality of rows of spaced apart spacers\" (the passages speak of \"a sidewall 24 or a spacer 24\"), \"patterning and selectively removing\", and \"spaced apart regions\" (the passages name a first region 14 and a second region 16). The passages call 26 the \"second layer 26 of insulating material\" (col. 4) and also call 32 \"a second layer 32 of insulating material\" (FIG. 1 passage). That the third layer of insulating material of Claim 1 corresponds to silicon dioxide 30, and its spaced apart spacers to the spacers 24, is the draft's reading, not a statement of the specification. (5) Reading record. The passages were read from the native text layer and compared with the 150 dpi page images of PDF pages 13 to 15 and with 300 dpi renders of PDF page 14 (col. 3, about lines 24 to 35; col. 4, about lines 30 to 49) and PDF page 15 (col. 5, about lines 4 to 16). Where they differ, the image is followed: the text layer reads \"2i\" where the image prints \"2j\" (col. 4, about lines 31, 34 and 38; col. 5, about line 14). Ranges printed with an en dash are written with a hyphen. Line numbers are counted from the five-line markers between the columns and can differ by one line. This review covers only the passages of the description cited above.",
+                      "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nClaim 1 prints \"a first and a second spaced apart regions\", \"and is immediately laterally adjacent\" (twice) and \"each row of spaced apart spacer positioned over the channel being a control gate\"; Claim 6 prints \"rows spaced apart\" (twice) and \"immediatly\" (twice), and Claims 2 and 7 print \"anistropically\"; all are kept as printed, not determined.\nThe FIG. 1 passage says the floating gate 22 and the control gate 24 are \"separated by a second layer 32 of insulating material\", whereas the process passages call 26 the \"second layer 26 of silicon dioxide\" and \"second layer 26 of insulating material\", and the FIG. 1 passage does not name the numeral 26 drawn in FIG. 1; the relation between 32 and 26 is not determined.\nThe description says the spacer 24 forming the control gate 24 \"is shown in FIG. 2-I\" (col. 4) and refers to \"the resultant structure shown in FIG. 2I\" (col. 5), whereas the drawing captioned FIG. 2I carries no numeral 24 and the drawing with spacers 24 is captioned FIG. 2L; FIGS. 2L, 2M-1 and 2M-2 are not referred to by those labels in the description; not determined.\nThe description prints \"isolation regions 50\" (col. 3), whereas in the same column the isolation regions are 40 and the slots are 50, and \"isolation regions 50'\" (col. 4), a numeral that on the drawings appears only in FIG. 2M-1; kept as printed, not determined.\nThe cited passages of the description do not use the Claim 1 wording \"third layer of insulating material\", \"immediately laterally adjacent\" or \"a plurality of rows of spaced apart spacers\", and do not state that silicon dioxide 30 or the spacers 24 correspond to them; their basis in the description is not determined in this draft.\nLine numbers of the description passages are counted from the five-line markers and can differ by one line."
+                    }
+                  },
+                  "figureAlignment": [
+                    {
+                      "figure": 1,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "圖 1 位於 Sheet 1 of 11（PDF 第 2 頁）上半部、圖 2L 之上方，直式排版，圖名印作「FIG. 1」。圖為剖面圖。上方為閘極結構：其左部為一四分之一圓形之斜紋區塊（引線 24）；右部為斜紋方向相反之區塊，右端為波浪斷線（引線 26），其下部之下有一斜紋薄層（引線 22），該薄層始於 24 與 26 間垂直分界線右方不遠處；標號 32 之引線止於該分界線之底端、靠近 22 之左端。加底線之標號 20 印於閘極結構底面與基板頂面之間之白色帶狀區。基板中左側有一斜紋區（引線 14），右側有一較大之斜紋區（引線 16），兩者末端均為波浪斷線；兩區相對邊緣之間有一水平雙向箭頭，標示 18，其下方印有加底線之標號 12。加底線之標號 10 印於結構上方。於 150 dpi 頁面影像讀得之標號（圖面自 24 頂端以下之部分另於 300 dpi 轉繪上讀取）：10 個（10、12、14、16、18、20、22、24、26 與 32），各印一次；全部可辨。斜紋依圖面描述，圖面未附圖例。PDF 第 13 頁第 1 欄之圖式簡單說明稱圖 1 為以本發明方法製成之電可抹除可程式化記憶體單元之剖面圖（原文印「electrically and erasable」，照印）；說明自 PDF 第 13 頁第 2 欄約第 7 行開始，該處稱記憶體單元 10、基板 12、區域 14 與 16、通道區 18、第一層 20、浮閘 22、控制閘 24 及第二絕緣材料層 32；未提及標號 26。",
+                        "en": "FIG. 1 is in the upper half of Sheet 1 of 11 (PDF page 2), above FIG. 2L, drawn upright, with the caption printed as \"FIG. 1\". It is a cross-section. At the top is a gate structure: its left part is a quarter-round hatched block (lead line 24); its right part is a hatched block with hatching in the other direction and a wavy break at its right end (lead line 26), under whose lower part lies a thin hatched layer (lead line 22) that starts a short distance to the right of the vertical boundary between 24 and 26; the lead line of numeral 32 ends at the foot of that boundary, near the left end of 22. The underlined numeral 20 is printed in the white band between the bottom of the gate structure and the top of the substrate. In the substrate, a hatched region at the left (lead line 14) and a larger hatched region at the right (lead line 16), both ending in wavy breaks; between their facing edges a double-headed horizontal arrow is labelled 18, and the underlined numeral 12 is printed below it. The underlined numeral 10 is printed above the structure. Numerals read on the 150 dpi page image (the part of the drawing below the top of 24 also on a 300 dpi render): 10 (10, 12, 14, 16, 18, 20, 22, 24, 26 and 32), each printed once; all were legible. The hatching is described as drawn; the drawing gives no legend for it. The brief description on PDF page 13 (col. 1) identifies FIG. 1 as a cross-sectional view of an electrically and erasable programmable memory cell (\"electrically and erasable\" as printed) made by the method of the present invention; the description starts on PDF page 13 (col. 2, about line 7), where it names memory cell 10, substrate 12, regions 14 and 16, channel region 18, first layer 20, floating gate 22, control gate 24 and the second layer 32 of insulating material; it does not name numeral 26."
+                      }
+                    },
+                    {
+                      "figure": 2,
+                      "page": 2,
+                      "discussionPage": 13,
+                      "discussionColumn": 2,
+                      "note": {
+                        "zh": "圖 2 分為 24 個部分，印於 Sheet 1 至 11 of 11（PDF 第 2 至 12 頁）：圖 2L 位於 Sheet 1（PDF 第 2 頁，圖 1 之下方）；圖 2A-1 與 2A-2 位於 Sheet 2（PDF 第 3 頁）；圖 2B-1 至 2B-3 位於 Sheet 3（PDF 第 4 頁）；圖 2C-1 至 2C-3 位於 Sheet 4（PDF 第 5 頁）；圖 2D-1 至 2D-3 位於 Sheet 5（PDF 第 6 頁）；圖 2E-1 與 2E-2 位於 Sheet 6（PDF 第 7 頁）；圖 2F 與 2G 位於 Sheet 7（PDF 第 8 頁）；圖 2H-1 至 2H-3 位於 Sheet 8（PDF 第 9 頁）；圖 2I、2J 與 2K 位於 Sheet 9（PDF 第 10 頁）；圖 2M-1 位於 Sheet 10（PDF 第 11 頁）；圖 2M-2 位於 Sheet 11（PDF 第 12 頁）。圖名以大寫印作「FIG. 2A-1」等。Sheet 2 至 6、8 與 11 為橫向排版（圖名由下往上讀）；Sheet 1、7、9 與 10 為直式排版。圖 2A-1、2B-1、2C-1、2D-1、2E-1、2H-1 與 2M-1 為俯視圖，附標示「2」之剖面線（2B-1、2C-1、2D-1 與 2H-1 另有標示「3」者）；其餘各部分為剖面圖。於 150 dpi 頁面影像逐部分讀得之不同標號：2A-1：10ia、10ib、10ic、10ja、10jb、10jc、10ka、10kb、10kc、40、12；2A-2：40、12；2B-1：40、22、12；2B-2 與 2B-3：22、20、40、12；2C-1：50、40、22、12；2C-2：22、20、40、12；2C-3：22、20、50、40、12；2D-1：40、26、12；2D-2：26、22、20、40、12；2D-3：26、22、20、40（未印 12）；2E-1：40、28、26、12；2E-2：28、26、22、20、12；2F 與 2G：28、26、22、20、12；2H-1：26、40、22、20、12；2H-2：26、22、12；2H-3：26、40、22、20、12；2I：26、27、29、22、20、12；2J：26、30、29、27、22、20、12；2K：30、24、26、27、29、22、20、12；2L：30、24、26、29、22、27、20、12；2M-1：40、24、22、50'、16、12；2M-2：24、22、16，以及文字標示「n+」（兩處）與「P-」（減號印於低位）。全部可辨；圖 2M-2 之標號為手寫字體，另於 300 dpi 轉繪上讀取。圖 2K 與 2L 中，層 30 繪於區塊 26 之上及 22 之階梯狀邊緣上，該等邊緣處標有 27 與 29；圖 2K 中層 24 覆蓋整個結構，圖 2L 中兩側各有一圓弧形間隔物 24。圖 2M-1 另繪有兩個內有交叉對角線、未標號之小方框。PDF 第 13 頁第 2 欄之圖式簡單說明僅以範圍條目「FIGS. 2(a-m)」列出各部分，稱其為表示製造圖 1 型式記憶體單元陣列之方法步驟之各種視圖；說明自 PDF 第 13 頁第 2 欄約第 47 行（「as shown in FIG. 2a-1」）開始，延續至 PDF 第 15 頁第 5 欄約第 20 行。說明書以小寫稱各部分（「FIG. 2a-1」「FIG. 2f」），並以「FIG. 2-I」與「FIG. 2I」（照印）稱間隔物結構；未以圖名 2L、2M-1 或 2M-2 提及該等圖面。",
+                        "en": "FIG. 2 is printed as 24 parts on Sheets 1 to 11 of 11 (PDF pages 2 to 12): FIG. 2L on Sheet 1 (PDF page 2, below FIG. 1); FIGS. 2A-1 and 2A-2 on Sheet 2 (PDF page 3); FIGS. 2B-1 to 2B-3 on Sheet 3 (PDF page 4); FIGS. 2C-1 to 2C-3 on Sheet 4 (PDF page 5); FIGS. 2D-1 to 2D-3 on Sheet 5 (PDF page 6); FIGS. 2E-1 and 2E-2 on Sheet 6 (PDF page 7); FIGS. 2F and 2G on Sheet 7 (PDF page 8); FIGS. 2H-1 to 2H-3 on Sheet 8 (PDF page 9); FIGS. 2I, 2J and 2K on Sheet 9 (PDF page 10); FIG. 2M-1 on Sheet 10 (PDF page 11); FIG. 2M-2 on Sheet 11 (PDF page 12). The captions are printed as \"FIG. 2A-1\" and so on, in capitals. Sheets 2 to 6, 8 and 11 are drawn sideways (captions reading from bottom to top); Sheets 1, 7, 9 and 10 are upright. FIGS. 2A-1, 2B-1, 2C-1, 2D-1, 2E-1, 2H-1 and 2M-1 are top views with section lines marked \"2\" (and, on 2B-1, 2C-1, 2D-1 and 2H-1, also \"3\"); the other parts are cross-sections. Distinct numerals read on the 150 dpi page images, part by part: 2A-1: 10ia, 10ib, 10ic, 10ja, 10jb, 10jc, 10ka, 10kb, 10kc, 40, 12; 2A-2: 40, 12; 2B-1: 40, 22, 12; 2B-2 and 2B-3: 22, 20, 40, 12; 2C-1: 50, 40, 22, 12; 2C-2: 22, 20, 40, 12; 2C-3: 22, 20, 50, 40, 12; 2D-1: 40, 26, 12; 2D-2: 26, 22, 20, 40, 12; 2D-3: 26, 22, 20, 40 (no 12 printed); 2E-1: 40, 28, 26, 12; 2E-2: 28, 26, 22, 20, 12; 2F and 2G: 28, 26, 22, 20, 12; 2H-1: 26, 40, 22, 20, 12; 2H-2: 26, 22, 12; 2H-3: 26, 40, 22, 20, 12; 2I: 26, 27, 29, 22, 20, 12; 2J: 26, 30, 29, 27, 22, 20, 12; 2K: 30, 24, 26, 27, 29, 22, 20, 12; 2L: 30, 24, 26, 29, 22, 27, 20, 12; 2M-1: 40, 24, 22, 50', 16, 12; 2M-2: 24, 22, 16, and the letter labels \"n+\" (twice) and \"P-\" (the minus sign printed low). All were legible; the numerals of FIG. 2M-2, which are in a hand-lettered style, were also read on a 300 dpi render. In FIGS. 2K and 2L the layer 30 is drawn over block 26 and over the stepped edges of 22, with 27 and 29 at those edges; in FIG. 2K the layer 24 covers the whole structure, and in FIG. 2L a rounded spacer 24 stands on each side. FIG. 2M-1 also shows two small squares with crossed diagonals and no numeral. The brief description on PDF page 13 (col. 2) lists these parts only in the range entry \"FIGS. 2(a-m)\" as various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1; the description starts on PDF page 13 (col. 2, about line 47, \"as shown in FIG. 2a-1\") and continues to PDF page 15 (col. 5, about line 20). The description refers to the parts in lowercase (\"FIG. 2a-1\", \"FIG. 2f\") and to the spacer structure as \"FIG. 2-I\" and \"FIG. 2I\" (as printed); it does not refer to FIGS. 2L, 2M-1 or 2M-2 by those labels."
+                      }
+                    }
+                  ],
+                  "figureInventory": {
+                    "schemaVersion": "1.0",
+                    "status": "all-drawing-sheets-visually-reviewed",
+                    "auditRef": "docs/research/patent-map/claim-review-batch89-audit.json#US6429075B2",
+                    "figureNumbers": [
+                      1,
+                      2
+                    ],
+                    "source": {
+                      "url": "https://patentimages.storage.googleapis.com/8d/d5/54/34eb3d08b2a65d/US6429075.pdf",
+                      "pdfSHA256": "cd10af02b791f9ce78d182f46be2131b5fa1bad1ee489c162dc6f6ec55e298fb",
+                      "date": "2002-08-06",
+                      "dateKind": "published",
+                      "page": 1
+                    },
+                    "frontPageImageSHA256": "fcf8ca14db60889c1c4be9b7e5eec4c57a71e65ba8a8299f873d7dbfce91d78e",
+                    "absentStandardFigures": [
+                      3
+                    ],
+                    "printedDrawingSheetCount": 11,
+                    "drawingSheets": [
+                      {
+                        "sheetNumber": 1,
+                        "page": 2,
+                        "figureLabels": [
+                          "1",
+                          "2L"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "9d151cc4b4ffa294ee41a07b9f9dbf2bac873d71f931966328dcec738e20b7f0"
+                      },
+                      {
+                        "sheetNumber": 2,
+                        "page": 3,
+                        "figureLabels": [
+                          "2A-1",
+                          "2A-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "ac879ec6bfb32ce9cf06738305a38b353b0a2cbcd26e158050fab6e04a3062ef"
+                      },
+                      {
+                        "sheetNumber": 3,
+                        "page": 4,
+                        "figureLabels": [
+                          "2B-1",
+                          "2B-2",
+                          "2B-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "d3320b210007cfee7f4a2b3d56650b8dadd595c08ff0ee834edba0b604870177"
+                      },
+                      {
+                        "sheetNumber": 4,
+                        "page": 5,
+                        "figureLabels": [
+                          "2C-1",
+                          "2C-2",
+                          "2C-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "8d42f33885876d8126206ee0b5772b5cabcf09e9331b3af7a92a61c513de2270"
+                      },
+                      {
+                        "sheetNumber": 5,
+                        "page": 6,
+                        "figureLabels": [
+                          "2D-1",
+                          "2D-2",
+                          "2D-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "719887b9913c886d28373ffacbe1ff0e021c7843588328f615cb46cd5697892a"
+                      },
+                      {
+                        "sheetNumber": 6,
+                        "page": 7,
+                        "figureLabels": [
+                          "2E-1",
+                          "2E-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "25ca76ccd3d7bad557613a1a2ad639b87cf7ae87361820abfc1d25d5324ff520"
+                      },
+                      {
+                        "sheetNumber": 7,
+                        "page": 8,
+                        "figureLabels": [
+                          "2F",
+                          "2G"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "80398011ada3e251c27ee73affd901e920cbc7047c874f3d458cda527f7e2b2e"
+                      },
+                      {
+                        "sheetNumber": 8,
+                        "page": 9,
+                        "figureLabels": [
+                          "2H-1",
+                          "2H-2",
+                          "2H-3"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "4a1ad9001eb7c1fcf0c495f75112ad673143c726ace32f8d9dec20b9dd985bcb"
+                      },
+                      {
+                        "sheetNumber": 9,
+                        "page": 10,
+                        "figureLabels": [
+                          "2I",
+                          "2J",
+                          "2K"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "f65d2aa84774515a1459220c1630b18c84dd1670d7f94138897ceb3e6724efdd"
+                      },
+                      {
+                        "sheetNumber": 10,
+                        "page": 11,
+                        "figureLabels": [
+                          "2M-1"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "b1c7511b265fbc93baec7caaf7686a991badb197984d2edccea3c14003073422"
+                      },
+                      {
+                        "sheetNumber": 11,
+                        "page": 12,
+                        "figureLabels": [
+                          "2M-2"
+                        ],
+                        "visuallyReviewed": true,
+                        "pageImageSHA256": "83649412e875cad5d3f53fccf46ae5c4b1a7ce457595b2889388441058bafb5b"
+                      }
+                    ],
+                    "briefDescription": {
+                      "page": 13,
+                      "printedColumn": 1,
+                      "visuallyReviewed": true,
+                      "figureNumbers": [
+                        1,
+                        2
+                      ],
+                      "pageImageSHA256": "a1bd9414d11fba750bf695fe349cba4be9867434a3c9dd5e1a7502c57a2d2a06",
+                      "text": "FIG. 1 is a cross-sectional view of an electrically and erasable programmable memory cell made by the method of the present invention. FIGS. 2(a-m) are various views showing the steps in the method of making an array of memory cells of the type shown in FIG. 1, in a semiconductor substrate."
+                    },
+                    "note": {
+                      "zh": "已實讀全部原圖式頁（11 張）、首頁與圖式簡單說明；原件只印圖 1 與圖 2 之 24 個部分（2A-1 至 2M-2），沒有圖 3，並非省略。圖式簡單說明之第一則始於 PDF 第 13 頁第 1 欄，第二則（「FIGS. 2(a-m)」）位於第 2 欄。圖 2L 印於 Sheet 1 of 11、圖 1 之下方。首頁另印兩幅無圖名之圖，其標號與形狀與 Sheet 9 之圖 2K 及 Sheet 1 之圖 2L 相同（本草稿之比對）。",
+                      "en": "All original drawing sheets (eleven), the front page and the brief description were read; the patent prints only FIG. 1 and 24 parts of FIG. 2 (2A-1 to 2M-2); there is no FIG. 3, and none is omitted. The first entry of the brief description starts on PDF page 13 in col. 1, and the second (\"FIGS. 2(a-m)\") is in col. 2. FIG. 2L is printed on Sheet 1 of 11, below FIG. 1. The front page also carries two uncaptioned drawings whose numerals and shapes are the same as FIG. 2K (Sheet 9) and FIG. 2L (Sheet 1) (the draft's comparison)."
+                    }
+                  }
+                }
               },
               {
                 "id": "US6878591B2",
