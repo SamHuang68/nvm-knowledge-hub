@@ -474,6 +474,21 @@
           "field": "content.en.summary",
           "point": "In the English summary, placing (\"includiny\", as printed) in parentheses without \"including\" leaves the clause without a participle/verb, unlike the Chinese summary (\"包含（原文照印為「includiny」）\")."
         }
+      ],
+      "textCorrections": [
+        {
+          "batch": "text-correction-batch-3-20261207",
+          "auditRef": "docs/research/patent-map/text-correction-batch-3-20261207-audit.json#US6392923B1",
+          "itemIds": [
+            "TC3-87-US6392923B1-1"
+          ],
+          "fieldPaths": [
+            "/content/en/summary"
+          ],
+          "claimReviewSha256Before": "7aeb9904453a8b689f83bf04c57fa921df7c59f0d1e7c9c7ae8c995dd39ffb02",
+          "claimReviewSha256After": "508cebe5452736151bf3fa33ae2a4831272a060cd14ce2afccb5062aadbb4582",
+          "note": "Wording corrected after the batch was committed. Hashes of drafts and case files recorded elsewhere in this record describe the ClaimReview as it was when the batch was committed; the hash convention here is SHA-256 of the UTF-8 JSON with two-space indentation and a final newline."
+        }
       ]
     },
     {

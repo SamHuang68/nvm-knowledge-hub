@@ -965,6 +965,22 @@
           "field": "reviewer",
           "point": "Typographical punctuation: a semicolon appears where a conjunction ('and') is expected between the two listed sets of records."
         }
+      ],
+      "textCorrections": [
+        {
+          "batch": "text-correction-batch-3-20261207",
+          "auditRef": "docs/research/patent-map/text-correction-batch-3-20261207-audit.json#US7543211B2",
+          "itemIds": [
+            "TC3-88-US7543211B2-1"
+          ],
+          "fieldPaths": [
+            "/content/en/dependentClaimBoundary",
+            "/content/zh/dependentClaimBoundary"
+          ],
+          "claimReviewSha256Before": "01f80dcefef40ff3267c0c9ae6aadbb05d935ae23425ce5f12202eca14eb9188",
+          "claimReviewSha256After": "bfb6bcd4dad7ea88c44c69104b9e60ae6be4dffa400a6a59e08c604a61dffa03",
+          "note": "Wording corrected after the batch was committed. Hashes of drafts and case files recorded elsewhere in this record describe the ClaimReview as it was when the batch was committed; the hash convention here is SHA-256 of the UTF-8 JSON with two-space indentation and a final newline."
+        }
       ]
     },
     {
