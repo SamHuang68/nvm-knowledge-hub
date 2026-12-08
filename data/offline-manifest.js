@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "8942f3e268b275aecd92",
+  "version": "829857c24798ddc0dfb7",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -205,7 +205,7 @@ self.NVMOfflineManifest = {
     "automotive-nvm.html": "0404107362f6382fb6eb7870ff90615dec9406fdff14bc809ce0b1641037370b",
     "automotive-thermal.js": "023ef89900e420c4a5c8769ed8fc7ed843dbd55de694749335d5fe56c6ec54d0",
     "bcd-trimming-simulator.js": "b7637e8757fe0df2442a1a13a171f3e7a510f061caab60b58ba924e91bedc712",
-    "briefing/index.html": "f4f4e0a15a097e343c83402ff326e8f630801bb1d0be6568c5160c92dc4a96ae",
+    "briefing/index.html": "f22091c985c6b0abfa2f09c9a95e35423ca092d07cc4574b0d67000af5c3f56e",
     "bspdn-backside-power-thermal-simulator.js": "e9b4a54c968e465070459adae413e91312b4b5f0b7e2443019da508e741f1c9e",
     "bspdn-envm-ir-drop-simulator.js": "ebdcc0f5bbc43461f3204d0c49b5b35a59805d6b7e5481133c5dbb4bb1ec9f36",
     "chapter-lens.css": "79306edc6ee66385a30fd24f4ba7fb8a1484c97c4f27450ae0fa0a90f8eca9b5",
@@ -252,7 +252,7 @@ self.NVMOfflineManifest = {
     "hub-auto-tune.js": "ead796edfc640382e293fba9238890b43b2acde605e157f185f18ffc56959c71",
     "hub-story-apps.js": "1ce8bfd01678228d68d7f9818f93dee8431505ac6cb6f1ba8077e22208df3e57",
     "hub-story-maps.css": "7e7ac0337cc05703637c917270c76ef0083211027111232ada9d4e79855d38ae",
-    "hub-story-maps.js": "42554e899dc3c63f6fdbdd78bde60d99525b39962eba6d58a3c90c1a12fe24bc",
+    "hub-story-maps.js": "a66240823a877defad144f35d69445494295e477052abb9d9bcaa9b6d0a06b72",
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
@@ -318,7 +318,7 @@ self.NVMOfflineManifest = {
     "specialty-nvm.js": "187de3587cf76a2a4fe42864edf94150498809e9ab709b5044712d5a3be9477b",
     "sram-repair-model.js": "366c04a84d228d736a372308d8adbaf07660683fb6f6d5b453adc5dde8c204a6",
     "sram-repair.css": "fc36eda8031d72c3c82017a6db1d16dc5ad4b83e43abcc883d6232d41d336c1d",
-    "sram-repair.html": "1632f8fbc3a0a295b33a20724b935f879184ae2dcc185dca1c7d7648713dd566",
+    "sram-repair.html": "38075e3e2ac923140180f8b0169c748a4b5472b5a81c0d65f7b7914e32a769c3",
     "sram-repair.js": "4ba513aff845e95fd5e759fea84c32c2b03770263e72d2359a2e8fd4e1778bf2",
     "sram-scenario-report.js": "5ea519b1dbf2ab4d308a44811e5b4d704352636a347be43d6445adbbdd38c02c",
     "sram-scenario-ui.js": "cb09dfe2e64f2fb1265061ea4327bbc6660d31c8de76a2b0b12206c537c5c18c",
@@ -348,5 +348,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 23595333
+  "totalBytes": 23595570
 };

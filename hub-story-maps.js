@@ -183,7 +183,7 @@
       pane.className = 'hub-life-stage';
       function show(i) {
         const s = stages[i];
-        [...nav.children].forEach((b, n) => b.classList.toggle('is-on', n === i));
+        [...nav.children].forEach((b, n) => { b.classList.toggle('is-on', n === i); b.setAttribute('aria-pressed', String(n === i)); });
         pane.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><h4>${T(s.en, s.zh)}</h4><p>${T(s.bodyEn, s.bodyZh)}</p>`;
         langSync();
       }
@@ -213,11 +213,12 @@
         ring.setAttribute('aria-hidden', 'true');
         draw.appendChild(ring);
       }
-      const activate = () => { cards.forEach(c => c.classList.toggle('is-on', c === card)); };
+      const activate = () => { cards.forEach(c => { c.classList.toggle('is-on', c === card); c.setAttribute('aria-pressed', String(c === card)); }); };
       card.addEventListener('click', activate);
       card.addEventListener('keydown', ev => {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activate(); }
       });
+      card.setAttribute('aria-pressed', String(i === 0));
       if (i === 0) card.classList.add('is-on');
     });
   }
