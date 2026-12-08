@@ -58,24 +58,11 @@ async function verify(item, legacy = false) {
       return route.continue();
     });
     await context.addInitScript(() => {
-      window.__readingTrace = {styleCalls:0, lifts:[], registrations:[]};
+      window.__readingTrace = {styleCalls:0, registrations:[]};
       const originalStyle = window.getComputedStyle;
       window.getComputedStyle = function (...args) {
         window.__readingTrace.styleCalls++;
         return originalStyle.apply(this, args);
-      };
-      const originalTimeout = window.setTimeout;
-      window.setTimeout = function (callback, delay, ...args) {
-        if (typeof callback === 'function' && callback.name === 'lift') {
-          return originalTimeout.call(this, () => {
-            const before = window.__readingTrace.styleCalls;
-            const started = performance.now();
-            const result = callback(...args);
-            window.__readingTrace.lifts.push({delay, styleCalls:window.__readingTrace.styleCalls - before, durationMs:performance.now() - started});
-            return result;
-          }, delay);
-        }
-        return originalTimeout.call(this, callback, delay, ...args);
       };
       // 觀察原註冊入口而不安裝整站資源；完整離線功能仍由既有離線回歸驗證。
       if ('serviceWorker' in navigator) {
@@ -98,22 +85,26 @@ async function verify(item, legacy = false) {
     }));
     assert.equal(initial.language, item.language, `${item.name}須保留原語言入口`);
     assert.deepEqual(initial.registrations, [new URL('sw.js', page.url()).href], `${item.name}須保留既有 Service Worker 註冊入口`);
+    // v2.8.0 起點擊後只巡檢實際變動的子樹，不再每次點擊重巡整頁；改以 HubLiteraturePaper.stats 判斷調色是否執行。
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(100);
+    const loaded = await page.evaluate(() => ({...(window.HubLiteraturePaper?.stats || {full:0, scoped:0}), present:Boolean(window.HubLiteraturePaper)}));
     await page.evaluate(() => {
-      window.__readingTrace.lifts = [];
       window.__readingTrace.styleCalls = 0;
       document.querySelector('h1').dispatchEvent(new MouseEvent('click', {bubbles:true}));
     });
     await page.waitForTimeout(100);
-    const click = await page.evaluate(() => window.__readingTrace);
+    const click = await page.evaluate(() => ({...(window.HubLiteraturePaper?.stats || {full:0, scoped:0}), styleCalls:window.__readingTrace.styleCalls}));
     if (legacy) {
       assert.equal(initial.paper, true, '舊條件必須重現全景誤套文獻樣式');
       assert.equal(paperRequests, 1, '舊條件必須重現調色程式載入');
-      assert.equal(click.lifts.length, 1, '舊條件必須重現單次點擊觸發全頁調色');
-      assert.ok(click.lifts[0].styleCalls > 0, '舊條件必須重現實際樣式讀取成本');
+      assert.ok(loaded.present && loaded.full >= 1, '舊條件必須重現調色程式在全景執行整頁巡檢');
     } else {
       assert.equal(initial.paper, item.paper, `${item.name}須套用正確閱讀樣式`);
       assert.equal(paperRequests, item.paper ? 1 : 0, `${item.name}須維持正確調色資源請求`);
-      assert.equal(click.lifts.length, item.paper ? 1 : 0, `${item.name}須維持正確點擊後調色行為`);
+      assert.equal(loaded.present, item.paper, `${item.name}須只在文獻頁執行調色`);
+      if (item.paper) assert.ok(loaded.full >= 1, `${item.name}載入後須完成整頁調色`);
+      assert.equal(click.full - loaded.full, 0, `${item.name}點擊未改動 DOM 時不得重巡整頁`);
       if (item.toggle) {
         await page.evaluate(() => window.HubLanguage.toggle());
         assert.equal(await page.evaluate(() => window.HubLanguage.get()), 'en', '文獻頁須保留語言切換');
@@ -133,7 +124,9 @@ async function verify(item, legacy = false) {
       語言:initial.language,
       元素數:initial.elements,
       調色資源請求:paperRequests,
-      點擊後調色回呼:click.lifts.map(sample => ({延遲毫秒:sample.delay, 樣式讀取次數:sample.styleCalls, 執行毫秒:Number(sample.durationMs.toFixed(2))})),
+      載入整頁調色次數:loaded.full,
+      點擊後新增整頁調色:click.full - loaded.full,
+      點擊後樣式讀取次數:click.styleCalls,
       離線註冊路徑:initial.registrations.map(address => new URL(address).pathname),
       ...(item.screenshot && !legacy ? {畫面:item.screenshot} : {})
     };
