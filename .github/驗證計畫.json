@@ -2,178 +2,452 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "d6576fe736012acafcd0af5505c396075d925cbb",
+  "baseCommit": "9b8d4992e1b3c594d01ebc1a2a2462d23b9492f3",
   "documentation": [
     "README.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
     {
-      "id": "專利地圖閱讀互動-WebKit",
+      "id": "全景與首頁衍生內容一致",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證專利地圖閱讀互動.mjs"
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/驗證專利地圖閱讀互動.mjs"
+        "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "scripts/驗證專利地圖閱讀互動.mjs"
+        "data/nvm-emerging-topics-en.json",
+        "data/nvm-emerging-topics.json",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "index.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-interface-locale.mjs"
       ],
       "inputs": [
-        "ai-nvm-node.css",
-        "ai-nvm-tune.css",
-        "ai-nvm.css",
-        "assurance.css",
-        "assurance.js",
-        "atlas-diagram-loader.js",
-        "chapter-lens.css",
-        "claim-scope.js",
+        "data/nvm-emerging-topics-en.json",
+        "data/nvm-emerging-topics.json",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
         "data/nvm-search-index.js",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "editorial-reading-ui.css",
-        "evidence-workbench.css",
-        "global-reading-system.css",
-        "global-search.css",
-        "home-glass-renaissance.css",
-        "home-interactions.css",
-        "hub-apps-chrome.css",
-        "hub-auto-tune.css",
-        "hub-auto-tune.js",
-        "hub-story-apps.js",
-        "hub-story-maps.css",
-        "hub-story-maps.js",
-        "hub.css",
-        "knowledge-hub-home.css",
-        "literature-editorial.css",
-        "literature-paper.js",
-        "memory-physics-contrast.css",
-        "model-boundaries.css",
-        "named-comparison.css",
-        "nvm-bitcell-figures.css",
-        "nvm-engineering-diagrams.css",
-        "nvm-industry-research.css",
-        "nvm-ip-cells.css",
-        "nvm-portal-entry.css",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "index.html",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.css",
         "nvm-technology-atlas.html",
-        "nvm-technology-atlas.js",
-        "nvm-vendor-patent-maps.css",
-        "package-lock.json",
-        "package.json",
-        "reading-controls.css",
-        "research.css",
         "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs",
-        "scripts/test-server.mjs",
-        "scripts/驗證專利地圖閱讀互動.mjs",
-        "search-controller.js",
-        "site-language.js",
-        "site-shell.css",
-        "specialty-nvm.css",
-        "sram-repair.css",
-        "sram-scenario-ui.js",
-        "styles.css",
-        "surface-radius.css",
-        "tunneling-breakdown-simulator.css",
-        "visual-tokens.js",
-        "儲存狀態導讀.css",
-        "模型數值複製.js",
-        "生命週期圖解.css",
-        "章節閱讀導覽.css"
+        "scripts/nvm-interface-locale.mjs"
       ],
-      "reason": "v2.6.1 起 global-search.css 寫在 HTML head（擋渲染），驗收不再扣住它；「頁面可操作但尚未 load」改由延遲圖片維持，並檢查搜尋樣式確實寫在 HTML。原本失敗的觸控案例與其餘 4 案都通過（5／5）。",
+      "reason": "資料與產生器更正（JSON-LD 計數、data-*-zh 保護、來源網址、行動主選單）後，atlas 中英頁與衍生資料必須與產生器輸出一致。",
       "prepare": [
-        "node",
-        "browser"
+        "node"
       ],
       "timeoutSeconds": 300
     },
     {
-      "id": "專利地圖閱讀互動-Chromium",
+      "id": "JS 語法",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證專利地圖閱讀互動.mjs",
-        "--engine=chromium"
+        "scripts/check-js-syntax.mjs"
       ],
       "targets": [
-        "scripts/驗證專利地圖閱讀互動.mjs"
+        "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "scripts/驗證專利地圖閱讀互動.mjs"
+        "app.js",
+        "automotive-mission-profile.js",
+        "hub-auto-tune.js",
+        "iot-page-navigation.js",
+        "nvm-technology-atlas.js",
+        "pqc-rot-budget-calculator.js",
+        "quick-probe.js",
+        "research.js",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-interface-locale.mjs",
+        "scripts/verify-light-theme.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "topic-menu-navigation.js",
+        "whitepaper/assets/whitepaper.js"
       ],
       "inputs": [
-        "ai-nvm-node.css",
-        "ai-nvm-tune.css",
-        "ai-nvm.css",
-        "assurance.css",
-        "assurance.js",
-        "atlas-diagram-loader.js",
-        "chapter-lens.css",
-        "claim-scope.js",
-        "data/nvm-search-index.js",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "editorial-reading-ui.css",
-        "evidence-workbench.css",
-        "global-reading-system.css",
-        "global-search.css",
-        "home-glass-renaissance.css",
-        "home-interactions.css",
-        "hub-apps-chrome.css",
-        "hub-auto-tune.css",
+        "app.js",
+        "automotive-mission-profile.js",
         "hub-auto-tune.js",
-        "hub-story-apps.js",
-        "hub-story-maps.css",
-        "hub-story-maps.js",
+        "iot-page-navigation.js",
+        "nvm-technology-atlas.js",
+        "pqc-rot-budget-calculator.js",
+        "quick-probe.js",
+        "research.js",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/check-js-syntax.mjs",
+        "scripts/nvm-interface-locale.mjs",
+        "scripts/verify-light-theme.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "topic-menu-navigation.js",
+        "whitepaper/assets/whitepaper.js"
+      ],
+      "reason": "本次修改的所有公開與工具 JS 都能被解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-bilingual-purity.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "中英對照更正後，各頁雙語屬性成對、英文投影無中文殘留。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "淡色主題與頁尾對比",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "assurance.css",
+        "global-reading-system.css",
+        "home-interactions.css",
         "hub.css",
-        "knowledge-hub-home.css",
         "literature-editorial.css",
-        "literature-paper.js",
-        "memory-physics-contrast.css",
-        "model-boundaries.css",
-        "named-comparison.css",
         "nvm-bitcell-figures.css",
-        "nvm-engineering-diagrams.css",
-        "nvm-industry-research.css",
-        "nvm-ip-cells.css",
-        "nvm-portal-entry.css",
+        "nvm-technology-atlas.css",
+        "scripts/verify-light-theme.mjs",
+        "site-shell.css"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "home-interactions.css",
+        "hub.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "literature-editorial.css",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-light-theme.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "site-shell.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "B01 頁尾與 .control-matrix 對比修正，以及新增的頁尾檢查。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "搜尋、語系與狀態",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "targets": [
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "changes": [
+        "quick-probe.js",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "home-interactions.css",
+        "hub.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "literature-editorial.css",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "quick-probe.js",
+        "scripts/verify-search-and-state.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "security-assurance.html",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "B06 全景連結依語系寫回 href；搜尋結果與探針動態連結。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "外殼無障礙與選單",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "targets": [
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "changes": [
+        "app.js",
+        "iot-page-navigation.js",
+        "nvm-technology-atlas.js",
+        "research.js",
+        "topic-menu-navigation.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "app.js",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "home-interactions.css",
+        "hub.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "iot-page-navigation.js",
+        "literature-editorial.css",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.css",
         "nvm-technology-atlas.html",
         "nvm-technology-atlas.js",
-        "nvm-vendor-patent-maps.css",
         "package-lock.json",
         "package.json",
-        "reading-controls.css",
-        "research.css",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs",
-        "scripts/test-server.mjs",
-        "scripts/驗證專利地圖閱讀互動.mjs",
-        "search-controller.js",
-        "site-language.js",
+        "research.js",
+        "scripts/verify-shell-accessibility.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
         "site-shell.css",
-        "specialty-nvm.css",
-        "sram-repair.css",
-        "sram-scenario-ui.js",
-        "styles.css",
-        "surface-radius.css",
-        "tunneling-breakdown-simulator.css",
-        "visual-tokens.js",
-        "儲存狀態導讀.css",
-        "模型數值複製.js",
-        "生命週期圖解.css",
-        "章節閱讀導覽.css"
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "topic-menu-navigation.js",
+        "whitepaper/index.html"
       ],
-      "reason": "v2.6.1 起 global-search.css 寫在 HTML head（擋渲染），驗收不再扣住它；「頁面可操作但尚未 load」改由延遲圖片維持，並檢查搜尋樣式確實寫在 HTML。Chromium 原本卡在 DOMContentLoaded 的 4 個延遲載入案例都通過（5／5）。",
+      "reason": "B04 選單關閉門檻一致、B07 atlas 行動主選單與焦點。",
       "prepare": [
         "node",
         "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "首屏版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-first-paint.mjs"
+      ],
+      "targets": [
+        "scripts/verify-first-paint.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "home-interactions.css",
+        "hub.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "literature-editorial.css",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "site-shell.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "app.js",
+        "assurance.css",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "home-interactions.css",
+        "hub-auto-tune.js",
+        "hub.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "iot-page-navigation.js",
+        "literature-editorial.css",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "pqc-rot-budget-calculator.js",
+        "quick-probe.js",
+        "research.js",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-interface-locale.mjs",
+        "scripts/verify-first-paint.mjs",
+        "scripts/verify-light-theme.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "security-assurance.html",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "topic-menu-navigation.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/index.html"
+      ],
+      "reason": "B04 頁首響應式收斂與 B07 atlas 頁首結構不得造成首屏位移。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "白皮書一致",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "targets": [
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/public-entry-template.html.tpl",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "scripts/verify-whitepaper-consistency.mjs",
+        "tools/whitepaper-studio/public-entry-template.html.tpl",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "reason": "A-04 規格檔更正後白皮書產物與資料一致（以 vite 重新建置）。",
+      "prepare": [
+        "node"
       ],
       "timeoutSeconds": 300
     },
@@ -189,8 +463,9 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "package.json",
-        "package-lock.json"
+        "data/offline-manifest.js",
+        "package-lock.json",
+        "package.json"
       ],
       "inputs": [
         "data/offline-manifest.js",
@@ -198,11 +473,11 @@
         "package.json",
         "scripts/build-offline-manifest.mjs"
       ],
-      "reason": "版本號更新後，離線快取清單雜湊與實際檔案一致（本次沒有公開頁面或腳本變更）。",
+      "reason": "公開檔案與版本變更後，離線快取清單雜湊與實際檔案一致。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 60
+      "timeoutSeconds": 120
     }
   ]
 }
