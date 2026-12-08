@@ -1,3 +1,11 @@
+發布前本機路徑清理 — 2026-12-09
+
+本次不改任何資料紀錄；數字維持 845／462／383／382。依專案擁有者 2026-12-09「照之前做法處理」，比照 2026-12-07 來源稽核檔補提交的做法，把本分支四個專利地圖檔中的本機路徑前綴機械替換掉：本帳冊（82 處、55 行）、sup128-batch04-macronix-part1-audit.json（78 處）、sup128-batch05-macronix-part2-audit.json（81 處）、ymc-official-pdf-followup-audit.json（1 處）。任務資料夾前綴刪除，只留相對路徑；工作區改為「[workspace]」；使用者資料夾改為「[home]」。其他內容不變，JSON 結構與非字串值逐一比對相同；本帳冊歷史快照段落中的路徑前綴也一併替換，其餘字元不變。
+
+已知事項：special-and-cross-vendor-cases-audit.json 的 sourceInputs 記有兩份 sup128 稽核檔在 2026-11-07 的位元組數與雜湊，屬當時的快照，替換後不再相符，該紀錄維持原樣。origin/main 上既有的四個非專利地圖檔（簡報腳本、驗證工具、兩份紀錄文件）仍含本機路徑，其中兩個是程式的預設路徑，不在本次範圍。內文中提及專案擁有者名字之處未更動。
+
+---
+
 第四個文字更正批（FED 五案）實際進度 — 2026-12-08
 
 本批不新增公報，也不新增 Claim review；數字維持 845／462／383／382，待深度審查仍為 1 筆（US10910561B1 維持排除）。範圍是第二個文字更正批留下的已知限制：US7211854B2、US7268044B2、US7274064B2、US7280394B2、US7301802B2 五案的說明書摘要原本只對開關 30 寫出「較佳」（preferably）。原頁影像上 FED1 至 FED12 十二個開關連接句都印有「preferably physically and electrically connected」，開關板連接句則沒有；本批把奇數號與偶數號元件的開關連接都寫成「較佳以實體及電性方式」連接，開關板連接維持不帶限定語。請求項 1 的逐字內容、來源與結構化欄位都沒有變動；沒有刪除公開文字中的事實陳述。稽核紀錄在 text-correction-batch-4-20261208-audit.json，各案原批次稽核檔的紀錄另加 textCorrections。
@@ -950,7 +958,7 @@ Claim36 實際進度 — 2026-11-09T16:21:14.387Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 eMemory 公報 US7190623B2、US6914842B2、US6975545B2、US7172940B1、US7209392B2（index-batch14 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 166 增為 171；沒有新增公報或 metadata 紀錄。其餘 212 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim35 實際套用的 builder 衍生（改案號、批次名稱、Claim35 基準收據與來源資料夾，並納入 Claim35 腳本唯讀隔離審查同意的 9 項修正），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 166 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim36-20261109T162055Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim35 實際套用的 builder 衍生（改案號、批次名稱、Claim35 基準收據與來源資料夾，並納入 Claim35 腳本唯讀隔離審查同意的 9 項修正），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 166 筆 review 與其他內容。Root 以備份 `integration-backups\claim36-20261109T162055Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 五案的接受範圍：Claim 1 文字（root 先自讀第 4 輪 API 送審的同一組原頁影像，再與 API 第一觀察與 AGY 第二觀察逐字比對：AGY 五案與 root 完全一致；API 四案一致，其中 US7190623B2 的 API 以 Unicode 下標與 <sub> 標記寫化學式，還原後一致；US7209392B2 的 API 漏讀原文印出的「is」（"the drain of the is second select transistor"），依原圖以 root 與 AGY 的讀法為準並記錄差異。頁面：US7190623B2 PDF 第 21 頁、US6914842B2 第 12 頁（第 13 頁只確認請求項 2 起點）、US6975545B2 第 11 頁、US7172940B1 第 16 頁、US7209392B2 第 13 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 4／5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次兩頁：PDF 第 2–3 頁；第 4 頁與圖式簡單說明頁，事先拆分以避免 Claim35 的輸出上限問題）讀取，root 先記下自己的讀法再逐頁比對，圖號、數字標號與圖式簡單說明全部一致。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 9 項，採納 7 項、2 項以原圖證據不採納；Optional 11 項，採納 9 項）；r2 由 AGY 覆核，三案 Required 為 0 即以 r2 定稿，US7190623B2（Required 4）與 US7209392B2（Required 2）經 root 查證後全部修正為 r3，再由 AGY 對 r3 最終位元組覆核，Required 皆為 0。各案第 1–3 圖以外的圖式未對齊；印刷錯字（US7209392B2 請求項 1「the said select gate」「the is second select transistor」、US7172940B1 請求項 1「said second oxide layer」等）依原文記錄。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -968,7 +976,7 @@ Claim35 實際進度 — 2026-11-09T12:08:49.779Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US10249364B2、US10255216B1、US9870812B2、US9911481B1、US9997239B1（Metadata13 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 161 增為 166；沒有新增公報或 metadata 紀錄。其餘 217 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim34 實際套用的 builder 衍生（改案號、批次名稱、Claim34 基準收據與來源資料夾），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 161 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim35-20261109T120822Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim34 實際套用的 builder 衍生（改案號、批次名稱、Claim34 基準收據與來源資料夾），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 161 筆 review 與其他內容。Root 以備份 `integration-backups\claim35-20261109T120822Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 五案的接受範圍：Claim 1 文字（root 先自讀第 4 輪 API 送審的同一組原頁影像，再與 API 第一觀察與 AGY 第二觀察逐字比對，五案三方完全一致：US10249364B2 PDF 第 13–14 頁、US10255216B1 第 14 頁、US9870812B2 第 13 頁、US9911481B1 第 19 頁、US9997239B1 第 13–14 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁與圖式簡單說明頁由 AGY 自動 read_file 讀取，root 先記下自己的讀法再逐頁比對，圖號、數字標號與圖式簡單說明全部一致；US10249364B2 與 US10255216B1 另有第 4 輪 API 的圖頁讀取（第一觀察者），與 root 一致。US9911481B1 的圖頁 AGY 第一次執行因模型輸出超過上限而失敗、未採用，依主控決定改為同一組四頁拆成兩次執行（各一次）後通過。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 1 項，已修正；Optional 9 項，採納 8 項），r2 由 AGY 對最終位元組再覆核，五案 Required 皆為 0。各案第 1–3 圖以外的圖式未對齊；US9870812B2 第 2 圖重疊電路與外部來源同標 208、說明書另稱 222，依原文記錄。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -984,7 +992,7 @@ Claim34 實際進度 — 2026-11-09T08:41:45.945Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Everspin 公報 US10269405B2、US10573365B2、US10649942B2、US11176974B2、US12020770B2 各加上一筆有界的 Claim 1 review，Claim review 數由 156 增為 161；沒有新增公報或 metadata 紀錄。其餘 222 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim33 實際套用的 builder 衍生（改案號、數量、批次名稱與 Metadata35 基準收據；另依同供應商 API 審查修正三處說明文字），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 156 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim34-20261109T084130Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。隔離候選以 Claim33 實際套用的 builder 衍生（改案號、數量、批次名稱與 Metadata35 基準收據；另依同供應商 API 審查修正三處說明文字），產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 156 筆 review 與其他內容。Root 以備份 `integration-backups\claim34-20261109T084130Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 五案的接受範圍：Claim 1 文字（AGY 原圖自動轉錄；root 先自行打出原頁 Claim 1 再逐字比對，五案字詞一致：US10269405B2 PDF 第 32 頁、US10573365B2 第 11–12 頁、US10649942B2 第 14 頁、US11176974B2 第 15 頁、US12020770B2 第 14 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。Claim 1 頁與圖 1–3 頁（含圖式簡單說明頁）都由只放行該案 PNG 的自動 read_file 執行各跑一次，root 先記下自己的讀法再逐頁比對，圖號、數字標號與圖式簡單說明全部一致。AGY 將頁序從 0 起算，收據的「已檢視」欄位因此部分為空；finalization gate 改以頁碼對回 AGY 原始結果（函式檢查 9/9 符合預期），未重跑任何 AGY。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 共 11 項：9 項為封包未附 root 已讀的圖式簡單說明，補入 root 事實；2 項修正文字），r2 由 AGY 對最終位元組再覆核，五案 Required 皆為 0。US12020770B2 全文無原生文字層，機器學習流程圖（第 5 圖）未檢視；其說明書副本對第 6 圖的描述與圖式簡單說明不一致，記為未解決。各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -1002,7 +1010,7 @@ Metadata35 實際進度 — 2026-11-09T07:25:00.730Z
 
 依 Sam 2026-11-09「同意下載並續做」，本批原件只下載清單內檔案、每個請求一次、不重試、不換來源：15 個 HTTP 請求（HTML 8、PDF 7），七份 PDF 共 254 頁。US12665028B2（SST）的頁面回 200 但沒有 citation_pdf_url，未改用其他來源，記為 acquisition pending、未寫入；Batch32 的三件歷史 pending 亦不變。US11908513B2 全 49 頁無原生文字，作者逐頁看圖。
 
-角色與驗證分開記錄：作者為 Claude 子代理，獨立 peer 為 AGY（Gemini，跨供應商）自行讀原頁，root（Claude）自讀七件首頁書目與範圍頁並寫入 gate 1 驗證器。AGY peer 第一次比對只因格式差異（發明人附居住地、PCT 號在 pctData）未對齊，比對器修正後七件全數接受，兩版均保留。14 個雙語來源 builder 案例在唯一一次執行中全數通過。候選以 Batch34 實際套用版衍生（scaffold r1 修正零 pending 斷言、r2 時鐘來源如實標示），檢查並保留既有 853 筆、156 筆 Claim review、家族屬性與七個指定產物；Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\index-batch35-20261109T064616Z` 套用 202 個檔案。第一次 postcheck 因檢查器沿用 Batch34「每家族兩件」的假設（本批 SST 只有一件）而失敗，資料本身正確；經主控同意以只修此處的 r1 檢查器重跑一次後通過，兩次證據均保留。本段只在該 postcheck 與現行資料相符後寫入。
+角色與驗證分開記錄：作者為 Claude 子代理，獨立 peer 為 AGY（Gemini，跨供應商）自行讀原頁，root（Claude）自讀七件首頁書目與範圍頁並寫入 gate 1 驗證器。AGY peer 第一次比對只因格式差異（發明人附居住地、PCT 號在 pctData）未對齊，比對器修正後七件全數接受，兩版均保留。14 個雙語來源 builder 案例在唯一一次執行中全數通過。候選以 Batch34 實際套用版衍生（scaffold r1 修正零 pending 斷言、r2 時鐘來源如實標示），檢查並保留既有 853 筆、156 筆 Claim review、家族屬性與七個指定產物；Root 以備份 `integration-backups\index-batch35-20261109T064616Z` 套用 202 個檔案。第一次 postcheck 因檢查器沿用 Batch34「每家族兩件」的假設（本批 SST 只有一件）而失敗，資料本身正確；經主控同意以只修此處的 r1 檢查器重跑一次後通過，兩次證據均保留。本段只在該 postcheck 與現行資料相符後寫入。
 
 接受範圍限書目 metadata：未審查 Claim 1、現行所有權、法律狀態、法律優先權、完整同族或量測性能。A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weebit legacy／來源限制與先前存取阻擋不因本批改變。README 已同步到本檢查點。本次文件更新沒有發布、推送、合併、完整掃描或整套測試。以下為先前帳冊的完整原始位元組；歷史數量與執行／帳務敘述屬各自時點。
 
@@ -1014,7 +1022,7 @@ Claim33 實際進度 — 2026-11-09T05:06:44.085Z
 
 隔離工作庫有 853 筆唯一公報：477 筆 legacy 與 376 筆 source-reviewed metadata。本批在既有公報 US9530460B2、US11849577B2、US9633723B2、US9627441B2 各加上一筆有界的 Claim 1 review，Claim review 數由 152 增為 156；沒有新增公報或 metadata 紀錄。其餘 220 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言，四案兩語各做一次。隔離候選以上一批實際套用的 builder 衍生（只改案號、數量與批次名稱；最後 closure 仍為對最終位元組的 AGY 跨供應商覆核）產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 152 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim33-20261109T050610Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言，四案兩語各做一次。隔離候選以上一批實際套用的 builder 衍生（只改案號、數量與批次名稱；最後 closure 仍為對最終位元組的 AGY 跨供應商覆核）產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 152 筆 review 與其他內容。Root 以備份 `integration-backups\claim33-20261109T050610Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 四案的接受範圍：Claim 1 文字（AGY 原圖轉錄，root 逐字對照原頁影像：US9530460B2 PDF 第 18 頁、US11849577B2 第 28–29 頁、US9633723B2 第 31 頁、US9627441B2 第 31 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。依 Sam 2026-11-09「改由 AGY 負責」，獨立原圖觀察改由本機 AGY（Gemini，跨供應商）擔任：四案 Claim 1 頁由 Sam 手動派工（AGY 內部 log 未讀，以 Sam 貼回的畫面紀錄加 root 查證），US11849577B2 PDF 第 29 頁與四案圖 1–3 頁由只放行該案 PNG 的自動 read_file 執行各跑一次，root 另行逐頁查核。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 共 10 項，全數修正），r2 由 AGY 對最終位元組再覆核，四案 Required 皆為 0。US11849577B2 全文無原生文字層，說明書只讀 PDF 第 24–25 頁；US9627441B2 第 1–3 圖為雙極電晶體實施例，對應請求項 1 場效電晶體的第 5–6 圖未對齊；各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -1030,7 +1038,7 @@ Claim32 實際進度 — 2026-11-09T02:56:28.641Z
 
 隔離工作庫有 853 筆唯一公報：477 筆 legacy 與 376 筆 source-reviewed metadata。本批在既有公報 US11063772B2、US8659954B1、US10833178B2、US9659819B2 各加上一筆有界的 Claim 1 review，Claim review 數由 148 增為 152；沒有新增公報或 metadata 紀錄。其餘 224 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言，四案兩語各做一次。隔離候選以 Claim32 builder（由 Claim31 r2 衍生：改為四案，最後 closure 改為對最終位元組的 AGY 跨供應商覆核）產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 148 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim32-20261109T025615Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言，四案兩語各做一次。隔離候選以 Claim32 builder（由 Claim31 r2 衍生：改為四案，最後 closure 改為對最終位元組的 AGY 跨供應商覆核）產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 148 筆 review 與其他內容。Root 以備份 `integration-backups\claim32-20261109T025615Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 四案的接受範圍：Claim 1 文字（root 對照原頁影像：US11063772B2 PDF 第 15–16 頁、US8659954B1 第 24 頁、US10833178B2 第 40 頁、US9659819B2 第 20 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 OpenAI 獨立覆核，追蹤覆核 OpenAI 與 Anthropic 各兩份，r3 確認三份（Anthropic，同供應商），最後由本機 AGY（Gemini，跨供應商）覆核 r4 與有變動的 r5，最後一輪四案 Required 皆為 0。US8659954B1 PDF 第 25 頁與 US9659819B2 PDF 第 21 頁未經影像核對（相關請求項編號只依原生文字），US10833178B2 第 12–15 圖（BARC 流程）未經影像核對，各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -1046,7 +1054,7 @@ Claim31 實際進度 — 2026-11-08T18:21:01.815Z
 
 隔離工作庫有 853 筆唯一公報：477 筆 legacy 與 376 筆 source-reviewed metadata。本批只在既有公報 US8941089B2 加上一筆有界的 Claim 1 review，Claim review 數由 147 增為 148；沒有新增公報或 metadata 紀錄。其餘 228 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言。隔離候選以修正後的 r2 builder 產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 147 筆 review 與其他內容。Root 以備份 `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim31-20261108T182048Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言。隔離候選以修正後的 r2 builder 產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 147 筆 review 與其他內容。Root 以備份 `integration-backups\claim31-20261108T182048Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 US8941089B2 的接受範圍：Claim 1 文字（root 對照 PDF 第 25 頁影像）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 2 來源歸屬經 OpenAI 單圖覆核與 r4 追蹤覆核，5 項必改全部解決；圖 1 最後一次由 root 編修結案，之後沒有 API 覆核；2B 第 7 欄鎢／CMP 引文、2A 邊界延伸到第 7 欄、群組定位欄三個選擇性項目保留未做。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -1062,7 +1070,7 @@ Claim30 actual progress — 2026-11-08T14:43:30.349Z
 
 The isolated worktree contains 853 unique publications: 477 legacy records and 376 source-reviewed metadata records. This batch adds exactly two bounded optional Claim 1 reviews to existing publications, US11776626B2 and US8625331B1, increasing the separate Claim-review count from 145 to 147. The remaining 229 source-reviewed records without Claim review are a local depth-review backlog, not a company portfolio denominator or a proven patent gap. No publication or metadata record was added.
 
-Validation evidence remains separate from content acceptance: the three scoped source/builder, preservation/negative-binding and bilingual-render tests passed on their sole execution (3 passed, 0 failed/cancelled/skipped/todo). The three invalid-binding mutations are assertions within test 2. The isolated candidate generated and checked seven named patent artifacts; whole-map and verified-publications reverse equality retained prior metadata, all 145 prior reviews and unrelated content. Root then applied the exact candidate with backup `C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\claim30-20261108T144259Z`; the actual receipt, bilingual data and seven-artifact postcheck passed. This header is emitted only after that actual postcheck and current data agree.
+Validation evidence remains separate from content acceptance: the three scoped source/builder, preservation/negative-binding and bilingual-render tests passed on their sole execution (3 passed, 0 failed/cancelled/skipped/todo). The three invalid-binding mutations are assertions within test 2. The isolated candidate generated and checked seven named patent artifacts; whole-map and verified-publications reverse equality retained prior metadata, all 145 prior reviews and unrelated content. Root then applied the exact candidate with backup `integration-backups\claim30-20261108T144259Z`; the actual receipt, bilingual data and seven-artifact postcheck passed. This header is emitted only after that actual postcheck and current data agree.
 
 US8941089B2 remains excluded from this batch pending its final content correction/acceptance. US10910561B1 remains excluded with its exact formula glyph unresolved. Their existing metadata and the original four-case selection are preserved. The two admitted reviews do not establish all-figure or full-page semantic coverage, complete assessment of other claims, current ownership, legal status, complete global family, FTO, product mapping or measured performance. Source-native/manual evidence, real provider/image-reader scope, raw findings and correction histories retain their separate roles.
 
@@ -1106,7 +1114,7 @@ A（Stage14–16）仍需一致口徑的廠商美國清單、深度審查與全�
 
 本次文件候選僅依既有實際收據與指定資料集合編製，使用 Codex 方案內路徑，未啟動額外 API／AGY 模型會話，也未執行網路請求、測試或產品寫入。API／AGY 的可用性、計費與實際執行結果以 root 另存的正式紀錄為準，本文件不把未完成呼叫宣稱成功，也不推定本批來源由 API／AGY 撰寫。既有被拒操作及 401／403 限制保持原狀；沒有加購、完整掃描、整套測試或發布。兩份候選保留原文完整 bytes 為 suffix，原 845 段落作歷史；待 root 審核後才套用。
 
-[Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed34-claim28-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed34-claim28-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Actual set reconciliation](<mixed34-claim28-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed34-claim28-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1134,7 +1142,7 @@ A（Stage14–16）仍需一致口徑的公司美國清單、深度審查及全�
 
 本次文件工作僅讀取指定收據與資料集，使用已授權 Codex 方案；沒有 API／AGY 呼叫、額度或帳號設定變更，不宣稱使用 API 免費點數。既有被拒 AGY 輸入、ODP401 及403路徑未重試或繞過。Git 與正式站本輪未重查，歷史 exit1 不標為通過。未加購、未全掃、未執行測試或發布；兩份新前綴候選仍由 root 審閱後才套用。
 
-[Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed33-claim28-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed33-claim28-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Actual set reconciliation](<mixed33-claim28-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed33-claim28-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1158,7 +1166,7 @@ A（Stage14–16）仍需一致口徑的公司美國清單、深度審查及全�
 
 本輪文件工作使用已授權 Codex 方案，未建立 API／AGY 會話、未查改額度或計費設定，不宣稱使用 API 免費點數。AGY 先前被拒輸入、ODP401 及既有403路徑維持停止，未重試或繞過；AGY 當前提示及可用性未確認。Git 與正式站本輪未重查，歷史 exit1 不標為通過。未加購、未全掃、未執行整套測試、未推送或發布。後續 Claim27 作者／peer 進度尚未納入本檢查點，不能預先加到正式 Claim 數。
 
-[Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed32-claim26-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed32-claim26-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Actual set reconciliation](<mixed32-claim26-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed32-claim26-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1180,7 +1188,7 @@ Weebit 21 筆仍為 legacy、0 筆 source-reviewed；19 份已檢原件與 2 份
 
 A（Stage 14–16）仍需一致口徑的全公司美國清單、所需深度審查及全球同族證據；B（Stage 17–18）持續來源篩選、Adesto 歸屬與新增廠商研究，歷史候選處理完成不代表公司資產研究完成；C 仍需有來源的總量統計、證據分層及整合驗收，保留新增公報，不退回 477 件。A、B、C 均未結案。剩餘 238 筆來源核實公報尚無 Claim 層；數量目標不降低逐案證據、未決保留或來源品質要求。
 
-[exclusive-index-batch31-macronix-audit.json](exclusive-index-batch31-macronix-audit.json) / [claim-review-batch25-audit.json](claim-review-batch25-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed31-claim25-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed31-claim25-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch31-macronix-audit.json](exclusive-index-batch31-macronix-audit.json) / [claim-review-batch25-audit.json](claim-review-batch25-audit.json) / [Actual set reconciliation](<mixed31-claim25-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed31-claim25-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1202,7 +1210,7 @@ Weebit 21 筆維持 legacy、0 筆 source-reviewed；19 份原件補驗與 2 件
 
 A（Stage 14–16）仍需一致口徑的廠商美國清單、原件及深度審查與全球同族證據；B（Stage 17–18）繼續探索篩選、Adesto 歸屬及新增廠商研究，歷史候選已分類不等於全部問題解決；C 持續補足有來源的公司統計、證據分層與整合驗收，保留新增紀錄、不退回 477 筆。其餘 238 筆來源紀錄尚無 Claim 層；不為數量目標降低原件、主項或未知值標示要求。
 
-[exclusive-index-batch30-mixed-audit.json](exclusive-index-batch30-mixed-audit.json) / [claim-review-batch24-audit.json](claim-review-batch24-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed30-claim24-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed30-claim24-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch30-mixed-audit.json](exclusive-index-batch30-mixed-audit.json) / [claim-review-batch24-audit.json](claim-review-batch24-audit.json) / [Actual set reconciliation](<mixed30-claim24-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed30-claim24-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1220,7 +1228,7 @@ US11663455B2 的 18 頁文字層全空，保留原始空擷取並另存人工轉
 
 A（Stage 14–16）仍須完成一致口徑的廠商美國清單、原件與深度審查及全球同族證據；B（Stage 17–18）繼續處理可驗證的探索資料、Adesto 歸屬及新增廠商資料，歷史候選已分類不等於全部問題解決；C 持續補足有來源的公司統計、分層說明與相應整合驗收，保留新增紀錄、不退回 477 件。API 認證未就緒不阻斷已授權的 Codex 工作；本文件工作未啟動 API 呼叫，不把可用性或使用量當成已核實。
 
-[exclusive-index-batch29-mixed-audit.json](exclusive-index-batch29-mixed-audit.json) / [claim-review-batch23-audit.json](claim-review-batch23-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed29-claim23-progress-docs-candidate-revision2/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed29-claim23-progress-docs-candidate-revision2/bounded-context-reconciliation.json>)
+[exclusive-index-batch29-mixed-audit.json](exclusive-index-batch29-mixed-audit.json) / [claim-review-batch23-audit.json](claim-review-batch23-audit.json) / [Actual set reconciliation](<mixed29-claim23-progress-docs-candidate-revision2/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed29-claim23-progress-docs-candidate-revision2/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1236,7 +1244,7 @@ Next29 已於 2026-11-08 00:37:48.675652Z 由 Codex root 完成 8 份 PDF、266 
 
 點數使用已授權，實際billing/livequota未重核。本批未新增 AGY／外部模型會話；Codex 代理確有執行研究，不能解讀為零模型用量。AGY 先前兩次非空控制輸入遭拒、未執行且未retry，控制仍停止、目前 prompt 未證實；ODP 401 路徑維持停止，無重試或認證繞過。本 checkpoint 僅更新實際進度與來源綁定，不改既有授權邊界或宣稱完成全部研究。
 
-[exclusive-index-batch28-mixed-audit.json](exclusive-index-batch28-mixed-audit.json) / [claim-review-batch22-audit.json](claim-review-batch22-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed28-claim22-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed28-claim22-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch28-mixed-audit.json](exclusive-index-batch28-mixed-audit.json) / [claim-review-batch22-audit.json](claim-review-batch22-audit.json) / [Actual set reconciliation](<mixed28-claim22-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed28-claim22-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1262,7 +1270,7 @@ metadata 的 16 個新案雙語局部檢查首次全通過，整合的單次七�
 
 **A／B／C 仍未全部完成。** Batch28 的 8 件 Crossbar／SST 已由 root 於 00:09:40 UTC 實際取源，合計 **8 份 PDF、268 頁、16 次請求，0 retry／denial**；狀態為 **sources-acquired-not-reviewed**，尚未完成書目或 Claim 審查，沒有加入 800 筆、來源核實數或 Claim 數。另 4 件書目補正候選保持獨立且未核實。後續須依原件逐案判定 Batch28、補足其餘 238 筆來源紀錄的 Claim 層及公司／全球家族證據；不能為數量目標降低來源或主項要求。以下原文保留為完整歷史 bytes，現況以本段與實際收據為準。
 
-[exclusive-index-batch27-ememory-audit.json](exclusive-index-batch27-ememory-audit.json) / [claim-review-batch21-audit.json](claim-review-batch21-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/ememory27-claim21-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/ememory27-claim21-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch27-ememory-audit.json](exclusive-index-batch27-ememory-audit.json) / [claim-review-batch21-audit.json](claim-review-batch21-audit.json) / [Actual set reconciliation](<ememory27-claim21-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<ememory27-claim21-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1288,7 +1296,7 @@ metadata 的 16 個新案雙語局部建構檢查首次全通過；候選七檔�
 
 **A／B／C 仍未全部完成。** 下一批 Batch27 已準備 8 件力旺索引候選：US9425204B2、US10664239B2、US10096368B2、US10410697B2、US10038003B2、US9830991B2、US9786340B2、US9613663B2；狀態為 **prepared-not-executed，尚未取源**，不計入 792 筆或任何已核實分母。其凍結選案時的 784／307／69 保留為歷史基線，v2 已刷新並綁定目前 792／315／77，八個 ID 不變且與正式庫交集為空；以 next-batch27-selection/handoff-manifest-v2.json 及其 plan／script-v2 為後續交接；另 4 件書目補正候選保持分開，未被視為新來源或完成判定。後續按既有授權逐案取源與核實，並補足其餘 238 筆來源紀錄的 Claim 層及公司／全球家族證據；不得為數量目標降低原件與主項要求。以下舊文完整保留為歷史快照，現況以本段和實際收據為準。
 
-[exclusive-index-batch26-mixed-audit.json](exclusive-index-batch26-mixed-audit.json) / [claim-review-batch20-audit.json](claim-review-batch20-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed26-claim20-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed26-claim20-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch26-mixed-audit.json](exclusive-index-batch26-mixed-audit.json) / [claim-review-batch20-audit.json](claim-review-batch20-audit.json) / [Actual set reconciliation](<mixed26-claim20-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<mixed26-claim20-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1310,7 +1318,7 @@ Claim19 的三項局部測試經既定 verification gate 執行：**首輪 2 通
 
 **A／B／C 仍未全部完成。** 下一批已保存 8 件嚴格候選與 4 件書目補正候選的選擇清單；原選案時點 67 Claim 與後續 69 Claim 的實際基線更新分開保存，候選 ID 未變。這 12 件尚未取源或准入，不計入目前 784 筆。後續須依原件逐案判定、補足其餘來源紀錄的 Claim 層及公司／全球家族證據；沒有為數量目標降低來源或主項核對要求。以下舊文完整保留為歷史快照，現況以本段和實際收據為準。
 
-[exclusive-index-batch25-everspin-audit.json](exclusive-index-batch25-everspin-audit.json) / [claim-review-batch19-audit.json](claim-review-batch19-audit.json) / [Actual set reconciliation](<C:/Users/Sam/Documents/Codex/2026-11-06/task/everspin25-claim19-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<C:/Users/Sam/Documents/Codex/2026-11-06/task/everspin25-claim19-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch25-everspin-audit.json](exclusive-index-batch25-everspin-audit.json) / [claim-review-batch19-audit.json](claim-review-batch19-audit.json) / [Actual set reconciliation](<everspin25-claim19-progress-docs-candidate/actual-set-reconciliation.json>) / [Evidence and boundaries](<everspin25-claim19-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1330,7 +1338,7 @@ Weebit 21 筆 legacy 中 19 筆原件補驗、2 筆原件待核，未轉成 sour
 
 舊七件 no-index/check exit1 保留；後續七件 patch 空白檢查 exit0 僅限當時快照與規則，非現況或全 repo clean。本文件工作未執行新測試、Git、網路或全掃；原 main 未動，未發布。
 
-[exclusive-index-batch24-mixed-a-audit.json](exclusive-index-batch24-mixed-a-audit.json) · [exclusive-index-batch24-mixed-b-audit.json](exclusive-index-batch24-mixed-b-audit.json) · [claim-review-batch18-audit.json](claim-review-batch18-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed24-claim18-progress-docs-candidate/actual-set-reconciliation.json>) · [證據與限制](<C:/Users/Sam/Documents/Codex/2026-11-06/task/mixed24-claim18-progress-docs-candidate/bounded-context-reconciliation.json>)
+[exclusive-index-batch24-mixed-a-audit.json](exclusive-index-batch24-mixed-a-audit.json) · [exclusive-index-batch24-mixed-b-audit.json](exclusive-index-batch24-mixed-b-audit.json) · [claim-review-batch18-audit.json](claim-review-batch18-audit.json) · [實際集合對帳](<mixed24-claim18-progress-docs-candidate/actual-set-reconciliation.json>) · [證據與限制](<mixed24-claim18-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1350,7 +1358,7 @@ Weebit 21 筆 legacy 維持 19 筆原件補驗、2 筆原件待核，不因此�
 
 舊七項 no-index/check exit1 保留；後來七項 patch 空白檢查 exit0 僅限當時快照與規則，非本輪或全 repo clean。此次文件工作無新測試、Git、網路或全掃描；原 main 未改、未發布。
 
-[Adesto A 書目](exclusive-index-batch23-adesto-a-audit.json) · [Adesto B 書目](exclusive-index-batch23-adesto-b-audit.json) · [Claim17](claim-review-batch17-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/adesto23-claim17-progress-docs-candidate/actual-set-reconciliation.json>) · [證據與限制](<C:/Users/Sam/Documents/Codex/2026-11-06/task/adesto23-claim17-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Adesto A 書目](exclusive-index-batch23-adesto-a-audit.json) · [Adesto B 書目](exclusive-index-batch23-adesto-b-audit.json) · [Claim17](claim-review-batch17-audit.json) · [實際集合對帳](<adesto23-claim17-progress-docs-candidate/actual-set-reconciliation.json>) · [證據與限制](<adesto23-claim17-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1372,7 +1380,7 @@ Weebit維持19筆原件補驗、2筆既有legacy原件待核；補查取得新PD
 
 舊七no-index/check exit1原樣保留；另七patch空白檢查exit0只限2026-11-07 19:16UTC當時SHA與指定規則，不代表其後修改或全repo clean。本次文件只核對具名來源、集合與歷史尾文，未新增測試、網路、Git或全掃描；原main未改、未發布。
 
-[力旺來源A](exclusive-index-batch22-ememory-a-audit.json) · [力旺來源B](exclusive-index-batch22-ememory-b-audit.json) · [Claim16](claim-review-batch16-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/ememory12-claim16-progress-docs-candidate-revision2/actual-set-reconciliation.json>) · [證據、待決與範圍](<C:/Users/Sam/Documents/Codex/2026-11-06/task/ememory12-claim16-progress-docs-candidate-revision2/bounded-context-reconciliation.json>)
+[力旺來源A](exclusive-index-batch22-ememory-a-audit.json) · [力旺來源B](exclusive-index-batch22-ememory-b-audit.json) · [Claim16](claim-review-batch16-audit.json) · [實際集合對帳](<ememory12-claim16-progress-docs-candidate-revision2/actual-set-reconciliation.json>) · [證據、待決與範圍](<ememory12-claim16-progress-docs-candidate-revision2/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1390,7 +1398,7 @@ D4301實檔對帳：**722正式＋14歷史候選未正式＋3565兩者皆非**�
 
 三批實際套用後的兩語資料與7項衍生檔局部檢查均通過。真正AGY Flash3.8本輪取得11份HTML、9份新PDF共138頁，另4份Weebit原件重用；step3923完成後idle無待確認。未加購、切模型或啟用額外點數；摘要含截斷標記，不當完整原始紀錄，取源實績由實際收據與執行log支持。舊七no-index/check exit1保留；另七快照空白檢查exit0只限19:16UTC當時SHA與規則，不代表後續修改或全repo clean。本次文件整理沒有重跑測試、Git、網路或全掃描。
 
-[Claim15](claim-review-batch15-audit.json) · [Weebit03](weebit-legacy-source-batch03-audit.json) · [CrossBar來源](exclusive-index-batch21-crossbar-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit03-crossbar21-claim15-progress-docs-candidate/actual-set-reconciliation.json>) · [原件、待決與檢查範圍](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit03-crossbar21-claim15-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Claim15](claim-review-batch15-audit.json) · [Weebit03](weebit-legacy-source-batch03-audit.json) · [CrossBar來源](exclusive-index-batch21-crossbar-audit.json) · [實際集合對帳](<weebit03-crossbar21-claim15-progress-docs-candidate/actual-set-reconciliation.json>) · [原件、待決與檢查範圍](<weebit03-crossbar21-claim15-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1408,7 +1416,7 @@ D4301實檔對帳：**716正式＋14歷史候選未正式＋3571兩者皆非**�
 
 三批實際套用後的兩語資料與7項衍生檔局部檢查均通過。真正AGY Flash3.8取得12組HTML/PDF、173頁，現idle無確認畫面，未切模型或啟用額外點數。partial prompt引出的recursive handoff搜尋在原生授權前取消，無成功搜尋結果；正常取源修正後單次獲准成功。舊七no-index/check exit1保留；另七快照空白檢查exit0只限19:16 UTC當時SHA與規則，不代表後續修改或全repo clean。本次文件整理沒有重跑測試、Git、網路或全掃描。
 
-[Claim14](claim-review-batch14-audit.json) · [Weebit02](weebit-legacy-source-batch02-audit.json) · [Everspin來源](exclusive-index-batch20-everspin-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit02-everspin20-claim14-progress-docs-candidate/actual-set-reconciliation.json>) · [補驗及剩餘範圍](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit02-everspin20-claim14-progress-docs-candidate/bounded-context-reconciliation.json>)
+[Claim14](claim-review-batch14-audit.json) · [Weebit02](weebit-legacy-source-batch02-audit.json) · [Everspin來源](exclusive-index-batch20-everspin-audit.json) · [實際集合對帳](<weebit02-everspin20-claim14-progress-docs-candidate/actual-set-reconciliation.json>) · [補驗及剩餘範圍](<weebit02-everspin20-claim14-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1426,7 +1434,7 @@ D4301實檔對帳：**710正式＋14歷史候選且未正式＋3577兩者皆非*
 
 三次實際套用後的兩語資料與7項衍生檔局部檢查均通過。舊七件no-index/check exit1原樣保留；另一次七快照空白檢查exit0僅適用2026-11-07 19:16 UTC當時SHA與指定規則，不代表本輪後續修改或全repo clean。此次文件整理未重跑測試、全掃描、Git或網路。
 
-[eMemory來源](exclusive-index-batch19-ememory-audit.json) · [Claim13](claim-review-batch13-audit.json) · [Weebit補驗](weebit-legacy-source-batch01-audit.json) · [實際集合對帳](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit-ememory-claim13-progress-docs-candidate/actual-set-reconciliation.json>) · [補驗、待決與檢查範圍](<C:/Users/Sam/Documents/Codex/2026-11-06/task/weebit-ememory-claim13-progress-docs-candidate/bounded-context-reconciliation.json>)
+[eMemory來源](exclusive-index-batch19-ememory-audit.json) · [Claim13](claim-review-batch13-audit.json) · [Weebit補驗](weebit-legacy-source-batch01-audit.json) · [實際集合對帳](<weebit-ememory-claim13-progress-docs-candidate/actual-set-reconciliation.json>) · [補驗、待決與檢查範圍](<weebit-ememory-claim13-progress-docs-candidate/bounded-context-reconciliation.json>)
 
 ---
 
@@ -1442,7 +1450,7 @@ Claim11新增US8467227B1／US6580642B1；Claim12新增US7445943B2／US9613714B1�
 
 Git套用後刷新僅涵蓋10個tracked路徑：`diff --check` exit0、檢查期間bytes未變，僅兩語map有LF→CRLF提示。先前scoped staged diff exit0；7個untracked的no-index/check仍為exit1且未回報whitespace diagnostics，不能稱標準檢查成功或全repo clean。未更改安全設定，精確ACL原因仍未定位。
 
-這是來源批次進度，不代表原路線圖 Stage18 完成；A／B／C仍未完成；公司、NVM、現權利與完整法律同族分母未知，拓撲仍10組／86節點／102邊。[完整集合、ID 與來源 hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch18-claim11-12-progress-docs-candidate-revision2/actual-set-reconciliation.json)；[執行與審查證據](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch18-claim11-12-progress-docs-candidate-revision2/bounded-context-reconciliation.json)。本輪無程式變更、全掃描、全套測試或發布；先前三件legacy PDF403限制不變。以下原文件bytes完整保留，僅作歷史檢查點。
+這是來源批次進度，不代表原路線圖 Stage18 完成；A／B／C仍未完成；公司、NVM、現權利與完整法律同族分母未知，拓撲仍10組／86節點／102邊。[完整集合、ID 與來源 hash](batch18-claim11-12-progress-docs-candidate-revision2/actual-set-reconciliation.json)；[執行與審查證據](batch18-claim11-12-progress-docs-candidate-revision2/bounded-context-reconciliation.json)。本輪無程式變更、全掃描、全套測試或發布；先前三件legacy PDF403限制不變。以下原文件bytes完整保留，僅作歷史檢查點。
 
 ---
 
@@ -1454,7 +1462,7 @@ Git套用後刷新僅涵蓋10個tracked路徑：`diff --check` exit0、檢查期
 
 [Nantero 來源審查](exclusive-index-batch17-nantero-audit.json)：真正 AGY Gemini 3.8 Flash 在使用者明確授權後，對原先確定未執行的動作作一次正常原生確認，八份 HTML 與八份 PDF 均 HTTP200、共 214 頁，沒有第二次取源重試。獨立原件審查先判五適格、兩件 NVM 範圍待決、一件歸屬待決；US7402770B2 後由既有官方契據的精確申請號／題名完成歷史歸屬橋接並實際入庫，保留印載 LSI Logic 身分。US7385266B2、US7416993B2 仍未決。AGY 原始硬編日期、錯置題名及範圍意見原樣封存，未直接導入；US7504051B2 以 PDF12 的直接 NRAM 用途證據判定，US7394687B2 保留 PDF52 更正證書的 Ruckes→Rueckes 姓名修正。
 
-精確集合：**4301＝696 已正式收錄交集＋14 歷史候選但未收錄＋3591 兩者皆非；3591＝3578 在指定帳冊未定案＋3 已排除＋10 未決。** 歷史 **524＝30＋487＋6＋1、隔離494** 不變；歷史 Adesto 不重算進 discovery 未決。這些索引未定案筆數不是已證實缺口。詳見 [精確集合與來源雜湊](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch16-17-claim10-progress-docs-candidate/actual-set-reconciliation.json)、[證據狀態與限制](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch16-17-claim10-progress-docs-candidate/bounded-context-reconciliation.json)。
+精確集合：**4301＝696 已正式收錄交集＋14 歷史候選但未收錄＋3591 兩者皆非；3591＝3578 在指定帳冊未定案＋3 已排除＋10 未決。** 歷史 **524＝30＋487＋6＋1、隔離494** 不變；歷史 Adesto 不重算進 discovery 未決。這些索引未定案筆數不是已證實缺口。詳見 [精確集合與來源雜湊](batch16-17-claim10-progress-docs-candidate/actual-set-reconciliation.json)、[證據狀態與限制](batch16-17-claim10-progress-docs-candidate/bounded-context-reconciliation.json)。
 
 Claim10 新增兩件既有紀錄的獨立 Claim 層：US7245520B2, US9576636B1；完整來源、原文與圖證依各自審查封存。它的三項限定測試以直接 `node --test` 執行一次並通過；Attopsemi 新契約的四項則透過 `verification_gate.py`，兩者不合稱重跑全套。所有先前 708 筆、231 筆來源、19 件 Claim 及 Rice 兩語八欄更正保全。三件既有 Attopsemi 抽樣 US8607019B2／US8804398B2／US8830720B2 的原 PDF 路徑仍為403，未取得原件、未作身分／頁碼裁決，未替代取源；不妨礙其餘獨立工作。
 
@@ -1526,15 +1534,15 @@ A（來源擴充與深度層）、B（後續廠商及全量枚舉）、C（分�
 - Nantero US7289357B2：PDF28欄14為隔離結構裝置；保留相對電極、固定於支撐的可撓曲奈米管、輸出端、實質相同但相反靜電力與控制電極位置。Claim2才增加低電阻電連通；ring oscillator與NVM壓力測試只是說明書應用，不改寫成Claim1的記憶單元或保持性要求。
 - Floadia USRE46203E1：PDF20欄24為裝置項，PMOS第一開關向未選欄施加電荷累積抑制電壓，NMOS第二開關向選定欄施加電荷累積電壓。數值電壓、SONOS／LEE-Flash、小於13nm等不回填Claim1；圖3是讀取實施例。再領證說明見PDF9欄1，Claim1未見增刪排印標記，PDF21欄26的Claim9整項斜體；本次未另讀原8963229公報，不宣稱原Claim逐字未變或判定法律效力。
 
-依正式資料重算：**4,301＝652 正式交集＋14 歷史候選但未正式＋3635 兩者之外**；最後一組＝**3627 尚未在已知overlay結案＋1已排除＋7待決**。見 [精確集合與來源hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch11-progress-docs-candidate/actual-set-reconciliation.json)。4,301是既定探索索引，不是可收錄公報清單、已證實NVM缺口或公司總量。本批16件都有原PDF書目／必要範圍證據，沒有新增判定待決。見 [eMemory](exclusive-index-batch11-ememory-audit.json) 與 [SST](exclusive-index-batch11-sst-audit.json)；採中性NVM分組，不由公司名稱推定NeoBit或SuperFlash產品。eMemory收據的原始createdOn沒有時區，抓取日期依逐筆明示UTC時戳，不擅自重解原欄位；書目審查不等於全案Claim分析。
+依正式資料重算：**4,301＝652 正式交集＋14 歷史候選但未正式＋3635 兩者之外**；最後一組＝**3627 尚未在已知overlay結案＋1已排除＋7待決**。見 [精確集合與來源hash](batch11-progress-docs-candidate/actual-set-reconciliation.json)。4,301是既定探索索引，不是可收錄公報清單、已證實NVM缺口或公司總量。本批16件都有原PDF書目／必要範圍證據，沒有新增判定待決。見 [eMemory](exclusive-index-batch11-ememory-audit.json) 與 [SST](exclusive-index-batch11-sst-audit.json)；採中性NVM分組，不由公司名稱推定NeoBit或SuperFlash產品。eMemory收據的原始createdOn沒有時區，抓取日期依逐筆明示UTC時戳，不擅自重解原欄位；書目審查不等於全案Claim分析。
 
 **七件discovery待決不變：** ATMI US5872422A／US5973444A／US6445006B1、US7164744B2／US7265575B2待NVM範圍；US7120047B2待所有權橋接；Floadia US12598743B2待原始公報PDF。歷史 **524＝30晉升＋487錯配＋6官方無授權通知＋1歸屬待決；隔離494＝487＋6＋1＝370＋124** 不變。Adesto US6985378B2已在494內，不能重算為第八件discovery待決；Axon→Adesto橋接、封面／下載頁數差異與既有SEC403限制仍保留。
 
 **外國PDF佐證已達3個既有節點；圖仍為10組provider索引／86節點／102邊。** [Family02](family-evidence-batch02-publications.json) 的30檔已於16:22:50Z套用並通過檢查，新增佐證EP1094329A3，並保留EP3293756B1與WO2017104505A1。A3是書目頁、歐洲檢索報告及「被引用文獻」同族附表，非授權或完整說明書；印載申請人MOTOROLA、代表人欄Freescale及既有Everspin分組不能當所有權橋接，引用附表不能擴充本案拓撲。三個PDF佐證不等於三個已驗法律家族；美國紀錄與已核實法律家族增量均0。
 
-**官方枚舉可行性已有一次成功查詢，仍非完整清單。** 16:25:48Z正常USPTO Patent Public Search，以 `Everspin.AS.`、USPAT only查詢，顯示**365 documents／183個Family ID顯示群組**；只保存最初可見6列，未展開群組、翻頁或完整匯出。183不是已核實法律家族數；365與Google限定查詢570的口徑未對齊，不用差值推算漏案。見 [固定研究報告](C:/Users/Sam/Documents/Codex/2026-11-06/task/official-us-enumeration-feasibility/feasibility-report.md)。公司授權、目前持有、NVM適格及法律家族分母仍null。
+**官方枚舉可行性已有一次成功查詢，仍非完整清單。** 16:25:48Z正常USPTO Patent Public Search，以 `Everspin.AS.`、USPAT only查詢，顯示**365 documents／183個Family ID顯示群組**；只保存最初可見6列，未展開群組、翻頁或完整匯出。183不是已核實法律家族數；365與Google限定查詢570的口徑未對齊，不用差值推算漏案。見 [固定研究報告](official-us-enumeration-feasibility/feasibility-report.md)。公司授權、目前持有、NVM適格及法律家族分母仍null。
 
-其中 **US12787654B2／US12775404B2／US12765269B2** 是官方可見而Google570未含的三個新線索，**尚待原PDF與適格核對、未收錄**。定向比對也確認三者不在正式676、4,301或H524；它們另列為官方線索，不擅自擴充4,301或改寫上述七件判定待決。見 [官方線索與拓撲對帳](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch11-progress-docs-candidate/bounded-context-reconciliation.json)。本次官方路徑未登入、建帳、使用憑證或API；ODP需帳號／API key的限制保留，未繞過。
+其中 **US12787654B2／US12775404B2／US12765269B2** 是官方可見而Google570未含的三個新線索，**尚待原PDF與適格核對、未收錄**。定向比對也確認三者不在正式676、4,301或H524；它們另列為官方線索，不擅自擴充4,301或改寫上述七件判定待決。見 [官方線索與拓撲對帳](batch11-progress-docs-candidate/bounded-context-reconciliation.json)。本次官方路徑未登入、建帳、使用憑證或API；ODP需帳號／API key的限制保留，未繞過。
 
 Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過；不是全專案或全站驗收。沒有完整掃描或整套測試；另有10個具名受影響檔案的Git差異格式檢查exit 0，僅兩份map的LF／CRLF提示。現行執行仍為Codex既有點數與真正AGY Gemini 3.8 Flash協作、root唯一產品寫入者；Claude／API資金及有效花費上限未確認，未啟用該路徑、未加購或改帳號設定。
 
@@ -1553,7 +1561,7 @@ Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過
 - Everspin US7502253B2（PDF8欄7–8）：正交的是 keeper／free layer 的異向性，不自動等於磁化向量正交；降低切換電流屬 Claim7／獨立Claim10，不能補進Claim1。contiguous 的法律解釋未判定，圖4位元標籤與正文差異保留。
 - CrossBar US8394670B2（PDF14欄8）：Claim1是製造方法，保留 n− metal oxide／p+ SiGe、非晶矽電阻切換層及與其實體／電性接觸的活性金屬；不把ZnO、Ag或溫度例示當成Claim1明文限制。Claim6／7的PVD前置詞問題原樣保留；圖1–3僅對齊早期步驟，後續結構另由補充附圖支援。
 
-精確集合為 **4,301＝636 正式交集＋14 歷史候選但未正式＋3651 兩者之外**；最後一組＝**3643 尚未在已知overlay結案＋1已排除＋7待決**。見 [具名集合與來源hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch10-progress-docs-candidate/actual-set-reconciliation.json)。4,301仍只是探索索引；選種、瀏覽器命中與待決研究不等於可收錄公報或已證實NVM缺口。
+精確集合為 **4,301＝636 正式交集＋14 歷史候選但未正式＋3651 兩者之外**；最後一組＝**3643 尚未在已知overlay結案＋1已排除＋7待決**。見 [具名集合與來源hash](batch10-progress-docs-candidate/actual-set-reconciliation.json)。4,301仍只是探索索引；選種、瀏覽器命中與待決研究不等於可收錄公報或已證實NVM缺口。
 
 **新增待決僅 Floadia US12598743B2，未收錄。** 入口HTML雖HTTP200，卻無citation_pdf_url；已觀察的Espacenet入口無法由web工具存取，沒有原PDF bytes或可視讀首頁。保留 pending-original-publication-pdf，不捏造hash、不用縮圖／HTML代替公報，也不判為錯案。原六件discovery待決不變：ATMI US5872422A／US5973444A／US6445006B1與US7164744B2／US7265575B2待NVM範圍，US7120047B2待真正所有權橋接。歷史 **524＝30晉升＋487錯配＋6官方無授權通知＋1歸屬待決；隔離494＝487＋6＋1＝370＋124** 不變。Adesto US6985378B2已在494內，不重複加入七件discovery待決；歷史橋接／頁數差異與SEC403限制仍保留。
 
@@ -1597,7 +1605,7 @@ Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過
 
 三案保留明確界線：Floadia 比較基板到各 gate-insulating film 下表面的**底層絕緣層厚度**，不是該膜自身厚度、電極高度或 Hfin/Wfin；Attopsemi 保留 generic PRE、兩層以上、共享／耦合 PRE 及穿過第二導線的延伸，不強加 i-fuse／OTP；Sidense 保留複數 dimensions 與 i nm，矩形／三角形屬從屬項。Attopsemi 圖1–2與 Sidense 圖1–3是先前技術，補充附圖與實施例另標界線。**只新增 claimReview，不改原 metadata／notes，不升 Tier 1**；現行權利、產品對應及完整同族仍未知。
 
-依實際 ID 重算：**4,301＝626 正式收錄交集＋14 歷史候選但未正式＋3661 兩者之外**；最後一組＝**3654 尚未在已知 overlay 結案＋1 已排除＋6 待決**。見 [可重現集合與來源 hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch09-progress-docs-candidate/actual-set-reconciliation.json)。這是探索工作集合，不是公司完整專利池、可收錄清單或已證實 NVM 缺口。
+依實際 ID 重算：**4,301＝626 正式收錄交集＋14 歷史候選但未正式＋3661 兩者之外**；最後一組＝**3654 尚未在已知 overlay 結案＋1 已排除＋6 待決**。見 [可重現集合與來源 hash](batch09-progress-docs-candidate/actual-set-reconciliation.json)。這是探索工作集合，不是公司完整專利池、可收錄清單或已證實 NVM 缺口。
 
 歷史 **524＝30 晉升＋487 錯配＋6 官方無授權通知＋1 歸屬待決**，隔離 **494＝487＋6＋1＝370＋124**，均未改動。六件 discovery 待決保持：ATMI US5872422A／US5973444A／US6445006B1（NVM 範圍）、US7120047B2（真正所有權橋接）、US7164744B2／US7265575B2（NVM 範圍）。歷史 Adesto US6985378B2 已在 494 內；Axon→Adesto 橋接及封面3頁／下載2頁差異仍未解，先前 SEC 403 限制保留。授權、擔保及解除文件不當作所有權取得證據。
 
@@ -1605,11 +1613,11 @@ Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過
 
 - [Everspin](exclusive-index-batch09-everspin-audit.json)：US9552863B1 的臨時案號首頁為 62/058,539，正文第8頁為 61/058,539，日期同為2014-10-01；原樣分列，不裁定家族身分或法律優先權。申請人、印載受讓人各依原件記錄。
 - [CrossBar](exclusive-index-batch09-crossbar-audit.json)：US8619459B1 第24頁、2015-12-22 更正正文臨時案號及日期，首頁不一致另存；US8659933B2 第26頁、2016-01-12 更正 HERETO→HETERO，使用更正題名並保留原印載與證書。書目更正不等於全案 Claim 重析。
-- [Nantero](exclusive-index-batch09-nantero-audit.json)：US7268044B2 申請號採視讀的 **11/541,834**；AGY 文字曾誤讀為 11/541,534。US7274064B2 第193頁影像更正證書（2008-03-18）將 Nanatero 改為 Nantero，不能當轉讓。US7274078B2 第1／30頁關聯案日期衝突及首頁鏈內自我重複保留，priorityDate 為 null。[AGY對照](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch09-nantero-independent/agy-comparison.json) 是文字覆核，不能替代獨立影像審查；本批仍採納8件，其中5件NRAM、3件中性NVM，無新增待決。
+- [Nantero](exclusive-index-batch09-nantero-audit.json)：US7268044B2 申請號採視讀的 **11/541,834**；AGY 文字曾誤讀為 11/541,534。US7274064B2 第193頁影像更正證書（2008-03-18）將 Nanatero 改為 Nantero，不能當轉讓。US7274078B2 第1／30頁關聯案日期衝突及首頁鏈內自我重複保留，priorityDate 為 null。[AGY對照](index-batch09-nantero-independent/agy-comparison.json) 是文字覆核，不能替代獨立影像審查；本批仍採納8件，其中5件NRAM、3件中性NVM，無新增待決。
 
 同族圖沿先前觀察有 **86 節點／102 邊、10 組 provider 索引**；另行進行的外國節點研究 overlay **不含於本檢查點、不計新增已核實家族**。圖中關係不代表完整跨國同族、每項權利的優先權或現行權利；公司分母與完整家族仍 UNKNOWN。
 
-現行授權允許 **Codex 既有點數與真正 AGY Gemini 3.8 Flash 平行協作**，root 為唯一產品寫入者，舊交接的 AGY-only 限制不覆蓋此後續授權。[本輪帳務唯讀檢查](C:/Users/Sam/Documents/Codex/2026-11-06/task/billing-check-batch09/status.json) 尚不能確認 Claude／API 餘額、方案額度或有效花費上限，因此沒有 Claude／API 模型呼叫或 canary；登入成功與 CLI 預算旗標不等於額度證明。未加購或改付款／帳號設定。
+現行授權允許 **Codex 既有點數與真正 AGY Gemini 3.8 Flash 平行協作**，root 為唯一產品寫入者，舊交接的 AGY-only 限制不覆蓋此後續授權。[本輪帳務唯讀檢查](billing-check-batch09/status.json) 尚不能確認 Claude／API 餘額、方案額度或有效花費上限，因此沒有 Claude／API 模型呼叫或 canary；登入成功與 CLI 預算旗標不等於額度證明。未加購或改付款／帳號設定。
 
 **A／B／C 尚未整體完成。** 剩餘為有界可重現的公司／NVM 清單、164件尚無本次 Claim 層的資料、具名待決、現行權利與完整全球同族及既有授權內驗收。不得用4,301索引或舊數字目標計覆蓋率。文件只追加此檢查點並完整保留原bytes；沒有發布、推送、合併或重置原工作樹。
 
@@ -1623,7 +1631,7 @@ Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過
 
 **581 → 604 → 626：Batch07 新增 23 件，Batch08 新增 eMemory 8、SST 8、Nantero 6，共再增 22 件；兩批合計新增 45 件。626＝477 件既有案卷＋149 件完成來源書目核對的資料。** Claim 1 審查另由原有 3 件加上 Batch07 的 3 件，維持 6 件；Batch08 沒有新增 Claim 審查。149 件來源核對資料中仍有 **143 件沒有這個選配審查層**。書目核對、Claim 1 審查與完整深度案卷不可混為一談。
 
-依實際資料重新計算的精確 ID 集合：**4,301＝602 已在正式收錄集合＋14 屬歷史候選但尚未在正式集合＋3685 兩者之外**；最後一組＝**3678 尚未在這些 overlay 帳冊結案＋1 已排除＋6 待決**。可重現集合、定義與來源 hash 見 [本次對帳](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch08-progress-docs-candidate/actual-set-reconciliation.json)。這是探索工作集合，不是完整公司專利池、可直接收錄清單、已證實 NVM 缺口，或沒有更早研究的證明。
+依實際資料重新計算的精確 ID 集合：**4,301＝602 已在正式收錄集合＋14 屬歷史候選但尚未在正式集合＋3685 兩者之外**；最後一組＝**3678 尚未在這些 overlay 帳冊結案＋1 已排除＋6 待決**。可重現集合、定義與來源 hash 見 [本次對帳](batch08-progress-docs-candidate/actual-set-reconciliation.json)。這是探索工作集合，不是完整公司專利池、可直接收錄清單、已證實 NVM 缺口，或沒有更早研究的證明。
 
 歷史候選保持 **524＝30 已升級＋487 錯配／不歸屬＋6 官方無授權通知＋1 歸屬待決**；隔離 **494＝487＋6＋1＝370＋124**，本批沒有改動。Discovery 待決由 4 件變 6 件：ATMI 的 US5872422A／US5973444A／US6445006B1 仍待 NVM 關聯；US7120047B2 仍待歸屬橋接；新增 US7164744B2／US7265575B2 的奈米管驅動電路有印載 Nantero 受讓人，但本次證據尚不足建立 NVM 範圍，因此沒有收錄。歷史 Adesto US6985378B2 留在 494 之內；Axon→Adesto 橋接及封面 3 頁／下載 2 頁差異仍未解決。
 
@@ -1633,9 +1641,9 @@ Claim06的3項限定來源契約／原欄位保全／雙語渲染檢查全通過
 - SST US5045488A 與 US5067108A 均在第 16 頁附更正證書，日期分別為 1993-11-30、1993-06-22；正文、閘極編號及前者方程式更正影像已保留，未據此宣稱權利項完成重析。八件維持舊式 A 授權種類。US5369609A 的 Other Publications 引用不當作母案或優先權。
 - Nantero US7245520B2 第 10 頁、2007-12-04 更正證書將首頁 Thomas Ruckes 更正為 Thomas Rueckes，雙語資料明確保存更正來源。US7264990B2 保留印載續案鏈及日期，不升格為法律優先權或完整同族結論。US7167026B2 的一般 NVM／三態電路歸類保持中性，不指定商業 NRAM 產品。
 
-[AGY 最終對照](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch08-nantero-independent/agy-comparison.json) 的 8 件核心書目與檔案指紋一致，但 AGY 未完整寫出上述發明人更正文字／日期，且遺漏 US7264990B2 的印載關聯鏈；採用已凍結的獨立視讀結果。兩件驅動電路維持 NVM 範圍待決。公報印載受讓人不是讓與登記證明，AGY 文字對照也不是第二次獨立影像審查。
+[AGY 最終對照](index-batch08-nantero-independent/agy-comparison.json) 的 8 件核心書目與檔案指紋一致，但 AGY 未完整寫出上述發明人更正文字／日期，且遺漏 US7264990B2 的印載關聯鏈；採用已凍結的獨立視讀結果。兩件驅動電路維持 NVM 範圍待決。公報印載受讓人不是讓與登記證明，AGY 文字對照也不是第二次獨立影像審查。
 
-US7120047B2 的官方個案追查已補上歷史授權關聯，**收錄增量仍為 0**：21411/0337 原件第 12 頁列出本案號、授權日與完整題名，第 7–11 頁是 Nantero 對 Lockheed Martin 的限定用途授權及簽署頁。另兩份官方文件是擔保與擔保解除；三份檔案已核對真實 SHA256、位元組及 19／51／15 頁數，只有授權文件完成本次實質視讀。授權、擔保、解除不能填入所有權取得契約；首頁仍為 (76) 發明人、未列受讓人。共 85 頁空文字層使自動關鍵字陰性不具排除力。仍需與申請 10/693,241 直接連結的發明人→Nantero 或其他真正所有權橋；本次未找到不代表從未讓與。見 [獨立追查](C:/Users/Sam/Documents/Codex/2026-11-06/task/nantero-7120047-attribution-followup/independent-followup-review.json)。
+US7120047B2 的官方個案追查已補上歷史授權關聯，**收錄增量仍為 0**：21411/0337 原件第 12 頁列出本案號、授權日與完整題名，第 7–11 頁是 Nantero 對 Lockheed Martin 的限定用途授權及簽署頁。另兩份官方文件是擔保與擔保解除；三份檔案已核對真實 SHA256、位元組及 19／51／15 頁數，只有授權文件完成本次實質視讀。授權、擔保、解除不能填入所有權取得契約；首頁仍為 (76) 發明人、未列受讓人。共 85 頁空文字層使自動關鍵字陰性不具排除力。仍需與申請 10/693,241 直接連結的發明人→Nantero 或其他真正所有權橋；本次未找到不代表從未讓與。見 [獨立追查](nantero-7120047-attribution-followup/independent-followup-review.json)。
 
 **A、B、C 仍未整體完成。** 剩餘包括可重現的公司／NVM 清單枚舉、143 件來源書目資料尚無本次 Claim 1 審查層、待決關聯與歸屬、現行權利與全球同族，以及既有授權範圍內的交付驗收。完整公司分母及未核實欄位保持 UNKNOWN，不用 4,301 探索索引或舊數量目標計算覆蓋率。root 為唯一產品寫入者；本候選只新增此檢查點文字並逐位元組保留既有文件，沒有發布、推送、合併或重置原工作樹。
 
@@ -1649,7 +1657,7 @@ US7120047B2 的官方個案追查已補上歷史授權關聯，**收錄增量仍
 
 **581＋eMemory 8＋SST 8＋Nantero 7＝604＝原有477＋書目核實127。** 本輪新增23件書目；另外三件既有紀錄僅加 Claim 1 審查，不增加專利數、不改原metadata或notes。Claim 審查共6件，127件來源核實中仍121件沒有該層；這不代表六件已升Tier1或全案完成。新三件為 US6501685B2（p9 cols5–6）、US6285598B1（p17 col13）、US6944054B2（p8 col8），見[逐要素與圖文audit](claim-review-batch03-audit.json)。實施例、從屬項與Claim1分開；力旺及SST圖1–2明列先前技術。
 
-完整ID集合：**4,301＝580正式交集＋14歷史候選但不在正式庫＋3707兩者之外**；最後一組＝**3702尚未在這些overlay結案＋1已排除＋4待決**。見[可重現集合與來源hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch07-progress-docs-candidate/actual-set-reconciliation.json)。這是工作集合，不能當已確認NVM缺口、完整公司資產或無先前研究的證明。
+完整ID集合：**4,301＝580正式交集＋14歷史候選但不在正式庫＋3707兩者之外**；最後一組＝**3702尚未在這些overlay結案＋1已排除＋4待決**。見[可重現集合與來源hash](batch07-progress-docs-candidate/actual-set-reconciliation.json)。這是工作集合，不能當已確認NVM缺口、完整公司資產或無先前研究的證明。
 
 歷史候選保持 **524＝30晉升＋487錯配＋6官方無授權通知＋1歸屬待決；隔離494＝487＋6＋1＝370＋124**。未決事項分開保留：
 
@@ -1657,11 +1665,11 @@ US7120047B2 的官方個案追查已補上歷史授權關聯，**收錄增量仍
 - Discovery US7120047B2：本輪來源審查保留歸屬待核，未收錄。截至本檢查點官方查詢準備尚未完成，沒有可據以改判的本輪結果；後續須依新證據及實際整合收據追加更新，不能預先晉升。
 - 歷史 Adesto US6985378B2：仍在494內；本輪其他官方／公司公開來源查核未建立Axon→Adesto橋接，0晉升。本輪官方重取仍是相同2頁PDF，封面卻列3頁；該差異及先前SEC原始HTML HTTP403限制保留，不等同不存在轉讓。
 
-AGY文字覆核與獨立視讀的8組核心書目／PDF指紋一致，但AGY漏記US7112493B2 p186更正證書、未完整記錄US7161218B2 p93–94日期及圖32B替換，且(76)發明人欄不能證明US7120047B2在授權時「未轉讓」或現權利人。US7138832B2維持NVM測試周邊範圍。正式資料採保留上述證據的獨立凍結review，23件收錄數不變；[覆核差異](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch07-nantero-independent/agy-comparison.json)不是第二次獨立圖片核實。
+AGY文字覆核與獨立視讀的8組核心書目／PDF指紋一致，但AGY漏記US7112493B2 p186更正證書、未完整記錄US7161218B2 p93–94日期及圖32B替換，且(76)發明人欄不能證明US7120047B2在授權時「未轉讓」或現權利人。US7138832B2維持NVM測試周邊範圍。正式資料採保留上述證據的獨立凍結review，23件收錄數不變；[覆核差異](index-batch07-nantero-independent/agy-comparison.json)不是第二次獨立圖片核實。
 
 LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license的界線，不推導現權利人、無負擔或完整權利鏈。Nantero本輪不同材料／機制按原件區分，不將generic NVM記成CNT產品。
 
-**A／B／C仍未整體完成。** 尚需有範圍且可重現的全公司／NVM枚舉、更多Claim深度、未決歸屬與技術範圍、現在權利／完整全球同族，以及符合既有授權的交付驗收。公司池、有效權利與完整家族分母仍UNKNOWN；不能用4,301索引或舊748／1,000目標算覆蓋率。本輪僅局部驗證與具名集合對帳；[限定Git差異檢查](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch07-scoped-diff-check.json)另保存。未做全掃描、整套測試、發布或合併。原main與其他工作樹不重置。
+**A／B／C仍未整體完成。** 尚需有範圍且可重現的全公司／NVM枚舉、更多Claim深度、未決歸屬與技術範圍、現在權利／完整全球同族，以及符合既有授權的交付驗收。公司池、有效權利與完整家族分母仍UNKNOWN；不能用4,301索引或舊748／1,000目標算覆蓋率。本輪僅局部驗證與具名集合對帳；[限定Git差異檢查](index-batch07-scoped-diff-check.json)另保存。未做全掃描、整套測試、發布或合併。原main與其他工作樹不重置。
 
 ---
 
@@ -1669,13 +1677,13 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 
 # Patent Map 目前交付節點 — LSI 兩案已依歷史轉讓證據納入（2026-11-07 14:29 UTC）
 
-**隔離工作樹目前 581 件＝原有 477＋公報書目核實 104，local-unpublished。** 實際序列為 **557＋Batch04 14＋SST Batch05 8＋LSI Batch06 2＝581**。LSI 兩個 B1 公報 US6955937B1、US6969651B1 已於 **14:29:18 UTC** 套用，依[實際收據](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch06-apply-receipt.json)、[套用後限定核對](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch06-post-apply-check.json)及[新歷史歸屬 overlay](discovery-attribution-followup-batch06-lsi-nantero.json)確認；這些是本機資料收錄，不代表已發布、合併或推送。
+**隔離工作樹目前 581 件＝原有 477＋公報書目核實 104，local-unpublished。** 實際序列為 **557＋Batch04 14＋SST Batch05 8＋LSI Batch06 2＝581**。LSI 兩個 B1 公報 US6955937B1、US6969651B1 已於 **14:29:18 UTC** 套用，依[實際收據](index-batch06-apply-receipt.json)、[套用後限定核對](index-batch06-post-apply-check.json)及[新歷史歸屬 overlay](discovery-attribution-followup-batch06-lsi-nantero.json)確認；這些是本機資料收錄，不代表已發布、合併或推送。
 
 **104 件書目核實資料中，3 件另有有界 Claim 1 文本／附圖審查，101 件尚無此層。** 三件仍是 YMC US12755787B2、CrossBar US8274812B2、Everspin US8976610B2，維持 Tier 2；LSI 新增僅書目與特定歷史歸屬。不能稱 104 件完整技術案卷，也不能推論原有 477 件的審查深度。Claim 1、實施例、權利狀態與所有權分層記錄。
 
 本次 LSI 判定有三個節點：官方精確案號 raw responses 已取得（HTTP 200、每案 4 筆）；原始契據已獨立視讀；兩案才依實際收據納入。21450/0389 p3／p4 的條款與逐案清單、20930/0839 Exhibit A p10 支持歷史 **LSI→Nantero**。首頁受讓人仍為 **LSI Logic Corporation**。較早協議 effective date 2008-04-22 與 LSI 實簽 04-29 分開保留；文件明列 LSI 保留授權及既有第三方 licenses，**不能稱無負擔、完全排他或目前權利人已核實**。Nantero→Lockheed 的 LICENSE 不當作所有權轉移。完整鏈與全部授權條款仍未核定，原 Batch04 audit 作歷史來源保留。
 
-按完整公報 ID 重算：**4,301＝557 正式庫交集＋14 歷史候選但未正式＋3,730 兩者之外**；後者為 **3,726 尚未在這些批次 overlay 結案＋1 已排除＋3 NVM 範圍待核**。兩案 LSI 是由原 discovery 未決轉為正式收錄，並非修改歷史候選 cohort。[實際集合與來源 hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/final-delivery-progress-docs-candidate/actual-set-reconciliation.json)可重算以上關係；剩餘索引不是已證實缺口、可新增授權或沒有其他歷史研究的證明。
+按完整公報 ID 重算：**4,301＝557 正式庫交集＋14 歷史候選但未正式＋3,730 兩者之外**；後者為 **3,726 尚未在這些批次 overlay 結案＋1 已排除＋3 NVM 範圍待核**。兩案 LSI 是由原 discovery 未決轉為正式收錄，並非修改歷史候選 cohort。[實際集合與來源 hash](final-delivery-progress-docs-candidate/actual-set-reconciliation.json)可重算以上關係；剩餘索引不是已證實缺口、可新增授權或沒有其他歷史研究的證明。
 
 歷史候選仍為 **524＝30 晉升＋487 錯配＋6 官方無授權通知＋1 歸屬待核**；隔離 **494＝487＋6＋1＝370＋124**。具名未決分兩個集合：
 
@@ -1684,7 +1692,7 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 
 **A／B／C 尚未整體完成。** 尚需有邊界、可重現的公司公報枚舉／NVM 適格判定，101 件書目層的 Claim 1 深度、上述實質未決證據、現所有權／有效權利與完整跨國同族，以及依現行授權規則完成後續驗收與交付。公司全量、有效權利與完整全球家族分母均 **UNKNOWN**，不得以探索索引或舊 748／1,000 目標計覆蓋率。
 
-14:29:20 UTC 套用後限定檢查記錄 **62 檔 bytes、雙語 581／104／Claim 3、7 個衍生檔 `changed: []`**；[root 核對](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch06-root-verification.json)亦通過。這不是全站／整套驗收；文件更新沒有另跑建置、測試或全專案掃描。依 root 本次會話觀察，實際 AGY Flash 3.8 的 session 17851 已在 step 3260 回覆 DONE、目前 idle，無待執行 command，`useG1Credits=false`。先前 API 準備解析錯誤是在執行前修正，不能記成官方查無資料。保留 main、其他工作樹及未提交內容，不重跑已成功的套用程序。
+14:29:20 UTC 套用後限定檢查記錄 **62 檔 bytes、雙語 581／104／Claim 3、7 個衍生檔 `changed: []`**；[root 核對](index-batch06-root-verification.json)亦通過。這不是全站／整套驗收；文件更新沒有另跑建置、測試或全專案掃描。依 root 本次會話觀察，實際 AGY Flash 3.8 的 session 17851 已在 step 3260 回覆 DONE、目前 idle，無待執行 command，`useG1Credits=false`。先前 API 準備解析錯誤是在執行前修正，不能記成官方查無資料。保留 main、其他工作樹及未提交內容，不重跑已成功的套用程序。
 
 ---
 
@@ -1692,11 +1700,11 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 
 # Patent Map 目前進度 — Batch04 與三件 Claim 1 審查（2026-11-07）
 
-**已於 2026-11-07 14:07:05 UTC 套用隔離工作樹，local-unpublished：571 件＝原有 477＋公報書目核實 94。** 本批實際新增 eMemory 8＋Nantero 6＝14 件（557→571）；[實際收據](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch04-apply-receipt.json)與[套用後限定核對](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch04-post-apply-check.json)已確認。尚未發布、合併或推送。
+**已於 2026-11-07 14:07:05 UTC 套用隔離工作樹，local-unpublished：571 件＝原有 477＋公報書目核實 94。** 本批實際新增 eMemory 8＋Nantero 6＝14 件（557→571）；[實際收據](index-batch04-apply-receipt.json)與[套用後限定核對](index-batch04-post-apply-check.json)已確認。尚未發布、合併或推送。
 
 書目核實 94 件中，**3 件**另有有界 Claim 1 文本／附圖審查：YMC US12755787B2、CrossBar US8274812B2、Everspin US8976610B2；其餘 **91 件**未具此審查層。新增的兩件 Claim 導讀已於 13:59:20 UTC 套用，公報件數增加 0。三件仍是 Tier 2，不是完整案卷技術分析，也不代表原有 477 件的審查深度。CrossBar Claim 1 在 PDF p14／col11，Everspin 在 p12／col12；原文、逐特徵與實施例界線見 [Claim audit](claim-review-batch02-audit.json)。
 
-按完整公報 ID（含 kind）定向重算：**4,301＝547 正式庫交集＋14 歷史候選但未正式＋3,740 兩者之外**；後者為 **3,734 尚未在這些批次 overlay 結案＋1 已排除＋5 未決**。這是工作集合，不是已證實缺口或可新增授權數；也不表示其他地方沒有先前研究。[實際集合對帳與來源 hash](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch04-progress-docs-candidate/actual-set-reconciliation.json)可重算上述關係。下一批 SST 8 件仍在來源研究，**未計入 571／94**。
+按完整公報 ID（含 kind）定向重算：**4,301＝547 正式庫交集＋14 歷史候選但未正式＋3,740 兩者之外**；後者為 **3,734 尚未在這些批次 overlay 結案＋1 已排除＋5 未決**。這是工作集合，不是已證實缺口或可新增授權數；也不表示其他地方沒有先前研究。[實際集合對帳與來源 hash](batch04-progress-docs-candidate/actual-set-reconciliation.json)可重算上述關係。下一批 SST 8 件仍在來源研究，**未計入 571／94**。
 
 歷史候選帳不變：**524＝30 晉升＋487 錯配＋6 官方無授權通知＋1 歸屬待核**；隔離 **494＝487＋6＋1＝370＋124**。新索引 follow-up 是另一組工作紀錄，不加到 524 或 494：
 
@@ -1724,13 +1732,13 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 
 **A／B／C 皆未整體完成。** A仍需有邊界的公司公報枚舉及逐案書目／NVM查核；B仍欠Claim1深度、現所有權、有效權利及全球同族；C需持續更新證據分層及對帳，並依既有規則完成未授權的完整驗收及發布決策。公司全量、有效權利、完整全球家族分母均UNKNOWN，不能用748／1,000舊目標或搜尋命中數計覆蓋率。
 
-本輪 AGY 文字 audit 已完成並閒置；沒有 429 或確認畫面阻塞，本次節點後不再新派批次。來源：[exclusive-index-batch03-crossbar-audit](exclusive-index-batch03-crossbar-audit.json)、[exclusive-index-batch03-everspin-audit](exclusive-index-batch03-everspin-audit.json)、[書目帳冊](verified-publications.json)、[本輪數量對帳](patent-count-batch03-reconciliation.md)、[完整集合與來源hash](patent-count-batch03-reconciliation.json)。本批新增 UI 驗證為 **3 個不同案例通過**：初跑 2 件通過，1 件測試預期未解碼 Markdown numeric entities；修正該預期後僅重跑受影響 1 件通過，產品碼未因該測試修正而更動。[3 案測試紀錄](C:/Users/Sam/Documents/Codex/2026-11-06/task/everspin-nvm-family-candidate/test-results.json)與[先前已通過的 38 案](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch02-focused-validation/summary.json)分開保留，**不能稱本輪重跑全41案**。
+本輪 AGY 文字 audit 已完成並閒置；沒有 429 或確認畫面阻塞，本次節點後不再新派批次。來源：[exclusive-index-batch03-crossbar-audit](exclusive-index-batch03-crossbar-audit.json)、[exclusive-index-batch03-everspin-audit](exclusive-index-batch03-everspin-audit.json)、[書目帳冊](verified-publications.json)、[本輪數量對帳](patent-count-batch03-reconciliation.md)、[完整集合與來源hash](patent-count-batch03-reconciliation.json)。本批新增 UI 驗證為 **3 個不同案例通過**：初跑 2 件通過，1 件測試預期未解碼 Markdown numeric entities；修正該預期後僅重跑受影響 1 件通過，產品碼未因該測試修正而更動。[3 案測試紀錄](everspin-nvm-family-candidate/test-results.json)與[先前已通過的 38 案](batch02-focused-validation/summary.json)分開保留，**不能稱本輪重跑全41案**。
 
 本批來源界線：US9019794B2 採一般 NVM 分組，不擴稱 MRAM；US8513636B2 的 priorityDate 保持 null，更正頁及印列／更正後母案日期另存 audit，不冒稱為首頁已核實欄位。
 
-[本輪實際套用回條](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch03-apply-receipt.json)記錄97檔與備份`C:\Users\Sam\Documents\Codex\2026-11-06\task\integration-backups\index-batch03-20261107T133801Z`。
+[本輪實際套用回條](index-batch03-apply-receipt.json)記錄97檔與備份`integration-backups\index-batch03-20261107T133801Z`。
 
-[套用後限定驗證](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch03-post-apply-check.json)於 2026-11-07T13:38:52.876Z 完成：實際中英文各557件（477＋80）、97檔hash一致、限定7衍生檔 `changed: []`、限定Git差異檢查exit0，只有LF／CRLF提示。沒有執行或宣稱完整掃描、整套測試或全站驗收。
+[套用後限定驗證](index-batch03-post-apply-check.json)於 2026-11-07T13:38:52.876Z 完成：實際中英文各557件（477＋80）、97檔hash一致、限定7衍生檔 `changed: []`、限定Git差異檢查exit0，只有LF／CRLF提示。沒有執行或宣稱完整掃描、整套測試或全站驗收。
 
 ---
 
@@ -1766,7 +1774,7 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 - [CrossBar 8 件來源 audit](exclusive-index-batch02-crossbar-audit.json)、[Nantero 8 件逐案 audit](exclusive-index-batch02-nantero-audit.json)、[AGY 文字覆核比較](exclusive-index-batch02-nantero-agy-comparison.json)。AGY 取回／文字審查與 Codex 獨立視讀分別記錄；不能稱兩次獨立視讀。
 - [本輪 529→541 數量對帳](patent-count-529-to-541-reconciliation.md)、[可重算 JSON](patent-count-529-to-541-reconciliation.json)、[前次 519→529 對帳](patent-count-519-to-529-reconciliation.md)。
 - [歷史候選396](candidate-adjudication-public.json)、[補充128](supplemental-tier2-128-adjudication.json)、[歷史轉讓](historical-attribution-followup-audit.json)、[YMC Claim 1](ymc-claim1-review-audit.json)。
-- [限定套用 manifest](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch02-integration/apply-manifest.json)、[候選保全核對](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch02-integration/root-verification.json)、[38 案局部驗證紀錄](C:/Users/Sam/Documents/Codex/2026-11-06/task/batch02-focused-validation/summary.json)。[實際套用回條](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch02-apply-receipt.json)記錄 2026-11-07T13:29:22+00:00、112 檔及原始備份 `C:/Users/Sam/Documents/Codex/2026-11-06/task/integration-backups/index-batch02-20261107T132922Z`；[套用後局部核對](C:/Users/Sam/Documents/Codex/2026-11-06/task/index-batch02-post-apply-check.json)於 2026-11-07T13:30:15.582665+00:00 通過，包含實際兩語 541／64、7 衍生檔 check 及限定 Git diff check。
+- [限定套用 manifest](index-batch02-integration/apply-manifest.json)、[候選保全核對](index-batch02-integration/root-verification.json)、[38 案局部驗證紀錄](batch02-focused-validation/summary.json)。[實際套用回條](index-batch02-apply-receipt.json)記錄 2026-11-07T13:29:22+00:00、112 檔及原始備份 `integration-backups/index-batch02-20261107T132922Z`；[套用後局部核對](index-batch02-post-apply-check.json)於 2026-11-07T13:30:15.582665+00:00 通過，包含實際兩語 541／64、7 衍生檔 check 及限定 Git diff check。
 - [US5410974A 索引來源調查](discovery-US5410974A-provenance-review.md)記錄既有異常描述在 normalize 時被簡化；未證實 citations 系統性混入。4301 原始索引未重新產生，最小保留描述 patch 僅留 task 提案。
 
 局部驗證共 **38 個獨立案例已滿足**：首次 37 通過／1 因測試環境缺少 frozen fixture 失敗，補齊 fixture 後只重跑受影響檔案 6 案並全部通過；**不是 43 個獨立測試**，也不是前一階段的 31 案或全套測試。限定 **7 個**衍生檔 check 的 `changed: []`；其餘頁面／功能未宣稱全站通過。原有 529 筆、396 原始候選與非專利區塊的保全依 manifest／root-verification；本文件任務沒有重跑建置或測試。
@@ -1872,9 +1880,9 @@ LSI兩件先前已依特定歷史契據收錄；維持印載LSI及保留license�
 
 本批新增的 `US6747310B2` 已在探索索引，`US7164603B2` 不在，因此由舊 496／15／3,790 變為 **497／14／3,790**，不是 498／13。這 3,790 是有限的索引待篩選集合，不是已證實缺少的授權專利或可新增資產數。
 
-本批 44 筆的流程來源為 **30 個已映射晉升結果＋14 個其他核實新增**；原候選 `US7269047B2` 對應真實公報 `US7269047B1`。跨廠商重建仍保留原錯配候選的隔離處置，因此不得將 14 簡化成「14 個 ID 不在歷史帳冊」。詳見[先前來源映射說明](C:/Users/Sam/Documents/Codex/2026-11-06/task/discovery-overlap-provenance-notes.md)；本批仍採同一分組原則。
+本批 44 筆的流程來源為 **30 個已映射晉升結果＋14 個其他核實新增**；原候選 `US7269047B2` 對應真實公報 `US7269047B1`。跨廠商重建仍保留原錯配候選的隔離處置，因此不得將 14 簡化成「14 個 ID 不在歷史帳冊」。詳見[先前來源映射說明](discovery-overlap-provenance-notes.md)；本批仍採同一分組原則。
 
-下一批 [8 件索引選案](C:/Users/Sam/Documents/Codex/2026-11-06/task/next-index-batch-selection.json)（4 Everspin＋4 eMemory）仍由 AGY 查證，**尚未納入已套用的 521／44**。依整合 owner 本次交接，首次 fetch 因 sandbox proxy `WinError 10013` 失敗，正走正常 native 單次權限流程執行同一腳本，並非繞過實際拒絕；額外點數保持 false。此為該批查證的執行狀態，不能算成成功取證。8 件均仍在 3,790 集合內，不能先算成新增核實成果，也不能先扣掉未核實工作量。
+下一批 [8 件索引選案](next-index-batch-selection.json)（4 Everspin＋4 eMemory）仍由 AGY 查證，**尚未納入已套用的 521／44**。依整合 owner 本次交接，首次 fetch 因 sandbox proxy `WinError 10013` 失敗，正走正常 native 單次權限流程執行同一腳本，並非繞過實際拒絕；額外點數保持 false。此為該批查證的執行狀態，不能算成成功取證。8 件均仍在 3,790 集合內，不能先算成新增核實成果，也不能先扣掉未核實工作量。
 
 ## A／B／C 剩餘工作與驗收
 
@@ -1890,11 +1898,11 @@ A／B／C 均未整體結案。相容的 C 工作是清楚展示分層、來源�
 
 - 本次帳冊子任務只讀指定 JSON／帳冊、套用回執與審查報告，並重新核對實際資料；未執行全專案掃描、整套測試、網路查證或產品寫入。產品的 17 檔套用由整合 owner 另行完成。
 - 檢查 521／44／477、原 396 與補充 128、524 處置加總、494 隔離與 1 件待核子集、中英文 ID 相同、1 件 Claim 1 範圍、8 件未納入候選及 4,301 互斥分區。
-- 已套用證據：[latest-patent-integration-receipt.json](C:/Users/Sam/Documents/Codex/2026-11-06/task/latest-patent-integration-receipt.json)，狀態 `applied-verified-bytes`、17 個限定檔案、保留逐檔 before／after SHA-256 與備份位置。
-- [historical-attribution-code-review.md](C:/Users/Sam/Documents/Codex/2026-11-06/task/historical-attribution-code-review.md) 記錄 24 tests、24 passed、0 failed、exit 0。整合 owner 另於本次交接回報實際中英文資料契約通過，以及 7 項產物範圍檢查 `changed: []`；本帳冊未重跑這些檢查，不把它們升格為全站驗收。
-- 原受影響範圍保全結果見 [preservation-check.json](C:/Users/Sam/Documents/Codex/2026-11-06/task/patent-integration-20261107/preservation-check.json)。
+- 已套用證據：[latest-patent-integration-receipt.json](latest-patent-integration-receipt.json)，狀態 `applied-verified-bytes`、17 個限定檔案、保留逐檔 before／after SHA-256 與備份位置。
+- [historical-attribution-code-review.md](historical-attribution-code-review.md) 記錄 24 tests、24 passed、0 failed、exit 0。整合 owner 另於本次交接回報實際中英文資料契約通過，以及 7 項產物範圍檢查 `changed: []`；本帳冊未重跑這些檢查，不把它們升格為全站驗收。
+- 原受影響範圍保全結果見 [preservation-check.json](patent-integration-20261107/preservation-check.json)。
 - 原帳冊 before SHA-256：`8ad3ea86da472534f8549d030c52453fdc72e654a55e6b4c3fd19d27d35fdbcc`，26,826 bytes。
-- 變更來源及實算結果見 [current-ledger-integration-candidate-report.json](C:/Users/Sam/Documents/Codex/2026-11-06/task/current-ledger-integration-candidate-report.json)。
+- 變更來源及實算結果見 [current-ledger-integration-candidate-report.json](current-ledger-integration-candidate-report.json)。
 
 ## 歷史快照原文（完整保留，不是本批現況）
 
@@ -1906,7 +1914,7 @@ A／B／C 均未整體結案。相容的 C 工作是清楚展示分層、來源�
 **快照日期**：2026-11-07
 **本地隔離候選目錄基準**：**519 筆**（477 筆保留之既有遺留紀錄［其承接之 legalStatus 分布為 426 筆 active、49 筆 expired、2 筆 unverified，全數未逐件重新比對真 PDF 首頁或最新官方維護狀態］＋ 42 筆公報首頁書目核實紀錄；見 [nvm-vendor-patent-maps.json](../../../data/nvm-vendor-patent-maps.json) 與 [nvm-vendor-patent-maps-en.json](../../../data/nvm-vendor-patent-maps-en.json)）
 > [!IMPORTANT]
-> **發布狀態說明**：519 筆僅為本隔離工作區（`patent-source-integrity`）中整理與對帳之**本機候選目錄**，**尚未發布、合併或推送至生產環境／主分支**。原始工作樹（`C:/Users/Sam/AI-Workspace/projects/nvm-hub`）主分支仍保留含有 1,000 筆之受污染目錄（477 筆遺留 ＋ 523 筆擴充候選）。未來發布需待使用者明確授權，但發布授權門禁**不阻塞**本地進行中之研究與資料工作。
+> **發布狀態說明**：519 筆僅為本隔離工作區（`patent-source-integrity`）中整理與對帳之**本機候選目錄**，**尚未發布、合併或推送至生產環境／主分支**。原始工作樹（`[workspace]/projects/nvm-hub`）主分支仍保留含有 1,000 筆之受污染目錄（477 筆遺留 ＋ 523 筆擴充候選）。未來發布需待使用者明確授權，但發布授權門禁**不阻塞**本地進行中之研究與資料工作。
 **歷史候選全集 (Source-Candidate Population)**：**524 筆** 跨兩份快照聯集之不同候選 ID（見 [candidate-adjudication-public.json](candidate-adjudication-public.json) 與 [supplemental-tier2-128-adjudication.json](supplemental-tier2-128-adjudication.json)）
 **隔離候選總數 (Quarantined Total)**：**496 筆**（包含 3 筆歸屬待核子集；見 [remaining-10-quarantine-source-plan.json](remaining-10-quarantine-source-plan.json)）
 **公開探索索引池 (Discovery Catalog)**：**4,301 筆** 唯一公報 ID（來自 16 個研究範圍、29 組查詢、5,099 次查詢觀察；經 Codex 獨立審查完成之最終對帳為：496 筆落於本機目錄 519 筆中、15 筆落於本機目錄外但屬歷史候選 524 筆範圍、3,790 筆不在兩者之中；此為探索索引 ID，非官方授權專利總量；見 [nvm-patent-discovery-catalog.json](../../../data/nvm-patent-discovery-catalog.json)）
