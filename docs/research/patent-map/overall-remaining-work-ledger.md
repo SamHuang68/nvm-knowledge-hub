@@ -1,3 +1,11 @@
+發布前本機路徑清理第二輪 — 2026-12-09
+
+本次不改任何資料紀錄；數字維持 845／462／383／382。第一輪（提交 1fa54cf）只處理四個檔：當時用來盤點的搜尋式漏掉了 JSON 內以跳脫反斜線寫成的路徑，「專利地圖與資料目錄已無本機路徑」的說法有誤。本輪依專案擁有者 2026-12-09「照建議執行 給你判斷」，用同一套規則處理 docs/research/patent-map 下所有仍含本機使用者資料夾路徑的已追蹤檔，以及兩份廠商專利地圖資料檔：共 135 個檔、155,803 處路徑前綴（任務資料夾前綴刪除、工作區改為「[workspace]」、使用者資料夾改為「[home]」）。其他內容不變，JSON 結構與非字串值逐一比對相同；衍生產物由儲存庫自己的建置重新產生。進度帳冊與修訂紀錄內文中專案擁有者的名字改為「專案擁有者」（19 處），與較新的紀錄寫法一致。
+
+已知事項：部分稽核檔記有其他稽核檔的位元組數與雜湊（例如來源綁定的 rAuditBinding，附有當時的提交編號），這些是清理前的位元組，可在提交 1fa54cf 或紀錄所附的提交取回，紀錄維持原樣。origin/main 上既有、不屬專利地圖的檔案（簡報腳本與驗證工具的預設路徑、兩份紀錄文件、SharePoint 匯入資料等）不在本次範圍。
+
+---
+
 發布前本機路徑清理 — 2026-12-09
 
 本次不改任何資料紀錄；數字維持 845／462／383／382。依專案擁有者 2026-12-09「照之前做法處理」，比照 2026-12-07 來源稽核檔補提交的做法，把本分支四個專利地圖檔中的本機路徑前綴機械替換掉：本帳冊（82 處、55 行）、sup128-batch04-macronix-part1-audit.json（78 處）、sup128-batch05-macronix-part2-audit.json（81 處）、ymc-official-pdf-followup-audit.json（1 處）。任務資料夾前綴刪除，只留相對路徑；工作區改為「[workspace]」；使用者資料夾改為「[home]」。其他內容不變，JSON 結構與非字串值逐一比對相同；本帳冊歷史快照段落中的路徑前綴也一併替換，其餘字元不變。
@@ -270,7 +278,7 @@ Claim72 實際進度 — 2026-11-23T16:02:04Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim72 在既有公報 US7116088B2（SST）加上一筆有界的 Claim 1 review（claim-review-batch72），Claim review 數由 307 增為 308；沒有新增公報或 metadata 紀錄。其餘 75 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：管線 27 步（第 6–17 步於隔離審查修正後重跑）exit 0，三個限定測試在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo），候選檢查與 guard-apply 寫入後之 postcheck（雙語 845／383／308、legacy 462、213 檔收據與七項有界產物無多餘變更）皆通過，基準為 Claim70 檢查點 eb5f016（845／462／383／307）。放寬規則：US7116088B2 於 Claim69 因三方紀錄 claim2StartAgrees 為 False 而擱置（既有 OpenAI API 請求項 2 讀值於行末斷字處與原頁讀取不同）。依 Sam 核准之放寬提案（「8 件提案全部照建議」）與 Host 的 Q1 裁決 (A)：只在行末斷字處恰一處連字號與空格之差、positionsAgree 為 True 且 AGY 起始讀值非空時放行，附字元級對照（root index 105，行末斷字於 110）；Q1 依據的四份檔案以雜湊釘選；請求項 1 不放寬，原頁讀取未改。本案走三方 Claim 1 分支（Claim 1 在 PDF21）：AGY 第二次讀取與原頁讀取逐字元相符；既有 OpenAI round-4 歷史讀值於請求項 2 行末斷字處差一處（如放寬規則）。圖像：既有 OpenAI round-5 附圖影像進入 PDF2、3、4，簡要說明影像進入 PDF13；PDF14 簡要說明影像依既有規則保留不進入。附圖分歧（AGY 於 PDF2、PDF3，既有 API 於 PDF2–4）依 Claim69 原頁檢視紀錄記錄，原頁讀取未改。零曝光。本批未納入（紀錄全數保留，不放寬其他關卡）：US7161218B2 與 US8513636B2 不在本批；US7112493B2、US7465589B2、US6982903B2、US6975539B2、US7139196B2 仍待後續批次。
+驗證與內容接受分開記錄：管線 27 步（第 6–17 步於隔離審查修正後重跑）exit 0，三個限定測試在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo），候選檢查與 guard-apply 寫入後之 postcheck（雙語 845／383／308、legacy 462、213 檔收據與七項有界產物無多餘變更）皆通過，基準為 Claim70 檢查點 eb5f016（845／462／383／307）。放寬規則：US7116088B2 於 Claim69 因三方紀錄 claim2StartAgrees 為 False 而擱置（既有 OpenAI API 請求項 2 讀值於行末斷字處與原頁讀取不同）。依 專案擁有者 核准之放寬提案（「8 件提案全部照建議」）與 Host 的 Q1 裁決 (A)：只在行末斷字處恰一處連字號與空格之差、positionsAgree 為 True 且 AGY 起始讀值非空時放行，附字元級對照（root index 105，行末斷字於 110）；Q1 依據的四份檔案以雜湊釘選；請求項 1 不放寬，原頁讀取未改。本案走三方 Claim 1 分支（Claim 1 在 PDF21）：AGY 第二次讀取與原頁讀取逐字元相符；既有 OpenAI round-4 歷史讀值於請求項 2 行末斷字處差一處（如放寬規則）。圖像：既有 OpenAI round-5 附圖影像進入 PDF2、3、4，簡要說明影像進入 PDF13；PDF14 簡要說明影像依既有規則保留不進入。附圖分歧（AGY 於 PDF2、PDF3，既有 API 於 PDF2–4）依 Claim69 原頁檢視紀錄記錄，原頁讀取未改。零曝光。本批未納入（紀錄全數保留，不放寬其他關卡）：US7161218B2 與 US8513636B2 不在本批；US7112493B2、US7465589B2、US6982903B2、US6975539B2、US7139196B2 仍待後續批次。
 
 分工與審查：原頁隔離讀取與 r1–r2 草稿由 Gemini 4 Neon Medium（Google）於 Claim69 撰寫；第二次影像讀取與 r1、r2 文字審查由 AGY gemini-4-hydrogen-high（Google，對 Neon 產出屬同供應商、不同模型、分開執行）完成，r2 必改 0 結案；Claim69 的原頁檢視與附圖分歧紀錄由 Claude 整合主控執行。Claim72 由 Grok Bot 執行者（xAI 路徑）代理主控：Q1 字元級對照與原頁讀取最終核對紀錄、以已執行之 Claim69／Claim70 工具計數替換衍生的根核准與管線工具、隔離審查封包，以及第 1、5–27 步、寫入與本機提交。
 
@@ -406,7 +414,7 @@ Claim63 實際進度 — 2026-11-20T04:03:05.052Z
 
 文字審查：AGY gemini-4-hydrogen-high（Gemini，與作者 Claude 跨供應商），每案每輪一次、一次一個執行。r1 八案（含後來擱置的 US6847087B2）共 4 項 Required（US8411485B2 3 項、US8450710B2 1 項），全部採納。r2 七案中 US6888190B2 與 US6952369B2 各 1 項 Required，採納後進 r3，r3 兩案 Required 0；其餘五案 r2 Required 0。五案於 r2、US6888190B2 與 US6952369B2 於 r3 定稿。OpenAI 與 Claude API 停用，未使用 API 文字審查。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。
 
-已知限制：隔離審查原排 Codex，attempt-1 遇用量限制、沒有回覆，未重試；依 Sam 2026-11-20 指示改由 AGY gemini-4-hydrogen-high 執行一輪（與作者 Claude 跨供應商；與文字審查者為同一供應商與模型，分開執行、輸入不同；不是 Codex）。該次回答 SUCCESS、無工具呼叫、reviewComplete 為 true、unreviewedFiles 為空，但為兩回合，runner 的單回合檢查停下、未寫結果收據；主控讀過事件後接受該回答（常設：只接受第二回合為 0 秒 user_input、接著一則與結構化輸出完全相同的 agent_response、再結束的形式，形式檢查腳本輸出附在處置紀錄），runner 檢查不變，未重跑。Required 1 項屬實（provenance 產生器文字，見上方勘誤，root approval 第 3 次執行只在 ERRATA 加一行）；可選 3 項皆屬實：兩項是已執行腳本的註解，不改，列入下次衍生的修正清單；一項是審查附件文字，在處置紀錄更正。審查後修正（ERRATA 一行）由主控以 diff 審查通過，未再送第二輪隔離審查。
+已知限制：隔離審查原排 Codex，attempt-1 遇用量限制、沒有回覆，未重試；依 專案擁有者 2026-11-20 指示改由 AGY gemini-4-hydrogen-high 執行一輪（與作者 Claude 跨供應商；與文字審查者為同一供應商與模型，分開執行、輸入不同；不是 Codex）。該次回答 SUCCESS、無工具呼叫、reviewComplete 為 true、unreviewedFiles 為空，但為兩回合，runner 的單回合檢查停下、未寫結果收據；主控讀過事件後接受該回答（常設：只接受第二回合為 0 秒 user_input、接著一則與結構化輸出完全相同的 agent_response、再結束的形式，形式檢查腳本輸出附在處置紀錄），runner 檢查不變，未重跑。Required 1 項屬實（provenance 產生器文字，見上方勘誤，root approval 第 3 次執行只在 ERRATA 加一行）；可選 3 項皆屬實：兩項是已執行腳本的註解，不改，列入下次衍生的修正清單；一項是審查附件文字，在處置紀錄更正。審查後修正（ERRATA 一行）由主控以 diff 審查通過，未再送第二輪隔離審查。
 
 擱置：US6847087B2 與 US7465589B2 如上；US7259410B2 依主控裁決續擱置。缺口表其餘項目不變。
 
@@ -560,7 +568,7 @@ Claim53 實際進度 — 2026-11-16T04:00:58.361Z
 
 文字審查：OpenAI API（gpt-6.1-sol，與作者 Claude 跨供應商）r1–r6；定稿 US10255980B2 為 r3，US9373398B1 為 r4，US6396743B1 為 r6，最後一輪各部分 Required 0。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）。
 
-已知限制：隔離審查第 1 輪（OpenAI，兩部分各四位審查者）18 項 Required 全數修正；第 2 輪 2a 一項 Required（provenance 產生器 rule 7 未核對三方紀錄與 root 複核）修正為 provenance 第 4 版；2b 的 OpenAI API 三次嘗試均為 HTTP 429（四位平行、單一序列、Sam 確認用量後再一次），Codex 第一次因用量上限未執行，改由 Codex（與作者跨供應商；與 OpenAI API 同供應商、不同通道）審查一次，三項 Required 修正後由主控審 diff 核可，未再經隔離審查。定稿管線步驟 7 的範本同批檢查因 claim53r 資料夾前綴而失敗，依主控裁決改為明確的資料夾名檢查，由主控核可、未經隔離審查。
+已知限制：隔離審查第 1 輪（OpenAI，兩部分各四位審查者）18 項 Required 全數修正；第 2 輪 2a 一項 Required（provenance 產生器 rule 7 未核對三方紀錄與 root 複核）修正為 provenance 第 4 版；2b 的 OpenAI API 三次嘗試均為 HTTP 429（四位平行、單一序列、專案擁有者 確認用量後再一次），Codex 第一次因用量上限未執行，改由 Codex（與作者跨供應商；與 OpenAI API 同供應商、不同通道）審查一次，三項 Required 修正後由主控審 diff 核可，未再經隔離審查。定稿管線步驟 7 的範本同批檢查因 claim53r 資料夾前綴而失敗，依主控裁決改為明確的資料夾名檢查，由主控核可、未經隔離審查。
 
 擱置：US10964388B2（API 封包含非 Claim 1 頁 PDF36、37，Claim 1 僅在 PDF36，API 分支無 packetPagesNotClaim1，列入缺口表）；US7259410B2（root 重看後維持 electromechanically，OpenAI 讀 electro-mechanically，等待跨供應商觀察者）。
 
@@ -740,7 +748,7 @@ Claim47 實際進度 — 2026-11-14T06:58:48.851Z
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Nantero 公報 US7294877B2、US7330709B2、US7335528B2、US7339401B2（index-batch10 來源）與 Everspin 公報 US8184476B2（index-batch03 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 207 增為 212；沒有新增公報或 metadata 紀錄。其餘 171 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim46 提交（07454f6）後的 R 為基準產生，隔離候選以 Claim46 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim46 的實際收據與交付紀錄）。依 Sam 2026-11-14「換用agy hydrogen」，AGY 改用 gemini-4-hydrogen-high：每案 Claim 1 一次、每張圖頁與圖式簡單說明頁各一次（共 27 次，皆為 attempt-1 完成）作為第二觀察者，文字審查也由 AGY hydrogen 擔任（跨供應商）。結案閘門改回 AGY 審查，並以 review-providers.json 的允許清單核對輪次與審查收據實際記錄的模型；定稿閘門也以同一清單核對每次 AGY 讀圖收據的模型。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim47-root-check/provenance-statements-v4-20261114.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 207 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim47-20261114T065829Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。本批候選以 Claim46 提交（07454f6）後的 R 為基準產生，隔離候選以 Claim46 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與計數；基準改為 Claim46 的實際收據與交付紀錄）。依 專案擁有者 2026-11-14「換用agy hydrogen」，AGY 改用 gemini-4-hydrogen-high：每案 Claim 1 一次、每張圖頁與圖式簡單說明頁各一次（共 27 次，皆為 attempt-1 完成）作為第二觀察者，文字審查也由 AGY hydrogen 擔任（跨供應商）。結案閘門改回 AGY 審查，並以 review-providers.json 的允許清單核對輪次與審查收據實際記錄的模型；定稿閘門也以同一清單核對每次 AGY 讀圖收據的模型。各案的時序、歸屬與觀察者說明由產生器依 root 讀取紀錄的寫入時間、各輸出的接收時間與 SHA 產生（任務工作區 claim47-root-check/provenance-statements-v4-20261114.json）；只對 AGY 讀值主張獨立觀察，API 讀值不主張。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 207 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim47-20261114T065829Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 接受範圍：五案的 Claim 1 都由 root 讀原頁並與觀察者逐字比對。五案的 AGY 原圖轉寫都與 root 逐字元一致；第 4 輪 API（OpenAI）轉寫在三案逐字元一致，US7330709B2 的 API 多寫了原頁沒有的「with」，US8184476B2 的 API 在 root 讀為冒號處寫成「[; or :]」（第 8 輪 API 標點檢查也讀為冒號），兩案都以原頁為準並記錄 root 註記。US7339401B2 的 Claim 1 跨 PDF 第 19 與第 20 頁，分兩段記錄。圖 1–3 與圖式簡單說明共 22 頁，每頁有一次 AGY 讀圖，其中 21 頁另有第 5 輪 API 讀圖；root 與兩者比對。AGY 讀圖在 US7294877B2 的 PDF 第 4、5、6 頁有差異，API 讀圖在 US7294877B2 第 6 頁與 US7339401B2 第 6 頁有差異（括號註記、連字號與破折號、大小寫、標號歸屬），root 回原頁放大重看後維持自己的讀法。US8184476B2 圖式簡單說明第 7 頁的第 6 輪 API 輸出來自另一種解析度的轉檔，未作為讀圖觀察者，該頁以 AGY 與 root 為準。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。
 
@@ -814,7 +822,7 @@ A／B／C 仍進行中；公司分母與覆蓋率仍未知。H524、D4301、Weeb
 
 Legacy477 實際進度 — 2026-11-12T16:11:38.466Z
 
-隔離工作庫的唯一公報由 860 筆變為 845 筆：462 筆 legacy 與 383 筆 source-reviewed metadata；383 筆中有 194 筆 Claim 1 review，與前一檢查點相同。本批依 Sam 2026-11-12 核准（「照建議落地 請使用API流量」，經主控轉達）落地 477 筆 legacy 的公報首頁核對結果。321 筆依首頁更正題名、發明人、公告日、優先權日、受讓人／身分與 PDF 來源日期（中英一致），並加上申請號、申請日、種類碼、印載題名、首頁來源（含 PDF SHA-256）與首頁核對紀錄；舊敘述欄位與 recordStatus 不變，未升級為 source-verified。首頁受讓人為他廠的 15 筆（Nantero 9、Everspin 5、NSCore 1）移到既有 candidateRecords 隔離，保留原紀錄、首頁證據與理由；候選帳冊加 15 筆「已查錯配／無法支持原歸屬」，候選由 396 筆增為 411 筆。首頁未印載的 94 個顯示值改為空值：69 個優先權日，以及上峰（Attopsemi）25 筆的受讓人（身分改為發明人、首頁未印受讓人）。缺原件的 141 筆、383 筆 source-verified 與 194 筆 Claim review 都不變。
+隔離工作庫的唯一公報由 860 筆變為 845 筆：462 筆 legacy 與 383 筆 source-reviewed metadata；383 筆中有 194 筆 Claim 1 review，與前一檢查點相同。本批依 專案擁有者 2026-11-12 核准（「照建議落地 請使用API流量」，經主控轉達）落地 477 筆 legacy 的公報首頁核對結果。321 筆依首頁更正題名、發明人、公告日、優先權日、受讓人／身分與 PDF 來源日期（中英一致），並加上申請號、申請日、種類碼、印載題名、首頁來源（含 PDF SHA-256）與首頁核對紀錄；舊敘述欄位與 recordStatus 不變，未升級為 source-verified。首頁受讓人為他廠的 15 筆（Nantero 9、Everspin 5、NSCore 1）移到既有 candidateRecords 隔離，保留原紀錄、首頁證據與理由；候選帳冊加 15 筆「已查錯配／無法支持原歸屬」，候選由 396 筆增為 411 筆。首頁未印載的 94 個顯示值改為空值：69 個優先權日，以及上峰（Attopsemi）25 筆的受讓人（身分改為發明人、首頁未印受讓人）。缺原件的 141 筆、383 筆 source-verified 與 194 筆 Claim review 都不變。
 
 契約變更（主控 2026-11-12 選 A）：R 的驗證器原本要求 legacy 紀錄的優先權日與受讓人必填，身分只能是受讓人或申請人。本批修改 scripts/nvm-vendor-patent-maps-ui.mjs 三處：一、legacy 紀錄有綁定首頁 PDF SHA 的首頁核對紀錄、且核對欄位含優先權日時，優先權日可為空；二、受讓人只有在身分為發明人且首頁未印受讓人時可為空，判斷沿用 source-verified 的 validatePublicationIdentity；三、卡片與 Markdown 遇空值顯示「首頁未印載」（英文 Not printed on the front page），不印出 null。沒有首頁核對紀錄的 legacy 紀錄照舊必填，source-verified 規則不變。變更集附的 sourceIntegrity 沒有寫入：這個欄位在 legacy 案卷代表整份敘述是依這份 PDF 判讀，與實情不符（敘述判讀日 2026-10-15 早於 PDF 抓取日）；PDF SHA 保留在 frontPageSource 與 metadataReview，主控同意。
 
@@ -904,7 +912,7 @@ Claim39 實際進度 — 2026-11-12T06:00:26.765Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata。本批在既有 Attopsemi 公報 US8576602B2、US8649203B2、US8760904B2、US8848423B2、US8854859B2（index-batch16 來源）各加上一筆有界的 Claim 1 review，Claim review 數由 177 增為 182；沒有新增公報或 metadata 紀錄。其餘 201 筆尚無 Claim review 的來源核實紀錄是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。寫入前，R 有一個非本流程的 commit 56413c1（只改中文地圖，860 筆變為 722 筆；英文地圖與衍生產物未同步）；依 Sam 2026-11-12 決定以 aedd452 還原，內容回到 a71a0e6（860／383／177），本批候選以還原後的 R 為基準產生。隔離候選以 Claim38 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與 Claim38 基準收據，並依案件分兩種 Claim 1 綁定）；Claim38 腳本本身未另送隔離審查。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 177 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim39-20261112T060013Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
+驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）。寫入前，R 有一個非本流程的 commit 56413c1（只改中文地圖，860 筆變為 722 筆；英文地圖與衍生產物未同步）；依 專案擁有者 2026-11-12 決定以 aedd452 還原，內容回到 a71a0e6（860／383／177），本批候選以還原後的 R 為基準產生。隔離候選以 Claim38 實際套用的 builder 與流程腳本衍生（改案號、批次名稱與 Claim38 基準收據，並依案件分兩種 Claim 1 綁定）；Claim38 腳本本身未另送隔離審查。候選產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 177 筆 review 與其他內容。Root 以任務工作區備份 `integration-backups/claim39-20261112T060013Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
 五案的接受範圍：Claim 1 有兩種觀察方式。US8576602B2、US8848423B2 的 AGY 自動 read_file 轉寫完成，與 root 先自讀的原頁讀法逐字一致，第 4 輪 API（OpenAI）結果在同一份三方紀錄中比對；US8848423B2 的 API 轉寫漏了一個「on」，以原圖為準記錄。US8649203B2、US8760904B2、US8854859B2 的 AGY Claim 1 轉寫被 Gemini 內容安全過濾器擋下，依主控 2026-11-10 決定不重試，改以第 4 輪 API 原圖轉寫作為獨立觀察者，root 與 API 的字詞完全一致（US8649203B2、US8760904B2 各有一處 root 為空格、API 為換行）。Claim 1 頁面：US8576602B2 PDF 第 51 頁、US8649203B2 第 52 頁、US8760904B2 第 54 頁、US8848423B2 第 71 頁、US8854859B2 第 55 頁。附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。圖 1–3 頁由第 5 輪 API（第一觀察者）與 AGY 自動 read_file（第二觀察者，每次最多兩頁，連同圖式簡單說明頁）讀取；US8848423B2 PDF 第 8–9 頁的 AGY 讀圖因輸出超過 token 上限失敗，依主控決定未重跑，這兩頁只用 API 加 root。root 先記下自己的讀法再逐頁比對；AGY 的圖式簡單說明轉寫有兩處與原圖不一致，以原圖為準記錄。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；AGY 文字審查未被過濾器擋下。r1：Required 17（採納 7、不採納 2、於 r2 送審包補列證據 8），Optional 13（採納 6、不採納 3、補列證據 4）；多數意見來自 r1 送審包漏列 root 記錄的圖面文字。另有兩處是 root 紀錄本身的錯誤，重讀原頁後更正並放入 r2 送審包：US8649203B2 請求項 9 為依附項（依附請求項 1）；US8854859B2 的附屬項說明漏了請求項 28。r2 覆核：五案 Required 0，全部以 r2 定稿（US8576602B2 的 r2 與 r1 位元組相同）；US8854859B2 的 r2 第一次因 AGY 串流中斷沒有結果，依主控決定以同一送審包重跑一次。各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
@@ -1008,7 +1016,7 @@ Metadata35 實際進度 — 2026-11-09T07:25:00.730Z
 
 隔離工作庫有 860 筆唯一公報：477 筆 legacy 與 383 筆 source-reviewed metadata；其中 156 筆具有另列 Claim review，227 筆 source-reviewed 尚無 Claim review。Metadata35 在已完成 Claim33 的 853／477／376／156 基準上新增七件書目資料（eMemory US10255980B2、US10181342B2；SST US11908513B2；CrossBar US11222696B1、US10964388B2；Adesto US10636480B2、US9373398B1），Claim review 增量為零。227 筆缺 Claim review 只是本地深度審查待辦，不是全公司專利分母，也不是已證實的專利缺口。
 
-依 Sam 2026-11-09「同意下載並續做」，本批原件只下載清單內檔案、每個請求一次、不重試、不換來源：15 個 HTTP 請求（HTML 8、PDF 7），七份 PDF 共 254 頁。US12665028B2（SST）的頁面回 200 但沒有 citation_pdf_url，未改用其他來源，記為 acquisition pending、未寫入；Batch32 的三件歷史 pending 亦不變。US11908513B2 全 49 頁無原生文字，作者逐頁看圖。
+依 專案擁有者 2026-11-09「同意下載並續做」，本批原件只下載清單內檔案、每個請求一次、不重試、不換來源：15 個 HTTP 請求（HTML 8、PDF 7），七份 PDF 共 254 頁。US12665028B2（SST）的頁面回 200 但沒有 citation_pdf_url，未改用其他來源，記為 acquisition pending、未寫入；Batch32 的三件歷史 pending 亦不變。US11908513B2 全 49 頁無原生文字，作者逐頁看圖。
 
 角色與驗證分開記錄：作者為 Claude 子代理，獨立 peer 為 AGY（Gemini，跨供應商）自行讀原頁，root（Claude）自讀七件首頁書目與範圍頁並寫入 gate 1 驗證器。AGY peer 第一次比對只因格式差異（發明人附居住地、PCT 號在 pctData）未對齊，比對器修正後七件全數接受，兩版均保留。14 個雙語來源 builder 案例在唯一一次執行中全數通過。候選以 Batch34 實際套用版衍生（scaffold r1 修正零 pending 斷言、r2 時鐘來源如實標示），檢查並保留既有 853 筆、156 筆 Claim review、家族屬性與七個指定產物；Root 以備份 `integration-backups\index-batch35-20261109T064616Z` 套用 202 個檔案。第一次 postcheck 因檢查器沿用 Batch34「每家族兩件」的假設（本批 SST 只有一件）而失敗，資料本身正確；經主控同意以只修此處的 r1 檢查器重跑一次後通過，兩次證據均保留。本段只在該 postcheck 與現行資料相符後寫入。
 
@@ -1024,7 +1032,7 @@ Claim33 實際進度 — 2026-11-09T05:06:44.085Z
 
 驗證與內容接受分開記錄：三個限定測試（來源／builder、保全與三個負向綁定、雙語呈現）在唯一一次執行中通過（3 通過，0 失敗／取消／略過／todo）；三個無效綁定變異是測試 2 內的斷言，四案兩語各做一次。隔離候選以上一批實際套用的 builder 衍生（只改案號、數量與批次名稱；最後 closure 仍為對最終位元組的 AGY 跨供應商覆核）產生並檢查七個指定專利產物，兩語地圖與 verified-publications 反向比對保留既有 metadata、先前 152 筆 review 與其他內容。Root 以備份 `integration-backups\claim33-20261109T050610Z` 套用該候選後，實際收據、雙語資料與七產物 postcheck 均通過。本段只在該 postcheck 與現行資料相符後寫入。
 
-四案的接受範圍：Claim 1 文字（AGY 原圖轉錄，root 逐字對照原頁影像：US9530460B2 PDF 第 18 頁、US11849577B2 第 28–29 頁、US9633723B2 第 31 頁、US9627441B2 第 31 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。依 Sam 2026-11-09「改由 AGY 負責」，獨立原圖觀察改由本機 AGY（Gemini，跨供應商）擔任：四案 Claim 1 頁由 Sam 手動派工（AGY 內部 log 未讀，以 Sam 貼回的畫面紀錄加 root 查證），US11849577B2 PDF 第 29 頁與四案圖 1–3 頁由只放行該案 PNG 的自動 read_file 執行各跑一次，root 另行逐頁查核。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 共 10 項，全數修正），r2 由 AGY 對最終位元組再覆核，四案 Required 皆為 0。US11849577B2 全文無原生文字層，說明書只讀 PDF 第 24–25 頁；US9627441B2 第 1–3 圖為雙極電晶體實施例，對應請求項 1 場效電晶體的第 5–6 圖未對齊；各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
+四案的接受範圍：Claim 1 文字（AGY 原圖轉錄，root 逐字對照原頁影像：US9530460B2 PDF 第 18 頁、US11849577B2 第 28–29 頁、US9633723B2 第 31 頁、US9627441B2 第 31 頁）、附屬項只記邊界、圖 1–3 對齊並以說明書原文歸屬、說明書只限揭露範圍。依 專案擁有者 2026-11-09「改由 AGY 負責」，獨立原圖觀察改由本機 AGY（Gemini，跨供應商）擔任：四案 Claim 1 頁由 專案擁有者 手動派工（AGY 內部 log 未讀，以 專案擁有者 貼回的畫面紀錄加 root 查證），US11849577B2 PDF 第 29 頁與四案圖 1–3 頁由只放行該案 PNG 的自動 read_file 執行各跑一次，root 另行逐頁查核。草稿由 Claude root 撰寫並處置所有意見（作者與 root 為同一代理）；r1 經 AGY 獨立覆核（Required 共 10 項，全數修正），r2 由 AGY 對最終位元組再覆核，四案 Required 皆為 0。US11849577B2 全文無原生文字層，說明書只讀 PDF 第 24–25 頁；US9627441B2 第 1–3 圖為雙極電晶體實施例，對應請求項 1 場效電晶體的第 5–6 圖未對齊；各案第 1–3 圖以外的圖式未對齊。現行標題、法律狀態、所有權、全球同族與量測性能仍未核實。
 
 US10910561B1 仍排除：Claim 1 第三個材料公式的字形未解，既有 metadata 不變。
 
@@ -1922,9 +1930,9 @@ A／B／C 均未整體結案。相容的 C 工作是清楚展示分層、來源�
 
 ---
 
-## 一、高層對帳摘要：專利地圖整體進度與邊界 (Executive Summary for Sam)
+## 一、高層對帳摘要：專利地圖整體進度與邊界 (Executive Summary for the project owner)
 
-為回答 Sam 關於「專利地圖整體還剩多少工作」的核心問題，本帳冊依據真實工作樹現況、不可變稽核回執與公報證據建立對帳：
+為回答 專案擁有者 關於「專利地圖整體還剩多少工作」的核心問題，本帳冊依據真實工作樹現況、不可變稽核回執與公報證據建立對帳：
 
 1. **候選身分審查已全數完成分類／處置 (524 / 524 筆 classified/dispositioned)**：
    - 歷史候選全集共 **524 筆**（原 396 帳冊 396 筆 ＋ 補充 128 帳冊 128 筆，兩帳冊交集為 0 筆、聯集為 524 筆；先前所載 395 筆係指原 396 候選中有 395 筆落於受污染之 523 筆目錄中：`395 + 128 = 523`、`395 + 1 = 396`；見 [supplemental-tier2-128-candidate-ledger.json](supplemental-tier2-128-candidate-ledger.json)）。
@@ -1960,7 +1968,7 @@ A／B／C 均未整體結案。相容的 C 工作是清楚展示分層、來源�
 | **Phase A：Stage 16**<br>(eMemory, Attopsemi, Floadia) | • 原 122 筆候選分類處置完成（20 筆確認錯配；2 筆 `US7936605B2`、`US11232837B2` 經官方公報勘誤確認未授權轉為 `official-no-grant`）<br>• 有界別名查詢完成（力旺 439、上峰［Attopsemi］76、Floadia 26） | • 核實專利之 Claim 1 深度導讀未補<br>• 力旺自報 1,370+ 件中之美國 NVM 子集清冊尚未建立<br>• 力旺與 PUFsecurity 集團專利重疊未拆分 | 候選分母：122 筆（100% 已分類）；全球母體：未知 (UNKNOWN)（各廠定性宣稱口徑互不相容） | • 官方勘誤案以 Official Gazette 勘誤公告為唯一依據<br>• 跨公司集團重疊專利需逐筆區分 | **無阻塞 (Unblocked)**；原 2 筆 HTTP 404 案已由官方公報勘誤完全解決 |
 | **Phase B：Stage 17**<br>(SST, Kilopass, Sidense, YMC, NSCore, AEON) | • 原 125 筆候選＋1 筆替代案分類處置完成（1 筆晉升 `US7269047B1`、7 筆錯配、1 筆替代案 `US6794249B2` 錯配隔離）<br>• **YMC `US12755787B2` 取得官方 11 頁 PDF 首頁核對晉升**（[ymc-official-pdf-followup-audit.json](ymc-official-pdf-followup-audit.json)）<br>• 公開候選枚舉（SST 998、Kilopass 80、Sidense 33、NSCore 30、YMC 27） | • **`US6747310B2`（Actrans 轉讓 SST）官方轉讓紀錄調得，契約 PDF 內容審核中（維持歸屬待核）**<br>• SST 主查詢分頁達邊界（約 4,432 筆需按年份分區查詢）<br>• AEON 業務移轉專利清冊未完整建立 | 候選分母：126 個不同 ID（100% 已分類）；全球母體：未知 (UNKNOWN)（各廠定性宣稱口徑互不相容） | • `US6747310B2` 需完成 Reel 017776 Frame 0765 官方契約全文審查<br>• YMC 專利已具備官方 PDF 需補齊 Claim 1 | **進行中 (In Progress)**：官方轉讓記錄及契約 PDF 已調得，正進行逐頁內容視讀審核 |
 | **Phase B：Stage 18**<br>(Adesto, Macronix, Spin Memory) | • 127 筆補充候選分類處置完成（3 筆旺宏更正晉升 `US7187590B2`、`US7440328B2`、`US8094493B2`；119 筆錯配；2 筆歸屬待核 `US6985378B2`、`US7164603B2`；3 筆經官方公報確認未授權轉為 `official-no-grant`：`US9666795B2`、`US7692965B2`、`US7706187B2`；合計 127 筆）<br>• 4 筆跨廠商獨立核實案納入（見 [special-and-cross-vendor-cases-audit.json](special-and-cross-vendor-cases-audit.json)）<br>• 公開候選收錄（Adesto 187、Macronix 1,042［主查詢 q1 遭遇前端 UI 上限觀察得 999 筆唯一 ID；q2 部分枚舉 100 筆唯一 ID 且淨增 43 筆；q3 2 筆皆已包含於前述集合；聯集去重為 1,042 筆，存在 q1 介面上限與 q2 部分枚舉之待辦 backlog］） | • **`US6985378B2` 官方轉讓紀錄調得（Axon 案），契約 PDF 審核中（歸屬待核）**<br>• **`US7164603B2` 官方轉讓紀錄調得（發明人轉讓旺宏），契約 PDF 審核中（歸屬待核）**<br>• Spin Memory 尚未建立公開索引查詢範圍<br>• 三家廠商宣稱總量尚未取得官方年報與 10-K 原件拆分 | 補充候選分母：127 筆（100% 已分類；注意：Stage 18 原始規劃目標與 127 筆受污染輸入口徑不同）；全球母體：未知 | • 兩案需完成官方轉讓契約全文審查（Reel 014217/0618、015194/0809）<br>• 取得 Adesto 10-K 與旺宏年報 NVM 專利清冊 | **進行中 (In Progress)**：官方轉讓記錄及契約 PDF 已調得，正進行逐頁內容視讀審核 |
-| **Phase C：介面、拓撲與發布**<br>(UI, Topology, Topics) | • 本機雙語專利地圖、搜尋介面與知識主題已同步至 519 筆本機目錄（見 [unresolved-notices-ui-regeneration-receipt.json](unresolved-notices-ui-regeneration-receipt.json)）<br>• 10 個代表根案家族拓撲已建立（86 節點、102 條已納入關係；僅為 Google Patents 索引導向之引用／同族參照，非 DOCDB 官方同族資料庫審查、非法律所有權證明，亦不含額外外國專利全文 PDF） | • **發布至生產環境／主分支**（受限於未來顯式授權門禁，非當前研究阻塞）<br>• 42 筆核實專利之 Claim 1 深入技術導讀尚未展開<br>• Sidense 一條 PCT 父案部分延續關係待釐清 | 本機目錄分母：519 筆；家族拓撲：10 個根案 | • 經由 Sam 明確授權後方可合併與發布主分支<br>• Claim 1 導讀需依真實公報全文提煉技術特徵 | **解阻 (Unblocked for research)**；發布為未來里程碑，不阻礙進行中研究 |
+| **Phase C：介面、拓撲與發布**<br>(UI, Topology, Topics) | • 本機雙語專利地圖、搜尋介面與知識主題已同步至 519 筆本機目錄（見 [unresolved-notices-ui-regeneration-receipt.json](unresolved-notices-ui-regeneration-receipt.json)）<br>• 10 個代表根案家族拓撲已建立（86 節點、102 條已納入關係；僅為 Google Patents 索引導向之引用／同族參照，非 DOCDB 官方同族資料庫審查、非法律所有權證明，亦不含額外外國專利全文 PDF） | • **發布至生產環境／主分支**（受限於未來顯式授權門禁，非當前研究阻塞）<br>• 42 筆核實專利之 Claim 1 深入技術導讀尚未展開<br>• Sidense 一條 PCT 父案部分延續關係待釐清 | 本機目錄分母：519 筆；家族拓撲：10 個根案 | • 經由 專案擁有者 明確授權後方可合併與發布主分支<br>• Claim 1 導讀需依真實公報全文提煉技術特徵 | **解阻 (Unblocked for research)**；發布為未來里程碑，不阻礙進行中研究 |
 
 ---
 
@@ -2059,7 +2067,7 @@ A／B／C 均未整體結案。相容的 C 工作是清楚展示分層、來源�
 
 ### 工作流 5：主分支發布與生產環境部署 (P5，工程結案)
 - **現況**：目前所有修復、對帳與目錄重建均位於本隔離 worktree（`patent-source-integrity`），原始工作樹仍維持舊狀。
-- **驗收條件**：取得 Sam 對版本發布、合併主分支之明確指示後，依 Git 規範執行乾淨提交與部署。
+- **驗收條件**：取得 專案擁有者 對版本發布、合併主分支之明確指示後，依 Git 規範執行乾淨提交與部署。
 - **阻塞狀態**：**未來顯式授權門禁 (Future Authorization Gate)**；未獲指示前不執行 merge / push，但**不阻塞**上述研究工作之推進。
 
 ---
