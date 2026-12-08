@@ -88,12 +88,12 @@ const draftProfiles = [
     profile: 'Emerging NVM (MRAM / ReRAM)',
     family: 'Emerging BEOL NVM (STT-MRAM / OxRAM ReRAM)',
     contract: 'Fast byte-addressable persistent state with high endurance',
-    nodeLens: 'Advanced foundry backend modules (22nm, 16nm, 12nm, N7 available from select foundries)',
+    nodeLens: 'Advanced foundry backend modules (22nm/16nm/12nm qualified or production options across select foundries; 6nm/5nm remain R&D — no general N7 volume eMRAM/eRRAM PDK established)',
     updateModel: 'Direct memory-mapped write without block erase',
     strongestFit: 'Low-latency persistent cache, AI edge inference weight storage, battery-less sensors',
     boundary: 'Magnetic field sensitivity (MRAM) and retention distribution tails (ReRAM) need qualification',
-    evidenceStatus: 'Foundry Qualified (22nm/16nm)',
-    latency: 'Very Low (10-30 ns read/write)',
+    evidenceStatus: 'Foundry Qualified (22nm/16nm eMRAM; 40/28/22/12nm eRRAM per named foundry)',
+    latency: 'STT-MRAM: tens of ns read/write pulse (sub-10 ns trades retention); ReRAM: fast read, write spans ns cell pulse to µs–ms full product write cycle',
     busExposure: 'Internal bus',
     bomCost: 'Medium (3-5 extra BEOL masks)'
   },
@@ -171,10 +171,10 @@ const draftProfiles = [
     id: 'hbm4_logic_base_die_repair',
     profile: 'HBM4 Logic Base Die 0-Mask AntiFuse Post-Packaging Repair',
     family: '0-Mask AntiFuse OTP + Advanced Packaging Post-Package Repair (PPR)',
-    contract: 'Post-hybrid-bonding irreversible ohmic Si-filament repair (R_on < 100 Ω); zero thermal rebound at 260°C reflow; autonomous BIRA rerouting of failed micro-bumps & TSV lanes',
-    nodeLens: 'Logic CMOS Base Die nodes: TSMC 12FFC+/N3P, Samsung 4nm LPP, Micron Logic Evaluation',
+    contract: 'Post-hybrid-bonding irreversible dielectric-breakdown conduction path (resistance depends on stack and programming conditions, not a fixed <100 Ω constant); avoids eFuse electromigration grow-back with 260°C reflow stability verified per macro; BIRA/hPPR candidate for failed micro-bumps & TSV lanes',
+    nodeLens: 'Logic CMOS Base Die nodes: TSMC 12FFC+/N3P, Samsung 4nm FinFET (SF4), Micron Logic Evaluation',
     updateModel: 'Wafer sort (KGD) + Post-Cu-Cu bonding hPPR + dynamic mission-profile sPPR repair via internal FuseBox',
-    strongestFit: 'HBM4 16-Hi/24-Hi 2048-bit Wide-IO, 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair',
+    strongestFit: 'HBM4 4/8/12/16-Hi 2048-bit Wide-IO (per JEDEC JESD270-4), 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair',
     boundary: 'Probe card contact force strictly bounded (<=0.35 gf/pin, scrub depth <=2.0 nm) to protect CMP pads; thermal margin verified up to 125°C-150°C Tj',
     evidenceStatus: 'JEDEC JESD270-4 HBM4 Reference · TSMC 3DFabric / Samsung I-Cube Architecture · Probe Card Consortium Baseline (MPI / CHPT / FormFactor)',
     latency: 'Zero-cycle on-die address remapping (pure combinational mux decode)',
@@ -185,7 +185,7 @@ const draftProfiles = [
 
 // 保留原稿數值供工程審查；它們不能自動成為已驗證的產品規格或認證。
 const reviewScopes = {
-  sram_puf_secure_storage: 'The 1.5B+ figure is a vendor-aggregated portfolio claim, not shipments of this Secure Storage implementation. Node availability, certifications, latency and the combined architecture require separate product-specific evidence.',
+  sram_puf_secure_storage: 'Portfolio-scale deployment narratives do not establish shipments of this specific Secure Storage implementation. Node availability, certifications, latency and the combined architecture require separate product-specific evidence.',
   conventional_otp: 'Shipment totals, node range and timing refer to an illustrative technology-family comparison. A named macro and its qualification report are required; one RP2350 attack does not prove every OTP implementation vulnerable.',
   otp_puf_tunneling: 'Dielectric-breakdown tunneling is the mechanism described by this draft, not a verified identification of every OTP PUF. Shipment totals, helper-data requirements and certification lineage need named-product sources.',
   discrete_secure_element: 'SE050 is a named example, not evidence that every discrete secure element shares the same certification, memory technology or latency. Verify the exact device, certificate and secure-channel threat model.',
@@ -200,18 +200,38 @@ const reviewScopes = {
   hbm4_logic_base_die_repair: 'JEDEC HBM4 standards, foundry logic base die nodes (TSMC 12nm/3nm, Samsung 4nm) and advanced probe card vendor specifications define target architectural parameters. Exact ohmic filament resistance, repair yields, CMP scrub depths, and qualification tiers require device-specific and foundry-specific qualification data.',
 };
 
+const profileSources = {
+  bcd_power_pmic_trim: [{
+    product: 'NeoMTP',
+    url: 'https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP',
+    fields: ['family', 'contract', 'updateModel'],
+    claim: 'Floating-gate programming and erase support a rewritable NeoMTP mechanism; exact operating budgets require the selected IP.',
+    limitation: 'Does not substantiate the draft platform list, certification grade, accuracy, latency or savings.',
+    checkedAt: '2026-09-19',
+  }],
+  mram_reram: [{
+    product: 'TSMC 2025 Annual Report Ch.5 (eMRAM / eRRAM)',
+    url: 'https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf',
+    fields: ['nodeLens', 'evidenceStatus'],
+    claim: 'Documents TSMC 16nm Grade 1 MRAM qualification, N12e RRAM consumer qualification, and 22nm RRAM 100k-cycle qualification; does not establish N7 volume eMRAM/eRRAM PDK.',
+    limitation: 'Does not establish uniform cross-foundry mask counts, cell latency, or customer shipment volumes.',
+    checkedAt: '2026-12-09',
+  }],
+  hbm4_logic_base_die_repair: [{
+    product: 'JEDEC JESD270-4 (HBM4)',
+    url: 'https://www.jedec.org/standards-documents/docs/jesd270-4',
+    fields: ['strongestFit', 'evidenceStatus'],
+    claim: 'JESD270-4 specifies 4/8/12/16-Hi HBM4 stacks and a 2048-bit interface (maximum 16-Hi in the standard).',
+    limitation: 'Standard defines interface and stack options; fuse physics, macro R_on, probe contact force, and yield depend on named products.',
+    checkedAt: '2026-12-09',
+  }],
+};
+
 export const nvmIpSpecs = draftProfiles.map(profile => ({
   ...profile,
   evidenceReview: {
     status: 'source-needed',
     scope: reviewScopes[profile.id],
-    sources: profile.id === 'bcd_power_pmic_trim' ? [{
-      product: 'NeoMTP',
-      url: 'https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP',
-      fields: ['family', 'contract', 'updateModel'],
-      claim: 'Floating-gate programming and erase support a rewritable NeoMTP mechanism; exact operating budgets require the selected IP.',
-      limitation: 'Does not substantiate the draft platform list, certification grade, accuracy, latency or savings.',
-      checkedAt: '2026-09-19',
-    }] : [],
+    sources: profileSources[profile.id] || [],
   },
 }));

@@ -1855,7 +1855,7 @@
           <button class="f1-chapter-toggle" type="button" aria-expanded="false" aria-controls="f1-chapters"><span data-lang="zh">章節導覽</span><span data-lang="en">Chapters</span><span class="f1-current-chapter">00</span><span aria-hidden="true">⌄</span></button>
           <div class="rail-header">
             <span class="rail-title"><span data-lang="zh">章節導覽</span><span data-lang="en">CHAPTERS</span></span>
-            <span class="rail-tag">00–09</span>
+            <span class="rail-tag">00–10</span>
           </div>
           <nav class="hub-nav-pills" id="f1-chapters" aria-label="Chapter navigation" data-aria-en="Chapter navigation" data-aria-zh="章節跳轉">
             <a class="nav-pill lens-node-item active" href="#abstract">
@@ -2072,8 +2072,8 @@
                 <span data-lang="en"><b>Weak Inversion Diffusion:</b> Governed by Boltzmann statistics; subthreshold swing <em>S</em> = ln(10) &middot; (<em>k</em><sub>B</sub><em>T</em>/<em>q</em>) &middot; <em>m</em> where <em>m</em> = 1 + <em>C</em><sub>dep</sub>/<em>C</em><sub>ox</sub> &gt; 1. At 300 K (thermal voltage &approx; 25.85 mV), the physical thermodynamic limit is <b>59.5 mV/dec &approx; 60 mV/dec</b>.</span>
               </li>
               <li>
-                <span data-lang="zh"><b>SRAM 待機功耗本質：</b>6T SRAM 關閉通道仍受次閾值漏電與閘極穿隧制約，隨接面溫度升高呈指數級惡化；而 AntiFuse 的已編程微絲為永久金屬態/歐姆通道，未編程單元待機漏電 &lt;0.01 pA/cell，具備極致低功耗靜態優勢。</span>
-                <span data-lang="en"><b>Standby Power Implications:</b> 6T SRAM remains bounded by subthreshold diffusion and gate tunneling, degrading exponentially at elevated junction temperatures. In contrast, unprogrammed AntiFuse cells exhibit sub-0.01 pA/cell leakage.</span>
+                <span data-lang="zh"><b>SRAM 待機功耗本質：</b>6T SRAM 關閉通道仍受次閾值漏電與閘極穿隧制約，隨接面溫度升高呈指數級惡化；而採厚閘氧／I/O 氧化層之未編程 AntiFuse 單元在常溫小偏壓下靜態漏電可達 &lt;0.01 pA/cell 量級（先進薄閘氧核心元件之直接穿隧漏電顯著較高，須依具體製程與氧化層厚度核對）。</span>
+                <span data-lang="en"><b>Standby Power Implications:</b> 6T SRAM remains bounded by subthreshold diffusion and gate tunneling, degrading exponentially at elevated junction temperatures. In contrast, unprogrammed AntiFuse cells built on thick I/O gate oxides can exhibit sub-0.01 pA/cell standby leakage at nominal bias (thin-oxide core devices in advanced nodes experience significantly higher direct tunneling leakage and must be verified per process and oxide thickness).</span>
               </li>
             </ul>
           </article>
@@ -2090,12 +2090,12 @@
             </div>
             <ul class="physics-notes-list">
               <li>
-                <span data-lang="zh"><b>電荷型 NVM 的熱激發脫附 (Thermal De-trapping)：</b>浮閘 (FG) 與電荷陷阱 (Charge Trap / SONOS) 依賴多晶矽或氮化矽捕捉電子。隨接面溫度升高，電子越過能障或經陷阱輔助穿隧逸失，典型活化能為 <em>E</em><sub>a</sub> &approx; 0.5&sim;1.1 eV。車規 150&deg;C&sim;175&deg;C 下熱加速因子 <em>AF</em> 呈指數級放大，促使 10 年留存壽命急遽縮短至數月甚至數小時，必須仰賴 ECC 校驗與週期性背景更新 (Data Refresh)。</span>
-                <span data-lang="en"><b>Charge-Loss De-trapping:</b> Floating Gate (FG) and Charge-Trap (SONOS) devices store discrete electron charges. At elevated temperatures, trapped carriers escape via thermal de-trapping over oxide barriers or trap-assisted tunneling, with typical activation energy <em>E</em><sub>a</sub> &approx; 0.5–1.1 eV. Under automotive temperatures (150&deg;C–175&deg;C junction), thermal acceleration <em>AF</em> escalates exponentially, shortening 10-year retention to months or hours and requiring periodic ECC refresh cycles.</span>
+                <span data-lang="zh"><b>電荷型 NVM 的熱激發脫附 (Thermal De-trapping)：</b>浮閘 (FG) 與電荷陷阱 (Charge Trap / SONOS) 依賴多晶矽或氮化矽捕捉電子。隨接面溫度升高，電子越過能障或經陷阱輔助穿隧逸失，文獻常見活化能範圍約 <em>E</em><sub>a</sub> &approx; 0.5&sim;1.2 eV（本站車用頁統一採 1.10 eV 為浮閘教學假設值）。車規 150&deg;C&sim;175&deg;C 下熱加速因子 <em>AF</em> 呈指數級放大，必須仰賴具名巨集驗證、ECC 校驗或背景更新策略。</span>
+                <span data-lang="en"><b>Charge-Loss De-trapping:</b> Floating Gate (FG) and Charge-Trap (SONOS) devices store discrete electron charges. At elevated temperatures, trapped carriers escape via thermal de-trapping over oxide barriers or trap-assisted tunneling, with literature activation energies typically around <em>E</em><sub>a</sub> &approx; 0.5–1.2 eV (this hub uses 1.10 eV as a unified floating-gate teaching assumption). Under automotive temperatures (150&deg;C–175&deg;C junction), thermal acceleration <em>AF</em> escalates exponentially, requiring named-macro qualification, ECC, or refresh strategies.</span>
               </li>
               <li>
-                <span data-lang="zh"><b>物理型微絲 NVM 的熱力學穩定性：</b>AntiFuse 的編程狀態源於介電層硬擊穿後形成之局域矽化物／金屬歐姆微絲，導電機制為金屬自由載子傳輸，不存在「電荷隨時間洩漏」之退化途徑。其熱活化能受限於原子固態擴散能障 (<em>E</em><sub>a</sub> &gt; 1.8&sim;2.1 eV)，在 175&deg;C&sim;250&deg;C 嚴苛環境下仍具備超越 10&sim;20 年之物理留存穩定度。</span>
-                <span data-lang="en"><b>Filament Thermodynamic Stability:</b> AntiFuse programmed states rely on localized silicide/alloy ohmic filaments formed by dielectric breakdown, where conduction is metallic and free from charge-leakage decay paths. Governed by high solid-state atomic diffusion barriers (<em>E</em><sub>a</sub> &gt; 1.8–2.1 eV), AntiFuse preserves retention exceeding 10–20 years even under harsh 175&deg;C–250&deg;C conditions.</span>
+                <span data-lang="zh"><b>物理型微絲 NVM 的熱力學穩定性：</b>AntiFuse 的編程狀態源於介電層硬擊穿後形成之局域再結晶導通路徑（具體形貌與電阻依堆疊、應力與程式化條件而異，詳見上方 04 教學模型），不存在浮閘電荷隨時間洩漏之退化途徑。文獻常見固態原子擴散活化能範圍約 <em>E</em><sub>a</sub> &approx; 1.8&sim;2.1 eV（本站車用頁統一採 1.80 eV 為教學假設值，非單一產品量測常數），實際 175&deg;C&sim;250&deg;C 留存年限須以具名 IP 資格報告為準。</span>
+                <span data-lang="en"><b>Filament Thermodynamic Stability:</b> AntiFuse programmed states rely on localized recrystallized conduction paths formed by dielectric hard breakdown (exact morphology and resistance depend on stack, stress, and programming conditions, per Teaching Model 04 above), avoiding floating-gate charge-leakage decay paths. Literature solid-state atomic diffusion barriers typically fall around <em>E</em><sub>a</sub> &approx; 1.8–2.1 eV (this hub uses 1.80 eV as a unified teaching assumption rather than a measured product constant); actual 175&deg;C–250&deg;C retention requires a named IP qualification report.</span>
               </li>
             </ul>
           </article>
@@ -3593,7 +3593,7 @@
           <ul class="hub-footer-links">
             <li><a href="index.html"><span data-lang="zh">知識中樞首頁</span><span data-lang="en">Hub Portal</span></a></li>
             <li><a href="memory-physics.html"><span data-lang="zh">記憶體物理基底 (F1)</span><span data-lang="en">Bitcell Physics (F1)</span></a></li>
-            <li><a href="memory-evidence.html"><span data-lang="zh">文獻與實證語料 (R3)</span><span data-lang="en">Evidence Corpus (R3)</span></a></li>
+            <li><a href="memory-evidence.html"><span data-lang="zh">文獻與實證語料 (R1)</span><span data-lang="en">Evidence Corpus (R1)</span></a></li>
             <li><a href="security-assurance.html"><span data-lang="zh">物理安全保證 (A2)</span><span data-lang="en">Security Assurance (A2)</span></a></li>
           </ul>
         </div>
@@ -3606,9 +3606,10 @@
           </h3>
           <ul class="hub-footer-links">
             <li><a href="technology-comparison.html"><span data-lang="zh">NVM 技術權衡矩陣 (F2)</span><span data-lang="en">Technology Comparison (F2)</span></a></li>
+            <li><a href="nvm-technology-atlas.html"><span data-lang="zh">NVM 技術全景 (F4)</span><span data-lang="en">NVM Technology Atlas (F4)</span></a></li>
             <li><a href="secure-storage.html"><span data-lang="zh">安全儲存架構 (A1)</span><span data-lang="en">Secure Storage (A1)</span></a></li>
-            <li><a href="ai-nvm-opportunities.html"><span data-lang="zh">AI 與先進節點機遇 (M1)</span><span data-lang="en">AI &amp; Advanced Nodes (M1)</span></a></li>
-            <li><a href="specialty-nvm.html"><span data-lang="zh">特殊製程 eNVM (M4)</span><span data-lang="en">Specialty Foundry NVM (M4)</span></a></li>
+            <li><a href="ai-nvm-opportunities.html"><span data-lang="zh">AI 與先進節點機遇 (D1)</span><span data-lang="en">AI &amp; Advanced Nodes (D1)</span></a></li>
+            <li><a href="specialty-nvm.html"><span data-lang="zh">特殊製程 eNVM (D4)</span><span data-lang="en">Specialty Foundry NVM (D4)</span></a></li>
           </ul>
         </div>
 
@@ -3620,8 +3621,8 @@
           </h3>
           <ul class="hub-footer-links">
             <li><a href="sram-repair.html"><span data-lang="zh">SRAM 修復容量估算器</span><span data-lang="en">SRAM Repair Estimator</span></a></li>
-            <li><a href="iot-mcu-envm.html"><span data-lang="zh">ULP IoT 與 MCU eNVM (M2)</span><span data-lang="en">IoT &amp; Edge MCU eNVM (M2)</span></a></li>
-            <li><a href="automotive-nvm.html"><span data-lang="zh">車載車規 NVM (M3)</span><span data-lang="en">Automotive-Grade NVM (M3)</span></a></li>
+            <li><a href="iot-mcu-envm.html"><span data-lang="zh">ULP IoT 與 MCU eNVM (D2)</span><span data-lang="en">IoT &amp; Edge MCU eNVM (D2)</span></a></li>
+            <li><a href="automotive-nvm.html"><span data-lang="zh">車載車規 NVM (D3)</span><span data-lang="en">Automotive-Grade NVM (D3)</span></a></li>
             <li><a href="oip-secure-storage.html"><span data-lang="zh">OIP 合作夥伴簡報</span><span data-lang="en">OIP Partner Briefing</span></a></li>
           </ul>
         </div>
@@ -3633,8 +3634,8 @@
             <span data-lang="en">Reports &amp; Studios</span>
           </h3>
           <ul class="hub-footer-links">
-            <li><a href="whitepaper/"><span data-lang="zh">技術白皮書工作坊 (R1)</span><span data-lang="en">Whitepaper Studio (R1)</span></a></li>
-            <li><a href="briefing/index.html"><span data-lang="zh">高階主管戰略簡報 (R2)</span><span data-lang="en">Executive Briefing (R2)</span></a></li>
+            <li><a href="whitepaper/"><span data-lang="zh">技術白皮書工作坊 (R2)</span><span data-lang="en">Whitepaper Studio (R2)</span></a></li>
+            <li><a href="briefing/index.html"><span data-lang="zh">高階主管戰略簡報 (R3)</span><span data-lang="en">Executive Briefing (R3)</span></a></li>
             <li><a href="index.html#searchTrigger"><span data-lang="zh">全局架構檢索 (Ctrl+K)</span><span data-lang="en">Global Search (Ctrl+K)</span></a></li>
           </ul>
         </div>

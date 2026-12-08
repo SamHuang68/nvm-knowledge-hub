@@ -141,9 +141,12 @@
   });
 
   const bilingual = (zh, en) => `<span data-lang="zh">${zh}</span><span data-lang="en">${en}</span>`;
+  const resolveCandidatePath = (path, language) => language === 'zh'
+    ? path.replace(/(^|\/)nvm-technology-atlas\.html(?=$|[?#])/i, '$1nvm-technology-atlas-zh.html')
+    : path;
 
   // 首頁生成器與瀏覽器共用此純函式，避免初始內容另存一份條件。
-export function renderQuickProbeScenario(key) {
+export function renderQuickProbeScenario(key, language = 'en') {
   const data = QUICK_PROBE_SCENARIOS[key];
   if (!data) return '';
   return `
@@ -152,7 +155,7 @@ export function renderQuickProbeScenario(key) {
           <h4 class="probe-solution-title">${bilingual(data.titleZh, data.titleEn)}</h4>
           <p class="probe-physics-text">${bilingual(data.introZh, data.introEn)}</p>
           <p class="probe-physics-text">${bilingual('情境導讀，非產品推薦或資格驗證結果。各候選的原理與來源沿用既有專題。', 'Scenario guidance, not a product recommendation or qualification result. Each candidate reuses an existing study for principles and sources.')}</p>
-          <a href="${data.path}" class="probe-deep-link">${bilingual(data.linkZh, data.linkEn)} →</a>
+          <a href="${resolveCandidatePath(data.path, language)}" class="probe-deep-link">${bilingual(data.linkZh, data.linkEn)} →</a>
         </div>
         <div class="probe-stats-grid">${data.candidates.map(id => {
           const candidate = CANDIDATES[id];
@@ -161,7 +164,7 @@ export function renderQuickProbeScenario(key) {
             <p>${bilingual(candidate.mechanismZh, candidate.mechanismEn)}</p>
             <p><strong>${bilingual('成立前提：', 'Prerequisites: ')}</strong>${bilingual(candidate.conditionsZh, candidate.conditionsEn)}</p>
             <p><strong>${bilingual('需確認：', 'Confirm: ')}</strong>${bilingual(candidate.confirmZh, candidate.confirmEn)}</p>
-            <a class="probe-deep-link" href="${candidate.path}">${bilingual('原理與具名來源', 'Principles and Named Sources')} →</a>
+            <a class="probe-deep-link" href="${resolveCandidatePath(candidate.path, language)}">${bilingual('原理與具名來源', 'Principles and Named Sources')} →</a>
           </article>`;
         }).join('')}</div>`;
  }
@@ -176,7 +179,8 @@ export function renderQuickProbeScenario(key) {
     function renderScenario(key) {
       const data = QUICK_PROBE_SCENARIOS[key];
       if (!data) return;
-      display.innerHTML = renderQuickProbeScenario(key);
+      const lang = window.HubLanguage?.get() || document.documentElement.dataset.language || 'en';
+      display.innerHTML = renderQuickProbeScenario(key, lang);
       const active = buttons.find(button => button.dataset.scenario === key);
       buttons.forEach((button,index) => {
         button.id ||= `probe-scenario-${index+1}`;
@@ -186,7 +190,6 @@ export function renderQuickProbeScenario(key) {
         button.tabIndex = selected ? 0 : -1;
       });
       if (active?.id) display.setAttribute('aria-labelledby', active.id);
-      const lang = document.documentElement.dataset.language || 'en';
       display.querySelectorAll('[data-lang]').forEach(el => {
         el.style.display = el.dataset.lang === lang ? '' : 'none';
       });

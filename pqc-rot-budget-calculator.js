@@ -39,7 +39,7 @@ export const PQC_ALGORITHMS = Object.freeze({
     category: 'DSA',
     securityLevel: 'NIST Level 3 (AES-192 equiv.)',
     pubKeyBytes: 1952, // 15,616 bits
-    sigBytes: 3293,
+    sigBytes: 3309, // NIST FIPS 204 Final
   },
   ml_dsa_87: {
     id: 'ml_dsa_87',
@@ -47,7 +47,7 @@ export const PQC_ALGORITHMS = Object.freeze({
     category: 'DSA',
     securityLevel: 'NIST Level 5 (AES-256 equiv.)',
     pubKeyBytes: 2592, // 20,736 bits
-    sigBytes: 4595,
+    sigBytes: 4627, // NIST FIPS 204 Final
   },
   lms_sha256: {
     id: 'lms_sha256',

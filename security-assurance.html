@@ -34,8 +34,8 @@
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/assurance-evidence-v1.webp">
   <meta name="twitter:image:alt" content="Physical Security Assurance and Attack Countermeasure Evidence Matrix">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security Assurance · NVM Knowledge Hub","description":"Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.","url":"https://hub.samhuang68.org/security-assurance.html","image":"https://hub.samhuang68.org/assets/assurance-evidence-v1.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/security-assurance.html"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the primary physical attack vectors against on-chip secure NVM?","acceptedAnswer":{"@type":"Answer","text":"Key attack vectors include passive non-invasive (Differential Power Analysis DPA, Electro-Magnetic Analysis EMA), active non-invasive (clock/voltage glitching, laser fault injection LFI), semi-invasive (UV optical clearing, backside photon emission), and invasive (FIB-PVC circuit editing, TEM/SEM voltage contrast)."}},{"@type":"Question","name":"Why is AntiFuse OTP physically superior against TEM/SEM reverse engineering compared to Floating Gate cells?","acceptedAnswer":{"@type":"Answer","text":"Floating-gate cells store static charges on poly gates that secondary electrons reveal during SEM inspection. AntiFuse programming alters a nanometer-scale dielectric spot into a conductive filament chemically identical to surrounding silicon, rendering it virtually invisible under optical and electron microscopy."}},{"@type":"Question","name":"How do Common Criteria and NIST FIPS 140-3 evaluate hardware NVM security?","acceptedAnswer":{"@type":"Answer","text":"Common Criteria (AVA_VAN.5) evaluates resistance against high-attack-potential adversaries using physical probing and laser injection. FIPS 140-3 focuses on cryptographic module boundaries, physical tamper response, and approved algorithm implementation correctness."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"IP & Architecture","item":"https://hub.samhuang68.org/#layer-ip-process"},{"@type":"ListItem","position":3,"name":"Silicon RoT & PUF Hardware Assurance","item":"https://hub.samhuang68.org/security-assurance.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the primary physical attack vectors against on-chip secure NVM?","acceptedAnswer":{"@type":"Answer","text":"Key attack vectors include passive non-invasive (Differential Power Analysis DPA, Electro-Magnetic Analysis EMA), active non-invasive (clock/voltage glitching, laser fault injection LFI), semi-invasive (UV optical clearing, backside photon emission), and invasive (FIB-PVC circuit editing, TEM/SEM voltage contrast)."}},{"@type":"Question","name":"How does AntiFuse OTP compare with Floating Gate cells under invasive TEM/SEM or FIB-PVC reverse engineering?","acceptedAnswer":{"@type":"Answer","text":"Floating-gate cells store trapped charge that SEM passive voltage contrast can image after sample preparation. Gate-oxide AntiFuse eliminates stored floating-gate charge and lacks the macroscopic blown-metal gap of eFuse, raising visual inspection effort; however, it is not invisible under invasive analysis—FIB passive voltage contrast (FIB-PVC) has extracted unencrypted 40nm antifuse OTP bits (USENIX WOOT 2025), so root secrets require encryption, PUF wrapping, or active tamper defenses."}},{"@type":"Question","name":"How do Common Criteria and NIST FIPS 140-3 evaluate hardware NVM security?","acceptedAnswer":{"@type":"Answer","text":"Common Criteria (AVA_VAN.5) evaluates resistance against high-attack-potential adversaries using physical probing and laser injection. FIPS 140-3 focuses on cryptographic module boundaries, physical tamper response, and approved algorithm implementation correctness."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"Silicon RoT & PUF Hardware Assurance","item":"https://hub.samhuang68.org/security-assurance.html"}]}</script>
   <link rel="stylesheet" href="styles.css?v=20261103-p7">
   <link rel="stylesheet" href="assurance.css?v=20261102-p2">
   <link rel="stylesheet" href="site-shell.css?v=20261102">
@@ -126,7 +126,7 @@
   </header>
 
   <nav class="site-breadcrumb" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-zh="麵包屑導覽">
-    <i></i><a href="index.html"><span data-lang="zh">知識地圖</span><span data-lang="en">Knowledge Hub</span></a><i></i><a href="secure-storage.html"><span data-lang="zh">安全儲存</span><span data-lang="en">Secure Storage</span></a><i></i><strong><span data-lang="zh">安全保證與信任根</span><span data-lang="en">Security Assurance</span></strong>
+    <i></i><a href="index.html"><span data-lang="zh">知識中心</span><span data-lang="en">Knowledge Hub</span></a><i></i><a href="secure-storage.html"><span data-lang="zh">安全儲存</span><span data-lang="en">Secure Storage</span></a><i></i><strong><span data-lang="zh">安全保證與信任根</span><span data-lang="en">Security Assurance</span></strong>
     <span class="topic-switch"><a href="secure-storage.html"><span data-lang="en">Secure Storage</span><span data-lang="zh">安全儲存架構</span></a><a href="memory-evidence.html"><span data-lang="en">Evidence Ledger</span><span data-lang="zh">證據總帳</span></a></span>
   </nav>
 
@@ -151,7 +151,7 @@
 
     <!-- hub-fail-closed:static:start --><section id="hub-fail-closed" class="hub-story">
       <p class="hub-story-kicker"><span data-lang="en">FAIL CLOSED</span><span data-lang="zh">失敗即關閉</span></p>
-      <h3><span data-lang="en">Claims stay testable, or they stay unmarked</span><span data-lang="zh">主張必須可測，否則維持未標</span></h3>
+      <h2><span data-lang="en">Claims stay testable, or they stay unmarked</span><span data-lang="zh">主張必須可測，否則維持未標</span></h2>
       <p class="hub-story-lead"><span data-lang="en">Named-condition figures do not upgrade themselves into a certification.</span><span data-lang="zh">具名條件下的數字，不會自行升級成認證。</span></p><div class="hub-story-steps"><button type="button" class="hub-story-step is-on" data-note-en="Side-channel evidence is a measurement problem. It does not name a product defect by itself." data-note-zh="旁路證據是量測問題，本身不構成產品缺陷名稱。" aria-pressed="true"><span class="n">01</span><strong><span data-lang="en">Observe</span><span data-lang="zh">觀察</span></strong><small><span data-lang="en">Power · EM · timing</span><span data-lang="zh">功耗 · 電磁 · 時序</span></small></button><button type="button" class="hub-story-step" data-note-en="Disturbance tests ask whether the reconstructed root or payload leaks under a named stress." data-note-zh="擾動測試問的是：具名應力下，重建根或載荷會不會外洩。" aria-pressed="false"><span class="n">02</span><strong><span data-lang="en">Disturb</span><span data-lang="zh">擾動</span></strong><small><span data-lang="en">Voltage · clock · laser</span><span data-lang="zh">電壓 · 時脈 · 雷射</span></small></button><button type="button" class="hub-story-step" data-note-en="Expected outcome is fail-secure with no key disclosure. Unclosed tests remain UNKNOWN." data-note-zh="預期結果是失敗即安全、不洩漏金鑰。未關閉的測試維持 UNKNOWN。" aria-pressed="false"><span class="n">03</span><strong><span data-lang="en">Fail secure</span><span data-lang="zh">失敗即安全</span></strong><small><span data-lang="en">No key disclosure</span><span data-lang="zh">不洩漏金鑰</span></small></button></div><p class="hub-story-note" role="status"><span data-lang="en">Side-channel evidence is a measurement problem. It does not name a product defect by itself.</span><span data-lang="zh">旁路證據是量測問題，本身不構成產品缺陷名稱。</span></p></section><!-- hub-fail-closed:static:end -->
 
     <section class="principle">
@@ -624,55 +624,62 @@
           </h2>
         </div>
         <p>
-          <span data-lang="zh">在木星深空強輻射帶（TID &gt; 2.5 Mrad）與地球同步軌道（GEO 150 krad）極端任務中，傳統浮閘與電荷陷阱因光生載子快速中和而失效。0-Mask AntiFuse 透過永久金屬化歐姆微絲，提供天然抗電荷流失之物理特性與巨集極低軟錯誤率。</span>
-          <span data-lang="en">In extreme deep-space Jovian radiation belts (TID &gt; 2.5 Mrad) and GEO orbits (150 krad), conventional floating gates and charge traps fail as photo-generated carriers neutralize stored electrons. 0-Mask AntiFuse delivers intrinsic resistance to charge loss and low macro soft-error susceptibility via permanent ohmic filaments.</span>
+          <span data-lang="zh">在木星深空強輻射帶（TID &gt; 2.5 Mrad）與地球同步軌道（GEO 150 krad）極端任務中，傳統浮閘與電荷陷阱因光生載子快速中和而失效。0-Mask AntiFuse 透過永久歐姆導通路徑，在位元胞層級免於浮閘電荷流失；惟整體巨集之 TID 與 SEL 耐受度仍受限於周邊感測放大器、電荷幫浦與解碼器是否具備 RHBD／SOI 加固。</span>
+          <span data-lang="en">In extreme deep-space Jovian radiation belts (TID &gt; 2.5 Mrad) and GEO orbits (150 krad), conventional floating gates and charge traps fail as photo-generated carriers neutralize stored electrons. 0-Mask AntiFuse avoids floating-gate charge loss at the bitcell level via permanent ohmic conduction paths; however, macro-level TID and SEL tolerance still depends on whether peripheral sense amplifiers, charge pumps, and decoders employ RHBD or SOI hardening.</span>
         </p>
       </header>
+
+      <!-- Bitcell vs Module-Level Boundary Notice -->
+      <div style="background: rgba(2, 132, 199, 0.06); border: 1px solid rgba(2, 132, 199, 0.25); border-left: 4px solid #0284c7; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 12px; line-height: 1.55; color: #0f172a;">
+        <strong><span data-lang="zh">邊界說明｜位元胞儲存機制 vs. 具 RHBD／SOI 周邊之模組級實測：</span><span data-lang="en">Boundary Notice | Bitcell Storage Mechanism vs. RHBD/SOI Module-Level Measurement: </span></strong>
+        <span data-lang="zh">下表所列 TID、SEU 與 SEL 數值為教學參考區間（前提為搭配抗輻射設計 RHBD 或 SOI 周邊電路），<strong>不得直接視為標準商規邏輯 CMOS 巨集之固有規格</strong>。標準邏輯製程周邊電路（感測放大器、電荷幫浦、解碼器）在未加固前之實際失效劑量與門鎖門檻遠低於下表上限，實際航太採用須以具名元件依 MIL-STD-883 Method 1019／重離子實測報告為準。公開文獻參考：<a href="https://nepp.nasa.gov/" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">NASA NEPP</a> · <a href="https://radhome.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">NASA GSFC REAG</a> · <a href="https://www.microchip.com/en-us/products/fpgas-and-plds/radiation-tolerant-fpgas" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">Microchip Rad-Tolerant Antifuse Reference</a>（RTAX 類抗輻射反熔絲裝置實測 TID 約 100–300 krad(Si)，凸顯周邊製程決定系統級上限）。</span>
+        <span data-lang="en">The TID, SEU, and SEL figures below are illustrative reference tiers assuming radiation-hardened-by-design (RHBD) or SOI peripheral circuits and <strong>must not be read as intrinsic specs of an unhardened commercial bulk-CMOS macro</strong>. Standard logic CMOS peripherals (sense amplifiers, charge pumps, decoders) fail at significantly lower TID and SEL thresholds without RHBD/SOI hardening; flight qualification requires MIL-STD-883 Method 1019 and heavy-ion test reports on the named part. Public references: <a href="https://nepp.nasa.gov/" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">NASA NEPP</a> · <a href="https://radhome.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">NASA GSFC REAG</a> · <a href="https://www.microchip.com/en-us/products/fpgas-and-plds/radiation-tolerant-fpgas" target="_blank" rel="noopener noreferrer" style="color: #0369a1; text-decoration: underline;">Microchip Rad-Tolerant Antifuse Reference</a> (space-grade RTAX antifuse devices report ~100–300 krad(Si) TID, illustrating that peripheral silicon bounds system-level tolerance).</span>
+      </div>
 
       <!-- 6-Dimension Rad-Hard Comparison Matrix -->
       <div style="overflow-x: auto; margin-bottom: 20px;">
         <table class="paper-table" style="width: 100%; font-size: 11.5px; border-collapse: collapse;" aria-label="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-en="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-zh="航太級抗輻射 NVM 技術對比矩陣">
-          <caption class="sr-only"><span data-lang="zh">航太與國防極限輻照環境下 NVM 技術之耐受度特性對比</span><span data-lang="en">Aerospace and Defense Radiation Hardness NVM Technology Comparison</span></caption>
+          <caption class="sr-only"><span data-lang="zh">航太與國防極限輻照環境下 NVM 技術之耐受度特性對比（區分位元胞機制與 RHBD／SOI 模組級實測前提）</span><span data-lang="en">Aerospace and Defense Radiation Hardness NVM Technology Comparison (distinguishing bitcell physics from RHBD/SOI module-level test requirements)</span></caption>
           <thead>
             <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
               <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">記憶體技術</span><span data-lang="en">Memory Technology</span></th>
               <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">儲存物理機制</span><span data-lang="en">Storage Mechanism</span></th>
-              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">總電離劑量耐受 (TID)</span><span data-lang="en">TID Tolerance</span></th>
+              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">總電離劑量耐受 (TID · 需 RHBD／SOI 驗證)</span><span data-lang="en">TID Tolerance (RHBD/SOI-dep.)</span></th>
               <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">重離子單一事件翻轉 (SEU)</span><span data-lang="en">Heavy-Ion SEU</span></th>
-              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">單一事件門鎖 (SEL) 門檻</span><span data-lang="en">SEL LET Threshold</span></th>
-              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">航太太空認證評級</span><span data-lang="en">Space Qualification</span></th>
+              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">單一事件門鎖 (SEL) 門檻（周邊製程相關）</span><span data-lang="en">SEL LET Threshold (Periphery-dep.)</span></th>
+              <th scope="col" style="padding: 8px 10px; text-align: left; font-weight: 700; color: #1e293b;"><span data-lang="zh">航太適用定位（非具名認證）</span><span data-lang="en">Space Positioning (Not Part Cert.)</span></th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">0-Mask AntiFuse OTP</th>
-              <td style="padding: 8px 10px;"><span data-lang="zh">永久歐姆金屬化微絲</span><span data-lang="en">Permanent Ohmic Filament</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #047857; font-weight: 600;">&gt; 2.5 Mrad(Si)</td>
-              <td style="padding: 8px 10px; color: #047857; font-weight: 600;"><span data-lang="zh">微絲無電荷 (巨集極低 SEU)</span><span data-lang="en">Filament immune (Low macro SEU)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 55 MeV·cm²/mg</td>
-              <td style="padding: 8px 10px;"><span data-lang="zh">深空與高軌航太優選</span><span data-lang="en">Deep Space &amp; Orbit Architecture</span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">永久歐姆導通路徑</span><span data-lang="en">Permanent Ohmic Conduction Path</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #047857; font-weight: 600;">&gt; 2.5 Mrad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（位元胞／RHBD 目標；標準 CMOS 周邊低得多）</span><span data-lang="en">(bitcell/RHBD target; unhardened CMOS much lower)</span></span></td>
+              <td style="padding: 8px 10px; color: #047857; font-weight: 600;"><span data-lang="zh">位元胞無電荷（周邊仍須防 SET／SEU）</span><span data-lang="en">Charge-free bitcell (Periphery needs SET/SEU protection)</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 55 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（須 RHBD／SOI 實測）</span><span data-lang="en">(RHBD/SOI test req.)</span></span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">深空與高軌候選（須具 RHBD／SOI 周邊與模組實測）</span><span data-lang="en">Deep-Space / High-Orbit Candidate (Requires RHBD/SOI &amp; Test)</span></td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">STT-eMRAM</th>
               <td style="padding: 8px 10px;"><span data-lang="zh">磁性穿隧接面 (MTJ)</span><span data-lang="en">Magnetic Tunnel Junction</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 500 krad(Si)</td>
-              <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 28（需 EDAC 加固）</span><span data-lang="en">LETth ≈ 28 (Needs EDAC)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 75 MeV·cm²/mg</td>
-              <td style="padding: 8px 10px;"><span data-lang="zh">LEO / GEO 軌道耐受</span><span data-lang="en">LEO / GEO Qualified</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 500 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依 RHBD／SOI 周邊，NASA NEPP 商規約 ≥75 krad、SOI 可 &gt;1 Mrad）</span><span data-lang="en">(RHBD/SOI-dep.; NASA NEPP notes COTS ≥75 krad, SOI &gt;1 Mrad)</span></span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 28（教學參考；需 EDAC 加固）</span><span data-lang="en">LETth ≈ 28 (Illustrative; Needs EDAC)</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 75 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">LEO / GEO 候選（依具名抗輻產品實測）</span><span data-lang="en">LEO / GEO Candidate (Per Named Rad-Hard Product)</span></td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">ReRAM (OxRAM)</th>
               <td style="padding: 8px 10px;"><span data-lang="zh">金屬氧化物氧空缺微絲</span><span data-lang="en">Oxygen-Vacancy Filament</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 300 krad(Si)</td>
-              <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 22（高阻態易擾動）</span><span data-lang="en">LETth ≈ 22 (HRS Drift)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 60 MeV·cm²/mg</td>
-              <td style="padding: 8px 10px;"><span data-lang="zh">低軌衛星評估中</span><span data-lang="en">LEO Evaluation</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 300 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（教學參考；待具名模組實測）</span><span data-lang="en">(Illustrative; named module test req.)</span></span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 22（高阻態易擾動；教學參考）</span><span data-lang="en">LETth ≈ 22 (HRS Drift; illustrative)</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 60 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
+              <td style="padding: 8px 10px;"><span data-lang="zh">低軌衛星評估中（須模組實測）</span><span data-lang="en">LEO Evaluation (Module Test Req.)</span></td>
             </tr>
             <tr style="background: #fffbeb;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #b45309;"><span data-lang="zh">商用浮閘 eFlash 基準</span><span data-lang="en">Commercial eFlash Baseline</span></th>
               <td style="padding: 8px 10px;"><span data-lang="zh">浮閘俘獲靜電荷</span><span data-lang="en">Trapped Gate Charge</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #dc2626; font-weight: 600;">15–25 krad(Si)</td>
-              <td style="padding: 8px 10px; color: #dc2626; font-weight: 600;"><span data-lang="zh">極度敏感 (LETth &lt; 6.5)</span><span data-lang="en">Sensitive (LETth &lt; 6.5)</span></td>
+              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #dc2626; font-weight: 600;">15–25 krad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（未加固基準參考）</span><span data-lang="en">(Unhardened baseline ref.)</span></span></td>
+              <td style="padding: 8px 10px; color: #dc2626; font-weight: 600;"><span data-lang="zh">極度敏感 (LETth &lt; 6.5；易伴隨 SEFI)</span><span data-lang="en">Sensitive (LETth &lt; 6.5; prone to SEFI)</span></td>
               <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&lt; 35 MeV·cm²/mg</td>
               <td style="padding: 8px 10px;"><span data-lang="zh">未抗輻加固之商規標準（高輻射環境易早期失效）</span><span data-lang="en">Standard Terrestrial Grade (Early failure under radiation)</span></td>
             </tr>
@@ -1275,11 +1282,11 @@
                   </select>
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">入射雷射脈衝能量 (nJ)</span><span data-lang="en">Laser Energy (nJ)</span>: <span id="sim-lfi-energy-val">0.50</span> nJ</label>
+                  <label for="sim-lfi-energy" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">入射雷射脈衝能量 (nJ)</span><span data-lang="en">Laser Energy (nJ)</span>: <span id="sim-lfi-energy-val">0.50</span> nJ</label>
                   <input type="range" id="sim-lfi-energy" min="0.05" max="2.50" step="0.05" value="0.50" style="width:100%;">
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">雷射脈衝寬度 (ps)</span><span data-lang="en">Pulse Duration (ps)</span>: <span id="sim-lfi-dur-val">400</span> ps</label>
+                  <label for="sim-lfi-dur" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">雷射脈衝寬度 (ps)</span><span data-lang="en">Pulse Duration (ps)</span>: <span id="sim-lfi-dur-val">400</span> ps</label>
                   <input type="range" id="sim-lfi-dur" min="100" max="1500" step="50" value="400" style="width:100%;">
                 </div>
               </div>
@@ -1363,6 +1370,7 @@
       });
 
       document.addEventListener('DOMContentLoaded', updateLfi);
+      window.addEventListener('hub:language-change', updateLfi);
       setTimeout(updateLfi, 50);
     </script>
 

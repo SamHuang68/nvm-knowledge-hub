@@ -44,6 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   window.addEventListener('hub:language-change', () => setOpen(nav.classList.contains('open')));
-  window.addEventListener('resize', () => { if (innerWidth > 960) setOpen(false); });
+  window.addEventListener('resize', () => { if (getComputedStyle(button).display === 'none' || innerWidth > 1320) setOpen(false); });
   setOpen(false);
 });

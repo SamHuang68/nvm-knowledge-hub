@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (progress) progress.style.width = `${range > 0 ? Math.min(100, Math.max(0, scrollY / range * 100)) : 0}%`;
   };
   window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', () => { if (innerWidth >= 1181) setMenu(false); updateProgress(); });
+  window.addEventListener('resize', () => { if ((menu && getComputedStyle(menu).display === 'none') || innerWidth > 1320) setMenu(false); updateProgress(); });
   syncLanguage();
   updateProgress();
 });
