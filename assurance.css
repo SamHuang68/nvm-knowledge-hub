@@ -221,23 +221,7 @@ body[data-language="zh"] .section-head h2 {
   }
 }
 
-/* 4. 行動端控制矩陣偽元素繁中在地化 */
-body[data-language="zh"] .matrix-row span:nth-of-type(1)::before { content: "宣稱 (CLAIM) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(2)::before { content: "測試方法 (TEST) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(3)::before { content: "預期證據 (EVIDENCE) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(4)::before { content: "防禦邊界 (LIMIT) · "; }
-
-
-/* Control Matrix 手機端卡片化繁中偽元素修復 */
-body[data-language="zh"] .matrix-row span:nth-of-type(1)::before { content: "安全主張 (CLAIM) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(2)::before { content: "驗證測試 (TEST) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(3)::before { content: "預期證據 (EVIDENCE) · "; }
-body[data-language="zh"] .matrix-row span:nth-of-type(4)::before { content: "防禦限制 (LIMIT) · "; }
-
-body[data-language="en"] .matrix-row span:nth-of-type(1)::before { content: "CLAIM · "; }
-body[data-language="en"] .matrix-row span:nth-of-type(2)::before { content: "TEST · "; }
-body[data-language="en"] .matrix-row span:nth-of-type(3)::before { content: "EXPECTED EVIDENCE · "; }
-body[data-language="en"] .matrix-row span:nth-of-type(4)::before { content: "LIMIT · "; }
+/* 4. 行動端控制矩陣偽元素統一由 site-shell.css (@media max-width: 1050px) 單一來源提供中英覆寫 */
 
 
 /* =========================================================

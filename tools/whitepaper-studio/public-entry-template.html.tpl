@@ -210,8 +210,8 @@
       <span class="brand-mark" aria-hidden="true">
         <svg aria-hidden="true" viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="3"/><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M17 5v6M24 5v6M31 5v6M17 37v6M24 37v6M31 37v6M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6"/></svg>
       </span>
-      <span class="brand-copy"><strong>NVM</strong><small>KNOWLEDGE HUB</small></span>
-      <span class="brand-section">WHITEPAPER STUDIO</span>
+      <span class="brand-copy"><strong>NVM</strong><small><span data-lang="zh">知識中心</span><span data-lang="en">KNOWLEDGE HUB</span></small></span>
+      <span class="brand-section"><span data-lang="zh">白皮書工作台</span><span data-lang="en">WHITEPAPER STUDIO</span></span>
     </a>
 
     <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-zh="主要導覽"><a href="../index.html#layer-foundations" data-hub-category="foundations"><span data-lang="en">Technology Foundations</span><span data-lang="zh">技術基礎</span></a><a href="../index.html#layer-ip-process" data-hub-category="ip-process"><span data-lang="en">IP and Processes</span><span data-lang="zh">IP 與製程</span></a><a href="../index.html#layer-applications" data-hub-category="applications"><span data-lang="en">Applications and Systems</span><span data-lang="zh">應用與系統</span></a><a href="../index.html#layer-resources" data-hub-category="resources" aria-current="location"><span data-lang="en">Literature and Tools</span><span data-lang="zh">文獻與工具</span></a></nav>

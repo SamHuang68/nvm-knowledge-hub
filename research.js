@@ -186,7 +186,7 @@ if (researchMenuButton && researchNav && !researchMenuButton._hubNavBound) {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && researchNav?.classList.contains("open")) closeResearchMenu(true);
   });
-  window.matchMedia("(min-width: 1181px)").addEventListener("change", event => {
+  window.matchMedia("(min-width: 1321px)").addEventListener("change", event => {
     if (event.matches) closeResearchMenu();
   });
   function syncResearchMenuToLayout() {

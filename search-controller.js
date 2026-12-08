@@ -248,7 +248,12 @@ window.__NVM_SEARCH_ENHANCED = true;
       return tokens.every(token => isQuantity(token) ? words.includes(token) : text.includes(token) || words.some(word => near(token, word))) ? 10 : 0;
     }
     function resolveUrl(url) {
-      return new URL(url, ROOT).href;
+      const language = window.HubLanguage?.get() === 'zh' ? 'zh' : 'en';
+      const resolved = new URL(url, ROOT);
+      if (/\/nvm-technology-atlas(?:-zh)?\.html$/i.test(resolved.pathname)) {
+        resolved.pathname = resolved.pathname.replace(/nvm-technology-atlas(?:-zh)?\.html$/i, language === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html');
+      }
+      return resolved.href;
     }
     function matchesCategory(item, entry) {
       const route = new URL(item.url, ROOT);
