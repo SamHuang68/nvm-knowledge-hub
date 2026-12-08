@@ -60,7 +60,7 @@
       if (nextHref && nextHref !== rawHref) link.setAttribute('href', nextHref);
     });
   }
-  function syncInterface(language) {
+  function syncInterface(language, announce) {
     const title = html.dataset[language === 'zh' ? 'titleZh' : 'titleEn'];
     const description = html.dataset[language === 'zh' ? 'descriptionZh' : 'descriptionEn'];
     if (title) {
@@ -110,7 +110,8 @@
       announcer.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;';
       document.body.appendChild(announcer);
     }
-    if (announcer) announcer.textContent = language === 'zh' ? '已切換為繁體中文' : 'Language switched to English';
+    // 只在語言真的改變時播報；同語言的介面重新同步（例如步驟按鈕點擊後）不播報。
+    if (announcer && announce) announcer.textContent = language === 'zh' ? '已切換為繁體中文' : 'Language switched to English';
   }
   window.HubLanguage = {
     STORAGE_KEY,
@@ -124,9 +125,10 @@
         const address = new URL(location.href); address.searchParams.set('lang', target);
         history.replaceState(history.state, '', address.href);
       }
+      const changed = html.dataset.language !== target;
       html.lang = target === 'zh' ? 'zh-Hant' : 'en'; html.dataset.language = target;
       if (document.body) document.body.dataset.language = target;
-      syncInterface(target);
+      syncInterface(target, changed);
       window.dispatchEvent(new CustomEvent('hub:language-change', {detail:{language:target}}));
     },
     toggle() { const next = this.get() === 'en' ? 'zh' : 'en'; this.set(next); return next; }
