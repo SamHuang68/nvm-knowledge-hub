@@ -1,3 +1,15 @@
+第四個文字更正批（FED 五案）實際進度 — 2026-12-08
+
+本批不新增公報，也不新增 Claim review；數字維持 845／462／383／382，待深度審查仍為 1 筆（US10910561B1 維持排除）。範圍是第二個文字更正批留下的已知限制：US7211854B2、US7268044B2、US7274064B2、US7280394B2、US7301802B2 五案的說明書摘要原本只對開關 30 寫出「較佳」（preferably）。原頁影像上 FED1 至 FED12 十二個開關連接句都印有「preferably physically and electrically connected」，開關板連接句則沒有；本批把奇數號與偶數號元件的開關連接都寫成「較佳以實體及電性方式」連接，開關板連接維持不帶限定語。請求項 1 的逐字內容、來源與結構化欄位都沒有變動；沒有刪除公開文字中的事實陳述。稽核紀錄在 text-correction-batch-4-20261208-audit.json，各案原批次稽核檔的紀錄另加 textCorrections。
+
+同時完成第二批十個 OCR 案的原頁抽核：有修正項的八案共 12 項，引句都在原頁找到；4 句掃描引句被截斷，但已提交的文字是依整句寫的；已提交文字與原頁沒有不符。US12165684B2、US11908513B2 在第二批沒有修正項。
+
+讀取與審查：原頁讀取＝Gemini 4 Neon (Medium)（Google，經 Antigravity）；主控在 US7274064B2 PDF 第 151 頁抽核六個開關句。更正撰寫＝Claude 整合主控（Anthropic）。非作者審查＝Gemini 4 Hydrogen (High)（Google，經 Antigravity），與讀取者同廠商：五項的更正文字全部接受，3 項各有一個引句位置（欄或頁）要收窄，已在提案 e2 修正。沒有隔離審查。
+
+已知限制：十二句只記頁與欄，沒有記行號。
+
+---
+
 Claim89 實際進度 — 2026-12-07
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本批 Claim89 為 Claim88 保留的兩筆既有公報 US6369420B1、US6429075B2，各加上一筆有界的 Claim 1 review（claim-review-batch89），Claim review 數由 380 增為 382；沒有新增公報或 metadata 紀錄。兩案圖式頁標籤印為「2A-1」型，專案擁有者 2026-12-07 裁決窄幅放寬 R validator（scripts/patent-builder-helper.mjs 一行），取代 2026-11-20 G02 裁決中「不改 validator」的部分：圖式頁標籤另可為「數字＋一個字母＋連字號＋數字」，圖號仍取開頭數字，其他規則不變。其餘 1 筆尚無 Claim 1 review：US10910561B1 維持排除。
