@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "8d570bf700037b916151",
+  "version": "2bec00a86b596dea3c01",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -269,7 +269,7 @@ self.NVMOfflineManifest = {
     "iso-3d-view.js": "903b5e6bb357ab4ec0005086386373d8d9057820fa0857c60efb9a6a915d5bff",
     "knowledge-hub-home.css": "ced747eb93c7261c334359d763eeafa2ef495705991e314b46b389e9dcd720f2",
     "literature-editorial.css": "26666acd637a832541c1b9c4ed23ce46de76ae953383451d26c0da2145eab0a8",
-    "literature-paper.js": "ec474727835e576d18dc8878a4beae1cfa6b64d652e9b55e1bd6ad5b5f640ac2",
+    "literature-paper.js": "63cb1b78b0403474d4d45712b659b35dc17a4ca11439f06004ed55beb610ba5c",
     "matrix-interactive.js": "00bb70e047b0aa9b5c7eedb195af4a8e8f1dba16d830ac55699db6187222b41e",
     "mcu-vector-patch-simulator.js": "d71572eb98701c71e7390f83fc433697eb11c5bb22356d0a3b195df27c1fa609",
     "memory-evidence.html": "a243af34186daa8088317ee42db7e15bc0de2f0c725d91d26ca18ba554e19de1",
@@ -309,7 +309,7 @@ self.NVMOfflineManifest = {
     "search-controller.js": "d19fc579fcea090b2e7cb8743b48dc639f7b29235efaa3a97c728161b269eac0",
     "secure-storage.html": "675217b7290b57c244e825e6c5178113ddb7f153e0871f871688de014cc98ad2",
     "security-assurance.html": "d42985a598e6610ab078c2869c5d52e220dbcbe35713a7ebdaf63d423edef139",
-    "site-language.js": "90c1b154b92140c50ce01b22b5f1e9763c636dfd4b5e5af67a8b859407d795b8",
+    "site-language.js": "f05e635079fb8430360fb849809a589252d7882da668165f8081b964e751b693",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "a469287d56da0d0b78c479aa44896b98fb482112e968d812731121fbe6c5d103",
@@ -348,5 +348,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 23596644
+  "totalBytes": 23600601
 };

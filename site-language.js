@@ -277,7 +277,7 @@
       document.body.classList.add('hub-literature-paper');
       appendSheet('literature-editorial.css?v=20261102-p2');
       const lift = document.createElement('script');
-      lift.src = new URL('literature-paper.js?v=20261102-p2', rootURL).href;
+      lift.src = new URL('literature-paper.js?v=20261209-p2', rootURL).href;
       lift.async = false;
       document.head.append(lift);
     }

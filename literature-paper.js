@@ -67,13 +67,21 @@
     var r = parseInt(n.slice(0,2), 16), g = parseInt(n.slice(2,4), 16), b = parseInt(n.slice(4,6), 16);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
-  function lift() {
+  function each(scope, selector, fn) {
+    if (scope !== document.body && scope.matches(selector)) fn(scope);
+    scope.querySelectorAll(selector).forEach(fn);
+  }
+  // scope 省略時巡檢整頁；點擊後只巡檢實際變動的子樹（見檔尾 MutationObserver）。
+  function lift(scope) {
     var root = document.body;
     if (!root || !root.classList.contains('hub-literature-paper')) return;
-    document.documentElement.style.setProperty('background-color', PAPER, 'important');
-    root.style.setProperty('background-color', PAPER, 'important');
-    root.style.setProperty('color', INK, 'important');
-    root.querySelectorAll('*').forEach(function (el) {
+    scope = scope || root;
+    if (scope === root) {
+      document.documentElement.style.setProperty('background-color', PAPER, 'important');
+      root.style.setProperty('background-color', PAPER, 'important');
+      root.style.setProperty('color', INK, 'important');
+    }
+    each(scope, '*', function (el) {
       if (el.matches && (el.matches(SKIP_STRICT) || el.closest(SKIP_STRICT))) return;
       if (hasEngineeringPalette(el)) return;
       // Hamburger bars are foreground marks, not dark content panels to recolor.
@@ -147,7 +155,7 @@
         }
       }
     });
-    root.querySelectorAll('svg [fill], svg [stroke], svg stop[stop-color]').forEach(function (el) {
+    each(scope, 'svg [fill], svg [stroke], svg stop[stop-color]', function (el) {
       if (hasEngineeringPalette(el)) return;
       var isText = el.tagName === 'text' || el.tagName === 'TEXT' || el.tagName === 'tspan' || el.tagName === 'TSPAN';
       if (isText) {
@@ -172,9 +180,74 @@
       });
     });
   }
-  function run() { lift(); setTimeout(lift, 150); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
-  window.addEventListener('load', run);
-  document.addEventListener('click', function () { setTimeout(lift, 30); }, true);
+  // 舊版每次點擊後重巡整頁（大頁一次 70–80 ms，4 倍降速 200–650 ms）。
+  // 改為記錄 DOM 實際變動的元素，30 ms 後只巡檢這些子樹；<html>／<body> 屬性真的改變（例如切換語言）仍巡檢整頁。
+  // 回呼的第二個參數是 observer 本身，不能直接把 queue 當回呼，否則 quiet 永遠為真而不排程巡檢。
+  var observer = typeof MutationObserver === 'function' ? new MutationObserver(function (records) { queue(records, false); }) : null;
+  var pending = [];
+  var timer = 0;
+  var stats = {full: 0, scoped: 0};
+  function watch() {
+    if (!observer || !document.body) return;
+    observer.observe(document.documentElement, {attributes: true, attributeOldValue: true});
+    observer.observe(document.body, {subtree: true, childList: true, characterData: true, characterDataOldValue: true, attributes: true, attributeOldValue: true});
+  }
+  // 巡檢本身會改 style／fill，暫停觀察以免自我觸發；暫停前先收下尚未處理的變動。
+  function guarded(scope) {
+    if (observer) {
+      queue(observer.takeRecords(), true);
+      observer.disconnect();
+    }
+    lift(scope);
+    stats[scope ? 'scoped' : 'full']++;
+    if (!scope) pending = [];
+    watch();
+    if (pending.length && !timer) timer = setTimeout(flush, 30);
+  }
+  function queue(records, quiet) {
+    records.forEach(function (r) {
+      // 同語言重新同步會把 lang／data-language 寫回相同值；值沒變就不必重巡。
+      if (r.type === 'attributes' && r.oldValue === r.target.getAttribute(r.attributeName)) return;
+      if (r.type === 'characterData' && r.oldValue === r.target.data) return;
+      // 直接掛在 <body> 下的新節點（提示、浮層）只巡檢新節點本身，不因此重巡整頁。
+      if (r.type === 'childList' && (r.target === document.body || r.target === document.documentElement)) {
+        r.addedNodes.forEach(function (node) { if (node.nodeType === 1) pending.push(node); });
+        return;
+      }
+      var el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      if (el) pending.push(el);
+    });
+    if (!quiet && pending.length && !timer) timer = setTimeout(flush, 30);
+  }
+  function flush() {
+    timer = 0;
+    var targets = pending.filter(function (el) { return el.isConnected; });
+    pending = [];
+    // 只留最上層的變動元素：祖先也在名單內的子孫會在祖先的巡檢中處理。
+    var set = new Set(targets);
+    var roots = [];
+    set.forEach(function (el) {
+      for (var up = el.parentElement; up; up = up.parentElement) if (set.has(up)) return;
+      roots.push(el);
+    });
+    if (set.has(document.documentElement) || set.has(document.body) || roots.length > 400) {
+      guarded();
+      return;
+    }
+    roots.forEach(function (el) { guarded(el); });
+  }
+  // 切換按鈕的底色有過場動畫，變動後 30 ms 讀到的是過場中的顏色；過場結束後再巡檢一次該子樹。
+  document.addEventListener('transitionend', function (e) {
+    if (e.target.nodeType !== 1 || !/color|background|fill/.test(e.propertyName)) return;
+    pending.push(e.target);
+    if (!timer) timer = setTimeout(flush, 30);
+  }, true);
+  // 載入期間只做兩次整頁巡檢：DOMContentLoaded（首屏）與 load（晚到的樣式表不產生 DOM 變動，要在全部載完後再巡一次）。
+  // 其他腳本之後插入的內容由 MutationObserver 處理，不再各補一次 150 ms 後的整頁重巡。
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { guarded(); });
+  else guarded();
+  if (document.readyState === 'complete') guarded();
+  else window.addEventListener('load', function () { guarded(); });
+  // stats 供驗收腳本確認點擊後沒有退回整頁巡檢（scripts/verify-literature-paper-scope.mjs）。
+  window.HubLiteraturePaper = {lift: guarded, stats: stats};
 })();
