@@ -24,13 +24,6 @@ html body.hub-literature-paper .outcome-equation {
   border-top: 3px solid var(--research-cyan);
 }
 html body.hub-literature-paper .site-header {
-  display: grid !important;
-  grid-template-columns: minmax(140px,auto) minmax(0,1fr) minmax(200px,auto) !important;
-  align-items: center !important;
-  gap: 8px 16px !important;
-  min-height: 64px !important;
-  max-height: none !important;
-  padding: 0 var(--hub-keepout, 24px) !important;
   background: #f8fafc !important;
   color: #0f172a !important;
   border-bottom: 1px solid #cbd5e1 !important;
@@ -55,24 +48,8 @@ html body.hub-literature-paper .site-header .language-toggle {
   border-color: #cbd5e1 !important;
   color: #0f172a !important;
 }
-html body.hub-literature-paper .primary-nav {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  justify-content: center !important;
-  gap: 4px 14px !important;
-  overflow-x: auto !important;
-  min-width: 0 !important;
-}
 html body.hub-literature-paper .primary-nav a {
-  white-space: nowrap !important;
   font-size: 13px !important;
-}
-html body.hub-literature-paper .header-actions {
-  display: flex !important;
-  align-items: center !important;
-  justify-self: end !important;
-  gap: 8px !important;
-  min-width: 200px !important;
 }
 html body.hub-literature-paper .brand-section,
 html body.hub-literature-paper .research-label {
@@ -322,12 +299,6 @@ html body.hub-literature-paper footer {
   border-top: 1px solid #cddbdc !important;
 }
 html body.hub-literature-paper footer a { color: #006f70 !important; }
-@media (max-width: 960px) {
-  html body.hub-literature-paper .site-header {
-    grid-template-columns: auto 1fr auto !important;
-  }
-  html body.hub-literature-paper .primary-nav { display: none !important; }
-}
 @media (prefers-reduced-motion: reduce) {
   html body.hub-literature-paper * { animation: none !important; transition: none !important; }
 }

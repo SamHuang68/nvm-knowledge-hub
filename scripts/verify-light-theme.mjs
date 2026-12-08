@@ -131,11 +131,34 @@ for (const pageName of pages) {
         const ratio = contrast(blend(colors(getComputedStyle(option).color)[0], background, alpha), background);
         if (ratio < 4.5) toggles.push(`${option.textContent.trim()} ${ratio.toFixed(2)}:1`);
       }
-      return { dark: [...new Set(dark)], toggles };
+      const footerContrast = [];
+      for (const container of document.querySelectorAll("footer, .hub-footer, .site-footer, .knowledge-footer, .nvm-footer, .control-matrix")) {
+        if (!visible(container)) continue;
+        for (const element of [container, ...container.querySelectorAll("*")]) {
+          if (!visible(element) || element.closest("svg")) continue;
+          const hasDirectText = Array.from(element.childNodes).some(node => node.nodeType === 3 && node.textContent.trim());
+          if (!hasDirectText) continue;
+          const style = getComputedStyle(element);
+          const fg = colors(style.color)[0];
+          if (!fg) continue;
+          let alpha = fg.a ?? 1;
+          for (let node = element; node && node !== document.body; node = node.parentElement) alpha *= Number(getComputedStyle(node).opacity);
+          const background = effectiveBackground(element);
+          const ratio = contrast(blend(fg, background, alpha), background);
+          const size = parseFloat(style.fontSize) || 14;
+          const weight = parseFloat(style.fontWeight) || 400;
+          const threshold = (size >= 24 || (size >= 18.66 && weight >= 700)) ? 3.0 : 4.5;
+          if (ratio < threshold) {
+            footerContrast.push(`${label(element)} "${element.textContent.trim().slice(0, 28)}" ${ratio.toFixed(2)}:1`);
+          }
+        }
+      }
+      return { dark: [...new Set(dark)], toggles, footerContrast: [...new Set(footerContrast)] };
     }, { DARK_LUMINANCE, MIN_AREA });
 
     if (audit.dark.length) failures.push(`${pageName}@${width}: dark background ${audit.dark.slice(0, 12).join(" | ")}${audit.dark.length > 12 ? ` (+${audit.dark.length - 12})` : ""}`);
     if (audit.toggles.length) failures.push(`${pageName}@${width}: language toggle contrast ${audit.toggles.join(" | ")}`);
+    if (audit.footerContrast.length) failures.push(`${pageName}@${width}: footer/matrix text contrast ${audit.footerContrast.slice(0, 12).join(" | ")}${audit.footerContrast.length > 12 ? ` (+${audit.footerContrast.length - 12})` : ""}`);
     await page.close();
     clearTimeout(watchdog);
   }
