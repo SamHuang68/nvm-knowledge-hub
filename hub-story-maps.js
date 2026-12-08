@@ -27,11 +27,11 @@
       langSync();
     }));
   }
-  function storyShell(id, kickerEn, kickerZh, titleEn, titleZh, leadEn, leadZh) {
+  function storyShell(id, kickerEn, kickerZh, titleEn, titleZh, leadEn, leadZh, heading = 'h3') {
     const box = document.createElement('section');
     box.id = id;
     box.className = 'hub-story';
-    box.innerHTML = `\n      <p class="hub-story-kicker">${T(kickerEn, kickerZh)}</p>\n      <h3>${T(titleEn, titleZh)}</h3>\n      <p class="hub-story-lead">${T(leadEn, leadZh)}</p>`;
+    box.innerHTML = `\n      <p class="hub-story-kicker">${T(kickerEn, kickerZh)}</p>\n      <${heading}>${T(titleEn, titleZh)}</${heading}>\n      <p class="hub-story-lead">${T(leadEn, leadZh)}</p>`;
     return box;
   }
   if (/technology-comparison\.html/i.test(path)) {
@@ -227,7 +227,7 @@
     if (!host || document.getElementById('hub-fail-closed')) return;
     const box = storyShell('hub-fail-closed', 'FAIL CLOSED', '失敗即關閉', titleEn, titleZh,
       'Named-condition figures do not upgrade themselves into a certification.',
-      '具名條件下的數字，不會自行升級成認證。');
+      '具名條件下的數字，不會自行升級成認證。', 'h2');
     const nav = document.createElement('div');
     nav.className = 'hub-story-steps';
     const note = document.createElement('p');

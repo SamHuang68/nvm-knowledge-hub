@@ -33,7 +33,7 @@
     fail.classList.add('hub-auto-moved');
   }
   if (fail) {
-    const title = fail.querySelector('h3');
+    const title = fail.querySelector('h2, h3');
     if (title) title.innerHTML = T('Four gates before any ASIL sentence', '任何 ASIL 句子之前先走四關');
     const kicker = fail.querySelector('.hub-story-kicker');
     if (kicker) kicker.innerHTML = T('READING PATH', '閱讀路徑');

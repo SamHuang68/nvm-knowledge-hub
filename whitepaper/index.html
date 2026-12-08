@@ -228,7 +228,7 @@
 
   <!-- BREADCRUMB -->
   <nav class="site-breadcrumb" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-zh="麵包屑導覽">
-    <i></i><a href="../index.html"><span data-lang="zh">知識地圖</span><span data-lang="en">Knowledge Hub</span></a>
+    <i></i><a href="../index.html"><span data-lang="zh">知識中心</span><span data-lang="en">Knowledge Hub</span></a>
     <i></i><span data-lang="zh">資源中心</span><span data-lang="en">Resources</span>
     <i></i><strong><span data-lang="zh">白皮書決策工作台</span><span data-lang="en">Whitepaper Decision Studio</span></strong>
     <span class="topic-switch"><a href="../memory-evidence.html"><span data-lang="en">Evidence Ledger</span><span data-lang="zh">證據總帳</span></a><a href="../briefing/index.html"><span data-lang="en">Briefings and Talk Tracks</span><span data-lang="zh">簡報與講稿</span></a></span>
