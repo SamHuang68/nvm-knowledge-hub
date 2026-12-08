@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/iot-mcu-hero.jpg">
   <meta name="twitter:image:alt" content="Ultra-Low Power IoT MCU eNVM and Vector Patch CAM Architecture">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ULP IoT & Edge MCU eNVM · NVM Knowledge Hub","description":"NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.","url":"https://hub.samhuang68.org/iot-mcu-envm.html","image":"https://hub.samhuang68.org/assets/iot-mcu-hero.jpg","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/iot-mcu-envm.html"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes Near-Threshold Voltage (NTV 0.5V) operation challenging for embedded Flash in IoT MCUs?","acceptedAnswer":{"@type":"Answer","text":"Classical floating-gate eFlash requires charge pump voltages exceeding 10V for tunneling or injection, suffering drastic efficiency collapse when boosting from a 0.5V supply. Emerging eMRAM and eRRAM operate with sub-1.5V write voltages, making them far better suited for native sub-1V IoT edge nodes."}},{"@type":"Question","name":"How does eNVM technology choice affect the standby power budget of battery-operated IoT sensors?","acceptedAnswer":{"@type":"Answer","text":"Battery-powered IoT devices spend over 99% of time in deep sleep. SRAM retention requires continuous leakage current. Non-volatile memories (eMRAM, AntiFuse) enable true zero-leakage power gating: logic can shut off completely and restore execution state in nanoseconds upon wake-up."}},{"@type":"Question","name":"What is Vector Patch CAM in MCU ROM replacement architectures?","acceptedAnswer":{"@type":"Answer","text":"Instead of replacing inexpensive Mask ROM entirely with costly eFlash, IoT MCUs utilize a compact Content Addressable Memory (CAM) loaded from OTP. When the CPU fetches a buggy ROM instruction address, the CAM intercepts the transaction and redirects execution to an OTP or RAM patch vector."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes Near-Threshold Voltage (NTV 0.5V) operation challenging for embedded Flash in IoT MCUs?","acceptedAnswer":{"@type":"Answer","text":"Classical floating-gate eFlash requires charge pump voltages exceeding 10V for tunneling or injection, suffering drastic efficiency collapse when boosting from a 0.5V supply. Emerging eMRAM and eRRAM avoid >10V tunneling pulses and operate at lower supply rails (e.g., 0.8V core with 1.8V–2.5V I/O or macro rails depending on the named foundry PDK), making them better suited for ultra-low-power IoT edge nodes."}},{"@type":"Question","name":"How does eNVM technology choice affect the standby power budget of battery-operated IoT sensors?","acceptedAnswer":{"@type":"Answer","text":"Battery-powered IoT devices spend over 99% of time in deep sleep, where SRAM retention draws continuous leakage current. Rewritable eNVM (such as eMRAM) retains code and persistent state across deep-sleep power gating to speed wake-up, while one-time-programmable AntiFuse OTP stores immutable boot, trim, and patch configuration (not volatile execution state)."}},{"@type":"Question","name":"What is Vector Patch CAM in MCU ROM replacement architectures?","acceptedAnswer":{"@type":"Answer","text":"Instead of replacing inexpensive Mask ROM entirely with costly eFlash, IoT MCUs utilize a compact Content Addressable Memory (CAM) loaded from OTP. When the CPU fetches a buggy ROM instruction address, the CAM intercepts the transaction and redirects execution to an OTP or RAM patch vector."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"Ultra-Low Power IoT MCU & eNVM","item":"https://hub.samhuang68.org/iot-mcu-envm.html"}]}</script>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
@@ -691,29 +691,29 @@
             <span data-lang="zh">檢驗 Vector CAM 修補</span><span data-lang="en">Inspect Vector CAM</span>
           </a>
         </div>
-        <div class="hero-proof" aria-label="Named-node vendor figures, not family guarantees" data-aria-en="Named-node vendor figures, not family guarantees" data-aria-zh="特定條件的供應商數據，並非技術家族保證">
+        <div class="hero-proof" aria-label="Reference estimates pending public primary sources, not family guarantees" data-aria-en="Reference estimates pending public primary sources, not family guarantees" data-aria-zh="待補公開來源之參考指標，並非技術家族保證">
           <div data-record-id="TSMC-ULP-001">
-            <small class="kpi-record">TSMC-ULP-001</small>
+            <small class="kpi-record">TSMC-ULP-001 · <span data-lang="en">Public source pending</span><span data-lang="zh">待補公開來源</span></small>
             <strong><span data-lang="en">0 Extra</span><span data-lang="zh">零額外光罩</span></strong>
-            <span><span data-lang="en">Mask adders on a named standard-CMOS option; IP datasheet pending</span><span data-lang="zh">特定標準 CMOS 選項；IP 規格書待補</span></span>
+            <span><span data-lang="en">Reference estimate on a standard-CMOS option — public source &amp; IP datasheet pending</span><span data-lang="zh">標準 CMOS 選項參考值——待補公開來源與特定 IP 規格書</span></span>
           </div>
           <div data-record-id="TSMC-NTV-001">
-            <small class="kpi-record">TSMC-NTV-001</small>
+            <small class="kpi-record">TSMC-NTV-001 · <span data-lang="en">Public source pending</span><span data-lang="zh">待補公開來源</span></small>
             <strong>0.5 V</strong>
-            <span><span data-lang="en">Near-threshold cold boot; named node and datasheet pending</span><span data-lang="zh">近臨界電壓冷開機；特定節點與規格書待補</span></span>
+            <span><span data-lang="en">Near-threshold cold-boot reference estimate — public source &amp; named node pending</span><span data-lang="zh">近臨界電壓冷開機參考值——待補公開來源與特定節點規格書</span></span>
           </div>
           <div data-record-id="TSMC-AON-001">
-            <small class="kpi-record">TSMC-AON-001</small>
+            <small class="kpi-record">TSMC-AON-001 · <span data-lang="en">Public source pending</span><span data-lang="zh">待補公開來源</span></small>
             <strong>&lt;10 nA</strong>
-            <span><span data-lang="en">Deep-sleep AON leakage; named measurement report pending</span><span data-lang="zh">深度睡眠 AON 漏電流；特定量測報告待補</span></span>
+            <span><span data-lang="en">Deep-sleep AON leakage reference estimate — public source &amp; measurement report pending</span><span data-lang="zh">深度睡眠 AON 漏電參考值——待補公開來源與量測報告</span></span>
           </div>
           <div data-record-id="TSMC-RET-001">
-            <small class="kpi-record">TSMC-RET-001</small>
+            <small class="kpi-record">TSMC-RET-001 · <span data-lang="en">Public source pending</span><span data-lang="zh">待補公開來源</span></small>
             <strong><span data-lang="en">15+ Yrs</span><span data-lang="zh">15 年以上</span></strong>
-            <span><span data-lang="en">Retention at 125°C; named IP datasheet pending</span><span data-lang="zh">125°C 資料保存；特定 IP 規格書待補</span></span>
+            <span><span data-lang="en">125°C retention reference estimate — public source &amp; named IP datasheet pending</span><span data-lang="zh">125°C 資料保存參考值——待補公開來源與特定 IP 規格書</span></span>
           </div>
         </div>
-        <p class="hero-kpi-note"><span data-lang="en">These four numbers stay bound to the record ids above. The existing records do not yet identify the specific IP, node and datasheet. They are not AntiFuse or eFlash family guarantees.</span><span data-lang="zh">以上四項數據分別對應所示紀錄編號；現有紀錄尚未列明特定 IP、節點及規格書，並非 AntiFuse 或 eFlash 技術家族的保證值。</span></p>
+        <p class="hero-kpi-note"><span data-lang="en">Public source pending: these four reference figures stay bound to the record IDs above. Existing records do not yet link a public primary datasheet, named IP, or node, and they are not AntiFuse or eFlash family guarantees.</span><span data-lang="zh">待補公開來源：以上四項參考數值分別對應所示紀錄編號；現有紀錄尚未連結公開一手規格書、特定 IP 或節點，並非 AntiFuse 或 eFlash 技術家族的保證值。</span></p>
       </div>
       <div class="hero-caption" style="display:none;">
         <span><span data-lang="en">PURE LOGIC NVM</span><span data-lang="zh">純邏輯 NVM</span></span>
@@ -873,7 +873,7 @@
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">02 · VOLTAGE</span><span data-lang="zh">02 · 電壓</span></span>
                 <h3><span data-lang="zh">0.5V 近臨界電壓</span><span data-lang="en">0.5V Near-Threshold</span></h3>
-                <p><span data-lang="zh">原生支援超低電壓，消除升壓電荷泵，開機冷啟動 &lt;10µs。</span><span data-lang="en">Native ultra-low voltage support, zero charge pumps, cold boot &lt;10µs.</span></p>
+                <p><span data-lang="zh">讀取階段原生支援低電壓、免高壓電荷泵暖機（燒錄階段仍依巨集採內部電荷泵或外部 VPP），冷啟動目標 &lt;10µs（依具名巨集規格）。</span><span data-lang="en">Native low-voltage read without high-voltage charge-pump warmup (programming still uses an internal charge pump or external VPP depending on the macro); &lt;10µs cold-boot target per named macro.</span></p>
               </div>
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">03 · HOT PATCH</span><span data-lang="zh">03 · 即時修補</span></span>

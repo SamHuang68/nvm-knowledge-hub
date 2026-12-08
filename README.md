@@ -136,7 +136,7 @@ AI 資料位於 `data/ai-nvm-opportunities-knowledge.json`，結構由 `data/ai-
 
 `data/public-routes.json` 明列 18 個完整頁面及 1 個 HTML 片段；新增頁面必須更新契約。片段保留內容與參照檢查，不能成為完整頁面的豁免方式。
 
-白皮書的唯一資料來源是 `tools/whitepaper-studio/src/data/nvm_specs.js`。12 筆資料、靜態畫面、互動篩選及 CSV／JSON 匯出共用同一來源。資料逐筆標示待查證範圍；發現超出來源的主張應修正來源及生成物，不能以保留原稿為由延續無條件規格。建置一致不代表數值或認證已取得獨立證明。
+白皮書的唯一資料來源是 `tools/whitepaper-studio/src/data/nvm_specs.js`。13 筆資料、靜態畫面、互動篩選及 CSV／JSON 匯出共用同一來源。資料逐筆標示待查證範圍；發現超出來源的主張應修正來源及生成物，不能以保留原稿為由延續無條件規格。建置一致不代表數值或認證已取得獨立證明。
 
 證據總帳以 `memory-evidence.html` 的實際 `source-card` 為唯一計數來源，`sync-evidence-summary.mjs` 同步首屏及無 JavaScript 備援；搜尋與篩選使用相同逐筆紀錄。V16／V17 等產品揭露按供應商主張分類，來源類型與證據等級分開判斷。
 

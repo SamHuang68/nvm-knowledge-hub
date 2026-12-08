@@ -8,12 +8,12 @@ export const profileZh = {
     "updateModel": "開機時動態產生＋線速 AES-256-XTS 執行＋即時清除",
     "strongestFit": "AI 加速器、LLM KV 快取加密、小晶片晶粒間信任根、車用 ADAS",
     "boundary": "需要輔助資料完整性檢查與硬體信任邊界防護",
-    "evidenceStatus": "1.5B+ 台裝置（供應商彙總的產品組合聲稱）· PSA L3 · SESIP L3 · AEC-Q100 G1",
-    "latency": "次微秒等級 (<1 µs)",
+    "evidenceStatus": "組合層級部署敘事 · PSA／SESIP／AEC 等級須依具名產品證據核對",
+    "latency": "依架構而異（須按具名巨集與整合確認）",
     "busExposure": "無（單晶粒內部邊界）",
     "bomCost": "無額外光罩（標準 CMOS）",
     "evidenceReview": {
-      "scope": "1.5B+ 為供應商彙總的產品組合聲稱，不代表此安全儲存實作的出貨量。節點可用性、認證、延遲與組合架構，均需另附特定產品證據。",
+      "scope": "組合層級部署敘事不代表此特定安全儲存實作的出貨量。節點可用性、認證、延遲與組合架構，均需另附特定產品證據。",
       "sources": []
     }
   },
@@ -106,17 +106,22 @@ export const profileZh = {
     "profile": "新興非揮發性記憶體 (MRAM / ReRAM)",
     "family": "新興 BEOL NVM（STT-MRAM／OxRAM ReRAM）",
     "contract": "具高耐寫能力、可依位元組定址的快速持久狀態",
-    "nodeLens": "先進晶圓代工後段模組（部分代工廠可提供 22nm、16nm、12nm、N7）",
+    "nodeLens": "先進晶圓代工後段模組（部分代工廠於 22nm／16nm／12nm 提供驗證或量產選項；6nm／5nm 仍屬研發，尚無通用 N7 量產 eMRAM／eRRAM PDK）",
     "updateModel": "無須區塊抹除的直接記憶體映射寫入",
     "strongestFit": "低延遲持久快取、AI 邊緣推論權重儲存、無電池感測器",
     "boundary": "MRAM 的磁場敏感度與 ReRAM 資料保存分布尾端需要資格驗證",
-    "evidenceStatus": "晶圓代工資格驗證 (22nm/16nm)",
-    "latency": "極低（讀取／寫入 10-30 ns）",
+    "evidenceStatus": "晶圓代工資格驗證（依具名代工廠 22nm／16nm eMRAM；40／28／22／12nm eRRAM）",
+    "latency": "STT-MRAM：數十 ns 讀寫脈衝（次 10 ns 須取捨資料保存）；ReRAM：快速讀取，寫入涵蓋單元級 ns 脈衝至產品級 µs–ms 完整寫入週期",
     "busExposure": "內部匯流排",
     "bomCost": "中等（增加 3-5 層 BEOL 光罩）",
     "evidenceReview": {
       "scope": "節點可用性、晶圓代工驗證、光罩數與時序，需要分別核對 MRAM／ReRAM 及各代工廠的證據。路線圖目標或可供設計公告不等於量產。",
-      "sources": []
+      "sources": [
+        {
+          "claim": "記錄 TSMC 16nm 車規 Grade 1 MRAM、N12e 消費級 RRAM 與 22nm RRAM 十萬次循環驗證；未建立 N7 量產 eMRAM／eRRAM PDK。",
+          "limitation": "不代表跨代工廠統一的光罩層數、單元延遲或客戶大量出貨量。"
+        }
+      ]
     }
   },
   "cpo_chiplet_nvm": {
@@ -212,10 +217,10 @@ export const profileZh = {
   "hbm4_logic_base_die_repair": {
     "profile": "HBM4 邏輯 Base Die 0-Mask 反熔絲封裝後修復",
     "family": "0-Mask AntiFuse OTP＋先進封裝後修復 (PPR)",
-    "contract": "Cu-Cu 混合鍵合後不可逆歐姆矽微絲修復 (R_on < 100 Ω)；260°C 封裝迴焊零熱回彈；自主 BIRA 重新路由失效微凸塊與 TSV 通道",
-    "nodeLens": "邏輯 CMOS Base Die 製程節點：TSMC 12FFC+/N3P、Samsung 4nm LPP、Micron 邏輯基板評估架構",
+    "contract": "Cu-Cu 混合鍵合後不可逆介電層擊穿導通路徑（電阻依堆疊與程式化條件而異，非固定 <100 Ω 常數）；避免 eFuse 型電遷移回長，260°C 迴焊穩定性須依具名巨集驗證；為失效微凸塊與 TSV 通道提供 BIRA／hPPR 候選架構",
+    "nodeLens": "邏輯 CMOS Base Die 製程節點：TSMC 12FFC+/N3P、Samsung 4nm FinFET (SF4)、Micron 邏輯基板評估架構",
     "updateModel": "晶圓排序 (KGD)＋Cu-Cu 鍵合後 hPPR＋任務剖面動態 sPPR 內部 FuseBox 熔絲燒錄",
-    "strongestFit": "HBM4 16-Hi/24-Hi 2048-bit 超寬介面、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
+    "strongestFit": "HBM4 4/8/12/16-Hi 2048-bit 超寬介面（依 JEDEC JESD270-4）、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
     "boundary": "探針卡接觸力嚴格受限 (<=0.35 gf/pin，針痕深度 <=2.0 nm) 以保護 CMP 鍵合墊；需驗證至 125°C-150°C Tj 熱裕量",
     "evidenceStatus": "JEDEC JESD270-4 HBM4 參考架構 · TSMC 3DFabric 與 Samsung I-Cube 架構 · 探針卡生態系基準 (旺矽 MPI / 精測 CHPT / FormFactor)",
     "latency": "晶粒內零週期位址重新映射（純組合邏輯多工解碼）",
@@ -223,7 +228,12 @@ export const profileZh = {
     "bomCost": "零額外光罩（標準純邏輯 CMOS 製程，無需高壓或 eFlash 光罩）",
     "evidenceReview": {
       "scope": "JEDEC HBM4 標準、晶圓代工邏輯 Base Die 節點（TSMC 12nm/3nm、Samsung 4nm）與先進探針卡規格定義了目標架構參數。確切歐姆微絲電阻、修復良率、CMP 針痕深度與認證等級，需依具體元件與晶圓代工廠驗證數據為準。",
-      "sources": []
+      "sources": [
+        {
+          "claim": "JESD270-4 規範 4/8/12/16-Hi HBM4 堆疊與 2048-bit 介面（標準上限為 16-Hi）。",
+          "limitation": "標準定義介面與堆疊選項；熔絲物理、巨集電阻、探針接觸力與良率須依具名產品核對。"
+        }
+      ]
     }
   }
 };
