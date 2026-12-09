@@ -209,6 +209,8 @@
       // 同語言重新同步會把 lang／data-language 寫回相同值；值沒變就不必重巡。
       if (r.type === 'attributes' && r.oldValue === r.target.getAttribute(r.attributeName)) return;
       if (r.type === 'characterData' && r.oldValue === r.target.data) return;
+      // 日／夜切換只改視窗覆蓋層（::after），不改任何元素的計算色彩，不必重巡整頁。
+      if (r.type === 'attributes' && r.target === document.documentElement && r.attributeName === 'data-theme') return;
       // 直接掛在 <body> 下的新節點（提示、浮層）只巡檢新節點本身，不因此重巡整頁。
       if (r.type === 'childList' && (r.target === document.body || r.target === document.documentElement)) {
         r.addedNodes.forEach(function (node) { if (node.nodeType === 1) pending.push(node); });
