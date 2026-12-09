@@ -24,15 +24,34 @@ const browser = await chromium.launch({ headless: true });
 for (const pageName of pages) {
   for (const width of widths) {
     console.log(`checking ${pageName}@${width}`);
-    const watchdog = setTimeout(() => {
-      console.error(`${pageName}@${width}: no result within ${PAGE_LIMIT_MS / 1000} s; the page or browser stopped responding`);
+    // 逾時時記下卡在哪一步，並暫停頁面主執行緒取得當下呼叫堆疊，供找根因（2026-12-09 CI 偶發卡住，本機無法穩定重現）。
+    let phase = "newPage";
+    let cdp = null;
+    const watchdog = setTimeout(async () => {
+      console.error(`${pageName}@${width}: no result within ${PAGE_LIMIT_MS / 1000} s at step "${phase}"; the page or browser stopped responding`);
+      try {
+        if (cdp) {
+          await cdp.send("Debugger.enable");
+          const paused = new Promise(resolve => cdp.once("Debugger.paused", resolve));
+          await cdp.send("Debugger.pause");
+          const event = await Promise.race([paused, new Promise(resolve => setTimeout(() => resolve(null), 10000))]);
+          if (!event) console.error("  page main thread did not pause within 10 s (not running JavaScript, or the renderer is unresponsive)");
+          else for (const frame of event.callFrames.slice(0, 15)) console.error(`  at ${frame.functionName || "(anonymous)"} ${frame.url.split("/").pop()}:${frame.location.lineNumber + 1}:${frame.location.columnNumber + 1}`);
+        }
+      } catch (error) {
+        console.error(`  stack capture failed: ${error.message}`);
+      }
       process.exit(1);
     }, PAGE_LIMIT_MS);
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1, colorScheme: "light" });
+    cdp = await page.context().newCDPSession(page).catch(() => null);
+    phase = "emulateMedia";
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
     if (sourceOnly) await page.route("**/literature-paper.js*", route => route.abort());
+    phase = "goto";
     await page.goto(new URL(pageName, base).href, { waitUntil: "networkidle" });
     // 模擬器在進入視窗時才繪製 canvas，逐段捲動後再量測。
+    phase = "scroll";
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < height; y += 800) {
       await page.evaluate(top => window.scrollTo(0, top), y);
@@ -41,6 +60,7 @@ for (const pageName of pages) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(100);
 
+    phase = "audit";
     const audit = await page.evaluate(({ DARK_LUMINANCE, MIN_AREA }) => {
       const colors = value => [...value.matchAll(/rgba?\(([^)]+)\)/g)].map(match => {
         const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
@@ -131,11 +151,35 @@ for (const pageName of pages) {
         const ratio = contrast(blend(colors(getComputedStyle(option).color)[0], background, alpha), background);
         if (ratio < 4.5) toggles.push(`${option.textContent.trim()} ${ratio.toFixed(2)}:1`);
       }
-      return { dark: [...new Set(dark)], toggles };
+      const footerContrast = [];
+      for (const container of document.querySelectorAll("footer, .hub-footer, .site-footer, .knowledge-footer, .nvm-footer, .control-matrix")) {
+        if (!visible(container)) continue;
+        for (const element of [container, ...container.querySelectorAll("*")]) {
+          if (!visible(element) || element.closest("svg")) continue;
+          const hasDirectText = Array.from(element.childNodes).some(node => node.nodeType === 3 && node.textContent.trim());
+          if (!hasDirectText) continue;
+          const style = getComputedStyle(element);
+          const fg = colors(style.color)[0];
+          if (!fg) continue;
+          let alpha = fg.a ?? 1;
+          for (let node = element; node && node !== document.body; node = node.parentElement) alpha *= Number(getComputedStyle(node).opacity);
+          const background = effectiveBackground(element);
+          const ratio = contrast(blend(fg, background, alpha), background);
+          const size = parseFloat(style.fontSize) || 14;
+          const weight = parseFloat(style.fontWeight) || 400;
+          const threshold = (size >= 24 || (size >= 18.66 && weight >= 700)) ? 3.0 : 4.5;
+          if (ratio < threshold) {
+            footerContrast.push(`${label(element)} "${element.textContent.trim().slice(0, 28)}" ${ratio.toFixed(2)}:1`);
+          }
+        }
+      }
+      return { dark: [...new Set(dark)], toggles, footerContrast: [...new Set(footerContrast)] };
     }, { DARK_LUMINANCE, MIN_AREA });
 
     if (audit.dark.length) failures.push(`${pageName}@${width}: dark background ${audit.dark.slice(0, 12).join(" | ")}${audit.dark.length > 12 ? ` (+${audit.dark.length - 12})` : ""}`);
     if (audit.toggles.length) failures.push(`${pageName}@${width}: language toggle contrast ${audit.toggles.join(" | ")}`);
+    if (audit.footerContrast.length) failures.push(`${pageName}@${width}: footer/matrix text contrast ${audit.footerContrast.slice(0, 12).join(" | ")}${audit.footerContrast.length > 12 ? ` (+${audit.footerContrast.length - 12})` : ""}`);
+    phase = "close";
     await page.close();
     clearTimeout(watchdog);
   }

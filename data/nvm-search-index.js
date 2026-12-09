@@ -1206,10 +1206,10 @@ window.NVMTopicIndex = [
     "tags": "Everspin Samsung Intel MRAM ReRAM PCM FeRAM FeFET 產業 研究 工研院"
   },
   {
-    "title_zh": "GF／TSMC／UMC 年度路線圖",
-    "title_en": "GF / TSMC / UMC Roadmap",
+    "title_zh": "TSMC／GF／UMC／Samsung／Intel 年度路線圖",
+    "title_en": "TSMC / GF / UMC / Samsung / Intel Roadmap",
     "url": "nvm-technology-atlas.html#foundry",
-    "tags": "GLOBALFOUNDRIES TSMC eMRAM ReRAM RRAM eNVM roadmap 22FDX 12LP AutoPro150"
+    "tags": "GLOBALFOUNDRIES TSMC UMC Samsung Intel eMRAM ReRAM RRAM eNVM roadmap 22FDX 12LP AutoPro150 28FDS 14LPU 8LPU 22FFL"
   },
   {
     "title_zh": "歷史總表與有條件比較",

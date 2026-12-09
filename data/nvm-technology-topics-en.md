@@ -6787,7 +6787,6 @@ This sequence explains state reuse, not unlimited endurance. Qualify cycling, re
 - [EMG-SOT24: imec: Functional SOT-MRAM Arrays and Cache Research](https://www.imec-int.com/en/articles/bringing-sot-mram-technology-closer-last-level-cache-memory-specifications)
 - [EMG-P-SOT: Spin Memory Scalable SOT Device Process Patent](https://patents.google.com/patent/US10930843B2/en)
 - [EMG-TSMC-SOT: TSMC 2025 Annual Report: Type-C SOT-MRAM Research](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
-- [EMG-P-CROCUS-TAS: Crocus: TAS-MRAM with Heating Elements and Thermal Barriers](https://patents.google.com/patent/US8717812B2/en)
 
 Maturity: Research Demonstration. imec demonstrated extremely scaled devices and functional arrays in 2023–2024. TSMC's 2025 annual report also records field-free Type-C SOT-MRAM presented at IEDM 2025. These are concrete device and array research results, but they are insufficient to label a last-level cache as being in volume production.
 
@@ -8391,12 +8390,12 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [avalanche-scaling2026: Avalanche Technology · STT-MRAM](https://www.avalanche-technology.com/avalanche-technology-phase-one-magnetic-cell-scaling-space-grade-mram-us-government/). Official primary source; 2026-03-02; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: The page is dated March 2, 2026, but the body says March 2, 2025. A 16x density increase is a future goal, not a shipped product.
 - [samsung-emram: Samsung Foundry · STT-MRAM / eMRAM](https://semiconductor.samsung.com/foundry/process-technology/specialty-technology/). Official primary source; Publication Date Not Stated; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Platform expansion does not establish named high-volume customers at every node. Earlier roadmap dates are not completion evidence.
 - [intel-22ffl-research: Intel · STT-MRAM](https://ieee-iedm.org/wp-content/uploads/2026/05/2018-IEDM-Archive.pdf). Official primary source; 2018-12-04; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: No newer verified Intel commercial MRAM offering was found in this bounded review. Do not infer availability from the paper or the Intel 16 name.
-- [tsmc-16mram2025: TSMC · eMRAM / STT route](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf). Official primary source; 2025; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Qualification is not proof of volume shipment of a named MCU. SOT research must remain separate from qualified platforms.
-- [tsmc-sot2025: TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf). Official primary source; 2025-12; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: A research demonstration is not a commercial process or a shipping SRAM replacement; 16nm automotive MRAM maturity does not transfer.
+- [tsmc-16mram2025: TSMC · eMRAM / STT route](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf). Official primary source; 2025; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Qualification is not proof of volume shipment of a named MCU. SOT research must remain separate from qualified platforms.
+- [tsmc-sot2025: TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf). Official primary source; 2025-12; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: A research demonstration is not a commercial process or a shipping SRAM replacement; 16nm automotive MRAM maturity does not transfer.
 - [gf-22fdx: GlobalFoundries · STT-MRAM / 22FDX](https://investors.gf.com/news-releases/news-release-details/globalfoundries-delivers-industrys-first-production-ready-emram). Official primary source; 2020-02-27; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Grade 1 was a future target in that release. The current FDX page still lists MRAM, but customer-specific qualification requires separate evidence.
 - [renesas-ra8-2025: Renesas RA8M2 / RA8D2 · Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram). Official primary source; 2025-10-22; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: CPU clock is not native MRAM read speed. Do not transfer 2024 research-macro measurements directly to the RA8 products.
 - [st-pcm-boundary: STMicroelectronics · PCM, not established MRAM offering](https://newsroom.st.com/media-center/press-item.html/p4733.html). Official primary source; 2025-11-18; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Samsung cooperation or advanced eNVM does not make this MRAM. Any ST MRAM research requires its own direct source.
-- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com). Official primary source; 2025-10-30; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: The claimed 15x write advantage is a supplier comparison against embedded flash, not an absolute latency. Announcement is not volume-production evidence.
+- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371). Official primary source; 2025-10-30; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: The claimed 15x write advantage is a supplier comparison against embedded flash, not an absolute latency. Announcement is not volume-production evidence.
 - [netsol-stt: NETSOL · STT-MRAM](https://netsol.co.kr/wp-content/uploads/2024/03/S3RxxxxR1M_rev1.1.pdf). Official primary source; 2024-03; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Do not transfer larger densities or process nodes from other series or media reports into this datasheet. Shipment volume is not disclosed.
 - [tdk-headway: TDK / Headway · STT-MRAM](https://www.tdk.com/system/files/tdk_investor_day_20250901_en.pdf). Official primary source; 2025-09-01; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: HDD-head production and MTJ expertise do not establish commercial discrete MRAM. No orderable MRAM SKU, PDK or specific foundry commitment was verified.
 - [numem-aime: Numem · Foundry-based STT-MRAM](https://numem.com/news). Official primary source; 2025-06-10; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Power and SRAM-class performance are supplier claims without uniform independent benchmarking. This is not evidence of a new magnetic material or named volume shipments.
@@ -10481,7 +10480,7 @@ Qualification is not proof of volume shipment of a named MCU. SOT research must 
 
 Source date / event period: 2025 · Checked 2026-09-10
 
-- [tsmc-16mram2025: TSMC · eMRAM / STT route](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)
+- [tsmc-16mram2025: TSMC · eMRAM / STT route](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
 
 ### TSMC SOT-MRAM · SOT-MRAM
 
@@ -10493,7 +10492,7 @@ A research demonstration is not a commercial process or a shipping SRAM replacem
 
 Source date / event period: 2025-12 · Checked 2026-09-10
 
-- [tsmc-sot2025: TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)
+- [tsmc-sot2025: TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
 
 ### GlobalFoundries · STT-MRAM / 22FDX
 
@@ -10530,7 +10529,7 @@ The claimed 15x write advantage is a supplier comparison against embedded flash,
 
 Source date / event period: 2025-10-30 · Checked 2026-09-10
 
-- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com)
+- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)
 - [nxp-launch: S32K5 launch and supplier comparison claims.](https://www.nxp.com)
 
 ### NETSOL · STT-MRAM

@@ -2,7 +2,7 @@
 <html data-hub-static-styles lang="en" data-title-en="AI Systems &amp; NVM Opportunities · NVM Knowledge Hub" data-title-zh="AI 系統與 NVM 機會 · NVM 知識中心" data-description-en="A persistent-state and NVM opportunity map for AI infrastructure: identity, repair, calibration, firmware, and RAS evidence, distinguishing standards, implementation evidence, and architecture inference." data-description-zh="AI 基礎設施的持久狀態與 NVM 機會地圖：涵蓋身分、修復、校準、韌體與 RAS 證據，區分標準要求、實作證據與架構推論。">
 <head>
   <meta charset="utf-8">
-  <script src="site-language.js?v=20261104-s2"></script><!-- hub-shared-styles:head:start --><link rel="stylesheet" href="surface-radius.css?v=20260929-v5" data-hub-shared-style="surface-radius.css"><link rel="stylesheet" href="ai-nvm-node.css?v=20260929-v5" data-hub-shared-style="ai-nvm-node.css"><link rel="stylesheet" href="ai-nvm-tune.css?v=20260929-v5" data-hub-shared-style="ai-nvm-tune.css"><!-- hub-shared-styles:head:end -->
+  <script src="site-language.js?v=20261209-theme"></script><!-- hub-shared-styles:head:start --><link rel="stylesheet" href="surface-radius.css?v=20260929-v5" data-hub-shared-style="surface-radius.css"><link rel="stylesheet" href="ai-nvm-node.css?v=20260929-v5" data-hub-shared-style="ai-nvm-node.css"><link rel="stylesheet" href="ai-nvm-tune.css?v=20260929-v5" data-hub-shared-style="ai-nvm-tune.css"><!-- hub-shared-styles:head:end -->
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-title" content="NVM Hub"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="A persistent-state and NVM opportunity map for AI infrastructure: identity, repair, calibration, firmware, and RAS evidence, distinguishing standards, implementation evidence, and architecture inference.">
   <meta name="author" content="NVM Knowledge Hub Editorial Board">
@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/ai-nvm-system-boundaries-hero-1600.webp">
   <meta name="twitter:image:alt" content="AI Infrastructure System Boundaries and NVM Opportunities Overview">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI Systems & NVM Opportunities · NVM Knowledge Hub","description":"A persistent-state and NVM opportunity map for AI infrastructure: identity, repair, calibration, firmware, and RAS evidence, distinguishing standards, implementation evidence, and architecture inference.","url":"https://hub.samhuang68.org/ai-nvm-opportunities.html","image":"https://hub.samhuang68.org/assets/ai-nvm-system-boundaries-hero-1600.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/ai-nvm-opportunities.html"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What persistent state requirements exist across multi-die AI accelerators and Chiplets?","acceptedAnswer":{"@type":"Answer","text":"Advanced AI multi-die architectures (compute dies, HBM base dies, I/O bridges) require embedded NVM for per-die cryptographic ID (PUF/OTP), UCIe / BoW D2D lane redundancy repair, analog SerDes transceiver calibration, and thermal sensor trim, typically requiring 32 Kb to 256 Kb logic-compatible OTP."}},{"@type":"Question","name":"How do ReRAM and STT-MRAM compare in analog In-Memory Computing (CiM) for deep learning?","acceptedAnswer":{"@type":"Answer","text":"ReRAM provides multi-level cell (MLC) analog conductance states via oxygen vacancy filament modulation, offering high density for matrix-vector multiplication (MVM) but lower endurance (~10^5 cycles). STT-MRAM delivers virtually infinite endurance (>10^10 cycles) and sub-10ns write speeds, making it ideal for persistent working registers and dynamic weight caching, though with a smaller resistance window (TMR ≈ 150-200%)."}},{"@type":"Question","name":"What role does non-volatile memory play in co-packaged optics (CPO) and optical AI switches?","acceptedAnswer":{"@type":"Answer","text":"Silicon photonics optical matrix switches rely on phase-change materials (PCM, such as GST/GSST) or persistent non-volatile trim DACs to lock waveguide refractive indices without continuous electrical hold power, saving massive static power in AI optical fabrics."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What persistent state requirements exist across multi-die AI accelerators and Chiplets?","acceptedAnswer":{"@type":"Answer","text":"Advanced AI multi-die architectures (compute dies, HBM base dies, I/O bridges) require embedded NVM for per-die cryptographic ID (PUF/OTP), UCIe / BoW D2D lane redundancy repair, analog SerDes transceiver calibration, and thermal sensor trim, typically requiring 32 Kb to 256 Kb logic-compatible OTP."}},{"@type":"Question","name":"How do ReRAM and STT-MRAM compare in analog In-Memory Computing (CiM) for deep learning?","acceptedAnswer":{"@type":"Answer","text":"ReRAM provides multi-level cell (MLC) analog conductance states via oxygen vacancy filament modulation, offering high density for matrix-vector multiplication (MVM) with endurance commonly around 10^4 to 10^6 cycles. STT-MRAM offers higher endurance (10^5 to 10^6 cycles on qualified embedded eMRAM macros, higher in cache-tuned/research designs) and fast switching (tens of nanoseconds in typical macros; sub-10 ns trades retention margin), though with a narrower resistance window (TMR ≈ 150-200%)."}},{"@type":"Question","name":"What role does non-volatile memory play in co-packaged optics (CPO) and optical AI switches?","acceptedAnswer":{"@type":"Answer","text":"Silicon photonics optical matrix switches rely on phase-change materials (PCM, such as GST/GSST) or persistent non-volatile trim DACs to lock waveguide refractive indices without continuous electrical hold power, saving massive static power in AI optical fabrics."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"AI Compute-In-Memory & Edge Acceleration","item":"https://hub.samhuang68.org/ai-nvm-opportunities.html"}]}</script>
   <link rel="stylesheet" href="styles.css?v=20261103-p7">
   <link rel="stylesheet" href="research.css?v=20261102">
@@ -684,7 +684,7 @@
       line-height: 1.25 !important;
     }
   </style>
-<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20260929-v5" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
 <body class="research-page ai-nvm-page hub-apps-page hub-literature-paper"  data-opportunity-view="source-grounded" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
   <a class="skip-link" href="#main-content"><span data-lang="zh">跳至主要內容</span><span data-lang="en">Skip to main content</span></a>
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
@@ -698,7 +698,7 @@
     <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-zh="主要導覽"><a href="index.html#layer-foundations" data-hub-category="foundations"><span data-lang="en">Technology Foundations</span><span data-lang="zh">技術基礎</span></a><a href="index.html#layer-ip-process" data-hub-category="ip-process"><span data-lang="en">IP and Processes</span><span data-lang="zh">IP 與製程</span></a><a href="index.html#layer-applications" data-hub-category="applications" aria-current="location"><span data-lang="en">Applications and Systems</span><span data-lang="zh">應用與系統</span></a><a href="index.html#layer-resources" data-hub-category="resources"><span data-lang="en">Literature and Tools</span><span data-lang="zh">文獻與工具</span></a></nav>
     <div class="header-actions">
       <a class="home-pill" href="index.html#topics"><span data-lang="zh">全部主題</span><span data-lang="en">ALL TOPICS</span></a>
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Traditional Chinese" data-aria-en="Switch to Traditional Chinese" data-aria-zh="切換為英文"><b data-lang-option="en" lang="en">EN</b><i>/</i><b data-lang-option="zh" lang="zh-Hant">中文</b></button>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Traditional Chinese" data-aria-en="Switch to Traditional Chinese" data-aria-zh="切換為英文"><b data-lang-option="en" lang="en">EN</b><i>/</i><b data-lang-option="zh" lang="zh-Hant">中文</b></button><button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Night reading mode" data-aria-en="Night reading mode" data-aria-zh="夜間護眼模式"><svg class="theme-icon-night" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-icon-day" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" data-aria-en="Open menu" data-aria-zh="開啟選單" aria-expanded="false" aria-controls="primaryNav"><i></i><i></i></button>
     </div>
   </header>
@@ -753,7 +753,7 @@
           <a class="button ghost" href="#cim-model-guide"><span data-lang="zh">選擇 CiM 試算與判讀</span><span data-lang="en">Choose and Read a CiM Model</span></a>
         </div>
       </div>
-    <!-- hub-fail-closed:static:start --><section id="hub-fail-closed" class="hub-story"><p class="hub-story-kicker"><span data-lang="en">FAIL CLOSED</span><span data-lang="zh">失敗即關閉</span></p><h3><span data-lang="en">Candidate fit is not a design win</span><span data-lang="zh">候選適配不是 design win</span></h3><p class="hub-story-lead"><span data-lang="en">Named-condition figures do not upgrade themselves into a certification.</span><span data-lang="zh">具名條件下的數字，不會自行升級成認證。</span></p><div class="hub-story-steps"><button type="button" class="hub-story-step is-on" data-note-en="The page names places a persistent state may belong. That is a candidate, not a win." data-note-zh="本頁標出持久狀態可能出現的位置。那是候選，不是得標。"><span class="n">01</span><strong><span data-lang="en">Candidate fit</span><span data-lang="zh">候選適配</span></strong><small><span data-lang="en">Where NVM can sit</span><span data-lang="zh">NVM 可以放哪</span></small></button><button type="button" class="hub-story-step" data-note-en="NVM does not belong everywhere in an AI system. Endurance, latency and node cliff still bind." data-note-zh="NVM 不是 AI 系統的萬用件。耐久、延遲與節點斷崖仍在。"><span class="n">02</span><strong><span data-lang="en">Limitation</span><span data-lang="zh">限制</span></strong><small><span data-lang="en">Where it does not belong</span><span data-lang="zh">哪裡不該放</span></small></button><button type="button" class="hub-story-step" data-note-en="Design win, shipment and royalty stay off this public hub." data-note-zh="design win、出貨與權利金不屬於本公開中心。"><span class="n">03</span><strong><span data-lang="en">Stop at the gate</span><span data-lang="zh">停在閘門</span></strong><small><span data-lang="en">No royalty claim</span><span data-lang="zh">不出貨主張</span></small></button></div><p class="hub-story-note"><span data-lang="en">The page names places a persistent state may belong. That is a candidate, not a win.</span><span data-lang="zh">本頁標出持久狀態可能出現的位置。那是候選，不是得標。</span></p></section><!-- hub-fail-closed:static:end -->
+    <!-- hub-fail-closed:static:start --><section id="hub-fail-closed" class="hub-story"><p class="hub-story-kicker"><span data-lang="en">FAIL CLOSED</span><span data-lang="zh">失敗即關閉</span></p><h2><span data-lang="en">Candidate fit is not a design win</span><span data-lang="zh">候選適配不是 design win</span></h2><p class="hub-story-lead"><span data-lang="en">Named-condition figures do not upgrade themselves into a certification.</span><span data-lang="zh">具名條件下的數字，不會自行升級成認證。</span></p><div class="hub-story-steps"><button type="button" class="hub-story-step is-on" data-note-en="The page names places a persistent state may belong. That is a candidate, not a win." data-note-zh="本頁標出持久狀態可能出現的位置。那是候選，不是得標。"><span class="n">01</span><strong><span data-lang="en">Candidate fit</span><span data-lang="zh">候選適配</span></strong><small><span data-lang="en">Where NVM can sit</span><span data-lang="zh">NVM 可以放哪</span></small></button><button type="button" class="hub-story-step" data-note-en="NVM does not belong everywhere in an AI system. Endurance, latency and node cliff still bind." data-note-zh="NVM 不是 AI 系統的萬用件。耐久、延遲與節點斷崖仍在。"><span class="n">02</span><strong><span data-lang="en">Limitation</span><span data-lang="zh">限制</span></strong><small><span data-lang="en">Where it does not belong</span><span data-lang="zh">哪裡不該放</span></small></button><button type="button" class="hub-story-step" data-note-en="Design win, shipment and royalty stay off this public hub." data-note-zh="design win、出貨與權利金不屬於本公開中心。"><span class="n">03</span><strong><span data-lang="en">Stop at the gate</span><span data-lang="zh">停在閘門</span></strong><small><span data-lang="en">No royalty claim</span><span data-lang="zh">不出貨主張</span></small></button></div><p class="hub-story-note"><span data-lang="en">The page names places a persistent state may belong. That is a candidate, not a win.</span><span data-lang="zh">本頁標出持久狀態可能出現的位置。那是候選，不是得標。</span></p></section><!-- hub-fail-closed:static:end -->
 </section>
 
     <!-- 4-Metric 規格彩條 (Executive Stat Strip) -->
@@ -908,7 +908,7 @@
         </div>
 
         <div class="evidence-ladder" aria-label="Evidence classification ladder" data-aria-en="Evidence classification ladder" data-aria-zh="證據等級階梯">
-          <article><span>01</span><b><span data-lang="zh">直接需求</span><span data-lang="en">DIRECT REQUIREMENT</span></b><p><span data-lang="zh">標準或 supplied PDF 明確要求的行為。</span><span data-lang="en">Behavior explicitly required by a standard or supplied paper.</span></p></article>
+          <article><span>01</span><b><span data-lang="zh">直接需求</span><span data-lang="en">DIRECT REQUIREMENT</span></b><p><span data-lang="zh">標準或參考技術文件明確要求的行為。</span><span data-lang="en">Behavior explicitly required by a standard or referenced technical paper.</span></p></article>
           <article><span>02</span><b><span data-lang="zh">官方產品案例</span><span data-lang="en">OFFICIAL PRODUCT CASE</span></b><p><span data-lang="zh">具名產品或官方實作展示此 lifecycle 已存在。</span><span data-lang="en">A named product or official implementation demonstrates that the lifecycle exists.</span></p></article>
           <article><span>03</span><b><span data-lang="zh">技術證據</span><span data-lang="en">TECHNICAL EVIDENCE</span></b><p><span data-lang="zh">同儕審查實作或獨立實體分析支持機制。</span><span data-lang="en">Peer-reviewed implementation or independent physical analysis supports the mechanism.</span></p></article>
           <article><span>04</span><b><span data-lang="zh">供應商能力</span><span data-lang="en">VENDOR CAPABILITY</span></b><p><span data-lang="zh">公開 IP envelope；不是 independent assurance。</span><span data-lang="en">A public IP envelope—not independent assurance.</span></p></article>
@@ -1091,7 +1091,7 @@
 
           <article class="opportunity-record" data-evidence="inference" data-write="stream" data-record-ids="AI-NVM-RAS-001 AI-NVM-OCP-002 AI-NVM-INF-003" data-fit-record-ids="AI-NVM-INF-003" data-copy-revision="AI-OPPORTUNITY-VIEW-R27">
             <div class="record-index"><span>07</span><small><span data-lang="zh">RAS／遙測</span><span data-lang="en">RAS / TELEMETRY</span></small></div>
-            <div class="record-copy"><span class="tier-tag inferred"><span data-lang="zh">推論機會</span><span data-lang="en">INFERRED OPPORTUNITY</span></span><h3><span data-lang="zh">Telemetry Stream 的分層儲存</span><span data-lang="en">Tiered Storage for Telemetry Streams</span></h3><p><span data-lang="zh">OCP RAS API 與 supplied PDF 要求 discovery、configuration、event／action queues 與跨域 diagnostics；local NVM 只應保留 threshold、checkpoint 或 last-gasp capsule。</span><span data-lang="en">The OCP RAS API and supplied paper call for discovery, configuration, event/action queues and cross-domain diagnostics. Local NVM should retain only thresholds, checkpoints or a last-gasp capsule.</span></p></div>
+            <div class="record-copy"><span class="tier-tag inferred"><span data-lang="zh">推論機會</span><span data-lang="en">INFERRED OPPORTUNITY</span></span><h3><span data-lang="zh">Telemetry Stream 的分層儲存</span><span data-lang="en">Tiered Storage for Telemetry Streams</span></h3><p><span data-lang="zh">OCP RAS API 與參考技術文件要求 discovery、configuration、event／action queues 與跨域 diagnostics；local NVM 只應保留 threshold、checkpoint 或 last-gasp capsule。</span><span data-lang="en">The OCP RAS API and referenced technical paper call for discovery, configuration, event/action queues and cross-domain diagnostics. Local NVM should retain only thresholds, checkpoints or a last-gasp capsule.</span></p></div>
             <div class="record-fit"><small><span data-lang="zh">狀態／適用性</span><span data-lang="en">STATE / FIT</span></small><b><span data-lang="zh">先彙整再儲存</span><span data-lang="en">REDUCE BEFORE STORE</span></b><span><span data-lang="zh">SRAM 緩衝 → BMC／主機儲存</span><span data-lang="en">SRAM buffer → BMC / host storage</span></span><em><span data-lang="zh">raw stream 優先 forward，不持續磨耗 embedded NVM</span><span data-lang="en">Forward the raw stream; do not continuously wear embedded NVM</span></em></div>
           </article>
 
@@ -1099,11 +1099,11 @@
             <div class="record-index"><span>08</span><small><span data-lang="zh">小晶片生命週期與開機時序</span><span data-lang="en">CHIPLET LIFECYCLE &amp; BOOT TIMING</span></small></div>
             <div class="record-copy">
               <span class="tier-tag inferred"><span data-lang="zh">推論機會 · 開機時序解析</span><span data-lang="en">INFERRED OPPORTUNITY · BOOT TIMING RESOLUTION</span></span>
-              <h3><span data-lang="zh">Per-Die 信任狀態與 PCIe/CXL LTSSM 100ms 開機架構</span><span data-lang="en">Per-Die Trust State and PCIe/CXL LTSSM 100ms Boot Architecture</span></h3>
-              <p><span data-lang="zh">UCIe 2.0 擴充 manageability 與 DFx lifecycle，確立 per-die identity、repair ownership、debug lock 與 firmware metadata 的機會（UCIe 規範中的 MTP 係指 Management Transport Protocol）。在高速小晶片開機架構中，PCIe/CXL 實體層鏈路訓練 (LTSSM) 在系統重置後具備嚴苛的 100ms 鏈路握手超時窗口；若嘗試自片上慢速嵌入式 NVM（讀取頻寬通常僅 bandwidth band ）直接載入數十至數百 MB 的複雜 AI 韌體，耗時將高達數秒並觸發 LTSSM 超時斷鏈。架構解答是<strong>「片上不可變微型 RoT (32B Hash) + 片外高速分層載入」</strong>：片上僅需微型 OTP/PUF 儲存 32 位元組 LMS/SHA-256 根雜湊（次微秒內極速錨定信任），大容量韌體則透過外掛高頻 Quad/Octal SPI 或主機通道分層載入 SRAM/DRAM 並由硬體管線即時驗簽，兼顧硬體信任根之安全要求與 100ms 鏈路訓練時限。</span><span data-lang="en">UCIe 2.0 expands manageability and DFx lifecycle, supporting per-die identity, repair ownership, debug locks, and firmware metadata (note that UCIe's MTP denotes Management Transport Protocol). In advanced chiplet architectures, PCIe/CXL physical layer LTSSM enforces a strict 100ms link-training timeout window upon reset de-assertion. Attempting to boot tens or hundreds of megabytes of complex accelerator firmware directly from slow on-die eNVM (typically 10-50 MB/s read bandwidth) takes seconds and causes fatal LTSSM link-down panics. The architectural resolution decouples this into <strong>"On-die Immutable Micro-RoT (32B Hash) + Hierarchical Off-chip High-speed Loading"</strong>: on-die OTP/PUF stores only a 32-byte LMS/SHA-256 root hash (anchored in sub-microseconds), while bulk firmware is streamed via high-speed external Quad/Octal SPI or host memory into SRAM/DRAM with pipelined signature verification—strictly meeting the LTSSM timing window (not a universal 100ms figure) window.</span></p>
+              <h3><span data-lang="zh">Per-Die 信任狀態與 PCIe/CXL LTSSM 開機時序架構</span><span data-lang="en">Per-Die Trust State and PCIe/CXL LTSSM Boot Timing Architecture</span></h3>
+              <p><span data-lang="zh">UCIe 2.0 擴充 manageability 與 DFx lifecycle，確立 per-die identity、repair ownership、debug lock 與 firmware metadata 的機會（UCIe 規範中的 MTP 係指 Management Transport Protocol）。在高速小晶片開機架構中，PCIe/CXL 實體層鏈路訓練 (LTSSM) 在系統重置後具備緊湊的鏈路握手時限窗口（業界常以 ~100ms 示意，實際時限依平台與重置流程而異，非統一常數）；若嘗試自片上慢速嵌入式 NVM（典型讀取頻寬約 10–50 MB/s 量級，依具名巨集而異）直接載入數十至數百 MB 的複雜 AI 韌體，耗時將高達數秒並觸發 LTSSM 逾時斷鏈。架構解答是<strong>「片上不可變微型 RoT (32B Hash) + 片外高速分層載入」</strong>：片上僅需微型 OTP/PUF 儲存 32 位元組 LMS/SHA-256 根雜湊（次微秒內錨定信任），大容量韌體則透過外掛高頻 Quad/Octal SPI 或主機通道分層載入 SRAM/DRAM 並由硬體管線即時驗簽，兼顧硬體信任根之安全要求與平台 LTSSM 鏈路訓練時限。</span><span data-lang="en">UCIe 2.0 expands manageability and DFx lifecycle, supporting per-die identity, repair ownership, debug locks, and firmware metadata (note that UCIe's MTP denotes Management Transport Protocol). In advanced chiplet architectures, PCIe/CXL physical-layer LTSSM enforces a tight link-training timing window upon reset de-assertion (often illustrated around 100ms, though the exact budget depends on the platform rather than a universal 100ms figure). Attempting to boot tens or hundreds of megabytes of complex accelerator firmware directly from slow on-die eNVM (typically 10–50 MB/s read bandwidth, macro-dependent) takes seconds and risks LTSSM link-down timeouts. The architectural resolution decouples this into <strong>"On-die Immutable Micro-RoT (32B Hash) + Hierarchical Off-chip High-speed Loading"</strong>: on-die OTP/PUF stores only a 32-byte LMS/SHA-256 root hash (anchored in sub-microseconds), while bulk firmware is streamed via high-speed external Quad/Octal SPI or host memory into SRAM/DRAM with pipelined signature verification—meeting the platform's LTSSM link-training timing window.</span></p>
             </div>
             <div class="record-fit">
-              <small><span data-lang="zh">狀態／適用性</span><span data-lang="en">STATE / FIT</span></small><b><span data-lang="zh">微型信任根與分層開機</span><span data-lang="en">MICRO-RoT + TIERED BOOT</span></b><span><span data-lang="zh">晶片內 32B OTP 雜湊與晶片外快速開機</span><span data-lang="en">32B on-die OTP hash + off-chip fast boot</span></span><em><span data-lang="zh">片上 32B 信任根錨定 + 片外高速分層載入，消除 LTSSM 100ms 逾時矛盾</span><span data-lang="en">On-die 32B RoT anchor + off-chip high-speed boot resolves LTSSM timing window (not a universal 100ms figure) timeout</span></em>
+              <small><span data-lang="zh">狀態／適用性</span><span data-lang="en">STATE / FIT</span></small><b><span data-lang="zh">微型信任根與分層開機</span><span data-lang="en">MICRO-RoT + TIERED BOOT</span></b><span><span data-lang="zh">晶片內 32B OTP 雜湊與晶片外快速開機</span><span data-lang="en">32B on-die OTP hash + off-chip fast boot</span></span><em><span data-lang="zh">片上 32B 信任根錨定 + 片外高速分層載入，緩解緊湊 LTSSM 鏈路訓練逾時瓶頸（非統一 100ms 常數）</span><span data-lang="en">On-die 32B RoT anchor + off-chip high-speed boot resolves tight LTSSM link-training timing constraints (platform-dependent, not a universal 100ms figure)</span></em>
             </div>
           </article>
 
@@ -1209,8 +1209,8 @@
               <ul class="hbm4-pillar-bullets">
                 <li>
                   <strong><span data-lang="zh">三星 (Samsung)：</span><span data-lang="en">Samsung:</span></strong>
-                  <span data-lang="zh">採用具備 GAA 架構之自家晶圓代工 4 奈米 (4nm) 邏輯製程。</span>
-                  <span data-lang="en">Employs in-house 4nm logic foundry process with GAA nanosheet capability.</span>
+                  <span data-lang="zh">採用自家晶圓代工 4 奈米 FinFET（SF4 家族）邏輯製程（MBCFET 奈米片架構始於 3nm SF3）。</span>
+                  <span data-lang="en">Employs an in-house 4nm FinFET (SF4 family) logic foundry process (MBCFET nanosheet architecture begins at 3nm SF3).</span>
                 </li>
                 <li>
                   <strong><span data-lang="zh">SK 海力士 (SK Hynix)：</span><span data-lang="en">SK Hynix:</span></strong>
@@ -1235,24 +1235,24 @@
                 <span data-lang="en">Logic eNVM Safeguards 16-High Stack Yield</span>
               </h4>
               <p>
-                <span data-lang="zh">HBM4 堆疊多達 12 至 16 層 DRAM Core Dies，面臨極端嚴苛的乘法良率損耗。轉向邏輯製程後，邏輯相容 AntiFuse OTP 成為封裝後修復 (hPPR) 與線路重映射之關鍵核心。</span>
-                <span data-lang="en">HBM4 stacks 12 to 16 DRAM core dies, causing compounded yield losses. On logic base dies, logic-compatible AntiFuse OTP becomes indispensable for post-package repair (hPPR) and redundancy remapping.</span>
+                <span data-lang="zh">HBM4 堆疊多達 12 至 16 層 DRAM Core Dies，面臨嚴苛的乘法良率損耗。轉向邏輯製程後，邏輯相容 AntiFuse OTP 為封裝後修復 (hPPR) 與線路重映射的代表性架構選項之一（實際熔絲物理、修復狀態存放位置與 pad 配置須逐產品驗證，對齊上方 HBM 證據邊界）。</span>
+                <span data-lang="en">HBM4 stacks 12 to 16 DRAM core dies, causing compounded yield losses. On logic base dies, logic-compatible AntiFuse OTP is a representative candidate architecture for post-package repair (hPPR) and redundancy remapping (actual fuse physics, repair-state placement, and pad configuration remain product-specific per the HBM Evidence Boundary above).</span>
               </p>
               <ul class="hbm4-pillar-bullets">
                 <li>
-                  <strong><span data-lang="zh">零額外光罩 (0-Mask Adder)：</span><span data-lang="en">Zero Extra Masks (0-Mask):</span></strong>
-                  <span data-lang="zh">原生相容台積電 12nm/3nm 與三星 4nm 標準 CMOS，無昂貴光罩增加成本。</span>
-                  <span data-lang="en">Native to standard CMOS logic with zero extra mask adders and zero FEOL disruption.</span>
+                  <strong><span data-lang="zh">零額外光罩選項 (0-Mask Adder)：</span><span data-lang="en">Zero Extra Masks Option (0-Mask):</span></strong>
+                  <span data-lang="zh">可原生相容標準 CMOS 邏輯製程，無額外特殊記憶體光罩（具體節點支援與面積須依具名 IP 與代工 PDK 核對）。</span>
+                  <span data-lang="en">Compatible with standard CMOS logic without extra specialty memory masks (exact node availability and area require named IP and foundry PDK verification).</span>
                 </li>
                 <li>
                   <strong><span data-lang="zh">耐受 260°C 封裝熱預算：</span><span data-lang="en">Withstands 260°C Thermal Budget:</span></strong>
-                  <span data-lang="zh">介電質擊穿矽微絲為永久性歐姆通路，杜絕傳統 Poly eFuse 在高溫重熔下的金屬熱鬆弛回跳 (Zero Grow-Back)。</span>
-                  <span data-lang="en">Dielectric breakdown filaments form permanent ohmic paths with zero thermal grow-back during reflow bonding.</span>
+                  <span data-lang="zh">介電質擊穿形成局域永久導通路徑，非傳統金屬／多晶矽 eFuse 的電遷移斷路機制（因而不存在 eFuse 型金屬回長 grow-back 失效模式）；260°C 迴焊後的導通穩定性仍須依具名巨集驗證。</span>
+                  <span data-lang="en">Dielectric breakdown forms a localized conduction path rather than an electromigration-blown metal/poly fuse (avoiding the eFuse metal grow-back failure mode); post-260°C reflow conduction stability still requires named-macro qualification.</span>
                 </li>
                 <li>
-                  <strong><span data-lang="zh">晶片內幫浦與多維重映射：</span><span data-lang="en">Internal Pump &amp; Multidimensional Remap:</span></strong>
-                  <span data-lang="zh">內建電荷幫浦消除高電流外部 PGM Pad 負擔，儲存 DRAM 壞列、TSV 備援及 2048-bit PHY 偏斜微調參數。</span>
-                  <span data-lang="en">On-chip charge pumps eliminate high-current PGM pads, storing DRAM core bad rows, TSV spares, and 2048-bit PHY skew trim.</span>
+                  <strong><span data-lang="zh">可選晶片內幫浦與多維重映射：</span><span data-lang="en">Optional Internal Pump &amp; Multidimensional Remap:</span></strong>
+                  <span data-lang="zh">若選用具內建電荷幫浦之巨集（非所有巨集皆內建），可降低外部高壓 PGM Pad 負擔，用以保存 DRAM 壞列、TSV 備援及 2048-bit PHY 偏斜微調參數。</span>
+                  <span data-lang="en">Macros that include an internal charge pump (not all macros do) can reduce external high-voltage PGM pad overhead while storing DRAM core bad rows, TSV spares, and 2048-bit PHY skew trim.</span>
                 </li>
               </ul>
             </article>
@@ -1356,8 +1356,8 @@
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">修復 NVM 介質與技術</span><span data-lang="en">Embedded NVM for Repair</span></strong></th>
                   <td><span data-lang="zh">DRAM eFuse / 雷射熔斷 (Laser Fuse)</span><span data-lang="en">DRAM eFuse / Legacy Laser Fuse</span></td>
-                  <td><span data-lang="zh">邏輯相容 AntiFuse OTP (0-Mask / 晶片內幫浦)</span><span data-lang="en">Logic-Compatible AntiFuse OTP (0-Mask / Internal Pump)</span></td>
-                  <td><span data-lang="zh">永久局域微絲通道，260°C 回熔零回彈，杜絕高電流 Pad 負擔</span><span data-lang="en">Permanent filament path with zero grow-back and no high-current pads</span></td>
+                  <td><span data-lang="zh">代表性架構選項：邏輯相容 AntiFuse OTP（0-Mask／可選晶片內幫浦；實際熔絲方案依產品驗證）</span><span data-lang="en">Representative option: Logic-Compatible AntiFuse OTP (0-Mask / optional internal pump; product-specific)</span></td>
+                  <td><span data-lang="zh">非電遷移斷路機制（無 eFuse 型金屬回長）；260°C 迴焊穩定性與供電腳位依具名巨集規格</span><span data-lang="en">Non-electromigration path (avoids eFuse grow-back); 260°C reflow stability and pad count depend on named macro</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">晶圓測試 (Wafer Sort) 採購方</span><span data-lang="en">Wafer Sort Procurement</span></strong></th>
@@ -1395,7 +1395,7 @@
             </div>
             <div class="hbm4-callout-box">
               <h5><span data-lang="zh">第一性原理修復閉環：從 CP 晶圓測試到 JEDEC hPPR</span><span data-lang="en">First-Principles Repair: From Wafer Sort to JEDEC hPPR</span></h5>
-              <p><span data-lang="zh">在台積電或三星代工廠端，邏輯探針卡於 Wafer Sort 階段全面測試 Base Die 邏輯與 2048-bit PHY 完整性；完成多層 Core DRAM 堆疊與封裝後，內嵌於邏輯 Base Die 的 AntiFuse OTP 則透過 JEDEC hPPR 標準指令永久燒錄壞位元與 TSV 重映射地址，構成由晶圓測試至封裝後現場運行的全生命週期良率閉環。</span><span data-lang="en">At TSMC or Samsung foundries, logic probe cards verify base die logic and 2048-bit PHY integrity during wafer sort. Following multi-tier DRAM stacking and packaging, logic-compatible AntiFuse OTP permanently burns defective row and TSV remap addresses via JEDEC hPPR instructions, delivering a complete wafer-to-field yield lifecycle.</span></p>
+              <p><span data-lang="zh">在台積電或三星代工廠端，邏輯探針卡於 Wafer Sort 階段測試 Base Die 邏輯與 2048-bit PHY 完整性；完成多層 Core DRAM 堆疊與封裝後，採邏輯 Base Die 內嵌 AntiFuse OTP 的代表性架構可配合 JEDEC hPPR 流程永久燒錄壞位元與 TSV 重映射地址（惟實際修復狀態存放於 Base Die 或 Core Die、及採用何種熔絲物理，仍須逐產品核對）。</span><span data-lang="en">At TSMC or Samsung foundries, logic probe cards verify base die logic and 2048-bit PHY integrity during wafer sort. Following multi-tier DRAM stacking and packaging, a representative architecture embedding logic-compatible AntiFuse OTP on the base die can support permanent bad-row and TSV remap storage under JEDEC hPPR workflows (though whether repair state resides on the base die or core dies and which fuse physics is used remain product-specific).</span></p>
             </div>
           </div>
 
@@ -1419,8 +1419,8 @@
             </div>
 
             <p style="font-size: 13px; line-height: 1.65; color: #475569; margin: 0 0 18px;">
-              <span data-lang="zh">HBM4 轉向邏輯 Base Die（如先進代工 12nm/5nm/3nm 世代）深刻影響了 3D DRAM 堆疊的良率修復方程式與測試介面需求。透過邏輯相容 0-mask AntiFuse OTP 進行 2048-bit PHY 偏斜微調、TSV 冗餘切換與 Core DRAM 壞列重映射，具備較佳耐受 260°C 回焊熱預算之金屬微絲穩定性，緩解 12-Hi / 16-Hi 的複合良率挑戰。同時，測試介面朝向高針數、微間距垂直與 MEMS 邏輯探針卡架構演進，以支援高密度並行晶圓級測試。</span>
-              <span data-lang="en">HBM4's transition to logic base dies impacts both 3D stacked DRAM repair strategies and test interface demands. Leveraging logic-compatible 0-mask AntiFuse OTP for 2048-bit PHY skew trim, TSV redundancy, and core row remapping offers stable metallic filaments with high tolerance to 260°C reflow thermal budgets, mitigating 12-Hi/16-Hi compound yield penalties. Concurrently, wafer-sort interfaces migrate toward high-pin MEMS logic probe cards for dense parallel sort.</span>
+              <span data-lang="zh">HBM4 轉向邏輯 Base Die（如先進代工 12nm/4nm/3nm 世代）深刻影響了 3D DRAM 堆疊的良率修復方程式與測試介面需求。在採邏輯相容 0-mask AntiFuse OTP 作為代表性修復選項的架構中，可用於 2048-bit PHY 偏斜微調、TSV 冗餘切換與 Core DRAM 壞列重映射，其介電層擊穿導通路徑具耐受 260°C 回焊熱預算之潛力（實際熱穩定性與熔絲存放位置須依具名產品驗證），協助緩解 12-Hi / 16-Hi 的複合良率挑戰。同時，測試介面朝向高針數、微間距垂直與 MEMS 邏輯探針卡架構演進，以支援高密度並行晶圓級測試。</span>
+              <span data-lang="en">HBM4's transition to logic base dies (e.g., advanced 12nm/4nm/3nm foundry nodes) impacts both 3D stacked DRAM repair strategies and test interface demands. In a representative candidate architecture using logic-compatible 0-mask AntiFuse OTP for 2048-bit PHY skew trim, TSV redundancy, and core row remapping, dielectric-breakdown conduction paths offer strong tolerance to 260°C reflow thermal budgets (with exact stability and repair-state placement verified per named product), helping mitigate 12-Hi/16-Hi compound yield penalties. Concurrently, wafer-sort interfaces migrate toward high-pin MEMS logic probe cards for dense parallel sort.</span>
             </p>
 
             <!-- Simulation Disclaimer Banner -->
@@ -1438,7 +1438,7 @@
                 </label>
                 <select id="hbm4-preset-select" aria-label="HBM4 System Preset" data-aria-en="HBM4 System Preset" data-aria-zh="HBM4 系統預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11.5px 'IBM Plex Mono', monospace; color: #0f172a; background: #ffffff;">
                   <option value="sk_hynix_tsmc_12nm_16hi" selected>SK Hynix 16-Hi (TSMC 12nm, 2048-bit PHY)</option>
-                  <option value="samsung_foundry_4nm_12hi">Samsung 12-Hi (In-house SF4A 4nm, 2048-bit)</option>
+                  <option value="samsung_foundry_4nm_12hi">Samsung 12-Hi (In-house 4nm FinFET / SF4, 2048-bit)</option>
                   <option value="sk_hynix_tsmc_3nm_nextgen">Next-Gen HBM4E 16-Hi (TSMC 3nm N3P, 2048-bit)</option>
                   <option value="micron_advanced_eval_8hi">Micron 8-Hi Logic Evaluation (12nm Advanced Logic)</option>
                   <option value="hbm3e_legacy_dram_base">Legacy HBM3E 8-Hi (DRAM Process Base Die Baseline)</option>
@@ -3438,15 +3438,15 @@
                   </select>
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">互連走線長度 (mm)</span><span data-lang="en">Trace Length (mm)</span>: <span id="sim-ucie-len-val">2.0</span> mm</label>
+                  <label for="sim-ucie-len" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">互連走線長度 (mm)</span><span data-lang="en">Trace Length (mm)</span>: <span id="sim-ucie-len-val">2.0</span> mm</label>
                   <input type="range" id="sim-ucie-len" min="0.1" max="25.0" step="0.1" value="2.0" style="width:100%;">
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">通道傳輸率 (Gbps)</span><span data-lang="en">Data Rate (Gbps)</span>: <span id="sim-ucie-rate-val">16.0</span> Gbps</label>
+                  <label for="sim-ucie-rate" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">通道傳輸率 (Gbps)</span><span data-lang="en">Data Rate (Gbps)</span>: <span id="sim-ucie-rate-val">16.0</span> Gbps</label>
                   <input type="range" id="sim-ucie-rate" min="4.0" max="32.0" step="2.0" value="16.0" style="width:100%;">
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">通道線數 (Lanes)</span><span data-lang="en">Channel Lanes</span>: <span id="sim-ucie-lanes-val">64</span></label>
+                  <label for="sim-ucie-lanes" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">通道線數 (Lanes)</span><span data-lang="en">Channel Lanes</span>: <span id="sim-ucie-lanes-val">64</span></label>
                   <input type="range" id="sim-ucie-lanes" min="16" max="128" step="16" value="64" style="width:100%;">
                 </div>
               </div>
@@ -3504,7 +3504,7 @@
                   </select>
                 </div>
                 <div>
-                  <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">晶片溫差偏移 ΔT (°C)</span><span data-lang="en">Temp Delta ΔT (°C)</span>: <span id="sim-cpo-temp-val">35.0</span> °C</label>
+                  <label for="sim-cpo-temp" style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">晶片溫差偏移 ΔT (°C)</span><span data-lang="en">Temp Delta ΔT (°C)</span>: <span id="sim-cpo-temp-val">35.0</span> °C</label>
                   <input type="range" id="sim-cpo-temp" min="5.0" max="75.0" step="5.0" value="35.0" style="width:100%;">
                 </div>
                 <div>
@@ -3679,6 +3679,7 @@
         updateCpo();
       });
       setTimeout(() => { updateUcie(); updateCpo(); }, 50);
+      window.addEventListener('hub:language-change', () => { updateUcie(); updateCpo(); });
     </script>
 
 </body>

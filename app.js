@@ -398,7 +398,7 @@ if (menuButton && nav && !menuButton._hubNavBound) {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav.classList.contains("open")) closeMenu(true);
   });
-  window.matchMedia("(min-width: 1181px)").addEventListener("change", event => {
+  window.matchMedia("(min-width: 1321px)").addEventListener("change", event => {
     if (event.matches) closeMenu();
   });
   function syncMenuToLayout() {

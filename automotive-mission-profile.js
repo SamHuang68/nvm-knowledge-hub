@@ -23,27 +23,27 @@ export const AUTOMOTIVE_NVM_PHYSICS = Object.freeze({
     id: 'antifuse_otp',
     nameEn: 'Logic AntiFuse OTP (Recrystallized Filament)',
     nameZh: '邏輯 AntiFuse OTP (微絲再結晶結構)',
-    eaEV: 1.85,
-    mechanismEn: 'Permanent localized gate-oxide dielectric breakdown filament; zero thermionic charge decay.',
-    mechanismZh: '閘氧化層永久局部擊穿微絲，無電荷儲存熱游離衰減，高溫熱穩定性極高。',
+    eaEV: 1.80, // Teaching assumption aligned across automotive-nvm.html (lit. range ~1.8-2.1 eV)
+    mechanismEn: 'Permanent localized gate-oxide dielectric breakdown conduction path; avoids floating-gate charge decay (teaching assumption Ea = 1.80 eV).',
+    mechanismZh: '閘氧化層永久局部擊穿導通路徑，免於浮閘電荷熱游離衰減（教學假設 Ea = 1.80 eV）。',
     gradeCompliance: 'Grade 0 (175°C Tj, >20 Yrs)',
   },
   floating_gate_eflash: {
     id: 'floating_gate_eflash',
     nameEn: 'Floating-Gate eFlash (Charge Trap / Poly)',
     nameZh: '浮閘 eFlash (多晶矽電荷儲存)',
-    eaEV: 1.15,
-    mechanismEn: 'Isolated poly island subject to thermionic emission and trap-assisted leakage at high Tj.',
-    mechanismZh: '多晶矽浮閘電荷在高溫下受熱電子發射與陷阱輔助穿隧 (TAT) 洩漏，高溫留存衰退顯著。',
+    eaEV: 1.10, // Teaching assumption aligned across automotive-nvm.html (lit. range ~0.5-1.2 eV)
+    mechanismEn: 'Isolated poly island subject to thermionic emission and trap-assisted leakage at high Tj (teaching assumption Ea = 1.10 eV).',
+    mechanismZh: '多晶矽浮閘電荷在高溫下受熱電子發射與陷阱輔助穿隧 (TAT) 洩漏（教學假設 Ea = 1.10 eV）。',
     gradeCompliance: 'Grade 1 (125°C Tj) / Marginal Grade 0',
   },
   stt_emram: {
     id: 'stt_emram',
     nameEn: 'Embedded STT-MRAM (Perpendicular MTJ)',
     nameZh: '嵌入式 STT-MRAM (垂直磁阻式 MTJ)',
-    eaEV: 1.35,
-    mechanismEn: 'Thermal stability factor Delta = Ku*V / (k_B*T) governs thermal reversal of magnetic moment.',
-    mechanismZh: '熱穩定性因數 Delta = Ku*V / (k_B*T) 決定磁矩熱翻轉機率，高溫環境需特殊耐溫 MTJ 材料。',
+    eaEV: 1.35, // Simplified teaching approximation only; real MTJ Delta(T)=Ku(T)*V/(k_B*T) is strongly nonlinear with T
+    mechanismEn: 'Thermal stability factor Delta(T) = E_b(T)/(k_B*T) = Ku(T)*V/(k_B*T) decreases nonlinearly as Ku(T) and Ms(T) drop with temperature; fixed Ea = 1.35 eV here is only a simplified teaching approximation and must not replace measured Delta(T) qualification.',
+    mechanismZh: '熱穩定性因數 Delta(T) = E_b(T)/(k_B*T) = Ku(T)*V/(k_B*T) 隨溫度升高因 Ku(T)、Ms(T) 下降呈強非線性衰減；此處定值 Ea = 1.35 eV 僅為簡化教學近似，不可直接外推高溫資格。',
     gradeCompliance: 'Grade 1 (125°C Tj) / Qualified Grade 0',
   },
 });

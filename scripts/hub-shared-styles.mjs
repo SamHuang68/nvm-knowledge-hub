@@ -30,7 +30,7 @@ export function sharedStylesFor(page) {
     story && 'hub-story-maps.css?v=20260929-v5',
     literature && 'literature-editorial.css?v=20261102-p2',
     /automotive-nvm\.html/i.test(route) && 'hub-auto-tune.css?v=20260929-v5',
-    'global-reading-system.css?v=20260929-v5',
+    'global-reading-system.css?v=20261209-theme',
     apps && 'hub-apps-chrome.css?v=20260929-v5',
     'chapter-lens.css?v=20260929-v5',
   ].filter(Boolean);

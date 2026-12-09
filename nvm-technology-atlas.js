@@ -174,8 +174,13 @@ function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
   });
   updatePanelTitle(next);
   updatePosition(next);
-  contents.classList.remove('open');
-  contentsButton.setAttribute('aria-expanded', 'false');
+  const syncContentsToggle = open => {
+    contents.classList.toggle('open', open);
+    contentsButton.setAttribute('aria-expanded', String(open));
+    const icon = contentsButton.querySelector('span[aria-hidden="true"]');
+    if (icon) icon.textContent = open ? '−' : (isEnglish() ? '+' : '＋');
+  };
+  syncContentsToggle(false);
   for (let disclosure = anchor?.closest('details'); disclosure; disclosure = disclosure.parentElement?.closest('details')) disclosure.open = true;
   if (focus) {
     const destination = target === 'main-content' ? next : anchor || next;
@@ -189,8 +194,15 @@ function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
 }
 
 contentsButton.addEventListener('click', () => {
-  const open = contents.classList.toggle('open');
+  const open = !contents.classList.contains('open');
+  contents.classList.toggle('open', open);
   contentsButton.setAttribute('aria-expanded', String(open));
+  const icon = contentsButton.querySelector('span[aria-hidden="true"]');
+  if (icon) icon.textContent = open ? '−' : (isEnglish() ? '+' : '＋');
+  if (open) {
+    const firstLink = contents.querySelector('#nvm-contents a[href]');
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  }
 });
 
 document.addEventListener('click', event => {
@@ -208,6 +220,8 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && contents.classList.contains('open')) {
     contents.classList.remove('open');
     contentsButton.setAttribute('aria-expanded', 'false');
+    const icon = contentsButton.querySelector('span[aria-hidden="true"]');
+    if (icon) icon.textContent = isEnglish() ? '+' : '＋';
     contentsButton.focus();
   }
 });

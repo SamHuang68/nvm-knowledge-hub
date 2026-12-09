@@ -33,7 +33,7 @@
     fail.classList.add('hub-auto-moved');
   }
   if (fail) {
-    const title = fail.querySelector('h3');
+    const title = fail.querySelector('h2, h3');
     if (title) title.innerHTML = T('Four gates before any ASIL sentence', '任何 ASIL 句子之前先走四關');
     const kicker = fail.querySelector('.hub-story-kicker');
     if (kicker) kicker.innerHTML = T('READING PATH', '閱讀路徑');
@@ -43,7 +43,7 @@
       '先定義領域與任務條件，再分 Ta 與 Tj，再走 Q100-005 到 HTOL／HTDR／ELFR。最後以 SEooC 術語收斂，數字維持待驗證。'
     );
     const steps = [
-      { n: '01', en: 'Domain', zh: '域', hintEn: 'Cabin · under-hood · safety', hintZh: '船內 · 引擎艙 · 安全',
+      { n: '01', en: 'Domain', zh: '域', hintEn: 'Cabin · under-hood · safety', hintZh: '座艙 · 引擎艙 · 安全',
         bodyEn: 'Name the ECU domain and the time-at-temperature budget. That selects the grade conversation.',
         bodyZh: '先點 ECU 域與溫度時間預算。那才決定要談哪一等 Grade。' },
       { n: '02', en: 'Ta vs Tj', zh: 'Ta 對 Tj', hintEn: 'Grade is ambient', hintZh: 'Grade 是環境溫',

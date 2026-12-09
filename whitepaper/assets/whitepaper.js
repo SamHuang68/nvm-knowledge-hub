@@ -673,12 +673,12 @@ var l = [
 		profile: "Emerging NVM (MRAM / ReRAM)",
 		family: "Emerging BEOL NVM (STT-MRAM / OxRAM ReRAM)",
 		contract: "Fast byte-addressable persistent state with high endurance",
-		nodeLens: "Advanced foundry backend modules (22nm, 16nm, 12nm, N7 available from select foundries)",
+		nodeLens: "Advanced foundry backend modules (22nm/16nm/12nm qualified or production options across select foundries; 6nm/5nm remain R&D — no general N7 volume eMRAM/eRRAM PDK established)",
 		updateModel: "Direct memory-mapped write without block erase",
 		strongestFit: "Low-latency persistent cache, AI edge inference weight storage, battery-less sensors",
 		boundary: "Magnetic field sensitivity (MRAM) and retention distribution tails (ReRAM) need qualification",
-		evidenceStatus: "Foundry Qualified (22nm/16nm)",
-		latency: "Very Low (10-30 ns read/write)",
+		evidenceStatus: "Foundry Qualified (22nm/16nm eMRAM; 40/28/22/12nm eRRAM per named foundry)",
+		latency: "STT-MRAM: tens of ns read/write pulse (sub-10 ns trades retention); ReRAM: fast read, write spans ns cell pulse to µs–ms full product write cycle",
 		busExposure: "Internal bus",
 		bomCost: "Medium (3-5 extra BEOL masks)"
 	},
@@ -756,10 +756,10 @@ var l = [
 		id: "hbm4_logic_base_die_repair",
 		profile: "HBM4 Logic Base Die 0-Mask AntiFuse Post-Packaging Repair",
 		family: "0-Mask AntiFuse OTP + Advanced Packaging Post-Package Repair (PPR)",
-		contract: "Post-hybrid-bonding irreversible ohmic Si-filament repair (R_on < 100 Ω); zero thermal rebound at 260°C reflow; autonomous BIRA rerouting of failed micro-bumps & TSV lanes",
-		nodeLens: "Logic CMOS Base Die nodes: TSMC 12FFC+/N3P, Samsung 4nm LPP, Micron Logic Evaluation",
+		contract: "Post-hybrid-bonding irreversible dielectric-breakdown conduction path (resistance depends on stack and programming conditions, not a fixed <100 Ω constant); avoids eFuse electromigration grow-back with 260°C reflow stability verified per macro; BIRA/hPPR candidate for failed micro-bumps & TSV lanes",
+		nodeLens: "Logic CMOS Base Die nodes: TSMC 12FFC+/N3P, Samsung 4nm FinFET (SF4), Micron Logic Evaluation",
 		updateModel: "Wafer sort (KGD) + Post-Cu-Cu bonding hPPR + dynamic mission-profile sPPR repair via internal FuseBox",
-		strongestFit: "HBM4 16-Hi/24-Hi 2048-bit Wide-IO, 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair",
+		strongestFit: "HBM4 4/8/12/16-Hi 2048-bit Wide-IO (per JEDEC JESD270-4), 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair",
 		boundary: "Probe card contact force strictly bounded (<=0.35 gf/pin, scrub depth <=2.0 nm) to protect CMP pads; thermal margin verified up to 125°C-150°C Tj",
 		evidenceStatus: "JEDEC JESD270-4 HBM4 Reference · TSMC 3DFabric / Samsung I-Cube Architecture · Probe Card Consortium Baseline (MPI / CHPT / FormFactor)",
 		latency: "Zero-cycle on-die address remapping (pure combinational mux decode)",
@@ -767,7 +767,7 @@ var l = [
 		bomCost: "Zero mask adder (Standard pure logic CMOS process without HV/eFlash masks)"
 	}
 ], u = {
-	sram_puf_secure_storage: "The 1.5B+ figure is a vendor-aggregated portfolio claim, not shipments of this Secure Storage implementation. Node availability, certifications, latency and the combined architecture require separate product-specific evidence.",
+	sram_puf_secure_storage: "Portfolio-scale deployment narratives do not establish shipments of this specific Secure Storage implementation. Node availability, certifications, latency and the combined architecture require separate product-specific evidence.",
 	conventional_otp: "Shipment totals, node range and timing refer to an illustrative technology-family comparison. A named macro and its qualification report are required; one RP2350 attack does not prove every OTP implementation vulnerable.",
 	otp_puf_tunneling: "Dielectric-breakdown tunneling is the mechanism described by this draft, not a verified identification of every OTP PUF. Shipment totals, helper-data requirements and certification lineage need named-product sources.",
 	discrete_secure_element: "SE050 is a named example, not evidence that every discrete secure element shares the same certification, memory technology or latency. Verify the exact device, certificate and secure-channel threat model.",
@@ -780,25 +780,43 @@ var l = [
 	hv_display_ddic_demura: "Voltage rails, resolution, refresh rates, process availability and mask assumptions are design examples; no named DDIC qualification or production result is established by this profile.",
 	eink_ultra_hv_mtp_otp: "Driver platforms, memory size, battery life, height limits and named suppliers are application assumptions requiring product-specific sources. These statements do not establish a universal panel-partner standard.",
 	hbm4_logic_base_die_repair: "JEDEC HBM4 standards, foundry logic base die nodes (TSMC 12nm/3nm, Samsung 4nm) and advanced probe card vendor specifications define target architectural parameters. Exact ohmic filament resistance, repair yields, CMP scrub depths, and qualification tiers require device-specific and foundry-specific qualification data."
-}, d = l.map((e) => ({
+}, d = {
+	bcd_power_pmic_trim: [{
+		product: "NeoMTP",
+		url: "https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP",
+		fields: [
+			"family",
+			"contract",
+			"updateModel"
+		],
+		claim: "Floating-gate programming and erase support a rewritable NeoMTP mechanism; exact operating budgets require the selected IP.",
+		limitation: "Does not substantiate the draft platform list, certification grade, accuracy, latency or savings.",
+		checkedAt: "2026-09-19"
+	}],
+	mram_reram: [{
+		product: "TSMC 2025 Annual Report Ch.5 (eMRAM / eRRAM)",
+		url: "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf",
+		fields: ["nodeLens", "evidenceStatus"],
+		claim: "Documents TSMC 16nm Grade 1 MRAM qualification, N12e RRAM consumer qualification, and 22nm RRAM 100k-cycle qualification; does not establish N7 volume eMRAM/eRRAM PDK.",
+		limitation: "Does not establish uniform cross-foundry mask counts, cell latency, or customer shipment volumes.",
+		checkedAt: "2026-12-09"
+	}],
+	hbm4_logic_base_die_repair: [{
+		product: "JEDEC JESD270-4 (HBM4)",
+		url: "https://www.jedec.org/standards-documents/docs/jesd270-4",
+		fields: ["strongestFit", "evidenceStatus"],
+		claim: "JESD270-4 specifies 4/8/12/16-Hi HBM4 stacks and a 2048-bit interface (maximum 16-Hi in the standard).",
+		limitation: "Standard defines interface and stack options; fuse physics, macro R_on, probe contact force, and yield depend on named products.",
+		checkedAt: "2026-12-09"
+	}]
+}, f = l.map((e) => ({
 	...e,
 	evidenceReview: {
 		status: "source-needed",
 		scope: u[e.id],
-		sources: e.id === "bcd_power_pmic_trim" ? [{
-			product: "NeoMTP",
-			url: "https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP",
-			fields: [
-				"family",
-				"contract",
-				"updateModel"
-			],
-			claim: "Floating-gate programming and erase support a rewritable NeoMTP mechanism; exact operating budgets require the selected IP.",
-			limitation: "Does not substantiate the draft platform list, certification grade, accuracy, latency or savings.",
-			checkedAt: "2026-09-19"
-		}] : []
+		sources: d[e.id] || []
 	}
-})), f = {
+})), p = {
 	sram_puf_secure_storage: {
 		profile: "SRAM PUF 安全儲存",
 		family: "SRAM PUF + 1T OTP + AES-256",
@@ -807,12 +825,12 @@ var l = [
 		updateModel: "開機時動態產生＋線速 AES-256-XTS 執行＋即時清除",
 		strongestFit: "AI 加速器、LLM KV 快取加密、小晶片晶粒間信任根、車用 ADAS",
 		boundary: "需要輔助資料完整性檢查與硬體信任邊界防護",
-		evidenceStatus: "1.5B+ 台裝置（供應商彙總的產品組合聲稱）· PSA L3 · SESIP L3 · AEC-Q100 G1",
-		latency: "次微秒等級 (<1 µs)",
+		evidenceStatus: "組合層級部署敘事 · PSA／SESIP／AEC 等級須依具名產品證據核對",
+		latency: "依架構而異（須按具名巨集與整合確認）",
 		busExposure: "無（單晶粒內部邊界）",
 		bomCost: "無額外光罩（標準 CMOS）",
 		evidenceReview: {
-			scope: "1.5B+ 為供應商彙總的產品組合聲稱，不代表此安全儲存實作的出貨量。節點可用性、認證、延遲與組合架構，均需另附特定產品證據。",
+			scope: "組合層級部署敘事不代表此特定安全儲存實作的出貨量。節點可用性、認證、延遲與組合架構，均需另附特定產品證據。",
 			sources: []
 		}
 	},
@@ -905,17 +923,20 @@ var l = [
 		profile: "新興非揮發性記憶體 (MRAM / ReRAM)",
 		family: "新興 BEOL NVM（STT-MRAM／OxRAM ReRAM）",
 		contract: "具高耐寫能力、可依位元組定址的快速持久狀態",
-		nodeLens: "先進晶圓代工後段模組（部分代工廠可提供 22nm、16nm、12nm、N7）",
+		nodeLens: "先進晶圓代工後段模組（部分代工廠於 22nm／16nm／12nm 提供驗證或量產選項；6nm／5nm 仍屬研發，尚無通用 N7 量產 eMRAM／eRRAM PDK）",
 		updateModel: "無須區塊抹除的直接記憶體映射寫入",
 		strongestFit: "低延遲持久快取、AI 邊緣推論權重儲存、無電池感測器",
 		boundary: "MRAM 的磁場敏感度與 ReRAM 資料保存分布尾端需要資格驗證",
-		evidenceStatus: "晶圓代工資格驗證 (22nm/16nm)",
-		latency: "極低（讀取／寫入 10-30 ns）",
+		evidenceStatus: "晶圓代工資格驗證（依具名代工廠 22nm／16nm eMRAM；40／28／22／12nm eRRAM）",
+		latency: "STT-MRAM：數十 ns 讀寫脈衝（次 10 ns 須取捨資料保存）；ReRAM：快速讀取，寫入涵蓋單元級 ns 脈衝至產品級 µs–ms 完整寫入週期",
 		busExposure: "內部匯流排",
 		bomCost: "中等（增加 3-5 層 BEOL 光罩）",
 		evidenceReview: {
 			scope: "節點可用性、晶圓代工驗證、光罩數與時序，需要分別核對 MRAM／ReRAM 及各代工廠的證據。路線圖目標或可供設計公告不等於量產。",
-			sources: []
+			sources: [{
+				claim: "記錄 TSMC 16nm 車規 Grade 1 MRAM、N12e 消費級 RRAM 與 22nm RRAM 十萬次循環驗證；未建立 N7 量產 eMRAM／eRRAM PDK。",
+				limitation: "不代表跨代工廠統一的光罩層數、單元延遲或客戶大量出貨量。"
+			}]
 		}
 	},
 	cpo_chiplet_nvm: {
@@ -1009,10 +1030,10 @@ var l = [
 	hbm4_logic_base_die_repair: {
 		profile: "HBM4 邏輯 Base Die 0-Mask 反熔絲封裝後修復",
 		family: "0-Mask AntiFuse OTP＋先進封裝後修復 (PPR)",
-		contract: "Cu-Cu 混合鍵合後不可逆歐姆矽微絲修復 (R_on < 100 Ω)；260°C 封裝迴焊零熱回彈；自主 BIRA 重新路由失效微凸塊與 TSV 通道",
-		nodeLens: "邏輯 CMOS Base Die 製程節點：TSMC 12FFC+/N3P、Samsung 4nm LPP、Micron 邏輯基板評估架構",
+		contract: "Cu-Cu 混合鍵合後不可逆介電層擊穿導通路徑（電阻依堆疊與程式化條件而異，非固定 <100 Ω 常數）；避免 eFuse 型電遷移回長，260°C 迴焊穩定性須依具名巨集驗證；為失效微凸塊與 TSV 通道提供 BIRA／hPPR 候選架構",
+		nodeLens: "邏輯 CMOS Base Die 製程節點：TSMC 12FFC+/N3P、Samsung 4nm FinFET (SF4)、Micron 邏輯基板評估架構",
 		updateModel: "晶圓排序 (KGD)＋Cu-Cu 鍵合後 hPPR＋任務剖面動態 sPPR 內部 FuseBox 熔絲燒錄",
-		strongestFit: "HBM4 16-Hi/24-Hi 2048-bit 超寬介面、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
+		strongestFit: "HBM4 4/8/12/16-Hi 2048-bit 超寬介面（依 JEDEC JESD270-4）、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
 		boundary: "探針卡接觸力嚴格受限 (<=0.35 gf/pin，針痕深度 <=2.0 nm) 以保護 CMP 鍵合墊；需驗證至 125°C-150°C Tj 熱裕量",
 		evidenceStatus: "JEDEC JESD270-4 HBM4 參考架構 · TSMC 3DFabric 與 Samsung I-Cube 架構 · 探針卡生態系基準 (旺矽 MPI / 精測 CHPT / FormFactor)",
 		latency: "晶粒內零週期位址重新映射（純組合邏輯多工解碼）",
@@ -1020,10 +1041,13 @@ var l = [
 		bomCost: "零額外光罩（標準純邏輯 CMOS 製程，無需高壓或 eFlash 光罩）",
 		evidenceReview: {
 			scope: "JEDEC HBM4 標準、晶圓代工邏輯 Base Die 節點（TSMC 12nm/3nm、Samsung 4nm）與先進探針卡規格定義了目標架構參數。確切歐姆微絲電阻、修復良率、CMP 針痕深度與認證等級，需依具體元件與晶圓代工廠驗證數據為準。",
-			sources: []
+			sources: [{
+				claim: "JESD270-4 規範 4/8/12/16-Hi HBM4 堆疊與 2048-bit 介面（標準上限為 16-Hi）。",
+				limitation: "標準定義介面與堆疊選項；熔絲物理、巨集電阻、探針接觸力與良率須依具名產品核對。"
+			}]
 		}
 	}
-}, p = [
+}, m = [
 	"profile",
 	"family",
 	"contract",
@@ -1035,20 +1059,20 @@ var l = [
 	"latency",
 	"busExposure",
 	"bomCost"
-], m = /* @__PURE__ */ new Set([
+], h = /* @__PURE__ */ new Set([
 	"SRAM PUF + 1T OTP + AES-256",
 	"Common Criteria EAL6+ · FIPS 140-3",
 	"FIPS 140-2 Level 4 · PCI-PTS",
 	"80nm-55nm HV、40nm-28nm eHV、16nm FinFET eHV（TSMC、UMC、VIS、Nexchip）"
 ]);
-function h(e = d, t = f) {
+function g(e = f, t = p) {
 	let n = [], r = (e, t) => {
-		typeof e != "string" || !e.trim() ? n.push(`${t}：缺少繁中翻譯`) : !/[\u3400-\u9fff]/u.test(e) && !m.has(e) && n.push(`${t}：一般敘述未提供繁中`);
+		typeof e != "string" || !e.trim() ? n.push(`${t}：缺少繁中翻譯`) : !/[\u3400-\u9fff]/u.test(e) && !h.has(e) && n.push(`${t}：一般敘述未提供繁中`);
 	};
 	for (let i of e) {
 		let e = t[i.id], a = Object.keys(i).filter((e) => e !== "id" && typeof i[e] == "string");
-		for (let t of a) p.includes(t) || n.push(`${i.id}.${t}：新增欄位尚未加入語系契約`), r(e?.[t], `${i.id}.${t}`);
-		for (let e of p) a.includes(e) || n.push(`${i.id}.${e}：原稿欄位遺失`);
+		for (let t of a) m.includes(t) || n.push(`${i.id}.${t}：新增欄位尚未加入語系契約`), r(e?.[t], `${i.id}.${t}`);
+		for (let e of m) a.includes(e) || n.push(`${i.id}.${e}：原稿欄位遺失`);
 		r(e?.evidenceReview?.scope, `${i.id}.evidenceReview.scope`), e?.evidenceReview?.sources?.length !== i.evidenceReview.sources.length && n.push(`${i.id}.evidenceReview.sources：來源翻譯數量不符`), i.evidenceReview.sources.forEach((t, n) => {
 			for (let t of ["claim", "limitation"]) r(e?.evidenceReview?.sources?.[n]?.[t], `${i.id}.evidenceReview.sources.${n}.${t}`);
 		});
@@ -1057,16 +1081,16 @@ function h(e = d, t = f) {
 	if (n.length) throw Error(`設定檔語系驗證失敗：\n${n.join("\n")}`);
 	return {
 		profiles: e.length,
-		fields: e.length * p.length
+		fields: e.length * m.length
 	};
 }
-function g(e, t = "en") {
+function _(e, t = "en") {
 	if (t !== "zh") return e;
-	let n = f[e.id];
+	let n = p[e.id];
 	if (!n) throw Error(`缺少設定檔語系：${e.id}`);
 	return {
 		...e,
-		...Object.fromEntries(p.map((e) => [e, n[e]])),
+		...Object.fromEntries(m.map((e) => [e, n[e]])),
 		evidenceReview: {
 			...e.evidenceReview,
 			scope: n.evidenceReview.scope,
@@ -1077,20 +1101,20 @@ function g(e, t = "en") {
 		}
 	};
 }
-h();
+g();
 //#endregion
 //#region src/js/modules/matrix.js
-var _ = () => globalThis.window?.HubLanguage?.get() || globalThis.document?.documentElement?.dataset.language || "en", v = (e) => String(e).replace(/[&<>"']/g, (e) => ({
+var v = () => globalThis.window?.HubLanguage?.get() || globalThis.document?.documentElement?.dataset.language || "en", y = (e) => String(e).replace(/[&<>"']/g, (e) => ({
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
-})[e]), y = (e, t) => `<span data-lang="en">${v(e)}</span><span data-lang="zh">${v(t)}</span>`;
-function b(e = "ALL") {
-	return e === "ALL" ? d : d.filter((t) => t.family === e);
+})[e]), b = (e, t) => `<span data-lang="en">${y(e)}</span><span data-lang="zh">${y(t)}</span>`;
+function x(e = "ALL") {
+	return e === "ALL" ? f : f.filter((t) => t.family === e);
 }
-function x(e) {
+function S(e) {
 	if (!e) return;
 	e.innerHTML = `
     <header class="panel-heading selector-heading">
@@ -1098,17 +1122,17 @@ function x(e) {
         <p class="eyebrow dark">03 · DECISION MATRIX</p>
         <h2>Compare the state contract<br><em>before comparing a macro</em></h2>
       </div>
-      <p>Interactive multi-way security & NVM architecture comparison (${d.length} canonical profiles). Filter by technology family, inspect latency and physical exposure, or export profiles for system engineering reviews.</p>
+      <p>Interactive multi-way security & NVM architecture comparison (${f.length} canonical profiles). Filter by technology family, inspect latency and physical exposure, or export profiles for system engineering reviews.</p>
     </header>
 
-    <p class="matrix-evidence-boundary"><span data-lang="zh">以下保留 ${d.length} 筆工程原稿供審查。數值、製程、認證與量產字樣均屬待查證聲稱；只有明確標示的來源支援指定欄位，不能視為完整產品規格。</span><span data-lang="en">These ${d.length} engineering drafts retain their original values for review. Numbers, nodes, certifications and production wording remain unverified claims; a linked source supports only its stated fields, not a complete product specification.</span></p>
+    <p class="matrix-evidence-boundary"><span data-lang="zh">以下保留 ${f.length} 筆工程原稿供審查。數值、製程、認證與量產字樣均屬待查證聲稱；只有明確標示的來源支援指定欄位，不能視為完整產品規格。</span><span data-lang="en">These ${f.length} engineering drafts retain their original values for review. Numbers, nodes, certifications and production wording remain unverified claims; a linked source supports only its stated fields, not a complete product specification.</span></p>
 
     <section class="selector-controls" aria-label="Decision matrix filters" data-aria-en="Decision matrix filters" data-aria-zh="決策矩陣篩選器">
       <label for="filter-family">
         <span>FILTER BY TECHNOLOGY FAMILY</span>
         <select id="filter-family">
-          <option value="ALL">All public profiles (${d.length})</option>
-          ${[...new Set(d.map((e) => e.family))].map((e) => `<option value="${v(e)}">${v(e)}</option>`).join("")}
+          <option value="ALL">All public profiles (${f.length})</option>
+          ${[...new Set(f.map((e) => e.family))].map((e) => `<option value="${y(e)}">${y(e)}</option>`).join("")}
         </select>
       </label>
       <div class="matrix-actions">
@@ -1123,7 +1147,7 @@ function x(e) {
 
     <div class="decision-table-wrap" tabindex="0" role="region" aria-label="Decision matrix table" data-aria-en="Decision matrix table" data-aria-zh="決策矩陣表格">
       <table class="decision-table">
-        <caption>Illustrative NVM selection profiles with explicit evidence boundaries (${d.length} Profiles)</caption>
+        <caption>Illustrative NVM selection profiles with explicit evidence boundaries (${f.length} Profiles)</caption>
         <thead>
           <tr>
             <th scope="col">State Profile</th>
@@ -1135,7 +1159,7 @@ function x(e) {
             <th scope="col">Evidence Status</th>
           </tr>
         </thead>
-        <tbody id="decision-body">${S(d)}</tbody>
+        <tbody id="decision-body">${C(f)}</tbody>
       </table>
     </div>
 
@@ -1153,25 +1177,25 @@ function x(e) {
   `;
 	let t = e.querySelector("#filter-family"), n = e.querySelector("#decision-body"), r = "ALL", i = () => {
 		if (!t) return;
-		let e = _();
+		let e = v();
 		for (let n of t.options) {
-			let t = d.find((e) => e.family === n.value);
-			n.textContent = t ? g(t, e).family : e === "zh" ? `全部公開設定檔（${d.length}）` : `All public profiles (${d.length})`;
+			let t = f.find((e) => e.family === n.value);
+			n.textContent = t ? _(t, e).family : e === "zh" ? `全部公開設定檔（${f.length}）` : `All public profiles (${f.length})`;
 		}
 	};
 	i(), globalThis.window?.addEventListener("hub:language-change", i), t?.addEventListener("change", (e) => {
 		r = e.target.value;
-		let t = b(r);
-		n.innerHTML = S(t);
+		let t = x(r);
+		n.innerHTML = C(t);
 	}), e.querySelector("#btn-export-csv")?.addEventListener("click", () => {
-		D(b(r));
+		O(x(r));
 	}), e.querySelector("#btn-export-json")?.addEventListener("click", () => {
-		O(b(r));
+		k(x(r));
 	});
 }
-function S(e) {
+function C(e) {
 	return e.map((e) => {
-		let t = g(e, "zh"), n = (n) => y(e[n], t[n]);
+		let t = _(e, "zh"), n = (n) => b(e[n], t[n]);
 		return `
     <tr data-profile-id="${e.id}">
       <th scope="row" data-label="STATE PROFILE">
@@ -1181,7 +1205,7 @@ function S(e) {
       <td data-label="TECHNOLOGY FAMILY"><span class="family-chip">${n("family")}</span></td>
       <td data-label="STATE CONTRACT">${n("contract")}</td>
       <td data-label="BUS EXPOSURE">
-        <span class="security-chip ${C(e.busExposure)}">${n("busExposure")}</span>
+        <span class="security-chip ${w(e.busExposure)}">${n("busExposure")}</span>
       </td>
       <td data-label="LATENCY & BOM">
         <small><strong>Latency:</strong> ${n("latency")}</small><br>
@@ -1191,17 +1215,17 @@ function S(e) {
       <td data-label="EVIDENCE STATUS">
         <strong><span data-lang="zh">待查證的原稿聲稱</span><span data-lang="en">Draft claim — verification pending</span></strong>
         <span class="status-chip">${n("evidenceStatus")}</span>
-        <p class="profile-boundary">${y(e.evidenceReview.scope, t.evidenceReview.scope)}</p>
-        ${e.evidenceReview.sources.map((e, n) => `<p><a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.product}<span data-lang="zh"> 官方來源</span><span data-lang="en"> official source</span></a><small>${y(`${e.claim} ${e.limitation}`, `${t.evidenceReview.sources[n].claim} ${t.evidenceReview.sources[n].limitation}`)}</small></p>`).join("")}
+        <p class="profile-boundary">${b(e.evidenceReview.scope, t.evidenceReview.scope)}</p>
+        ${e.evidenceReview.sources.map((e, n) => `<p><a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.product}<span data-lang="zh"> 官方來源</span><span data-lang="en"> official source</span></a><small>${b(`${e.claim} ${e.limitation}`, `${t.evidenceReview.sources[n].claim} ${t.evidenceReview.sources[n].limitation}`)}</small></p>`).join("")}
       </td>
     </tr>
   `;
 	}).join("");
 }
-function C(e) {
+function w(e) {
 	return e ? e.includes("None") || e.includes("Monolithic") || e.includes("Die-internal") ? "sec-high" : e.includes("High") || e.includes("External") ? "sec-low" : "sec-med" : "";
 }
-function w(e, t = "en") {
+function T(e, t = "en") {
 	let n = t === "zh" ? [
 		"識別碼",
 		"設定檔",
@@ -1251,47 +1275,47 @@ function w(e, t = "en") {
 		let t = String(e ?? "");
 		return `"${(/^[\s\u0000-\u001f]*[=+@-]/u.test(t) || /^[\t\r\n]/u.test(t) ? `'${t}` : t).replace(/"/g, "\"\"")}"`;
 	};
-	return "﻿" + [n.join(","), ...e.map((e) => g(e, t)).map((e) => [
+	return "﻿" + [n.join(","), ...e.map((e) => _(e, t)).map((e) => [
 		...r.map((t) => e[t]),
 		t === "zh" && e.evidenceReview?.status === "source-needed" ? "待補來源" : e.evidenceReview?.status,
 		e.evidenceReview?.scope,
 		JSON.stringify(e.evidenceReview?.sources || [])
 	].map(i).join(","))].join("\r\n");
 }
-var T = (e, t = "en") => JSON.stringify(e.map((e) => g(e, t)), null, 2);
-function E(e, t, n) {
+var E = (e, t = "en") => JSON.stringify(e.map((e) => _(e, t)), null, 2);
+function D(e, t, n) {
 	let r = URL.createObjectURL(new Blob([e], { type: t })), i = document.createElement("a");
 	i.href = r, i.download = n, document.body.appendChild(i), i.click(), i.remove(), setTimeout(() => URL.revokeObjectURL(r), 1e3);
 }
-function D(e) {
-	let t = _();
-	E(w(e, t), "text/csv;charset=utf-8", t === "zh" ? "NVM_決策矩陣.csv" : "NVM_Decision_Matrix.csv");
-}
 function O(e) {
-	let t = _();
-	E(T(e, t), "application/json;charset=utf-8", t === "zh" ? "NVM_決策矩陣.json" : "NVM_Decision_Matrix.json");
+	let t = v();
+	D(T(e, t), "text/csv;charset=utf-8", t === "zh" ? "NVM_決策矩陣.csv" : "NVM_Decision_Matrix.csv");
+}
+function k(e) {
+	let t = v();
+	D(E(e, t), "application/json;charset=utf-8", t === "zh" ? "NVM_決策矩陣.json" : "NVM_Decision_Matrix.json");
 }
 //#endregion
 //#region src/js/app.js
-var k = [
+var A = [
 	"overview",
 	"whitepaper",
 	"selector",
 	"taxonomy",
 	"templates"
-], A = {
+], j = {
 	phase1: "overview",
 	phase2: "whitepaper",
 	matrix: "selector",
 	phase4: "taxonomy",
 	phase3: "templates"
 };
-function j() {
+function M() {
 	let e = new URLSearchParams(window.location.search).get("view") || "overview";
-	return k.includes(e) ? e : A[e] || "overview";
+	return A.includes(e) ? e : j[e] || "overview";
 }
-function M(e, { updateHistory: t = !0, focus: n = !1 } = {}) {
-	let r = k.includes(e) ? e : "overview";
+function N(e, { updateHistory: t = !0, focus: n = !1 } = {}) {
+	let r = A.includes(e) ? e : "overview";
 	if (document.querySelectorAll(".view-tab").forEach((e) => {
 		let t = e.dataset.view === r;
 		e.setAttribute("aria-selected", t ? "true" : "false"), e.tabIndex = t ? 0 : -1, t && n && e.focus();
@@ -1302,17 +1326,17 @@ function M(e, { updateHistory: t = !0, focus: n = !1 } = {}) {
 		r === "overview" ? e.searchParams.delete("view") : e.searchParams.set("view", r), r !== "whitepaper" && e.hash.startsWith("#chap-") && (e.hash = ""), window.history.pushState({ view: r }, "", `${e.pathname}${e.search}${e.hash}`);
 	}
 }
-function N({ scrollChapter: e = !1 } = {}) {
-	let t = new URL(window.location.href), n = t.hash.startsWith("#chap-"), r = t.searchParams.has("view"), i = j();
-	n && !r && (i = "whitepaper"), n && i !== "whitepaper" && (t.hash = "", window.history.replaceState({ view: i }, "", `${t.pathname}${t.search}`)), M(i, { updateHistory: !1 }), n && i === "whitepaper" && e && requestAnimationFrame(() => {
+function P({ scrollChapter: e = !1 } = {}) {
+	let t = new URL(window.location.href), n = t.hash.startsWith("#chap-"), r = t.searchParams.has("view"), i = M();
+	n && !r && (i = "whitepaper"), n && i !== "whitepaper" && (t.hash = "", window.history.replaceState({ view: i }, "", `${t.pathname}${t.search}`)), N(i, { updateHistory: !1 }), n && i === "whitepaper" && e && requestAnimationFrame(() => {
 		let e = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
 		e && document.getElementById(e)?.scrollIntoView({ block: "start" });
 	});
 }
-function P() {
+function F() {
 	let e = [...document.querySelectorAll(".view-tab")];
 	e.forEach((t, n) => {
-		t.addEventListener("click", () => M(t.dataset.view)), t.addEventListener("keydown", (t) => {
+		t.addEventListener("click", () => N(t.dataset.view)), t.addEventListener("keydown", (t) => {
 			if (![
 				"ArrowLeft",
 				"ArrowRight",
@@ -1323,11 +1347,11 @@ function P() {
 			].includes(t.key)) return;
 			t.preventDefault();
 			let r = n;
-			r = t.key === "Home" ? 0 : t.key === "End" ? e.length - 1 : t.key === "ArrowLeft" || t.key === "ArrowUp" ? (n - 1 + e.length) % e.length : (n + 1) % e.length, M(e[r].dataset.view, { focus: !0 });
+			r = t.key === "Home" ? 0 : t.key === "End" ? e.length - 1 : t.key === "ArrowLeft" || t.key === "ArrowUp" ? (n - 1 + e.length) % e.length : (n + 1) % e.length, N(e[r].dataset.view, { focus: !0 });
 		});
-	}), window.addEventListener("popstate", () => N({ scrollChapter: !0 }));
+	}), window.addEventListener("popstate", () => P({ scrollChapter: !0 }));
 }
-function F() {
+function I() {
 	let e = document.querySelector("#menuToggle"), t = document.querySelector("#primaryNav, #globalNav");
 	if (!e || !t || e._hubNavBound) return;
 	e._hubNavBound = !0;
@@ -1345,17 +1369,17 @@ function F() {
 		window.matchMedia("(min-width: 1081px)").matches && n();
 	}, { passive: !0 });
 }
-function I(e) {
+function L(e) {
 	let t = document.querySelector("#toast");
-	t && (t.textContent = e, t.classList.add("show"), window.clearTimeout(I.timer), I.timer = window.setTimeout(() => t.classList.remove("show"), 2400));
+	t && (t.textContent = e, t.classList.add("show"), window.clearTimeout(L.timer), L.timer = window.setTimeout(() => t.classList.remove("show"), 2400));
 }
-function L() {
+function R() {
 	document.addEventListener("click", async (e) => {
 		let t = e.target.closest("[data-copy-outline]");
 		if (!t) return;
 		let n = window.WhitepaperLanguage?.translateText(t.dataset.copyOutline || "") || t.dataset.copyOutline || "";
 		try {
-			await navigator.clipboard.writeText(n), I("Template outline copied");
+			await navigator.clipboard.writeText(n), L("Template outline copied");
 		} catch {
 			let e = document.createElement("textarea");
 			e.value = n, e.setAttribute("readonly", ""), e.className = "clipboard-fallback", document.body.appendChild(e), e.select();
@@ -1364,7 +1388,7 @@ function L() {
 				r = document.execCommand("copy");
 			} catch {}
 			if (r) {
-				e.remove(), I("Template outline copied");
+				e.remove(), L("Template outline copied");
 				return;
 			}
 			e.remove(), document.querySelector("#manual-copy-outline")?.remove();
@@ -1377,11 +1401,11 @@ function L() {
 			let s = document.createElement("button");
 			s.type = "button", s.textContent = "Close", s.addEventListener("click", () => {
 				i.remove(), t.focus();
-			}), i.append(a, o, s), t.after(i), o.focus(), o.select(), I("Copy failed. Select the outline below and copy it manually.");
+			}), i.append(a, o, s), t.after(i), o.focus(), o.select(), L("Copy failed. Select the outline below and copy it manually.");
 		}
 	});
 }
 document.addEventListener("DOMContentLoaded", () => {
-	t(document.querySelector("#panel-overview")), r(document.querySelector("#panel-whitepaper")), x(document.querySelector("#panel-selector")), c(document.querySelector("#panel-taxonomy")), a(document.querySelector("#panel-templates")), P(), F(), L(), N({ scrollChapter: !0 });
+	t(document.querySelector("#panel-overview")), r(document.querySelector("#panel-whitepaper")), S(document.querySelector("#panel-selector")), c(document.querySelector("#panel-taxonomy")), a(document.querySelector("#panel-templates")), F(), I(), R(), P({ scrollChapter: !0 });
 });
 //#endregion

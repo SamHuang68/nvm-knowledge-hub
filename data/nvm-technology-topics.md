@@ -6787,7 +6787,6 @@ P ⇄ AP
 - [EMG-SOT24：imec：SOT-MRAM 功能陣列與快取研究](https://www.imec-int.com/en/articles/bringing-sot-mram-technology-closer-last-level-cache-memory-specifications)
 - [EMG-P-SOT：Spin Memory 可縮放 SOT 元件製程專利](https://patents.google.com/patent/US10930843B2/en)
 - [EMG-TSMC-SOT：台積電 2025 年報：Type-C SOT-MRAM 研究](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
-- [EMG-P-CROCUS-TAS：Crocus：具加熱元件與熱障壁的 TAS-MRAM 專利](https://patents.google.com/patent/US8717812B2/en)
 
 成熟度：研究展示。imec 在 2023–2024 年展示極縮元件與功能陣列；台積電 2025 年報另記錄 IEDM 2025 無外加磁場 Type-C SOT-MRAM。這些是具體元件及陣列研究，尚不足以標成已量產末級快取。
 
@@ -8391,12 +8390,12 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [avalanche-scaling2026：Avalanche Technology · STT-MRAM](https://www.avalanche-technology.com/avalanche-technology-phase-one-magnetic-cell-scaling-space-grade-mram-us-government/)。官方一手資料；2026-03-02；查閱 2026-09-10；定位：產品、技術或公告正文；限制：頁面標2026-03-02、內文日期卻為2025-03-02；16倍密度是後續縮放目標，不能視為已出貨產品。
 - [samsung-emram：Samsung Foundry · STT-MRAM / eMRAM](https://semiconductor.samsung.com/foundry/process-technology/specialty-technology/)。官方一手資料；未標示發布日期；查閱 2026-09-10；定位：產品、技術或公告正文；限制：平台相容或擴展不等於每節點均有具名客戶大量出貨；不得將2023年的2026／2027時程直接當完成證據。
 - [intel-22ffl-research：Intel · STT-MRAM](https://ieee-iedm.org/wp-content/uploads/2026/05/2018-IEDM-Archive.pdf)。官方一手資料；2018-12-04；查閱 2026-09-10；定位：產品、技術或公告正文；限制：本輪未找到更新且可核的Intel MRAM商用品項或量產公告；不得從論文或Intel16名稱推論現行MRAM供應。
-- [tsmc-16mram2025：TSMC · eMRAM / STT route](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)。官方一手資料；2025；查閱 2026-09-10；定位：產品、技術或公告正文；限制：認證不等同具名MCU大量出貨；SOT研究另列，不能與量產平台混稱。
-- [tsmc-sot2025：TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)。官方一手資料；2025-12；查閱 2026-09-10；定位：產品、技術或公告正文；限制：論文展示不是商用製程或SRAM替代品供貨；不可套用16nm車規MRAM成熟度。
+- [tsmc-16mram2025：TSMC · eMRAM / STT route](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)。官方一手資料；2025；查閱 2026-09-10；定位：產品、技術或公告正文；限制：認證不等同具名MCU大量出貨；SOT研究另列，不能與量產平台混稱。
+- [tsmc-sot2025：TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)。官方一手資料；2025-12；查閱 2026-09-10；定位：產品、技術或公告正文；限制：論文展示不是商用製程或SRAM替代品供貨；不可套用16nm車規MRAM成熟度。
 - [gf-22fdx：GlobalFoundries · STT-MRAM / 22FDX](https://investors.gf.com/news-releases/news-release-details/globalfoundries-delivers-industrys-first-production-ready-emram)。官方一手資料；2020-02-27；查閱 2026-09-10；定位：產品、技術或公告正文；限制：當時Grade 1為未來目標，不能由2020公告宣稱完成；GF現行FDX頁仍列MRAM，節點與客戶資格須另查。
 - [renesas-ra8-2025：Renesas RA8M2 / RA8D2 · Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram)。官方一手資料；2025-10-22；查閱 2026-09-10；定位：產品、技術或公告正文；限制：CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不能直接轉寫成RA8商品規格。
 - [st-pcm-boundary：STMicroelectronics · PCM, not established MRAM offering](https://newsroom.st.com/media-center/press-item.html/p4733.html)。官方一手資料；2025-11-18；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不能因Samsung合作或先進eNVM而標為MRAM；若要列ST的MRAM研發，需另外取得直接來源。
-- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com)。官方一手資料；2025-10-30；查閱 2026-09-10；定位：產品、技術或公告正文；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
+- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)。官方一手資料；2025-10-30；查閱 2026-09-10；定位：產品、技術或公告正文；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
 - [netsol-stt：NETSOL · STT-MRAM](https://netsol.co.kr/wp-content/uploads/2024/03/S3RxxxxR1M_rev1.1.pdf)。官方一手資料；2024-03；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不將其他系列或媒體報導的更大密度、製程節點套入此資料表；大量出貨數未公開。
 - [tdk-headway：TDK / Headway · STT-MRAM](https://www.tdk.com/system/files/tdk_investor_day_20250901_en.pdf)。官方一手資料；2025-09-01；查閱 2026-09-10；定位：產品、技術或公告正文；限制：磁頭量產與MTJ能力不等同獨立式MRAM量產；本輪未核得可購MRAM料號、PDK或指定代工供應承諾。
 - [numem-aime：Numem · Foundry-based STT-MRAM](https://numem.com/news)。官方一手資料；2025-06-10；查閱 2026-09-10；定位：產品、技術或公告正文；限制：節能與SRAM級效能是廠商主張，缺少統一條件的獨立對測；不等於自有新磁性材料或具名客戶大量出貨。
@@ -10481,7 +10480,7 @@ IEDM 2018官方議程列Intel作者22FFL FinFET嵌入式MRAM論文，提供整�
 
 來源日期／事件期間: 2025 · 查核 2026-09-10
 
-- [tsmc-16mram2025：TSMC · eMRAM / STT route](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)
+- [tsmc-16mram2025：TSMC · eMRAM / STT route](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
 
 ### TSMC SOT-MRAM · SOT-MRAM
 
@@ -10493,7 +10492,7 @@ IEDM 2018官方議程列Intel作者22FFL FinFET嵌入式MRAM論文，提供整�
 
 來源日期／事件期間: 2025-12 · 查核 2026-09-10
 
-- [tsmc-sot2025：TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf)
+- [tsmc-sot2025：TSMC SOT-MRAM · SOT-MRAM](https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf)
 
 ### GlobalFoundries · STT-MRAM / 22FDX
 
@@ -10530,7 +10529,7 @@ CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不�
 
 來源日期／事件期間: 2025-10-30 · 查核 2026-09-10
 
-- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com)
+- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)
 - [nxp-launch：S32K5發表與比較主張。](https://www.nxp.com)
 
 ### NETSOL · STT-MRAM

@@ -29,10 +29,13 @@ for (const file of files) {
   }
 
   // 3. Check select tags for aria-label or accessible name
+  // A <label for="id"> is a valid accessible name too (e.g. atlas #nvm-current-chapter).
+  const labelled = new Set([...content.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map(m => m[1]));
   const selectRegex = /<select\b([^>]*)>/gi;
   while ((match = selectRegex.exec(content)) !== null) {
     const attrs = match[1];
-    if (!/aria-label=["']/i.test(attrs) && !/aria-labelledby=["']/i.test(attrs) && !/id=["'](targetSelect|marketSelect|goalSelect)/i.test(attrs)) {
+    const id = /\bid=["']([^"']+)["']/i.exec(attrs)?.[1];
+    if (!/aria-label=["']/i.test(attrs) && !/aria-labelledby=["']/i.test(attrs) && !(id && labelled.has(id)) && !/id=["'](targetSelect|marketSelect|goalSelect)/i.test(attrs)) {
       console.log(`[SELECT A11Y INCOMPLETE] ${file}: ${match[0].slice(0, 100)}`);
       issues++;
     }

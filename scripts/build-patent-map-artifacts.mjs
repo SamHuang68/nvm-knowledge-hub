@@ -7,10 +7,18 @@ import { splitAtlasDiagrams } from './split-atlas-diagrams.mjs';
 // The full build and bounded update apply exactly the same locale transforms.
 export function formatAtlasHtml(html, language) {
   if (language !== 'en') return html;
+  const preservedZhAttrs = [];
+  html = html.replace(/\bdata-[a-z0-9-]+-zh="[^"]*"/gi, match => {
+    const token = `__NVM_ATLAS_ZH_ATTR_${preservedZhAttrs.length}__`;
+    preservedZhAttrs.push(match);
+    return token;
+  });
   html = html.replace(/(?:href|src|data-language-en|data-language-zh)="([^"]+)"/g, attribute => attribute.replace(/[\u3400-\u9fff]+/g, value => encodeURIComponent(value)));
   html = englishInterface(html).replaceAll('data/nvm-knowledge-data.json','data/nvm-knowledge-data-en.json').replaceAll('data/nvm-technology-topics.md','data/nvm-technology-topics-en.md');
-  return html.replaceAll('：', ': ').replaceAll(' ／ ', ' / ').replaceAll('／', ' / ').replaceAll('＋', '+').replaceAll('；', '; ')
+  html = html.replaceAll('：', ': ').replaceAll(' ／ ', ' / ').replaceAll('／', ' / ').replaceAll('＋', '+').replaceAll('；', '; ')
     .replace(/data-search="([^"]*)"/g, (match, value) => `data-search="${value.replace(/[\u4e00-\u9fff\u3000-\u303f\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65]+/gu, ' ').replace(/\s+/g, ' ').trim()}"`);
+  for (let i = 0; i < preservedZhAttrs.length; i++) html = html.replaceAll(`__NVM_ATLAS_ZH_ATTR_${i}__`, preservedZhAttrs[i]);
+  return html;
 }
 export function formatAtlasMarkdown(markdown, language) {
   return language === 'en'

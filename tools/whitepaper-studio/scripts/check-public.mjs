@@ -8,6 +8,8 @@ import { renderPhase4Metadata } from '../src/js/modules/phase4_meta_view.js';
 
 const officialProductSources = {
   NeoMTP: 'https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP',
+  'TSMC 2025 Annual Report Ch.5 (eMRAM / eRRAM)': 'https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf',
+  'JEDEC JESD270-4 (HBM4)': 'https://www.jedec.org/standards-documents/docs/jesd270-4',
 };
 
 export function visibleText(html) {

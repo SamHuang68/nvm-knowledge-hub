@@ -42,7 +42,13 @@ const english = {
 };
 
 export function englishInterface(text) {
-  let translated = text;
+  const preserved = [];
+  let translated = text.replace(/\bdata-[a-z0-9-]+-zh="[^"]*"/gi, match => {
+    const token = `__NVM_PRESERVE_ZH_ATTR_${preserved.length}__`;
+    preserved.push(match);
+    return token;
+  });
   for (const [zh,en] of Object.entries(english).sort((a,b)=>b[0].length-a[0].length)) translated=translated.replaceAll(zh,en);
+  for (let i = 0; i < preserved.length; i++) translated = translated.replaceAll(`__NVM_PRESERVE_ZH_ATTR_${i}__`, preserved[i]);
   return translated;
 }

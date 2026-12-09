@@ -30,6 +30,40 @@
   }
   const initial = locationLanguage();
   try { localStorage.setItem(STORAGE_KEY, initial); } catch {}
+  // 日／夜（護眼）模式：夜間仍是淡色系（規則 0003），由 global-reading-system.css 以暖色相乘覆蓋層降低亮度與藍光。
+  // 在 <head> 同步設定 html[data-theme]，第一次繪製即是正確模式；未手動選擇時跟隨系統深淺色偏好。
+  (function setupTheme() {
+    const THEME_KEY = 'nvm-hub-theme';
+    const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const saved = () => { try { const value = localStorage.getItem(THEME_KEY); return value === 'night' || value === 'day' ? value : null; } catch { return null; } };
+    const preferred = () => saved() || (media && media.matches ? 'night' : 'day');
+    const labels = {en: 'Night reading mode', zh: '夜間護眼模式'};
+    function syncButtons() {
+      const night = html.dataset.theme === 'night';
+      const language = html.dataset.language === 'zh' ? 'zh' : 'en';
+      document.querySelectorAll('#themeToggle').forEach(button => {
+        button.setAttribute('aria-pressed', String(night));
+        button.setAttribute('aria-label', labels[language]);
+        button.title = labels[language];
+      });
+    }
+    function apply(theme) {
+      html.dataset.theme = theme;
+      syncButtons();
+    }
+    apply(preferred());
+    media?.addEventListener?.('change', () => { if (!saved()) apply(preferred()); });
+    window.addEventListener('hub:language-change', syncButtons);
+    const bind = () => {
+      syncButtons();
+      document.querySelectorAll('#themeToggle').forEach(button => button.addEventListener('click', () => {
+        const next = html.dataset.theme === 'night' ? 'day' : 'night';
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+        apply(next);
+      }));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, {once: true}); else bind();
+  })();
   function routeToLanguage(language) {
     const file = html.dataset[language === 'zh' ? 'languageZh' : 'languageEn'];
     if (!html.dataset.contentLanguage || !file || html.dataset.contentLanguage === language) return false;
@@ -40,7 +74,27 @@
     location.replace(destination.href);
     return true;
   }
-  function syncInterface(language) {
+  function localizeAtlasHref(rawHref, language) {
+    if (!rawHref || rawHref.startsWith('#')) return rawHref;
+    let target;
+    try { target = new URL(rawHref, location.href); } catch { return rawHref; }
+    if (target.origin !== location.origin || !/\/nvm-technology-atlas(?:-zh)?\.html$/i.test(hubPagePath(target.pathname))) return rawHref;
+    const file = language === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html';
+    if (/nvm-technology-atlas(?:-zh)?\.html/i.test(rawHref)) {
+      return rawHref.replace(/nvm-technology-atlas(?:-zh)?\.html/i, file);
+    }
+    target.pathname = target.pathname.replace(/[^/]+$/, encodeURIComponent(file));
+    return target.href;
+  }
+  function syncAtlasLinks(language) {
+    document.querySelectorAll('a[href]').forEach(link => {
+      if (link.hasAttribute('data-lang')) return;
+      const rawHref = link.getAttribute('href');
+      const nextHref = localizeAtlasHref(rawHref, language);
+      if (nextHref && nextHref !== rawHref) link.setAttribute('href', nextHref);
+    });
+  }
+  function syncInterface(language, announce) {
     const title = html.dataset[language === 'zh' ? 'titleZh' : 'titleEn'];
     const description = html.dataset[language === 'zh' ? 'descriptionZh' : 'descriptionEn'];
     if (title) {
@@ -79,6 +133,7 @@
         else option.removeAttribute('aria-current');
       });
     });
+    syncAtlasLinks(language);
     let announcer = document.getElementById('hubLanguageAnnouncer');
     if (!announcer && document.body) {
       announcer = document.createElement('div');
@@ -89,10 +144,12 @@
       announcer.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;';
       document.body.appendChild(announcer);
     }
-    if (announcer) announcer.textContent = language === 'zh' ? '已切換為繁體中文' : 'Language switched to English';
+    // 只在語言真的改變時播報；同語言的介面重新同步（例如步驟按鈕點擊後）不播報。
+    if (announcer && announce) announcer.textContent = language === 'zh' ? '已切換為繁體中文' : 'Language switched to English';
   }
   window.HubLanguage = {
     STORAGE_KEY,
+    localizeAtlasHref,
     get() { return html.dataset.language || 'en'; },
     set(language, persist = true) {
       const target = language === 'zh' ? 'zh' : 'en';
@@ -102,9 +159,10 @@
         const address = new URL(location.href); address.searchParams.set('lang', target);
         history.replaceState(history.state, '', address.href);
       }
+      const changed = html.dataset.language !== target;
       html.lang = target === 'zh' ? 'zh-Hant' : 'en'; html.dataset.language = target;
       if (document.body) document.body.dataset.language = target;
-      syncInterface(target);
+      syncInterface(target, changed);
       window.dispatchEvent(new CustomEvent('hub:language-change', {detail:{language:target}}));
     },
     toggle() { const next = this.get() === 'en' ? 'zh' : 'en'; this.set(next); return next; }
@@ -124,7 +182,7 @@
     ['memory-physics-contrast.css?v=20260929-v5', /memory-physics\.html/i.test(hubPagePath(location.pathname))],
     ['ai-nvm-node.css?v=20260929-v5', /ai-nvm-opportunities\.html/i.test(hubPagePath(location.pathname))],
     ['ai-nvm-tune.css?v=20260929-v5', /ai-nvm-opportunities\.html/i.test(hubPagePath(location.pathname))],
-    ['global-reading-system.css?v=20260929-v5', true],
+    ['global-reading-system.css?v=20261209-theme', true],
     ['hub-apps-chrome.css?v=20260929-v5', appsPages]
   ];
   for (const [href, enabled] of sheets) {
@@ -186,22 +244,14 @@
           }
         }
       });
-      window.addEventListener('resize', () => { if (window.innerWidth > 960) closeNav(); }, { passive: true });
+      window.addEventListener('resize', () => { if (getComputedStyle(menuBtn).display === 'none' || window.innerWidth > 1320) closeNav(); }, { passive: true });
       window.addEventListener('hub:language-change', () => {
         const isOpen = nav.classList.contains('open');
         const isChinese = window.HubLanguage?.get() === 'zh';
         menuBtn.setAttribute('aria-label', isChinese ? (isOpen ? '關閉選單' : '開啟選單') : (isOpen ? 'Close menu' : 'Open menu'));
       });
     }
-    document.querySelectorAll('a[href]').forEach(link => {
-      if (link.getAttribute('href')?.startsWith('#')) return;
-      let target; try { target = new URL(link.href); } catch { return; }
-      if (target.origin !== location.origin || !hubPagePath(target.pathname).endsWith('/nvm-technology-atlas.html')) return;
-      link.addEventListener('click', () => {
-        const name = window.HubLanguage.get() === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html';
-        target.pathname = target.pathname.replace(/[^/]+$/, encodeURIComponent(name));
-      });
-    });
+    syncAtlasLinks(window.HubLanguage.get());
     function syncExternalLinks(lang) {
       const isZh = (lang || window.HubLanguage?.get()) === 'zh';
       let notice = document.getElementById('hubExternalLinkNotice');
@@ -261,7 +311,7 @@
       document.body.classList.add('hub-literature-paper');
       appendSheet('literature-editorial.css?v=20261102-p2');
       const lift = document.createElement('script');
-      lift.src = new URL('literature-paper.js?v=20261102-p2', rootURL).href;
+      lift.src = new URL('literature-paper.js?v=20261209-p2', rootURL).href;
       lift.async = false;
       document.head.append(lift);
     }

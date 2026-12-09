@@ -29,7 +29,7 @@
     { n: '02', en: 'Limitation', zh: '限制', hintEn: 'Where it does not belong', hintZh: '哪裡不該放', bodyEn: 'NVM does not belong everywhere in an AI system. Endurance, latency and node cliff still bind.', bodyZh: 'NVM 不是 AI 系統的萬用件。耐久、延遲與節點斷崖仍在。' },
     { n: '03', en: 'Stop at the gate', zh: '停在閘門', hintEn: 'No royalty claim', hintZh: '不出貨主張', bodyEn: 'Design win, shipment and royalty stay off this public hub.', bodyZh: 'design win、出貨與權利金不屬於本公開中心。' }
   ];
-  box.innerHTML = '<p class="hub-story-kicker">' + T('FAIL CLOSED', '失敗即關閉') + '</p><h3>' + T(titleEn, titleZh) + '</h3><p class="hub-story-lead">' + T('Named-condition figures do not upgrade themselves into a certification.', '具名條件下的數字，不會自行升級成認證。') + '</p>';
+  box.innerHTML = '<p class="hub-story-kicker">' + T('FAIL CLOSED', '失敗即關閉') + '</p><h2>' + T(titleEn, titleZh) + '</h2><p class="hub-story-lead">' + T('Named-condition figures do not upgrade themselves into a certification.', '具名條件下的數字，不會自行升級成認證。') + '</p>';
   const nav = document.createElement('div');
   nav.className = 'hub-story-steps';
   const note = document.createElement('p');

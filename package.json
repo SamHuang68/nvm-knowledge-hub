@@ -1,7 +1,7 @@
 {
   "name": "nvm-knowledge-hub",
   "private": true,
-  "version": "2.6.4",
+  "version": "2.8.0",
   "type": "module",
   "scripts": {
     "serve": "node scripts/serve-local.mjs",
@@ -25,6 +25,8 @@
     "qa:ai-notes": "node scripts/verify-ai-media-notes.mjs",
     "qa:image-variants": "node scripts/verify-image-variants.mjs",
     "qa:shared-styles": "node scripts/verify-shared-styles.mjs",
+    "qa:paper-scope": "node scripts/verify-literature-paper-scope.mjs",
+    "qa:theme": "node scripts/verify-theme-toggle.mjs",
     "qa:mtp": "node scripts/verify-mtp-taxonomy.mjs",
     "qa:ip": "node scripts/verify-ip-cells.mjs",
     "qa:entry": "node scripts/verify-entry-directory.mjs",
