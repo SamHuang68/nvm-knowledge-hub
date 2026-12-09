@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-title-en="NVM Whitepaper &amp; Decision Studio · NVM Knowledge Hub" data-title-zh="NVM 白皮書與決策工作台 · NVM 知識中心" data-description-en="NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models." data-description-zh="NVM 知識中心白皮書決策工作台：工業系統的狀態契約、技術取捨與有證據支持的選型模型。">
 <head>
-  <script src="../site-language.js?v=20261104-s2"></script>
+  <script src="../site-language.js?v=20261209-theme"></script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta charset="UTF-8">
@@ -198,6 +198,8 @@
     body[data-language="zh"] .decision-table td[data-label="LATENCY & BOM"]::before { content: "延遲與 BOM · " !important; }
     body[data-language="zh"] .decision-table td[data-label="STRONGEST FIT"]::before { content: "最適場景 · " !important; }
     body[data-language="zh"] .decision-table td[data-label="EVIDENCE STATUS"]::before { content: "證據狀態 · " !important; }
+    /* 頁首多了日／夜按鈕，主導覽間距收窄，避免 1440 寬時導覽折成兩行。 */
+    html body .site-header .primary-nav { gap: clamp(14px, 1.2vw, 32px) !important; }
   </style>
 </head>
 <body data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
@@ -219,7 +221,7 @@
     <div class="header-actions">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Traditional Chinese" data-aria-en="Switch to Traditional Chinese" data-aria-zh="切換為英文">
         <b data-lang-option="en" lang="en">EN</b><i>/</i><b data-lang-option="zh" lang="zh-Hant">中文</b>
-      </button>
+      </button><button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Night reading mode" data-aria-en="Night reading mode" data-aria-zh="夜間護眼模式"><svg class="theme-icon-night" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-icon-day" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="menu-button" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu" data-aria-en="Open menu" data-aria-zh="開啟選單">
         <span></span><span></span>
       </button>

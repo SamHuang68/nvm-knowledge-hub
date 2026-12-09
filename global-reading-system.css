@@ -130,3 +130,25 @@ html body #sec-read-modes.lens-panel > .hub-sec-header:first-child {
     padding-inline: 0 !important;
   }
 }
+/* 日／夜（護眼）模式。夜間仍是淡色系（規則 0003）：以暖象牙色相乘覆蓋整個視窗，降低亮度與藍光，
+   Canvas、圖片與行內樣式一併變暖；不改任何元素的計算底色，淡色門禁照常適用。 */
+html body .theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:42px;min-width:42px;min-height:42px;padding:0!important;border:1px solid #cbd5e1;border-radius:4px!important;background:#ffffff;color:#0f172a;cursor:pointer}
+html body .theme-toggle:hover{border-color:#64748b}
+html body .theme-toggle:focus-visible{outline:2px solid #275f82;outline-offset:2px}
+html body .theme-toggle svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .theme-toggle .theme-icon-day,html[data-theme=night] body .theme-toggle .theme-icon-night{display:none}
+html[data-theme=night] body .theme-toggle .theme-icon-day{display:block}
+html[data-theme=night]::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#f6ecd8;mix-blend-mode:multiply}
+@media print{html[data-theme=night]::after{display:none}}
+@media (forced-colors:active){html[data-theme=night]::after{display:none}}
+/* 窄螢幕：按鈕縮小，首頁語言鈕不折行，避免頁首溢出或變高（與 v2.7.0 同寬比對）。 */
+@media (max-width:400px){html body .theme-toggle{width:36px;min-width:36px;min-height:36px}}
+@media (max-width:360px){html body .theme-toggle{width:34px;min-width:34px}}
+html body .knowledge-controls .language-toggle{white-space:nowrap}
+/* 各頁頁首空間較緊處（與 v2.7.0 同條件比對後補）：首頁入口鈕不折行、全景品牌不被擠成三行、SRAM 頁 360 寬以下按鈕移到品牌列右側、404 頁控制列間距收窄且語言鈕不折行。 */
+html body .knowledge-header .nav-portal-link{white-space:nowrap}
+html body .nvm-header .brand{flex-shrink:0}
+@media (max-width:360px){html body.sram-repair-page .site-header .header-actions .theme-toggle{position:absolute;top:10px;right:24px}}
+html body .hub-header-ctrls .language-toggle{white-space:nowrap}
+@media (max-width:400px){html body .hub-header-ctrls{gap:6px}}
+@media (max-width:340px){html body .hub-header-ctrls .language-toggle{padding-left:6px!important;padding-right:6px!important;gap:4px;min-width:0}html body .hub-header-ctrls{gap:4px}}
