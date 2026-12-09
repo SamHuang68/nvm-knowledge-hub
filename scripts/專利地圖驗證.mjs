@@ -262,6 +262,7 @@ assert.ok(['chromium','webkit'].includes(engine), '僅驗證明列的瀏覽器�
 const out = path.join(root,'qa','專利地圖',engine);
 fs.mkdirSync(out,{recursive:true});
 const data = Object.fromEntries(['en','zh'].map(locale=>[locale,JSON.parse(fs.readFileSync(path.join(root,`data/nvm-vendor-patent-maps${locale==='en'?'-en':''}.json`),'utf8'))]));
+const markdownText = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\\`*_\[\]{}()#!|+~.\-]/gu,c=>`&#${c.codePointAt(0)};`).replace(/\r?\n/gu,' ');
 const recordIDs = value=>value.vendors.flatMap(v=>v.families.flatMap(f=>f.patents.map(p=>`vendor-patent-${f.id}-${p.id}`)));
 const totalRecords=recordIDs(data.en).length;
 const uniquePublications=new Set(data.en.vendors.flatMap(v=>v.families.flatMap(f=>f.patents.map(p=>p.id)))).size;
@@ -276,6 +277,12 @@ for (const [locale,value] of Object.entries(data)) {
   assert.equal(new Set(value.vendors.flatMap(v=>v.families.flatMap(f=>f.patents.map(p=>p.id)))).size,uniquePublications);
   for (const vendor of value.vendors) for (const family of vendor.families) for (const patent of family.patents) {
     assert.ok(html.includes(`id="vendor-patent-${family.id}-${patent.id}"`),'保留既有公報錨點');
+    if (patent.recordStatus==='source-verified' && patent.tier===2) {
+      // 書目紀錄（main 上不存在）沒有舊摘要四欄；改驗它實際匯出的內容，文字依匯出時的 Markdown 轉碼比對。
+      for (const field of ['id','title','assignee']) assert.ok(md.includes(patent[field]) || md.includes(markdownText(patent[field])),`書目紀錄匯出保留 ${field}`);
+      if (patent.claimReview) assert.ok(md.includes(markdownText(patent.claimReview.content[locale==='en'?'en':'zh'].summary)),'書目紀錄匯出保留 Claim 1 導讀');
+      continue;
+    }
     for (const field of ['id','title','claimFocus','mechanism','coreProblem','productLink','assignee']) assert.ok(md.includes(patent[field]),`匯出保留 ${field}`);
   }
   assert.ok(md.includes(locale==='en'?'Requires Case Review':'待個案核對'));
