@@ -392,7 +392,8 @@ try {
     assert.equal(await map.locator('#vendor-ememory [data-map-record]:visible').count(),companyRecords.length);
     await search.fill('');
     await map.locator('#nvm-map-technology').selectOption('mram');
-    assert.equal(await visible(),data[locale].vendors.find(v=>v.id==='everspin').families.reduce((sum,f)=>sum+f.patents.length,0),'MRAM 含主分支新增案卷');
+    // Everspin 另有歸入「NVM (general)」的書目組合，MRAM 筆數改依技術分類推算（與其他篩選一致）。
+    assert.equal(await visible(),technologyRecords(locale,'mram'),'MRAM 含主分支新增案卷');
     await map.locator('#nvm-map-status').selectOption('active');
     const expected=data[locale].vendors.flatMap(v=>v.families.filter(f=>patentMapTechnology(f)==='mram').flatMap(f=>f.patents.filter(p=>p.legalStatus==='active'))).length;
     assert.equal(await visible(),expected,'技術與狀態可交集篩選');
