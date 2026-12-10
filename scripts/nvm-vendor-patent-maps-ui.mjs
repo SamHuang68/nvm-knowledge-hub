@@ -858,11 +858,14 @@ function renderPriorityTimeline(data, en) {
     const y = top + index * lane;
     const own = records.filter(record => record.vendor === vendor).sort((a, b) => a.patent.priorityDate.localeCompare(b.patent.priorityDate) || a.patent.id.localeCompare(b.patent.id));
     const seen = new Map();
+    const perYear = own.reduce((counts, {year}) => counts.set(year, (counts.get(year) || 0) + 1), new Map());
     const dots = own.map(({patent, year}) => {
       const slot = seen.get(year) || 0;
       seen.set(year, slot + 1);
-      // 同年多筆時先往下堆 5 列，再往右開新欄，仍留在該年的寬度內。
-      const cx = x(year) + 3 + Math.floor(slot / rows) * 5.2;
+      // 同年多筆時先往下堆 5 列，再往右開新欄；欄數放不下時縮小欄距，點仍留在該年的寬度內。
+      const columns = Math.ceil(perYear.get(year) / rows);
+      const step = columns > 1 ? Math.min(5.2, (yearWidth - 3 - 2.4) / (columns - 1)) : 5.2;
+      const cx = x(year) + 3 + Math.floor(slot / rows) * step;
       const cy = y + 7 + (slot % rows) * 6;
       return `<circle class="nvm-timeline-dot" data-status="${esc(patent.legalStatus)}" data-id="${esc(patent.id)}" data-priority="${esc(patent.priorityDate)}" cx="${cx.toFixed(1)}" cy="${cy}" r="2.4"><title>${esc(`${patent.id} · ${en ? 'priority' : '優先權日'} ${patent.priorityDate} · ${recordedStatus(patent.legalStatus, en)} · ${patent.title}`)}</title></circle>`;
     }).join('');
