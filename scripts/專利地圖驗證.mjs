@@ -287,7 +287,9 @@ for (const [locale,value] of Object.entries(data)) {
   }
   assert.ok(md.includes(locale==='en'?'Requires Case Review':'待個案核對'));
   if (locale==='en') assert.ok(!/[\u3400-\u9fff]/u.test(md),'英文專利地圖匯出無繁中標籤殘留');
-  const broken=structuredClone(value); broken.vendors[0].families[0].id='unclassified';
+  // 候選清單與裁決帳也引用組合 ID；整份一致改名，才只剩「未分類」這一個錯誤。
+  const familyID=value.vendors[0].families[0].id;
+  const broken=JSON.parse(JSON.stringify(value).replaceAll(`"${familyID}"`,'"unclassified"'));
   assert.throws(()=>validateVendorPatentMaps(broken),/尚未分類/,'新增未分類組合會阻擋生成');
 }
 // 篩選後的預期筆數由同語言資料推算（頁面同樣以 patentMapTechnology 判斷技術），Stage 3 案卷是否保留由上方 recordIDs 對照負責。
