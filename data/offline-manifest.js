@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "5b1cf9808c102c127447",
+  "version": "8a147aa67a6e4f06c557",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -331,7 +331,7 @@ self.NVMOfflineManifest = {
     "supply-chain-hardware-trojan-pem-simulator.js": "feadda3e891d5e30d127d3c66a7c58abaf7f064117069431715991d5200f5bd6",
     "surface-radius.css": "77dc7e07f15be8115ed73ff757deb46e947dc7578202cf2e1f96159f884240a1",
     "tddb-weibull-simulator.js": "ba4e0e193c880f906e458ef12be02488b47021fa634cf52b121f7b9263c0f203",
-    "technology-comparison.html": "78c4aef6f7f1ba0ea40481ca684be1aadeb9485ef259a26efc85d6ae082f7112",
+    "technology-comparison.html": "30a3370c7cfde6c0b0ea95dd721b153aa7f94c138f11f12446f515a7df30ed10",
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "7640d53897edf6416ecee12725d35ddbf1c8f8669ce162b37cea5cfb08680061",
@@ -350,5 +350,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 38417599
+  "totalBytes": 38421128
 };
