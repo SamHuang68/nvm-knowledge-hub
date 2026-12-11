@@ -1,3 +1,39 @@
+舊紀錄首頁核對第十三批 L13（eMemory 7 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 eMemory 名下剩餘 7 筆（含申請公開案 1 筆），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 452 筆增為 459 筆，尚餘 3 筆。題名與發明人：US10797063B2（Single-poly nonvolatile memory unit；Hsueh-Wei Chen 等 4 人）與 US11055065B2（PUF-based true random number generation system；Chih-Min Wang）首頁題名與發明人和紀錄完全不同，依首頁更正，中文題名依首頁重譯。兩筆舊註記聲稱已核對發明人，比照 L1 裁決改寫註記；技術摘要原樣保留並列入日後重讀。 優先權日：依首頁 (60) 更正 US10797063B2（2018-01-10）、US11055065B2（2018-04-18）。US9601501B2 首頁 (63) 關聯申請資料延續至次頁，比照 L8 保留現值，不列入 `metadataReview.fields`。 申請公開案：US20250024668A1 為 A1，首頁只印 (71) 申請人 eMemory Technology Inc.，`identityRole` 維持 applicant；`publicationDate` 為 (43) 日期，`grantDate` 維持「—」；首頁發明人姓氏大寫，紀錄維持一般大小寫。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，7 筆接受、必改 0。
+
+---
+
+舊紀錄首頁核對第十二批 L12（Weebit 10 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Weebit 名下 10 筆（含 Sharp Laboratories of America 1 筆、William Marsh Rice University 2 筆、申請公開案 1 筆），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 442 筆增為 452 筆，尚餘 10 筆。題名：依首頁更正 US9129676B2（原少了「as a switching element and methods for production and use thereof」），中文依首頁重譯；US20220122660A1 題名中的縮寫改為首頁的 1T2R、ReRAM。 受讓人：US12170110B2、US12131777B2、US12040017B2 依首頁補上「Ltd.」句點。Sharp 與 Rice University 三筆首頁所印受讓人與紀錄相同，廠商歸屬不變。 申請公開案：US20220122660A1 為 A1，`publicationDate` 為首頁 (43) 日期，`grantDate` 維持「—」，不列入 `metadataReview.fields`；首頁發明人姓氏大寫，紀錄維持一般大小寫。 優先權日：首頁所載日期皆與現值相符；US6849891B1 首頁未印，比照 L1 裁決保留現值（等於申請日）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，10 筆接受、必改 0。
+
+---
+
+舊紀錄首頁核對第十一批 L11（Sidense 9 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Sidense 名下 9 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 433 筆增為 442 筆，尚餘 20 筆。題名：依首頁更正 US7755162B2（Anti-fuse memory cell）、US7764532B2（High speed OTP sensing scheme）、US7944727B2（Mask programmable anti-fuse architecture）、US8283751B2（Split-channel antifuse array architecture）、US8933492B2（Low VT antifuse device），原題名與首頁完全不同，中文依首頁重譯；US7511982B2 改為首頁大小寫。 發明人：依首頁 (75) 更正 US7764532B2、US7755162B2（Wlodek Kurjanowicz; Steven Smith）、US7944727B2、US8933492B2（Wlodek Kurjanowicz）。舊註記未聲稱核對發明人，不改。上述 5 筆題名不符的紀錄技術摘要原樣保留並列入日後重讀。 優先權日：依首頁 (60)/(63) 更正 5 筆：US7755162B2、US7764532B2、US8283751B2（2004-05-06）、US7944727B2（2006-12-22）、US8933492B2（2008-04-04）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，9 筆接受、必改 0。
+
+---
+
+舊紀錄首頁核對第十批 L10（PUFsecurity 10 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 PUFsecurity 名下 10 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 423 筆增為 433 筆，尚餘 29 筆。題名：依首頁更正 US11487505B2、US11662978B2、US11870444B1，原題名與首頁不同，中文依首頁重譯。 受讓人：審查 r1 必改 4 筆「PUFsecurity Corp」依首頁更正為「PUFsecurity Corporation」（US11662978B2、US11893141B2、US11870444B1、US11487505B2）。 優先權日：首頁 (60)/(30) 所載日期皆與現值相符。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，r1 6 筆接受、4 筆必改（受讓人縮寫）已採納；複核 r2 10 筆接受、必改 0。
+
+---
+
+舊紀錄首頁核對第九批 L9（Floadia 10 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Floadia 名下 10 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 413 筆增為 423 筆，尚餘 39 筆。題名：依首頁更正 US9437736B2、US9318196B1（Non-volatile semiconductor memory device）、US9502109B2（Non-volatile semiconductor storage device）、US10074660B2（Semiconductor memory device），原題名多出描述字句，中文依首頁重譯。 發明人：US10074660B2「Teruo HATADA」依首頁改為「Teruo Hatada」（僅大小寫，不列重讀）。 受讓人：審查 r1 必改 5 筆「Floadia Corp」依首頁更正為「Floadia Corporation」（US9437736B2、US9502109B2、US10074660B2、US9318196B1、US9842650B2）。 優先權日：首頁 (30)/(63) 所載日期皆與現值相符；US9318196B1 首頁未印，比照 L1 裁決保留現值（等於申請日）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，r1 5 筆接受、5 筆必改（受讓人縮寫）已採納；複核 r2 10 筆接受、必改 0。
+
+---
+
+舊紀錄首頁核對第八批 L8（Attopsemi 9 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Attopsemi（上峰科技）名下 11 筆中的 9 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 404 筆增為 413 筆，尚餘 49 筆。題名：9 筆改為首頁大小寫（原為逐字大寫的 Title Case），US10923204B2 保留首頁拼字「testible」。 受讓人：8 筆原值帶有說明文字（英文「— Granted Patent Assignee」或「— assignee on the issued front page」，中文另有「上峰科技 」前綴與「— 核准公報首頁受讓人」），依首頁 (73) 統一為「Attopsemi Technology Co., Ltd.」；中文名稱「上峰科技」仍見於本廠商名稱。US9711237B2、US10923204B2 原缺 `publicationDate`、`publicationType`、`identityRole`，依首頁補上（grant、(45) 日期、assignee）。 優先權日：依首頁 (60)/(63) 更正 US9496265B2（2010-12-08）、US9824768B2（2015-03-22）、US11615859B2（2017-04-14）。6 筆首頁 (63) 關聯申請資料延續至次頁、最早日期不在首頁（US9711237B2、US10923204B2、US10229746B2、US10249379B2、US10586832B2、US10916317B2），由主控決定保留現值 2010-08-20、不列入 `metadataReview.fields`，註記寫明。 暫不處理：US9431127B2、US9460807B2 首頁未印 (73) 受讓人（申請人為發明人本人），本批不動，留待專案擁有者決定。 US9431127B2、US9460807B2 首頁未印受讓人，留待專案擁有者決定。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，9 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第七批 L7（nscore 11 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 nscore 名下 11 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 393 筆增為 404 筆，尚餘 58 筆。更正 US7630247B2 題名與 US7639546B2、US7791927B1 題名大小寫；依首頁補上 US7483290B2、US7518917B2 漏列的共同發明人（技術摘要列入日後重讀）。10 筆首頁未印載的優先權日比照 L1 裁決保留現值，其中 US7791927B1、US7639546B2 保留值與首頁任何日期不符，已註記。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
