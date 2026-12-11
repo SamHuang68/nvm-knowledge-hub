@@ -1,3 +1,9 @@
+舊紀錄首頁核對第三批 L3（SST 11 筆）— 2026-12-11
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 SST 名下 11 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 348 筆增為 359 筆，尚餘 103 筆。更正 US5910914A、US7668013B2、US7868375B2 的題名；5 筆首頁未印載的優先權日比照 L1 裁決保留現值（US5029130A、US5910914A、US7668013B2、US8384147B2、US8488388B2）。US6724241B1 首頁受讓人為 Atmel Corporation，依專案擁有者裁決另案處理。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第二批 L2（YMC 12 筆）— 2026-12-11
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Yield Microelectronics Corp. 的 12 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 336 筆增為 348 筆，尚餘 114 筆。更正 US12250810B2、US8305808B2 的題名；8 筆首頁未印載的優先權日比照 L1 裁決保留現值（US7099192B2、US9240242B1、US9281312B2、US9318208B1、US7423903B2、US10141057B1、US10685716B1、US8305808B2）。複核另補正 L1 紀錄 US6678190B2 英文題名的 EPROM 大小寫。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），12 筆接受；L1＋L2 最終值複核 26／27 接受、必改 1 已採納。
