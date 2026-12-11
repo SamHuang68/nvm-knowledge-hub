@@ -1,3 +1,9 @@
+舊紀錄首頁核對第五批 L5（Kilopass 11 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Kilopass 名下 11 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 371 筆增為 382 筆，尚餘 80 筆。US9754641B1、US9959934B2 題名改為首頁大小寫；US6667902B2、US6798693B2、US6856540B2、US6940751B2 受讓人依首頁更正為 Kilopass Technologies, Inc.；依首頁 (60)/(63) 更正 5 筆優先權日（US6667902B2、US6856540B2、US6940751B2、US9852805B2、US9887201B2）。5 筆首頁未印載的優先權日比照 L1 裁決保留現值（US6777757B2、US6798693B2、US7471540B2、US9754641B1、US9959934B2），其中 US9959934B2 保留值與首頁任何日期不符，已註記。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第四批 L4（Everspin 12 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Everspin Technologies 名下 12 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 359 筆增為 371 筆，尚餘 91 筆。更正 US6760266B2、US11004899B2、US7605437B2、US7932571B2、US8216703B2、US8923041B2 的題名與 US6693824B2 題名大小寫；US6693824B2 受讓人依首頁由 Freescale 更正為 Motorola, Inc.（仍歸 Everspin）。8 筆首頁未印載的優先權日比照 L1 裁決保留現值（US6545906B1、US7932571B2、US6693824B2、US6760266B2、US8497538B2、US7605437B2、US8216703B2、US11004899B2），其中 US6693824B2、US6760266B2 的保留值與首頁任何日期不符，已註記。US6760266B2 技術摘要列入日後重讀。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，12 筆接受、必改 0。
