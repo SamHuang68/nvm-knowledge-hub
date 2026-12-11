@@ -1,3 +1,9 @@
+舊紀錄首頁核對第七批 L7（nscore 11 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 nscore 名下 11 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 393 筆增為 404 筆，尚餘 58 筆。更正 US7630247B2 題名與 US7639546B2、US7791927B1 題名大小寫；依首頁補上 US7483290B2、US7518917B2 漏列的共同發明人（技術摘要列入日後重讀）。10 筆首頁未印載的優先權日比照 L1 裁決保留現值，其中 US7791927B1、US7639546B2 保留值與首頁任何日期不符，已註記。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第六批 L6（Impinj-AEON 11 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Impinj-AEON 名下 11 筆（含 Virage Logic、Synopsys 承繼紀錄），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 382 筆增為 393 筆，尚餘 69 筆。更正 US7355914B2 題名與 US7263016B1 題名大小寫；依首頁更正 US7221596B2、US7474568B2、US7679957B2、US7715236B2 發明人（技術摘要列入日後重讀）；依首頁 (60)/(63) 更正 6 筆優先權日。2 筆首頁未印載的優先權日比照 L1 裁決保留現值（US6853583B2、US7355914B2）。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
