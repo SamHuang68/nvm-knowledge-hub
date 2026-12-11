@@ -1,3 +1,9 @@
+舊紀錄首頁核對第十一批 L11（Sidense 9 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Sidense 名下 9 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 433 筆增為 442 筆，尚餘 20 筆。題名：依首頁更正 US7755162B2（Anti-fuse memory cell）、US7764532B2（High speed OTP sensing scheme）、US7944727B2（Mask programmable anti-fuse architecture）、US8283751B2（Split-channel antifuse array architecture）、US8933492B2（Low VT antifuse device），原題名與首頁完全不同，中文依首頁重譯；US7511982B2 改為首頁大小寫。 發明人：依首頁 (75) 更正 US7764532B2、US7755162B2（Wlodek Kurjanowicz; Steven Smith）、US7944727B2、US8933492B2（Wlodek Kurjanowicz）。舊註記未聲稱核對發明人，不改。上述 5 筆題名不符的紀錄技術摘要原樣保留並列入日後重讀。 優先權日：依首頁 (60)/(63) 更正 5 筆：US7755162B2、US7764532B2、US8283751B2（2004-05-06）、US7944727B2（2006-12-22）、US8933492B2（2008-04-04）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，9 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第十批 L10（PUFsecurity 10 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 PUFsecurity 名下 10 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 423 筆增為 433 筆，尚餘 29 筆。題名：依首頁更正 US11487505B2、US11662978B2、US11870444B1，原題名與首頁不同，中文依首頁重譯。 受讓人：審查 r1 必改 4 筆「PUFsecurity Corp」依首頁更正為「PUFsecurity Corporation」（US11662978B2、US11893141B2、US11870444B1、US11487505B2）。 優先權日：首頁 (60)/(30) 所載日期皆與現值相符。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，r1 6 筆接受、4 筆必改（受讓人縮寫）已採納；複核 r2 10 筆接受、必改 0。
