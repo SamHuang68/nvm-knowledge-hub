@@ -79,8 +79,10 @@ try {
       assertSame(releasedCanvas, await canvas(), 'radar returns to the next-best overlay');
 
       await card('erram').click();
+      // 等滑桿更新完成：標籤要變得和改前不同（中文第二檔為「1萬~10萬次」，不能用固定字串判斷）
+      const enduranceBefore = await page.locator('#valEndurance').textContent();
       await page.locator('#selEndurance').evaluate(el => { el.value = '1'; el.dispatchEvent(new Event('input')); });
-      await page.waitForFunction(() => document.getElementById('valEndurance').textContent.includes('100'));
+      await page.waitForFunction(before => document.getElementById('valEndurance').textContent !== before, enduranceBefore);
       await page.waitForFunction(mark => {
         const label = document.getElementById('radarRunnerLabel').textContent;
         const top = document.getElementById('radarTopLabel').textContent;

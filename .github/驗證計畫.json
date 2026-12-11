@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "54c3e7f74ddf8fcc56b92921e6bff9eb4bbe76fd",
+  "baseCommit": "dca65a0c900a0928ff464bcf6b0e09b1f6823216",
   "documentation": [
     "README.md",
     "docs/網站分階段優化紀錄-20261008.md"
@@ -19,15 +19,13 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "data/offline-manifest.js",
         "scripts/verify-radar-selection.mjs"
       ],
       "inputs": [
-        "data/offline-manifest.js",
         "scripts/check-js-syntax.mjs",
         "scripts/verify-radar-selection.mjs"
       ],
-      "reason": "新驗收腳本與重新產生的離線清單都能被解析。",
+      "reason": "修正後的驗收腳本能被解析。",
       "prepare": [
         "node"
       ],
@@ -44,8 +42,7 @@
         "scripts/verify-radar-selection.mjs"
       ],
       "changes": [
-        "scripts/verify-radar-selection.mjs",
-        "technology-comparison.html"
+        "scripts/verify-radar-selection.mjs"
       ],
       "inputs": [
         "literature-paper.js",
@@ -56,144 +53,12 @@
         "site-language.js",
         "technology-comparison.html"
       ],
-      "reason": "點選技術卡片後五軸雷達重繪、圖例與 aria-pressed 改變；鍵盤可操作且焦點不丟；再點一次或點最高適配回到次適配；滑桿改變保留選擇；重設清除選擇。1440／390 × 中英。",
+      "reason": "修正滑桿等待條件後，雷達連動驗收在 1440／390 × 中英仍全數通過。",
       "prepare": [
         "node",
         "browser"
       ],
       "timeoutSeconds": 600
-    },
-    {
-      "id": "矩陣候選篩選",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-matrix-candidates.mjs"
-      ],
-      "targets": [
-        "scripts/verify-matrix-candidates.mjs"
-      ],
-      "changes": [
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "literature-paper.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-matrix-candidates.mjs",
-        "site-language.js",
-        "technology-comparison.html"
-      ],
-      "reason": "同頁既有矩陣候選篩選行為不受影響。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "模型邊界標示",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-model-boundaries.mjs"
-      ],
-      "targets": [
-        "scripts/verify-model-boundaries.mjs"
-      ],
-      "changes": [
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-model-boundaries.mjs",
-        "site-language.js",
-        "technology-comparison.html"
-      ],
-      "reason": "同頁雷達選型器的示範性 heuristic 邊界說明維持不變。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "靜態無障礙",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "targets": [
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "changes": [
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "scripts/quick-a11y-check.mjs",
-        "technology-comparison.html"
-      ],
-      "reason": "新卡片按鈕與畫布標籤通過靜態無障礙檢查。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "資訊架構",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-site-ia.mjs"
-      ],
-      "targets": [
-        "scripts/check-site-ia.mjs"
-      ],
-      "changes": [
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "scripts/check-site-ia.mjs",
-        "technology-comparison.html"
-      ],
-      "reason": "頁面參照與錨點仍有效。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "離線清單同步",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-offline-manifest.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-offline-manifest.mjs"
-      ],
-      "changes": [
-        "data/offline-manifest.js",
-        "package-lock.json",
-        "package.json"
-      ],
-      "inputs": [
-        "data/offline-manifest.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/build-offline-manifest.mjs",
-        "technology-comparison.html"
-      ],
-      "reason": "公開檔案與版本變更後，離線快取清單雜湊與實際檔案一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 120
     }
   ]
 }
