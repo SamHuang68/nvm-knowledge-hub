@@ -1059,6 +1059,33 @@
       opacity: 0.4 !important;
       filter: grayscale(70%) !important;
     }
+    button.match-card {
+      display: block !important;
+      width: 100% !important;
+      font: inherit !important;
+      color: inherit !important;
+      cursor: pointer !important;
+    }
+    button.match-card:hover {
+      border-color: #805828 !important;
+    }
+    button.match-card:focus-visible {
+      outline: 2px solid #0284c7 !important;
+      outline-offset: 3px !important;
+    }
+    .match-card.is-on-radar {
+      border: 2px solid #805828 !important;
+      background: #fbf7f0 !important;
+    }
+    .match-card.is-on-radar.is-dimmed {
+      opacity: 0.85 !important;
+      filter: none !important;
+    }
+    .match-deck-hint {
+      margin: 1.25rem 0 -0.75rem !important;
+      font: 500 0.85rem/1.5 'IBM Plex Mono', monospace;
+      color: #526a72;
+    }
     .selector-grid-layout input[type="range"]:focus-visible {
       outline: 2px solid #0284c7 !important;
       outline-offset: 3px !important;
@@ -4068,6 +4095,7 @@
       </div>
 
       <!-- Match Results Deck -->
+      <p class="match-deck-hint"><span data-lang="zh">點選下方任一技術卡片，雷達會改以該技術與最高適配疊圖比較；再點一次恢復顯示次適配。</span><span data-lang="en">Select any technology card below to overlay it on the radar against the highest fit; select it again to return to the next-best fit.</span></p>
       <div class="match-results-deck" id="matchResultsDeck"></div>
 
       <!-- Architect Verdict -->
@@ -6794,6 +6822,7 @@
 
       const radarCanvas = document.getElementById("selectorRadarCanvas");
       let radarCtx = null;
+      let pinnedId = null; // 使用者點選、要在雷達上比較的技術 id
 
       function setupRadarHiDPI() {
         if (!radarCanvas) return;
@@ -6962,6 +6991,9 @@
         const winner = ranked[0];
         const runner = ranked[1];
         const displayName = (c) => (isZh && c.nameZh) ? c.nameZh : c.name;
+        // 使用者點選的技術卡片取代次適配，與最高適配疊圖比較；點選的正是最高適配時退回次適配
+        const pinned = (pinnedId && pinnedId !== winner.id) ? ranked.find(c => c.id === pinnedId) : null;
+        const compare = pinned || runner;
 
         // 動態計算各候選技術在當前約束下的雷達輪廓（解決靜態假動態問題）
         const dynamicProfiles = {};
@@ -6977,17 +7009,26 @@
         });
 
         document.getElementById("radarTopLabel").textContent = `${displayName(winner)} (${winner.score}%)`;
-        document.getElementById("radarRunnerLabel").textContent = `${displayName(runner)} (${runner.score}%)`;
-        drawRadar(winner, runner, dynamicProfiles);
+        document.getElementById("radarRunnerLabel").textContent = `${displayName(compare)} (${compare.score}%)${pinned ? (isZh ? '・已選' : ' · selected') : ''}`;
+        drawRadar(winner, compare, dynamicProfiles);
+        if (radarCanvas) {
+          radarCanvas.setAttribute("aria-label", isZh
+            ? `五軸架構取捨雷達：${displayName(winner)}（最高適配 ${winner.score}%）對照 ${displayName(compare)}（${pinned ? '已選' : '次適配'} ${compare.score}%）`
+            : `Five-axis trade-off radar: ${winner.name} (highest fit ${winner.score}%) vs ${compare.name} (${pinned ? 'selected' : 'next'} ${compare.score}%)`);
+        }
 
-        // 更新卡片 Deck
+        // 更新卡片 Deck（卡片可點選，點選後在雷達上與最高適配疊圖）
         const deck = document.getElementById("matchResultsDeck");
+        const focusedId = deck.contains(document.activeElement) ? document.activeElement.getAttribute("data-tech-id") : null;
         deck.innerHTML = "";
         ranked.forEach(res => {
           const isTopFit = res.id === winner.id;
           const isDimmed = res.score < 40;
-          const card = document.createElement("div");
-          card.className = `match-card ${isTopFit ? 'is-top-fit' : ''} ${isDimmed ? 'is-dimmed' : ''}`;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.setAttribute("data-tech-id", res.id);
+          card.setAttribute("aria-pressed", (pinned && res.id === pinned.id) ? "true" : "false");
+          card.className = `match-card ${isTopFit ? 'is-top-fit' : ''} ${isDimmed ? 'is-dimmed' : ''} ${res.id === compare.id ? 'is-on-radar' : ''}`;
           card.innerHTML = `
             <div class="match-tech-name">${displayName(res)}</div>
             <div class="match-score-num">${res.score}% <span style="font-size:0.55em;font-weight:600;opacity:.8">${isZh ? '相對適配·示範' : 'rel. fit·demo'}</span></div>
@@ -7006,6 +7047,10 @@
           `;
           deck.appendChild(card);
         });
+        if (focusedId) {
+          const again = deck.querySelector(`[data-tech-id="${focusedId}"]`);
+          if (again) again.focus();
+        }
 
         // 智慧型架構師結論審核（Verdict Engine）
         const verdictElem = document.getElementById("verdictText");
@@ -7054,11 +7099,30 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener("input", scheduleUpdate);
       });
+      const matchDeck = document.getElementById("matchResultsDeck");
+      if (matchDeck) {
+        matchDeck.addEventListener("click", (e) => {
+          const card = e.target.closest("[data-tech-id]");
+          if (!card || !matchDeck.contains(card)) return;
+          const id = card.getAttribute("data-tech-id");
+          pinnedId = (pinnedId === id) ? null : id;
+          updateSelector();
+          // 窄螢幕卡片排成單欄、雷達常在畫面外：雷達不在可視範圍時捲入畫面，讓連動看得到
+          if (radarCanvas) {
+            const rect = radarCanvas.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) {
+              const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              radarCanvas.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+            }
+          }
+        });
+      }
       document.getElementById("resetSelector").addEventListener("click", () => {
         ["selNode", "sliderPower", "selMask", "selTemp", "selEndurance"].forEach(id => {
           const input = document.getElementById(id);
           input.value = input.defaultValue;
         });
+        pinnedId = null;
         scheduleUpdate();
       });
 
