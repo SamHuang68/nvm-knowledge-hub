@@ -1,3 +1,9 @@
+舊紀錄首頁核對第十批 L10（PUFsecurity 10 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 PUFsecurity 名下 10 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 423 筆增為 433 筆，尚餘 29 筆。題名：依首頁更正 US11487505B2、US11662978B2、US11870444B1，原題名與首頁不同，中文依首頁重譯。 受讓人：審查 r1 必改 4 筆「PUFsecurity Corp」依首頁更正為「PUFsecurity Corporation」（US11662978B2、US11893141B2、US11870444B1、US11487505B2）。 優先權日：首頁 (60)/(30) 所載日期皆與現值相符。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，r1 6 筆接受、4 筆必改（受讓人縮寫）已採納；複核 r2 10 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第九批 L9（Floadia 10 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Floadia 名下 10 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 413 筆增為 423 筆，尚餘 39 筆。題名：依首頁更正 US9437736B2、US9318196B1（Non-volatile semiconductor memory device）、US9502109B2（Non-volatile semiconductor storage device）、US10074660B2（Semiconductor memory device），原題名多出描述字句，中文依首頁重譯。 發明人：US10074660B2「Teruo HATADA」依首頁改為「Teruo Hatada」（僅大小寫，不列重讀）。 受讓人：審查 r1 必改 5 筆「Floadia Corp」依首頁更正為「Floadia Corporation」（US9437736B2、US9502109B2、US10074660B2、US9318196B1、US9842650B2）。 優先權日：首頁 (30)/(63) 所載日期皆與現值相符；US9318196B1 首頁未印，比照 L1 裁決保留現值（等於申請日）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，r1 5 筆接受、5 筆必改（受讓人縮寫）已採納；複核 r2 10 筆接受、必改 0。
