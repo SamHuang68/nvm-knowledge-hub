@@ -1,3 +1,9 @@
+舊紀錄首頁核對第八批 L8（Attopsemi 9 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Attopsemi（上峰科技）名下 11 筆中的 9 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 404 筆增為 413 筆，尚餘 49 筆。題名：9 筆改為首頁大小寫（原為逐字大寫的 Title Case），US10923204B2 保留首頁拼字「testible」。 受讓人：8 筆原值帶有說明文字（英文「— Granted Patent Assignee」或「— assignee on the issued front page」，中文另有「上峰科技 」前綴與「— 核准公報首頁受讓人」），依首頁 (73) 統一為「Attopsemi Technology Co., Ltd.」；中文名稱「上峰科技」仍見於本廠商名稱。US9711237B2、US10923204B2 原缺 `publicationDate`、`publicationType`、`identityRole`，依首頁補上（grant、(45) 日期、assignee）。 優先權日：依首頁 (60)/(63) 更正 US9496265B2（2010-12-08）、US9824768B2（2015-03-22）、US11615859B2（2017-04-14）。6 筆首頁 (63) 關聯申請資料延續至次頁、最早日期不在首頁（US9711237B2、US10923204B2、US10229746B2、US10249379B2、US10586832B2、US10916317B2），由主控決定保留現值 2010-08-20、不列入 `metadataReview.fields`，註記寫明。 暫不處理：US9431127B2、US9460807B2 首頁未印 (73) 受讓人（申請人為發明人本人），本批不動，留待專案擁有者決定。 US9431127B2、US9460807B2 首頁未印受讓人，留待專案擁有者決定。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，9 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第七批 L7（nscore 11 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 nscore 名下 11 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 393 筆增為 404 筆，尚餘 58 筆。更正 US7630247B2 題名與 US7639546B2、US7791927B1 題名大小寫；依首頁補上 US7483290B2、US7518917B2 漏列的共同發明人（技術摘要列入日後重讀）。10 筆首頁未印載的優先權日比照 L1 裁決保留現值，其中 US7791927B1、US7639546B2 保留值與首頁任何日期不符，已註記。首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，11 筆接受、必改 0。
