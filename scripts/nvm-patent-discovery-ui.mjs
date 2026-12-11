@@ -79,7 +79,10 @@ function inspect(catalog, data) {
     if (company.queries.filter(query => query?.role === 'primary').length !== 1) fail('each company requires exactly one primary query');
     for (const query of company.queries) {
       object(query,['id','role','assigneeQuery','url','status','nextCursor','pages','note'],['id','role','assigneeQuery','url','status','nextCursor','pages','note'],'query');
-      slug(query.id,'query.id'); text(query.assigneeQuery,'query.assigneeQuery',1000); text(query.note,'query.note',2000);
+      slug(query.id,'query.id'); text(query.assigneeQuery,'query.assigneeQuery',1000);
+      // note 可為單一字串（中英頁共用），或 {zh,en}：各語言頁只顯示該語言，避免英文頁殘留中文
+      if (typeof query.note === 'string') text(query.note,'query.note',2000);
+      else { object(query.note,['zh','en'],['zh','en'],'query.note'); text(query.note.zh,'query.note.zh',2000); text(query.note.en,'query.note.en',2000); }
       if (queries.has(query.id) || !['primary','alias','broad'].includes(query.role) || !['observed-terminal-page','partial','observed-ui-limit'].includes(query.status)) fail('query identity, role or status is invalid');
       url(query.url,'query');
       const queryParameters = new URL(query.url).searchParams;
@@ -208,10 +211,11 @@ const scopeNote = en => en
 const reviewNote = en => en
   ? 'Individual publication verification is a separate step. Formal overlap is exact ID matching only; a pre-existing source-verified metadata flag does not verify present ownership, legal status or NVM relevance. Search-card assignee text is not proof of current ownership. Current owner: unknown. NVM relevance: unreviewed. Kind codes are retained as observed; a GRANT query may still return A or reissue kinds.'
   : '逐案公報核實另行處理。與正式庫交集僅依完整 ID 比對；既有 metadata 的來源核實標記不代表現有所有權、法律狀態或 NVM 關聯已核實。搜尋卡片的可見名稱不等於現有權利人證據。現有權利人：未知；NVM 關聯：尚未核對。種類碼按觀測保留，GRANT 查詢仍可能出現 A 類或再公告種類。';
+const queryNote = (query,en) => typeof query.note === 'string' ? query.note : query.note[en ? 'en' : 'zh'];
 function queryHtml(query,state,en) {
   const count = state.queries.get(query.id).ids.size;
   const cursor = query.nextCursor ? `<a href="${esc(url(query.nextCursor.url,'query'))}" target="_blank" rel="noopener noreferrer">${en?'Continue at page':'續查頁'} ${query.nextCursor.pageIndex + 1}</a>` : query.status === 'partial' ? (en?'Continuation cursor not captured':'未擷取續查游標') : (en?'No next cursor':'無後續游標');
-  return `<li><strong>${queryRoleLabel(query,en)}</strong> · ${statusLabel(query.status,en)} · ${query.pages.length} ${en?'captured pages':'頁已擷取'} · ${count} ${en?'unique IDs':'唯一 ID'}<br><a href="${esc(url(query.url,'query'))}" target="_blank" rel="noopener noreferrer">${esc(query.assigneeQuery)}</a><br>${cursor}<br>${esc(query.note)}</li>`;
+  return `<li><strong>${queryRoleLabel(query,en)}</strong> · ${statusLabel(query.status,en)} · ${query.pages.length} ${en?'captured pages':'頁已擷取'} · ${count} ${en?'unique IDs':'唯一 ID'}<br><a href="${esc(url(query.url,'query'))}" target="_blank" rel="noopener noreferrer">${esc(query.assigneeQuery)}</a><br>${cursor}<br>${esc(queryNote(query,en))}</li>`;
 }
 function discoverySearchHtml(summary, en) {
   const options = summary.companies.map(company => `<option value="${esc(company.id)}">${esc(company.name)}</option>`).join('');
@@ -257,7 +261,7 @@ export function patentDiscoveryMarkdown(catalog, data, language = 'zh') {
     output += `#### ${md(company.name)}\n\n${en?'Captured unique IDs':'實際列舉唯一 ID'}: ${companySummary.uniquePublications}; ${en?'kinds':'種類碼'}: ${md(kinds(companySummary.kindCounts))}; ${en?'formal ID overlap':'正式庫 ID 交集'}: ${comparison(companySummary.formalIntersection,en)}; ${en?'with existing source-verified metadata':'其中既有來源核實 metadata'}: ${comparison(companySummary.sourceVerifiedMetadataIntersection,en)}.\n\n`;
     for (const query of company.queries) {
       const cursor = query.nextCursor ? `[${en?'Continue at page':'續查頁'} ${query.nextCursor.pageIndex + 1}](${url(query.nextCursor.url,'query')})` : query.status === 'partial' ? (en?'Continuation cursor not captured':'未擷取續查游標') : (en?'No next cursor':'無後續游標');
-      output += `- ${queryRoleLabel(query,en)}: [${md(query.assigneeQuery)}](${url(query.url,'query')}) — ${statusLabel(query.status,en)}; ${query.pages.length} ${en?'captured pages':'頁已擷取'}; ${state.queries.get(query.id).ids.size} ${en?'unique IDs':'唯一 ID'}; ${cursor}. ${md(query.note)}\n`;
+      output += `- ${queryRoleLabel(query,en)}: [${md(query.assigneeQuery)}](${url(query.url,'query')}) — ${statusLabel(query.status,en)}; ${query.pages.length} ${en?'captured pages':'頁已擷取'}; ${state.queries.get(query.id).ids.size} ${en?'unique IDs':'唯一 ID'}; ${cursor}. ${md(queryNote(query,en))}\n`;
     }
     output += `\n${en?'Preview':'預覽'} ${Math.min(PREVIEW_LIMIT,companySummary.uniquePublications)} / ${companySummary.uniquePublications} ${en?'IDs; at most 10 per company':'筆 ID，每公司最多 10 筆'}\n\n| ${en?'Publication':'公報'} | ${en?'Kind':'種類'} | ${en?'Observed source card / query':'觀測卡片／查詢'} | ${en?'Formal ID comparison':'正式庫 ID 比對'} |\n| --- | --- | --- | --- |\n`;
     for (const {publication,observations} of preview(company,state)) {
