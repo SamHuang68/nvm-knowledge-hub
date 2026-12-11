@@ -1,3 +1,9 @@
+舊紀錄首頁核對第十三批 L13（eMemory 7 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 eMemory 名下剩餘 7 筆（含申請公開案 1 筆），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 452 筆增為 459 筆，尚餘 3 筆。題名與發明人：US10797063B2（Single-poly nonvolatile memory unit；Hsueh-Wei Chen 等 4 人）與 US11055065B2（PUF-based true random number generation system；Chih-Min Wang）首頁題名與發明人和紀錄完全不同，依首頁更正，中文題名依首頁重譯。兩筆舊註記聲稱已核對發明人，比照 L1 裁決改寫註記；技術摘要原樣保留並列入日後重讀。 優先權日：依首頁 (60) 更正 US10797063B2（2018-01-10）、US11055065B2（2018-04-18）。US9601501B2 首頁 (63) 關聯申請資料延續至次頁，比照 L8 保留現值，不列入 `metadataReview.fields`。 申請公開案：US20250024668A1 為 A1，首頁只印 (71) 申請人 eMemory Technology Inc.，`identityRole` 維持 applicant；`publicationDate` 為 (43) 日期，`grantDate` 維持「—」；首頁發明人姓氏大寫，紀錄維持一般大小寫。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，7 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第十二批 L12（Weebit 10 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Weebit 名下 10 筆（含 Sharp Laboratories of America 1 筆、William Marsh Rice University 2 筆、申請公開案 1 筆），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 442 筆增為 452 筆，尚餘 10 筆。題名：依首頁更正 US9129676B2（原少了「as a switching element and methods for production and use thereof」），中文依首頁重譯；US20220122660A1 題名中的縮寫改為首頁的 1T2R、ReRAM。 受讓人：US12170110B2、US12131777B2、US12040017B2 依首頁補上「Ltd.」句點。Sharp 與 Rice University 三筆首頁所印受讓人與紀錄相同，廠商歸屬不變。 申請公開案：US20220122660A1 為 A1，`publicationDate` 為首頁 (43) 日期，`grantDate` 維持「—」，不列入 `metadataReview.fields`；首頁發明人姓氏大寫，紀錄維持一般大小寫。 優先權日：首頁所載日期皆與現值相符；US6849891B1 首頁未印，比照 L1 裁決保留現值（等於申請日）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，10 筆接受、必改 0。
