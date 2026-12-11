@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch89",
+  "reviewedOn": "2026-12-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch89-audit.json",
+  "process": "simplified process (2026-12-04) with the lean write route (2026-12-05): one non-author review of e2 with no Required and no Optional point, so no re-confirmation; e3 only points auditRef to this file",
+  "baseline": {
+    "counts": {
+      "catalog": 845,
+      "legacy": 462,
+      "sourceReviewed": 383,
+      "claimReviews": 380
+    }
+  },
+  "isolatedReview": "none in this batch",
+  "validatorChange": {
+    "file": "scripts/patent-builder-helper.mjs",
+    "decidedBy": "project owner, 2026-12-07 (replaces the \"do not change the validator\" part of the 2026-11-20 ruling on drawing-sheet labels)",
+    "change": "drawing-sheet labels may also have the form digits, one letter, hyphen, digits (for example \"2A-1\"); the figure number is still the leading digits; nothing else changes",
+    "writtenBy": "Claude (Anthropic), the integration controller",
+    "review": "Gemini 4 Hydrogen (High) through Antigravity (Google), 2026-12-07, non-author review: Required 0, Optional 2 (notes on labels still rejected or accepted as before); its pattern results were rerun by the controller with node"
+  },
+  "records": [
+    {
+      "publicationId": "US6369420B1",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e3 (e2 with auditRef pointed to this audit file)",
+      "claimReviewSha256": "653c1863f242e514457525a2e75f1b223fe7880c2769db019b410a95b5d5a485",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/f9/4f/21/feee7371570f92/US6369420.pdf",
+        "pdfSHA256": "87031c83499eaaff39585058d83eca2d69271484c514b20ae76da99be14a92b5",
+        "page": 15,
+        "printedColumn": 5
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "An array of electrically erasable programmable memory cells comprising: a semiconductor substrate; a plurality of electrically erasable programmable memory cells arranged in a plurality of rows and columns in said substrate; each of said memory cells comprising: a first region in said substrate; a second region in said substrate, spaced apart from said first region in the column direction, with a channel therebetween; a first layer of insulating material over said channel; a floating gate on said first layer of insulating material and over a first portion of said channel and overlapping a portion of said second region; a second layer of insulating material continuous in the row direction and extending over said floating gate of one memory cell and over said floating gate of an adjacent memory cell in the same row; and an electrically conductive spacer on said first layer of insulating material, immediately laterally adjacent to and contiguous with said second layer of insulating material and being continuous in said row and having substantially the same shape in said row, said spacer being a control gate, over a second portion of said channel and spaced apart from said floating gate of each memory cell in said row and overlapping a portion of said first region and electrically connecting said control gates of adjacent memory cells in the same row.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              15
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              13
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              10,
+              11,
+              12
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only",
+        "otherEarlierRecords": [
+          {
+            "by": "Claude (Anthropic)",
+            "date": "2026-11-15",
+            "kind": [
+              "figures",
+              "location-only"
+            ],
+            "state": "completed",
+            "entered": false
+          },
+          {
+            "by": "Grok Bot (xAI)",
+            "date": "2026-11-17",
+            "kind": [
+              "claim1-text",
+              "figures",
+              "brief-text"
+            ],
+            "state": "completed",
+            "entered": false
+          }
+        ]
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        },
+        {
+          "revision": "e3",
+          "by": "controller",
+          "what": "auditRef and figureInventory.auditRef pointed to this audit file; no text change"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-07",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    },
+    {
+      "publicationId": "US6429075B2",
+      "status": "claim1-text-reviewed",
+      "finalRevision": "e3 (e2 with auditRef pointed to this audit file)",
+      "claimReviewSha256": "d3c45c63b693eaeffd88663ecce1a6d1768c03732c5e1d037490afceeabbc56e",
+      "source": {
+        "url": "https://patentimages.storage.googleapis.com/8d/d5/54/34eb3d08b2a65d/US6429075.pdf",
+        "pdfSHA256": "cd10af02b791f9ce78d182f46be2131b5fa1bad1ee489c162dc6f6ec55e298fb",
+        "page": 15,
+        "printedColumn": 5
+      },
+      "sourceBinding": "R ledger record (source-verified, no earlier ClaimReview); frontPageSource PDF hash equal in the three JSON files and equal to the local PDF",
+      "pdfPageCount": 16,
+      "claim1Text": "A method of making an array of electrically erasable programmable memory cells arranged in a plurality of rows and columns, each memory cell of the type having a first and a second spaced apart regions in a substrate with a channel therebetween, a floating gate insulated from said substrate and over a first portion of said channel, and a control gate insulated from said substrate, spaced apart from said floating gate and over a second portion of said channel, different from said first portion, said method for making said floating gate and control gate comprising: providing a first layer of insulating material on said substrate; providing a first layer of polysilicon on said first layer of insulating material; providing a second layer of insulating material on said first layer of polysilicon; patterning and selectively removing portions of said second layer of insulating material and said first layer of polysilicon, to form a plurality of spaced apart floating gates, arranged in said plurality of rows and columns, and a plurality of rows of spaced apart second layer of insulating material, each row of second layer of insulating material extending continuously in a row direction and positioned on said spaced apart floating gates arranged in said row direction; providing a plurality of rows of spaced apart third layer of insulating material, each row of third layer of insulating material extending continuously in said row direction and is immediately laterally adjacent to said floating gates in said row direction and to a corresponding row of second layer of insulating material; and forming a plurality of rows of spaced apart spacers, each row of spaced apart spacers extending continuously in said row direction and positioned on said first layer of insulating material and is immediately laterally adjacent to said row of third layer of insulating material; wherein a portion of each row of spaced apart spacer positioned over the channel being a control gate for the corresponding memory cell.",
+      "readings": {
+        "firstHandReading": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05",
+          "what": "Claim 1 and the figures on the page images of the same PDF"
+        },
+        "fullText": {
+          "by": "Claude (Anthropic)",
+          "date": "2026-12-05"
+        },
+        "storedReadings": [
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "brief",
+            "date": "2026-11-10",
+            "enteredPages": [
+              13
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              10,
+              11,
+              12
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "claim1",
+            "date": "2026-11-09",
+            "enteredPages": [
+              15
+            ],
+            "notEnteredPages": []
+          },
+          {
+            "vendor": "OpenAI",
+            "model": "gpt-6.1-sol",
+            "kind": "figures",
+            "date": "2026-11-09",
+            "enteredPages": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "notEnteredPages": []
+          }
+        ],
+        "claim1ComparisonWithStoredOpenAIReading": [
+          {
+            "identical": true,
+            "differences": []
+          }
+        ],
+        "priorContactForm": "prior_contact_location_only",
+        "otherEarlierRecords": [
+          {
+            "by": "Claude (Anthropic)",
+            "date": "2026-11-15",
+            "kind": [
+              "figures",
+              "location-only"
+            ],
+            "state": "completed",
+            "entered": false
+          },
+          {
+            "by": "Grok Bot (xAI)",
+            "date": "2026-11-17",
+            "kind": [
+              "claim1-text",
+              "figures",
+              "brief-text"
+            ],
+            "state": "completed",
+            "entered": false
+          }
+        ]
+      },
+      "draftLineage": [
+        {
+          "revision": "e1",
+          "by": "Claude (Anthropic)",
+          "what": "first-hand reading and full text"
+        },
+        {
+          "revision": "e2",
+          "by": "controller",
+          "what": "reviewer paragraph, reviewedOn and status filled by a generator from per-case records; no other field changed"
+        },
+        {
+          "revision": "e3",
+          "by": "controller",
+          "what": "auditRef and figureInventory.auditRef pointed to this audit file; no text change"
+        }
+      ],
+      "reviewHistory": [
+        {
+          "reviewer": "Gemini 4 Hydrogen (High) through Antigravity (Google)",
+          "relationship": "non-author confirmation review",
+          "date": "2026-12-07",
+          "revision": "e2",
+          "required": 0,
+          "optional": 0,
+          "outcome": "no text change"
+        }
+      ],
+      "notAdopted": [],
+      "optionalDeferredToTextCorrectionBatch": []
+    }
+  ],
+  "limits": [
+    "No new publication: each record remains Tier2 source-verified metadata with an added optional claimReview.",
+    "Figures other than those aligned, the scope of the dependent claims, legal status, global family, ownership and measured performance are not verified.",
+    "No review in this batch is independent or isolated; Claude (Anthropic) made the first-hand reading and wrote the full text, and the controller (also Claude) generated the reviewer paragraph.",
+    "The reviewer reported which pages it viewed as images; drawing sheets beyond those it lists were checked against the brief description and the front page only.",
+    "Earlier records of other readers (otherEarlierRecords) are listed for provenance only; none is entered as a reading."
+  ]
+}

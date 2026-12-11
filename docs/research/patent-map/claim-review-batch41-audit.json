@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch41",
+  "reviewedOn": "2026-11-12",
+  "recordCount": 1,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch41-audit.json",
+  "selection": [
+    {
+      "publicationId": "US9691442B2",
+      "directory": "US9691442B2",
+      "vendorId": "everspin"
+    }
+  ],
+  "baseline": {
+    "counts": {
+      "catalog": 860,
+      "legacy": 477,
+      "sourceReviewed": 383,
+      "claimReviews": 184
+    },
+    "applyReceipt": {
+      "path": "claim40-apply-receipt.json",
+      "bytes": 71825,
+      "sha256": "7c95e5b27575cd23ece5098b1169380dda48702abdb802eef6f1e0173c7b0990"
+    },
+    "postApplyCheck": {
+      "path": "claim40-post-apply-check.json",
+      "bytes": 932,
+      "sha256": "57f1bd1b48c1559c05d15748a0a2c4b0b5b08eb344e9c830b9e1bf020cb223d4"
+    },
+    "sourceAudits": [
+      {
+        "path": "claim41-root-check\\root-claim1-observations-20261112.json",
+        "bytes": 2323,
+        "sha256": "fb1508830b64f840a20ee5ea08d58113dd4d846fe5b672c50eedb1a56ec75984"
+      },
+      {
+        "path": "claim41-root-check\\root-api-claim1-US9691442B2-20261112.json",
+        "bytes": 6105,
+        "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea"
+      },
+      {
+        "path": "claim41-root-check\\root-figure-observations-20261112.json",
+        "bytes": 7383,
+        "sha256": "7cd185de76317aa822b17d8efd15f0e71daaba74afefbf8bc10d0977946824a4"
+      },
+      {
+        "path": "claim41-root-check\\root-agy-figures-US9691442B2-p1-20261112.json",
+        "bytes": 6141,
+        "sha256": "da1ef849695eb62a4a5a6e506e2f35efd45fb665d3d7573505710a35cefe92a4"
+      },
+      {
+        "path": "claim41-root-check\\root-agy-figures-US9691442B2-p2-20261112.json",
+        "bytes": 6161,
+        "sha256": "4cf4c1aa0152ceb8c0db55bdfaf6b945e3f08512b5a9e57f81595aadd25851b6"
+      },
+      {
+        "path": "claim41-root-check\\root-agy-figures-US9691442B2-p3-20261112.json",
+        "bytes": 6400,
+        "sha256": "9687635b53a4bdb7999bf7505ddfcd69177f5cfcd31a1b92786a25d6fd458a33"
+      },
+      {
+        "path": "claim41-root-check\\root-agy-figures-US9691442B2-p4-20261112.json",
+        "bytes": 6034,
+        "sha256": "c83b127d576d78cae49f294d3a597f57c69a2514f7a5a3257eed17e21e789890"
+      },
+      {
+        "path": "claim41-root-check\\root-api-figures-US9691442B2-20261112.json",
+        "bytes": 9160,
+        "sha256": "488bcb4d87f6e6e12453e3e9358af163bd700092ffa8f9f5b6a27e618ca157a5"
+      },
+      {
+        "path": "claim41-claimreview-drafts\\root-facts-20261112.json",
+        "bytes": 11070,
+        "sha256": "5a16d88628165e93f3a9f2f3fa8c9b8f4b31af1517cda27df5fb307e37ff5693"
+      },
+      {
+        "path": "claim41-claimreview-drafts\\root-brief-descriptions-20261112.json",
+        "bytes": 1470,
+        "sha256": "5e628225d8cdd48b90b3e4c79a87a4bef0173158ac26cee9e005faa040752b10"
+      }
+    ],
+    "historicalSourceEvidence": [
+      {
+        "path": "claim41-mixed-source\\US9691442B2.pdf",
+        "bytes": 1547188,
+        "sha256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459"
+      },
+      {
+        "path": "index-batch13-everspin-evidence\\US9691442B2.pdf",
+        "bytes": 1547188,
+        "sha256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-pages-text.json",
+        "bytes": 65649,
+        "sha256": "5adfb47a361a618b0a10f60c362f44ab9715db00ffb42b4ec1d0f5dc5902a87e"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0001-text.txt",
+        "bytes": 2972,
+        "sha256": "c5eaccf5fd2124d9254205da5794b4acb794e8d0fb77a10b679db74c80ee4dc3"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0002-text.txt",
+        "bytes": 525,
+        "sha256": "a8d6a5677b9d4ae1a86a72ff5621c7bf8033bb5587126fe5e9f387bdd44a75ea"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0003-text.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0004-text.txt",
+        "bytes": 48,
+        "sha256": "c2fbbd53a682f19da828aa17507e8428883f9c89fd0409dd2bd39be694903c02"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0005-text.txt",
+        "bytes": 67,
+        "sha256": "aa678564fd9f909e02ef6f9b97b20f48780290afb079cafdc481a0ed70bc52de"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0006-text.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0007-text.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0008-text.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0009-text.txt",
+        "bytes": 6807,
+        "sha256": "26f8d690d60fb556bcc471994301c3126e54a2d967bc39c5ecf1437e75911cd4"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0010-text.txt",
+        "bytes": 7645,
+        "sha256": "743987676c9737b70b0fb5df03c56b739958ed8befc9541898bf0a05528ed00e"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0011-text.txt",
+        "bytes": 7593,
+        "sha256": "7672220a445cc069df33aa82f217e2d757879aad6b7cdce0a708b5a12cf3a497"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0012-text.txt",
+        "bytes": 7597,
+        "sha256": "f1f20eb304d8377e75345ea9f4fe7b3a1fac18097ecfd0a136a53339c31bbd3c"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0013-text.txt",
+        "bytes": 7616,
+        "sha256": "acc7d4c319633ff2c996c319fc98c1840d2a5350ea6ea55ff5664b621de91936"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0014-text.txt",
+        "bytes": 7205,
+        "sha256": "24f54204b87a33e6b9e2a1fa0a67d4877eebb98f5832954b662b3f1b0f81e92e"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-page-0015-text.txt",
+        "bytes": 5499,
+        "sha256": "606ab0d447ba0a6562d232961d7613d0ba3e28017b0e95f9b3b8fb2bb102eef0"
+      },
+      {
+        "path": "claim41-mixed-source\\US9691442B2-full-text.txt",
+        "bytes": 53894,
+        "sha256": "210b4497dd958788f7d65b2f327d0563a7b07f598326da14e3682587199ac97d"
+      },
+      {
+        "path": "claim41-root-check\\root-claim1-observations-20261112.json",
+        "bytes": 2323,
+        "sha256": "fb1508830b64f840a20ee5ea08d58113dd4d846fe5b672c50eedb1a56ec75984"
+      },
+      {
+        "path": "claim41-root-check\\root-api-claim1-US9691442B2-20261112.json",
+        "bytes": 6105,
+        "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea"
+      },
+      {
+        "path": "api-credential-adapter\\bounded-vision-results\\979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+        "bytes": 5595,
+        "sha256": "424aa66f8c0efd441d628a0d06fcbf162935c7693f02ac6dbba474272c0ae49d"
+      },
+      {
+        "path": "agy-claim41-claim1\\US9691442B2-attempt-1-failure-analysis.json",
+        "bytes": 3873,
+        "sha256": "f8e99ff4eae2d5ffa9133541a1ab0ea77446e7306962b81d8fdc391117dd7d67"
+      },
+      {
+        "path": "api-round4-claim-backlog\\pages\\US9691442B2-page-0014.png",
+        "bytes": 417247,
+        "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771"
+      },
+      {
+        "path": "claim41-mixed-source\\claim41-mixed-source-receipt.json",
+        "bytes": 9505,
+        "sha256": "b86c6ca1cc9cb48f0312aeb9587481876c6d6f914132e9435ad0de86aee33f39"
+      }
+    ],
+    "rootRelease": {
+      "path": "root-claim41-payload-review.json",
+      "bytes": 1278,
+      "sha256": "314a06d1463a72f777e71e6174d802c3d3283d3ef79d0808af07fced8f4d4bc1"
+    },
+    "sourceMaps": {
+      "zh": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps.json",
+        "bytes": 8502803,
+        "sha256": "3ea8690387aba73181bbff667b6e51f22d03acee2913d89d2de34335ba5a2f20"
+      },
+      "en": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps-en.json",
+        "bytes": 8762433,
+        "sha256": "7230e85ce6ed0cabbbd695cfd9b5783276a8b74a5ec13a5b3e2635b6f5e8bbca"
+      }
+    },
+    "verifiedPublications": {
+      "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\verified-publications.json",
+      "bytes": 3676280,
+      "sha256": "f50bd337400d7bd5cc945fd09cd6419be5302c0fcdc093ef1937ead3096eeef2"
+    },
+    "records": [
+      {
+        "publicationId": "US9691442B2",
+        "directory": "US9691442B2",
+        "bindingDirectory": "claim-review-batch41\\baseline-bindings\\US9691442B2",
+        "originalInput": {
+          "path": "claim-review-batch41\\baseline-bindings\\US9691442B2\\original-builder-input.json",
+          "bytes": 4950,
+          "sha256": "04f944a4048008265a8ff6442e4f0b0a180524ef93e6aa5d41527215a5988348"
+        },
+        "runtimeInput": {
+          "path": "claim-review-batch41\\baseline-bindings\\US9691442B2\\builder-input.json",
+          "bytes": 4952,
+          "sha256": "33dd05e6ade1d9866aa031c134e3562cf7d2c41671480b2b692f105bfe1829fc"
+        },
+        "change": "Only sourceEvidence.pdfLocalPath points to exact task PDF; original source input and record retained."
+      }
+    ]
+  },
+  "crossReviews": [
+    {
+      "path": "claim-review-batch41\\peer-review\\US9691442B2-final-peer.json",
+      "bytes": 43205,
+      "sha256": "e4780c286aeb2ee55c3919d74c3c9824fe77ad26bc985c02f40d99f8ca59d2a0"
+    }
+  ],
+  "sourcePendingExcludedFromClaimReview": [
+    {
+      "publicationId": "US10910561B1",
+      "status": "pending-excluded-from-claimReview-integration",
+      "reason": "Exact Claim 1 formula glyph remains unresolved per root; two additional actual image API readings (8eea225e917b46aeba8f53bffe3058a8, 475c762c11aa428d9f77277bbd46eebf) did not resolve it; complete claim1-text-reviewed acceptance not issued.",
+      "originalSelection": {
+        "path": "claim41-preparation\\candidate-selection.json",
+        "bytes": 10145,
+        "sha256": "88f99f7a19cee6a143c12f0cb248b7d41764c9d98a0a4ca4c62f1e6abe3846fa"
+      },
+      "originalPDF": {
+        "path": "index-batch34-crossbar-source\\US10910561B1.pdf",
+        "bytes": 3982660,
+        "sha256": "177332efb2f00c04ac301389c3d137c8c18031479d03675c15e1a1d83263dc6e"
+      },
+      "claimReviewAdded": false,
+      "metadataChanged": false
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US9691442B2",
+      "status": "final-r2-candidate-cross-provider-reviewed-awaiting-root-acceptance",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\3ce89e08e3e64437-US9691442B2.pdf",
+        "bytes": 1547188,
+        "sha256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459",
+        "originalPath": "claim41-mixed-source\\US9691442B2.pdf",
+        "originalReviewPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\3ce89e08e3e64437-US9691442B2.pdf",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\3ce89e08e3e64437-US9691442B2.pdf"
+      },
+      "pdfPageCount": 15,
+      "claim1": {
+        "text": "1. A memory device comprising:\na plurality of memory banks;\na global bias system to generate a bias voltage for controlling the plurality of memory banks;\na local power supply dedicated to a particular memory bank of the plurality of memory banks;\nan isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank; and\na local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank.",
+        "transcriptFile": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e561182409f72468-claim1-transcript.txt",
+          "bytes": 641,
+          "sha256": "e561182409f724687d7b4debaa5086b413f628b05d4aacdf35676d914ac7d03c",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e561182409f72468-claim1-transcript.txt"
+        },
+        "transcriptNormalization": "audit text = UTF-8 transcript file, CRLF replaced by LF, then leading/trailing whitespace trimmed; no other changes.",
+        "transcriptOrigin": "Claude root reading of the round4 claim-page image, typed before any API or AGY text was opened; the round4 API (OpenAI) original-image transcription, the independent observer for this case, matches it word for word (root-api-claim1-<pid>); the AGY transcription was blocked by the Gemini content filter and is recorded, not retried.",
+        "sourceSegments": [
+          {
+            "segmentIndex": 0,
+            "pdfPage": 14,
+            "page": 14,
+            "printedColumn": 12,
+            "publicationId": "US9691442B2",
+            "visibleLocalPosition": "right column, line 40, after \"What is claimed is:\"",
+            "transcript": "1. A memory device comprising:\na plurality of memory banks;\na global bias system to generate a bias voltage for controlling the plurality of memory banks;\na local power supply dedicated to a particular memory bank of the plurality of memory banks;\nan isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank; and\na local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank.",
+            "sourceImage": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+              "bytes": 417247,
+              "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771",
+              "originalPath": "api-round4-claim-backlog\\pages\\US9691442B2-page-0014.png"
+            },
+            "sourceResult": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\424aa66f8c0efd44-979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+              "bytes": 5595,
+              "sha256": "424aa66f8c0efd441d628a0d06fcbf162935c7693f02ac6dbba474272c0ae49d",
+              "originalPath": "api-credential-adapter\\bounded-vision-results\\979ca1f0f3ce4b1bbcd20c7d46b84936.json"
+            },
+            "quoteProvenance": {
+              "source": "Claude root reading of the original page, matched word for word by the round4 API (OpenAI) original-image transcription, the independent observer for this case (the AGY transcription was blocked by the Gemini content filter); the original image governs.",
+              "transcriptFile": {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e561182409f72468-claim1-transcript.txt",
+                "bytes": 641,
+                "sha256": "e561182409f724687d7b4debaa5086b413f628b05d4aacdf35676d914ac7d03c",
+                "originalPath": "claim41-preparation\\US9691442B2\\claim1-transcript.txt"
+              },
+              "exactSubstringPresent": true,
+              "unicodeCodePointStart": 0,
+              "unicodeCodePointEndExclusive": 640
+            }
+          }
+        ],
+        "visibleClaimBoundary": {
+          "claim1Start": {
+            "pdfPage": 14,
+            "printedColumn": 12,
+            "visiblePosition": "right column, line 40, after \"What is claimed is:\""
+          },
+          "claim1End": {
+            "pdfPage": 14,
+            "printedColumn": 12,
+            "visiblePosition": "right column, line 54, ending \"associated with the particular memory bank.\""
+          },
+          "nextClaimStart": {
+            "textStartsWith": "2. The memory device as recited in claim 1, further comprising a plurality of lo"
+          },
+          "completeness": "complete",
+          "source": "Claude root reading of the original page; the round4 API result agrees on Claim 1 start and end (page and column) and on the following claim (root-api-claim1-<pid>)."
+        },
+        "sourceResult": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\424aa66f8c0efd44-979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+          "bytes": 5595,
+          "sha256": "424aa66f8c0efd441d628a0d06fcbf162935c7693f02ac6dbba474272c0ae49d",
+          "originalPath": "api-credential-adapter\\bounded-vision-results\\979ca1f0f3ce4b1bbcd20c7d46b84936.json"
+        },
+        "originalImageObservations": {
+          "apiRootCheck": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\614ec03752a06bf3-root-api-claim1-US9691442B2-20261112.json",
+            "bytes": 6105,
+            "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea",
+            "originalPath": "claim41-root-check\\root-api-claim1-US9691442B2-20261112.json"
+          },
+          "rootOwnReading": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fb1508830b64f840-root-claim1-observations-20261112.json",
+            "bytes": 2323,
+            "sha256": "fb1508830b64f840a20ee5ea08d58113dd4d846fe5b672c50eedb1a56ec75984",
+            "originalPath": "claim41-root-check\\root-claim1-observations-20261112.json"
+          },
+          "agyClaim1Blocked": {
+            "failureAnalysis": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f8e99ff4eae2d5ff-US9691442B2-attempt-1-failure-analysis.json",
+              "bytes": 3873,
+              "sha256": "f8e99ff4eae2d5ffa9133541a1ab0ea77446e7306962b81d8fdc391117dd7d67",
+              "originalPath": "agy-claim41-claim1\\US9691442B2-attempt-1-failure-analysis.json"
+            },
+            "runner": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\2848fa9fb13dc002-run.mjs",
+              "bytes": 11078,
+              "sha256": "2848fa9fb13dc002dddfd43739b8431e94cd0903639808573e605a4170899c2b",
+              "originalPath": "agy-claim41-claim1\\run.mjs"
+            },
+            "cases": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9a7bf1564f4dd86b-cases.json",
+              "bytes": 620,
+              "sha256": "9a7bf1564f4dd86bc2eadced510e20f16f608df1ff656760c47a0ee879b4c339",
+              "originalPath": "agy-claim41-claim1\\cases.json"
+            }
+          },
+          "apiFirstObserver": {
+            "result": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\424aa66f8c0efd44-979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+              "bytes": 5595,
+              "sha256": "424aa66f8c0efd441d628a0d06fcbf162935c7693f02ac6dbba474272c0ae49d",
+              "originalPath": "api-credential-adapter\\bounded-vision-results\\979ca1f0f3ce4b1bbcd20c7d46b84936.json"
+            },
+            "images": [
+              {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+                "bytes": 417247,
+                "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771",
+                "width": 1275,
+                "height": 1650,
+                "publicationId": "US9691442B2",
+                "pdfPage": 14,
+                "sourcePdfSha256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459",
+                "originalPath": "api-round4-claim-backlog\\pages\\US9691442B2-page-0014.png"
+              }
+            ],
+            "model": "gpt-6.1-sol",
+            "provider": "openai",
+            "rootComparisonResult": "match",
+            "rootNote": "The API transcription equals the root reading character for character; start/end page and column agree."
+          }
+        },
+        "rootImageReview": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\614ec03752a06bf3-root-api-claim1-US9691442B2-20261112.json",
+          "bytes": 6105,
+          "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea",
+          "originalPath": "claim41-root-check\\root-api-claim1-US9691442B2-20261112.json"
+        },
+        "rawApiUncertainties": []
+      },
+      "claimReviewFile": {
+        "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+        "bytes": 17692,
+        "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16",
+        "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r2.json"
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US9691442B2",
+        "reviewer": "Claude root-authored draft from root-verified Claim 1 transcripts, original page images and specification text; independent AGY (Gemini) cross-provider review recorded separately",
+        "reviewedOn": "2026-11-12",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 15,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/98/cd/48/fde587ec443a03/US9691442.pdf",
+          "pdfSHA256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459",
+          "date": "2017-06-27",
+          "dateKind": "published",
+          "page": 14,
+          "printedColumn": 12
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch41-audit.json#US9691442B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "US9691442B2 請求項 1 界定一種記憶體裝置，包含：多個記憶庫；產生偏壓以控制該多個記憶庫之全域偏壓系統；專供該多個記憶庫中特定記憶庫使用之區域電源；耦接全域偏壓系統與該特定記憶庫之隔離開關，於與該特定記憶庫相關之存取操作期間，將該特定記憶庫與全域偏壓系統解耦；以及於與該特定記憶庫相關之該存取操作期間，對該特定記憶庫產生區域偏壓之區域偏壓產生器。",
+            "limitations": [
+              "前言：一種記憶體裝置。",
+              "多個記憶庫。",
+              "產生偏壓以控制該多個記憶庫之全域偏壓系統。",
+              "專供該多個記憶庫中特定記憶庫使用之區域電源。",
+              "耦接全域偏壓系統與該特定記憶庫之隔離開關，於與該特定記憶庫相關之存取操作期間，將該特定記憶庫與全域偏壓系統解耦。",
+              "於與該特定記憶庫相關之存取操作期間，對該特定記憶庫產生區域偏壓之區域偏壓產生器。"
+            ],
+            "dependentClaimBoundary": "全部 20 項請求項印於 PDF 第 14–15 頁（印刷第 12–14 欄）；請求項 1 在第 12 欄。root 從原頁影像讀取其編號與依附關係：請求項 2–7 與 12–15 依附請求項 1，請求項 9–11 依附請求項 8，請求項 17–20 依附請求項 16；請求項 8 為獨立方法請求項（產生隔離控制電壓，使隔離開關將第一記憶庫與全域偏壓系統隔離；於與第一記憶庫相關之存取操作期間，將基於區域電源之區域偏壓送至第一記憶庫；並於該存取操作期間，將基於全域電源之全域偏壓送至第二記憶庫），請求項 16 為另一獨立記憶體裝置請求項（含第一與第二記憶庫、專供第一記憶庫之區域電源、第一記憶庫之隔離開關及第一區域偏壓產生器）。請求項 2 界定區域電源接腳，請求項 3 界定隔離開關為傳輸閘、PMOS 或 NMOS 至少其一，請求項 4 界定電荷泵，請求項 5 界定區域電源與區域偏壓產生器於存取操作期間維持區域偏壓，請求項 6 界定區域感測放大器，請求項 7 界定隔離井偏壓，請求項 12 與 14 界定第二特定記憶庫之第二區域電源、第二隔離開關與第二區域偏壓產生器，請求項 13 界定區域電源與至少另一記憶庫電性隔離，請求項 15 界定偏壓所依據之全域電源，請求項 9–11 界定區域偏壓之來源，以及以第一與第二隔離電壓分別驅動為高與低（請求項 10）或低與高（請求項 11）而致能之傳輸閘，請求項 17 界定第二記憶庫之對應元件，請求項 18 界定於第一記憶庫之存取操作期間對第二記憶庫提供偏壓，請求項 19 界定第一電荷泵，請求項 20 界定專用電源接腳；請求項 14 與 15 之「further comprising」依原文未接冒號，請求項 19 依原文界定「the first local power supply」，惟請求項 16 界定「a local power supply dedicated to the first memory bank」。上述請求項之範圍未審查。",
+            "specificationBoundary": "圖式簡單說明（PDF 第 9 頁印刷第 1 欄）說明第 1 圖為用以降低晶片上雜訊之記憶體裝置選定元件之架構例，第 2 圖為另一此種架構例，第 3 圖為各記憶庫具個別電源焊墊之基板架構例。實施方式說明：記憶體裝置 100 具記憶庫 102(0)、102(1)、102(N)，各含記憶體陣列 104、記憶庫電路 106、電荷泵 108 與區域偏壓產生器 110，全域偏壓系統 112 送出之偏壓 114 可能在記憶庫間耦合（PDF 第 10 頁第 3 欄第 11–61 行）；位於全域系統與記憶庫電路之間之隔離電路 116，含隔離開關 118（可由傳輸閘、開關、PMOS、NMOS 或作為低通濾波器之電阻元件等元件構成），以及經由專用電源接腳 122、124 連接封裝基板上區域電源之一或多個電容 120（PDF 第 10 頁第 3 欄第 62 行至第 4 欄第 37 行）；記憶體裝置 200 具記憶庫 202(0)–(N)、記憶體陣列 204、感測放大器 228、電荷泵 208、區域偏壓產生器 210、偏壓系統 212 與偏壓 214，隔離電路 216 含隔離開關 218、電容 220 與專用電源接腳 222、224，其他範例中並產生可作為感測放大器 228 之輸入（例如電源輸入）之參考電壓（Vref）226（PDF 第 11 頁第 5 欄第 56 行至第 6 欄第 67 行）；封裝基板 300 之焊墊 302 包含電源焊墊，例如專用電源焊墊 304、306 與全域電源焊墊 308，焊墊 304 連接電源 310，焊墊 306 連接接地 312，圖示範例中並以焊線 316 連接晶片焊墊 314（PDF 第 12 頁第 8 欄第 5–39 行）。第 4 欄第 25 行依原文印作「the isolation switch 116」，惟隔離電路為 116、開關為 118；第 7 欄第 67 行依原文印作「memory banks 204(1)-(N)」；第 2 圖之 VREF 方塊依原文標為「126」，惟說明書稱 Vref 226。第 1–3 圖以外之圖式及其段落未在此對齊。",
+            "unknowns": "現行法律狀態、維持費繳納與可執行性仍未核實。\n現行所有權、讓與紀錄與完整全球專利家族仍未核實。\n實測元件性能、可靠度與操作參數仍未核實。\n對未提供之先前技術的有效性及自由實施分析仍未核實。\n第 1–3 圖以外之圖式及其段落，以及請求項 2–20 之範圍未在此審查。"
+          },
+          "en": {
+            "summary": "Claim 1 of US9691442B2 claims a memory device comprising: a plurality of memory banks; a global bias system to generate a bias voltage for controlling the plurality of memory banks; a local power supply dedicated to a particular memory bank of the plurality of memory banks; an isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank; and a local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank.",
+            "limitations": [
+              "Preamble: a memory device.",
+              "A plurality of memory banks.",
+              "A global bias system to generate a bias voltage for controlling the plurality of memory banks.",
+              "A local power supply dedicated to a particular memory bank of the plurality of memory banks.",
+              "An isolation switch coupled to the global bias system and the particular memory bank to decouple the particular memory bank from the global bias system during an access operation associated with the particular memory bank.",
+              "A local bias voltage generator to generate a local bias voltage to the particular memory bank during the access operation associated with the particular memory bank."
+            ],
+            "dependentClaimBoundary": "All 20 claims are printed on PDF pages 14-15 (printed columns 12-14); Claim 1 is in column 12. Root read their numbering and dependency from the original page images: Claims 2-7 and 12-15 depend on Claim 1, Claims 9-11 on Claim 8 and Claims 17-20 on Claim 16; Claim 8 is an independent method claim (generating an isolation control voltage to cause an isolation switch to isolate a first memory bank from a global bias system; delivering a local bias voltage based on a local power supply to the first memory bank during an access operation associated with the first memory bank; and delivering a global bias voltage based on a global power supply to a second memory bank during that access operation), and Claim 16 is a further independent memory device claim (a first and a second memory bank, a local power supply dedicated to the first memory bank, an isolation switch for the first memory bank and a first local bias voltage generator). Claim 2 recites local power supply pins, Claim 3 the isolation switch as at least one of a transfer gate, a PMOS or an NMOS, Claim 4 a charge pump, Claim 5 the local power supply and the local bias voltage generator configured to maintain the local bias voltage during the access operation, Claim 6 a local sense amplifier, Claim 7 isolated well biasing, Claims 12 and 14 a second local power supply, a second isolation switch and a second local bias voltage generator for a second particular memory bank, Claim 13 the local power supply electrically isolated from at least one other memory bank, Claim 15 a global power supply on which the bias voltage is based, Claims 9-11 the source of the local bias voltage and a transfer gate enabled by a first and a second isolation voltage driven high and low (Claim 10) or low and high (Claim 11), Claim 17 the second-bank counterparts, Claim 18 the bias voltage provided to the second memory bank during the first memory bank's access operation, Claim 19 a first charge pump and Claim 20 dedicated power supply pins; Claims 14 and 15 print \"further comprising\" without a colon, and Claim 19 recites \"the first local power supply\" although Claim 16 recites \"a local power supply dedicated to the first memory bank\", all as printed. The scope of these claims is not reviewed.",
+            "specificationBoundary": "The brief description of the drawings (PDF page 9, printed column 1) describes FIG. 1 as an example architecture of select components of a memory device for reducing on-chip noise, FIG. 2 as another such architecture and FIG. 3 as an example architecture of a substrate having individual power supply pads for each memory bank. The detailed description describes memory device 100 with memory banks 102(0), 102(1) and 102(N), each including a memory array 104, memory bank circuitry 106, charge pumps 108 and local bias generator 110, and a global bias system 112 whose bias voltages 114 may couple between banks (PDF page 10, column 3, lines 11-61); an isolation circuit 116 between the global systems and the bank circuitry, with isolation switch 118 (which may be formed using components such as a transfer gate, a switch, a PMOS, an NMOS or a resistive element acting as a low pass filter, among other components) and one or more capacitors 120 connected to a local power supply on the package substrate via dedicated power supply pins 122 and 124 (PDF page 10, column 3, line 62 to column 4, line 37); memory device 200 with memory banks 202(0)-(N), memory array 204, sense amplifier 228, charge pumps 208, local bias generator 210, bias system 212 and bias voltages 214, isolation circuitry 216 with isolation switch 218, capacitors 220 and dedicated power supply pins 222 and 224, and, in other examples, a voltage reference (Vref) 226 that may be provided as the input, for example power supply input, to sense amplifier 228 (PDF page 11, column 5, line 56 to column 6, line 67); and package substrate 300 whose bond pads 302 include power supply pads, such as dedicated power supply pads 304 and 306 and global supply pad 308, pad 304 connected with power supply 310 and pad 306 with ground 312, with, in the illustrated example, bond wires 316 to chip bond pads 314 (PDF page 12, column 8, lines 5-39). Column 4, line 25 prints \"the isolation switch 116\" where the isolation circuit is 116 and the switch 118, column 7, line 67 prints \"memory banks 204(1)-(N)\", and the FIG. 2 VREF box is printed \"126\" while the text names Vref 226, all as printed. Figures beyond FIGS. 1-3 and their passages are not aligned here.",
+            "unknowns": "Current patent legal status, maintenance fee payments and enforceability remain unverified.\nCurrent ownership, assignment history and the complete global patent family remain unverified.\nMeasured device performance, reliability and operating parameters remain unverified.\nValidity over unsupplied prior art and freedom-to-operate remain unverified.\nFigures beyond FIGS. 1-3 and their passages, and the scope of Claims 2-20, are not reviewed here."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 10,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "第 1 圖（PDF 第 3 頁，第 1/6 張（該張圖紙為橫向印刷））描述為用以降低晶片上雜訊之記憶體裝置選定元件之架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 10 頁第 3 欄第 11 行至第 4 欄第 37 行說明記憶體裝置 100：記憶庫 102(0)、102(1)、102(N)，記憶體陣列 104、記憶庫電路 106、電荷泵 108、區域偏壓產生器 110、全域偏壓系統 112 與偏壓 114，以及含隔離開關 118 與經專用電源接腳 122、124 連接之電容 120 之隔離電路 116。root 檢視此頁見第 1 圖標示 100、102(0)、102(1)、102(N)、104、106、108、110、112、114、116、118、120、122、124，與上述說明一致。",
+              "en": "FIG. 1 (PDF page 3, sheet 1 of 6 (the sheet is printed in landscape)) is described as an example architecture of select components of a memory device for reducing on-chip noise (brief description, PDF page 9, column 1). PDF page 10, column 3, line 11 to column 4, line 37 describe memory device 100: memory banks 102(0), 102(1) and 102(N), memory array 104, memory bank circuitry 106, charge pumps 108, local bias generator 110, global bias system 112 and bias voltages 114, and isolation circuit 116 with isolation switch 118 and capacitors 120 connected via dedicated power supply pins 122 and 124. Root found labels 100, 102(0), 102(1), 102(N), 104, 106, 108, 110, 112, 114, 116, 118, 120, 122 and 124 in FIG. 1, consistent with this description."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 11,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "第 2 圖（PDF 第 4 頁，第 2/6 張（該張圖紙為橫向印刷））描述為另一用以降低晶片上雜訊之記憶體裝置選定元件架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 11 頁第 5 欄第 56 行至第 6 欄第 67 行說明記憶體裝置 200：記憶庫 202(0)、202(1)、202(N)，記憶體陣列 204、感測放大器 228、電荷泵 208、區域偏壓產生器 210、偏壓系統 212 與偏壓 214，含隔離開關 218 與電容 220 之隔離電路 216、專用電源接腳 222、224，以及供感測放大器 228 使用之參考電壓（Vref）226。root 檢視此頁見第 2 圖標示 200、202(0)、202(1)、202(N)、204、208、210、212、214、216、218、220、222、224、228，與上述說明一致；VREF 方塊依原文標為「126」而非 226。",
+              "en": "FIG. 2 (PDF page 4, sheet 2 of 6 (the sheet is printed in landscape)) is described as another example architecture of select components of a memory device for reducing on-chip noise (brief description, PDF page 9, column 1). PDF page 11, column 5, line 56 to column 6, line 67 describe memory device 200: memory banks 202(0), 202(1) and 202(N), memory array 204, sense amplifier 228, charge pumps 208, local bias generator 210, bias system 212 and bias voltages 214, isolation circuitry 216 with isolation switch 218 and capacitors 220, dedicated power supply pins 222 and 224, and a voltage reference (Vref) 226 for sense amplifier 228. Root found labels 200, 202(0), 202(1), 202(N), 204, 208, 210, 212, 214, 216, 218, 220, 222, 224 and 228 in FIG. 2, consistent with this description; the VREF box is printed \"126\", not 226, as printed."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 5,
+            "discussionPage": 12,
+            "discussionColumn": 8,
+            "note": {
+              "zh": "第 3 圖（PDF 第 5 頁，第 3/6 張（該張圖紙為橫向印刷））描述為各記憶庫具個別電源焊墊之基板架構例（圖式簡單說明，PDF 第 9 頁第 1 欄）。PDF 第 12 頁第 8 欄第 5–39 行說明封裝基板 300：焊墊 302 包含專用電源焊墊 304、306 與全域電源焊墊 308，焊墊 304 連接電源 310，焊墊 306 連接接地 312，並以焊線 316 將基板焊墊 302 連接至晶片焊墊 314。root 檢視此頁見第 3 圖標示 300、302、304、306、308、310、312、314、316，與上述說明一致。",
+              "en": "FIG. 3 (PDF page 5, sheet 3 of 6 (the sheet is printed in landscape)) is described as an example architecture of a substrate having individual power supply pads for each memory bank (brief description, PDF page 9, column 1). PDF page 12, column 8, lines 5-39 describe package substrate 300: bond pads 302 including dedicated power supply pads 304 and 306 and global supply pad 308, pad 304 connected with power supply 310 and pad 306 with ground 312, and bond wires 316 connecting substrate bond pads 302 to chip bond pads 314. Root found labels 300, 302, 304, 306, 308, 310, 312, 314 and 316 in FIG. 3, consistent with this description."
+            }
+          }
+        ]
+      },
+      "draftLineage": {
+        "revisions": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\927f134d95d968ad-claimReview-candidate.draft-r1.json",
+            "bytes": 17662,
+            "sha256": "927f134d95d968ad8cf03e6284af85535cbed6776900a05ceeb28ac5fdd8cdc5",
+            "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r1.json"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+            "bytes": 17692,
+            "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16",
+            "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r2.json"
+          }
+        ],
+        "finalRevision": "r2",
+        "contentModules": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c96bf0593820a19a-draft_content.py",
+            "bytes": 12229,
+            "sha256": "c96bf0593820a19a2816bbafb64910aff6758b5c19dfda4947a34512325a1294",
+            "originalPath": "claim41-claimreview-drafts\\draft_content.py"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7a8f646a044e2eca-draft_content_r2.py",
+            "bytes": 12326,
+            "sha256": "7a8f646a044e2eca271c575366252a9500c872c198f1041eb87e3d7e693e620b",
+            "originalPath": "claim41-claimreview-drafts\\draft_content_r2.py"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\264c8fdc20d4eb59-figures_r1.py",
+            "bytes": 4794,
+            "sha256": "264c8fdc20d4eb5985e5917443b2db477cbe98e0ecc175782c386e75e10a5168",
+            "originalPath": "claim41-claimreview-drafts\\figures_r1.py"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\121ab8e16f0c4d69-figures_r2.py",
+            "bytes": 4846,
+            "sha256": "121ab8e16f0c4d696559ffa41d3e6c37ba2fb130af8e6b7d04bb567d4c246639",
+            "originalPath": "claim41-claimreview-drafts\\figures_r2.py"
+          }
+        ],
+        "editRecords": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\26ffc2ce1d491b61-r2-edits.json",
+            "bytes": 1321,
+            "sha256": "26ffc2ce1d491b61ba5e9cf8e696904dc7718ccda3da8931def6f8e83f977a28",
+            "originalPath": "claim41-claimreview-drafts\\r2-edits.json"
+          }
+        ],
+        "manifests": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\2ac58a2d7edeb5d3-draft-r1-manifest.json",
+            "bytes": 2770,
+            "sha256": "2ac58a2d7edeb5d3b77ea2921a8a183fa72c0f5718ad7f21e60c026ff06b8e3a",
+            "originalPath": "claim41-claimreview-drafts\\draft-r1-manifest.json"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\558f43255e0470ed-draft-r2-manifest.json",
+            "bytes": 2773,
+            "sha256": "558f43255e0470ede7dc0e938f8b9e62254cba8e805d2089377a752a375fbe4d",
+            "originalPath": "claim41-claimreview-drafts\\draft-r2-manifest.json"
+          }
+        ],
+        "builder": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9742946abbd04207-build-drafts.py",
+          "bytes": 5136,
+          "sha256": "9742946abbd04207504e252ca468de390073d0c9dcb98711b3389bcc889e9bda",
+          "originalPath": "claim41-claimreview-drafts\\build-drafts.py"
+        },
+        "validator": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\95d7777ad4b473d5-validate-drafts.mjs",
+          "bytes": 1117,
+          "sha256": "95d7777ad4b473d50f22ea364a0b0a7c4ca883816fd6845f811e51bc7b508752",
+          "originalPath": "claim41-claimreview-drafts\\validate-drafts.mjs"
+        },
+        "rootFacts": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\5a16d88628165e93-root-facts-20261112.json",
+          "bytes": 11070,
+          "sha256": "5a16d88628165e93f3a9f2f3fa8c9b8f4b31af1517cda27df5fb307e37ff5693",
+          "originalPath": "claim41-claimreview-drafts\\root-facts-20261112.json"
+        }
+      },
+      "reviewHistory": {
+        "agyReviews": {
+          "r1": {
+            "reviewedDraft": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\927f134d95d968ad-claimReview-candidate.draft-r1.json",
+              "bytes": 17662,
+              "sha256": "927f134d95d968ad8cf03e6284af85535cbed6776900a05ceeb28ac5fdd8cdc5",
+              "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r1.json"
+            },
+            "resultReceipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\654c24a6e259ad28-result-receipt.json",
+              "bytes": 961,
+              "sha256": "654c24a6e259ad28940f99a66b4c275fe9186fa2f2bbb56d7c1b0d1eeb9f1c16",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\result-receipt.json"
+            },
+            "packet": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1a24bcf1e6958f46-review-packet.json",
+              "bytes": 72842,
+              "sha256": "1a24bcf1e6958f466ee929d3fbe772477004f0b712ff3503046239ea55ffcb86",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\review-packet.json"
+            },
+            "review": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\691e3e209a0363ff-review.original-agy.json",
+              "bytes": 2035,
+              "sha256": "691e3e209a0363ffc2880995415beeb15c90a57f68594da05fc96b9a0cd41be4",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\review.original-agy.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\05fbba55fc36bbe6-launch.json",
+              "bytes": 1731,
+              "sha256": "05fbba55fc36bbe63cb139ed58aa4e10f2fc65c4441e3c8575c0591847a7beed",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\launch.json"
+            },
+            "terminalResult": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1b931794045a58b2-terminal-result.original-agy.json",
+              "bytes": 6219,
+              "sha256": "1b931794045a58b2e9ab748df62999d77763adae59da7c9c71996c67d3b2f7f9",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\terminal-result.original-agy.json"
+            },
+            "events": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c236cbbc65c6efa8-events.jsonl",
+              "bytes": 9916,
+              "sha256": "c236cbbc65c6efa8f75c623758e68235723c43f844e953127c5eb095b1bd031f",
+              "originalPath": "agy-claim41-claimreview-r1\\US9691442B2\\events.jsonl"
+            },
+            "requiredCount": 1,
+            "optionalCount": 1,
+            "modelObserved": "gemini-3.8-flash-high"
+          },
+          "r2": {
+            "reviewedDraft": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+              "bytes": 17692,
+              "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16",
+              "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r2.json"
+            },
+            "resultReceipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\711c8de1c4cdcbf6-result-receipt.json",
+              "bytes": 964,
+              "sha256": "711c8de1c4cdcbf63c430f34e47a69e2bbb154ab9d58315a382ac57ec14c5db6",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\result-receipt.json"
+            },
+            "packet": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\04dcd501e27b44a6-review-packet.json",
+              "bytes": 72872,
+              "sha256": "04dcd501e27b44a673eed139ca1f9d9b72c971077f05c3d37ecb94b9a24606bf",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\review-packet.json"
+            },
+            "review": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6906ab967169cba6-review.original-agy.json",
+              "bytes": 647,
+              "sha256": "6906ab967169cba608f029088e4856d63782cfe2a086f693747b2ecd4b309b48",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\review.original-agy.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\694c5572f2d4da76-launch.json",
+              "bytes": 1731,
+              "sha256": "694c5572f2d4da76756a07f320993e433bdfe48b579119de48e3d65da602934a",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\launch.json"
+            },
+            "terminalResult": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a16dd903a69857c9-terminal-result.original-agy.json",
+              "bytes": 3476,
+              "sha256": "a16dd903a69857c993f9c21767ad339675abc1f37f5828e0b14da3d92b156020",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\terminal-result.original-agy.json"
+            },
+            "events": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f5d0cd318d959a74-events.jsonl",
+              "bytes": 5964,
+              "sha256": "f5d0cd318d959a74e91aa9d70d6c9fc6aea4834242e90373e12348077b654627",
+              "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\events.jsonl"
+            },
+            "requiredCount": 0,
+            "optionalCount": 0,
+            "modelObserved": "gemini-3.8-flash-high"
+          }
+        },
+        "crossProviderClosure": {
+          "round": "r2",
+          "reviewedDraft": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+            "bytes": 17692,
+            "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16",
+            "originalPath": "claim41-claimreview-drafts\\US9691442B2\\claimReview-candidate.draft-r2.json"
+          },
+          "resultReceipt": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\711c8de1c4cdcbf6-result-receipt.json",
+            "bytes": 964,
+            "sha256": "711c8de1c4cdcbf63c430f34e47a69e2bbb154ab9d58315a382ac57ec14c5db6",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\result-receipt.json"
+          },
+          "packet": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\04dcd501e27b44a6-review-packet.json",
+            "bytes": 72872,
+            "sha256": "04dcd501e27b44a673eed139ca1f9d9b72c971077f05c3d37ecb94b9a24606bf",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\review-packet.json"
+          },
+          "review": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6906ab967169cba6-review.original-agy.json",
+            "bytes": 647,
+            "sha256": "6906ab967169cba608f029088e4856d63782cfe2a086f693747b2ecd4b309b48",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\review.original-agy.json"
+          },
+          "launch": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\694c5572f2d4da76-launch.json",
+            "bytes": 1731,
+            "sha256": "694c5572f2d4da76756a07f320993e433bdfe48b579119de48e3d65da602934a",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\launch.json"
+          },
+          "terminalResult": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a16dd903a69857c9-terminal-result.original-agy.json",
+            "bytes": 3476,
+            "sha256": "a16dd903a69857c993f9c21767ad339675abc1f37f5828e0b14da3d92b156020",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\terminal-result.original-agy.json"
+          },
+          "events": {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f5d0cd318d959a74-events.jsonl",
+            "bytes": 5964,
+            "sha256": "f5d0cd318d959a74e91aa9d70d6c9fc6aea4834242e90373e12348077b654627",
+            "originalPath": "agy-claim41-claimreview-r2\\US9691442B2\\events.jsonl"
+          },
+          "requiredCount": 0,
+          "optionalCount": 0,
+          "modelObserved": "gemini-3.8-flash-high"
+        },
+        "dispositions": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a0cb3d6ab84aee5d-agy-r1-dispositions.json",
+            "bytes": 2720,
+            "sha256": "a0cb3d6ab84aee5d20351717f9cbcdf72f1020cc47032d66159c354d92ac5e4c",
+            "originalPath": "claim41-claimreview-drafts\\agy-r1-dispositions.json"
+          },
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\efc0fb99c9b6b605-agy-r2-dispositions.json",
+            "bytes": 962,
+            "sha256": "efc0fb99c9b6b605a15aba7fa5d3069d16430dc3a68aa075377a3263b3091cfc",
+            "originalPath": "claim41-claimreview-drafts\\agy-r2-dispositions.json"
+          }
+        ],
+        "interruptedReviewRuns": [],
+        "roleNote": "Claude root authored every revision and dispositioned every finding (author-root, not independent). AGY (Gemini) reviews are cross-provider; no API text review was used (the round4 API result is the Claim 1 image observer and the round5 API result the first figure image observer). Raw Required findings stay in their result files."
+      },
+      "rootRecords": {
+        "claim1Check": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\614ec03752a06bf3-root-api-claim1-US9691442B2-20261112.json",
+          "bytes": 6105,
+          "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea",
+          "originalPath": "claim41-root-check\\root-api-claim1-US9691442B2-20261112.json"
+        },
+        "claim1OwnReading": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fb1508830b64f840-root-claim1-observations-20261112.json",
+          "bytes": 2323,
+          "sha256": "fb1508830b64f840a20ee5ea08d58113dd4d846fe5b672c50eedb1a56ec75984",
+          "originalPath": "claim41-root-check\\root-claim1-observations-20261112.json"
+        },
+        "rootFacts": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\5a16d88628165e93-root-facts-20261112.json",
+          "bytes": 11070,
+          "sha256": "5a16d88628165e93f3a9f2f3fa8c9b8f4b31af1517cda27df5fb307e37ff5693",
+          "originalPath": "claim41-claimreview-drafts\\root-facts-20261112.json"
+        },
+        "figureObservations": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7cd185de76317aa8-root-figure-observations-20261112.json",
+          "bytes": 7383,
+          "sha256": "7cd185de76317aa822b17d8efd15f0e71daaba74afefbf8bc10d0977946824a4",
+          "originalPath": "claim41-root-check\\root-figure-observations-20261112.json"
+        }
+      },
+      "figureAlignmentEvidence": {
+        "agyFigureRuns": [
+          {
+            "receipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6b8987e59e3446aa-receipt.json",
+              "bytes": 1278,
+              "sha256": "6b8987e59e3446aa911e0eb31f4fed16dab51614565e73871760db8de142d914",
+              "originalPath": "agy-claim41-figures-p1\\US9691442B2\\attempt-1\\receipt.json"
+            },
+            "toolEvidence": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fd3ba87f6d569091-tool-evidence-summary.json",
+              "bytes": 591,
+              "sha256": "fd3ba87f6d5690912ccb137ee721487575a9024cfed2457a932b1658f30e2779",
+              "originalPath": "agy-claim41-figures-p1\\US9691442B2\\attempt-1\\tool-evidence-summary.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\11b3e2e07873b693-launch.json",
+              "bytes": 2849,
+              "sha256": "11b3e2e07873b693498b07aea9d86e09f650544640b91231f2909a38b57c646d",
+              "originalPath": "agy-claim41-figures-p1\\US9691442B2\\attempt-1\\launch.json"
+            },
+            "settings": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\ac3bc12a9f74ed63-launch-settings.json",
+              "bytes": 803,
+              "sha256": "ac3bc12a9f74ed632d70d9b011cc6663cc06cd42db68dc69828df520986b569f",
+              "originalPath": "agy-claim41-figures-p1\\US9691442B2\\attempt-1\\launch-settings.json"
+            },
+            "result": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9b92bcaed8e29d24-visual-result.original-agy.json",
+              "bytes": 4284,
+              "sha256": "9b92bcaed8e29d24c7c4c54ad26174da13b8ce575ad88e7827c4ccbedeb4da8d",
+              "originalPath": "agy-claim41-figures-p1\\US9691442B2\\attempt-1\\visual-result.original-agy.json"
+            },
+            "rootCheck": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\da1ef849695eb62a-root-agy-figures-US9691442B2-p1-20261112.json",
+              "bytes": 6141,
+              "sha256": "da1ef849695eb62a4a5a6e506e2f35efd45fb665d3d7573505710a35cefe92a4",
+              "originalPath": "claim41-root-check\\root-agy-figures-US9691442B2-p1-20261112.json"
+            },
+            "images": [
+              {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1d823a8487cc3d2b-US9691442B2-page-0003.png",
+                "bytes": 126817,
+                "sha256": "1d823a8487cc3d2bf70537ad11a33ee425d83099eb8087632fae57831faad170",
+                "originalPath": "claim41-mixed-source\\US9691442B2-page-0003.png"
+              }
+            ],
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "receipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fe8dff2185528b52-receipt.json",
+              "bytes": 1278,
+              "sha256": "fe8dff2185528b52b98f9821045c1fbc009d4b6a889e510a0dd99a19ce8018b9",
+              "originalPath": "agy-claim41-figures-p2\\US9691442B2\\attempt-1\\receipt.json"
+            },
+            "toolEvidence": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6cf86bb89f58e4b9-tool-evidence-summary.json",
+              "bytes": 591,
+              "sha256": "6cf86bb89f58e4b933a9369abf7925cef761b610f2ab82c841cdf929a69d1a3d",
+              "originalPath": "agy-claim41-figures-p2\\US9691442B2\\attempt-1\\tool-evidence-summary.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6e37f38f30f5a2cc-launch.json",
+              "bytes": 2849,
+              "sha256": "6e37f38f30f5a2ccc5f864a65ade27212a826c3b966903987f59018f11fa41e1",
+              "originalPath": "agy-claim41-figures-p2\\US9691442B2\\attempt-1\\launch.json"
+            },
+            "settings": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\65bf618ec1d12627-launch-settings.json",
+              "bytes": 803,
+              "sha256": "65bf618ec1d12627bafa476db7462a30a3f385efc4b21cbc57c0c36cec93458b",
+              "originalPath": "agy-claim41-figures-p2\\US9691442B2\\attempt-1\\launch-settings.json"
+            },
+            "result": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\97a7eb60b6748b13-visual-result.original-agy.json",
+              "bytes": 4610,
+              "sha256": "97a7eb60b6748b1364dfa95bddeeaab262fb591d1163d7bd166174ebc45492e0",
+              "originalPath": "agy-claim41-figures-p2\\US9691442B2\\attempt-1\\visual-result.original-agy.json"
+            },
+            "rootCheck": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\4cf4c1aa0152ceb8-root-agy-figures-US9691442B2-p2-20261112.json",
+              "bytes": 6161,
+              "sha256": "4cf4c1aa0152ceb8c0db55bdfaf6b945e3f08512b5a9e57f81595aadd25851b6",
+              "originalPath": "claim41-root-check\\root-agy-figures-US9691442B2-p2-20261112.json"
+            },
+            "images": [
+              {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6f613939a85b1c07-US9691442B2-page-0004.png",
+                "bytes": 132115,
+                "sha256": "6f613939a85b1c07b4a57c6e018107f9cca1813956c64996143d297a9330b5ef",
+                "originalPath": "claim41-mixed-source\\US9691442B2-page-0004.png"
+              }
+            ],
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "receipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7c1965c2a446e798-receipt.json",
+              "bytes": 1277,
+              "sha256": "7c1965c2a446e798bbf2875ea5d06e0a278e15b36d21fcc19b413adcabaceacf",
+              "originalPath": "agy-claim41-figures-p3\\US9691442B2\\attempt-1\\receipt.json"
+            },
+            "toolEvidence": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\b82d5575134ffcb6-tool-evidence-summary.json",
+              "bytes": 591,
+              "sha256": "b82d5575134ffcb67ff9213de49976f38f1ac9e17f5c3ab7df2f86cc9f2d81d1",
+              "originalPath": "agy-claim41-figures-p3\\US9691442B2\\attempt-1\\tool-evidence-summary.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\50326d1f6c8170c4-launch.json",
+              "bytes": 2849,
+              "sha256": "50326d1f6c8170c47eaa98e9c3a9a7928c1f87a345f72feb5040809b93681c6b",
+              "originalPath": "agy-claim41-figures-p3\\US9691442B2\\attempt-1\\launch.json"
+            },
+            "settings": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\85a1148c6f0a45a6-launch-settings.json",
+              "bytes": 803,
+              "sha256": "85a1148c6f0a45a63177e85a3575a6672d049b2ee96d4b1969eda596762b15c1",
+              "originalPath": "agy-claim41-figures-p3\\US9691442B2\\attempt-1\\launch-settings.json"
+            },
+            "result": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7c20e58b56a00e0c-visual-result.original-agy.json",
+              "bytes": 3575,
+              "sha256": "7c20e58b56a00e0c489a4b98ba1a9b1aa450f78f63518ee033aa5e7ffaa2f57d",
+              "originalPath": "agy-claim41-figures-p3\\US9691442B2\\attempt-1\\visual-result.original-agy.json"
+            },
+            "rootCheck": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9687635b53a4bdb7-root-agy-figures-US9691442B2-p3-20261112.json",
+              "bytes": 6400,
+              "sha256": "9687635b53a4bdb7999bf7505ddfcd69177f5cfcd31a1b92786a25d6fd458a33",
+              "originalPath": "claim41-root-check\\root-agy-figures-US9691442B2-p3-20261112.json"
+            },
+            "images": [
+              {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58f1185b2ee86421-US9691442B2-page-0005.png",
+                "bytes": 287204,
+                "sha256": "58f1185b2ee86421cfd937b46942a5badd8d4bc7f6aeb3626999b10147931c53",
+                "originalPath": "claim41-mixed-source\\US9691442B2-page-0005.png"
+              }
+            ],
+            "pdfPages": [
+              5
+            ]
+          },
+          {
+            "receipt": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\82ab52fde8fcda05-receipt.json",
+              "bytes": 1277,
+              "sha256": "82ab52fde8fcda05545a711ec489876ae305477217d176d766ca32e2b9a746ef",
+              "originalPath": "agy-claim41-figures-p4\\US9691442B2\\attempt-1\\receipt.json"
+            },
+            "toolEvidence": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\8df8396d96e51168-tool-evidence-summary.json",
+              "bytes": 591,
+              "sha256": "8df8396d96e51168d55a66881937236a98ce8041cea534aafcd9c8b64d26752d",
+              "originalPath": "agy-claim41-figures-p4\\US9691442B2\\attempt-1\\tool-evidence-summary.json"
+            },
+            "launch": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\3d156b6794f73657-launch.json",
+              "bytes": 2849,
+              "sha256": "3d156b6794f73657ab4981da35ce04acd42fdbeeb519cf1ac1fc80dc64e0d7a3",
+              "originalPath": "agy-claim41-figures-p4\\US9691442B2\\attempt-1\\launch.json"
+            },
+            "settings": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\158eb88570c7a171-launch-settings.json",
+              "bytes": 803,
+              "sha256": "158eb88570c7a1710ceab203173800a606a12dab308067751e9093d03c1afb2a",
+              "originalPath": "agy-claim41-figures-p4\\US9691442B2\\attempt-1\\launch-settings.json"
+            },
+            "result": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7aba7b092c311423-visual-result.original-agy.json",
+              "bytes": 1529,
+              "sha256": "7aba7b092c311423351da8c53984af8ad56a4a73f08408716f969ca8ca0c8d7b",
+              "originalPath": "agy-claim41-figures-p4\\US9691442B2\\attempt-1\\visual-result.original-agy.json"
+            },
+            "rootCheck": {
+              "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c83b127d576d78ca-root-agy-figures-US9691442B2-p4-20261112.json",
+              "bytes": 6034,
+              "sha256": "c83b127d576d78cae49f294d3a597f57c69a2514f7a5a3257eed17e21e789890",
+              "originalPath": "claim41-root-check\\root-agy-figures-US9691442B2-p4-20261112.json"
+            },
+            "images": [
+              {
+                "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\671edafabf75b1a9-US9691442B2-page-0009.png",
+                "bytes": 663533,
+                "sha256": "671edafabf75b1a91240e37a1a2836d2069a60e40f3f280ac8fd91555497c88b",
+                "originalPath": "claim41-mixed-source\\US9691442B2-page-0009.png"
+              }
+            ],
+            "pdfPages": [
+              9
+            ]
+          }
+        ],
+        "agyFigureRunFailures": [],
+        "apiFigureObservations": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\488bcb4d87f6e6e1-root-api-figures-US9691442B2-20261112.json",
+            "bytes": 9160,
+            "sha256": "488bcb4d87f6e6e12453e3e9358af163bd700092ffa8f9f5b6a27e618ca157a5",
+            "originalPath": "claim41-root-check\\root-api-figures-US9691442B2-20261112.json"
+          }
+        ],
+        "rootFigureObservations": {
+          "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7cd185de76317aa8-root-figure-observations-20261112.json",
+          "bytes": 7383,
+          "sha256": "7cd185de76317aa822b17d8efd15f0e71daaba74afefbf8bc10d0977946824a4",
+          "originalPath": "claim41-root-check\\root-figure-observations-20261112.json"
+        },
+        "claimPageImages": [
+          {
+            "path": "claim-review-batch41\\external-source-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+            "bytes": 417247,
+            "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771",
+            "originalPath": "api-round4-claim-backlog\\pages\\US9691442B2-page-0014.png"
+          }
+        ],
+        "note": "API and AGY original-image readings and Claude root image checks are separate roles; AGY text reviewers saw no images."
+      },
+      "canonicalAcceptance": null,
+      "finalPeerAcceptance": null,
+      "rootFinalAcceptance": null,
+      "testsRun": false,
+      "productWrites": false,
+      "scope": "Unaccepted final r2 candidate audit. Mechanical preservation of saved evidence; no new source interpretation, model call or test.",
+      "artifacts": [
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\3ce89e08e3e64437-US9691442B2.pdf",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\3ce89e08e3e64437-US9691442B2.pdf",
+          "bytes": 1547188,
+          "sha256": "3ce89e08e3e64437b126a47c15ff4a0aa7eff9795369e164e24f36d375900459"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e561182409f72468-claim1-transcript.txt",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e561182409f72468-claim1-transcript.txt",
+          "bytes": 641,
+          "sha256": "e561182409f724687d7b4debaa5086b413f628b05d4aacdf35676d914ac7d03c"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+          "bytes": 417247,
+          "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\424aa66f8c0efd44-979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\424aa66f8c0efd44-979ca1f0f3ce4b1bbcd20c7d46b84936.json",
+          "bytes": 5595,
+          "sha256": "424aa66f8c0efd441d628a0d06fcbf162935c7693f02ac6dbba474272c0ae49d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\614ec03752a06bf3-root-api-claim1-US9691442B2-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\614ec03752a06bf3-root-api-claim1-US9691442B2-20261112.json",
+          "bytes": 6105,
+          "sha256": "614ec03752a06bf3f052279838f0a39eec88e9b706a6304e6283b2856f00d7ea"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fb1508830b64f840-root-claim1-observations-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\fb1508830b64f840-root-claim1-observations-20261112.json",
+          "bytes": 2323,
+          "sha256": "fb1508830b64f840a20ee5ea08d58113dd4d846fe5b672c50eedb1a56ec75984"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f8e99ff4eae2d5ff-US9691442B2-attempt-1-failure-analysis.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\f8e99ff4eae2d5ff-US9691442B2-attempt-1-failure-analysis.json",
+          "bytes": 3873,
+          "sha256": "f8e99ff4eae2d5ffa9133541a1ab0ea77446e7306962b81d8fdc391117dd7d67"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\2848fa9fb13dc002-run.mjs",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\2848fa9fb13dc002-run.mjs",
+          "bytes": 11078,
+          "sha256": "2848fa9fb13dc002dddfd43739b8431e94cd0903639808573e605a4170899c2b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9a7bf1564f4dd86b-cases.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\9a7bf1564f4dd86b-cases.json",
+          "bytes": 620,
+          "sha256": "9a7bf1564f4dd86bc2eadced510e20f16f608df1ff656760c47a0ee879b4c339"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\58784600bce94aed-claimReview-candidate.draft-r2.json",
+          "bytes": 17692,
+          "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\927f134d95d968ad-claimReview-candidate.draft-r1.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\927f134d95d968ad-claimReview-candidate.draft-r1.json",
+          "bytes": 17662,
+          "sha256": "927f134d95d968ad8cf03e6284af85535cbed6776900a05ceeb28ac5fdd8cdc5"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c96bf0593820a19a-draft_content.py",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\c96bf0593820a19a-draft_content.py",
+          "bytes": 12229,
+          "sha256": "c96bf0593820a19a2816bbafb64910aff6758b5c19dfda4947a34512325a1294"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7a8f646a044e2eca-draft_content_r2.py",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7a8f646a044e2eca-draft_content_r2.py",
+          "bytes": 12326,
+          "sha256": "7a8f646a044e2eca271c575366252a9500c872c198f1041eb87e3d7e693e620b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\264c8fdc20d4eb59-figures_r1.py",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\264c8fdc20d4eb59-figures_r1.py",
+          "bytes": 4794,
+          "sha256": "264c8fdc20d4eb5985e5917443b2db477cbe98e0ecc175782c386e75e10a5168"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\121ab8e16f0c4d69-figures_r2.py",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\121ab8e16f0c4d69-figures_r2.py",
+          "bytes": 4846,
+          "sha256": "121ab8e16f0c4d696559ffa41d3e6c37ba2fb130af8e6b7d04bb567d4c246639"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\26ffc2ce1d491b61-r2-edits.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\26ffc2ce1d491b61-r2-edits.json",
+          "bytes": 1321,
+          "sha256": "26ffc2ce1d491b61ba5e9cf8e696904dc7718ccda3da8931def6f8e83f977a28"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\2ac58a2d7edeb5d3-draft-r1-manifest.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\2ac58a2d7edeb5d3-draft-r1-manifest.json",
+          "bytes": 2770,
+          "sha256": "2ac58a2d7edeb5d3b77ea2921a8a183fa72c0f5718ad7f21e60c026ff06b8e3a"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\558f43255e0470ed-draft-r2-manifest.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\558f43255e0470ed-draft-r2-manifest.json",
+          "bytes": 2773,
+          "sha256": "558f43255e0470ede7dc0e938f8b9e62254cba8e805d2089377a752a375fbe4d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9742946abbd04207-build-drafts.py",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\9742946abbd04207-build-drafts.py",
+          "bytes": 5136,
+          "sha256": "9742946abbd04207504e252ca468de390073d0c9dcb98711b3389bcc889e9bda"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\95d7777ad4b473d5-validate-drafts.mjs",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\95d7777ad4b473d5-validate-drafts.mjs",
+          "bytes": 1117,
+          "sha256": "95d7777ad4b473d50f22ea364a0b0a7c4ca883816fd6845f811e51bc7b508752"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\5a16d88628165e93-root-facts-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\5a16d88628165e93-root-facts-20261112.json",
+          "bytes": 11070,
+          "sha256": "5a16d88628165e93f3a9f2f3fa8c9b8f4b31af1517cda27df5fb307e37ff5693"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\654c24a6e259ad28-result-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\654c24a6e259ad28-result-receipt.json",
+          "bytes": 961,
+          "sha256": "654c24a6e259ad28940f99a66b4c275fe9186fa2f2bbb56d7c1b0d1eeb9f1c16"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1a24bcf1e6958f46-review-packet.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\1a24bcf1e6958f46-review-packet.json",
+          "bytes": 72842,
+          "sha256": "1a24bcf1e6958f466ee929d3fbe772477004f0b712ff3503046239ea55ffcb86"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\691e3e209a0363ff-review.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\691e3e209a0363ff-review.original-agy.json",
+          "bytes": 2035,
+          "sha256": "691e3e209a0363ffc2880995415beeb15c90a57f68594da05fc96b9a0cd41be4"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\05fbba55fc36bbe6-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\05fbba55fc36bbe6-launch.json",
+          "bytes": 1731,
+          "sha256": "05fbba55fc36bbe63cb139ed58aa4e10f2fc65c4441e3c8575c0591847a7beed"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1b931794045a58b2-terminal-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\1b931794045a58b2-terminal-result.original-agy.json",
+          "bytes": 6219,
+          "sha256": "1b931794045a58b2e9ab748df62999d77763adae59da7c9c71996c67d3b2f7f9"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c236cbbc65c6efa8-events.jsonl",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\c236cbbc65c6efa8-events.jsonl",
+          "bytes": 9916,
+          "sha256": "c236cbbc65c6efa8f75c623758e68235723c43f844e953127c5eb095b1bd031f"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\711c8de1c4cdcbf6-result-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\711c8de1c4cdcbf6-result-receipt.json",
+          "bytes": 964,
+          "sha256": "711c8de1c4cdcbf63c430f34e47a69e2bbb154ab9d58315a382ac57ec14c5db6"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\04dcd501e27b44a6-review-packet.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\04dcd501e27b44a6-review-packet.json",
+          "bytes": 72872,
+          "sha256": "04dcd501e27b44a673eed139ca1f9d9b72c971077f05c3d37ecb94b9a24606bf"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6906ab967169cba6-review.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\6906ab967169cba6-review.original-agy.json",
+          "bytes": 647,
+          "sha256": "6906ab967169cba608f029088e4856d63782cfe2a086f693747b2ecd4b309b48"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\694c5572f2d4da76-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\694c5572f2d4da76-launch.json",
+          "bytes": 1731,
+          "sha256": "694c5572f2d4da76756a07f320993e433bdfe48b579119de48e3d65da602934a"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a16dd903a69857c9-terminal-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\a16dd903a69857c9-terminal-result.original-agy.json",
+          "bytes": 3476,
+          "sha256": "a16dd903a69857c993f9c21767ad339675abc1f37f5828e0b14da3d92b156020"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f5d0cd318d959a74-events.jsonl",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\f5d0cd318d959a74-events.jsonl",
+          "bytes": 5964,
+          "sha256": "f5d0cd318d959a74e91aa9d70d6c9fc6aea4834242e90373e12348077b654627"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a0cb3d6ab84aee5d-agy-r1-dispositions.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\a0cb3d6ab84aee5d-agy-r1-dispositions.json",
+          "bytes": 2720,
+          "sha256": "a0cb3d6ab84aee5d20351717f9cbcdf72f1020cc47032d66159c354d92ac5e4c"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\efc0fb99c9b6b605-agy-r2-dispositions.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\efc0fb99c9b6b605-agy-r2-dispositions.json",
+          "bytes": 962,
+          "sha256": "efc0fb99c9b6b605a15aba7fa5d3069d16430dc3a68aa075377a3263b3091cfc"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7cd185de76317aa8-root-figure-observations-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7cd185de76317aa8-root-figure-observations-20261112.json",
+          "bytes": 7383,
+          "sha256": "7cd185de76317aa822b17d8efd15f0e71daaba74afefbf8bc10d0977946824a4"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6b8987e59e3446aa-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\6b8987e59e3446aa-receipt.json",
+          "bytes": 1278,
+          "sha256": "6b8987e59e3446aa911e0eb31f4fed16dab51614565e73871760db8de142d914"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fd3ba87f6d569091-tool-evidence-summary.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\fd3ba87f6d569091-tool-evidence-summary.json",
+          "bytes": 591,
+          "sha256": "fd3ba87f6d5690912ccb137ee721487575a9024cfed2457a932b1658f30e2779"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\11b3e2e07873b693-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\11b3e2e07873b693-launch.json",
+          "bytes": 2849,
+          "sha256": "11b3e2e07873b693498b07aea9d86e09f650544640b91231f2909a38b57c646d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\ac3bc12a9f74ed63-launch-settings.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\ac3bc12a9f74ed63-launch-settings.json",
+          "bytes": 803,
+          "sha256": "ac3bc12a9f74ed632d70d9b011cc6663cc06cd42db68dc69828df520986b569f"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9b92bcaed8e29d24-visual-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\9b92bcaed8e29d24-visual-result.original-agy.json",
+          "bytes": 4284,
+          "sha256": "9b92bcaed8e29d24c7c4c54ad26174da13b8ce575ad88e7827c4ccbedeb4da8d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\da1ef849695eb62a-root-agy-figures-US9691442B2-p1-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\da1ef849695eb62a-root-agy-figures-US9691442B2-p1-20261112.json",
+          "bytes": 6141,
+          "sha256": "da1ef849695eb62a4a5a6e506e2f35efd45fb665d3d7573505710a35cefe92a4"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\1d823a8487cc3d2b-US9691442B2-page-0003.png",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\1d823a8487cc3d2b-US9691442B2-page-0003.png",
+          "bytes": 126817,
+          "sha256": "1d823a8487cc3d2bf70537ad11a33ee425d83099eb8087632fae57831faad170"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\fe8dff2185528b52-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\fe8dff2185528b52-receipt.json",
+          "bytes": 1278,
+          "sha256": "fe8dff2185528b52b98f9821045c1fbc009d4b6a889e510a0dd99a19ce8018b9"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6cf86bb89f58e4b9-tool-evidence-summary.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\6cf86bb89f58e4b9-tool-evidence-summary.json",
+          "bytes": 591,
+          "sha256": "6cf86bb89f58e4b933a9369abf7925cef761b610f2ab82c841cdf929a69d1a3d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6e37f38f30f5a2cc-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\6e37f38f30f5a2cc-launch.json",
+          "bytes": 2849,
+          "sha256": "6e37f38f30f5a2ccc5f864a65ade27212a826c3b966903987f59018f11fa41e1"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\65bf618ec1d12627-launch-settings.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\65bf618ec1d12627-launch-settings.json",
+          "bytes": 803,
+          "sha256": "65bf618ec1d12627bafa476db7462a30a3f385efc4b21cbc57c0c36cec93458b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\97a7eb60b6748b13-visual-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\97a7eb60b6748b13-visual-result.original-agy.json",
+          "bytes": 4610,
+          "sha256": "97a7eb60b6748b1364dfa95bddeeaab262fb591d1163d7bd166174ebc45492e0"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\4cf4c1aa0152ceb8-root-agy-figures-US9691442B2-p2-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\4cf4c1aa0152ceb8-root-agy-figures-US9691442B2-p2-20261112.json",
+          "bytes": 6161,
+          "sha256": "4cf4c1aa0152ceb8c0db55bdfaf6b945e3f08512b5a9e57f81595aadd25851b6"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\6f613939a85b1c07-US9691442B2-page-0004.png",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\6f613939a85b1c07-US9691442B2-page-0004.png",
+          "bytes": 132115,
+          "sha256": "6f613939a85b1c07b4a57c6e018107f9cca1813956c64996143d297a9330b5ef"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7c1965c2a446e798-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7c1965c2a446e798-receipt.json",
+          "bytes": 1277,
+          "sha256": "7c1965c2a446e798bbf2875ea5d06e0a278e15b36d21fcc19b413adcabaceacf"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\b82d5575134ffcb6-tool-evidence-summary.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\b82d5575134ffcb6-tool-evidence-summary.json",
+          "bytes": 591,
+          "sha256": "b82d5575134ffcb67ff9213de49976f38f1ac9e17f5c3ab7df2f86cc9f2d81d1"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\50326d1f6c8170c4-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\50326d1f6c8170c4-launch.json",
+          "bytes": 2849,
+          "sha256": "50326d1f6c8170c47eaa98e9c3a9a7928c1f87a345f72feb5040809b93681c6b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\85a1148c6f0a45a6-launch-settings.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\85a1148c6f0a45a6-launch-settings.json",
+          "bytes": 803,
+          "sha256": "85a1148c6f0a45a63177e85a3575a6672d049b2ee96d4b1969eda596762b15c1"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7c20e58b56a00e0c-visual-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7c20e58b56a00e0c-visual-result.original-agy.json",
+          "bytes": 3575,
+          "sha256": "7c20e58b56a00e0c489a4b98ba1a9b1aa450f78f63518ee033aa5e7ffaa2f57d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\9687635b53a4bdb7-root-agy-figures-US9691442B2-p3-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\9687635b53a4bdb7-root-agy-figures-US9691442B2-p3-20261112.json",
+          "bytes": 6400,
+          "sha256": "9687635b53a4bdb7999bf7505ddfcd69177f5cfcd31a1b92786a25d6fd458a33"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\58f1185b2ee86421-US9691442B2-page-0005.png",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\58f1185b2ee86421-US9691442B2-page-0005.png",
+          "bytes": 287204,
+          "sha256": "58f1185b2ee86421cfd937b46942a5badd8d4bc7f6aeb3626999b10147931c53"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\82ab52fde8fcda05-receipt.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\82ab52fde8fcda05-receipt.json",
+          "bytes": 1277,
+          "sha256": "82ab52fde8fcda05545a711ec489876ae305477217d176d766ca32e2b9a746ef"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\8df8396d96e51168-tool-evidence-summary.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\8df8396d96e51168-tool-evidence-summary.json",
+          "bytes": 591,
+          "sha256": "8df8396d96e51168d55a66881937236a98ce8041cea534aafcd9c8b64d26752d"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\3d156b6794f73657-launch.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\3d156b6794f73657-launch.json",
+          "bytes": 2849,
+          "sha256": "3d156b6794f73657ab4981da35ce04acd42fdbeeb519cf1ac1fc80dc64e0d7a3"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\158eb88570c7a171-launch-settings.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\158eb88570c7a171-launch-settings.json",
+          "bytes": 803,
+          "sha256": "158eb88570c7a1710ceab203173800a606a12dab308067751e9093d03c1afb2a"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7aba7b092c311423-visual-result.original-agy.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7aba7b092c311423-visual-result.original-agy.json",
+          "bytes": 1529,
+          "sha256": "7aba7b092c311423351da8c53984af8ad56a4a73f08408716f969ca8ca0c8d7b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c83b127d576d78ca-root-agy-figures-US9691442B2-p4-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\c83b127d576d78ca-root-agy-figures-US9691442B2-p4-20261112.json",
+          "bytes": 6034,
+          "sha256": "c83b127d576d78cae49f294d3a597f57c69a2514f7a5a3257eed17e21e789890"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\671edafabf75b1a9-US9691442B2-page-0009.png",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\671edafabf75b1a9-US9691442B2-page-0009.png",
+          "bytes": 663533,
+          "sha256": "671edafabf75b1a91240e37a1a2836d2069a60e40f3f280ac8fd91555497c88b"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\488bcb4d87f6e6e1-root-api-figures-US9691442B2-20261112.json",
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\488bcb4d87f6e6e1-root-api-figures-US9691442B2-20261112.json",
+          "bytes": 9160,
+          "sha256": "488bcb4d87f6e6e12453e3e9358af163bd700092ffa8f9f5b6a27e618ca157a5"
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\1d823a8487cc3d2b-US9691442B2-page-0003.png",
+          "pdfPage": 3,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\1d823a8487cc3d2b-US9691442B2-page-0003.png",
+          "bytes": 126817,
+          "sha256": "1d823a8487cc3d2bf70537ad11a33ee425d83099eb8087632fae57831faad170",
+          "scope": "Claude root reading of captions, sheet header, reference labels and brief-description entries on the original page, recorded before the AGY result and compared in the root check record; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\6f613939a85b1c07-US9691442B2-page-0004.png",
+          "pdfPage": 4,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\6f613939a85b1c07-US9691442B2-page-0004.png",
+          "bytes": 132115,
+          "sha256": "6f613939a85b1c07b4a57c6e018107f9cca1813956c64996143d297a9330b5ef",
+          "scope": "Claude root reading of captions, sheet header, reference labels and brief-description entries on the original page, recorded before the AGY result and compared in the root check record; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\58f1185b2ee86421-US9691442B2-page-0005.png",
+          "pdfPage": 5,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\58f1185b2ee86421-US9691442B2-page-0005.png",
+          "bytes": 287204,
+          "sha256": "58f1185b2ee86421cfd937b46942a5badd8d4bc7f6aeb3626999b10147931c53",
+          "scope": "Claude root reading of captions, sheet header, reference labels and brief-description entries on the original page, recorded before the AGY result and compared in the root check record; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\671edafabf75b1a9-US9691442B2-page-0009.png",
+          "pdfPage": 9,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\671edafabf75b1a9-US9691442B2-page-0009.png",
+          "bytes": 663533,
+          "sha256": "671edafabf75b1a91240e37a1a2836d2069a60e40f3f280ac8fd91555497c88b",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\53eacb06c0f195b9-US9691442B2-page-0003.png",
+          "pdfPage": 3,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\53eacb06c0f195b9-US9691442B2-page-0003.png",
+          "bytes": 67409,
+          "sha256": "53eacb06c0f195b98dbd71e3eb51c141fbd9c990c9bf1ac96923ffff1d5cbe15",
+          "scope": "Claude root reading of this page on the claim41-mixed-source RGB render (rootReadRender), which is luminance-identical (L-mode) to this API image; recorded before any API figure output was opened and compared in the root API figure check; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\6a693b1381fe96a1-US9691442B2-page-0004.png",
+          "pdfPage": 4,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\6a693b1381fe96a1-US9691442B2-page-0004.png",
+          "bytes": 70476,
+          "sha256": "6a693b1381fe96a1bc721742251cbed1fd5023b3e942d9147340adb859414441",
+          "scope": "Claude root reading of this page on the claim41-mixed-source RGB render (rootReadRender), which is luminance-identical (L-mode) to this API image; recorded before any API figure output was opened and compared in the root API figure check; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\5396e8165ca4fc34-US9691442B2-page-0005.png",
+          "pdfPage": 5,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\5396e8165ca4fc34-US9691442B2-page-0005.png",
+          "bytes": 176664,
+          "sha256": "5396e8165ca4fc34dc81be829aff561a34fa93f5df47cb703b429526a2fef3ba",
+          "scope": "Claude root reading of this page on the claim41-mixed-source RGB render (rootReadRender), which is luminance-identical (L-mode) to this API image; recorded before any API figure output was opened and compared in the root API figure check; geometry not certified."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+          "pdfPage": 14,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\59d4186cb58e8594-US9691442B2-page-0014.png",
+          "bytes": 417247,
+          "sha256": "59d4186cb58e85946d5cfa38a20deea7f530318198f2e41de287214e24662771",
+          "scope": "Claude root reading of Claim 1 on the original page, typed before the API result was opened and compared word for word with it in the root check record (root-api-claim1-<pid>)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\d317573d0646304f-US9691442B2-page-0010.png",
+          "pdfPage": 10,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\d317573d0646304f-US9691442B2-page-0010.png",
+          "bytes": 721198,
+          "sha256": "d317573d0646304f02a0cc3c9c0dbdcb84e41da3cfbe25df9834c282499977c6",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\e3e57b18ce9cbb15-US9691442B2-page-0011.png",
+          "pdfPage": 11,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\e3e57b18ce9cbb15-US9691442B2-page-0011.png",
+          "bytes": 716991,
+          "sha256": "e3e57b18ce9cbb15731bf51721d98ac190ffa224d5a7e6149a4c07dd883d3ea0",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\d090613a6226ff09-US9691442B2-page-0012.png",
+          "pdfPage": 12,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\d090613a6226ff09-US9691442B2-page-0012.png",
+          "bytes": 731413,
+          "sha256": "d090613a6226ff09ed4b1d289df16f6434b3bad5214af90a97fc4e2ca02ad6ea",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\d715a3784cc0bd06-US9691442B2-page-0014.png",
+          "pdfPage": 14,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\d715a3784cc0bd06-US9691442B2-page-0014.png",
+          "bytes": 706420,
+          "sha256": "d715a3784cc0bd062f2fcea577b0d408ebfe9409871213f79183bf3f90d49eaf",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "publicationId": "US9691442B2",
+          "originalPath": "claim-review-batch41\\external-peer-evidence\\US9691442B2\\60d8288243789809-US9691442B2-page-0015.png",
+          "pdfPage": 15,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-peer-evidence\\US9691442B2\\60d8288243789809-US9691442B2-page-0015.png",
+          "bytes": 551235,
+          "sha256": "60d82882437898094dfb3156cb8acc62e77fb42c5405f3944f1781aa21da6913",
+          "scope": "Claude root reading of this original page recorded in the root facts (specification passages for figures 1-3 or claim numbering/dependency)."
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\5adfb47a361a618b-US9691442B2-pages-text.json",
+          "bytes": 65649,
+          "sha256": "5adfb47a361a618b0a10f60c362f44ab9715db00ffb42b4ec1d0f5dc5902a87e",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\5adfb47a361a618b-US9691442B2-pages-text.json",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\210b4497dd958788-US9691442B2-full-text.txt",
+          "bytes": 53894,
+          "sha256": "210b4497dd958788f7d65b2f327d0563a7b07f598326da14e3682587199ac97d",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\210b4497dd958788-US9691442B2-full-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\c5eaccf5fd2124d9-US9691442B2-page-0001-text.txt",
+          "bytes": 2972,
+          "sha256": "c5eaccf5fd2124d9254205da5794b4acb794e8d0fb77a10b679db74c80ee4dc3",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c5eaccf5fd2124d9-US9691442B2-page-0001-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\a8d6a5677b9d4ae1-US9691442B2-page-0002-text.txt",
+          "bytes": 525,
+          "sha256": "a8d6a5677b9d4ae1a86a72ff5621c7bf8033bb5587126fe5e9f387bdd44a75ea",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\a8d6a5677b9d4ae1-US9691442B2-page-0002-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0003-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0003-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\c2fbbd53a682f19d-US9691442B2-page-0004-text.txt",
+          "bytes": 48,
+          "sha256": "c2fbbd53a682f19da828aa17507e8428883f9c89fd0409dd2bd39be694903c02",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\c2fbbd53a682f19d-US9691442B2-page-0004-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\aa678564fd9f909e-US9691442B2-page-0005-text.txt",
+          "bytes": 67,
+          "sha256": "aa678564fd9f909e02ef6f9b97b20f48780290afb079cafdc481a0ed70bc52de",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\aa678564fd9f909e-US9691442B2-page-0005-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0006-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0006-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0007-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0007-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0008-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\e3b0c44298fc1c14-US9691442B2-page-0008-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\26f8d690d60fb556-US9691442B2-page-0009-text.txt",
+          "bytes": 6807,
+          "sha256": "26f8d690d60fb556bcc471994301c3126e54a2d967bc39c5ecf1437e75911cd4",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\26f8d690d60fb556-US9691442B2-page-0009-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\743987676c9737b7-US9691442B2-page-0010-text.txt",
+          "bytes": 7645,
+          "sha256": "743987676c9737b70b0fb5df03c56b739958ed8befc9541898bf0a05528ed00e",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\743987676c9737b7-US9691442B2-page-0010-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\7672220a445cc069-US9691442B2-page-0011-text.txt",
+          "bytes": 7593,
+          "sha256": "7672220a445cc069df33aa82f217e2d757879aad6b7cdce0a708b5a12cf3a497",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\7672220a445cc069-US9691442B2-page-0011-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\f1f20eb304d8377e-US9691442B2-page-0012-text.txt",
+          "bytes": 7597,
+          "sha256": "f1f20eb304d8377e75345ea9f4fe7b3a1fac18097ecfd0a136a53339c31bbd3c",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\f1f20eb304d8377e-US9691442B2-page-0012-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\acc7d4c319633ff2-US9691442B2-page-0013-text.txt",
+          "bytes": 7616,
+          "sha256": "acc7d4c319633ff2c996c319fc98c1840d2a5350ea6ea55ff5664b621de91936",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\acc7d4c319633ff2-US9691442B2-page-0013-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\24f54204b87a33e6-US9691442B2-page-0014-text.txt",
+          "bytes": 7205,
+          "sha256": "24f54204b87a33e6b9e2a1fa0a67d4877eebb98f5832954b662b3f1b0f81e92e",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\24f54204b87a33e6-US9691442B2-page-0014-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\external-source-evidence\\US9691442B2\\606ab0d447ba0a65-US9691442B2-page-0015-text.txt",
+          "bytes": 5499,
+          "sha256": "606ab0d447ba0a6562d232961d7613d0ba3e28017b0e95f9b3b8fb2bb102eef0",
+          "originalPath": "claim-review-batch41\\external-source-evidence\\US9691442B2\\606ab0d447ba0a65-US9691442B2-page-0015-text.txt",
+          "kind": "Exact original native text evidence; not a visual-proof replacement"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch41\\US9691442B2\\claimReview-object.json",
+          "bytes": 17692,
+          "sha256": "58784600bce94aedf53f7684b89c53a9418caabab40278e9f5236a6b882b4b16",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch41\\US9691442B2\\claimReview-object.json"
+        }
+      ],
+      "independentAudit": {
+        "path": "claim-review-batch41\\US9691442B2\\claimReview-audit.candidate-r2.json",
+        "bytes": 63170,
+        "sha256": "79ac8eb5e1eca636aaa12c61b6fb6d57851d3b1ff467710bdd5dd7de8fad624c"
+      },
+      "textCorrections": [
+        {
+          "batch": "text-correction-batch-2-20261202",
+          "auditRef": "docs/research/patent-map/text-correction-batch-2-20261202-audit.json#US9691442B2",
+          "itemIds": [
+            "TD-G107",
+            "TD-G108",
+            "TD-G109",
+            "TD-H-US9691442B2"
+          ],
+          "fieldPaths": [
+            "/content/en/specificationBoundary",
+            "/content/zh/specificationBoundary"
+          ],
+          "claimReviewSha256Before": "c4ad321a829a6057da73858ced96c0a559ea02f5d3caa6f33dd9ebcacb804176",
+          "claimReviewSha256After": "78b06affd5667172293cd70238421971be26b8c8f700ec14f6fc69e8717bf89b",
+          "note": "Wording corrected after the batch was committed. Hashes of drafts and case files recorded elsewhere in this record describe the ClaimReview as it was when the batch was committed; the hash convention here is SHA-256 of the UTF-8 JSON with two-space indentation and a final newline."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No new publication: the record remains Tier2 source-verified metadata.",
+    "Only optional claimReview added; all source notes, original fields and existing baseline reviews preserved.",
+    "Full Claim1 text and bounded figure/specification alignment do not establish full dossiers, title, legal status, global family, product mapping or measured performance."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch41/claim-review-batch41-audit.json",
+      "sha256": "4fe09803249fb6eb0bde872440ca5c0eb59fcc02abf4d27528f85385e960c79a",
+      "bytes": 130452
+    },
+    "receipt": ".tmp/claim-review-batch41/preservation-receipt.json",
+    "sourceManifestSha256": "3c6d05e6db76149d9ce7d8239e44a13e6bcdd89f92d5df24759561cbdb6627f0",
+    "portableEvidenceIndex": ".tmp/claim-review-batch41/portable-evidence-index.json",
+    "frozenSourceFileCount": 148,
+    "scope": "All frozen source files are retained byte-for-byte. This derived audit rebinds artifact paths, canonical local PDF paths and direct transcript/manual-evidence pointers only; the original audit remains unchanged."
+  }
+}

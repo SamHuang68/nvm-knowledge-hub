@@ -1,0 +1,1784 @@
+{
+  "schemaVersion": "1.0",
+  "auditDate": "2026-11-06",
+  "language": "zh-TW",
+  "scope": {
+    "stage": 14,
+    "vendor": "nantero",
+    "selection": "scripts/stage14-expansion.mjs nanteroPatents array first five entries, in source order",
+    "recordCount": 5,
+    "canonicalRepoModified": false,
+    "scriptExecuted": false,
+    "testsRun": false,
+    "paidServicesUsed": false,
+    "agyUsed": false
+  },
+  "methodology": "唯讀兩個指定本地檔；逐案開啟完整 Google Patents 頁面，再跟隨 Download PDF 讀取授權公報第一頁文字。僅核實公報書目及索引最早主張日，不把 Google 狀態、現權利人或前端技術分類當法律證據。所有來源讀取日期為 2026-11-06。",
+  "summary": {
+    "titlesMismatching": 5,
+    "prioritiesMismatching": 5,
+    "publicationAssigneesNotNantero": 3,
+    "inventorSetsWrongOrIncomplete": 4,
+    "grantDatesMatching": 5,
+    "confirmedNanteroGrantPublicationAssignees": 2,
+    "observedRealPdfUrls": 5
+  },
+  "limitations": [
+    "這是指定五案的核查，不是對整個新增池或公司專利總數的抽樣推論。",
+    "Nantero 公報受讓人不代表當前 Nantero 擁有該案；未核實整體法定家族或即時權利狀態。",
+    "PDF 文字已直接讀取；沒有宣稱完成視覺逐字覆核、完整權利項分析或實際 SHA-256 校驗。",
+    "五案既有 PDF 連結與真實 Download PDF 連結不同；舊連結尚未測試可用性。"
+  ],
+  "sources": [
+    {
+      "id": "local:stage14-script",
+      "path": "[workspace]\\projects\\nvm-hub\\scripts\\stage14-expansion.mjs",
+      "kind": "original_unverified_input",
+      "locator": "const nanteroPatents first five objects",
+      "readOnly": true,
+      "fileSHA256": "778c930f1bc11978e984032123a300a104084dd6b4116264d1c05cc1920db2ea"
+    },
+    {
+      "id": "local:canonical-json",
+      "path": "[workspace]\\projects\\nvm-hub\\data\\nvm-vendor-patent-maps.json",
+      "kind": "original_unverified_input",
+      "locator": "vendors[id=nantero].families[id=nantero-nram-family].patents[id=…]",
+      "readOnly": true,
+      "fileSHA256": "df0ae71cd26f62fc7207cbc259ec8cea7a4043e0d6487b966d5387826af459bf"
+    },
+    {
+      "id": "US8269263B2:google",
+      "url": "https://patents.google.com/patent/US8269263B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "opened full Google Patents page, not search snippet",
+      "scope": "Info and timeline, and observed Download PDF link; legal-status and current-assignee labels not adopted as legal conclusions"
+    },
+    {
+      "id": "US8269263B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/0a/8d/07/6011111a499d87/US8269263.pdf",
+      "kind": "grant_publication_pdf_mirror",
+      "publisher": "USPTO grant publication mirrored by Google",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "followed observed Google Patents Download PDF link and read PDF first-page extracted text",
+      "pageCount": 10,
+      "firstPageRead": true,
+      "visualInspectionClaimed": false,
+      "fullClaimsAnalysis": false
+    },
+    {
+      "id": "US6835591B2:google",
+      "url": "https://patents.google.com/patent/US6835591B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "opened full Google Patents page, not search snippet",
+      "scope": "Info and timeline, and observed Download PDF link; legal-status and current-assignee labels not adopted as legal conclusions"
+    },
+    {
+      "id": "US6835591B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/26/fb/db/4401317afab7d2/US6835591.pdf",
+      "kind": "grant_publication_pdf_mirror",
+      "publisher": "USPTO grant publication mirrored by Google",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "followed observed Google Patents Download PDF link and read PDF first-page extracted text",
+      "pageCount": 39,
+      "firstPageRead": true,
+      "visualInspectionClaimed": false,
+      "fullClaimsAnalysis": false
+    },
+    {
+      "id": "US6888773B2:google",
+      "url": "https://patents.google.com/patent/US6888773B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "opened full Google Patents page, not search snippet",
+      "scope": "Info and timeline, and observed Download PDF link; legal-status and current-assignee labels not adopted as legal conclusions"
+    },
+    {
+      "id": "US6888773B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/35/8b/33/e13940765e39af/US6888773.pdf",
+      "kind": "grant_publication_pdf_mirror",
+      "publisher": "USPTO grant publication mirrored by Google",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "followed observed Google Patents Download PDF link and read PDF first-page extracted text",
+      "pageCount": 20,
+      "firstPageRead": true,
+      "visualInspectionClaimed": false,
+      "fullClaimsAnalysis": false
+    },
+    {
+      "id": "US6894359B2:google",
+      "url": "https://patents.google.com/patent/US6894359B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "opened full Google Patents page, not search snippet",
+      "scope": "Info and timeline, and observed Download PDF link; legal-status and current-assignee labels not adopted as legal conclusions"
+    },
+    {
+      "id": "US6894359B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/77/7b/94/05abd941fa5c46/US6894359.pdf",
+      "kind": "grant_publication_pdf_mirror",
+      "publisher": "USPTO grant publication mirrored by Google",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "followed observed Google Patents Download PDF link and read PDF first-page extracted text",
+      "pageCount": 24,
+      "firstPageRead": true,
+      "visualInspectionClaimed": false,
+      "fullClaimsAnalysis": false
+    },
+    {
+      "id": "US6911682B2:google",
+      "url": "https://patents.google.com/patent/US6911682B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "opened full Google Patents page, not search snippet",
+      "scope": "Info and timeline, and observed Download PDF link; legal-status and current-assignee labels not adopted as legal conclusions"
+    },
+    {
+      "id": "US6911682B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/97/c0/05/ae65ad9c484cbe/US6911682.pdf",
+      "kind": "grant_publication_pdf_mirror",
+      "publisher": "USPTO grant publication mirrored by Google",
+      "accessedOn": "2026-11-06",
+      "accessMethod": "followed observed Google Patents Download PDF link and read PDF first-page extracted text",
+      "pageCount": 43,
+      "firstPageRead": true,
+      "visualInspectionClaimed": false,
+      "fullClaimsAnalysis": false
+    }
+  ],
+  "records": [
+    {
+      "stage14Order": 1,
+      "requestedPublicationNumber": "US8269263B2",
+      "outcome": "wrong_vendor_and_identity",
+      "original": {
+        "scriptSourceId": "local:stage14-script",
+        "canonicalSourceId": "local:canonical-json",
+        "titleEn": "Methods of transferring carbon nanotube layers to semiconductor substrates",
+        "priorityDate": "2010-08-06",
+        "grantDate": "2012-09-18",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "vendorId": "nantero",
+        "familyId": "nantero-nram-family",
+        "sourceSnapshotStatus": "captured_from_read_only_files",
+        "stage14ObjectText": "{\n    id: 'US8269263B2',\n    titleZh: '將碳奈米管層轉移至半導體基板之方法',\n    titleEn: 'Methods of transferring carbon nanotube layers to semiconductor substrates',\n    grantDate: '2012-09-18',\n    priorityDate: '2010-08-06',\n    inventors: 'Brent M. Segal; Thomas Rueckes',\n    assignee: 'Nantero, Inc.',\n    coreProblemZh: '生長基板與目標矽晶圓熱膨脹係數不匹配導致碳管織物斷裂。',\n    coreProblemEn: 'Thermal expansion mismatch between growth substrate and silicon tears CNT fabric.',\n    mechanismZh: '聚合物犧牲釋放層進行無應力冷壓轉印。',\n    mechanismEn: 'Sacrificial polymer release layer enabling stress-free cold transfer printing.',\n    claimFocusZh: '權利項 1 揭示利用熱解聚合物將完整碳奈米管網絡 100% 轉移至晶圓。',\n    claimFocusEn: 'Claim 1 discloses thermal release polymer transferring 100% of CNT mesh intact to wafer.',\n    categoryZh: '轉印製程項', categoryEn: 'Transfer Process Claim',\n    genZh: 'NRAM 製程專利', genEn: 'NRAM Process Patent',\n    page: 21, legalStatus: 'active'\n  }",
+        "canonicalRecordSnapshot": {
+          "id": "US8269263B2",
+          "title": "將碳奈米管層轉移至半導體基板之方法",
+          "grantDate": "2012-09-18",
+          "publicationDate": "2012-09-18",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2010-08-06",
+          "inventors": "Brent M. Segal; Thomas Rueckes",
+          "assignee": "Nantero, Inc.",
+          "url": "https://patents.google.com/patent/US8269263B2/en",
+          "coreProblem": "生長基板與目標矽晶圓熱膨脹係數不匹配導致碳管織物斷裂。",
+          "mechanism": "聚合物犧牲釋放層進行無應力冷壓轉印。",
+          "claimFocus": "權利項 1 揭示利用熱解聚合物將完整碳奈米管網絡 100% 轉移至晶圓。",
+          "patentCategory": "轉印製程項",
+          "patentCategoryEn": "Transfer Process Claim",
+          "generation": "NRAM 製程專利",
+          "generationEn": "NRAM Process Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "active",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US8269263B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/db/01/a5/db01a5187b45d4/US8269263.pdf",
+              "date": "2012-09-18",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 21 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "db01a5187b45d40a56e3ebe89542402d53b5a1e32d9aaff8367b98b41d72cc3d",
+              "page": 21
+            },
+            {
+              "title": "US8269263B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US8269263B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US8269263B2",
+            "url": "https://patents.google.com/patent/US8269263B2/en",
+            "note": "US8269263B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+            "source": {
+              "title": "US8269263B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/1a/0b/87/1a0b87cd3adabf/US8269263.pdf",
+              "date": "2012-09-18",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "verified": {
+        "publicationNumber": {
+          "value": "US8269263B2",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (10) Patent No.; Google Patents Publication number",
+          "unknownReason": null,
+          "note": null
+        },
+        "titleEn": {
+          "value": "High current density power field effect transistor",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (54)；保留題名用字並將全大寫改為一般大小寫",
+          "unknownReason": null,
+          "note": null
+        },
+        "inventors": {
+          "value": [
+            "Jian Li",
+            "King Owyang"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序，移除居住城市",
+          "unknownReason": null,
+          "note": null
+        },
+        "publicationAssignee": {
+          "value": "Vishay-Siliconix",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73) Assignee",
+          "unknownReason": null,
+          "note": "僅指授權公報刊載之受讓人，不等同目前權利人。"
+        },
+        "applicationNumber": {
+          "value": "US 12/119,367",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (21) Appl. No.; jurisdiction US",
+          "unknownReason": null,
+          "note": null
+        },
+        "filingDate": {
+          "value": "2008-05-12",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (22) Filed",
+          "unknownReason": null,
+          "note": null
+        },
+        "priorityDate": {
+          "value": "2008-05-12",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "公報 PDF 第 1 頁 (22) Filed；Google Patents Info / Priority date 與 timeline；封面未列更早相關申請。",
+          "unknownReason": null,
+          "note": "索引最早優先日與本案申請日相同；未作逐請求項優先權效力判斷。"
+        },
+        "grantDate": {
+          "value": "2012-09-18",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (45) Date of Patent; Google Patents Application granted",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/0a/8d/07/6011111a499d87/US8269263.pdf",
+          "status": "retrieved_and_identity_matched",
+          "sourceIds": [
+            "US8269263B2:google",
+            "US8269263B2:pdf"
+          ],
+          "locator": "Google Patents Download PDF link；開啟後為本案 (10) 所示公報",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfPageCount": {
+          "value": 10,
+          "status": "observed",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ],
+          "locator": "PDF retrieval page count",
+          "unknownReason": null,
+          "note": null
+        },
+        "relatedApplicationEntries": {
+          "value": [],
+          "status": "partial_front_page_entries_only",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ],
+          "locator": "本次封面未見較早相關申請；空陣列非證明無相關案",
+          "unknownReason": null,
+          "note": null
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:google",
+            "US8269263B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未核對完整各國優先權鏈、法定同族定義與全部分案/延續案；不可沿用原 globalFamily 敘述。"
+        },
+        "currentLegalOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:google",
+            "US8269263B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "公報受讓人是歷史身分；未取得並逐件審閱最新 USPTO 讓與文件及權利鏈。Google current assignee 不是法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:google"
+          ],
+          "locator": null,
+          "unknownReason": "未核對維持費、拋棄、期限調整/延長、terminal disclaimer、重審或其他相關程序。Google status 帶有免責說明。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:google",
+            "US8269263B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未完成法定期間與相關程序核對。"
+        },
+        "pdfSHA256": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "本次未下載 PDF 位元組並計算雜湊；不得把既有 SHA 字串視為已核實。"
+        },
+        "claimAnalysis": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "此任務僅核對書目身分；原 coreProblem、mechanism、claimFocus、claim page 及 productLink 未經本次權利項分析。"
+        }
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Methods of transferring carbon nanotube layers to semiconductor substrates",
+          "observed": "High current density power field effect transistor",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2010-08-06",
+          "observed": "2008-05-12",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "different_people",
+          "original": "Brent M. Segal; Thomas Rueckes",
+          "observed": [
+            "Jian Li",
+            "King Owyang"
+          ],
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "mismatch",
+          "original": "Nantero, Inc.",
+          "observed": "Vishay-Siliconix",
+          "sourceIds": [
+            "US8269263B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2012-09-18",
+          "observed": "2012-09-18",
+          "sourceIds": [
+            "US8269263B2:pdf",
+            "US8269263B2:google"
+          ]
+        },
+        {
+          "field": "existingPdfUrls",
+          "status": "different_from_observed_download_link",
+          "observed": "https://patentimages.storage.googleapis.com/0a/8d/07/6011111a499d87/US8269263.pdf",
+          "sourceIds": [
+            "US8269263B2:google",
+            "US8269263B2:pdf"
+          ],
+          "note": "原 researchSources 和 correctedFrom PDF URL 會保留於 snapshot；本次未逐一請求舊 URL，不能宣稱舊 URL HTTP 404。"
+        }
+      ]
+    },
+    {
+      "stage14Order": 2,
+      "requestedPublicationNumber": "US6835591B2",
+      "outcome": "nantero_publication_metadata_wrong",
+      "original": {
+        "scriptSourceId": "local:stage14-script",
+        "canonicalSourceId": "local:canonical-json",
+        "titleEn": "Methods of making nanotube fabrics and suspensions",
+        "priorityDate": "2001-12-14",
+        "grantDate": "2004-12-28",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "vendorId": "nantero",
+        "familyId": "nantero-nram-family",
+        "sourceSnapshotStatus": "captured_from_read_only_files",
+        "stage14ObjectText": "{\n    id: 'US6835591B2',\n    titleZh: '奈米碳管織物與懸浮液製造方法',\n    titleEn: 'Methods of making nanotube fabrics and suspensions',\n    grantDate: '2004-12-28',\n    priorityDate: '2001-12-14',\n    inventors: 'Brent M. Segal; Thomas Rueckes',\n    assignee: 'Nantero, Inc.',\n    coreProblemZh: '碳奈米管在溶劑中易團聚結塊無法均勻塗佈於晶圓表面。',\n    coreProblemEn: 'Carbon nanotubes aggregate into clusters preventing uniform wafer spin coating.',\n    mechanismZh: '表面活性劑分散液化學配方經超音波震盪達成單管均勻分散。',\n    mechanismEn: 'Surfactant-stabilized chemical suspension with ultrasonic debundling dispersion.',\n    claimFocusZh: '權利項 1 要求懸浮液金屬雜質低於 1ppb 且碳管團聚粒徑小於 50nm。',\n    claimFocusEn: 'Claim 1 requires suspension with metal impurities < 1ppb and aggregate size < 50nm.',\n    categoryZh: '化學配方項', categoryEn: 'Chemical Formulation Claim',\n    genZh: 'NRAM 材料專利', genEn: 'NRAM Material Patent',\n    page: 22, legalStatus: 'expired'\n  }",
+        "canonicalRecordSnapshot": {
+          "id": "US6835591B2",
+          "title": "奈米碳管織物與懸浮液製造方法",
+          "grantDate": "2004-12-28",
+          "publicationDate": "2004-12-28",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2001-12-14",
+          "inventors": "Brent M. Segal; Thomas Rueckes",
+          "assignee": "Nantero, Inc.",
+          "url": "https://patents.google.com/patent/US6835591B2/en",
+          "coreProblem": "碳奈米管在溶劑中易團聚結塊無法均勻塗佈於晶圓表面。",
+          "mechanism": "表面活性劑分散液化學配方經超音波震盪達成單管均勻分散。",
+          "claimFocus": "權利項 1 要求懸浮液金屬雜質低於 1ppb 且碳管團聚粒徑小於 50nm。",
+          "patentCategory": "化學配方項",
+          "patentCategoryEn": "Chemical Formulation Claim",
+          "generation": "NRAM 材料專利",
+          "generationEn": "NRAM Material Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "expired",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US6835591B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/d7/ed/70/d7ed707c16bb8a/US6835591.pdf",
+              "date": "2004-12-28",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 22 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "d7ed707c16bb8a8d507e3ec30171092d0fb5ee3cff71df5fa29fc110f78f0515",
+              "page": 22
+            },
+            {
+              "title": "US6835591B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US6835591B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US6835591B2",
+            "url": "https://patents.google.com/patent/US6835591B2/en",
+            "note": "US6835591B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+            "source": {
+              "title": "US6835591B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/1f/d1/e7/1fd1e78acfc341/US6835591.pdf",
+              "date": "2004-12-28",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "verified": {
+        "publicationNumber": {
+          "value": "US6835591B2",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (10) Patent No.; Google Patents Publication number",
+          "unknownReason": null,
+          "note": null
+        },
+        "titleEn": {
+          "value": "Methods of nanotube films and articles",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (54)；保留題名用字並將全大寫改為一般大小寫",
+          "unknownReason": null,
+          "note": null
+        },
+        "inventors": {
+          "value": [
+            "Thomas Rueckes",
+            "Brent M. Segal"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序，移除居住城市",
+          "unknownReason": null,
+          "note": null
+        },
+        "publicationAssignee": {
+          "value": "Nantero, Inc.",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73) Assignee",
+          "unknownReason": null,
+          "note": "僅指授權公報刊載之受讓人，不等同目前權利人。"
+        },
+        "applicationNumber": {
+          "value": "US 10/128,117",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (21) Appl. No.; jurisdiction US",
+          "unknownReason": null,
+          "note": null
+        },
+        "filingDate": {
+          "value": "2002-04-23",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (22) Filed",
+          "unknownReason": null,
+          "note": null
+        },
+        "priorityDate": {
+          "value": "2001-07-25",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "公報 PDF 第 1 頁 (63) Related U.S. Application Data；Google Patents Priority date。",
+          "unknownReason": null,
+          "note": "本案為三個 2001-07-25 申請案的 continuation-in-part；最早主張日不代表所有新增事項均享有該日。"
+        },
+        "grantDate": {
+          "value": "2004-12-28",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (45) Date of Patent; Google Patents Application granted",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/26/fb/db/4401317afab7d2/US6835591.pdf",
+          "status": "retrieved_and_identity_matched",
+          "sourceIds": [
+            "US6835591B2:google",
+            "US6835591B2:pdf"
+          ],
+          "locator": "Google Patents Download PDF link；開啟後為本案 (10) 所示公報",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfPageCount": {
+          "value": 39,
+          "status": "observed",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ],
+          "locator": "PDF retrieval page count",
+          "unknownReason": null,
+          "note": null
+        },
+        "relatedApplicationEntries": {
+          "value": [
+            {
+              "relationship": "continuation-in-part",
+              "applicationNumber": "09/915,093",
+              "filingDate": "2001-07-25"
+            },
+            {
+              "relationship": "continuation-in-part",
+              "applicationNumber": "09/915,173",
+              "filingDate": "2001-07-25"
+            },
+            {
+              "relationship": "continuation-in-part",
+              "applicationNumber": "09/915,095",
+              "filingDate": "2001-07-25"
+            }
+          ],
+          "status": "partial_front_page_entries_only",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 Related Application / Foreign Priority Data",
+          "unknownReason": null,
+          "note": null
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:google",
+            "US6835591B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未核對完整各國優先權鏈、法定同族定義與全部分案/延續案；不可沿用原 globalFamily 敘述。"
+        },
+        "currentLegalOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:google",
+            "US6835591B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "公報受讓人是歷史身分；未取得並逐件審閱最新 USPTO 讓與文件及權利鏈。Google current assignee 不是法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:google"
+          ],
+          "locator": null,
+          "unknownReason": "未核對維持費、拋棄、期限調整/延長、terminal disclaimer、重審或其他相關程序。Google status 帶有免責說明。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:google",
+            "US6835591B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未完成法定期間與相關程序核對。"
+        },
+        "pdfSHA256": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "本次未下載 PDF 位元組並計算雜湊；不得把既有 SHA 字串視為已核實。"
+        },
+        "claimAnalysis": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "此任務僅核對書目身分；原 coreProblem、mechanism、claimFocus、claim page 及 productLink 未經本次權利項分析。"
+        }
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Methods of making nanotube fabrics and suspensions",
+          "observed": "Methods of nanotube films and articles",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2001-12-14",
+          "observed": "2001-07-25",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "same_people_different_order",
+          "original": "Brent M. Segal; Thomas Rueckes",
+          "observed": [
+            "Thomas Rueckes",
+            "Brent M. Segal"
+          ],
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "matches_publication_assignee",
+          "original": "Nantero, Inc.",
+          "observed": "Nantero, Inc.",
+          "sourceIds": [
+            "US6835591B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2004-12-28",
+          "observed": "2004-12-28",
+          "sourceIds": [
+            "US6835591B2:pdf",
+            "US6835591B2:google"
+          ]
+        },
+        {
+          "field": "existingPdfUrls",
+          "status": "different_from_observed_download_link",
+          "observed": "https://patentimages.storage.googleapis.com/26/fb/db/4401317afab7d2/US6835591.pdf",
+          "sourceIds": [
+            "US6835591B2:google",
+            "US6835591B2:pdf"
+          ],
+          "note": "原 researchSources 和 correctedFrom PDF URL 會保留於 snapshot；本次未逐一請求舊 URL，不能宣稱舊 URL HTTP 404。"
+        }
+      ]
+    },
+    {
+      "stage14Order": 3,
+      "requestedPublicationNumber": "US6888773B2",
+      "outcome": "wrong_vendor_and_identity",
+      "original": {
+        "scriptSourceId": "local:stage14-script",
+        "canonicalSourceId": "local:canonical-json",
+        "titleEn": "Hybrid circuit having nanotubes and electromechanical memory elements",
+        "priorityDate": "2002-04-23",
+        "grantDate": "2005-05-03",
+        "inventors": "Thomas Rueckes; Brent M. Segal",
+        "assignee": "Nantero, Inc.",
+        "vendorId": "nantero",
+        "familyId": "nantero-nram-family",
+        "sourceSnapshotStatus": "captured_from_read_only_files",
+        "stage14ObjectText": "{\n    id: 'US6888773B2',\n    titleZh: '具奈米管與機電記憶元件之混合電路',\n    titleEn: 'Hybrid circuit having nanotubes and electromechanical memory elements',\n    grantDate: '2005-05-03',\n    priorityDate: '2002-04-23',\n    inventors: 'Thomas Rueckes; Brent M. Segal',\n    assignee: 'Nantero, Inc.',\n    coreProblemZh: '奈米碳管機電切換信號與標準矽基 CMOS 邏輯電位不匹配。',\n    coreProblemEn: 'CNT electromechanical switching signal levels mismatch standard CMOS logic.',\n    mechanismZh: '前段 MOSFET 開關結合後段懸空 CNT 帶狀電極之混合集成架構。',\n    mechanismEn: 'Front-end MOSFET switches paired with back-end suspended CNT ribbon electrodes.',\n    claimFocusZh: '權利項 1 涵蓋金屬接點直接沉積於碳管織物表面之無歐姆損耗界面。',\n    claimFocusEn: 'Claim 1 covers direct metal contact deposition on CNT fabric forming non-ohmic contact.',\n    categoryZh: '混合電路項', categoryEn: 'Hybrid Circuit Claim',\n    genZh: 'NRAM 架構專利', genEn: 'NRAM Architecture Patent',\n    page: 15, legalStatus: 'expired'\n  }",
+        "canonicalRecordSnapshot": {
+          "id": "US6888773B2",
+          "title": "具奈米管與機電記憶元件之混合電路",
+          "grantDate": "2005-05-03",
+          "publicationDate": "2005-05-03",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2002-04-23",
+          "inventors": "Thomas Rueckes; Brent M. Segal",
+          "assignee": "Nantero, Inc.",
+          "url": "https://patents.google.com/patent/US6888773B2/en",
+          "coreProblem": "奈米碳管機電切換信號與標準矽基 CMOS 邏輯電位不匹配。",
+          "mechanism": "前段 MOSFET 開關結合後段懸空 CNT 帶狀電極之混合集成架構。",
+          "claimFocus": "權利項 1 涵蓋金屬接點直接沉積於碳管織物表面之無歐姆損耗界面。",
+          "patentCategory": "混合電路項",
+          "patentCategoryEn": "Hybrid Circuit Claim",
+          "generation": "NRAM 架構專利",
+          "generationEn": "NRAM Architecture Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "expired",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US6888773B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/6d/96/2b/6d962b2a4eb92a/US6888773.pdf",
+              "date": "2005-05-03",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 15 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "6d962b2a4eb92ad0d23fa3653f47a0cdefcfafef16e80bbd49f48cfdba5d5bba",
+              "page": 15
+            },
+            {
+              "title": "US6888773B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US6888773B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US6888773B2",
+            "url": "https://patents.google.com/patent/US6888773B2/en",
+            "note": "US6888773B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+            "source": {
+              "title": "US6888773B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/92/f0/f4/92f0f4e3e9332f/US6888773.pdf",
+              "date": "2005-05-03",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Thomas Rueckes; Brent M. Segal。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "verified": {
+        "publicationNumber": {
+          "value": "US6888773B2",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (10) Patent No.; Google Patents Publication number",
+          "unknownReason": null,
+          "note": null
+        },
+        "titleEn": {
+          "value": "Semiconductor memory device and erase method for memory array",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (54)；保留題名用字並將全大寫改為一般大小寫",
+          "unknownReason": null,
+          "note": null
+        },
+        "inventors": {
+          "value": [
+            "Hidenori Morimoto"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序，移除居住城市",
+          "unknownReason": null,
+          "note": null
+        },
+        "publicationAssignee": {
+          "value": "Sharp Kabushiki Kaisha",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73) Assignee",
+          "unknownReason": null,
+          "note": "僅指授權公報刊載之受讓人，不等同目前權利人。"
+        },
+        "applicationNumber": {
+          "value": "US 10/729,735",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (21) Appl. No.; jurisdiction US",
+          "unknownReason": null,
+          "note": null
+        },
+        "filingDate": {
+          "value": "2003-12-05",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (22) Filed",
+          "unknownReason": null,
+          "note": null
+        },
+        "priorityDate": {
+          "value": "2002-12-05",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "公報 PDF 第 1 頁 (30) Foreign Application Priority Data；Google Patents Priority date。",
+          "unknownReason": null,
+          "note": "公報主張日本申請 2002-353732，日期 2002-12-05；未作優先權效力判斷。"
+        },
+        "grantDate": {
+          "value": "2005-05-03",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (45) Date of Patent; Google Patents Application granted",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/35/8b/33/e13940765e39af/US6888773.pdf",
+          "status": "retrieved_and_identity_matched",
+          "sourceIds": [
+            "US6888773B2:google",
+            "US6888773B2:pdf"
+          ],
+          "locator": "Google Patents Download PDF link；開啟後為本案 (10) 所示公報",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfPageCount": {
+          "value": 20,
+          "status": "observed",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ],
+          "locator": "PDF retrieval page count",
+          "unknownReason": null,
+          "note": null
+        },
+        "relatedApplicationEntries": {
+          "value": [
+            {
+              "relationship": "foreign_priority",
+              "jurisdiction": "JP",
+              "applicationNumber": "2002-353732",
+              "filingDate": "2002-12-05"
+            }
+          ],
+          "status": "partial_front_page_entries_only",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 Related Application / Foreign Priority Data",
+          "unknownReason": null,
+          "note": null
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:google",
+            "US6888773B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未核對完整各國優先權鏈、法定同族定義與全部分案/延續案；不可沿用原 globalFamily 敘述。"
+        },
+        "currentLegalOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:google",
+            "US6888773B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "公報受讓人是歷史身分；未取得並逐件審閱最新 USPTO 讓與文件及權利鏈。Google current assignee 不是法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:google"
+          ],
+          "locator": null,
+          "unknownReason": "未核對維持費、拋棄、期限調整/延長、terminal disclaimer、重審或其他相關程序。Google status 帶有免責說明。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:google",
+            "US6888773B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未完成法定期間與相關程序核對。"
+        },
+        "pdfSHA256": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "本次未下載 PDF 位元組並計算雜湊；不得把既有 SHA 字串視為已核實。"
+        },
+        "claimAnalysis": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "此任務僅核對書目身分；原 coreProblem、mechanism、claimFocus、claim page 及 productLink 未經本次權利項分析。"
+        }
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Hybrid circuit having nanotubes and electromechanical memory elements",
+          "observed": "Semiconductor memory device and erase method for memory array",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2002-04-23",
+          "observed": "2002-12-05",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "different_people",
+          "original": "Thomas Rueckes; Brent M. Segal",
+          "observed": [
+            "Hidenori Morimoto"
+          ],
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "mismatch",
+          "original": "Nantero, Inc.",
+          "observed": "Sharp Kabushiki Kaisha",
+          "sourceIds": [
+            "US6888773B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2005-05-03",
+          "observed": "2005-05-03",
+          "sourceIds": [
+            "US6888773B2:pdf",
+            "US6888773B2:google"
+          ]
+        },
+        {
+          "field": "existingPdfUrls",
+          "status": "different_from_observed_download_link",
+          "observed": "https://patentimages.storage.googleapis.com/35/8b/33/e13940765e39af/US6888773.pdf",
+          "sourceIds": [
+            "US6888773B2:google",
+            "US6888773B2:pdf"
+          ],
+          "note": "原 researchSources 和 correctedFrom PDF URL 會保留於 snapshot；本次未逐一請求舊 URL，不能宣稱舊 URL HTTP 404。"
+        }
+      ]
+    },
+    {
+      "stage14Order": 4,
+      "requestedPublicationNumber": "US6894359B2",
+      "outcome": "wrong_vendor_and_identity",
+      "original": {
+        "scriptSourceId": "local:stage14-script",
+        "canonicalSourceId": "local:canonical-json",
+        "titleEn": "Non-volatile electromechanical memory cell having carbon nanotube ribbons",
+        "priorityDate": "2002-07-25",
+        "grantDate": "2005-05-17",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "vendorId": "nantero",
+        "familyId": "nantero-nram-family",
+        "sourceSnapshotStatus": "captured_from_read_only_files",
+        "stage14ObjectText": "{\n    id: 'US6894359B2',\n    titleZh: '具碳奈米管帶之非揮發性機電記憶單元',\n    titleEn: 'Non-volatile electromechanical memory cell having carbon nanotube ribbons',\n    grantDate: '2005-05-17',\n    priorityDate: '2002-07-25',\n    inventors: 'Brent M. Segal; Thomas Rueckes',\n    assignee: 'Nantero, Inc.',\n    coreProblemZh: '懸空奈米碳管在反覆彎曲接觸時容易產生永久疲勞斷裂。',\n    coreProblemEn: 'Suspended CNT ribbons suffer mechanical fatigue and rupture during repetitive deflection.',\n    mechanismZh: '微小空腔懸空長度與凡得瓦力吸引能之精確力學比例設計。',\n    mechanismEn: 'Mechanical scaling ratio matching cavity suspension length to van der Waals adhesion.',\n    claimFocusZh: '權利項 1 界定懸空碳管長度與空腔深度比在 5:1 至 12:1 之間。',\n    claimFocusEn: 'Claim 1 defines suspended ribbon length to cavity depth ratio between 5:1 and 12:1.',\n    categoryZh: '機電結構項', categoryEn: 'Electromechanical Structure',\n    genZh: 'NRAM 核心專利', genEn: 'NRAM Foundational Patent',\n    page: 20, legalStatus: 'expired'\n  }",
+        "canonicalRecordSnapshot": {
+          "id": "US6894359B2",
+          "title": "具碳奈米管帶之非揮發性機電記憶單元",
+          "grantDate": "2005-05-17",
+          "publicationDate": "2005-05-17",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2002-07-25",
+          "inventors": "Brent M. Segal; Thomas Rueckes",
+          "assignee": "Nantero, Inc.",
+          "url": "https://patents.google.com/patent/US6894359B2/en",
+          "coreProblem": "懸空奈米碳管在反覆彎曲接觸時容易產生永久疲勞斷裂。",
+          "mechanism": "微小空腔懸空長度與凡得瓦力吸引能之精確力學比例設計。",
+          "claimFocus": "權利項 1 界定懸空碳管長度與空腔深度比在 5:1 至 12:1 之間。",
+          "patentCategory": "機電結構項",
+          "patentCategoryEn": "Electromechanical Structure",
+          "generation": "NRAM 核心專利",
+          "generationEn": "NRAM Foundational Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "expired",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US6894359B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/f9/14/b6/f914b60b0b4ee3/US6894359.pdf",
+              "date": "2005-05-17",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 20 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "f914b60b0b4ee38210bc4518ab13029009de772fdc786a21a3327abd32ff0b9e",
+              "page": 20
+            },
+            {
+              "title": "US6894359B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US6894359B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US6894359B2",
+            "url": "https://patents.google.com/patent/US6894359B2/en",
+            "note": "US6894359B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+            "source": {
+              "title": "US6894359B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/d1/83/6a/d1836a27d025bc/US6894359.pdf",
+              "date": "2005-05-17",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "verified": {
+        "publicationNumber": {
+          "value": "US6894359B2",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (10) Patent No.; Google Patents Publication number",
+          "unknownReason": null,
+          "note": null
+        },
+        "titleEn": {
+          "value": "Sensitivity control for nanotube sensors",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (54)；保留題名用字並將全大寫改為一般大小寫",
+          "unknownReason": null,
+          "note": null
+        },
+        "inventors": {
+          "value": [
+            "Keith Bradley",
+            "Philip G. Collins",
+            "Jean-Christophe P. Gabriel",
+            "George Gruner",
+            "Alexander Star"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序，移除居住城市",
+          "unknownReason": null,
+          "note": null
+        },
+        "publicationAssignee": {
+          "value": "Nanomix, Inc.",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73) Assignee",
+          "unknownReason": null,
+          "note": "僅指授權公報刊載之受讓人，不等同目前權利人。"
+        },
+        "applicationNumber": {
+          "value": "US 10/280,265",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (21) Appl. No.; jurisdiction US",
+          "unknownReason": null,
+          "note": null
+        },
+        "filingDate": {
+          "value": "2002-10-26",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (22) Filed",
+          "unknownReason": null,
+          "note": null
+        },
+        "priorityDate": {
+          "value": "2002-09-04",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "公報 PDF 第 1 頁 (60) Related U.S. Application Data；Google Patents Priority date。",
+          "unknownReason": null,
+          "note": "公報列美國 provisional 60/408,412，日期 2002-09-04；未作優先權效力判斷。"
+        },
+        "grantDate": {
+          "value": "2005-05-17",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (45) Date of Patent; Google Patents Application granted",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/77/7b/94/05abd941fa5c46/US6894359.pdf",
+          "status": "retrieved_and_identity_matched",
+          "sourceIds": [
+            "US6894359B2:google",
+            "US6894359B2:pdf"
+          ],
+          "locator": "Google Patents Download PDF link；開啟後為本案 (10) 所示公報",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfPageCount": {
+          "value": 24,
+          "status": "observed",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ],
+          "locator": "PDF retrieval page count",
+          "unknownReason": null,
+          "note": null
+        },
+        "relatedApplicationEntries": {
+          "value": [
+            {
+              "relationship": "provisional_priority",
+              "jurisdiction": "US",
+              "applicationNumber": "60/408,412",
+              "filingDate": "2002-09-04"
+            }
+          ],
+          "status": "partial_front_page_entries_only",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 Related Application / Foreign Priority Data",
+          "unknownReason": null,
+          "note": null
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:google",
+            "US6894359B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未核對完整各國優先權鏈、法定同族定義與全部分案/延續案；不可沿用原 globalFamily 敘述。"
+        },
+        "currentLegalOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:google",
+            "US6894359B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "公報受讓人是歷史身分；未取得並逐件審閱最新 USPTO 讓與文件及權利鏈。Google current assignee 不是法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:google"
+          ],
+          "locator": null,
+          "unknownReason": "未核對維持費、拋棄、期限調整/延長、terminal disclaimer、重審或其他相關程序。Google status 帶有免責說明。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:google",
+            "US6894359B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未完成法定期間與相關程序核對。"
+        },
+        "pdfSHA256": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "本次未下載 PDF 位元組並計算雜湊；不得把既有 SHA 字串視為已核實。"
+        },
+        "claimAnalysis": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "此任務僅核對書目身分；原 coreProblem、mechanism、claimFocus、claim page 及 productLink 未經本次權利項分析。"
+        }
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Non-volatile electromechanical memory cell having carbon nanotube ribbons",
+          "observed": "Sensitivity control for nanotube sensors",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2002-07-25",
+          "observed": "2002-09-04",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "different_people",
+          "original": "Brent M. Segal; Thomas Rueckes",
+          "observed": [
+            "Keith Bradley",
+            "Philip G. Collins",
+            "Jean-Christophe P. Gabriel",
+            "George Gruner",
+            "Alexander Star"
+          ],
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "mismatch",
+          "original": "Nantero, Inc.",
+          "observed": "Nanomix, Inc.",
+          "sourceIds": [
+            "US6894359B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2005-05-17",
+          "observed": "2005-05-17",
+          "sourceIds": [
+            "US6894359B2:pdf",
+            "US6894359B2:google"
+          ]
+        },
+        {
+          "field": "existingPdfUrls",
+          "status": "different_from_observed_download_link",
+          "observed": "https://patentimages.storage.googleapis.com/77/7b/94/05abd941fa5c46/US6894359.pdf",
+          "sourceIds": [
+            "US6894359B2:google",
+            "US6894359B2:pdf"
+          ],
+          "note": "原 researchSources 和 correctedFrom PDF URL 會保留於 snapshot；本次未逐一請求舊 URL，不能宣稱舊 URL HTTP 404。"
+        }
+      ]
+    },
+    {
+      "stage14Order": 5,
+      "requestedPublicationNumber": "US6911682B2",
+      "outcome": "nantero_publication_metadata_wrong",
+      "original": {
+        "scriptSourceId": "local:stage14-script",
+        "canonicalSourceId": "local:canonical-json",
+        "titleEn": "Cross-point memory array utilizing carbon nanotube switching layers",
+        "priorityDate": "2002-10-18",
+        "grantDate": "2005-06-28",
+        "inventors": "Thomas Rueckes; Brent M. Segal",
+        "assignee": "Nantero, Inc.",
+        "vendorId": "nantero",
+        "familyId": "nantero-nram-family",
+        "sourceSnapshotStatus": "captured_from_read_only_files",
+        "stage14ObjectText": "{\n    id: 'US6911682B2',\n    titleZh: '利用碳奈米管切換層之交叉點記憶陣列',\n    titleEn: 'Cross-point memory array utilizing carbon nanotube switching layers',\n    grantDate: '2005-06-28',\n    priorityDate: '2002-10-18',\n    inventors: 'Thomas Rueckes; Brent M. Segal',\n    assignee: 'Nantero, Inc.',\n    coreProblemZh: '交叉點陣列中未選取單元之漏電流（Sneak Path）降低讀取訊噪比。',\n    coreProblemEn: 'Sneak path leakage currents in cross-point arrays severely degrade read SNR.',\n    mechanismZh: 'CNT 帶狀織物於電極交叉處具備本質高度非線性導通臨界閾值。',\n    mechanismEn: 'CNT fabric inherently exhibiting high non-linear threshold conduction at cross points.',\n    claimFocusZh: '權利項 1 限定讀取偏壓小於靜電吸引拉入電壓（Pull-in Voltage）之 50%。',\n    claimFocusEn: 'Claim 1 restricts read sensing bias to < 50% of electrostatic pull-in voltage.',\n    categoryZh: '交叉陣列項', categoryEn: 'Cross-Point Array Claim',\n    genZh: 'NRAM 陣列專利', genEn: 'NRAM Array Patent',\n    page: 17, legalStatus: 'expired'\n  }",
+        "canonicalRecordSnapshot": {
+          "id": "US6911682B2",
+          "title": "利用碳奈米管切換層之交叉點記憶陣列",
+          "grantDate": "2005-06-28",
+          "publicationDate": "2005-06-28",
+          "publicationType": "grant",
+          "identityRole": "assignee",
+          "priorityDate": "2002-10-18",
+          "inventors": "Thomas Rueckes; Brent M. Segal",
+          "assignee": "Nantero, Inc.",
+          "url": "https://patents.google.com/patent/US6911682B2/en",
+          "coreProblem": "交叉點陣列中未選取單元之漏電流（Sneak Path）降低讀取訊噪比。",
+          "mechanism": "CNT 帶狀織物於電極交叉處具備本質高度非線性導通臨界閾值。",
+          "claimFocus": "權利項 1 限定讀取偏壓小於靜電吸引拉入電壓（Pull-in Voltage）之 50%。",
+          "patentCategory": "交叉陣列項",
+          "patentCategoryEn": "Cross-Point Array Claim",
+          "generation": "NRAM 陣列專利",
+          "generationEn": "NRAM Array Patent",
+          "tier": 2,
+          "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+          "legalStatus": "expired",
+          "expirationDate": "本次未核定",
+          "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+          "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+          "reviewedOn": "2026-10-15",
+          "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+          "researchSources": [
+            {
+              "title": "US6911682B2 · 公報原件",
+              "url": "https://patentimages.storage.googleapis.com/81/85/9c/81859c93d54ef4/US6911682.pdf",
+              "date": "2005-06-28",
+              "dateKind": "published",
+              "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 17 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+              "pdfSHA256": "81859c93d54ef4d32c9f77111045fe0a09348ec19c74f55aab1c678147c317ff",
+              "page": 17
+            },
+            {
+              "title": "US6911682B2 · 索引狀態查閱",
+              "url": "https://patents.google.com/patent/US6911682B2/en",
+              "date": "2026-10-15",
+              "dateKind": "checked",
+              "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+            }
+          ],
+          "correctedFrom": {
+            "id": "US6911682B2",
+            "url": "https://patents.google.com/patent/US6911682B2/en",
+            "note": "US6911682B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+            "source": {
+              "title": "US6911682B2 · 首頁身分核對",
+              "url": "https://patentimages.storage.googleapis.com/61/b5/eb/61b5eb0d3d3c81/US6911682.pdf",
+              "date": "2005-06-28",
+              "dateKind": "published",
+              "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Thomas Rueckes; Brent M. Segal。",
+              "page": 1
+            }
+          }
+        }
+      },
+      "verified": {
+        "publicationNumber": {
+          "value": "US6911682B2",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (10) Patent No.; Google Patents Publication number",
+          "unknownReason": null,
+          "note": null
+        },
+        "titleEn": {
+          "value": "Electromechanical three-trace junction devices",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (54)；保留題名用字並將全大寫改為一般大小寫",
+          "unknownReason": null,
+          "note": null
+        },
+        "inventors": {
+          "value": [
+            "Thomas Rueckes",
+            "Brent M. Segal",
+            "Darren K. Brock"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序，移除居住城市",
+          "unknownReason": null,
+          "note": null
+        },
+        "publicationAssignee": {
+          "value": "Nantero, Inc.",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73) Assignee",
+          "unknownReason": null,
+          "note": "僅指授權公報刊載之受讓人，不等同目前權利人。"
+        },
+        "applicationNumber": {
+          "value": "US 10/033,323",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (21) Appl. No.; jurisdiction US",
+          "unknownReason": null,
+          "note": null
+        },
+        "filingDate": {
+          "value": "2001-12-28",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (22) Filed",
+          "unknownReason": null,
+          "note": null
+        },
+        "priorityDate": {
+          "value": "2001-12-28",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "公報 PDF 第 1 頁 (22) Filed；Google Patents Info / Priority date 與 timeline；封面未列更早相關申請。",
+          "unknownReason": null,
+          "note": "索引最早優先日與本案申請日相同；未作逐請求項優先權效力判斷。"
+        },
+        "grantDate": {
+          "value": "2005-06-28",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ],
+          "locator": "PDF 第 1 頁 (45) Date of Patent; Google Patents Application granted",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/97/c0/05/ae65ad9c484cbe/US6911682.pdf",
+          "status": "retrieved_and_identity_matched",
+          "sourceIds": [
+            "US6911682B2:google",
+            "US6911682B2:pdf"
+          ],
+          "locator": "Google Patents Download PDF link；開啟後為本案 (10) 所示公報",
+          "unknownReason": null,
+          "note": null
+        },
+        "pdfPageCount": {
+          "value": 43,
+          "status": "observed",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ],
+          "locator": "PDF retrieval page count",
+          "unknownReason": null,
+          "note": null
+        },
+        "relatedApplicationEntries": {
+          "value": [],
+          "status": "partial_front_page_entries_only",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ],
+          "locator": "本次封面未見較早相關申請；空陣列非證明無相關案",
+          "unknownReason": null,
+          "note": null
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:google",
+            "US6911682B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未核對完整各國優先權鏈、法定同族定義與全部分案/延續案；不可沿用原 globalFamily 敘述。"
+        },
+        "currentLegalOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:google",
+            "US6911682B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "公報受讓人是歷史身分；未取得並逐件審閱最新 USPTO 讓與文件及權利鏈。Google current assignee 不是法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:google"
+          ],
+          "locator": null,
+          "unknownReason": "未核對維持費、拋棄、期限調整/延長、terminal disclaimer、重審或其他相關程序。Google status 帶有免責說明。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:google",
+            "US6911682B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "未完成法定期間與相關程序核對。"
+        },
+        "pdfSHA256": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "本次未下載 PDF 位元組並計算雜湊；不得把既有 SHA 字串視為已核實。"
+        },
+        "claimAnalysis": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ],
+          "locator": null,
+          "unknownReason": "此任務僅核對書目身分；原 coreProblem、mechanism、claimFocus、claim page 及 productLink 未經本次權利項分析。"
+        }
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Cross-point memory array utilizing carbon nanotube switching layers",
+          "observed": "Electromechanical three-trace junction devices",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2002-10-18",
+          "observed": "2001-12-28",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "missing_Darren_K_Brock",
+          "original": "Thomas Rueckes; Brent M. Segal",
+          "observed": [
+            "Thomas Rueckes",
+            "Brent M. Segal",
+            "Darren K. Brock"
+          ],
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "matches_publication_assignee",
+          "original": "Nantero, Inc.",
+          "observed": "Nantero, Inc.",
+          "sourceIds": [
+            "US6911682B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2005-06-28",
+          "observed": "2005-06-28",
+          "sourceIds": [
+            "US6911682B2:pdf",
+            "US6911682B2:google"
+          ]
+        },
+        {
+          "field": "existingPdfUrls",
+          "status": "different_from_observed_download_link",
+          "observed": "https://patentimages.storage.googleapis.com/97/c0/05/ae65ad9c484cbe/US6911682.pdf",
+          "sourceIds": [
+            "US6911682B2:google",
+            "US6911682B2:pdf"
+          ],
+          "note": "原 researchSources 和 correctedFrom PDF URL 會保留於 snapshot；本次未逐一請求舊 URL，不能宣稱舊 URL HTTP 404。"
+        }
+      ]
+    }
+  ],
+  "snapshotCapturedAtUtc": "2026-11-06T02:10:02.6365809Z"
+}

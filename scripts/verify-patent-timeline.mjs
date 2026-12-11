@@ -14,9 +14,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 for (const [language, atlasFile, dataFile] of [['zh', 'nvm-technology-atlas-zh.html', 'data/nvm-vendor-patent-maps.json'], ['en', 'nvm-technology-atlas.html', 'data/nvm-vendor-patent-maps-en.json']]) {
   const html = read(atlasFile);
   const data = JSON.parse(read(dataFile));
-  const records = new Map(data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents.map(patent => [patent.id, {vendor: vendor.id, patent}]))));
+  const allRecords = new Map(data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents.map(patent => [patent.id, {vendor: vendor.id, patent}]))));
+  // 首頁未印載優先權日的紀錄（已核准清空）不列入時間軸；頁面以同一條件篩選，並寫明未列入筆數。
+  const records = new Map([...allRecords].filter(([, record]) => typeof record.patent.priorityDate === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(record.patent.priorityDate)));
   const section = html.match(/<section class="nvm-priority-timeline"[\s\S]*?<\/section>/)?.[0] || '';
   const viewBox = section.match(/<svg viewBox="0 0 1000 (\d+)"/);
+  const unknownCount = data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents)).filter(patent => !(typeof patent.priorityDate === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(patent.priorityDate))).length;
+  note(section.includes(language === 'zh' ? `${unknownCount} 筆優先權日未知，未列入時間軸。` : `${unknownCount} records with unknown priority dates are excluded from the timeline.`), `時間軸寫明未列入的優先權日未知筆數（${language}）`, {unknownCount});
   const years = [...records.values()].map(record => Number(record.patent.priorityDate.slice(0, 4)));
   const first = Math.floor(Math.min(...years) / 5) * 5;
   const last = Math.ceil((Math.max(...years) + 1) / 5) * 5;
@@ -42,7 +46,7 @@ for (const [language, atlasFile, dataFile] of [['zh', 'nvm-technology-atlas-zh.h
   note(viewBox && dots === records.size && !problems.length, `時間軸每一點對回既有資料（${language}）`, {dots, records: records.size, problems: problems.slice(0, 5)});
   note(['active', 'expired', 'unverified'].every(status => legend[status] === expected(status)) && tableRows === data.vendors.length, `圖例與表格統計和資料相同（${language}）`, {legend, tableRows});
   // 不推算到期年：時間軸不得出現任何一筆的期滿日欄位值，點上也只帶狀態、編號與優先權日。
-  const termValues = [...new Set([...records.values()].map(record => record.patent.expirationDate))];
+  const termValues = [...new Set([...allRecords.values()].map(record => record.patent.expirationDate))];
   const dotAttributes = [...new Set([...section.matchAll(/<circle class="nvm-timeline-dot"([^>]*)>/g)].flatMap(match => [...match[1].matchAll(/ ([a-z-]+)=/g)].map(attribute => attribute[1])))];
   note(termValues.every(value => !section.includes(value)) && JSON.stringify(dotAttributes) === JSON.stringify(['data-status', 'data-id', 'data-priority', 'cx', 'cy', 'r']), `時間軸不使用期滿日（${language}）`, {termValues, dotAttributes});
   const rights = [...html.matchAll(/<span class="nvm-patent-rights" title="([^"]*)">([^<]*)<\/span>/g)];
@@ -75,7 +79,7 @@ try {
         legend: section.querySelector('.nvm-timeline-legend').checkVisibility()
       };
     });
-    note(layout.visible && layout.pageOverflow <= 1 && layout.dots === 477 && layout.drawn && layout.legend && layout.smallestText >= 11 && (width > 900 || (layout.scrollable && layout.focusable)), `時間軸版面（${language} ${width}）`, layout);
+    note(layout.visible && layout.pageOverflow <= 1 && layout.dots === JSON.parse(read('data/nvm-vendor-patent-maps.json')).vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents)).filter(patent => typeof patent.priorityDate === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(patent.priorityDate)).length && layout.drawn && layout.legend && layout.smallestText >= 11 && (width > 900 || (layout.scrollable && layout.focusable)), `時間軸版面（${language} ${width}）`, layout);
     await page.close();
   }
 } finally {

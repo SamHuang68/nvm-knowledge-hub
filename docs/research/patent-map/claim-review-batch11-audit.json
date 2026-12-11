@@ -1,0 +1,1946 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch11",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch11-audit.json",
+  "selection": {
+    "status": "two-existing-source-reviewed-records-selected",
+    "selectedAtUtc": "2026-11-07T18:31:08.248006+00:00",
+    "actualCatalogAtSelection": 720,
+    "sourceReviewedAtSelection": 243,
+    "claimReviewsAtSelection": 21,
+    "selected": [
+      {
+        "id": "US6580642B1",
+        "vendor": "sst",
+        "selectionRationaleBeforeClaimLength": "Erase/tunneling-injector operation complements reviewed programming and array/process subjects.",
+        "pdfSHA256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41",
+        "publicationSourceUrl": "https://patentimages.storage.googleapis.com/e5/eb/2d/c2fe6d9e66af88/US6580642.pdf"
+      },
+      {
+        "id": "US8467227B1",
+        "vendor": "crossbar",
+        "selectionRationaleBeforeClaimLength": "Heterogeneous resistive switching-layer fabrication/structure complements reviewed programming circuitry.",
+        "pdfSHA256": "7af7e2d1de3d837d3d7b83579a6321865ed40b09ddac99d2d2a518f474f3efde",
+        "publicationSourceUrl": "https://patentimages.storage.googleapis.com/8d/c7/79/05009db11388d5/US8467227.pdf"
+      }
+    ],
+    "exclusions": "No newly selected SST eight; no network/download. Selection follows topic coverage before reviewing Claim length. Claim10 already actually applied.",
+    "codeAtSelection": {
+      "patent-builder-helper.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\patent-builder-helper.mjs",
+        "bytes": 29464,
+        "sha256": "0968e0fb046d4f74e2a68f5e9c684062f1592b148141716447407e33ce609339"
+      },
+      "nvm-vendor-patent-maps-ui.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\nvm-vendor-patent-maps-ui.mjs",
+        "bytes": 97902,
+        "sha256": "5b3a6128c009195db03c93e25835241937533ac7e0fb9f4011ac7ecc8c6e8c8d"
+      },
+      "nvm-historical-attribution.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\nvm-historical-attribution.mjs",
+        "bytes": 11019,
+        "sha256": "4f7d6b0726b4cecdca9a0763980ea0b415af90d9ec9a3434787c995695ad9520"
+      }
+    },
+    "localTestPlan": "Three new-case tests via direct node --test once after source freeze: source/image/bilingual builder contract; exact preservation and bad evidence; bilingual render. No verification_gate invocation and no old/full suite.",
+    "productWrites": false
+  },
+  "parentVisualReview": {
+    "path": "claim-review-batch11\\parent-sst-cross-review.json",
+    "bytes": 2821,
+    "sha256": "a1bdd8ddcde4c4497bb583b49ab099532bc7056d7ea666dda1d38b8ee652e0f8"
+  },
+  "crossReviews": [
+    {
+      "path": "claim-review-batch11\\crossbar-independent-review.json",
+      "bytes": 5266,
+      "sha256": "080e81f3230bcd9f06307dcdd492ec9580269bde483fdd0c6ad0c30c836fea84"
+    },
+    {
+      "path": "claim-review-batch11\\sst-cross-review.json",
+      "bytes": 8757,
+      "sha256": "a3f2c5ade229e7d5c23feeb4f6142516749757aa01982790647f45f0bebc7650"
+    }
+  ],
+  "rootIndependentClaimPageReview": {
+    "path": "claim-review-batch11\\attributed-root-page-review.json",
+    "bytes": 1976,
+    "sha256": "d1f1b1490d3b868b0f46cb5ebedceda34a3874a46ecf34810d30773381ad961a"
+  },
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US8467227B1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent original-PDF review",
+      "recordedAtUtc": "2026-11-07T18:36:12.669165+00:00",
+      "reviewLevel": "Claim 1 text and bounded figure/specification alignment; Tier 2 retained",
+      "integrationStatus": "task-only-not-applied",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\US8467227B1.pdf",
+        "bytes": 2380509,
+        "sha256": "7af7e2d1de3d837d3d7b83579a6321865ed40b09ddac99d2d2a518f474f3efde",
+        "url": "https://patentimages.storage.googleapis.com/8d/c7/79/05009db11388d5/US8467227.pdf",
+        "pageCount": 24,
+        "originalSource": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch03-crossbar\\US8467227B1.pdf",
+        "originalReviewPath": "claim-review-batch11\\crossbar\\US8467227B1.pdf",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\US8467227B1.pdf"
+      },
+      "selectionEvidence": {
+        "source": "claim-review-batch11\\selection-contract.json",
+        "reason": "Heterogeneous switching-material structure complements previously reviewed programming circuitry; selected before reading claim length."
+      },
+      "claim1": {
+        "text": "1. A non-volatile memory device, comprising:\na first electrode;\na resistive switching material stack overlying the first electrode, the resistive switching material stack comprising a first resistive switching material and a second resistive switching material, wherein the first resistive switching material overlies the first electrode, wherein the first resistive switching material overlying the second resistive switching material, the first resistive switching material being characterized by a first switching voltage, the first switching voltage being characterized at least by a first amplitude, the second resistive switching material being characterized by a second switching voltage, the second switching voltage being characterized at least by a second amplitude, wherein a second amplitude is no greater than the first amplitude; and\na second electrode comprising at least a metal material overlying the first resistive switching material, the metal material being physically and electrically in contact with the first resistive switching material.",
+        "sourceSegments": [
+          {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          }
+        ],
+        "normalization": "Visual transcription; line-wrap hyphenation joined, whitespace normalized. Preserve printed first-material overlying grammar and a second amplitude; no silent grammatical or inequality repair.",
+        "pdfSHA256": "7af7e2d1de3d837d3d7b83579a6321865ed40b09ddac99d2d2a518f474f3efde",
+        "transcriptFile": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\claim1-transcript.txt",
+          "bytes": 1067,
+          "sha256": "1412c24c9ad4249f5650c7cdb93ba8565e8a4adb0c513a99a766d79be671ba56",
+          "originalPath": "claim-review-batch11\\crossbar\\claim1-transcript.txt"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "visualReviewDepth": {
+        "allPages": "Contact-sheet structural screening of all 24 pages, including image-only certificate screening; not a full line-by-line reading of all specification pages.",
+        "claims": [
+          23,
+          24
+        ],
+        "positiveFigurePages": [
+          5,
+          8
+        ],
+        "componentExplanationPages": [
+          6,
+          7
+        ],
+        "necessarySpecificationPages": [
+          18,
+          19,
+          20
+        ],
+        "drawingInventory": {
+          "printedDrawingSheetCount": 11,
+          "frontPage": 1,
+          "frontPageImage": {
+            "path": "claim-review-batch11\\crossbar\\page-1.png",
+            "bytes": 267254,
+            "sha256": "83215c0ed4f9cb95767c38c6b2ce2a9e05ad5e8c83da87da2797cc1c6d7eef2d"
+          },
+          "coverageMode": "all-11-drawing-sheets-structurally-screened; figures1-5 examined in full-size images",
+          "drawingSheets": [
+            {
+              "sheetNumber": 1,
+              "page": 5,
+              "figureLabels": [
+                "1"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-5.png",
+                "bytes": 75546,
+                "sha256": "c0ff815f5e7269f8dcea14bdd713e98564d6ddf8d4313e9d95a497b26a415fe1"
+              },
+              "visualReview": "full-size"
+            },
+            {
+              "sheetNumber": 2,
+              "page": 6,
+              "figureLabels": [
+                "2",
+                "2A"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-6.png",
+                "bytes": 127698,
+                "sha256": "a992d256e794ae08a563205f40b9deea100c806e2c994cf38ba3d6b67108e58f"
+              },
+              "visualReview": "full-size"
+            },
+            {
+              "sheetNumber": 3,
+              "page": 7,
+              "figureLabels": [
+                "3",
+                "3A"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-7.png",
+                "bytes": 137154,
+                "sha256": "9e5f85a2d3129fb1de3f48ecab93b854ebe90b805080dc11103decf05cc7e7b5"
+              },
+              "visualReview": "full-size"
+            },
+            {
+              "sheetNumber": 4,
+              "page": 8,
+              "figureLabels": [
+                "4",
+                "4A",
+                "5",
+                "5a"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-8.png",
+                "bytes": 152302,
+                "sha256": "6b40d6c6e217210932d7ccfdcec61ce9d5c2ec4a946b90cc403827dfc41a6b7e"
+              },
+              "visualReview": "full-size"
+            },
+            {
+              "sheetNumber": 5,
+              "page": 9,
+              "figureLabels": [
+                "6",
+                "6a",
+                "7",
+                "7a"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-9.png",
+                "bytes": 137220,
+                "sha256": "d34c0f2638480073e4f84b9b6c27affb4d82e052cf1ff8397113e624de0ae7cd"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 6,
+              "page": 10,
+              "figureLabels": [
+                "8",
+                "8a"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-10.png",
+                "bytes": 76286,
+                "sha256": "08c29b6547c66deef5fd0710bf3d84626691593e10a76200e3cc3bd0b241c98b"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 7,
+              "page": 11,
+              "figureLabels": [
+                "9"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-11.png",
+                "bytes": 32895,
+                "sha256": "bb198b5c549d2ed61c3ea9d8d24337209d14866d2fd909f294a4cdd7c3e752ad"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 8,
+              "page": 12,
+              "figureLabels": [
+                "10",
+                "11"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-12.png",
+                "bytes": 62526,
+                "sha256": "cbaf039adfd66b76f1b4d075151f81e9bf7eeb0b9323d84db83a5e5a9fa591ae"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 9,
+              "page": 13,
+              "figureLabels": [
+                "12"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-13.png",
+                "bytes": 146499,
+                "sha256": "6acb2337ddd30fff255e299526b6774c3a908bd0948e939a5c8aea9ceffff44b"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 10,
+              "page": 14,
+              "figureLabels": [
+                "13",
+                "14"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-14.png",
+                "bytes": 269966,
+                "sha256": "658a11c1ce0c7cad184d95de99efe8ed030f25b5fac735222cb37cfa0b07abc8"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            },
+            {
+              "sheetNumber": 11,
+              "page": 15,
+              "figureLabels": [
+                "15"
+              ],
+              "pageImage": {
+                "path": "claim-review-batch11\\crossbar\\page-15.png",
+                "bytes": 146670,
+                "sha256": "06a5934d1d23f974551c8ecba726867c2890c1056f08b4b63f7d4a8812a7a1d6"
+              },
+              "visualReview": "contact-sheet structural inventory"
+            }
+          ],
+          "briefDescription": {
+            "pages": [
+              18
+            ],
+            "printedColumns": [
+              5,
+              6
+            ],
+            "image": {
+              "path": "claim-review-batch11\\crossbar\\page-18.png",
+              "bytes": 473489,
+              "sha256": "910b3267a4a4a398ddfb3aa976787225cdccaaae24c4fd7f1f280f4f15bad7c2"
+            },
+            "observation": "Summary of drawings lists Figure1;2/2A;3/3A;4–8A;9;10;11;12;13–15. All main figures1–15 accounted for."
+          }
+        }
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 5,
+          "discussionPage": 19,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖1 的第一電極102、第二電極104、堆疊110及第一/第二材料106/108直接支持雙層結構與上下位置。金屬接觸的文字在 p19 欄7；圖本身未量測兩振幅或證明數值關係。",
+            "en": "Figure 1 identifies first/second electrodes 102/104, stack 110 and first/second materials 106/108, directly supporting the structure and ordering. Metal-contact language is at p19 column 7; the drawing does not measure the amplitudes or prove their numerical relationship."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 6,
+          "discussionPage": 19,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖2/2A 用非晶矽206與金屬區210/絲212說明第一材料的單層元件及切換曲線；不是完整雙層主項的獨立證據。非晶矽、絲狀機制及曲線閾值屬實施例/附屬項。",
+            "en": "Figures 2/2A use amorphous silicon 206 and metal region 210/filament 212 to explain a single-material device and its switching curve. They are not standalone evidence of the complete two-material claim. Amorphous silicon, the filament mechanism and depicted thresholds remain embodiment/dependent details."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 7,
+          "discussionPage": 19,
+          "discussionColumn": 8,
+          "note": {
+            "zh": "圖3/3A 示固態電解質302、電極306/308與絲310，解釋第二材料單獨切換。固態電解質與導電絲不是 Claim 1 的必需材料/機制；完整堆疊另見圖1及圖4/4A。",
+            "en": "Figures 3/3A show solid electrolyte 302, electrodes 306/308 and filament 310 to explain the second material separately. Solid electrolyte and filaments are not mandatory materials/mechanisms in Claim 1; see Figures 1 and 4/4A for the combined stack."
+          }
+        }
+      ],
+      "additionalFigureAlignment": [
+        {
+          "figures": [
+            "4",
+            "4A",
+            "5",
+            "5a"
+          ],
+          "page": 8,
+          "discussionPages": [
+            19,
+            20
+          ],
+          "printedColumns": [
+            8,
+            9
+          ],
+          "note": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees."
+        }
+      ],
+      "limitations": [
+        {
+          "number": 1,
+          "zh": "Claim 1 是非揮發性記憶元件的裝置主項，明列第一電極；不是製造、寫入或抹除方法。",
+          "en": "Claim 1 is an apparatus claim to a non-volatile memory device and expressly includes a first electrode; it is not a fabrication, writing or erasing method.",
+          "verbatimClaimSegment": "A non-volatile memory device, comprising:",
+          "claimSource": {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          },
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              5,
+              8,
+              19,
+              20
+            ],
+            "figures": [
+              "1",
+              "4",
+              "4A"
+            ],
+            "qualification": "Structure illustrated; voltage comparison expressed in claim text, not measured by drawings. No single figure establishes every limitation."
+          },
+          "boundary": "Page 23 columns 15–16: Claim 2 adds first-material resistance/state relationships; Claim 3 adds leakage suppression by the second material; Claim 4 adds second-resistance dependence on the two switching voltages. Claim 5 specifies amorphous silicon and about 1.5–4 V; Claims 6–8 add a solid electrolyte, material species and about 0.1–2 V. Claim 9 lists metals; Claims 10–14 add metal regions, forming, a conductive path and filament extension/retraction. Claim 15 is a separate writing method: its first amplitude greater than the second must not replace Claim 1’s non-strict comparison. Claims 18 and 20 on pages 23–24 are separate erasing and reading methods."
+        },
+        {
+          "number": 2,
+          "zh": "第一電極上方有電阻切換材料堆疊，包含第一及第二電阻切換材料。",
+          "en": "A resistive switching material stack overlies the first electrode and comprises first and second resistive switching materials.",
+          "verbatimClaimSegment": "a resistive switching material stack overlying the first electrode",
+          "claimSource": {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          },
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              5,
+              8,
+              19,
+              20
+            ],
+            "figures": [
+              "1",
+              "4",
+              "4A"
+            ],
+            "qualification": "Structure illustrated; voltage comparison expressed in claim text, not measured by drawings. No single figure establishes every limitation."
+          },
+          "boundary": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees."
+        },
+        {
+          "number": 3,
+          "zh": "原文同時寫第一切換材料位於第一電極上方，以及「wherein the first resistive switching material overlying the second resistive switching material」。保留原句文法，不擅改材料順序或加入直接接觸要求。",
+          "en": "The printed claim says the first switching material overlies the first electrode and then uses “wherein the first resistive switching material overlying the second resistive switching material”. Preserve that grammar/order; do not add direct contact between the materials and the first electrode.",
+          "verbatimClaimSegment": "wherein the first resistive switching material overlies the first electrode, wherein the first resistive switching material overlying the second resistive switching material",
+          "claimSource": {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          },
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              5,
+              8,
+              19,
+              20
+            ],
+            "figures": [
+              "1",
+              "4",
+              "4A"
+            ],
+            "qualification": "Structure illustrated; voltage comparison expressed in claim text, not measured by drawings. No single figure establishes every limitation."
+          },
+          "boundary": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees."
+        },
+        {
+          "number": 4,
+          "zh": "第一及第二材料各有其切換電壓及振幅，第二振幅不大於第一振幅，包含相等；不改成僅嚴格小於。",
+          "en": "Each switching material has its respective switching voltage characterized at least by an amplitude. The second amplitude is no greater than the first, permitting equality; do not replace this with a strict inequality.",
+          "verbatimClaimSegment": "wherein a second amplitude is no greater than the first amplitude",
+          "claimSource": {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          },
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              5,
+              8,
+              19,
+              20
+            ],
+            "figures": [
+              "1",
+              "4",
+              "4A"
+            ],
+            "qualification": "Structure illustrated; voltage comparison expressed in claim text, not measured by drawings. No single figure establishes every limitation."
+          },
+          "boundary": "Page 23 columns 15–16: Claim 2 adds first-material resistance/state relationships; Claim 3 adds leakage suppression by the second material; Claim 4 adds second-resistance dependence on the two switching voltages. Claim 5 specifies amorphous silicon and about 1.5–4 V; Claims 6–8 add a solid electrolyte, material species and about 0.1–2 V. Claim 9 lists metals; Claims 10–14 add metal regions, forming, a conductive path and filament extension/retraction. Claim 15 is a separate writing method: its first amplitude greater than the second must not replace Claim 1’s non-strict comparison. Claims 18 and 20 on pages 23–24 are separate erasing and reading methods."
+        },
+        {
+          "number": 5,
+          "zh": "第二電極包含至少一種位於第一切換材料上方的金屬材料；該金屬與第一切換材料具有物理及電性接觸。",
+          "en": "The second electrode comprises at least a metal material overlying the first switching material, with that metal physically and electrically in contact with the first switching material.",
+          "verbatimClaimSegment": "the metal material being physically and electrically in contact with the first resistive switching material.",
+          "claimSource": {
+            "page": 23,
+            "printedColumn": 15,
+            "scope": "entire Claim 1; ends before Claim 2 in same column"
+          },
+          "positiveEmbodimentAlignment": {
+            "pages": [
+              5,
+              8,
+              19,
+              20
+            ],
+            "figures": [
+              "1",
+              "4",
+              "4A"
+            ],
+            "qualification": "Structure illustrated; voltage comparison expressed in claim text, not measured by drawings. No single figure establishes every limitation."
+          },
+          "boundary": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 保護非揮發性記憶元件結構：兩種電阻切換材料位於兩電極間，第一材料在第二材料上方，兩者切換電壓的第二振幅不大於第一振幅，且第二電極的金屬與第一材料物理及電性接觸。特定材料、電壓數值、漏電抑制與導電絲機制不能由實施例自動升為主項限制。此為技術文本核對，不是法律解釋。",
+          "limitations": [
+            "Claim 1 是非揮發性記憶元件的裝置主項，明列第一電極；不是製造、寫入或抹除方法。",
+            "第一電極上方有電阻切換材料堆疊，包含第一及第二電阻切換材料。",
+            "原文同時寫第一切換材料位於第一電極上方，以及「wherein the first resistive switching material overlying the second resistive switching material」。保留原句文法，不擅改材料順序或加入直接接觸要求。",
+            "第一及第二材料各有其切換電壓及振幅，第二振幅不大於第一振幅，包含相等；不改成僅嚴格小於。",
+            "第二電極包含至少一種位於第一切換材料上方的金屬材料；該金屬與第一切換材料具有物理及電性接觸。"
+          ],
+          "dependentClaimBoundary": "p23 欄15–16：Claim 2 加入第一材料電阻與狀態關係；Claim 3 加入第二材料抑制漏電；Claim 4 加入第二電阻對兩切換電壓的相依。Claim 5 才限定非晶矽與約 1.5–4 V；Claims 6–8 加固態電解質、特定材料與約 0.1–2 V；Claim 9 列金屬種類；Claims 10–14 加金屬區域、成形、導電路徑及導電絲伸縮。Claim 15 是另一獨立寫入方法，其第一振幅大於第二振幅不能改寫 Claim 1 的不大於關係；p23–24 的 Claims 18、20 分別是另立的抹除、讀取方法。",
+          "specificationBoundary": "圖1（p5；p19 欄7）以 102/104 電極及 106/108 材料示意雙層堆疊，支持結構對齊但不是量測結果。圖2/2A（p6；p19 欄7–8）及圖3/3A（p7；p19 欄8）分別用非晶矽與固態電解質的單一材料元件說明切換，不是每張都包含 Claim 1 的雙材料堆疊。圖4/4A/5（p8；p19 欄8至 p20 欄9）正向示範雙層堆疊及金屬區域；其成形、導電絲、材料選擇和操作順序仍屬實施例或附屬項。p19 欄8 實施例寫 |Vth1.1| > |Vth2.1|，不能把 Claim 1 的相等情形排除。漏電、整流、讀取擾動及 CMOS 相容性的效果敘述未轉為主項性能保證。",
+          "unknowns": "現權利人、法律狀態、有效性、權利項優先權、審查歷程、完整全球同族、品牌產品、自由實施及實測性能未核實。原 PDF 24 頁已做結構視讀，含 11 張圖紙，末頁為 Claims 18–21 延續與結尾，未見附加更正證書；未查另行發布更正或後續程序。維持 Tier 2，原書目與 notes 不改；這不是全案技術或法律結案。"
+        },
+        "en": {
+          "summary": "Claim 1 concerns a non-volatile memory device structure: two resistive switching materials between electrodes, the first material overlying the second, a second switching-voltage amplitude no greater than the first, and second-electrode metal physically and electrically contacting the first material. Particular materials, numerical voltages, leakage suppression and filament mechanisms are not automatically imported from embodiments. This is technical textual review, not legal claim construction.",
+          "limitations": [
+            "Claim 1 is an apparatus claim to a non-volatile memory device and expressly includes a first electrode; it is not a fabrication, writing or erasing method.",
+            "A resistive switching material stack overlies the first electrode and comprises first and second resistive switching materials.",
+            "The printed claim says the first switching material overlies the first electrode and then uses “wherein the first resistive switching material overlying the second resistive switching material”. Preserve that grammar/order; do not add direct contact between the materials and the first electrode.",
+            "Each switching material has its respective switching voltage characterized at least by an amplitude. The second amplitude is no greater than the first, permitting equality; do not replace this with a strict inequality.",
+            "The second electrode comprises at least a metal material overlying the first switching material, with that metal physically and electrically in contact with the first switching material."
+          ],
+          "dependentClaimBoundary": "Page 23 columns 15–16: Claim 2 adds first-material resistance/state relationships; Claim 3 adds leakage suppression by the second material; Claim 4 adds second-resistance dependence on the two switching voltages. Claim 5 specifies amorphous silicon and about 1.5–4 V; Claims 6–8 add a solid electrolyte, material species and about 0.1–2 V. Claim 9 lists metals; Claims 10–14 add metal regions, forming, a conductive path and filament extension/retraction. Claim 15 is a separate writing method: its first amplitude greater than the second must not replace Claim 1’s non-strict comparison. Claims 18 and 20 on pages 23–24 are separate erasing and reading methods.",
+          "specificationBoundary": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees.",
+          "unknowns": "Current title, legal status, validity, claim-specific priority entitlement, prosecution history, complete global family, branded product, freedom to operate and measured performance remain unverified. Structural visual screening covered all 24 supplied PDF pages, including 11 drawing sheets. The final page continues Claims 18–21 and ends the document; no appended correction certificate was observed. Separately issued corrections or later proceedings were not searched. Retain Tier 2 and original bibliography/notes; this is not full technical or legal dossier completion."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US8467227B1",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 24,
+        "source": {
+          "title": "US8467227B1 - Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/8d/c7/79/05009db11388d5/US8467227.pdf",
+          "date": "2013-06-18",
+          "dateKind": "published",
+          "page": 23,
+          "printedColumn": 15,
+          "pdfSHA256": "7af7e2d1de3d837d3d7b83579a6321865ed40b09ddac99d2d2a518f474f3efde"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch11-audit.json#US8467227B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 保護非揮發性記憶元件結構：兩種電阻切換材料位於兩電極間，第一材料在第二材料上方，兩者切換電壓的第二振幅不大於第一振幅，且第二電極的金屬與第一材料物理及電性接觸。特定材料、電壓數值、漏電抑制與導電絲機制不能由實施例自動升為主項限制。此為技術文本核對，不是法律解釋。",
+            "limitations": [
+              "Claim 1 是非揮發性記憶元件的裝置主項，明列第一電極；不是製造、寫入或抹除方法。",
+              "第一電極上方有電阻切換材料堆疊，包含第一及第二電阻切換材料。",
+              "原文同時寫第一切換材料位於第一電極上方，以及「wherein the first resistive switching material overlying the second resistive switching material」。保留原句文法，不擅改材料順序或加入直接接觸要求。",
+              "第一及第二材料各有其切換電壓及振幅，第二振幅不大於第一振幅，包含相等；不改成僅嚴格小於。",
+              "第二電極包含至少一種位於第一切換材料上方的金屬材料；該金屬與第一切換材料具有物理及電性接觸。"
+            ],
+            "dependentClaimBoundary": "p23 欄15–16：Claim 2 加入第一材料電阻與狀態關係；Claim 3 加入第二材料抑制漏電；Claim 4 加入第二電阻對兩切換電壓的相依。Claim 5 才限定非晶矽與約 1.5–4 V；Claims 6–8 加固態電解質、特定材料與約 0.1–2 V；Claim 9 列金屬種類；Claims 10–14 加金屬區域、成形、導電路徑及導電絲伸縮。Claim 15 是另一獨立寫入方法，其第一振幅大於第二振幅不能改寫 Claim 1 的不大於關係；p23–24 的 Claims 18、20 分別是另立的抹除、讀取方法。",
+            "specificationBoundary": "圖1（p5；p19 欄7）以 102/104 電極及 106/108 材料示意雙層堆疊，支持結構對齊但不是量測結果。圖2/2A（p6；p19 欄7–8）及圖3/3A（p7；p19 欄8）分別用非晶矽與固態電解質的單一材料元件說明切換，不是每張都包含 Claim 1 的雙材料堆疊。圖4/4A/5（p8；p19 欄8至 p20 欄9）正向示範雙層堆疊及金屬區域；其成形、導電絲、材料選擇和操作順序仍屬實施例或附屬項。p19 欄8 實施例寫 |Vth1.1| > |Vth2.1|，不能把 Claim 1 的相等情形排除。漏電、整流、讀取擾動及 CMOS 相容性的效果敘述未轉為主項性能保證。",
+            "unknowns": "現權利人、法律狀態、有效性、權利項優先權、審查歷程、完整全球同族、品牌產品、自由實施及實測性能未核實。原 PDF 24 頁已做結構視讀，含 11 張圖紙，末頁為 Claims 18–21 延續與結尾，未見附加更正證書；未查另行發布更正或後續程序。維持 Tier 2，原書目與 notes 不改；這不是全案技術或法律結案。"
+          },
+          "en": {
+            "summary": "Claim 1 concerns a non-volatile memory device structure: two resistive switching materials between electrodes, the first material overlying the second, a second switching-voltage amplitude no greater than the first, and second-electrode metal physically and electrically contacting the first material. Particular materials, numerical voltages, leakage suppression and filament mechanisms are not automatically imported from embodiments. This is technical textual review, not legal claim construction.",
+            "limitations": [
+              "Claim 1 is an apparatus claim to a non-volatile memory device and expressly includes a first electrode; it is not a fabrication, writing or erasing method.",
+              "A resistive switching material stack overlies the first electrode and comprises first and second resistive switching materials.",
+              "The printed claim says the first switching material overlies the first electrode and then uses “wherein the first resistive switching material overlying the second resistive switching material”. Preserve that grammar/order; do not add direct contact between the materials and the first electrode.",
+              "Each switching material has its respective switching voltage characterized at least by an amplitude. The second amplitude is no greater than the first, permitting equality; do not replace this with a strict inequality.",
+              "The second electrode comprises at least a metal material overlying the first switching material, with that metal physically and electrically in contact with the first switching material."
+            ],
+            "dependentClaimBoundary": "Page 23 columns 15–16: Claim 2 adds first-material resistance/state relationships; Claim 3 adds leakage suppression by the second material; Claim 4 adds second-resistance dependence on the two switching voltages. Claim 5 specifies amorphous silicon and about 1.5–4 V; Claims 6–8 add a solid electrolyte, material species and about 0.1–2 V. Claim 9 lists metals; Claims 10–14 add metal regions, forming, a conductive path and filament extension/retraction. Claim 15 is a separate writing method: its first amplitude greater than the second must not replace Claim 1’s non-strict comparison. Claims 18 and 20 on pages 23–24 are separate erasing and reading methods.",
+            "specificationBoundary": "Figure 1 (p5; p19 column 7) shows electrodes 102/104 and materials 106/108 as a two-material stack, supporting structural alignment but not a measured result. Figures 2/2A (p6; p19 columns 7–8) and 3/3A (p7; p19 column 8) separately explain switching in single-material amorphous-silicon and solid-electrolyte devices; neither alone depicts the whole claimed two-material stack. Figures 4/4A/5 (p8; p19 column 8 through p20 column 9) positively illustrate the combined stack and metal regions. Their forming, filaments, material choices and operating sequence remain embodiment/dependent-claim details. The embodiment inequality |Vth1.1| > |Vth2.1| at p19 column 8 does not exclude equality from Claim 1. Leakage, rectification, read-disturb and CMOS-compatibility statements are not converted into claimed performance guarantees.",
+            "unknowns": "Current title, legal status, validity, claim-specific priority entitlement, prosecution history, complete global family, branded product, freedom to operate and measured performance remain unverified. Structural visual screening covered all 24 supplied PDF pages, including 11 drawing sheets. The final page continues Claims 18–21 and ends the document; no appended correction certificate was observed. Separately issued corrections or later proceedings were not searched. Retain Tier 2 and original bibliography/notes; this is not full technical or legal dossier completion."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 5,
+            "discussionPage": 19,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "圖1 的第一電極102、第二電極104、堆疊110及第一/第二材料106/108直接支持雙層結構與上下位置。金屬接觸的文字在 p19 欄7；圖本身未量測兩振幅或證明數值關係。",
+              "en": "Figure 1 identifies first/second electrodes 102/104, stack 110 and first/second materials 106/108, directly supporting the structure and ordering. Metal-contact language is at p19 column 7; the drawing does not measure the amplitudes or prove their numerical relationship."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 6,
+            "discussionPage": 19,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "圖2/2A 用非晶矽206與金屬區210/絲212說明第一材料的單層元件及切換曲線；不是完整雙層主項的獨立證據。非晶矽、絲狀機制及曲線閾值屬實施例/附屬項。",
+              "en": "Figures 2/2A use amorphous silicon 206 and metal region 210/filament 212 to explain a single-material device and its switching curve. They are not standalone evidence of the complete two-material claim. Amorphous silicon, the filament mechanism and depicted thresholds remain embodiment/dependent details."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 7,
+            "discussionPage": 19,
+            "discussionColumn": 8,
+            "note": {
+              "zh": "圖3/3A 示固態電解質302、電極306/308與絲310，解釋第二材料單獨切換。固態電解質與導電絲不是 Claim 1 的必需材料/機制；完整堆疊另見圖1及圖4/4A。",
+              "en": "Figures 3/3A show solid electrolyte 302, electrodes 306/308 and filament 310 to explain the second material separately. Solid electrolyte and filaments are not mandatory materials/mechanisms in Claim 1; see Figures 1 and 4/4A for the combined stack."
+            }
+          }
+        ]
+      },
+      "dependentClaimSources": [
+        {
+          "page": 23,
+          "printedColumns": [
+            15,
+            16
+          ],
+          "scope": "Claims2–14 boundary notes; independent15 writing and beginning18 erasing"
+        },
+        {
+          "page": 24,
+          "printedColumns": [
+            17,
+            18
+          ],
+          "scope": "independent18 continuation,19;independent20 reading,21"
+        }
+      ],
+      "correctionCertificateCheck": {
+        "textSearchPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "textSearchHits": [],
+        "visualScreening": "all24 via contact sheets; lastpage fullsize",
+        "lastPage": 24,
+        "observation": "Page24 contains claims continuation/end marks. No appended certificate seen in this supplied copy.",
+        "claim1Effect": "No supplied certificate amendment observed; separately issued certificates/later proceedings not searched."
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": "Only optional claimReview may be added; preserve every original record/source/notes and legal/globalFamily field. No product writes or new publications.",
+      "schemaCompatibility": "Existing figures-1-to-3-aligned branch; complete11-sheet inventory is supporting audit, and positive Figure4/4A remains explicit additional alignment.",
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\builder-input.json",
+          "bytes": 4113,
+          "sha256": "02a978fb328b7fb43e428e58f3fdaece4f94241b0858edd14f178cf599b06075",
+          "originalPath": "claim-review-batch11\\crossbar\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\claim1-transcript.txt",
+          "bytes": 1067,
+          "sha256": "1412c24c9ad4249f5650c7cdb93ba8565e8a4adb0c513a99a766d79be671ba56",
+          "originalPath": "claim-review-batch11\\crossbar\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\claimReview-object.json",
+          "bytes": 9800,
+          "sha256": "cbc5dc36d44105bdfa36d764c50b3d1e140219ad167c65a3efd3063b58d1cccf",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch11\\crossbar\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\contact-pages-1-6.png",
+          "bytes": 382541,
+          "sha256": "e9bf78a6ed7c7ea1b976fa5ad73abbd1efcb3643c50e7c862d627d47082db0bd",
+          "originalPath": "claim-review-batch11\\crossbar\\contact-pages-1-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\contact-pages-13-18.png",
+          "bytes": 426214,
+          "sha256": "0cb30939f3c8435025978810947b804fb91f4d57d16d700d1cd0ac36702e8b05",
+          "originalPath": "claim-review-batch11\\crossbar\\contact-pages-13-18.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\contact-pages-19-24.png",
+          "bytes": 562048,
+          "sha256": "b44d15f2289726c1a704477d06a0f39273d799941ea9586da90f8e3601af713e",
+          "originalPath": "claim-review-batch11\\crossbar\\contact-pages-19-24.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\contact-pages-7-12.png",
+          "bytes": 119931,
+          "sha256": "4842f718c4b8809156c56dbbc12722ec49c3ddb4ab91ec1119505729e351b1f7",
+          "originalPath": "claim-review-batch11\\crossbar\\contact-pages-7-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\drawing-sheet-inventory.json",
+          "bytes": 5683,
+          "sha256": "91ed10c90288275743b77c10d08493ffb70f1ee36651ccc54f22d408bc71675b",
+          "originalPath": "claim-review-batch11\\crossbar\\drawing-sheet-inventory.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-1-text.txt",
+          "bytes": 2952,
+          "sha256": "1539a7be88c008f9f9c8523e4ed6504c61010c5efadd0045437fde9ccba3cff4",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch11\\crossbar\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-1.png",
+          "bytes": 267254,
+          "sha256": "83215c0ed4f9cb95767c38c6b2ce2a9e05ad5e8c83da87da2797cc1c6d7eef2d",
+          "originalPath": "claim-review-batch11\\crossbar\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-10-text.txt",
+          "bytes": 127,
+          "sha256": "49c9149053dade03e509e47237ada1c12df7c758d7a53b4c5b84b99d0a257418",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch11\\crossbar\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-10.png",
+          "bytes": 76286,
+          "sha256": "08c29b6547c66deef5fd0710bf3d84626691593e10a76200e3cc3bd0b241c98b",
+          "originalPath": "claim-review-batch11\\crossbar\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-11-text.txt",
+          "bytes": 121,
+          "sha256": "8863308ef88fee7c1d3e32290f0b945a6766c22ee4e4624e5528c7d95b416507",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "claim-review-batch11\\crossbar\\page-11-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-11.png",
+          "bytes": 32895,
+          "sha256": "bb198b5c549d2ed61c3ea9d8d24337209d14866d2fd909f294a4cdd7c3e752ad",
+          "originalPath": "claim-review-batch11\\crossbar\\page-11.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-12-text.txt",
+          "bytes": 227,
+          "sha256": "0a5796de88d9d48ddf965185f2da477a0a84e299355c1297cc7d8f3b15b385fa",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "claim-review-batch11\\crossbar\\page-12-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-12.png",
+          "bytes": 62526,
+          "sha256": "cbaf039adfd66b76f1b4d075151f81e9bf7eeb0b9323d84db83a5e5a9fa591ae",
+          "originalPath": "claim-review-batch11\\crossbar\\page-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-13-text.txt",
+          "bytes": 90,
+          "sha256": "2a52aba68aa6244920656f3b26ab1f76d4bf122aa9ce86d8f0244fa39944cea1",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "claim-review-batch11\\crossbar\\page-13-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-13.png",
+          "bytes": 146499,
+          "sha256": "6acb2337ddd30fff255e299526b6774c3a908bd0948e939a5c8aea9ceffff44b",
+          "originalPath": "claim-review-batch11\\crossbar\\page-13.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-14-text.txt",
+          "bytes": 155,
+          "sha256": "3d2d6c04cf78814c3f5f904b1842e9da09231e1f92df56457df25ecfa5803f7b",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "claim-review-batch11\\crossbar\\page-14-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-14.png",
+          "bytes": 269966,
+          "sha256": "658a11c1ce0c7cad184d95de99efe8ed030f25b5fac735222cb37cfa0b07abc8",
+          "originalPath": "claim-review-batch11\\crossbar\\page-14.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-15-text.txt",
+          "bytes": 162,
+          "sha256": "aa944e3e16b9c8dfebacc04ace56e25b460c7b7485a87210fd09ee538a097b7a",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "claim-review-batch11\\crossbar\\page-15-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-15.png",
+          "bytes": 146670,
+          "sha256": "06a5934d1d23f974551c8ecba726867c2890c1056f08b4b63f7d4a8812a7a1d6",
+          "originalPath": "claim-review-batch11\\crossbar\\page-15.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-16-text.txt",
+          "bytes": 7213,
+          "sha256": "0772af77dbe8072a0860250f7263878cbabaff68bc9f742ad39b8f00160f9677",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 16,
+          "originalPath": "claim-review-batch11\\crossbar\\page-16-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-16.png",
+          "bytes": 467823,
+          "sha256": "bf6eaa1df3f53e47e53f403d97c7a956701d9d7e95d78e5424f0d1b6207cceed",
+          "originalPath": "claim-review-batch11\\crossbar\\page-16.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-17-text.txt",
+          "bytes": 8245,
+          "sha256": "16f36edfcd3f2d4c38dc52682ab68ec4932924b1869c3a1165c2b30bc1522d34",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 17,
+          "originalPath": "claim-review-batch11\\crossbar\\page-17-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-17.png",
+          "bytes": 500683,
+          "sha256": "d721a6cf0aa3583639a99dd7efc9bfdb46e1a5f0e958ae6ac16843e8cfa788ef",
+          "originalPath": "claim-review-batch11\\crossbar\\page-17.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-18-text.txt",
+          "bytes": 7438,
+          "sha256": "c6e4cf75f4d36bf204e20dfdf45b48d24b0aa660d0a16b29698e8cfd3f440d37",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 18,
+          "originalPath": "claim-review-batch11\\crossbar\\page-18-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-18.png",
+          "bytes": 473489,
+          "sha256": "910b3267a4a4a398ddfb3aa976787225cdccaaae24c4fd7f1f280f4f15bad7c2",
+          "originalPath": "claim-review-batch11\\crossbar\\page-18.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-19-text.txt",
+          "bytes": 8164,
+          "sha256": "64871f82991efee63695a4dda8fbb8533599e03ebaed5fdbf87b4906cbe2b1d5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 19,
+          "originalPath": "claim-review-batch11\\crossbar\\page-19-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-19.png",
+          "bytes": 498471,
+          "sha256": "ed414dc9ab5043559b20f6740eece303d274512dc9b78aa5fe1882e7fb06302c",
+          "originalPath": "claim-review-batch11\\crossbar\\page-19.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-2-text.txt",
+          "bytes": 6376,
+          "sha256": "6d1a38d41f7617cdb3817176b27c4d3e09eac97faf68b60eb70b896a3f3e3bd8",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch11\\crossbar\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-2.png",
+          "bytes": 372035,
+          "sha256": "d985987c646dfa0f2608a4a823b9c59f185178b8953922b24477883fb2995d66",
+          "originalPath": "claim-review-batch11\\crossbar\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-20-text.txt",
+          "bytes": 8342,
+          "sha256": "1846c190dcab2f9b4130040692b561b7e91b9ce7a599b4cf55b3b59d58dcf79d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 20,
+          "originalPath": "claim-review-batch11\\crossbar\\page-20-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-20.png",
+          "bytes": 494352,
+          "sha256": "f25dceee437ec355ff427ed6956fc77e1020fbf6f6e4337183345d3dc13185c6",
+          "originalPath": "claim-review-batch11\\crossbar\\page-20.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-21-text.txt",
+          "bytes": 8332,
+          "sha256": "985ccae1b613161559dd87efd17c1e78f97632bcf0130881b2f9270b0a037238",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 21,
+          "originalPath": "claim-review-batch11\\crossbar\\page-21-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-21.png",
+          "bytes": 493017,
+          "sha256": "7b27950a7d7ef371593552c6502dae6d18e7c22f80f3082361271d1f9ee92847",
+          "originalPath": "claim-review-batch11\\crossbar\\page-21.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-22-text.txt",
+          "bytes": 8240,
+          "sha256": "e275632c373e24f629cb52d40e406de4bff3947f0e0ac74f1ebb8278315fe047",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 22,
+          "originalPath": "claim-review-batch11\\crossbar\\page-22-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-22.png",
+          "bytes": 495902,
+          "sha256": "2b8bfaa976ee81769dfc73f0c22045ab3d17643d3d9e538f016e9ba3e007d23b",
+          "originalPath": "claim-review-batch11\\crossbar\\page-22.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-23-text.txt",
+          "bytes": 7386,
+          "sha256": "6fdfa826879ddc26a7b54d68f672a52ed68c53c3c965ba5aa563b4ce8b1ed851",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 23,
+          "originalPath": "claim-review-batch11\\crossbar\\page-23-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-23.png",
+          "bytes": 459562,
+          "sha256": "a3bcee9c034d00e839ebd13c47649d2df842eaa5f7bb8275ecf2da43330f3446",
+          "originalPath": "claim-review-batch11\\crossbar\\page-23.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-24-text.txt",
+          "bytes": 2667,
+          "sha256": "e820d4af9e4f660f66ef14828e9ac5292dd0039ab408675fc5644fb1549e5c25",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 24,
+          "originalPath": "claim-review-batch11\\crossbar\\page-24-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-24.png",
+          "bytes": 180199,
+          "sha256": "8ae3fabe2651c5e3b89a093d8a89a837423a336d74a12cb2d1d0474bfc778385",
+          "originalPath": "claim-review-batch11\\crossbar\\page-24.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-3-text.txt",
+          "bytes": 8238,
+          "sha256": "acc7c1a7428d6f467022962aeba4a736930ee9c20c908dc790ff20e653dc4324",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch11\\crossbar\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-3.png",
+          "bytes": 462849,
+          "sha256": "f4c2d3326209602e5b7e3b2c87489a9c6d6ebd4f7573cd0718c10b2e8c2410e6",
+          "originalPath": "claim-review-batch11\\crossbar\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-4-text.txt",
+          "bytes": 5997,
+          "sha256": "81b81ed8c27a718585dfc8ec9d44a3aaf4593ad35ca22b5c79cee76be97cf056",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch11\\crossbar\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-4.png",
+          "bytes": 347497,
+          "sha256": "0fd883b33b723b0b92bdd9439c6231311679a90357130d594125dfc5fccad213",
+          "originalPath": "claim-review-batch11\\crossbar\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-5-text.txt",
+          "bytes": 109,
+          "sha256": "f8ccd285bf37c1cea1a4896e28f8c7269204b1620aa3377f3c1ca5bcff969521",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch11\\crossbar\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-5.png",
+          "bytes": 75546,
+          "sha256": "c0ff815f5e7269f8dcea14bdd713e98564d6ddf8d4313e9d95a497b26a415fe1",
+          "originalPath": "claim-review-batch11\\crossbar\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-6-text.txt",
+          "bytes": 121,
+          "sha256": "42206f7c92423c82f4dd76abf74fea57e9c47639e8f90a231a9f2229138b49c0",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch11\\crossbar\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-6.png",
+          "bytes": 127698,
+          "sha256": "a992d256e794ae08a563205f40b9deea100c806e2c994cf38ba3d6b67108e58f",
+          "originalPath": "claim-review-batch11\\crossbar\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-7-text.txt",
+          "bytes": 135,
+          "sha256": "825a390ee16d15d2e57e24ab2a8cc96c1bfbb9d029cc7794132fcfa99df375e9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch11\\crossbar\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-7.png",
+          "bytes": 137154,
+          "sha256": "9e5f85a2d3129fb1de3f48ecab93b854ebe90b805080dc11103decf05cc7e7b5",
+          "originalPath": "claim-review-batch11\\crossbar\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-8-text.txt",
+          "bytes": 68,
+          "sha256": "ced37f4d5b4593a44cd5489de96557bf8e3055ecc2c3edac83a11b6b9eea9485",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch11\\crossbar\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-8.png",
+          "bytes": 152302,
+          "sha256": "6b40d6c6e217210932d7ccfdcec61ce9d5c2ec4a946b90cc403827dfc41a6b7e",
+          "originalPath": "claim-review-batch11\\crossbar\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-9-text.txt",
+          "bytes": 122,
+          "sha256": "a55e9a01f72385ce578dd52e81b7b0577efabcdd163f7259f0d58c9bcfb4796d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch11\\crossbar\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\page-9.png",
+          "bytes": 137220,
+          "sha256": "d34c0f2638480073e4f84b9b6c27affb4d82e052cf1ff8397113e624de0ae7cd",
+          "originalPath": "claim-review-batch11\\crossbar\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\record-en-before.json",
+          "bytes": 4489,
+          "sha256": "f833253f699b44841ecd73cbc85576b6a9e0a4bc57e22182653fefd7ea509b08",
+          "originalPath": "claim-review-batch11\\crossbar\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\record-zh-before.json",
+          "bytes": 4262,
+          "sha256": "a9c4c050ef84936dcc39c78a99c975c5e9c7eda0958b10b04d169e60719de824",
+          "originalPath": "claim-review-batch11\\crossbar\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\source-bibliography-record.json",
+          "bytes": 13517,
+          "sha256": "4fbbcc1527ed44ed415d7fa4c5b346c2c960e5b9f1a6568c58bb11464eb88460",
+          "originalPath": "claim-review-batch11\\crossbar\\source-bibliography-record.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\US8467227B1.pdf",
+          "bytes": 2380509,
+          "sha256": "7af7e2d1de3d837d3d7b83579a6321865ed40b09ddac99d2d2a518f474f3efde",
+          "originalPath": "claim-review-batch11\\crossbar\\US8467227B1.pdf"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar\\verified-publication-before.json",
+          "bytes": 2952,
+          "sha256": "d60591dd42b4acac7b48dbce2c408846a93e45c86b6bf79ae9b7bf5cf60344a8",
+          "originalPath": "claim-review-batch11\\crossbar\\verified-publication-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\crossbar-independent-review.json",
+          "bytes": 5266,
+          "sha256": "080e81f3230bcd9f06307dcdd492ec9580269bde483fdd0c6ad0c30c836fea84",
+          "originalPath": "claim-review-batch11\\crossbar-independent-review.json"
+        }
+      ],
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "independentCrossReview": {
+        "path": "claim-review-batch11\\crossbar-independent-review.json",
+        "bytes": 5266,
+        "sha256": "080e81f3230bcd9f06307dcdd492ec9580269bde483fdd0c6ad0c30c836fea84"
+      },
+      "independentAudit": {
+        "path": "claim-review-batch11\\crossbar\\audit.json",
+        "bytes": 56687,
+        "sha256": "e61f23f6d48abb6da1b6d5022017f16075b558033208072519c9e55a511a63f4"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US6580642B1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T18:33:58.295858+00:00",
+      "reviewLevel": "Complete Claim1 visual transcription and bounded technical/source alignment, not complete legal or all-claims analysis.",
+      "crossReviewStatus": "no-required-findings",
+      "frozenReview": true,
+      "source": {
+        "publicationId": "US6580642B1",
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\US6580642B1.pdf",
+        "bytes": 466394,
+        "sha256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\US6580642B1.pdf",
+        "pdfSHA256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41",
+        "pdfByteLength": 466394,
+        "pdfPageCount": 6,
+        "url": "https://patentimages.storage.googleapis.com/e5/eb/2d/c2fe6d9e66af88/US6580642.pdf",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/e5/eb/2d/c2fe6d9e66af88/US6580642.pdf",
+        "publicationDate": "2003-06-17",
+        "originalSavedSource": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch05-sst\\US6580642B1.pdf",
+          "bytes": 466394,
+          "sha256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41"
+        },
+        "origin": "Exact original saved PDF bytes; no network retrieval.",
+        "originalReviewPath": "claim-review-batch11\\sst\\US6580642B1.pdf"
+      },
+      "selectionEvidence": {
+        "publicationId": "US6580642B1",
+        "selectedBeforeClaimExtraction": true,
+        "savedAtUtc": "2026-11-07T18:30:51.727596+00:00",
+        "selectionBasis": "Representative erase/tunneling operation complements prior programming/current and array-structure reviews; chosen before reading claim length. Actual claim category and limits must be read from the original publication.",
+        "integrationScope": "Optional claimReview only; preserve actual Tier 2 metadata and historical source notes."
+      },
+      "claim1": {
+        "category": "method (operating a non volatile memory cell)",
+        "pdfPage": 5,
+        "printedColumn": 4,
+        "fullText": "1. A method of operating a non volatile memory cell having a floating gate disposed over and insulated from a semiconductor substrate by a gate insulation layer, a grid electrode disposed over and insulated from the floating gate, and an injector electrode disposed over and insulated from the grid electrode, wherein the substrate includes source and drain regions that define a channel region of the substrate therebetween, the method comprising the steps of:\napplying a first voltage to the substrate; and\napplying a second voltage to at least one of the grid electrode and the injector electrode;\nwherein the first voltage is sufficiently more positive with respect to the second voltage to induce electrons on the floating gate to tunnel through the gate insulation layer to the substrate via Fowler-Nordheim tunneling.",
+        "transcriptionMethod": "Full original page and enlarged original-PDF crop visually read. Line wraps normalized; original wording and punctuation retained.",
+        "transcriptionObservations": [
+          "Printed non volatile is retained as two words without inserting a hyphen.",
+          "The second-voltage clause ends injector electrode; on the magnified original image. The extracted locator text has a comma; the visual semicolon is retained.",
+          "Claim1 is complete on p5 column4; the final page continuation is Claim6, not a continuation of Claim1.",
+          "No printed line numbers are inferred."
+        ],
+        "transcriptArtifact": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\claim1-transcript.txt",
+          "bytes": 825,
+          "sha256": "60d1cfaa4ec528c6a5ec3fa944c27440418334a923e22132aec1deff0b752c5a",
+          "originalPath": "claim-review-batch11\\sst\\claim1-transcript.txt"
+        },
+        "pageImage": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-5.png",
+          "bytes": 537467,
+          "sha256": "ddbd247808dca0dea27a79b7b7c9249e652b48dd88c19baf3c6c483b13d914b7",
+          "originalPath": "claim-review-batch11\\sst\\page-5.png"
+        },
+        "cropImage": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\claim1-crop.png",
+          "bytes": 120454,
+          "sha256": "e3e494ae97516154d348cdd0086ca798eca985fc20de5fcd8669d227ce4f5af3",
+          "originalPath": "claim-review-batch11\\sst\\claim1-crop.png"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "visualReviewDepth": {
+        "readingSizePages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "structuralContactSheetPages": [],
+        "structuralOnlyPages": [],
+        "limitation": "All six actual pages visually inspected, with technical conclusions restricted to Claim1, dependent boundaries and necessary figure/specification context."
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 4,
+          "discussionColumn": 1,
+          "note": {
+            "en": "Figures 1A/1B are explicitly PRIOR ART and illustrate the insulated substrate/floating-gate/grid/injector structure and known programming by injection toward the floating gate. This is structural/background context; the programming voltage example and injection path are not the Claim 1 erase step.",
+            "zh": "圖1A/1B明標PRIOR ART，示出基板／浮動閘／網格／注入電極的絕緣結構，以及朝浮動閘注入電子的已知程式化。它只作結構及背景對照；範例程式化電壓與注入路徑不是Claim 1擦除步驟。"
+          }
+        },
+        {
+          "figure": 2,
+          "page": 2,
+          "discussionPage": 4,
+          "discussionColumn": 1,
+          "note": {
+            "en": "Figures 2A/2B are explicitly PRIOR ART and show the older hole-injection erasure, described across p4 columns 1–2. They are contrasted with, not evidence of, Claim 1 floating-gate-electron FN tunneling to the substrate; their ±2.5 V/−4 V examples are not claim limitations.",
+            "zh": "圖2A/2B明標PRIOR ART，示出p4第1–2欄所述的舊電洞注入擦除。它與本項浮動閘電子FN穿隧至基板機制形成對照，並非後者的正向證據；±2.5 V／−4 V範例不屬Claim 1限制。"
+          }
+        },
+        {
+          "figure": 3,
+          "page": 3,
+          "discussionPage": 5,
+          "discussionColumn": 3,
+          "note": {
+            "en": "Figures 3A/3B positively illustrate FN erasure: electrons leave floating gate10 through gate insulation12 for source17 of substrate11. The drawn +10 V source and grounded grid13/injector14 exemplify the required relative bias; Claim 1 retains sufficiently more positive and at least one upper electrode rather than requiring these exact values or both electrodes. Figure4 supplies the alternate negative-upper-electrode embodiment.",
+            "zh": "圖3A/3B正向示出FN擦除：電子由浮動閘10經閘極絕緣層12進入基板11的源極17。圖中的源極+10 V與網格13／注入電極14接地是相對偏壓範例；Claim 1保留足夠正及至少一個上層電極的條件，不要求該數值或兩電極同時施壓。圖4另提供上層電極為負的替代實施例。"
+          }
+        }
+      ],
+      "completeDrawingInventory": {
+        "printedDrawingSheetCount": 2,
+        "figureNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "frontPageImage": {
+          "path": "claim-review-batch11\\sst\\page-1.png",
+          "bytes": 231961,
+          "sha256": "975c2788815eee179b81c29aef462e5677b8294b8fedd0737f8b46c351f91e1f"
+        },
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "pdfPage": 2,
+            "figureLabels": [
+              "1A",
+              "1B",
+              "2A",
+              "2B"
+            ],
+            "image": {
+              "path": "claim-review-batch11\\sst\\page-2.png",
+              "bytes": 129986,
+              "sha256": "39927a19b2a8f5cc74c03e571741d292ba7eb7664cc54689ac89a0d61ae29b3b"
+            },
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 2,
+            "pdfPage": 3,
+            "figureLabels": [
+              "3A",
+              "3B",
+              "4A",
+              "4B"
+            ],
+            "image": {
+              "path": "claim-review-batch11\\sst\\page-3.png",
+              "bytes": 121536,
+              "sha256": "16af722fe4ddb8d87c02a161e792b27a1c9429adce87952c2ffa66b72f6f0e21"
+            },
+            "visuallyReviewed": true
+          }
+        ],
+        "briefDescription": {
+          "pdfPage": 5,
+          "printedColumn": 3,
+          "image": {
+            "path": "claim-review-batch11\\sst\\page-5.png",
+            "bytes": 537467,
+            "sha256": "ddbd247808dca0dea27a79b7b7c9249e652b48dd88c19baf3c6c483b13d914b7"
+          },
+          "figureNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "visuallyReviewed": true
+        },
+        "note": "All sheets and figure labels were visually checked. Existing Claim1 schema aligns Figures1–3; Figure4 remains explicit supplementary source evidence. This full inventory is an audit-only disclosure, not the available-figures short branch."
+      },
+      "supplementaryEvidence": [
+        {
+          "figure": 4,
+          "pdfPage": 3,
+          "discussionPage": 5,
+          "discussionColumns": [
+            3,
+            4
+          ],
+          "image": {
+            "path": "claim-review-batch11\\sst\\page-3.png",
+            "bytes": 121536,
+            "sha256": "16af722fe4ddb8d87c02a161e792b27a1c9429adce87952c2ffa66b72f6f0e21"
+          },
+          "scope": "Alternate FN erasure illustrated with grounded substrate and negative grid/injector voltage; Claim5 narrows one bias/path case but Claim1 itself retains the relative-bias statement.",
+          "boundary": "−10 V, equal grid/injector voltages and a channel-only destination are not imported as universal Claim1 requirements."
+        }
+      ],
+      "limitations": [
+        {
+          "feature": 1,
+          "zh": "操作對象為非揮發記憶單元，其浮動閘位於半導體基板上方，並由閘極絕緣層與基板絕緣。",
+          "en": "The method operates a nonvolatile memory cell having a floating gate disposed over a semiconductor substrate and insulated from it by a gate insulation layer.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "1A",
+                "2A",
+                "3A",
+                "4A"
+              ],
+              "pdfPages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 4,
+              "printedColumn": 1
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        },
+        {
+          "feature": 2,
+          "zh": "網格電極位於浮動閘上方並與其絕緣；注入電極位於網格電極上方並與其絕緣。",
+          "en": "A grid electrode is disposed over and insulated from the floating gate; an injector electrode is disposed over and insulated from the grid electrode.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "1A",
+                "2A",
+                "3A",
+                "4A"
+              ],
+              "pdfPages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 4,
+              "printedColumn": 1
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        },
+        {
+          "feature": 3,
+          "zh": "基板包含源極區與汲極區，兩者之間界定基板的通道區。",
+          "en": "The substrate includes source and drain regions defining a substrate channel region between them.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "1A",
+                "2A",
+                "3A",
+                "4A"
+              ],
+              "pdfPages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 4,
+              "printedColumn": 1
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        },
+        {
+          "feature": 4,
+          "zh": "對基板施加第一電壓。",
+          "en": "Apply a first voltage to the substrate.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "3A",
+                "3B",
+                "4A",
+                "4B"
+              ],
+              "pdfPages": [
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 5,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        },
+        {
+          "feature": 5,
+          "zh": "對網格電極與注入電極至少之一施加第二電壓。",
+          "en": "Apply a second voltage to at least one of the grid electrode and the injector electrode.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "3A",
+                "3B",
+                "4A",
+                "4B"
+              ],
+              "pdfPages": [
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 5,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        },
+        {
+          "feature": 6,
+          "zh": "第一電壓相對第二電壓足夠正，使浮動閘上的電子穿過閘極絕緣層，以 Fowler–Nordheim 穿隧進入基板。",
+          "en": "The first voltage is sufficiently more positive than the second to induce electrons on the floating gate to tunnel through the gate insulation layer into the substrate via Fowler–Nordheim tunneling.",
+          "claimSource": {
+            "pdfPage": 5,
+            "printedColumn": 4
+          },
+          "figureSources": [
+            {
+              "figures": [
+                "3A",
+                "3B",
+                "4A",
+                "4B"
+              ],
+              "pdfPages": [
+                3
+              ]
+            }
+          ],
+          "specificationSources": [
+            {
+              "pdfPage": 5,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ],
+          "boundary": "Structure may be contextualized by prior-art diagrams; operative FN erasure is shown by Figures3/4. Diagram voltages and particular tunneling destination regions are examples, not added Claim1 restrictions."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是非揮發記憶單元的操作方法項，前提為彼此絕緣的浮動閘／網格電極／注入電極堆疊，以及源極／通道／汲極結構。對基板施加第一電壓，對網格或注入電極至少之一施加第二電壓，且第一電壓相對第二電壓足夠正，使浮動閘電子經閘極絕緣層以 Fowler–Nordheim 穿隧進入基板。未限定 +10 V、−10 V、兩個上層電極必須同時偏壓或必須先程式化。本次是有界技術閱讀，不是法律上的權利範圍判定。",
+          "limitations": [
+            "操作對象為非揮發記憶單元，其浮動閘位於半導體基板上方，並由閘極絕緣層與基板絕緣。",
+            "網格電極位於浮動閘上方並與其絕緣；注入電極位於網格電極上方並與其絕緣。",
+            "基板包含源極區與汲極區，兩者之間界定基板的通道區。",
+            "對基板施加第一電壓。",
+            "對網格電極與注入電極至少之一施加第二電壓。",
+            "第一電壓相對第二電壓足夠正，使浮動閘上的電子穿過閘極絕緣層，以 Fowler–Nordheim 穿隧進入基板。"
+          ],
+          "dependentClaimBoundary": "p5第4欄：Claim 2 另加對注入電極施加第三電壓、對網格電極施加第四電壓；第四相對第三足夠正，使電子從注入電極經網格電極注入浮動閘。Claim 3 才限定第一電壓為正、第二為接地；Claim 4 依附Claim 3，加入第一電壓施於至少一個源／汲極區，且電子穿隧至該區。Claim 5 則限定第一接地、第二為負，以及電子穿隧至通道區。獨立Claim 6自p5第4欄續至p6第5–6欄，其第一／第二電壓用於程式化，第三／第四用於擦除；Claims 7–9屬該另一分支。這些電壓序號與新增程式化／偏壓條件不移入Claim 1。",
+          "specificationBoundary": "原件有兩張圖紙，包含圖1A/1B、2A/2B、3A/3B、4A/4B。p2的圖1與2明標PRIOR ART；p4第1–2欄說明其電子注入程式化及電洞注入擦除，僅提供元件／背景，不能當作本項浮動閘至基板FN擦除機制。p3的圖3A/3B與p5第3欄正向示出浮動閘電子經絕緣層12穿隧至源極17，範例為源極+10 V、其他部位接地。p3的圖4A/4B另示基板接地、網格與注入電極為負的替代例（例如−10 V），由p5第3欄說明。p5第4欄另述源／汲／通道替代、網格與注入電極可不同電位，以及注入電極浮接例。這些數值、材料、摻雜配置、電極等電位或未達崩潰的討論，不會額外成為Claim 1未寫出的限制。降低擦除電流效益及舊方法效率估算均屬說明書敘述，未作獨立量測；未另行審閱所引用的申請案。",
+          "unknowns": "目前所有權、法律狀態、有效性、可執行性、優先權資格、完整全球同族、審查歷程、產品對應及自由實施結論均未核實。未量測耐久、保持性、速度、能量或穿隧電流。所附PDF六頁均已作本次有界視讀；末頁以Claims 7–9結束，未見附加更正證書或空白頁，未另查其他發布的更正或後續程序。保留Tier 2、原有書目資料及原書目核對註記。"
+        },
+        "en": {
+          "summary": "Claim 1 is a method of operating a nonvolatile memory cell with an insulated floating-gate/grid/injector stack and source/channel/drain structure. Apply a first voltage to the substrate and a second voltage to at least one of the grid or injector electrodes, with the first sufficiently more positive to induce floating-gate electrons to tunnel through the gate insulation into the substrate by Fowler–Nordheim tunneling. It does not prescribe +10 V, −10 V, both upper electrodes biased together, or a programming step. This is a bounded technical reading, not legal claim construction.",
+          "limitations": [
+            "The method operates a nonvolatile memory cell having a floating gate disposed over a semiconductor substrate and insulated from it by a gate insulation layer.",
+            "A grid electrode is disposed over and insulated from the floating gate; an injector electrode is disposed over and insulated from the grid electrode.",
+            "The substrate includes source and drain regions defining a substrate channel region between them.",
+            "Apply a first voltage to the substrate.",
+            "Apply a second voltage to at least one of the grid electrode and the injector electrode.",
+            "The first voltage is sufficiently more positive than the second to induce electrons on the floating gate to tunnel through the gate insulation layer into the substrate via Fowler–Nordheim tunneling."
+          ],
+          "dependentClaimBoundary": "On p5 column 4, Claim 2 adds a third voltage on the injector and a fourth voltage on the grid; the fourth is sufficiently more positive to inject electrons from the injector, through the grid and onto the floating gate. Claim 3 limits the first voltage to positive and the second to ground. Claim 4 depends on Claim 3 and adds applying the first voltage to at least one source/drain region and tunneling into those regions. Claim 5 instead specifies a ground first voltage, negative second voltage and tunneling into the channel. Independent Claim 6 starts on p5 column 4 and continues on p6 columns 5–6: its first/second voltages describe programming and third/fourth describe erasing. Claims 7–9 depend on that separate claim branch. Those ordinal assignments and added programming/bias conditions are not imported into Claim 1.",
+          "specificationBoundary": "There are two drawing sheets containing Figures 1A/1B, 2A/2B, 3A/3B and 4A/4B. Figures 1 and 2 on p2 are explicitly PRIOR ART; p4 columns 1–2 discusses their electron-injection programming and hole-injection erase mechanisms. They supply device/background context, not the claimed floating-gate-to-substrate FN erase mechanism. Figures 3A/3B on p3 and p5 column 3 positively illustrate floating-gate electrons tunneling through insulation 12 into source 17, with an example +10 V source and grounded other elements. Figures 4A/4B on p3 illustrate the alternate ground-substrate/negative-grid-and-injector case (example −10 V), discussed on p5 column 3. P5 column 4 allows source/drain/channel alternatives and unequal grid/injector potentials, including a floating injector example. None of those numerical examples, materials, doping configurations, electrode equality or below-breakdown discussion adds an unstated Claim 1 restriction. Claimed benefits concerning lower erase current and the prior method's efficiency estimates are specification statements, not independent measurements. The referenced application was not separately reviewed.",
+          "unknowns": "Current ownership, legal status, validity, enforceability, priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. No endurance, retention, speed, energy or tunneling-current measurement was performed. All six supplied PDF pages were visually read for this bounded review; the last page ends with Claims 7–9 and no appended correction certificate or blank page was observed. Separately issued corrections or later proceedings were not searched. Tier 2, existing metadata and original bibliographic-review notes remain unchanged."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US6580642B1",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 6,
+        "source": {
+          "title": "US6580642B1 — Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/e5/eb/2d/c2fe6d9e66af88/US6580642.pdf",
+          "date": "2003-06-17",
+          "dateKind": "published",
+          "page": 5,
+          "printedColumn": 4,
+          "pdfSHA256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch11-audit.json#US6580642B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是非揮發記憶單元的操作方法項，前提為彼此絕緣的浮動閘／網格電極／注入電極堆疊，以及源極／通道／汲極結構。對基板施加第一電壓，對網格或注入電極至少之一施加第二電壓，且第一電壓相對第二電壓足夠正，使浮動閘電子經閘極絕緣層以 Fowler–Nordheim 穿隧進入基板。未限定 +10 V、−10 V、兩個上層電極必須同時偏壓或必須先程式化。本次是有界技術閱讀，不是法律上的權利範圍判定。",
+            "limitations": [
+              "操作對象為非揮發記憶單元，其浮動閘位於半導體基板上方，並由閘極絕緣層與基板絕緣。",
+              "網格電極位於浮動閘上方並與其絕緣；注入電極位於網格電極上方並與其絕緣。",
+              "基板包含源極區與汲極區，兩者之間界定基板的通道區。",
+              "對基板施加第一電壓。",
+              "對網格電極與注入電極至少之一施加第二電壓。",
+              "第一電壓相對第二電壓足夠正，使浮動閘上的電子穿過閘極絕緣層，以 Fowler–Nordheim 穿隧進入基板。"
+            ],
+            "dependentClaimBoundary": "p5第4欄：Claim 2 另加對注入電極施加第三電壓、對網格電極施加第四電壓；第四相對第三足夠正，使電子從注入電極經網格電極注入浮動閘。Claim 3 才限定第一電壓為正、第二為接地；Claim 4 依附Claim 3，加入第一電壓施於至少一個源／汲極區，且電子穿隧至該區。Claim 5 則限定第一接地、第二為負，以及電子穿隧至通道區。獨立Claim 6自p5第4欄續至p6第5–6欄，其第一／第二電壓用於程式化，第三／第四用於擦除；Claims 7–9屬該另一分支。這些電壓序號與新增程式化／偏壓條件不移入Claim 1。",
+            "specificationBoundary": "原件有兩張圖紙，包含圖1A/1B、2A/2B、3A/3B、4A/4B。p2的圖1與2明標PRIOR ART；p4第1–2欄說明其電子注入程式化及電洞注入擦除，僅提供元件／背景，不能當作本項浮動閘至基板FN擦除機制。p3的圖3A/3B與p5第3欄正向示出浮動閘電子經絕緣層12穿隧至源極17，範例為源極+10 V、其他部位接地。p3的圖4A/4B另示基板接地、網格與注入電極為負的替代例（例如−10 V），由p5第3欄說明。p5第4欄另述源／汲／通道替代、網格與注入電極可不同電位，以及注入電極浮接例。這些數值、材料、摻雜配置、電極等電位或未達崩潰的討論，不會額外成為Claim 1未寫出的限制。降低擦除電流效益及舊方法效率估算均屬說明書敘述，未作獨立量測；未另行審閱所引用的申請案。",
+            "unknowns": "目前所有權、法律狀態、有效性、可執行性、優先權資格、完整全球同族、審查歷程、產品對應及自由實施結論均未核實。未量測耐久、保持性、速度、能量或穿隧電流。所附PDF六頁均已作本次有界視讀；末頁以Claims 7–9結束，未見附加更正證書或空白頁，未另查其他發布的更正或後續程序。保留Tier 2、原有書目資料及原書目核對註記。"
+          },
+          "en": {
+            "summary": "Claim 1 is a method of operating a nonvolatile memory cell with an insulated floating-gate/grid/injector stack and source/channel/drain structure. Apply a first voltage to the substrate and a second voltage to at least one of the grid or injector electrodes, with the first sufficiently more positive to induce floating-gate electrons to tunnel through the gate insulation into the substrate by Fowler–Nordheim tunneling. It does not prescribe +10 V, −10 V, both upper electrodes biased together, or a programming step. This is a bounded technical reading, not legal claim construction.",
+            "limitations": [
+              "The method operates a nonvolatile memory cell having a floating gate disposed over a semiconductor substrate and insulated from it by a gate insulation layer.",
+              "A grid electrode is disposed over and insulated from the floating gate; an injector electrode is disposed over and insulated from the grid electrode.",
+              "The substrate includes source and drain regions defining a substrate channel region between them.",
+              "Apply a first voltage to the substrate.",
+              "Apply a second voltage to at least one of the grid electrode and the injector electrode.",
+              "The first voltage is sufficiently more positive than the second to induce electrons on the floating gate to tunnel through the gate insulation layer into the substrate via Fowler–Nordheim tunneling."
+            ],
+            "dependentClaimBoundary": "On p5 column 4, Claim 2 adds a third voltage on the injector and a fourth voltage on the grid; the fourth is sufficiently more positive to inject electrons from the injector, through the grid and onto the floating gate. Claim 3 limits the first voltage to positive and the second to ground. Claim 4 depends on Claim 3 and adds applying the first voltage to at least one source/drain region and tunneling into those regions. Claim 5 instead specifies a ground first voltage, negative second voltage and tunneling into the channel. Independent Claim 6 starts on p5 column 4 and continues on p6 columns 5–6: its first/second voltages describe programming and third/fourth describe erasing. Claims 7–9 depend on that separate claim branch. Those ordinal assignments and added programming/bias conditions are not imported into Claim 1.",
+            "specificationBoundary": "There are two drawing sheets containing Figures 1A/1B, 2A/2B, 3A/3B and 4A/4B. Figures 1 and 2 on p2 are explicitly PRIOR ART; p4 columns 1–2 discusses their electron-injection programming and hole-injection erase mechanisms. They supply device/background context, not the claimed floating-gate-to-substrate FN erase mechanism. Figures 3A/3B on p3 and p5 column 3 positively illustrate floating-gate electrons tunneling through insulation 12 into source 17, with an example +10 V source and grounded other elements. Figures 4A/4B on p3 illustrate the alternate ground-substrate/negative-grid-and-injector case (example −10 V), discussed on p5 column 3. P5 column 4 allows source/drain/channel alternatives and unequal grid/injector potentials, including a floating injector example. None of those numerical examples, materials, doping configurations, electrode equality or below-breakdown discussion adds an unstated Claim 1 restriction. Claimed benefits concerning lower erase current and the prior method's efficiency estimates are specification statements, not independent measurements. The referenced application was not separately reviewed.",
+            "unknowns": "Current ownership, legal status, validity, enforceability, priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. No endurance, retention, speed, energy or tunneling-current measurement was performed. All six supplied PDF pages were visually read for this bounded review; the last page ends with Claims 7–9 and no appended correction certificate or blank page was observed. Separately issued corrections or later proceedings were not searched. Tier 2, existing metadata and original bibliographic-review notes remain unchanged."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 1,
+            "note": {
+              "en": "Figures 1A/1B are explicitly PRIOR ART and illustrate the insulated substrate/floating-gate/grid/injector structure and known programming by injection toward the floating gate. This is structural/background context; the programming voltage example and injection path are not the Claim 1 erase step.",
+              "zh": "圖1A/1B明標PRIOR ART，示出基板／浮動閘／網格／注入電極的絕緣結構，以及朝浮動閘注入電子的已知程式化。它只作結構及背景對照；範例程式化電壓與注入路徑不是Claim 1擦除步驟。"
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 4,
+            "discussionColumn": 1,
+            "note": {
+              "en": "Figures 2A/2B are explicitly PRIOR ART and show the older hole-injection erasure, described across p4 columns 1–2. They are contrasted with, not evidence of, Claim 1 floating-gate-electron FN tunneling to the substrate; their ±2.5 V/−4 V examples are not claim limitations.",
+              "zh": "圖2A/2B明標PRIOR ART，示出p4第1–2欄所述的舊電洞注入擦除。它與本項浮動閘電子FN穿隧至基板機制形成對照，並非後者的正向證據；±2.5 V／−4 V範例不屬Claim 1限制。"
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 5,
+            "discussionColumn": 3,
+            "note": {
+              "en": "Figures 3A/3B positively illustrate FN erasure: electrons leave floating gate10 through gate insulation12 for source17 of substrate11. The drawn +10 V source and grounded grid13/injector14 exemplify the required relative bias; Claim 1 retains sufficiently more positive and at least one upper electrode rather than requiring these exact values or both electrodes. Figure4 supplies the alternate negative-upper-electrode embodiment.",
+              "zh": "圖3A/3B正向示出FN擦除：電子由浮動閘10經閘極絕緣層12進入基板11的源極17。圖中的源極+10 V與網格13／注入電極14接地是相對偏壓範例；Claim 1保留足夠正及至少一個上層電極的條件，不要求該數值或兩電極同時施壓。圖4另提供上層電極為負的替代實施例。"
+            }
+          }
+        ]
+      },
+      "dependentClaims": {
+        "pdfPages": [
+          5,
+          6
+        ],
+        "printedColumns": [
+          4,
+          5,
+          6
+        ],
+        "reviewedNumbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "boundaryEn": "On p5 column 4, Claim 2 adds a third voltage on the injector and a fourth voltage on the grid; the fourth is sufficiently more positive to inject electrons from the injector, through the grid and onto the floating gate. Claim 3 limits the first voltage to positive and the second to ground. Claim 4 depends on Claim 3 and adds applying the first voltage to at least one source/drain region and tunneling into those regions. Claim 5 instead specifies a ground first voltage, negative second voltage and tunneling into the channel. Independent Claim 6 starts on p5 column 4 and continues on p6 columns 5–6: its first/second voltages describe programming and third/fourth describe erasing. Claims 7–9 depend on that separate claim branch. Those ordinal assignments and added programming/bias conditions are not imported into Claim 1.",
+        "boundaryZh": "p5第4欄：Claim 2 另加對注入電極施加第三電壓、對網格電極施加第四電壓；第四相對第三足夠正，使電子從注入電極經網格電極注入浮動閘。Claim 3 才限定第一電壓為正、第二為接地；Claim 4 依附Claim 3，加入第一電壓施於至少一個源／汲極區，且電子穿隧至該區。Claim 5 則限定第一接地、第二為負，以及電子穿隧至通道區。獨立Claim 6自p5第4欄續至p6第5–6欄，其第一／第二電壓用於程式化，第三／第四用於擦除；Claims 7–9屬該另一分支。這些電壓序號與新增程式化／偏壓條件不移入Claim 1。"
+      },
+      "correctionCertificateCheck": {
+        "allPagesChecked": 6,
+        "blankPagesObserved": [],
+        "certificatePages": [],
+        "lastPage": 6,
+        "lastPageContents": "Claim6 continuation and Claims7–9 with end marker",
+        "scope": "No appended certificate in this saved original; no separate later-correction or legal-event search."
+      },
+      "observations": [
+        "The patent title says erasing, while the exact Claim1 opening says method of operating; the actual claim opening is preserved.",
+        "Figures1A/B and2A/B are explicitly PRIOR ART. Figures3/4 depict the disclosed erase alternatives.",
+        "The text on p5 column3 sometimes calls floating gate 1 rather than labelled10; this descriptive typography is not silently substituted into the exact Claim1 transcript or treated as a new device requirement."
+      ],
+      "integrationBoundary": {
+        "tier": 2,
+        "mutateOnly": [
+          "claimReview"
+        ],
+        "preserveMetadataAndSourceNotes": true,
+        "currentOwnershipVerified": false,
+        "legalStatusVerified": false,
+        "fullGlobalFamilyVerified": false,
+        "productMappingVerified": false
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\builder-input.json",
+          "bytes": 4044,
+          "sha256": "8930af5a7f1f2c8ebc3190e40a238ad1c9dbc361252bc1617e2fc2a893c65be0",
+          "originalPath": "claim-review-batch11\\sst\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\claim1-crop.png",
+          "bytes": 120454,
+          "sha256": "e3e494ae97516154d348cdd0086ca798eca985fc20de5fcd8669d227ce4f5af3",
+          "originalPath": "claim-review-batch11\\sst\\claim1-crop.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\claim1-transcript.txt",
+          "bytes": 825,
+          "sha256": "60d1cfaa4ec528c6a5ec3fa944c27440418334a923e22132aec1deff0b752c5a",
+          "originalPath": "claim-review-batch11\\sst\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\claimReview-object.json",
+          "bytes": 10810,
+          "sha256": "c46686c462528d814f620ebaf1081f5e491a1c92e02e45cd27b58b53b3efbb7f",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch11\\sst\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-1-text.txt",
+          "bytes": 1912,
+          "sha256": "ba915269e6cfc8f5dd89fbdf6fd74b8dc054b3488cfd8f6cc2feb7785e1fc7b5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch11\\sst\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-1.png",
+          "bytes": 231961,
+          "sha256": "975c2788815eee179b81c29aef462e5677b8294b8fedd0737f8b46c351f91e1f",
+          "originalPath": "claim-review-batch11\\sst\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-2-text.txt",
+          "bytes": 215,
+          "sha256": "c6282118b9d1741d7b2e849f3e125542892f31f5cfd7231ca6649558e5e27f60",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch11\\sst\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-2.png",
+          "bytes": 129986,
+          "sha256": "39927a19b2a8f5cc74c03e571741d292ba7eb7664cc54689ac89a0d61ae29b3b",
+          "originalPath": "claim-review-batch11\\sst\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-3-text.txt",
+          "bytes": 91,
+          "sha256": "941875adfc4d490eb12536e2a5c57cfd35daba23a9d4177c8f028d7ab1df3392",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch11\\sst\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-3.png",
+          "bytes": 121536,
+          "sha256": "16af722fe4ddb8d87c02a161e792b27a1c9429adce87952c2ffa66b72f6f0e21",
+          "originalPath": "claim-review-batch11\\sst\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-4-text.txt",
+          "bytes": 7631,
+          "sha256": "c606911d6c7f3ea7a719d5c205fb26150d3456a696e1245a07651faf681b3459",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch11\\sst\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-4.png",
+          "bytes": 559659,
+          "sha256": "bbf1407c13d005a9b12b05e44c08506adb4dd547a5853088bcaf4c7c876d00d2",
+          "originalPath": "claim-review-batch11\\sst\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-5-text.txt",
+          "bytes": 7222,
+          "sha256": "1cdef2f70cf13a07df9ddc04f3cc09a0be7394bbe15908e4501bdb2ad372be1b",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch11\\sst\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-5.png",
+          "bytes": 537467,
+          "sha256": "ddbd247808dca0dea27a79b7b7c9249e652b48dd88c19baf3c6c483b13d914b7",
+          "originalPath": "claim-review-batch11\\sst\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-6-text.txt",
+          "bytes": 1334,
+          "sha256": "43fdb28f8fd86e9360ddc77c925ba342be36cc81b14f8ef472e50550e2902f58",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch11\\sst\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\page-6.png",
+          "bytes": 108390,
+          "sha256": "9ffa46094ea5e1876e3d5ed1e26ee12d7030920f874df856c50b8284237aff0b",
+          "originalPath": "claim-review-batch11\\sst\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\record-en-before.json",
+          "bytes": 4784,
+          "sha256": "06b95745764f47218dc817129afbfde0ea3d55c0a3d47005d25bd338819e9b9f",
+          "originalPath": "claim-review-batch11\\sst\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\record-zh-before.json",
+          "bytes": 4197,
+          "sha256": "0076dd9b9b4b6580758abefa6b7c155b317134c2fdb28668344f4ff6efc87419",
+          "originalPath": "claim-review-batch11\\sst\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\selection.json",
+          "bytes": 494,
+          "sha256": "6196f037ead89ce53d1649e1579545b931c8ea75fc6fa8e398171aa8ba823711",
+          "originalPath": "claim-review-batch11\\sst\\selection.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\source.json",
+          "bytes": 1091,
+          "sha256": "e22d664f31feb9f0426de7965f056e3f6991e6eb28ef8ce29d255284e17da85b",
+          "originalPath": "claim-review-batch11\\sst\\source.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\US6580642B1.pdf",
+          "bytes": 466394,
+          "sha256": "fd507536b031eab8f3ac09346a4c6670449227caeaf0e6a4bc3046bf9e31ea41",
+          "originalPath": "claim-review-batch11\\sst\\US6580642B1.pdf"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\verified-publication-before.json",
+          "bytes": 2970,
+          "sha256": "fedc60420bd6d4ee4108b5742b1f013ec983b506313fe3785dfdf00c31ec6bd4",
+          "originalPath": "claim-review-batch11\\sst\\verified-publication-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\parent-sst-cross-review.json",
+          "bytes": 2821,
+          "sha256": "a1bdd8ddcde4c4497bb583b49ab099532bc7056d7ea666dda1d38b8ee652e0f8",
+          "originalPath": "claim-review-batch11\\sst\\parent-sst-cross-review.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch11\\sst\\sst-cross-review.json",
+          "bytes": 8757,
+          "sha256": "a3f2c5ade229e7d5c23feeb4f6142516749757aa01982790647f45f0bebc7650",
+          "originalPath": "claim-review-batch11\\sst\\sst-cross-review.json"
+        }
+      ],
+      "frozenAtUtc": "2026-11-07T18:37:49.885762+00:00",
+      "crossReview": [
+        {
+          "path": "claim-review-batch11\\sst\\parent-sst-cross-review.json",
+          "bytes": 2821,
+          "sha256": "a1bdd8ddcde4c4497bb583b49ab099532bc7056d7ea666dda1d38b8ee652e0f8"
+        },
+        {
+          "path": "claim-review-batch11\\sst\\sst-cross-review.json",
+          "bytes": 8757,
+          "sha256": "a3f2c5ade229e7d5c23feeb4f6142516749757aa01982790647f45f0bebc7650"
+        }
+      ],
+      "independentAudit": {
+        "path": "claim-review-batch11\\sst\\audit.json",
+        "bytes": 43985,
+        "sha256": "01a4df1857496056159c52e8400d8be91849f7c9fcb068900561e9fba837e5f9"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch11/claim-review-batch11-audit.json",
+      "sha256": "a4b3d5c1bebd0bdcae024cb3e7a96ad4716ed87e8f473c508d345ff36c8c6bf3"
+    },
+    "receipt": ".tmp/claim-review-batch11/preservation-receipt.json",
+    "sourceManifestSha256": "978e4e6485e546f860b03882d5563e74d120faed974d6a6f262db8e1cf06813f",
+    "portableEvidenceIndex": ".tmp/claim-review-batch11/portable-evidence-index.json",
+    "frozenSourceFileCount": 118,
+    "scope": "All frozen source files are retained byte-for-byte. This derived audit rebinds artifact paths, canonical local PDF paths and direct transcript pointers only; the original audit remains unchanged."
+  }
+}

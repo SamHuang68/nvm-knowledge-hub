@@ -1,0 +1,1748 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch19",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch19-audit.json",
+  "selection": [
+    {
+      "publicationId": "US12142309B2",
+      "directory": "group-a/US12142309B2",
+      "vendorId": "everspin"
+    },
+    {
+      "publicationId": "US12299182B2",
+      "directory": "group-b/US12299182B2",
+      "vendorId": "everspin"
+    }
+  ],
+  "baseline": {
+    "counts": {
+      "catalog": 784,
+      "sourceReviewed": 307,
+      "claimReviews": 67
+    },
+    "applyReceipt": {
+      "path": "index-batch25-apply-receipt.json",
+      "bytes": 17498,
+      "sha256": "55d2b0146d5662d426361d013c9b71bef07c3104c858c2c58616e49a8bf2cb33"
+    },
+    "postApplyCheck": {
+      "path": "index-batch25-post-apply-check.json",
+      "bytes": 935,
+      "sha256": "1a3097c38948fb29aed3c68966d99fc72a9addd24cc9871a0794826542ba3469"
+    },
+    "sourceAudits": [
+      {
+        "path": "index-batch25-everspin-evidence\\review.json",
+        "bytes": 87512,
+        "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1"
+      }
+    ],
+    "sourceMaps": {
+      "zh": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps.json",
+        "bytes": 6315538,
+        "sha256": "1b3ce42736824977d02d3ea2ac230ac67e9e8bf792fd4c4ca49aad3525ffbabd"
+      },
+      "en": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps-en.json",
+        "bytes": 6503399,
+        "sha256": "1852f5b921d5addbe41f7f347c2d672b38eb42b1714b12a3b7a0b536416676ee"
+      }
+    },
+    "verifiedPublications": {
+      "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\verified-publications.json",
+      "bytes": 1803354,
+      "sha256": "c6d987922bb331b8289e8a5e19af9c1c5922a7742265d7a5d7f4a897970c9ca1"
+    },
+    "records": [
+      {
+        "publicationId": "US12142309B2",
+        "directory": "group-a/US12142309B2",
+        "bindingDirectory": "claim-review-batch19\\baseline-bindings\\US12142309B2",
+        "originalInput": {
+          "path": "claim-review-batch19\\baseline-bindings\\US12142309B2\\original-builder-input.json",
+          "bytes": 7936,
+          "sha256": "4ddb2f850ceecbc558ad97398522486fca5555abce16d8340076e57db3771c5d"
+        },
+        "runtimeInput": {
+          "path": "claim-review-batch19\\baseline-bindings\\US12142309B2\\builder-input.json",
+          "bytes": 7943,
+          "sha256": "21dff03cb735ff2b4433fb1924cbfd2141bb5e79a7f39ad787e9cb4f8dab1430"
+        },
+        "change": "Only sourceEvidence.pdfLocalPath points to exact task PDF; original source input and record retained."
+      },
+      {
+        "publicationId": "US12299182B2",
+        "directory": "group-b/US12299182B2",
+        "bindingDirectory": "claim-review-batch19\\baseline-bindings\\US12299182B2",
+        "originalInput": {
+          "path": "claim-review-batch19\\baseline-bindings\\US12299182B2\\original-builder-input.json",
+          "bytes": 7927,
+          "sha256": "ede060bb1245e466f9ff7ebea79be06b4ec8ef80045c35662b3cbbc9f966fb0b"
+        },
+        "runtimeInput": {
+          "path": "claim-review-batch19\\baseline-bindings\\US12299182B2\\builder-input.json",
+          "bytes": 7934,
+          "sha256": "5c2b48f1c3d5530dd3c95245af677f74101d6b288072b1ca57097ffe7e39a4ac"
+        },
+        "change": "Only sourceEvidence.pdfLocalPath points to exact task PDF; original source input and record retained."
+      }
+    ]
+  },
+  "crossReviews": [
+    {
+      "path": "claim-review-batch19\\peer-review\\US12142309B2-peer.json",
+      "bytes": 10250,
+      "sha256": "d1b224ff8ab5769c98f781b4add8d37b1818e00e1bdc7bd58c2f671fa6f90291"
+    },
+    {
+      "path": "claim-review-batch19\\peer-review\\US12299182B2-peer.json",
+      "bytes": 8571,
+      "sha256": "92e12f9a99c2c8c714b7a4ca08f01a29a6eeffdcbd8e3b98d20efd8cbbc6058e"
+    }
+  ],
+  "sourcePendingExcludedFromClaimReview": [
+    "US12525272B2",
+    "US12431905B2"
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US12142309B2",
+      "reviewedOn": "2026-11-07",
+      "recordedAtUtc": "2026-11-07T23:01:14.389990+00:00",
+      "reviewer": "Codex original-PDF Claim review",
+      "reviewLevel": "Full Claim 1 text; bounded dependent/specification and figure alignment; no legal determination",
+      "integrationStatus": "technical-draft-awaiting-independent-peer-and-metadata-actual-baseline",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\US12142309B2.pdf",
+        "bytes": 1028698,
+        "sha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+        "url": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+        "pageCount": 14,
+        "originalSource": "index-batch25-everspin-source\\US12142309B2.pdf",
+        "originalReviewPath": "claim-review-batch19\\group-a\\US12142309B2\\US12142309B2.pdf",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\US12142309B2.pdf"
+      },
+      "sourceAcquisitionExecutor": "Codex root; independent authorized source work; not AGY",
+      "claim1": {
+        "text": "1. An antifuse circuit, comprising:\na plurality of magnetoresistive tunnel junction (MTJ) antifuse bitcells including a first MTJ antifuse bitcell and a second MTJ antifuse bitcell, wherein each MTJ antifuse bitcell of the plurality of MTJ antifuse bitcells includes:\nan MTJ having a first electrode and a second electrode and a magnetoresistive stack/structure disposed therebetween, wherein the MTJ is configured in only one of: (i) a programmed antifuse state or (ii) unprogrammed antifuse state, wherein if the MTJ is configured in the unprogrammed antifuse state, the MTJ is configurable in an unprogrammed low state and an unprogrammed high state, and\na first select transistor electrically coupled to the first electrode of the MTJ of the associated MTJ antifuse bitcell, wherein the first select transistor includes a gate;\na first reference resistor;\na second select transistor, electrically coupled to the first reference resistor, wherein the second select transistor includes a gate;\na plurality of electrical conductors, including first and second electrical conductors, wherein the first MTJ antifuse bitcell is coupled to the first electrical conductor and the first reference resistor is coupled to the second electrical conductor;\na sense amplifier having a first input electrically coupled to the first electrical conductor and a second input electrically coupled to the second electrical conductor; and\nwherein, in a first operation, (i) the first select transistor of the first MTJ antifuse bitcell is responsively enabled, via a voltage applied to the gate thereof, to electrically connect the MTJ of the first MTJ antifuse bitcell to the sense amplifier via the first electrical conductor and (ii) the second select transistor is responsively enabled, via a voltage applied to the gate thereof, to electrically connect the first reference resistor to the sense amplifier via the second electrical conductor, and wherein the sense amplifier is configured to sense whether the MTJ of the first MTJ antifuse bitcell is in the programmed antifuse state or the unprogrammed antifuse state.",
+        "sourceSegments": [
+          {
+            "page": 12,
+            "printedColumn": 11,
+            "start": "1. An antifuse circuit, comprising:",
+            "end": "the unprogrammed antifuse state.",
+            "method": "Manual transcription from original scanned claim page; no OCR or fabricated text-layer output."
+          }
+        ],
+        "normalization": "Whitespace and line-wrap hyphenation only; spelling, substantive punctuation and wording retained from page images. No source correction inferred.",
+        "pdfSHA256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+        "transcriptFile": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\claim1-transcript.txt",
+          "bytes": 2116,
+          "sha256": "a6c7fb52ce4b36912fddc279c05a9eb877e0e20107a3a98413b3922b60c761c5",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\claim1-transcript.txt"
+        }
+      },
+      "visualReviewDepth": {
+        "structuralContactScreeningPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "individualFullSizePages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "claimPages": [
+          12,
+          13,
+          14
+        ],
+        "necessarySpecificationPages": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "notClaimed": "Contact screening is not full-size text reading of every page; rendering alone is not visual inspection."
+      },
+      "drawingInventory": {
+        "publicationId": "US12142309B2",
+        "pdfSHA256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+        "printedDrawingSheetCount": 4,
+        "frontPageImage": {
+          "path": "claim-review-batch19\\group-a\\US12142309B2\\page-1.png",
+          "bytes": 259448,
+          "sha256": "eefe474f55f2551f64b319f879bb5175d87179d824e4b10ee75f8acab87a613c"
+        },
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "page": 3,
+            "figureLabels": [
+              "1",
+              "2"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-a\\US12142309B2\\page-3.png",
+              "bytes": 111300,
+              "sha256": "58f84ce75bb796ec573cc8259d925eb20e01f362ea62528b2dfc97dc269bbd59"
+            },
+            "visualReview": "individual full-size raster"
+          },
+          {
+            "sheetNumber": 2,
+            "page": 4,
+            "figureLabels": [
+              "3",
+              "4"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-a\\US12142309B2\\page-4.png",
+              "bytes": 157193,
+              "sha256": "810ad628a80fdd758f61e1194c5750d81c42532c3f7030570482d72a50dd745d"
+            },
+            "visualReview": "individual full-size raster"
+          },
+          {
+            "sheetNumber": 3,
+            "page": 5,
+            "figureLabels": [
+              "5",
+              "6"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-a\\US12142309B2\\page-5.png",
+              "bytes": 179145,
+              "sha256": "b1b832fd6ae2528dedbd33e09d59b67cbd01e3a79770f872b7e4e1ecb5c70ae0"
+            },
+            "visualReview": "individual full-size raster"
+          },
+          {
+            "sheetNumber": 4,
+            "page": 6,
+            "figureLabels": [
+              "7",
+              "8"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-a\\US12142309B2\\page-6.png",
+              "bytes": 110596,
+              "sha256": "ef53e317a30e5607b48aaeabbf49672c1b727f19e58cd42ca09ebed89a2ae6d6"
+            },
+            "visualReview": "individual full-size raster"
+          }
+        ]
+      },
+      "elementMapping": [
+        {
+          "element": "1",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "The subject is an antifuse circuit having a plurality of MTJ antifuse bitcells, expressly including first and second bitcells. It is not the separate reading method of independent Claim 11.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        },
+        {
+          "element": "2",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "Each bitcell has an MTJ with first and second electrodes and an intervening magnetoresistive stack/structure. The MTJ is configured in only one of programmed or unprogrammed antifuse states; if unprogrammed, it is configurable in unprogrammed low and high states.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        },
+        {
+          "element": "3",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "Each bitcell has a gated first select transistor electrically coupled to its MTJ first electrode. A first reference resistor and a gated second select transistor electrically coupled to that resistor are also required.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        },
+        {
+          "element": "4",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "The first MTJ bitcell couples to the first electrical conductor and the first reference resistor to the second conductor. The amplifier first and second inputs respectively couple to those conductors. Claim 1 does not separately specify the second bitcell cross-connection added by Claim 2.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        },
+        {
+          "element": "5",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "In the first operation, a gate-applied voltage responsively enables the first bitcell select transistor to connect its MTJ to the amplifier through the first conductor. A gate-applied voltage enables the second select transistor to connect the reference resistor to the amplifier through the second conductor.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        },
+        {
+          "element": "6",
+          "claimPage": 12,
+          "claimColumn": 11,
+          "claimLimitationEn": "The amplifier is configured to sense whether the first bitcell MTJ is programmed or unprogrammed. Claim 1 does not expressly impose numerical read thresholds, pulse spacing, a serial branch-enabling sequence or quantified timing.",
+          "figureBoundary": "Figure 2 provides circuit support; Figures 1/3 are partial resistance illustrations, not complete circuit mappings."
+        }
+      ],
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US12142309B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 14,
+        "source": {
+          "title": "US12142309B2 - Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "date": "2024-11-12",
+          "dateKind": "published",
+          "page": 12,
+          "printedColumn": 11,
+          "pdfSHA256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch19-audit.json#US12142309B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是 MTJ 反熔絲電路裝置：多個位元胞各包含具兩電極與磁阻堆疊的 MTJ，以及接至第一電極的選擇電晶體；另有參考電阻、其選擇電晶體、兩導體與感測放大器。第一操作以閘極電壓分別導通第一胞及參考支路，使放大器辨別已程式化或未程式化反熔絲狀態；未程式化狀態還可配置為低態或高態。主項不限定 PMOS、每胞兩顆串聯 MTJ、固定電阻值或先寫高態再讀的演算法。",
+            "limitations": [
+              "主體為 antifuse circuit，包含多個 MTJ antifuse bitcells，明列第一胞與第二胞；不是獨立 Claim 11 的讀取方法。",
+              "每胞的 MTJ 具有第一、第二電極及兩者間的 magnetoresistive stack/structure；僅配置於已程式化或未程式化反熔絲態之一。若為未程式化態，還可配置為 unprogrammed low state 與 unprogrammed high state。",
+              "每胞第一選擇電晶體電性耦接至其 MTJ 第一電極，且具有閘極。另設第一參考電阻與電性耦接該電阻、具有閘極的第二選擇電晶體。",
+              "第一 MTJ 胞耦接第一導體，第一參考電阻耦接第二導體；感測放大器的第一、第二輸入分別耦接這兩導體。Claim 1 未另要求第二胞的具體交叉連接，該限制見從屬 Claim 2。",
+              "第一操作中，對第一胞之第一選擇電晶體閘極施壓而導通，使該胞 MTJ 經第一導體接至感測放大器；另對第二選擇電晶體閘極施壓而導通，使參考電阻經第二導體接至放大器。",
+              "放大器配置為感測第一胞 MTJ 處於已程式化或未程式化反熔絲態。主項未明列兩支路必須以特定脈衝間距、串行順序或定量時序啟用，也未指定數值讀取閾值。"
+            ],
+            "dependentClaimBoundary": "PDF p12 欄11–12：Claim 2 增加第一胞與第二胞的 MTJ 在其選擇電晶體及對應導體間之連接；Claims 3、5 增加第二參考電阻與第三選擇電晶體，Claim 5 另明列兩參考支路的接法。Claim 4 增加電壓源及各端點連接；Claims 6、8、9、10 分別加入 PMOS 或更具體的電極／電源耦接。Claim 7 明列第二操作選取第二胞並經另一參考支路感測。獨立 Claim 11（p12 欄12→p13 欄13）是先寫入未程式化高態、立即讀取並依三個電阻範圍判斷的另一方法，Claims 12–14 再加入先前擊穿程式化及讀取限制。獨立 Claim 15（p13 欄13–14）另明列每胞 PMOS、兩參考電阻與其連接，Claims 16–20（至 p14 欄15）限定電阻範圍、額外 PMOS 與第二操作。這些條件不全部匯入 Claim 1。",
+            "specificationBoundary": "圖2（PDF p3；p9 欄6）以單一作用 MTJ、選擇電晶體、參考支路、兩位元線與感測放大器／程式電路方塊提供 Claim 1 的主要電路對照；方塊30不展開放大器內部，須和主項及說明合讀。圖1（p3；p9 欄5–6）僅示例已程式化與未程式化低／高態之電阻分布，不是完整電路圖。圖3（p4；p9 欄6→p10 欄7）是兩顆串聯 MTJ 擴大感測窗的實施例，不能把串聯兩顆當成 Claim 1 必要限制。圖4／5（p4／5；p10 欄7–8）補充雙 MTJ 電路與讀取條件；圖6／7（p5／6；p10 欄8）是不同程式化路徑，不等於 Claim 1 全部感測條件。圖8（p6；p10 欄8→p11 欄9）的先寫高態再讀對應另一方法思路。說明所列約500 Ω、約1 kΩ、約1.2／1.5／3 V、元件尺寸及感測窗改善均屬實施例；p8 欄4明示數值可有±10%變異且電阻是預期值而非量測值，不能據此宣稱本審查已驗證效能。",
+            "unknowns": "現權利人、法律狀態、有效性／可執行性、完整同族與審查歷史、法律優先權、產品採用、自由實施及量測效能均未核實。所取得14頁掃描 PDF 的每頁已實視，含4張圖紙、20項請求項及終止星號，未見附加更正證書；未另查後續更正。文字層為空，主項依原頁人工轉錄，不把空文字擷取當作不存在請求項。此為主項與必要圖文審查，並非完整案卷或公司專利池核定。"
+          },
+          "en": {
+            "summary": "Claim 1 is an MTJ antifuse circuit apparatus. Its plurality of bitcells each has an MTJ with two electrodes and an intervening magnetoresistive stack/structure, plus a select transistor coupled to the first electrode. A reference resistor, its select transistor, two conductors and a sense amplifier form a selected-cell/reference sensing path. In a first operation, gate voltages enable the cell and reference branches so the amplifier distinguishes programmed from unprogrammed antifuse states; the unprogrammed state is configurable as low or high. Claim 1 does not require PMOS devices, two series MTJs per cell, fixed resistance values or a write-high-before-read algorithm.",
+            "limitations": [
+              "The subject is an antifuse circuit having a plurality of MTJ antifuse bitcells, expressly including first and second bitcells. It is not the separate reading method of independent Claim 11.",
+              "Each bitcell has an MTJ with first and second electrodes and an intervening magnetoresistive stack/structure. The MTJ is configured in only one of programmed or unprogrammed antifuse states; if unprogrammed, it is configurable in unprogrammed low and high states.",
+              "Each bitcell has a gated first select transistor electrically coupled to its MTJ first electrode. A first reference resistor and a gated second select transistor electrically coupled to that resistor are also required.",
+              "The first MTJ bitcell couples to the first electrical conductor and the first reference resistor to the second conductor. The amplifier first and second inputs respectively couple to those conductors. Claim 1 does not separately specify the second bitcell cross-connection added by Claim 2.",
+              "In the first operation, a gate-applied voltage responsively enables the first bitcell select transistor to connect its MTJ to the amplifier through the first conductor. A gate-applied voltage enables the second select transistor to connect the reference resistor to the amplifier through the second conductor.",
+              "The amplifier is configured to sense whether the first bitcell MTJ is programmed or unprogrammed. Claim 1 does not expressly impose numerical read thresholds, pulse spacing, a serial branch-enabling sequence or quantified timing."
+            ],
+            "dependentClaimBoundary": "PDF p12 columns 11–12: Claim 2 adds the respective connections of the first and second cell MTJs between their select transistors and conductors. Claims 3 and 5 add a second reference resistor and third select transistor; Claim 5 also specifies both reference-branch connections. Claim 4 adds voltage-source and terminal connections; Claims 6, 8, 9 and 10 add PMOS or more specific electrode/supply coupling. Claim 7 specifies a second operation selecting the second cell and the alternate reference branch. Independent Claim 11 (p12 column 12 through p13 column 13) is a different method that writes the unprogrammed high state and immediately reads against three resistance ranges; Claims 12–14 add prior breakdown programming and reading conditions. Independent Claim 15 (p13 columns 13–14) expressly includes a PMOS in each cell, two reference resistors and their connections; Claims 16–20, ending on p14 column 15, add resistance ranges, additional PMOS devices and a second operation. These conditions are not collectively imported into Claim 1.",
+            "specificationBoundary": "Figure 2 (PDF p3; p9 column 6) provides the principal circuit mapping: one active MTJ, selection devices, reference branch, two bitlines and the sense-amplifier/program block. Block 30 does not show amplifier internals, so the drawing is read with the claim and description. Figure 1 (p3; p9 columns 5–6) only illustrates programmed and unprogrammed low/high resistance distributions; it is not the complete circuit. Figure 3 (p4; p9 column 6 through p10 column 7) illustrates a two-series-MTJ sensing-window embodiment, not a mandatory Claim 1 cell count. Figures 4/5 (p4/5; p10 columns 7–8) add a two-MTJ circuit and read condition. Figures 6/7 (p5/6; p10 column 8) show different programming paths, not the complete Claim 1 sensing conditions. Figure 8 (p6; p10 column 8 through p11 column 9) supports a write-high-before-read approach belonging to another method. Approximate 500 Ω, 1 kΩ, 1.2/1.5/3 V, dimensions and sensing-window benefits are embodiment disclosures. Page 8 column 4 expressly allows ±10% numerical variation and describes resistance examples as expected rather than measured values; this review does not independently verify performance.",
+            "unknowns": "Current title, legal status, validity/enforceability, complete family/prosecution history, legal priority entitlement, product adoption, freedom to operate and measured performance remain unverified. Every page of the supplied fourteen-page scanned PDF was visually read, including four drawing sheets, twenty claims and endmarks; no appended correction certificate was observed, and later corrections were not separately searched. The text layer is empty: Claim 1 was manually transcribed from the original page, and empty extraction is not evidence that claims are absent. This Claim 1 and necessary-figure/text review does not complete the dossier or company portfolio."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 3,
+            "discussionPage": 9,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "已程式化與未程式化低／高態的示例分布，只部分支援狀態語義；沒有選擇支路與放大器，不能單圖證成全部 Claim 1。",
+              "en": "Example programmed and unprogrammed low/high distributions support state terminology only. Selection paths and amplifier are absent, so this is not a complete Claim 1 mapping."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 3,
+            "discussionPage": 9,
+            "discussionColumn": 6,
+            "note": {
+              "zh": "主要正向電路例：作用 MTJ 16、選擇元件14、參考電阻18／選擇元件22A-B、兩位元線及方塊30；兩支路導通條件須由主項與說明補足。圖示 PMOS／32條字線／1 kΩ 都非主項數值要求。",
+              "en": "Principal positive circuit example: active MTJ 16, select device 14, reference resistor 18/select devices 22A–B, two bitlines and block 30. Claim text and description supply the enabled-branch conditions. Drawn PMOS devices, 32 wordlines and 1 kΩ do not become Claim 1 numerical requirements."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 4,
+            "discussionPage": 9,
+            "discussionColumn": 6,
+            "note": {
+              "zh": "兩顆串聯 MTJ 的電阻分布及擴大感測窗例；僅屬補充實施例，不據此把每胞兩顆串聯或量化效益加進 Claim 1。",
+              "en": "Two-series-MTJ distributions and a widened sensing-window example are a supplementary embodiment. They do not impose two series MTJs per bitcell or a quantified benefit on Claim 1."
+            }
+          }
+        ]
+      },
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 3,
+          "discussionPage": 9,
+          "discussionColumn": 5,
+          "note": {
+            "zh": "已程式化與未程式化低／高態的示例分布，只部分支援狀態語義；沒有選擇支路與放大器，不能單圖證成全部 Claim 1。",
+            "en": "Example programmed and unprogrammed low/high distributions support state terminology only. Selection paths and amplifier are absent, so this is not a complete Claim 1 mapping."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 3,
+          "discussionPage": 9,
+          "discussionColumn": 6,
+          "note": {
+            "zh": "主要正向電路例：作用 MTJ 16、選擇元件14、參考電阻18／選擇元件22A-B、兩位元線及方塊30；兩支路導通條件須由主項與說明補足。圖示 PMOS／32條字線／1 kΩ 都非主項數值要求。",
+            "en": "Principal positive circuit example: active MTJ 16, select device 14, reference resistor 18/select devices 22A–B, two bitlines and block 30. Claim text and description supply the enabled-branch conditions. Drawn PMOS devices, 32 wordlines and 1 kΩ do not become Claim 1 numerical requirements."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 4,
+          "discussionPage": 9,
+          "discussionColumn": 6,
+          "note": {
+            "zh": "兩顆串聯 MTJ 的電阻分布及擴大感測窗例；僅屬補充實施例，不據此把每胞兩顆串聯或量化效益加進 Claim 1。",
+            "en": "Two-series-MTJ distributions and a widened sensing-window example are a supplementary embodiment. They do not impose two series MTJs per bitcell or a quantified benefit on Claim 1."
+          }
+        }
+      ],
+      "scope": {
+        "bibliography": "Separate source-review author determines metadata admission; no current assignee assertion.",
+        "legalStatus": "unverified",
+        "currentTitle": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified",
+        "tier": "No Tier 1 promotion"
+      },
+      "integrationBoundary": {
+        "productWrites": false,
+        "newPublications": 0,
+        "requestedRecordDelta": "optional claimReview only after actual metadata admission",
+        "preserve": "All original bibliography/source fields/notes and unknown states"
+      },
+      "correctionCertificateCheck": {
+        "scope": "All 14 supplied pages individually viewed, including references, four drawing sheets, specification, all claims and terminal page. No external correction search.",
+        "textExtractionStatus": "All pages have empty extractable text; no negative textual search conclusion used.",
+        "appendedCertificateObserved": false
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\claim1-transcript.txt",
+          "bytes": 2116,
+          "sha256": "a6c7fb52ce4b36912fddc279c05a9eb877e0e20107a3a98413b3922b60c761c5",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\claimReview-object.json",
+          "bytes": 12341,
+          "sha256": "9693c7988721307e83dd837d8fdb75e0b6ce6b4cbf3ffe4b8e16740a8cb8f25c",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\contact-pages-1-6.png",
+          "bytes": 250702,
+          "sha256": "f90c4437d514b1cd282767db73ac0ae052bb46246e596ce1ef92c997217859de",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\contact-pages-1-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\contact-pages-13-14.png",
+          "bytes": 150282,
+          "sha256": "18cf24dec717e7be480decfbcba0204466611d4c2719355d0670b00f8f19e723",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\contact-pages-13-14.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\contact-pages-7-12.png",
+          "bytes": 696556,
+          "sha256": "869678ff5c8e80f7a761d81a0c00ef46373db9b3d513adfb4206526f2bbe8790",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\contact-pages-7-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\drawing-sheet-inventory.json",
+          "bytes": 2223,
+          "sha256": "560317d524b1826f6ae0d62f81b63100748d927a6687865f8864ef70b6bcd667",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\drawing-sheet-inventory.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\original-acquisition-receipt.json",
+          "bytes": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\original-acquisition-receipt.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-1-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-1.png",
+          "bytes": 259448,
+          "sha256": "eefe474f55f2551f64b319f879bb5175d87179d824e4b10ee75f8acab87a613c",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-10-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-10.png",
+          "bytes": 499339,
+          "sha256": "667809567e4fa62e92a6924ddd93f8b1af0b061c5ba6c564f9a3427aef76c738",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-11-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-11-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-11.png",
+          "bytes": 495130,
+          "sha256": "dcae9a2cd95aaff9fa4d9ef06008e9b56808471b644b7834f42db828c6b68e24",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-11.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-12-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-12-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-12.png",
+          "bytes": 422919,
+          "sha256": "58d4954be8e3e85e59b7119fdfe0a763ad1cb6e523dd7b5c819025fa0c6daa7c",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-13-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-13-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-13.png",
+          "bytes": 440837,
+          "sha256": "9f8fbcbec56a5faa1818ed774c461309696ae473f5d68c73ee43c557a1010b0f",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-13.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-14-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-14-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-14.png",
+          "bytes": 125160,
+          "sha256": "5740f0b8e69e4cb845ac17fe9cf618af5bcecabff8be9e2ede8950eaccdc5087",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-14.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-2-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-2.png",
+          "bytes": 66670,
+          "sha256": "44b2975c34b44c6446f42e72d37f4068b5721aef9941f557dc5304a20c124fdc",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-3-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-3.png",
+          "bytes": 111300,
+          "sha256": "58f84ce75bb796ec573cc8259d925eb20e01f362ea62528b2dfc97dc269bbd59",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-4-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-4.png",
+          "bytes": 157193,
+          "sha256": "810ad628a80fdd758f61e1194c5750d81c42532c3f7030570482d72a50dd745d",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-5-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-5.png",
+          "bytes": 179145,
+          "sha256": "b1b832fd6ae2528dedbd33e09d59b67cbd01e3a79770f872b7e4e1ecb5c70ae0",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-6-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-6.png",
+          "bytes": 110596,
+          "sha256": "ef53e317a30e5607b48aaeabbf49672c1b727f19e58cd42ca09ebed89a2ae6d6",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-7-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-7.png",
+          "bytes": 461941,
+          "sha256": "99bdaa4e22321cc990cf094d9faab38bbd4848328f115c3a9da68d657dbb4155",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-8-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-8.png",
+          "bytes": 463255,
+          "sha256": "38e56f909255d8ca941c6cc7dfe03bcd9eed39498a4ce41f3945aceb1e307554",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-9-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\page-9.png",
+          "bytes": 493283,
+          "sha256": "ff525bd2dbdb9235f540ee4e66c4499803aa7598135ff97db1609dc2e51f7bca",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\selected-acquisition-row.json",
+          "bytes": 4396,
+          "sha256": "4686357458f601fbce8779ee36710f7adad4b3a7d82b3f1e90f144a504919fd0",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\selected-acquisition-row.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\source-binding.json",
+          "bytes": 1115,
+          "sha256": "6cec880ad295ab6e8355f48e4a8b702309b35f6c107c6b020e350225649ff238",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\source-binding.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-a\\US12142309B2\\US12142309B2.pdf",
+          "bytes": 1028698,
+          "sha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "originalPath": "claim-review-batch19\\group-a\\US12142309B2\\US12142309B2.pdf"
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page1-zerotext.png",
+          "pdfPage": 1,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page1-zerotext.png",
+          "bytes": 351767,
+          "sha256": "7cf8768570524ceee5328baffdef63e8020f804b3b0dc873f1f069813dc9b523",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page2-zerotext.png",
+          "pdfPage": 2,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page2-zerotext.png",
+          "bytes": 91507,
+          "sha256": "9827caca76acf61f4ad3cfa991c47c21814d226106dd48cdfe787a4869323f93",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page3-zerotext.png",
+          "pdfPage": 3,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page3-zerotext.png",
+          "bytes": 134690,
+          "sha256": "3d19cbd84e0a0e99487574be23612d487b802690578a3abfd92a944254d89d6d",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page4-zerotext.png",
+          "pdfPage": 4,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page4-zerotext.png",
+          "bytes": 192087,
+          "sha256": "9954bbe1eb3b23591f2420b1a6d46304975ee857bed23ebabcc8c2597aaf2146",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page5-zerotext.png",
+          "pdfPage": 5,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page5-zerotext.png",
+          "bytes": 213463,
+          "sha256": "df374c48a87a85ed76b401a8eb802d0a94d84b26ff58d28a48e80827cec1005f",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page6-zerotext.png",
+          "pdfPage": 6,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page6-zerotext.png",
+          "bytes": 134371,
+          "sha256": "2a6f7b234a3f424ed60ffac78140be8f0d89b4433218c83911dd735096dcc741",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page7-zerotext.png",
+          "pdfPage": 7,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page7-zerotext.png",
+          "bytes": 670859,
+          "sha256": "3c976e15224c240923b5138d4ae7015036f6ccdcb92e27ba5c697acbf8948f90",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page8-zerotext.png",
+          "pdfPage": 8,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page8-zerotext.png",
+          "bytes": 678961,
+          "sha256": "2516ce48dbf2219ab8c344f034e5dcd62ddece12b0af6d6ad890e80692f10bd1",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page9-zerotext.png",
+          "pdfPage": 9,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page9-zerotext.png",
+          "bytes": 723719,
+          "sha256": "2f9b6937e56abad3ad8b5762fc1d6bfda5a77641fcb859b1440077fe4d30bc9d",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page10-zerotext.png",
+          "pdfPage": 10,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page10-zerotext.png",
+          "bytes": 727013,
+          "sha256": "6712f74b79d414fe5362cd1b2b14359fefa8d2ed3692b80a4b3421bffccfecd0",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page11-zerotext.png",
+          "pdfPage": 11,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page11-zerotext.png",
+          "bytes": 720880,
+          "sha256": "a2f5d26be0001c9d45aaf900ff37388c8e8fca6d3e0c5cc9d6f51181c00e99e8",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page12-zerotext.png",
+          "pdfPage": 12,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page12-zerotext.png",
+          "bytes": 619019,
+          "sha256": "bd7f46632f3d7d2397ca30d7be6194ea00664c00a51fbd51f223ae348c3a9400",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page13-zerotext.png",
+          "pdfPage": 13,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page13-zerotext.png",
+          "bytes": 644253,
+          "sha256": "1e95bf547fd06173be9a6127d807533b628679a1208429fcb96c6441d8a82163",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12142309B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page14-zerotext.png",
+          "pdfPage": 14,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12142309B2\\US12142309B2-page14-zerotext.png",
+          "bytes": 181951,
+          "sha256": "6ea23094d7cfa8420051549657a46fc16e2062c54f965fcdd27b1bd5f64583dd",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        }
+      ],
+      "manualTranscriptionEvidence": {
+        "sourcePageImage": "page-12.png",
+        "page": 12,
+        "column": 11,
+        "textLayerStatus": "empty on every supplied page",
+        "ocrUsed": false,
+        "transcriptMethod": "Direct visual transcription; line-wrap hyphens normalized only.",
+        "fullClaim1EndsBefore": "2. The antifuse circuit of claim 1, wherein:"
+      },
+      "independentAudit": {
+        "path": "claim-review-batch19\\group-a\\US12142309B2\\audit.json",
+        "bytes": 35418,
+        "sha256": "3fc1e723d44d1322d09c514116b227258350edc0d13272f6e321623c87636293"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US12299182B2",
+      "status": "technical-draft-awaiting-independent-peer",
+      "source": {
+        "publicationId": "US12299182B2",
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\US12299182B2.pdf",
+        "bytes": 682675,
+        "sha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+        "pageCount": 10,
+        "url": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+        "originalSavedSource": "index-batch25-everspin-source\\US12299182B2.pdf",
+        "executor": "Codex root; independent authorized source work; not AGY",
+        "acquisitionReceipt": {
+          "path": "claim-review-batch19\\group-b\\US12299182B2\\acquisition-receipt.original.json",
+          "bytes": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123"
+        },
+        "textExtraction": "All10 pages have empty extracted text; manual visual transcription required, no OCR installed or used.",
+        "images": [
+          {
+            "page": 1,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-1.png",
+            "bytes": 323526,
+            "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page1-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 2,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-2.png",
+            "bytes": 252744,
+            "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page2-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 3,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-3.png",
+            "bytes": 132165,
+            "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page3-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 4,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-4.png",
+            "bytes": 192545,
+            "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page4-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 5,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-5.png",
+            "bytes": 81547,
+            "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page5-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 6,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-6.png",
+            "bytes": 649531,
+            "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page6-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 7,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-7.png",
+            "bytes": 713647,
+            "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page7-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 8,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-8.png",
+            "bytes": 717060,
+            "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page8-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 9,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-9.png",
+            "bytes": 670686,
+            "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page9-zerotext.png",
+            "renderingIsNotReading": true
+          },
+          {
+            "page": 10,
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-10.png",
+            "bytes": 99050,
+            "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+            "originalPath": "index-batch25-everspin-source\\US12299182B2-page10-zerotext.png",
+            "renderingIsNotReading": true
+          }
+        ],
+        "originalReviewPath": "claim-review-batch19\\group-b\\US12299182B2\\US12299182B2.pdf",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\US12299182B2.pdf"
+      },
+      "claim1": {
+        "category": "apparatus / storage device",
+        "text": "1. A storage device, comprising:\na magnetic tunnel junction (MTJ)-based storage array, including an array of magnetic tunnel junctions (MTJs);\na communication interface; and\na magnetic tunnel junction (MTJ)-based cryptographic engine configured to generate a random number based on random variation properties of the MTJs in the MTJ-based storage array, the MTJ-based cryptographic engine including:\na sense amplifier;\none or more transistors; and\nat least two MTJs directly connected to the sense amplifier and the one or more transistors,\nwherein the MTJ-based storage array is configured to be damaged by receiving a voltage signal that causes a drop in a resistance of the MTJs in the MTJ-based storage array, in response to detection of a tamper event.",
+        "fullText": "1. A storage device, comprising:\na magnetic tunnel junction (MTJ)-based storage array, including an array of magnetic tunnel junctions (MTJs);\na communication interface; and\na magnetic tunnel junction (MTJ)-based cryptographic engine configured to generate a random number based on random variation properties of the MTJs in the MTJ-based storage array, the MTJ-based cryptographic engine including:\na sense amplifier;\none or more transistors; and\nat least two MTJs directly connected to the sense amplifier and the one or more transistors,\nwherein the MTJ-based storage array is configured to be damaged by receiving a voltage signal that causes a drop in a resistance of the MTJs in the MTJ-based storage array, in response to detection of a tamper event.",
+        "spans": [
+          {
+            "page": 9,
+            "printedColumn": 8,
+            "start": "1. A storage device, comprising:",
+            "end": "event."
+          }
+        ],
+        "endsBeforeClaim": 2,
+        "transcript": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\claim1-transcript.txt",
+          "bytes": 766,
+          "sha256": "eaafc705109799df9915c121f3d4d149bbf9563a0d45e249d41889a2eed48196",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\claim1-transcript.txt"
+        },
+        "normalization": "Manually transcribed from the raster. Only whitespace and line-wrap hyphens normalized; printed grammar and punctuation retained. No OCR/full-body text reconstruction."
+      },
+      "actualVisualReading": {
+        "contactScreenedPages": [],
+        "fullPageRasterPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "contactOnlyPages": [],
+        "scope": "All ten saved page rasters individually viewed, including complete Claim1, Claims2–14, all four drawing sheets, necessary specification and the final page. Original PDF text extraction is empty on every page; manual Claim1 transcription is distinct from the empty extraction and is not labeled extracted full text."
+      },
+      "drawingInventory": {
+        "printedDrawingSheetCount": 4,
+        "sheets": [
+          {
+            "sheetNumber": 1,
+            "page": 2,
+            "figureLabels": [
+              "1",
+              "2"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-b\\US12299182B2\\page-2.png",
+              "bytes": 252744,
+              "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a"
+            },
+            "inspection": "individual full-page raster visually read"
+          },
+          {
+            "sheetNumber": 2,
+            "page": 3,
+            "figureLabels": [
+              "3"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-b\\US12299182B2\\page-3.png",
+              "bytes": 132165,
+              "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf"
+            },
+            "inspection": "individual full-page raster visually read"
+          },
+          {
+            "sheetNumber": 3,
+            "page": 4,
+            "figureLabels": [
+              "4",
+              "5"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-b\\US12299182B2\\page-4.png",
+              "bytes": 192545,
+              "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d"
+            },
+            "inspection": "individual full-page raster visually read"
+          },
+          {
+            "sheetNumber": 4,
+            "page": 5,
+            "figureLabels": [
+              "6"
+            ],
+            "pageImage": {
+              "path": "claim-review-batch19\\group-b\\US12299182B2\\page-5.png",
+              "bytes": 81547,
+              "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6"
+            },
+            "inspection": "individual full-page raster visually read"
+          }
+        ],
+        "figureNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "briefDescriptionSource": {
+          "page": 6,
+          "printedColumn": 2,
+          "pageImage": {
+            "path": "claim-review-batch19\\group-b\\US12299182B2\\page-6.png",
+            "bytes": 649531,
+            "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57"
+          }
+        },
+        "coverEvidence": {
+          "path": "claim-review-batch19\\group-b\\US12299182B2\\page-1.png",
+          "bytes": 323526,
+          "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4"
+        }
+      },
+      "correctionReview": {
+        "entireFileStructurallyScreened": true,
+        "tailPageVisuallyRead": 10,
+        "tailContents": "Claims11–14, then closing asterisks; no appended certificate",
+        "observedAppendedCertificate": false,
+        "laterExternalCorrectionsSearched": false,
+        "zeroTextPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "zeroTextMeaning": "All ten pages are image-only but contain visible publication content. No claims/corrections inference was based on extraction emptiness.",
+        "scope": "Only the supplied saved PDF was inspected; no conclusion about later external correction or legal events."
+      },
+      "featureToSource": [
+        {
+          "feature": 1,
+          "limitation": {
+            "zh": "儲存裝置包含以磁性穿隧接面（MTJ）為基礎的儲存陣列，該陣列包括一個 MTJ 陣列。",
+            "en": "The storage device comprises an MTJ-based storage array including an array of magnetic tunnel junctions."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 1,
+              "page": 2,
+              "scope": "device-level blocks; not every claim limitation"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "feature": 2,
+          "limitation": {
+            "zh": "儲存裝置包含通訊介面。",
+            "en": "The storage device comprises a communication interface."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 1,
+              "page": 2,
+              "scope": "device-level blocks; not every claim limitation"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "feature": 3,
+          "limitation": {
+            "zh": "儲存裝置包含 MTJ 密碼引擎，其被配置成根據 MTJ 儲存陣列內 MTJ 的隨機變異特性產生隨機數。",
+            "en": "The storage device comprises an MTJ-based cryptographic engine configured to generate a random number based on random variation properties of MTJs in the MTJ-based storage array."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 1,
+              "page": 2,
+              "scope": "device-level blocks; not every claim limitation"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumns": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "feature": 4,
+          "limitation": {
+            "zh": "該密碼引擎包括一個感測放大器。",
+            "en": "The cryptographic engine includes a sense amplifier."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 3,
+              "page": 3,
+              "scope": "positive circuit connections; embodiment count is not a claim maximum"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumn": 4
+            },
+            {
+              "page": 8,
+              "printedColumn": 5
+            }
+          ]
+        },
+        {
+          "feature": 5,
+          "limitation": {
+            "zh": "該密碼引擎包括一個或多個電晶體。",
+            "en": "The cryptographic engine includes one or more transistors."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 3,
+              "page": 3,
+              "scope": "positive circuit connections; embodiment count is not a claim maximum"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumn": 4
+            },
+            {
+              "page": 8,
+              "printedColumn": 5
+            }
+          ]
+        },
+        {
+          "feature": 6,
+          "limitation": {
+            "zh": "該密碼引擎包括至少兩個 MTJ，直接連接至該感測放大器及該一個或多個電晶體；保留「至少」及「直接」限定。",
+            "en": "The cryptographic engine includes at least two MTJs directly connected to the sense amplifier and the one or more transistors; both the minimum count and direct connection are retained."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 3,
+              "page": 3,
+              "scope": "positive circuit connections; embodiment count is not a claim maximum"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 7,
+              "printedColumn": 4
+            },
+            {
+              "page": 8,
+              "printedColumn": 5
+            }
+          ]
+        },
+        {
+          "feature": 7,
+          "limitation": {
+            "zh": "回應於偵測到竄改事件，MTJ 儲存陣列被配置成接收一個使陣列中 MTJ 電阻下降的電壓訊號而受損；主項未指定電壓、時間或電阻的數值。",
+            "en": "In response to detection of a tamper event, the array is configured to be damaged by receiving a voltage signal causing a drop in a resistance of MTJs in the array. Claim 1 specifies no numerical voltage, duration or resistance threshold."
+          },
+          "claimSource": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "drawingSupport": [
+            {
+              "figure": 6,
+              "page": 5,
+              "scope": "tamper detection/high-voltage damage flow; resistance drop is stated in claim and specification, not the flow boxes"
+            }
+          ],
+          "discussion": [
+            {
+              "page": 8,
+              "printedColumn": 6
+            }
+          ]
+        }
+      ],
+      "supplementalFigures": [
+        {
+          "figure": 4,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 5,
+          "scope": "read-variation embodiment; same-state limitation is not imported into Claim1"
+        },
+        {
+          "figure": 5,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumns": [
+            5,
+            6
+          ],
+          "scope": "write-variation embodiment; same voltage/pulse and near50% switching are not mandatory Claim1"
+        },
+        {
+          "figure": 6,
+          "page": 5,
+          "discussionPage": 8,
+          "discussionColumn": 6,
+          "scope": "tamper response mechanism; numerical examples and guaranteed recovery resistance are not claimed"
+        }
+      ],
+      "independentClaimBranches": [
+        {
+          "claim": 1,
+          "category": "storage device",
+          "source": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "dependentClaims": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "claim": 8,
+          "category": "method of damaging one or more MTJ-based devices",
+          "source": {
+            "page": 9,
+            "printedColumn": 8
+          },
+          "dependentClaims": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "continuationSource": {
+            "page": 10,
+            "printedColumn": 9
+          }
+        }
+      ],
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US12299182B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 10,
+        "source": {
+          "title": "US12299182B2 - Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "date": "2025-05-13",
+          "dateKind": "published",
+          "page": 9,
+          "printedColumn": 8,
+          "pdfSHA256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch19-audit.json#US12299182B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是儲存裝置主項：裝置含 MTJ 儲存陣列、通訊介面及利用陣列中 MTJ 隨機變異產生隨機數的密碼引擎。引擎具有感測放大器、一個或多個電晶體，以及直接連至兩者的至少兩個 MTJ；陣列須被配置成在偵測到竄改事件後接收使 MTJ 電阻下降的電壓訊號而受損。",
+            "limitations": [
+              "儲存裝置包含以磁性穿隧接面（MTJ）為基礎的儲存陣列，該陣列包括一個 MTJ 陣列。",
+              "儲存裝置包含通訊介面。",
+              "儲存裝置包含 MTJ 密碼引擎，其被配置成根據 MTJ 儲存陣列內 MTJ 的隨機變異特性產生隨機數。",
+              "該密碼引擎包括一個感測放大器。",
+              "該密碼引擎包括一個或多個電晶體。",
+              "該密碼引擎包括至少兩個 MTJ，直接連接至該感測放大器及該一個或多個電晶體；保留「至少」及「直接」限定。",
+              "回應於偵測到竄改事件，MTJ 儲存陣列被配置成接收一個使陣列中 MTJ 電阻下降的電壓訊號而受損；主項未指定電壓、時間或電阻的數值。"
+            ],
+            "dependentClaimBoundary": "Claims 2–7 為儲存裝置從屬項：Claim 2 加入透過通訊介面電連接的控制裝置；Claims 3、4 分別把竄改偵測與回應電路加在儲存裝置或控制裝置，均依 Claim 2；Claim 5 限定來自竄改偵測與回應電路的短路電壓；Claim 6 限定 MTJ 設成相同狀態並於讀取時依配置提供各自數值；Claim 7 限定用相同寫入電流設定並於讀取時提供各自數值。這些不得全部回填 Claim 1。Claim 8 另為損壞一個或多個 MTJ 裝置的方法主項，包含電路偵測竄改及施加高電壓；Claims 9–14 依 Claim 8，涵蓋裝置類別、短路電壓、電路位置、偵測電路、ECC 錯誤門檻或預定值，以及電阻下降，並非 Claim 1 的方法步驟。",
+            "specificationBoundary": "圖 1（PDF p2）展示儲存裝置中的引擎、陣列與介面；圖 3（p3）及 p7 欄4→p8 欄5 支持感測放大器、兩個 MTJ 與電晶體的電路對照。圖 2（p2）把引擎與偵測電路置於外部控制裝置，屬不同配置，不能單獨當成 Claim 1 所列完整儲存裝置。圖 4、5（p4）分別展示讀取變異／寫入變異產生隨機數的實施流程；主項未要求相同初始狀態、相同脈寬或約 50% 切換機率。圖 6（p5）與 p8 欄6 說明偵測竄改後以高電壓造成短路或低阻受損；例如大於 1 V、施加大於 100 ns、低於 500 Ω 均為說明書例子，不是 Claim 1 的數值門檻，也不是實測保證。Claim 1 的電阻下降仍須保留，不能簡化為一般存取停用。說明書提及 Toggle/STT、PUF、不同介面與永久或近永久破壞，均不額外升格為本主項必備條件。",
+            "unknowns": "本層是已保存原公報的 Claim 1 文字、附圖及必要說明對照，並非完整案卷或法律權利範圍判定。現權利人、有效性／可執行性、優先權資格、完整審查歷程、全球同族、產品對應、自由實施及量測效能未核實。保存的 10 頁未見附加更正證書；未檢索後續外部更正或法律事件。"
+          },
+          "en": {
+            "summary": "Claim 1 is directed to a storage device with an MTJ-based storage array, a communication interface, and a cryptographic engine that generates a random number from random variation properties of MTJs in the array. The engine includes a sense amplifier, one or more transistors, and at least two MTJs directly connected to both. The array is configured to be damaged by a voltage signal causing an MTJ resistance drop in response to detection of a tamper event.",
+            "limitations": [
+              "The storage device comprises an MTJ-based storage array including an array of magnetic tunnel junctions.",
+              "The storage device comprises a communication interface.",
+              "The storage device comprises an MTJ-based cryptographic engine configured to generate a random number based on random variation properties of MTJs in the MTJ-based storage array.",
+              "The cryptographic engine includes a sense amplifier.",
+              "The cryptographic engine includes one or more transistors.",
+              "The cryptographic engine includes at least two MTJs directly connected to the sense amplifier and the one or more transistors; both the minimum count and direct connection are retained.",
+              "In response to detection of a tamper event, the array is configured to be damaged by receiving a voltage signal causing a drop in a resistance of MTJs in the array. Claim 1 specifies no numerical voltage, duration or resistance threshold."
+            ],
+            "dependentClaimBoundary": "Claims 2–7 depend within the storage-device branch: Claim 2 adds a control device electrically connected through the communication interface; Claims 3 and 4, each depending on Claim 2, place a tamper detection and response circuit in the storage device or the control device, respectively. Claim 5 specifies a shorting voltage from such a circuit; Claim 6 specifies same-state MTJs providing respective values based on configuration when read; Claim 7 specifies setting with the same write currents and providing respective values when read. These limitations are not all imported into Claim 1. Claim 8 is a separate independent method of damaging one or more MTJ-based devices, including circuit detection of tampering and application of a high voltage. Claims 9–14 depend on Claim 8 and address device category, shorting voltage, circuit location, detection circuitry, an ECC error threshold or predetermined value, and a resistance drop; they are not method steps of Claim 1.",
+            "specificationBoundary": "Figure 1 (PDF p2) shows an engine, array and interface in the storage device. Figure 3 (p3), discussed on p7 column 4 through p8 column 5, supports the sense-amplifier, two-MTJ and transistor circuit mapping. Figure 2 (p2) places the engine and detection circuit in an external control device and is an alternative arrangement, not by itself a complete depiction of the storage device recited in Claim 1. Figures 4 and 5 (p4) illustrate read-variation and write-variation generation methods; Claim 1 does not require a common initial state, a common pulse width or a near-50% switching probability. Figure 6 (p5) and p8 column 6 describe high-voltage shorting or low-resistance damage after tamper detection. Values such as greater than 1 V, longer than 100 ns and below 500 ohms are specification examples, not Claim 1 thresholds or measured guarantees. The resistance drop in Claim 1 must be retained rather than reduced to ordinary access disabling. Specification references to Toggle/STT, PUFs, interface types and permanent or near-permanent destruction do not become additional mandatory Claim 1 limitations.",
+            "unknowns": "This layer compares Claim 1 text, drawings and necessary disclosure in the saved publication; it is not a complete-dossier analysis or a legal construction of rights. Current title, validity/enforceability, priority entitlement, full prosecution, global family, product mapping, freedom to operate and measured performance remain unverified. No appended correction certificate was observed in the saved ten-page PDF; later external corrections and legal events were not searched."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "正向裝置層對照：引擎12、陣列16與介面18在裝置10中；控制裝置22及偵測電路14亦繪出，但其具體配置不是 Claim 1 全部必備，電路細節與受損條件須另參照圖3／6及主項。",
+              "en": "Positive device-level mapping: engine 12, array 16 and interface 18 appear in device 10. Control device 22 and detection circuit 14 are also depicted, but their specific arrangement is not wholly required by Claim 1; circuit details and the damage condition require Figure 3/6 and the claim text."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "不同實施配置：引擎12與偵測電路14在控制裝置22內，儲存裝置10含陣列16及介面18。此圖支持外部配置的說明界線，不單獨證明 Claim 1 的裝置包含所列引擎。",
+              "en": "Alternative arrangement: engine 12 and detection circuit 14 reside in control device 22, while storage device 10 contains array 16 and interface 18. This supports the disclosure boundary for an external arrangement, not by itself the claimed device including the recited engine."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 7,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "正向引擎電路：SA24、MTJ1/2（26-1/26-2）與電晶體28-1/28-2直接接線，p8欄5續述輸出／輸入連接。圖中兩電晶體及參考電位30是實施例；主項是至少兩MTJ與一個或多個電晶體，圖未單獨顯示竄改觸發的受損條件。",
+              "en": "Positive engine circuit: SA24, MTJ1/2 (26-1/26-2), and transistors 28-1/28-2 have direct wiring; p8 column 5 continues the output/input connection discussion. Two transistors and reference level 30 are embodiment details; the claim requires at least two MTJs and one or more transistors, and this figure alone does not depict tamper-triggered damage."
+            }
+          }
+        ]
+      },
+      "claimReviewFile": {
+        "path": "claim-review-batch19\\group-b\\US12299182B2\\claimReview-object.json",
+        "bytes": 10681,
+        "sha256": "9d97af40034b9873c0bb8c0b43eeec1d21a38d6342723acc9cccad46f95a2d52"
+      },
+      "independentReview": {
+        "status": "pending",
+        "designatedPeer": "/root/discovery_overlap_review"
+      },
+      "publicationBeforeRecords": "Not fabricated; coordinator binds only after actual metadata admission.",
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\acquisition-receipt.original.json",
+          "bytes": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\acquisition-receipt.original.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\claim1-transcript.txt",
+          "bytes": 766,
+          "sha256": "eaafc705109799df9915c121f3d4d149bbf9563a0d45e249d41889a2eed48196",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\claimReview-object.json",
+          "bytes": 10681,
+          "sha256": "9d97af40034b9873c0bb8c0b43eeec1d21a38d6342723acc9cccad46f95a2d52",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-1-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-1.png",
+          "bytes": 323526,
+          "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-10-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-10.png",
+          "bytes": 99050,
+          "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-2-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-2.png",
+          "bytes": 252744,
+          "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-3-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-3.png",
+          "bytes": 132165,
+          "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-4-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-4.png",
+          "bytes": 192545,
+          "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-5-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-5.png",
+          "bytes": 81547,
+          "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-6-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-6.png",
+          "bytes": 649531,
+          "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-7-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-7.png",
+          "bytes": 713647,
+          "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-8-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-8.png",
+          "bytes": 717060,
+          "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-9-text.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\page-9.png",
+          "bytes": 670686,
+          "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\selected-acquisition-row.json",
+          "bytes": 3699,
+          "sha256": "a0186c3d18fdc1ec11aa2ae7cd86bdfe5cecb0f68542d651be4f4ee84c46a73d",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\selected-acquisition-row.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\source.json",
+          "bytes": 5482,
+          "sha256": "4e6b14c8a4cdef7a03bdce7cc3458a3ff6d55f683f2217572a0fe342711d9a6e",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\source.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\group-b\\US12299182B2\\US12299182B2.pdf",
+          "bytes": 682675,
+          "sha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "originalPath": "claim-review-batch19\\group-b\\US12299182B2\\US12299182B2.pdf"
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page1-zerotext.png",
+          "pdfPage": 1,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page1-zerotext.png",
+          "bytes": 323526,
+          "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page2-zerotext.png",
+          "pdfPage": 2,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page2-zerotext.png",
+          "bytes": 252744,
+          "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page3-zerotext.png",
+          "pdfPage": 3,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page3-zerotext.png",
+          "bytes": 132165,
+          "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page4-zerotext.png",
+          "pdfPage": 4,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page4-zerotext.png",
+          "bytes": 192545,
+          "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page5-zerotext.png",
+          "pdfPage": 5,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page5-zerotext.png",
+          "bytes": 81547,
+          "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page6-zerotext.png",
+          "pdfPage": 6,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page6-zerotext.png",
+          "bytes": 649531,
+          "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page7-zerotext.png",
+          "pdfPage": 7,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page7-zerotext.png",
+          "bytes": 713647,
+          "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page8-zerotext.png",
+          "pdfPage": 8,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page8-zerotext.png",
+          "bytes": 717060,
+          "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page9-zerotext.png",
+          "pdfPage": 9,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page9-zerotext.png",
+          "bytes": 670686,
+          "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        },
+        {
+          "publicationId": "US12299182B2",
+          "originalPath": "claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page10-zerotext.png",
+          "pdfPage": 10,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch19\\external-peer-evidence\\US12299182B2\\US12299182B2-page10-zerotext.png",
+          "bytes": 99050,
+          "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+          "scope": "Exact copy of the raster independently viewed by peer; may differ from author raster resolution."
+        }
+      ],
+      "independentAudit": {
+        "path": "claim-review-batch19\\group-b\\US12299182B2\\audit.json",
+        "bytes": 36791,
+        "sha256": "0d07a72bac00ac3b269c9d1f5f7d9aea51700050cb0df912d4458ed5d4e9ab9a"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication: all two remain Tier2 source-verified metadata.",
+    "Only optional claimReview added; all source notes, original fields and existing67 reviews preserved.",
+    "Full Claim1 text and bounded figure/specification alignment do not establish full dossiers, title, legal status, global family, product mapping or measured performance."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch19/claim-review-batch19-audit.json",
+      "sha256": "f3a1c43594ed031c4ab06b80f8f1c38b702ff20fb22d16af452ca7a7f06d66a1"
+    },
+    "receipt": ".tmp/claim-review-batch19/preservation-receipt.json",
+    "sourceManifestSha256": "fa127e078acd8393ee5b9c547666351132de9ae9a83da7f5bdfc0e4271a53c55",
+    "portableEvidenceIndex": ".tmp/claim-review-batch19/portable-evidence-index.json",
+    "frozenSourceFileCount": 161,
+    "scope": "All frozen source files are retained byte-for-byte. This derived audit rebinds artifact paths, canonical local PDF paths and direct transcript pointers only; the original audit remains unchanged."
+  }
+}

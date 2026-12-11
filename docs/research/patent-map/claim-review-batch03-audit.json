@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch03",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 3,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch03-audit.json",
+  "selection": {
+    "status": "selected-before-claim-length-comparison",
+    "records": [
+      {
+        "vendorId": "ememory",
+        "publicationId": "US6501685B2",
+        "sourceAudit": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\exclusive-index-batch04-ememory-audit.json",
+        "sourceAuditSha256": "6c344a360a424134aaff64bcaf53c7c85983e7b87a052fd9eeec26889174bb4a",
+        "pdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-ememory\\US6501685B2.pdf",
+        "pdfSha256": "fcd6980ab8985fc453dedbcd0076b7a2ad06b20e0dbd698d282c5b88ae039381",
+        "pdfBytes": 655732,
+        "pdfPageCount": 10,
+        "pdfUrl": "https://patentimages.storage.googleapis.com/5a/f8/5d/3874ea7854ea9e/US6501685.pdf",
+        "selectionReason": "Representative cell structure/manufacturing with channel write/erase subject matter."
+      },
+      {
+        "vendorId": "sst",
+        "publicationId": "US6285598B1",
+        "sourceAudit": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\exclusive-index-batch05-sst-audit.json",
+        "sourceAuditSha256": "568047a37821d6c6b81e5ff37125d494d1b77a40d678fac322a26caf21ee2f00",
+        "pdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch05-sst\\US6285598B1.pdf",
+        "pdfSha256": "fe0525dc2e5f609ef240c1403ff08c2b80a1717682b61495bcbb34ae48828ba3",
+        "pdfBytes": 1866979,
+        "pdfPageCount": 19,
+        "pdfUrl": "https://patentimages.storage.googleapis.com/67/21/07/9b496af4f72f7d/US6285598.pdf",
+        "selectionReason": "Programming-control topic with precision programming, complementing cell structure."
+      },
+      {
+        "vendorId": "nantero",
+        "publicationId": "US6944054B2",
+        "sourceAudit": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\exclusive-index-batch04-nantero-audit.json",
+        "sourceAuditSha256": "9c3dbc09d41d1f55a85797be6c67e10818000be6300c17c4bdd77578b8c3027b",
+        "pdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+        "pdfSha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+        "pdfBytes": 937148,
+        "pdfPageCount": 9,
+        "pdfUrl": "https://patentimages.storage.googleapis.com/4e/57/17/31958022e9d8ea/US6944054.pdf",
+        "selectionReason": "NRAM bit-selectable two-device array architecture."
+      }
+    ]
+  },
+  "records": [
+    {
+      "schemaVersion": 1,
+      "publicationId": "US6501685B2",
+      "reviewedOn": "2026-11-07",
+      "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+      "source": {
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-ememory\\US6501685B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/5a/f8/5d/3874ea7854ea9e/US6501685.pdf",
+        "publicationDate": "2002-12-31",
+        "bytes": 655732,
+        "sha256": "fcd6980ab8985fc453dedbcd0076b7a2ad06b20e0dbd698d282c5b88ae039381",
+        "pdfPageCount": 10,
+        "origin": "Saved original US patent grant publication bytes; no network request in this review."
+      },
+      "claim1": {
+        "fullText": "1. A channel write/erase flash memory cell comprising:\na first well region of a first conductivity type;\na second well region of a second conductivity type formed above the first well region;\na third well region of the first conductivity type formed above the second well region;\na first oxide layer formed on the third well region;\na stacked gate formed partially over the first oxide layer;\na doping region of the first conductivity type acting as a drain formed next to the stacked gate and under the first oxide layer;\na shallow doping region of second conductivity type formed under the stacked gate and next to the doping region of first conductivity type; and\na deep doping region of second conductivity type formed underneath the doping region of first conductivity type and being contiguous with the shallow doping region of second conductivity type.",
+        "pdfPages": [
+          9
+        ],
+        "printedColumns": [
+          5,
+          6
+        ],
+        "transcriptionMethod": "Manually checked against rendered original PDF. Line wraps and split end-of-line hyphenation normalized; printed case and punctuation retained. Embedded OCR is a locating aid, not the transcription authority.",
+        "complete": true,
+        "sourcePageVisuallyInspected": true
+      },
+      "visualPagesInspected": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 7,
+          "discussionColumn": 1,
+          "note": {
+            "zh": "圖1明標Prior art；p7 col1說明傳統記憶胞10。僅作背景比較，不是 Claim 1 結構全部要件的佐證。",
+            "en": "Figure 1 is labeled Prior art; p7 col1 describes conventional cell 10. It provides background comparison, not evidence of all Claim 1 structural limitations."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 3,
+          "discussionPage": 7,
+          "discussionColumn": 1,
+          "note": {
+            "zh": "圖2明標Prior art；p7 col1討論傳統並聯胞30/32及逐胞寫入。它不是本項要求的陣列或操作步驟。",
+            "en": "Figure 2 is labeled Prior art; p7 col1 discusses conventional parallel cells 30/32 and cell-by-cell programming. This array or sequence is not a Claim 1 requirement."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "結構實施例對應氧化層48、堆疊閘極50、汲極56、淺區60與深區62；41明標N substrate，42/44為井區。圖中的N/P、接點66與源極64不能當作 Claim 1 額外限制。",
+            "en": "The structural embodiment supports oxide 48, stacked gate 50, drain 56, shallow region 60 and deep region 62; 41 is explicitly N substrate and 42/44 are wells. Its N/P choice, contact 66 and source 64 are not additional Claim 1 limitations."
+          }
+        }
+      ],
+      "supplementaryEvidence": [],
+      "limitations": [
+        {
+          "ordinal": 1,
+          "claimQuote": "a first well region of a first conductivity type;",
+          "sourcePage": 9,
+          "printedColumn": 5,
+          "interpretation": {
+            "zh": "第一井區為第一導電型別。",
+            "en": "A first well region has a first conductivity type."
+          },
+          "figureOrSpecSupport": "Fig3/p4 and p8 col4 describe N substrate41, rather than expressly labeling41 a well; the claim wording governs this reading.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 2,
+          "claimQuote": "a second well region of a second conductivity type formed above the first well region;",
+          "sourcePage": 9,
+          "printedColumn": 5,
+          "interpretation": {
+            "zh": "第二井區為第二導電型別，形成於第一井區上方。",
+            "en": "A second well region of a second conductivity type is formed above the first well region."
+          },
+          "figureOrSpecSupport": "Fig3/p4, p8 col4: deep P well42 above N substrate41 is embodiment context.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 3,
+          "claimQuote": "a third well region of the first conductivity type formed above the second well region;",
+          "sourcePage": 9,
+          "printedColumn": 5,
+          "interpretation": {
+            "zh": "第三井區為第一導電型別，形成於第二井區上方。",
+            "en": "A third well region of the first conductivity type is formed above the second well region."
+          },
+          "figureOrSpecSupport": "Fig3/p4, p8 col4: N well44 above deep P well42; N/P is dependent-claim2/embodiment detail.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 4,
+          "claimQuote": "a first oxide layer formed on the third well region;\na stacked gate formed partially over the first oxide layer;",
+          "sourcePage": 9,
+          "printedColumn": 5,
+          "interpretation": {
+            "zh": "第一氧化層形成於第三井區上，堆疊閘極部分形成於第一氧化層上方。",
+            "en": "A first oxide layer is formed on the third well region, with a stacked gate formed partially over that oxide layer."
+          },
+          "figureOrSpecSupport": "Claim oxide clause col5; gate clause continues at col6. Fig3/p4 and p8 col4: oxide48, stacked gate50.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 5,
+          "claimQuote": "a doping region of the first conductivity type acting as a drain formed next to the stacked gate and under the first oxide layer;",
+          "sourcePage": 9,
+          "printedColumn": 6,
+          "interpretation": {
+            "zh": "作為汲極的第一導電型別摻雜區位於堆疊閘極旁、第一氧化層下。",
+            "en": "A first-conductivity-type doped region acting as a drain is next to the stacked gate and under the first oxide layer."
+          },
+          "figureOrSpecSupport": "Fig3/p4 and p8 col4: doped drain56 next to gate50 and below oxide48.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 6,
+          "claimQuote": "a shallow doping region of second conductivity type formed under the stacked gate and next to the doping region of first conductivity type; and",
+          "sourcePage": 9,
+          "printedColumn": 6,
+          "interpretation": {
+            "zh": "第二導電型別的淺摻雜區位於堆疊閘極下、第一導電型別摻雜區旁。",
+            "en": "A shallow second-conductivity-type doped region is under the stacked gate and next to the first-conductivity-type doped region."
+          },
+          "figureOrSpecSupport": "Fig3/p4 and p8 col4: shallow region60 below gate50 and adjacent to56.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 7,
+          "claimQuote": "a deep doping region of second conductivity type formed underneath the doping region of first conductivity type and being contiguous with the shallow doping region of second conductivity type.",
+          "sourcePage": 9,
+          "printedColumn": 6,
+          "interpretation": {
+            "zh": "第二導電型別的深摻雜區位於第一導電型別摻雜區下，且與淺摻雜區連續相接。",
+            "en": "A deep second-conductivity-type doped region is underneath the first-conductivity-type doped region and contiguous with the shallow second-conductivity-type doped region."
+          },
+          "figureOrSpecSupport": "Fig3/p4 and p8 col4: deep region62 below56 and contiguous with60; short-circuit66 is not required by Claim1.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 限定一種通道寫入／抹除快閃記憶胞：三層導電型別交錯的井區、氧化層與部分覆疊的堆疊閘極，以及具指定相對位置且相連的汲極、淺與深摻雜區。它未明列操作電壓、穿隧機制或寫入速度。",
+          "limitations": [
+            "第一井區為第一導電型別。",
+            "第二井區為第二導電型別，形成於第一井區上方。",
+            "第三井區為第一導電型別，形成於第二井區上方。",
+            "第一氧化層形成於第三井區上，堆疊閘極部分形成於第一氧化層上方。",
+            "作為汲極的第一導電型別摻雜區位於堆疊閘極旁、第一氧化層下。",
+            "第二導電型別的淺摻雜區位於堆疊閘極下、第一導電型別摻雜區旁。",
+            "第二導電型別的深摻雜區位於第一導電型別摻雜區下，且與淺摻雜區連續相接。"
+          ],
+          "dependentClaimBoundary": "p9 col6 的從屬項2另限第一／第二導電型為N／P；3加入氧化層漸薄形狀；4加入源極區；5–7加入短路及金屬接觸形式；8（依附5）指明浮動閘與控制閘。這些不是 Claim 1 明文要件。另起的獨立項9亦不併入本項。",
+          "specificationBoundary": "圖1–2（p2–3）明標先前技術。圖3（p4；討論p8 col4）是結構實施例：41標成N substrate，42/44為deep P well/N well，並示48/50/56/60/62。不能把圖41的substrate標示改稱已直接畫出的第一井區。表1及p9 col5的偏壓、寄生電容、時間與效益是說明書揭露；短路接點66及N/P選擇也不能自動加進 Claim 1。",
+          "unknowns": "目前權利人、現行法律狀態、完整全球同族與實測性能均未核實。本次僅為 Claim 1 文字及指定圖文對讀，不是全案技術分析、產品對應或 FTO 判斷。"
+        },
+        "en": {
+          "summary": "Claim 1 defines a channel write/erase flash cell through three ordered well regions of alternating conductivity types, an oxide layer and partly overlying stacked gate, and drain, shallow and deep doped regions with specified spatial and contiguous relationships. It states no operating voltage, tunneling mechanism or programming speed.",
+          "limitations": [
+            "A first well region has a first conductivity type.",
+            "A second well region of a second conductivity type is formed above the first well region.",
+            "A third well region of the first conductivity type is formed above the second well region.",
+            "A first oxide layer is formed on the third well region, with a stacked gate formed partially over that oxide layer.",
+            "A first-conductivity-type doped region acting as a drain is next to the stacked gate and under the first oxide layer.",
+            "A shallow second-conductivity-type doped region is under the stacked gate and next to the first-conductivity-type doped region.",
+            "A deep second-conductivity-type doped region is underneath the first-conductivity-type doped region and contiguous with the shallow second-conductivity-type doped region."
+          ],
+          "dependentClaimBoundary": "On p9 col6, dependent claim 2 specifies N/P conductivity types; claim 3 adds the tapered oxide; claim 4 adds a source region; claims 5–7 add the short circuit and metal-contact forms; claim 8 (depending on 5) identifies floating and control gates. These are not express Claim 1 limitations. Separate independent claim 9 is not imported.",
+          "specificationBoundary": "Figures 1–2 (p2–3) are expressly prior art. Figure 3 (p4; discussion p8 col4) illustrates structure: 41 is labeled N substrate, 42/44 deep P well/N well, with 48/50/56/60/62 also shown. The substrate label on 41 is not relabeled as an expressly drawn first well region. Table 1 and p9 col5 disclose biases, parasitic capacitance, timing and stated benefits; those details, contact 66 and the N/P embodiment are not silently imported into Claim 1.",
+          "unknowns": "Current title, current legal status, complete global family and measured performance remain unverified. This is a bounded Claim 1 text and selected figure/specification reading, not a full technical dossier, product mapping or FTO determination."
+        }
+      },
+      "observations": [
+        "Claim 1 begins on PDF p9 printed col5 and continues at the top of col6.",
+        "Figure 3 calls region41 N substrate; this review preserves the textual/diagram terminology difference rather than claiming identical labels.",
+        "The patent title includes a manufacturing method, but Claim1 is a memory-cell apparatus claim."
+      ],
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-2.png",
+          "bytes": 60551,
+          "sha256": "12f326ff19aa26b16e2834ffdf9ab07082497a3e2abf9dc1a9ad76b1a215b813",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-2-text.txt",
+          "bytes": 112,
+          "sha256": "4d5385b421ea12cd80127fb7cc84668b3a311592cb0bffb29f52d3dec467532a",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-3.png",
+          "bytes": 70622,
+          "sha256": "c36cfbaa69bc35a698663cc655c88a4fcac9941f83f9aee61bcebe1addfad84a",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-3-text.txt",
+          "bytes": 70,
+          "sha256": "a535574ab0f42f9282aca1e676a5c07f65933d18981d184add76a5a64cc1990d",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-4.png",
+          "bytes": 72561,
+          "sha256": "4c89f0ace71ced9cb94f154fe11cc6d75bf5641e460d2484fd4b2f6edc23c8aa",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-4-text.txt",
+          "bytes": 100,
+          "sha256": "65bbffef7671af4cd02a3f5c130e8e9841f915dbd4756449a5a85ab6e6947919",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-7.png",
+          "bytes": 557234,
+          "sha256": "4b390b8557dbd03f5b5a604f917a7f3f8bfb9c3b2709daae8240c247a3419b3a",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-7-text.txt",
+          "bytes": 9191,
+          "sha256": "7c03f3d5974824edce9ff1348091abb897c31eb2ace39a978c4ef6599e9ebbee",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-8.png",
+          "bytes": 552499,
+          "sha256": "760b22e9060fdc8bb21ae751a0a648ad3dfdbd76588aa4a919de810e08dc167e",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-8-text.txt",
+          "bytes": 8936,
+          "sha256": "493907b6669eefdc6413d20c3fde774d72af82c00ac273085b08dd172ceca3b0",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-9.png",
+          "bytes": 516151,
+          "sha256": "0d6aa35adde6258f17df96a2b29bf65ad5ec5b400078da686f1906e3691baa14",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\ememory\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\page-9-text.txt",
+          "bytes": 8850,
+          "sha256": "66bf974d8cae242e81b02e9c4a13c47e7aa7c9f4bc039571786456e02b7b4b49",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\ememory\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\claim1-transcript.txt",
+          "bytes": 860,
+          "sha256": "29f8bbe189ff5deb6d35f6a125e0e05a6677505eaa10a50445542473e946e79a",
+          "originalPath": "claim-review-batch03\\ememory\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\claimReview-object.json",
+          "bytes": 6764,
+          "sha256": "72ea89473e5c0c5d201bbd5ce6e673b40dd41ece259f0b292ec199efa45ff56a",
+          "originalPath": "claim-review-batch03\\ememory\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\record-zh-before.json",
+          "bytes": 4164,
+          "sha256": "2ed59b0ecec06ce688bc092afb9087b36d77200a462165c9d98afbfc44c5aa14",
+          "originalPath": "claim-review-batch03\\ememory\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\record-en-before.json",
+          "bytes": 4382,
+          "sha256": "eede799d2860427c5c2de47f87d1d12b1c8a2811f995c88840a09ee219291a69",
+          "originalPath": "claim-review-batch03\\ememory\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\builder-input.json",
+          "bytes": 3897,
+          "sha256": "b91b2f400ceb308a99675dd0668b1e6f4da290d50859483fb5bca10776e7abb4",
+          "originalPath": "claim-review-batch03\\ememory\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\ememory\\source-audit-record.json",
+          "bytes": 13369,
+          "sha256": "467f5e1d509021a0ee6ddadce0e5a7a5f45c3a5dd7bb679c5506a7b8a769636b",
+          "originalPath": "claim-review-batch03\\ememory\\source-audit-record.json"
+        }
+      ],
+      "integrationBoundary": {
+        "addOnly": [
+          "claimReview"
+        ],
+        "preserveAllOtherRecordFields": true,
+        "tierRemains": 2,
+        "newPublicationCount": 0,
+        "allClaimsReviewed": false,
+        "fullTechnicalDossier": false,
+        "legalConstructionPerformed": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "publicationId": "US6285598B1",
+      "reviewedOn": "2026-11-07",
+      "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+      "source": {
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch05-sst\\US6285598B1.pdf",
+        "url": "https://patentimages.storage.googleapis.com/67/21/07/9b496af4f72f7d/US6285598.pdf",
+        "publicationDate": "2001-09-04",
+        "bytes": 1866979,
+        "sha256": "fe0525dc2e5f609ef240c1403ff08c2b80a1717682b61495bcbb34ae48828ba3",
+        "pdfPageCount": 19,
+        "origin": "Saved original US patent grant publication bytes; no network request in this review."
+      },
+      "claim1": {
+        "fullText": "1. An integrated circuit memory system comprising:\na control block controlling operations of said integrated circuit memory system;\na plurality of memory cells, each memory cell comprising:\na source, drain, control gate and floating gate, said floating gate capable of storing electric charge, said memory cells programmable by hot carrier injection of electric charge to said floating gate corresponding to input signals to said integrated circuit memory system;\ncircuit means, responsive to said control block, for applying a first set of preselected voltages to a source, drain and control gate of a selected memory cell in a first set of timed relationships and for controlling a programming current independently of said input signals, said programming current flowing between said source and drain during programming of said selected memory cell so that an amount of electric charge stored on a floating gate of said selected memory cell is precisely controlled.",
+        "pdfPages": [
+          17
+        ],
+        "printedColumns": [
+          13
+        ],
+        "transcriptionMethod": "Manually checked against rendered original PDF. Line wraps and split end-of-line hyphenation normalized; printed case and punctuation retained. Embedded OCR is a locating aid, not the transcription authority.",
+        "complete": true,
+        "sourcePageVisuallyInspected": true
+      },
+      "visualPagesInspected": [
+        4,
+        5,
+        6,
+        12,
+        13,
+        17
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 4,
+          "discussionPage": 12,
+          "discussionColumn": 3,
+          "note": {
+            "zh": "圖1明標Prior Art；p12 col3將其列為既有熱載子注入原理。只提供浮動閘、源汲極與電場的背景，不呈現 Claim 1 完整控制系統。",
+            "en": "Figure 1 is explicitly Prior Art and identified at p12 col3 as known hot-carrier principles. It supplies floating-gate/source/drain/field context, not the complete Claim 1 control system."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 4,
+          "discussionPage": 12,
+          "discussionColumn": 3,
+          "note": {
+            "zh": "圖2A/B在p4、2C/D在p5，皆明標Prior Art。不同胞型僅供原理比較；Claim 1 未選定其中一種胞型。",
+            "en": "Figures 2A/B are on p4 and 2C/D on p5, all expressly Prior Art. They compare cell designs; Claim 1 does not select one of those specific designs."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 5,
+          "discussionPage": 12,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖3及p12 col4用305/310/315/320/325與電流／電場說明熱載子注入。這支援原理而非全部控制要件；n-channel等設定是討論假設，控制方塊須另看圖4。",
+            "en": "Figure 3 and p12 col4 explain hot-carrier injection using305/310/315/320/325 and current/field labels. This supports the principle, not every control limitation; the n-channel assumption is illustrative, and control blocks require supplementary Figure 4."
+          }
+        }
+      ],
+      "supplementaryEvidence": [
+        {
+          "figure": 4,
+          "page": 6,
+          "discussionPages": [
+            13
+          ],
+          "printedColumns": [
+            5,
+            6
+          ],
+          "role": "Selected embodiment context for control/voltage/current circuitry; no universal mapping of all function to only one required hardware implementation.",
+          "observedLabels": [
+            "414",
+            "41",
+            "44",
+            "403",
+            "411",
+            "45"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "ordinal": 1,
+          "claimQuote": "a control block controlling operations of said integrated circuit memory system;",
+          "sourcePage": 17,
+          "printedColumn": 13,
+          "interpretation": {
+            "zh": "控制區塊控制積體記憶系統的操作。",
+            "en": "A control block controls operations of the integrated circuit memory system."
+          },
+          "figureOrSpecSupport": "Fig4/p6 and p13 cols5–6: erase/program/verify/read control414 is an embodiment.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 2,
+          "claimQuote": "a plurality of memory cells, each memory cell comprising:\na source, drain, control gate and floating gate, said floating gate capable of storing electric charge,",
+          "sourcePage": 17,
+          "printedColumn": 13,
+          "interpretation": {
+            "zh": "多個記憶胞各具源極、汲極、控制閘與可儲存電荷的浮動閘。",
+            "en": "Multiple memory cells each have a source, drain, control gate and charge-storing floating gate."
+          },
+          "figureOrSpecSupport": "Fig3/p5 illustrates one cell; p13 col5 discusses rows/columns of an array. Fig3 alone does not establish the plurality/control system.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 3,
+          "claimQuote": "said memory cells programmable by hot carrier injection of electric charge to said floating gate corresponding to input signals to said integrated circuit memory system;",
+          "sourcePage": 17,
+          "printedColumn": 13,
+          "interpretation": {
+            "zh": "記憶胞可藉熱載子注入將對應系統輸入訊號的電荷寫入浮動閘。",
+            "en": "The cells are programmable by hot-carrier injection of charge to the floating gate corresponding to input signals to the system."
+          },
+          "figureOrSpecSupport": "Fig3/p5 and p12 col4 explain hot-carrier injection; input-signal correspondence remains an express claim requirement, not a numerical waveform inferred from the figure.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 4,
+          "claimQuote": "circuit means, responsive to said control block, for applying a first set of preselected voltages to a source, drain and control gate of a selected memory cell in a first set of timed relationships",
+          "sourcePage": 17,
+          "printedColumn": 13,
+          "interpretation": {
+            "zh": "回應控制區塊的「circuit means」以第一組時序關係，將第一組預選電壓施加於選定胞的源極、汲極與控制閘。",
+            "en": "Circuit means responsive to the control block apply a first set of preselected voltages to a selected cell’s source, drain and control gate in a first set of timed relationships."
+          },
+          "figureOrSpecSupport": "Fig4/p6 and p13 cols5–6 disclose control414, voltage41/44 and bitline-related blocks as embodiment support; this is not a legal corresponding-structure construction.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 5,
+          "claimQuote": "and for controlling a programming current independently of said input signals, said programming current flowing between said source and drain during programming of said selected memory cell so that an amount of electric charge stored on a floating gate of said selected memory cell is precisely controlled.",
+          "sourcePage": 17,
+          "printedColumn": 13,
+          "interpretation": {
+            "zh": "該電路獨立於輸入訊號控制寫入電流；電流於寫入時流經源汲極，使選定胞浮動閘的儲存電荷量受精確控制。",
+            "en": "That circuitry controls programming current independently of the input signals; the current flows between source and drain during programming so that stored floating-gate charge is precisely controlled."
+          },
+          "figureOrSpecSupport": "Fig4/p6 and p13 col6 discuss403/411 programming-current control. No measured precision value is established.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是具控制區塊及多個浮動閘記憶胞的積體記憶系統。其電路回應控制區塊，以預選電壓與時序驅動選定記憶胞，並獨立於輸入訊號控制源汲極間的寫入電流，精確控制熱載子注入所儲存的電荷。",
+          "limitations": [
+            "控制區塊控制積體記憶系統的操作。",
+            "多個記憶胞各具源極、汲極、控制閘與可儲存電荷的浮動閘。",
+            "記憶胞可藉熱載子注入將對應系統輸入訊號的電荷寫入浮動閘。",
+            "回應控制區塊的「circuit means」以第一組時序關係，將第一組預選電壓施加於選定胞的源極、汲極與控制閘。",
+            "該電路獨立於輸入訊號控制寫入電流；電流於寫入時流經源汲極，使選定胞浮動閘的儲存電荷量受精確控制。"
+          ],
+          "dependentClaimBoundary": "p17 cols13–14：項2–4另限時序依胞特性決定或由控制區塊控制；項5–6加入反覆施壓／電流控制；項7–10加入第二組電壓、時序與定電流驗證及其控制。這些從屬細節不全部回填 Claim 1；本次不對「circuit means」作法律範圍解釋。",
+          "specificationBoundary": "圖1與圖2A–D（p4–5）是先前技術；圖3（p5）示意熱載子原理。補充圖4（p6，p13 cols5–6）提供414控制、41/44電壓及403/411電流控制的實施例背景。Claim 1 明列熱載子注入，但未指定CHEI/HESSCHEI/SSI特定胞型、數值偏壓、電流脈衝、page-mode、多位元數或性能數值。圖文實施例不是這些額外限制的來源。",
+          "unknowns": "目前權利人、現行法律狀態、完整全球同族與實測性能均未核實。本次僅為 Claim 1 文字及指定圖文對讀，不是全案技術分析、產品對應或 FTO 判斷。"
+        },
+        "en": {
+          "summary": "Claim 1 concerns an integrated memory system with a control block and multiple floating-gate cells. Responsive circuitry applies preselected voltages with timed relationships to a selected cell and controls its source-to-drain programming current independently of input signals to control the charge stored by hot-carrier injection.",
+          "limitations": [
+            "A control block controls operations of the integrated circuit memory system.",
+            "Multiple memory cells each have a source, drain, control gate and charge-storing floating gate.",
+            "The cells are programmable by hot-carrier injection of charge to the floating gate corresponding to input signals to the system.",
+            "Circuit means responsive to the control block apply a first set of preselected voltages to a selected cell’s source, drain and control gate in a first set of timed relationships.",
+            "That circuitry controls programming current independently of the input signals; the current flows between source and drain during programming so that stored floating-gate charge is precisely controlled."
+          ],
+          "dependentClaimBoundary": "On p17 cols13–14, claims 2–4 further address timing based on cell characteristics or control-block control; claims 5–6 add iterative voltage/current operation; claims 7–10 add a second set of voltages/timing and constant-current verification with further control details. These are not all imported into Claim 1. This review makes no legal construction of circuit means.",
+          "specificationBoundary": "Figure 1 and Figures 2A–D (p4–5) are prior art; Figure 3 (p5) illustrates hot-carrier principles. Supplementary Figure 4 (p6; p13 cols5–6) supplies embodiment context for control414, voltage blocks41/44 and current blocks403/411. Claim 1 expressly requires hot-carrier injection, but does not specify a CHEI/HESSCHEI/SSI cell design, numerical biases, current-pulse values, page mode, bit count or performance figures. Embodiment details are not imported as such limitations.",
+          "unknowns": "Current title, current legal status, complete global family and measured performance remain unverified. This is a bounded Claim 1 text and selected figure/specification reading, not a full technical dossier, product mapping or FTO determination."
+        }
+      },
+      "observations": [
+        "Claim1 is complete on PDF p17 col13.",
+        "Figure2 spans p4–5; the existing schema stores its first page4, with the full page range stated in the bilingual note and audit.",
+        "The term circuit means is transcribed without making a means-plus-function legal determination."
+      ],
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-4.png",
+          "bytes": 101372,
+          "sha256": "59886d6635cff5fc8e22ff0465f06a053bddd753c72dd67b11df42fb48c246ef",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-4-text.txt",
+          "bytes": 875,
+          "sha256": "722284d9045064d8ae9ea3fa0b5840171106b182952c04299421cfb482a0f762",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-5.png",
+          "bytes": 87468,
+          "sha256": "4c91b0f2261c043fca6211cf76a456c1d21205f98ad1a9d9a4b52842cd22d129",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-5-text.txt",
+          "bytes": 703,
+          "sha256": "8d80a93f841f1564f8ad95fffdde2c5673d12807bf90d571b26122bc845d93ee",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-6.png",
+          "bytes": 165954,
+          "sha256": "1d0b0faa3f71b0502bfa81781046387b3808ee9c51e23d462311ac7c2be29138",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-6-text.txt",
+          "bytes": 1294,
+          "sha256": "684b1870dd2a98f9ab2d8a1d682c146cfd8a44e7be11fa48e5ede9af7ccd5b3b",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-12.png",
+          "bytes": 457343,
+          "sha256": "b1ddcd715a9104e2eeb47fbad42b40a0a55ce8cceb0e21614e8973a5f8099d43",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-12-text.txt",
+          "bytes": 8349,
+          "sha256": "cd9e0957ccb1cabec8fe270dd093552194ba64fea4515491a3daf3334a027a9e",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-12-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-13.png",
+          "bytes": 473699,
+          "sha256": "ef762820235df4f4920bb119d0f43da9c4232c95e810d3404c7bbe14cac46d3e",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-13.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-13-text.txt",
+          "bytes": 8127,
+          "sha256": "707ee79d496b831c07dc1e39d9b226938ead2ec9e123b3099f0c8633a1d6a0a9",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-13-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-17.png",
+          "bytes": 521331,
+          "sha256": "b7f364b3201b890f97c6239c3a98a3c51e9e37ee5ae95d1ab6661e3c5ab0f178",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\sst\\page-17.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\page-17-text.txt",
+          "bytes": 8753,
+          "sha256": "00e8ba0d499f9192934cd2c56457d18e3be1f0065a43b47fcb8b791cad004cb6",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\sst\\page-17-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\claim1-transcript.txt",
+          "bytes": 969,
+          "sha256": "34ddc6f2b2f3039f65045b5258f6efc1c33eff3fdfdfe669c3c9fcae4ba0ef58",
+          "originalPath": "claim-review-batch03\\sst\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\claimReview-object.json",
+          "bytes": 6762,
+          "sha256": "2c7197880d755cac110bc4a5ce8edd107724483a6ca9d2b15592f2ebadaaff3d",
+          "originalPath": "claim-review-batch03\\sst\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\record-zh-before.json",
+          "bytes": 3908,
+          "sha256": "30c167678f6e074d2452aa39250f90a89cd3e7e6f86812a485389622905f12d2",
+          "originalPath": "claim-review-batch03\\sst\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\record-en-before.json",
+          "bytes": 4224,
+          "sha256": "384f5a230b44fff7f91c335c929775b4620895f56d9ffc25e869163d0b101eaf",
+          "originalPath": "claim-review-batch03\\sst\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\builder-input.json",
+          "bytes": 3667,
+          "sha256": "58c045256d5bd32fb1d0192d4c15af27611dbcfdf774c7d74696c239e81371a7",
+          "originalPath": "claim-review-batch03\\sst\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\sst\\source-audit-record.json",
+          "bytes": 14133,
+          "sha256": "16984f68f91c91d221ccc41c976ea09590af14ef35fde6dfd7cdb0c91a1f8dc6",
+          "originalPath": "claim-review-batch03\\sst\\source-audit-record.json"
+        }
+      ],
+      "integrationBoundary": {
+        "addOnly": [
+          "claimReview"
+        ],
+        "preserveAllOtherRecordFields": true,
+        "tierRemains": 2,
+        "newPublicationCount": 0,
+        "allClaimsReviewed": false,
+        "fullTechnicalDossier": false,
+        "legalConstructionPerformed": false
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "publicationId": "US6944054B2",
+      "reviewedOn": "2026-11-07",
+      "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+      "source": {
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/4e/57/17/31958022e9d8ea/US6944054.pdf",
+        "publicationDate": "2005-09-13",
+        "bytes": 937148,
+        "sha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+        "pdfPageCount": 9,
+        "origin": "Saved original US patent grant publication bytes; no network request in this review."
+      },
+      "claim1": {
+        "fullText": "1. A non-volatile bit addressable memory array comprising a plurality of memory cells, each cell having:\na first control circuit having a transistor and receiving a bit line signal and word line signal, the first control circuit communicates with a select node based on the bit line signal and word line signal;\na second control circuit having a transistor and receiving the bit line signal and a release line signal, the second control circuit communicates with a restore node based on the bit line signal and the release line signal; and\nan electromechanically deflectable three terminal switch comprising:\na first terminal connected to the select node;\na second terminal connected to the restore node; and\na third terminal connected to a reference signal and a deflectable nanotube article,\nthe nanotube article being electromechanically deflectable to contact the select node when a predetermined voltage difference is applied between the first and third terminals and releasable from such contact when a predetermined voltage difference is applied between the second and third terminals.",
+        "pdfPages": [
+          8
+        ],
+        "printedColumns": [
+          8
+        ],
+        "transcriptionMethod": "Manually checked against rendered original PDF. Line wraps and split end-of-line hyphenation normalized; printed case and punctuation retained. Embedded OCR is a locating aid, not the transcription authority.",
+        "complete": true,
+        "sourcePageVisuallyInspected": true
+      },
+      "visualPagesInspected": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 3,
+          "discussionPage": 7,
+          "discussionColumn": 5,
+          "note": {
+            "zh": "圖1a/b示NT未偏轉／偏轉接觸SN、RN及REF。支援三端開關與接觸狀態的實施例；它本身未畫出陣列及兩控制電晶體。",
+            "en": "Figures 1a/b show the undeflected/deflected NT, SN, RN and REF, supporting the three-terminal switch/contact embodiment. They do not themselves show the array and two control transistors."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 3,
+          "discussionPage": 7,
+          "discussionColumn": 6,
+          "note": {
+            "zh": "圖2以TS0/TR0、BL0/WL0/RL0、SN0/RN0/REF0示兩控制路徑及陣列。具體FET接法、相鄰共用及接地例是額外實施例／從屬內容，不能全部併入 Claim 1。",
+            "en": "Figure 2 uses TS0/TR0, BL0/WL0/RL0 and SN0/RN0/REF0 to illustrate the two control paths and array. Specific FET wiring, adjacent sharing and grounding are additional embodiment/dependent details, not all Claim 1 limitations."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖3示讀取與釋放／寫入波形；p8 col7含範例偏壓及200 mV。它提供開關操作背景，沒有使 Claim 1 增加特定時序、讀取步驟或數值電壓要求。",
+            "en": "Figure 3 illustrates read and release/write waveforms; p8 col7 includes example biases and200 mV. It supplies operating context without adding specific timing, read steps or numerical-voltage requirements to Claim 1."
+          }
+        }
+      ],
+      "supplementaryEvidence": [],
+      "limitations": [
+        {
+          "ordinal": 1,
+          "claimQuote": "A non-volatile bit addressable memory array comprising a plurality of memory cells, each cell having:",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "非揮發、可按位元定址的陣列包含多個記憶胞，各胞具有下列結構。",
+            "en": "A non-volatile bit-addressable array contains multiple memory cells, each with the following structure."
+          },
+          "figureOrSpecSupport": "Fig2/p3 and p7 cols5–6: multiple cells20–23 and nonvolatile switch-state storage.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 2,
+          "claimQuote": "a first control circuit having a transistor and receiving a bit line signal and word line signal, the first control circuit communicates with a select node based on the bit line signal and word line signal;",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "第一控制電路含電晶體，接收位元線與字線訊號，依這兩訊號與選擇節點連通。",
+            "en": "A first control circuit has a transistor, receives bit-line and word-line signals, and communicates with a select node based on both signals."
+          },
+          "figureOrSpecSupport": "Fig2/p3 and p7 col6: select transistorTS0, BL0, WL0, SN0 illustrate the relationship.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 3,
+          "claimQuote": "a second control circuit having a transistor and receiving the bit line signal and a release line signal, the second control circuit communicates with a restore node based on the bit line signal and the release line signal; and",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "第二控制電路含電晶體，接收該位元線及釋放線訊號，依這兩訊號與恢復節點連通。",
+            "en": "A second control circuit has a transistor, receives that bit-line signal and a release-line signal, and communicates with a restore node based on those signals."
+          },
+          "figureOrSpecSupport": "Fig2/p3 and p7 col6: TR0, BL0, RL0, RN0. Specific source/drain/gate wiring is not read into Claim1.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 4,
+          "claimQuote": "an electromechanically deflectable three terminal switch comprising:\na first terminal connected to the select node;\na second terminal connected to the restore node; and",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "可機電偏轉的三端開關，其第一端接選擇節點、第二端接恢復節點。",
+            "en": "An electromechanically deflectable three-terminal switch has a first terminal connected to the select node and a second terminal connected to the restore node."
+          },
+          "figureOrSpecSupport": "Fig1a/b and Fig2/p3; p7 cols5–6: SN/select electrode12 and RN/release electrode16 are embodiment correspondences.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 5,
+          "claimQuote": "a third terminal connected to a reference signal and a deflectable nanotube article,",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "第三端連接參考訊號與可偏轉的奈米管構件。",
+            "en": "A third terminal connects to a reference signal and a deflectable nanotube article."
+          },
+          "figureOrSpecSupport": "Fig1a/b and Fig2/p3; p7 col5: NT14a/14b connected to REF. Claim1 does not say carbon, ribbon, fabric or monolayer.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        },
+        {
+          "ordinal": 6,
+          "claimQuote": "the nanotube article being electromechanically deflectable to contact the select node when a predetermined voltage difference is applied between the first and third terminals and releasable from such contact when a predetermined voltage difference is applied between the second and third terminals.",
+          "sourcePage": 8,
+          "printedColumn": 8,
+          "interpretation": {
+            "zh": "第一與第三端間的預定電壓差使奈米管構件偏轉而接觸選擇節點；第二與第三端間的預定電壓差可解除該接觸。",
+            "en": "A predetermined voltage difference between the first and third terminals deflects the article into contact with the select node; a predetermined difference between the second and third terminals releases that contact."
+          },
+          "figureOrSpecSupport": "Fig1a/b/p3; p7 cols5–6 explain contact and release. Fig3/p4 with p8 col7 is illustrative waveform support, not a numerical claim limit.",
+          "boundary": "Figure/specification correspondence supplies context only; claim wording is transcribed separately and no embodiment detail is silently imported."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 限定可按位元定址的非揮發記憶陣列：每胞的兩個電晶體控制電路分別受位元線／字線與位元線／釋放線控制，連到選擇節點及恢復節點；三端奈米管開關以兩組端點間電壓差接觸或釋放選擇節點。",
+          "limitations": [
+            "非揮發、可按位元定址的陣列包含多個記憶胞，各胞具有下列結構。",
+            "第一控制電路含電晶體，接收位元線與字線訊號，依這兩訊號與選擇節點連通。",
+            "第二控制電路含電晶體，接收該位元線及釋放線訊號，依這兩訊號與恢復節點連通。",
+            "可機電偏轉的三端開關，其第一端接選擇節點、第二端接恢復節點。",
+            "第三端連接參考訊號與可偏轉的奈米管構件。",
+            "第一與第三端間的預定電壓差使奈米管構件偏轉而接觸選擇節點；第二與第三端間的預定電壓差可解除該接觸。"
+          ],
+          "dependentClaimBoundary": "p8 col8的項2–3及p9 cols9–10的項4–11，另加ribbon/fabric、碳奈米管、孔隙／單層／單壁、以位元線時間變化感測、FET端點接法或相鄰胞共用位元線等限制。Claim 1 僅寫nanotube article，未明限這些材料與形貌、FET接法或共用形式。",
+          "specificationBoundary": "圖1a/b與圖2（p3；p7 cols5–6）對應NT、SN、RN、REF及兩控制電路；圖3（p4；p8 col7）是讀取與釋放／寫入的實施例時序。範例電壓、200 mV、黏附／靜電機制、阻值及速度都不是 Claim 1 的數值要件；本次未核實性能。圖文交替使用release/restore稱呼RN，保留原Claim的restore node用語。",
+          "unknowns": "目前權利人、現行法律狀態、完整全球同族與實測性能均未核實。本次僅為 Claim 1 文字及指定圖文對讀，不是全案技術分析、產品對應或 FTO 判斷。"
+        },
+        "en": {
+          "summary": "Claim 1 defines a non-volatile bit-addressable array whose cells have two transistor control circuits driven by bit/word and bit/release signals, connected respectively to select and restore nodes. A three-terminal nanotube switch contacts or releases the select node in response to voltage differences across two specified terminal pairs.",
+          "limitations": [
+            "A non-volatile bit-addressable array contains multiple memory cells, each with the following structure.",
+            "A first control circuit has a transistor, receives bit-line and word-line signals, and communicates with a select node based on both signals.",
+            "A second control circuit has a transistor, receives that bit-line signal and a release-line signal, and communicates with a restore node based on those signals.",
+            "An electromechanically deflectable three-terminal switch has a first terminal connected to the select node and a second terminal connected to the restore node.",
+            "A third terminal connects to a reference signal and a deflectable nanotube article.",
+            "A predetermined voltage difference between the first and third terminals deflects the article into contact with the select node; a predetermined difference between the second and third terminals releases that contact."
+          ],
+          "dependentClaimBoundary": "Claims 2–3 on p8 col8 and 4–11 on p9 cols9–10 add ribbon/fabric, carbon nanotubes, porous/monolayer/single-wall forms, time-varying bit-line sensing, FET terminal connections or shared bit-line arrangements. Claim 1 says nanotube article without expressly requiring those materials/forms, FET connections or sharing details.",
+          "specificationBoundary": "Figures 1a/b and 2 (p3; p7 cols5–6) illustrate NT, SN, RN, REF and the two control circuits. Figure 3 (p4; p8 col7) provides embodiment read and release/write waveforms. Example voltages, 200 mV, adhesion/electrostatic mechanisms, resistance and speed are not numerical Claim 1 requirements; performance is unverified. The description alternates release/restore terminology for RN; the printed claim term restore node is preserved.",
+          "unknowns": "Current title, current legal status, complete global family and measured performance remain unverified. This is a bounded Claim 1 text and selected figure/specification reading, not a full technical dossier, product mapping or FTO determination."
+        }
+      },
+      "observations": [
+        "Claim1 is complete on PDF p8 col8.",
+        "The claim uses restore node; the drawing/discussion uses RN with release/restore wording. The transcript preserves restore.",
+        "The claim expressly requires a nanotube article; it does not expressly require carbon or the ribbon/fabric/single-wall forms added by dependent claims."
+      ],
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-3.png",
+          "bytes": 122677,
+          "sha256": "d10e4d1143e2131ecc8d2bf8d2ebc5d15f4959df51dfaf713c5a9bc02b59ccf8",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-3-text.txt",
+          "bytes": 883,
+          "sha256": "d4a80c0cc5b2a5fe7cd52a3ec91e768198e9f5d3a7f2646e853cacf87282bc20",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-4.png",
+          "bytes": 62273,
+          "sha256": "19ce1388f481bcf7446908ef2d2427c2016e45bad429907d0d2902b6e1e8b6fc",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-4-text.txt",
+          "bytes": 656,
+          "sha256": "0b4a7b54a45b7b1543754b43f7846b57396574ad7bb9130b8f69af8abdff04b3",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-6.png",
+          "bytes": 551996,
+          "sha256": "5a83ccbcdda6ec180361533290897e18db7b1352f0ad738e3c993dcedcdfe94b",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-6-text.txt",
+          "bytes": 8659,
+          "sha256": "49be13960cc00580e69483d08054a63cd918bd4c27328e342dd617098e76c4ce",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-7.png",
+          "bytes": 574942,
+          "sha256": "e41e0c0435bf577a95d76279538932e24fc99cc7fd65af931284cbc5ed6f6f5f",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-7-text.txt",
+          "bytes": 8040,
+          "sha256": "2da094eace8f5d4a23f5728172e7bca707ff9bd8dc64a73bf51bc41c145b6e25",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-8.png",
+          "bytes": 552244,
+          "sha256": "d4243e34100b07f91d9b34dfa1fb8464332050953606a9c0e8283b6191d1a67e",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-8-text.txt",
+          "bytes": 7728,
+          "sha256": "a99caf491d795fc3f44092fceeacb68db4b04646f78641d61c84ca5b56405b0e",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-9.png",
+          "bytes": 161116,
+          "sha256": "b58f323fff10bc4dcc86dc62730849c8dfee07c44a4b132f293dbd6339005577",
+          "kind": "rendered-page",
+          "originalPath": "claim-review-batch03\\nantero\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\page-9-text.txt",
+          "bytes": 2604,
+          "sha256": "5f99a36600a9197b1ca3cc4ca9fe81a27ef4af47ec25f908cefc858e904b518f",
+          "kind": "extracted-text-not-authoritative",
+          "originalPath": "claim-review-batch03\\nantero\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\claim1-transcript.txt",
+          "bytes": 1093,
+          "sha256": "c6e353ffecd8c52e564822b3169a55acaecc304e0a435990aa4f1b46f8ef5f98",
+          "originalPath": "claim-review-batch03\\nantero\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\claimReview-object.json",
+          "bytes": 7030,
+          "sha256": "78a7154ed4292e7fc540e1d46a437cc39705c7520fdb09574edffcaa5456c94e",
+          "originalPath": "claim-review-batch03\\nantero\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\record-zh-before.json",
+          "bytes": 3596,
+          "sha256": "fad11e8a50d01fd5ca6f3d83613bacb47fd7e9fa3b640e0329de4d527a55c5ba",
+          "originalPath": "claim-review-batch03\\nantero\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\record-en-before.json",
+          "bytes": 3994,
+          "sha256": "ace9cc96339e921721f83d54d70d0c8a384dceeb571ae215b2337a28f9a3db75",
+          "originalPath": "claim-review-batch03\\nantero\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\builder-input.json",
+          "bytes": 3383,
+          "sha256": "a1c1568e8a3bbd34791733e93dd70372d7fc5ba4f682c3ca5356333b934c2914",
+          "originalPath": "claim-review-batch03\\nantero\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch03\\nantero\\source-audit-record.json",
+          "bytes": 12487,
+          "sha256": "d3ea09c576fbfc274b3a5f3580b9ce6eb08a005a76a0a4f5ee670485af172133",
+          "originalPath": "claim-review-batch03\\nantero\\source-audit-record.json"
+        }
+      ],
+      "integrationBoundary": {
+        "addOnly": [
+          "claimReview"
+        ],
+        "preserveAllOtherRecordFields": true,
+        "tierRemains": 2,
+        "newPublicationCount": 0,
+        "allClaimsReviewed": false,
+        "fullTechnicalDossier": false,
+        "legalConstructionPerformed": false
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; all three remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, title/legal/global-family unknowns and other existing claim reviews remain untouched.",
+    "Figures 1–3 are bounded correspondences. eMemory and SST Figures 1–2 are explicitly prior art, not proof of all claim limitations. SST Figure 4 is a separately recorded supplementary embodiment.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch03/claim-review-batch03-audit.json",
+      "sha256": "bb20d023ad9386f7a3735d1e2d452dc993a079f34c332668ced7ee65d6ee82fc"
+    },
+    "receipt": ".tmp/claim-review-batch03/preservation-receipt.json",
+    "pdfByteVerification": ".tmp/claim-review-batch03/pdf-byte-verification.json",
+    "scope": "Original source audit retained byte-identically. Referenced review artifacts rebound to preserved copies; existing publication PDFs verified in place."
+  }
+}

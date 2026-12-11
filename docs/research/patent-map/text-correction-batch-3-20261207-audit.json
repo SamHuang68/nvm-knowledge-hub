@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "text-correction-batch-3-20261207",
+  "kind": "wording corrections to committed ClaimReviews of Claim83, Claim87 and Claim88 (optional points the reviews of those batches deferred to a text-correction batch); no new publication, no new ClaimReview, no change to claim text, sources, structured fields or counts",
+  "date": "2026-12-07",
+  "integrationTarget": "docs/research/patent-map/text-correction-batch-3-20261207-audit.json",
+  "scope": "All 35 optional points listed under optionalDeferredToTextCorrectionBatch in the audits of claim-review-batch83, -87 and -88. Seven corrections are applied (two of them amended after the review); the other points are listed under notApplied with the reason.",
+  "authors": "Proposals: Gemini 4 Hydrogen (High) (Google, through Antigravity), 2026-12-07. Review, amendments, rulings and tools: Claude integration controller (Anthropic), 2026-12-07. The tools were not reviewed by anyone other than their author.",
+  "principle": "A correction is applied only where the page image or the record itself supports it. Line numbers are changed only where the printed line markers show the current number is wrong; where a marker falls between text lines and both numbers are within \"about\", the text is left as it is. No correction removes a statement of fact from the public text.",
+  "textReview": "Claude (Anthropic), the integration controller, 2026-12-07: a review of all 35 proposal items, chosen by the project owner after the Antigravity Claude quota and the Codex quota ran out. The texts the proposals change were written by Claude (Anthropic), the same vendor as this reviewer; this is not an isolated review and not an independent one. Every line-number item was checked on page images (150 dpi column crops; 300 dpi where named). Result: 6 accepted, 2 accepted with an amendment, 8 rejected because the page image contradicts the proposal, 10 not adopted (line numbers within \"about\" with no demonstrated error, or wording forms shared with other records), and 9 no-change items agreed. The amended wording was not sent back to the proposer.",
+  "knownLimits": [
+    "The numeral lists of US7161403B2 were not recounted on the sheets; the correction changes only how the counts are stated.",
+    "Punctuation of the generated reviewer sentence (semicolon lists) is left as it is in all records."
+  ],
+  "rBaselineCommit": "c35f1b4d43636f92f9fe0a087751f20480a7de69",
+  "counts": {
+    "catalog": 845,
+    "legacy": 462,
+    "sourceReviewed": 383,
+    "claimReviews": 380
+  },
+  "countsChanged": false,
+  "itemsApplied": 7,
+  "casesChanged": [
+    "US10803931B2",
+    "US6392923B1",
+    "US7161403B2",
+    "US7365632B2",
+    "US7543211B2",
+    "US7566478B2",
+    "US7623368B2"
+  ],
+  "batchAuditFilesChanged": [
+    "docs/research/patent-map/claim-review-batch83-audit.json",
+    "docs/research/patent-map/claim-review-batch87-audit.json",
+    "docs/research/patent-map/claim-review-batch88-audit.json"
+  ],
+  "records": [
+    {
+      "publicationId": "US10803931B2",
+      "itemIds": [
+        "TC3-83-US10803931B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/unknowns",
+        "/content/zh/unknowns"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch83-audit.json",
+      "claimReviewSha256Before": "5bf9051d746adb50d8957ddc73def04d4f33c5371ec1229e5e7d20bd05896207",
+      "claimReviewSha256After": "55623550cd24cc14a363510c5084067c9fb24a34ada487d11d650e2003a5c052"
+    },
+    {
+      "publicationId": "US6392923B1",
+      "itemIds": [
+        "TC3-87-US6392923B1-1"
+      ],
+      "fieldPaths": [
+        "/content/en/summary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch87-audit.json",
+      "claimReviewSha256Before": "7aeb9904453a8b689f83bf04c57fa921df7c59f0d1e7c9c7ae8c995dd39ffb02",
+      "claimReviewSha256After": "508cebe5452736151bf3fa33ae2a4831272a060cd14ce2afccb5062aadbb4582"
+    },
+    {
+      "publicationId": "US7161403B2",
+      "itemIds": [
+        "TC3-83-US7161403B2-1"
+      ],
+      "fieldPaths": [
+        "/figureAlignment/2/note/en",
+        "/figureAlignment/2/note/zh"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch83-audit.json",
+      "claimReviewSha256Before": "8cc7c28b21fe05437dc7f608a5ad156af51b64f15d9735ee7fa2a84a692ff4b4",
+      "claimReviewSha256After": "72cf5cc4fafbae8c64aac45f9f6bcd4cc6e1f6c2d4da318f4a657fe7487028f9"
+    },
+    {
+      "publicationId": "US7365632B2",
+      "itemIds": [
+        "TC3-83-US7365632B2-2"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch83-audit.json",
+      "claimReviewSha256Before": "20ea47859e9f8312a482f9f3d3fc36a6655a99146d67c7d7021d08c3863203c3",
+      "claimReviewSha256After": "2b9bdfd48a80165a32807b5ec63a2e5bff69810f6790efa9d98f2da6c616aa57"
+    },
+    {
+      "publicationId": "US7543211B2",
+      "itemIds": [
+        "TC3-88-US7543211B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/dependentClaimBoundary",
+        "/content/zh/dependentClaimBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch88-audit.json",
+      "claimReviewSha256Before": "01f80dcefef40ff3267c0c9ae6aadbb05d935ae23425ce5f12202eca14eb9188",
+      "claimReviewSha256After": "bfb6bcd4dad7ea88c44c69104b9e60ae6be4dffa400a6a59e08c604a61dffa03"
+    },
+    {
+      "publicationId": "US7566478B2",
+      "itemIds": [
+        "TC3-83-US7566478B2-2"
+      ],
+      "fieldPaths": [
+        "/figureAlignment/2/note/en",
+        "/figureAlignment/2/note/zh"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch83-audit.json",
+      "claimReviewSha256Before": "73b8ba7c2c83daf7651fb5d7bb51fbdd1627eebbbdd12b9731c787431d8b221b",
+      "claimReviewSha256After": "9fd0273fbb649bc282b47e58b42ad3ce0a4cecfa67d3f41a5391195b1bdb8398"
+    },
+    {
+      "publicationId": "US7623368B2",
+      "itemIds": [
+        "TC3-83-US7623368B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch83-audit.json",
+      "claimReviewSha256Before": "34bb563824a808844a1423161bf5aaca0925d40a5ca34ba2501cad59ec6b6b00",
+      "claimReviewSha256After": "50d3ef0cda831c9d27b57bc59fdedbed51ae326115f95fad95a30b8f7d3fbcdd"
+    }
+  ],
+  "items": [
+    {
+      "id": "TC3-83-US10803931B2-1",
+      "publicationId": "US10803931B2",
+      "origin": "optional point deferred in the claim-review-batch83 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt: page 18 col. 9 continues the FIG. 5 description (memory 500); same edit as -2: apply once",
+      "source": {
+        "quote": [
+          "FIG. 5 is a schematic circuit diagram illustrating a non-volatile memory according to a second embodiment of the present invention.",
+          "According to a select signal C4, the reference Iref on the fourth current path IP4 can be selected by the fourth medium selector 538 to connect the inverted bottom select line BSLb.",
+          "While the verification action of the non-volatile memory of the second embodiment is performed, each of the reference current Iref, the read current Ir1 and the read current Ir2 flows through one front selector, one medium selector and one rear selector.",
+          "For example, in another embodiment, the four sub-arrays are located at the right side and the left side of the sensing circuit."
+        ],
+        "location": [
+          "PDF page 17, col. 8, lines 18-20",
+          "PDF page 17, col. 8, lines 65-67",
+          "PDF page 21, col. 15, lines 11-15",
+          "PDF page 21, col. 15, lines 27-29"
+        ]
+      },
+      "note": "Proposer's reason: unknowns states broadly that the description of FIGS. 4 to 8D was not reviewed, whereas specificationBoundary (5) cites PDF page 17, col. 8, about lines 18 to 67 of the FIG. 5 description and (6) cites the closing passage on PDF page 21, col. 15, about lines 12 to 29 (verified on the PDF page images).",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/unknowns",
+          "lang": "en",
+          "old": "FIGS. 4 to 8D, their drawing sheets (Sheets 3 to 11) and their description were not reviewed in this draft; the count of 15 figure labels is taken from the brief description, not counted on the drawing sheets.",
+          "new": "FIGS. 4 to 8D, their drawing sheets (Sheets 3 to 11), and the descriptions of FIG. 4, FIG. 5 from PDF page 18 onward, and FIGS. 6A to 8D were not reviewed in this draft (only PDF page 17, col. 8, about lines 18 to 67 of the FIG. 5 description and the closing passage on PDF page 21, col. 15, about lines 12 to 29 are cited in specificationBoundary); the count of 15 figure labels is taken from the brief description, not counted on the drawing sheets.",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/unknowns",
+          "lang": "zh",
+          "old": "圖 4 至圖 8D、其圖式頁（Sheet 3 至 11）及其說明未於本草稿審查；15 個圖號之數目取自圖式簡單說明，未於圖式頁逐一計數。",
+          "new": "圖 4 至圖 8D、其圖式頁（Sheet 3 至 11），以及圖 4、圖 5 自 PDF 第 18 頁起之部分與圖 6A 至圖 8D 之說明未於本草稿審查（說明書邊界僅引用圖 5 說明之 PDF 第 17 頁第 8 欄約第 18 至 67 行及 PDF 第 21 頁第 15 欄約第 12 至 29 行之結尾段落）；15 個圖號之數目取自圖式簡單說明，未於圖式頁逐一計數。",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-83-US7623368B2-1",
+      "publicationId": "US7623368B2",
+      "origin": "optional point deferred in the claim-review-batch83 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt: page 9 col. 3: \"Turning to FIG. 1\" is line 17; \"Indeed, it would be\" starts line 35 and the sentence ends line 38",
+      "source": {
+        "quote": [
+          "Turning to FIG. 1, the MOS half-transistor (programmable element) 106 in one embodiment includes a conductive gate structure formed over an ultra-thin dielectric, typically a gate oxide.",
+          "Indeed, it would be typical to form the gate oxide of the select transistor to be formed at the same time the gate oxide (also known as an ultra-thin dielectric) of the MOS half-transistor 106."
+        ],
+        "location": [
+          "PDF page 9, col. 3, lines 17-19",
+          "PDF page 9, col. 3, lines 35-38"
+        ]
+      },
+      "note": "Proposer's reason: On PDF page 9, col. 3, the last quoted/cited phrase in section (4) is \"(also known as an ultra-thin dielectric)\" on lines 37-38, while lines 32-37 and 38-53 are noted as not restated. Changing the section header from lines 17 to 43 to lines 17 to 38 matches the cited span and the convention used in section (3).",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "(4) FIG. 1 (PDF page 9, col. 3, about lines 17 to 43, and col. 4, about lines 16 to 62).",
+          "new": "(4) FIG. 1 (PDF page 9, col. 3, about lines 17 to 38, and col. 4, about lines 16 to 62).",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "（四）圖 1（PDF 第 9 頁第 3 欄約第 17 至 43 行，及第 4 欄約第 16 至 62 行）。",
+          "new": "（四）圖 1（PDF 第 9 頁第 3 欄約第 17 至 38 行，及第 4 欄約第 16 至 62 行）。",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-83-US7161403B2-1",
+      "publicationId": "US7161403B2",
+      "origin": "optional point deferred in the claim-review-batch83 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt: the FIG. 3A list holds 14 numerals and the FIG. 3D list 11; the edit makes both counts state occurrences and distinct numerals; the lists are unchanged",
+      "source": {
+        "quote": [
+          "116 (twice)",
+          "126 (twice)"
+        ],
+        "location": [
+          "PDF page 5 (Sheet 3 of 22, FIG. 3A)",
+          "PDF page 6 (Sheet 4 of 22, FIG. 3D)"
+        ]
+      },
+      "note": "Proposer's reason: Verified on the PDF page 5 (FIG. 3A) and PDF page 6 (FIG. 3D) images: FIG. 3A has 14 distinct numerals (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 116, 117, 118, 119, 300) with 116 printed twice (15 occurrences) plus G102-G104; FIG. 3D has 11 distinct numerals (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 124, 126) with 126 printed twice (12 occurrences). Clarifying both counts as occurrences (distinct) makes the counting convention consistent.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/figureAlignment/2/note/en",
+          "lang": "en",
+          "old": "FIG. 3A 15 (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 116 (printed twice), 117, 118, 119 and 300) and the gap labels G102, G103 and G104; FIG. 3B 12 (102, 111, 112, 113, 113a, 113b, 113c, 113d, 114a, 114b, 115 and 120); FIG. 3C 10 (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115 and 122); FIG. 3D 11 (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 124 and 126, the last printed twice);",
+          "new": "FIG. 3A 15 occurrences (14 distinct: 111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 116 (printed twice), 117, 118, 119 and 300) and the gap labels G102, G103 and G104; FIG. 3B 12 (102, 111, 112, 113, 113a, 113b, 113c, 113d, 114a, 114b, 115 and 120); FIG. 3C 10 (111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115 and 122); FIG. 3D 12 occurrences (11 distinct: 111, 112, 113a, 113b, 113c, 113d, 114a, 114b, 115, 124 and 126 (printed twice));",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/figureAlignment/2/note/zh",
+          "lang": "zh",
+          "old": "圖 3A 15 個（111、112、113a、113b、113c、113d、114a、114b、115、116（印兩次）、117、118、119 與 300）及間隙標示 G102、G103 與 G104；圖 3B 12 個（102、111、112、113、113a、113b、113c、113d、114a、114b、115 與 120）；圖 3C 10 個（111、112、113a、113b、113c、113d、114a、114b、115 與 122）；圖 3D 11 個（111、112、113a、113b、113c、113d、114a、114b、115、124 與 126，後者印兩次）；",
+          "new": "圖 3A 15 處（14 個不同標號：111、112、113a、113b、113c、113d、114a、114b、115、116（印兩次）、117、118、119 與 300）及間隙標示 G102、G103 與 G104；圖 3B 12 個（102、111、112、113、113a、113b、113c、113d、114a、114b、115 與 120）；圖 3C 10 個（111、112、113a、113b、113c、113d、114a、114b、115 與 122）；圖 3D 12 處（11 個不同標號：111、112、113a、113b、113c、113d、114a、114b、115、124 與 126（印兩次））；",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-83-US7365632B2-2",
+      "publicationId": "US7365632B2",
+      "origin": "optional point deferred in the claim-review-batch83 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt as amended after the review (see amendmentsAfterTextReview)",
+      "source": {
+        "quote": [
+          "Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106."
+        ],
+        "location": [
+          "PDF page 14, col. 4, lines 34-35"
+        ]
+      },
+      "note": "Proposer's reason: Verified on the PDF page 14, col. 4 image against the printed 35 marker: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" spans lines 34 to 35 only, while lines 35 to 38 (from \"Typical passivation\" through \"100 to 1000 nm.\") give typical passivation materials and thicknesses and are not restated.",
+      "editsAmendedAfterTextReview": [
+        0,
+        1
+      ],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "About lines 34 to 38: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" About lines 39 to 58 (the connections of contacts 106 through opening 109) are not restated.",
+          "new": "About lines 34 to 35: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" About lines 35 to 38 (typical passivation materials and thicknesses) and about lines 39 to 58 (the connections of contacts 106 through opening 109) are not restated.",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "約第 34 至 38 行：「鈍化層 108 示為覆蓋電阻織物 104 與電性接點 106。」約第 39 至 58 行（接點 106 經由開口 109 之連接）未重述。",
+          "new": "約第 34 至 35 行：「鈍化層 108 示為覆蓋電阻織物 104 與電性接點 106。」約第 35 至 38 行（典型鈍化層材料與厚度）及約第 39 至 58 行（接點 106 經由開口 109 之連接）未重述。",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-83-US7566478B2-2",
+      "publicationId": "US7566478B2",
+      "origin": "optional point deferred in the claim-review-batch83 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt as amended after the review (see amendmentsAfterTextReview)",
+      "source": {
+        "quote": [
+          "0   5.00 µm"
+        ],
+        "location": [
+          "PDF page 28 (Sheet 18 of 34, Figure 3F), unit label below the lower right"
+        ]
+      },
+      "note": "Proposer's reason: Verified on the rendered image of the PDF page 28 (Sheet 18 of 34, Figure 3F) that the unit label centered below the lower-right 0 and 5.00 ticks clearly reads \"µm\". Updated figureAlignment[2].note.en and figureAlignment[2].note.zh to reflect this page-image confirmation.",
+      "editsAmendedAfterTextReview": [
+        0,
+        1
+      ],
+      "edits": [
+        {
+          "path": "/figureAlignment/2/note/en",
+          "lang": "en",
+          "old": "a small unit label below the lower right reads as \"µm\" on the 150 dpi composite image, but it is faint and was not confirmed;",
+          "new": "a small unit label below the lower right reads as \"µm\" on the 150 dpi composite image and on a 300 dpi render of PDF page 28, where it is faint;",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/figureAlignment/2/note/zh",
+          "lang": "zh",
+          "old": "右下方下側之小單位標示於 150 dpi 合成影像上讀作「µm」，惟字跡模糊，未經確認；",
+          "new": "右下方下側之小單位標示於 150 dpi 合成影像及 PDF 第 28 頁之 300 dpi 算圖上均讀作「µm」，字跡較淡；",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-87-US6392923B1-1",
+      "publicationId": "US6392923B1",
+      "origin": "optional point deferred in the claim-review-batch87 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt: restores the participle; matches the zh summary",
+      "source": {
+        "quote": [
+          "a second series circuit includiny a second magnetoresistive element with a resistance equal to Rmax"
+        ],
+        "location": [
+          "US6392923B1 PDF page 7, col. 6, lines 49-50"
+        ]
+      },
+      "note": "Proposer's reason: On PDF page 7, col. 6, line 49, Claim 1 prints \"a second series circuit includiny a second magnetoresistive element...\". Adding \"including\" before (\"includiny\", as printed) restores the participle/verb in content.en.summary while preserving the printed-spelling note and matching content.zh.summary (\"包含（原文照印為「includiny」）\"), which needs no change.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/summary",
+          "lang": "en",
+          "old": "and a second series circuit (\"includiny\", as printed) a second magnetoresistive element",
+          "new": "and a second series circuit including (\"includiny\", as printed) a second magnetoresistive element",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC3-88-US7543211B2-1",
+      "publicationId": "US7543211B2",
+      "origin": "optional point deferred in the claim-review-batch88 audit (optionalDeferredToTextCorrectionBatch)",
+      "ruling": "adopt: page 8 col. 10: marker 45 beside \"an error correction code write circuit\"; counting gives \"access memory.\" on line 50",
+      "source": {
+        "quote": [
+          "22. The system of claim 20 wherein the toggle memory / module is characterized as an magneto resistive random / access memory."
+        ],
+        "location": [
+          "US7543211B2 PDF page 8, col. 10, lines 48-50"
+        ]
+      },
+      "note": "Proposer's reason: On PDF page 8, col. 10, the printed 50-line marker between cols. 9 and 10 sits directly beside 'access memory.' (end of Claim 22), and counting lines from the top of col. 10 confirms line 50. Updating both English and Chinese dependentClaimBoundary from line 51 to line 50.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/dependentClaimBoundary",
+          "lang": "en",
+          "old": "Claim 22 ends on PDF page 8, col. 10, at about line 51.",
+          "new": "Claim 22 ends on PDF page 8, col. 10, at about line 50.",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/dependentClaimBoundary",
+          "lang": "zh",
+          "old": "請求項 22 止於 PDF 第 8 頁第 10 欄約第 51 行。",
+          "new": "請求項 22 止於 PDF 第 8 頁第 10 欄約第 50 行。",
+          "occurrencesInField": 1
+        }
+      ]
+    }
+  ],
+  "amendmentsAfterTextReview": {
+    "review": {
+      "reviewer": "Claude Opus 5.5 (Anthropic), the integration controller, in its own session",
+      "relationship": "non-author review of proposals written by Gemini 4 Hydrogen (High) (Google, through Antigravity); the texts they change were written by Claude (Anthropic), the same vendor as this reviewer; not independent or isolated; reviewer chosen by the project owner on 2026-12-07 after the AGY Claude and Codex quotas ran out",
+      "date": "2026-12-07"
+    },
+    "amendments": [
+      {
+        "id": "TC3-83-US7365632B2-2",
+        "editIndex": 0,
+        "path": "/content/en/specificationBoundary",
+        "lang": "en",
+        "proposedOld": "About lines 34 to 38: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" About lines 39 to 58 (the connections of contacts 106 through opening 109) are not restated.",
+        "proposedNew": "About lines 34 to 35: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" Lines 35 to 38 (typical passivation materials and thicknesses) and lines 39 to 58 (the connections of contacts 106 through opening 109) are not restated.",
+        "replaceEdit": {
+          "new": "About lines 34 to 35: \"Passivation layer 108 is shown covering the resistive fabric 104 and electrical contacts 106.\" About lines 35 to 38 (typical passivation materials and thicknesses) and about lines 39 to 58 (the connections of contacts 106 through opening 109) are not restated."
+        },
+        "why": "qualifier dropped: the new text drops \"about\" before lines 35 to 38 (en and zh) and before lines 39 to 58 (en); page 14 col. 4 confirms the quoted sentence at lines 34 to 35"
+      },
+      {
+        "id": "TC3-83-US7365632B2-2",
+        "editIndex": 1,
+        "path": "/content/zh/specificationBoundary",
+        "lang": "zh",
+        "proposedOld": "約第 34 至 38 行：「鈍化層 108 示為覆蓋電阻織物 104 與電性接點 106。」約第 39 至 58 行（接點 106 經由開口 109 之連接）未重述。",
+        "proposedNew": "約第 34 至 35 行：「鈍化層 108 示為覆蓋電阻織物 104 與電性接點 106。」第 35 至 38 行（典型鈍化層材料與厚度）及約第 39 至 58 行（接點 106 經由開口 109 之連接）未重述。",
+        "replaceEdit": {
+          "new": "約第 34 至 35 行：「鈍化層 108 示為覆蓋電阻織物 104 與電性接點 106。」約第 35 至 38 行（典型鈍化層材料與厚度）及約第 39 至 58 行（接點 106 經由開口 109 之連接）未重述。"
+        },
+        "why": "qualifier dropped: the new text drops \"about\" before lines 35 to 38 (en and zh) and before lines 39 to 58 (en); page 14 col. 4 confirms the quoted sentence at lines 34 to 35"
+      },
+      {
+        "id": "TC3-83-US7566478B2-2",
+        "editIndex": 0,
+        "path": "/figureAlignment/2/note/en",
+        "lang": "en",
+        "proposedOld": "a small unit label below the lower right reads as \"µm\" on the 150 dpi composite image, but it is faint and was not confirmed;",
+        "proposedNew": "a small unit label below the lower right reads faintly as \"µm\" on the 150 dpi composite image and is confirmed to read \"µm\" on the full-resolution rendered page image of PDF page 28;",
+        "replaceEdit": {
+          "new": "a small unit label below the lower right reads as \"µm\" on the 150 dpi composite image and on a 300 dpi render of PDF page 28, where it is faint;"
+        },
+        "why": "\"full-resolution rendered page image\" names no resolution, and \"confirmed\" overstates a faint glyph; a 300 dpi render of PDF page 28 shows the label as \"µm\", faint"
+      },
+      {
+        "id": "TC3-83-US7566478B2-2",
+        "editIndex": 1,
+        "path": "/figureAlignment/2/note/zh",
+        "lang": "zh",
+        "proposedOld": "右下方下側之小單位標示於 150 dpi 合成影像上讀作「µm」，惟字跡模糊，未經確認；",
+        "proposedNew": "右下方下側之小單位標示於 150 dpi 合成影像上讀作「µm」惟字跡較淡未確認，經全解析度算圖頁面影像確認讀作「µm」；",
+        "replaceEdit": {
+          "new": "右下方下側之小單位標示於 150 dpi 合成影像及 PDF 第 28 頁之 300 dpi 算圖上均讀作「µm」，字跡較淡；"
+        },
+        "why": "\"full-resolution rendered page image\" names no resolution, and \"confirmed\" overstates a faint glyph; a 300 dpi render of PDF page 28 shows the label as \"µm\", faint"
+      }
+    ]
+  },
+  "notApplied": [
+    {
+      "id": "TC3-83-US10803931B2-2",
+      "reason": "same edit as TC3-83-US10803931B2-1, applied once there"
+    },
+    {
+      "id": "TC3-83-US5572054A-1",
+      "reason": "proposer proposed no change; controller agrees: page 12 col. 3: \"the channel region 18.\" stands beside marker 20"
+    },
+    {
+      "id": "TC3-83-US6329685B1-1",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field already has the general dpi wording; its \"200 dpi\" belongs to the Grok Bot provenance sentence"
+    },
+    {
+      "id": "TC3-83-US7115901B2-1",
+      "reason": "not adopted; the page image contradicts the proposal: page 141 col. 1: marker 45 beside \"(i.e. memory) in the absence ...\", marker 50 beside \"control the device. Specifically ...\"; \"FIG. 1 depicts\" is line 47 and \"18. In this sense ...\" line 53, as the current text states"
+    },
+    {
+      "id": "TC3-83-US7115901B2-2",
+      "reason": "not adopted; the page image contradicts the proposal: page 184 col. 88: Claims 17 and 18 both print \"wherein when the device is in the on mode\"; \"when\" is not omitted, so the proposed statement is false"
+    },
+    {
+      "id": "TC3-83-US7115960B2-1",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field has the general dpi wording and no 200 dpi"
+    },
+    {
+      "id": "TC3-83-US7115960B2-2",
+      "reason": "not adopted; the page image contradicts the proposal: page 28 col. 16: marker 15 beside \"second control electrode disposed ...\", so \"being positioned on different sides of the output node.\" is line 19, as the current text states"
+    },
+    {
+      "id": "TC3-83-US7161403B2-2",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field has the general dpi wording"
+    },
+    {
+      "id": "TC3-83-US7365632B2-1",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field has the general dpi wording and no 200 dpi"
+    },
+    {
+      "id": "TC3-83-US7375369B2-1",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field has the general dpi wording and no 200 dpi"
+    },
+    {
+      "id": "TC3-83-US7375369B2-2",
+      "reason": "not adopted; the page image contradicts the proposal: page 11: col. 11 runs two lines below marker 65 (\"nanotube solution in EL ...\", \"nanotubes was spin coated onto a similar 100 mm oxide-\"), so it ends at about line 67, not 65; \"The purified SWNT film\" is the line after marker 35 (about 36 to 38), not 35 to 37; the edit introduces errors"
+    },
+    {
+      "id": "TC3-83-US7566478B2-1",
+      "reason": "proposer proposed no change; controller agrees: the reviewer field has the general dpi wording and no 200 dpi"
+    },
+    {
+      "id": "TC3-83-US8203187B2-1",
+      "reason": "not adopted; the page image contradicts the proposal: page 32 col. 5: marker 50 beside \"showing \\\"slices\\\" 10, 11, 12 ...\", so \"FIG. 1 is a schematic diagram\" is line 49, as the current text states"
+    },
+    {
+      "id": "TC3-87-US8705282B2-1",
+      "reason": "not adopted; the page image contradicts the proposal: page 3 at 300 dpi: the box at lead line 30 reads \"VDDreg\" (lower-case r), as the current text states"
+    },
+    {
+      "id": "TC3-88-US6570809B1-1",
+      "reason": "not adopted: page 6 col. 5: markers 55 and 60 fall between text lines; 58 and 59 are both readings within \"about\"; no demonstrated error"
+    },
+    {
+      "id": "TC3-88-US6570809B1-2",
+      "reason": "not adopted: page 5 col. 3 and page 6 col. 5: markers 5, 15 and 50 fall between text lines; the current values are within \"about\"; no demonstrated error"
+    },
+    {
+      "id": "TC3-88-US6570809B1-3",
+      "reason": "not adopted: the semicolon list is the generated form of the reviewer sentence in other records; changing a few records makes them inconsistent"
+    },
+    {
+      "id": "TC3-88-US6717206B2-1",
+      "reason": "not adopted; the page image contradicts the proposal: page 31 col. 6: marker 20 beside \"formed in said second deep P-well.\", so Claim 13 ends on line 20, as the current text states"
+    },
+    {
+      "id": "TC3-88-US6717206B2-2",
+      "reason": "proposer proposed no change; controller agrees: page 29 col. 1: marker 65 beside \"Please refer to FIGS. 1A to 1Z\""
+    },
+    {
+      "id": "TC3-88-US7244985B2-1",
+      "reason": "proposer proposed no change; controller agrees: page 8 col. 7: marker 50 beside \"electrically connected to the N well region NW. Normally,\", marker 65 beside \"mance of the memory devices will be greatly improved.\""
+    },
+    {
+      "id": "TC3-88-US7244985B2-2",
+      "reason": "not adopted: generated semicolon-list form; consistency across records"
+    },
+    {
+      "id": "TC3-88-US6222765B1-1",
+      "reason": "not adopted: page 4 col. 2: the heading sits in the space between \"cells.\" (61) and \"FIG. 1\" (64); 62 and 63 are both readings within \"about\""
+    },
+    {
+      "id": "TC3-88-US6222765B1-2",
+      "reason": "not adopted: generated semicolon-list form; consistency across records"
+    },
+    {
+      "id": "TC3-88-US7543211B2-2",
+      "reason": "not adopted: generated semicolon-list form; consistency across records"
+    },
+    {
+      "id": "TC3-88-US9311980B1-1",
+      "reason": "not adopted: the record quotes mid-sentence starts without an ellipsis (no \"...\" in it); the lower-case start already shows it; en-only change"
+    },
+    {
+      "id": "TC3-88-US7112493B2-1",
+      "reason": "not adopted; the page image contradicts the proposal: page 185 col. 90: marker 50 beside \"and the gate.\", so Claim 23 ends on line 50, as the current text states"
+    },
+    {
+      "id": "TC3-88-US7112493B2-2",
+      "reason": "not adopted: page 3 shows only the caption \"Figure 1 (Prior Art)\"; \"it is labelled PRIOR ART\" is the note form the drafting brief prescribes for prior-art figures in all records; consistency"
+    },
+    {
+      "id": "TC3-88-US7112493B2-3",
+      "reason": "not adopted: generated semicolon-list form; consistency across records"
+    }
+  ]
+}

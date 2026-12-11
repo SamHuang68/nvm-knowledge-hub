@@ -1420,3 +1420,18 @@
 @media print { .nvm-timeline-wrap { overflow: visible; } .nvm-timeline-wrap svg { min-width: 0; } }
 .nvm-timeline-hint { display: none; margin: 0 0 8px; font-size: 13px; color: #475569; }
 @media (max-width: 900px) { .nvm-timeline-hint { display: block; } }
+
+/* Append to nvm-vendor-patent-maps.css; reuses its controls and focus styles. */
+.nvm-discovery-search { margin: 24px 0; }
+.nvm-discovery-search .nvm-map-controls { margin: 16px 0 12px; }
+.nvm-discovery-search [data-discovery-status] { min-height: 1.5em; font-weight: 600; }
+.nvm-discovery-search-results { padding-left: 1.4rem; }
+.nvm-discovery-search-result { padding: 12px 0; border-top: 1px solid #dce6e9; overflow-wrap: anywhere; }
+.nvm-discovery-search-result h5 { margin: 0 0 8px; font-size: 1rem; }
+.nvm-discovery-search-result p { margin: 4px 0; line-height: 1.6; }
+.nvm-discovery-search-boundary, .nvm-discovery-search [data-discovery-scope] { color: #456171; font-size: .88rem; }
+.nvm-discovery-search [data-discovery-company] { max-width: 100%; }
+.nvm-discovery-search [hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .nvm-discovery-search .nvm-map-controls { grid-template-columns: minmax(0,1fr); }
+}

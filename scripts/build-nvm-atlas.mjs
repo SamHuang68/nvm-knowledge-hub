@@ -2,7 +2,8 @@ import {syncPatentReferenceCorpus} from './跨章節引用同步.mjs';
 import {validateRewriteCycle, renderRewriteCycle, rewriteCycleMarkdown} from './nvm-rewrite-cycle.mjs';
 import {splitAtlasDiagrams} from './split-atlas-diagrams.mjs';
 import {validateResearch, renderResearch, researchMarkdown, renderLandscape, landscapeMarkdown} from './nvm-industry-research-ui.mjs';
-import {validateVendorPatentMaps, renderVendorPatentMaps, vendorPatentMapsMarkdown} from './nvm-vendor-patent-maps-ui.mjs';
+import {validateVendorPatentMaps, renderVendorPatentMaps, vendorPatentMapsMarkdown, patentMapSearchEntries} from './nvm-vendor-patent-maps-ui.mjs';
+import {updatePatentMapArtifacts, formatAtlasHtml, formatAtlasMarkdown} from './build-patent-map-artifacts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,7 +11,6 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { bitcellFigure } from './nvm-bitcell-figures.mjs';
 import { isometricFigure } from './nvm-isometric-diagrams.mjs';
-import { englishInterface } from './nvm-interface-locale.mjs';
 import { collectEngineeringStudies, renderOperationStudy, renderPatentGuide, renderPatentTeaser } from './nvm-engineering-diagrams-ui.mjs';
 import {collectIPCurriculum, renderIPDirectory, renderIPNavigation, renderIPPanels, renderIPLineage, ipCurriculumMarkdown, ipLineageMarkdown} from './nvm-ip-curriculum-ui.mjs';
 import {getIPStudy as ememoryIPStudy} from './nvm-ememory-ip-diagrams.mjs';
@@ -24,6 +24,12 @@ import { applySharedStyles } from './hub-shared-styles.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
+if (process.argv.includes('--patent-map-only')) {
+  if (process.argv.some(value=>value.startsWith('--locale='))) throw new Error('--patent-map-only updates both locales; do not combine with --locale');
+  const result = updatePatentMapArtifacts({root,check});
+  console.log(`Patent map only: ${result.checked.length} files with bounded ranges ${check ? 'checked' : 'planned'}; ${result.changed.length} files updated. Other atlas chapters, llms-full and diagram artifacts were not generated.`);
+  process.exit(0);
+}
 const language = process.argv.find(value => value.startsWith('--locale='))?.split('=')[1];
 if (!language) {
   for (const locale of ['zh', 'en']) {
@@ -45,6 +51,7 @@ const foundry = read('nvm-foundry-roadmap.json');
 const research = read('nvm-industry-research.json');
 validateResearch(research);
 const vendorPatentMaps = read('nvm-vendor-patent-maps.json');
+const discoveryCatalog = JSON.parse(fs.readFileSync(path.join(root,'data/nvm-patent-discovery-catalog.json'),'utf8'));
 validateVendorPatentMaps(vendorPatentMaps);
 const topics = [...charge.topics, ...emerging.topics];
 const engineering = collectEngineeringStudies(topics,language);
@@ -269,7 +276,7 @@ const libraryEntries=[
 {id:'system-array',zh:'陣列、感測與系統整合',en:'Arrays, Sensing and System Integration',descZh:'從單一位元進一步理解選擇、感測、驗證與持久狀態。',descEn:'Connect one bit to selection, sensing, verification and persistent state.'},
 {id:'patents',zh:'專利原圖與來源',en:'Patent Drawings and Sources',descZh:'查閱原始附圖、權利項導讀及文獻來源。',descEn:'Inspect original drawings, claim-reading guides and literature sources.'}
 ];
-const panorama=`<article id="panorama" class="nvm-panel nvm-library-index" data-nvm-panel><header class="nvm-atlas-cover"><div><p class="nvm-kicker">${isEnglish?'NVM · REFERENCE LIBRARY':'NVM · 技術資料庫'}</p><h2 tabindex="-1">${isEnglish?'Browse the Technology Atlas':'瀏覽技術全景'}</h2><div class="nvm-lede">${paras(intro.intro)}</div></div><aside><strong>${String(libraryEntries.length).padStart(2,'0')}</strong><span>${isEnglish?'Reading Sections':'主題閱讀章節'}</span><small>${topics.length} ${isEnglish?'technology studies':'個技術專題'} · ${patents.length} ${isEnglish?'representative patents':'件代表專利'} · ${isEnglish?`patent map ${vendorPatentMaps.totalPatents} patents`:`專利地圖 ${vendorPatentMaps.totalPatents} 件`}</small></aside></header><nav class="nvm-library-entries" aria-label="${isEnglish?'Atlas Topics':'全景主題'}">${libraryEntries.map((entry,index)=>`<a href="#${entry.id}"><span>${String(index+1).padStart(2,'0')}</span><div><h3>${esc(isEnglish?entry.en:entry.zh)}</h3><p>${esc(isEnglish?entry.descEn:entry.descZh)}</p></div><span aria-hidden="true">→</span></a>`).join('')}</nav></article>`;
+const panorama=`<article id="panorama" class="nvm-panel nvm-library-index" data-nvm-panel><header class="nvm-atlas-cover"><div><p class="nvm-kicker">${isEnglish?'NVM · REFERENCE LIBRARY':'NVM · 技術資料庫'}</p><h2 tabindex="-1">${isEnglish?'Browse the Technology Atlas':'瀏覽技術全景'}</h2><div class="nvm-lede">${paras(intro.intro)}</div></div><aside><strong>${String(libraryEntries.length).padStart(2,'0')}</strong><span>${isEnglish?'Reading Sections':'主題閱讀章節'}</span><small>${topics.length} ${isEnglish?'technology studies':'個技術專題'} · ${patents.length} ${isEnglish?'representative patents':'件代表專利'} · ${isEnglish?`patent map ${vendorPatentMaps.totalPatents} publications`:`專利地圖 ${vendorPatentMaps.totalPatents} 件公報`}</small></aside></header><nav class="nvm-library-entries" aria-label="${isEnglish?'Atlas Topics':'全景主題'}">${libraryEntries.map((entry,index)=>`<a href="#${entry.id}"><span>${String(index+1).padStart(2,'0')}</span><div><h3>${esc(isEnglish?entry.en:entry.zh)}</h3><p>${esc(isEnglish?entry.descEn:entry.descZh)}</p></div><span aria-hidden="true">→</span></a>`).join('')}</nav></article>`;
 const physicsPanel=`<article id="physics-library" class="nvm-panel nvm-physics-editorial" data-nvm-panel>${panelHeader(isEnglish?'TECHNOLOGY FOUNDATIONS':'技術基礎',isEnglish?'Storage Mechanisms and Technology Families':'儲存機制與技術家族',isEnglish?'Use the reference table to compare stored states, operating paths and implementation conditions. Standalone devices remain background references.':'由背景總表比較儲存狀態、操作路徑與實作條件；獨立式元件保留為背景參考。')}
 <details class="nvm-physical-background" id="nvm-physics-overview" open><summary>${isEnglish?'Device-Physics Background, Standalone Components and Further Reading':'物理背景、獨立式元件與延伸閱讀'}</summary>
 <aside class="nvm-note">${esc(intro.terminology)}</aside><div class="nvm-axes">${intro.axes.map(axis=>`<article><h3>${esc(axis.title)}</h3>${paras(axis.body)}</article>`).join('')}</div>
@@ -290,7 +297,7 @@ let html = `<!doctype html>
 <header class="nvm-library-header"><p class="nvm-kicker">${isEnglish?'NVM KNOWLEDGE HUB · REFERENCE LIBRARY':'NVM 知識中心 · 專題資料庫'}</p><h1>${isEnglish?'NVM Technology Atlas':'NVM 技術全景'}</h1><p>${isEnglish?'IP cell studies, technology lineage, process integration and device-physics references.':'IP 單元原理、技術沿革、製程整合與儲存物理參考。'}</p></header>
 <nav class="nvm-breadcrumb" aria-label="${isEnglish ? 'Breadcrumb' : '麵包屑導覽'}"><a href="index.html">${isEnglish ? 'NVM Knowledge Hub' : 'NVM 知識中心'}</a> ${isEnglish ? '/' : '／'} <a href="index.html#layer-ip-process">${isEnglish?'IP and Processes':'IP 與製程'}</a> ${isEnglish ? '/' : '／'} <span>${isEnglish?'NVM Technology Atlas':'NVM 技術全景'}</span></nav>
 <div class="nvm-layout"><aside class="nvm-sidebar"><button type="button" class="nvm-contents-button" id="nvm-contents-toggle" aria-expanded="false" aria-controls="nvm-contents">${isEnglish ? 'Choose a Study' : '選擇閱讀主題'} <span aria-hidden="true">${isEnglish ? '+' : '＋'}</span></button><nav id="nvm-contents" aria-label="${isEnglish ? 'Study Contents' : '專題目錄'}"><h2 class="sr-only">${isEnglish?'Atlas Contents':'專題目錄'}</h2><a href="#panorama">${isEnglish?'Technology Atlas Contents':'技術全景目錄'}</a>${renderIPNavigation(ipCurriculum,language)}<a href="#ip-lineage">${isEnglish?'IP Technology Lineage':'IP 技術沿革'}</a><a href="#patent-maps">${isEnglish?'NVM Patent Maps (By Filing Company)':'具名機構核心專利地圖（By Filing Company 分析）'}</a><a href="#ecosystem">${isEnglish?'Global Industry and Research Map':'全球產業與研究地圖'}</a><a href="#research">${isEnglish?'In-Depth Research Studies':'產研深度專題'}</a><a href="#foundry">${isEnglish?'Foundry Processes and Roadmaps':'晶圓代工製程與路線圖'}</a><details class="nvm-background-nav"><summary>${isEnglish?'Storage Mechanisms and Technology Families':'儲存機制與技術家族'}</summary><a href="#physics-library">${isEnglish?'Browse the Physics Reference':'查看物理背景總表'}</a>${intro.families.map(family=>`<h3>${esc(family.title)}</h3>${family.topics.map(id=>`<a class="nvm-topic-link" href="#topic-${id}">${esc(topics.find(topic=>topic.id===id).title)}</a>`).join('')}`).join('')}</details><a href="#comparison">${isEnglish?'Technology Comparisons':'技術比較'}</a><a href="#comparison-logic-ip">${esc(comparison.logicIpMap.kicker)}</a><h3>${isEnglish?'Arrays, Systems, and Evidence':'陣列、系統與證據'}</h3>${comparison.systems.map(system=>`<a href="#system-${esc(system.id)}">${esc(system.title)}</a>`).join('')}<a href="#patents">${isEnglish ? `${patents.length} Representative Patents` : `${patents.length} 件代表專利`}</a><a href="#glossary">${isEnglish ? 'Glossary' : '共同詞彙'}</a><a href="#sources">${isEnglish ? 'Sources and Shared Data' : '來源與資料下載'}</a></nav></aside>
-<main class="nvm-main" id="main-content"><noscript><p class="nvm-nojs">${isEnglish ? 'All study text is included in this page. Enable JavaScript for section navigation, filters, and operation controls.' : '此頁已包含全部專題文字。啟用 JavaScript 可使用分頁閱讀、篩選與操作切換。'}</p></noscript>${panorama}${renderIPDirectory(ipCurriculum,language)}${renderIPLineage(ipCurriculum,language,cite)}${renderVendorPatentMaps(vendorPatentMaps,language,cite)}${physicsPanel}${renderIPPanels(ipCurriculum,language,cite)}${comparisonPanel()}${foundryPanel()}${renderLandscape(research,language,citeResearch)}${renderResearch(research,language,citeResearch)}${topics.map(topicPanel).join('')}${comparison.systems.map(systemPanel).join('')}${patentPanel}${glossaryPanel}${sourcePanel}</main></div>
+<main class="nvm-main" id="main-content"><noscript><p class="nvm-nojs">${isEnglish ? 'All study text is included in this page. Enable JavaScript for section navigation, filters, and operation controls.' : '此頁已包含全部專題文字。啟用 JavaScript 可使用分頁閱讀、篩選與操作切換。'}</p></noscript>${panorama}${renderIPDirectory(ipCurriculum,language)}${renderIPLineage(ipCurriculum,language,cite)}${renderVendorPatentMaps(vendorPatentMaps,language,cite,discoveryCatalog)}${physicsPanel}${renderIPPanels(ipCurriculum,language,cite)}${comparisonPanel()}${foundryPanel()}${renderLandscape(research,language,citeResearch)}${renderResearch(research,language,citeResearch)}${topics.map(topicPanel).join('')}${comparison.systems.map(systemPanel).join('')}${patentPanel}${glossaryPanel}${sourcePanel}</main></div>
 <footer class="nvm-footer"><p>${isEnglish ? 'NVM Knowledge Hub · Public-Source Research · ' + intro.revision : 'NVM 知識中心 · 公開來源研究 · ' + intro.revision}</p><a href="index.html">${isEnglish ? 'Return to the Knowledge Hub' : '返回知識中心'}</a> · <a href="#sources">${isEnglish ? 'View Sources and Shared Data' : '查看來源與共用資料'}</a>${aiMediaNote(pageFile, language)}</footer><script type="module" src="nvm-technology-atlas.js?v=20261105-f1"></script><script type="module" src="nvm-engineering-diagrams.js?v=20261103-p7"></script></body></html>\n`;
 // 全頁標題使用標籤語法，不保留句尾標點。
 html = html.replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/giu, heading => heading.replace(/[。.!?！？](?=(?:[”’"'）)}\]】》]+)?\s*(?:<br\b[^>]*>|<\/(?:span|em|h[1-6])>))/giu,''));
@@ -340,7 +347,7 @@ ${foundry.performanceBoundaries.map(item=>`### ${item.platform}\n\n${item.values
 ${foundry.corrections.map(item=>`### ${item.issue}\n\n${item.replacement}\n\n${sourceMarkdown(item.sourceIds)}`).join('\n\n')}
 `;
 markdown += `\n\n## ${isEnglish?'Operation State Diagrams':'操作狀態圖'}\n\n${engineering.operations.map(study=>`### ${study.topicId} · ${study.title}\n\n${study.variants.map(variant=>`#### ${variant.title}\n\n${variant.summary||''}\n\n${variant.frames.map((frame,index)=>`${index+1}. **${frame.title}** — ${frame.caption}${frame.state?' '+frame.state:''}${frame.stimulus?' '+frame.stimulus:''}`).join('\n')}\n\n${sourceMarkdown((variant.sources||study.sources).map(source=>source.id))}`).join('\n\n')}`).join('\n\n')}\n\n## ${isEnglish?'Original Patent Drawings and Claim Reading':'專利原始附圖與權利項導讀'}\n\n${engineering.patents.map(study=>`### ${study.id} · ${study.focus}\n\n${study.trace}\n\n${study.figures.map(figure=>`![${study.id} ${figure.label}](../${figure.asset})\n\n[${figure.label} · PDF ${figure.page}](${figure.pdfUrl}#page=${figure.page})`).join('\n\n')}\n\n${study.callouts.map(item=>'- '+item.number+' · '+item.meaning).join('\n')}\n\n${study.claim}\n\n${study.bridge}`).join('\n\n')}\n`;
-markdown += researchMarkdown(research,sourceMarkdown)+landscapeMarkdown(research,sourceMarkdown,isEnglish)+vendorPatentMapsMarkdown(vendorPatentMaps,sourceMarkdown,language);
+markdown += researchMarkdown(research,sourceMarkdown)+landscapeMarkdown(research,sourceMarkdown,isEnglish)+vendorPatentMapsMarkdown(vendorPatentMaps,sourceMarkdown,language,discoveryCatalog);
 const chineseResearch = isEnglish ? JSON.parse(fs.readFileSync(path.join(root,'data/nvm-industry-research.json'),'utf8')) : research;
 const chineseIntro = isEnglish ? JSON.parse(fs.readFileSync(path.join(root,'data/nvm-atlas-intro.json'),'utf8')) : intro;
 const chineseTopics = isEnglish ? ['nvm-charge-topics.json','nvm-emerging-topics.json'].flatMap(name=>JSON.parse(fs.readFileSync(path.join(root,'data',name),'utf8')).topics) : topics;
@@ -348,41 +355,12 @@ const chineseComparison = isEnglish ? JSON.parse(fs.readFileSync(path.join(root,
 const chineseSystems = chineseComparison.systems;
 const chineseIPIndex = isEnglish ? JSON.parse(fs.readFileSync(path.join(root,'data/nvm-ip-cells-intro.json'),'utf8')) : ipIndex;
 const chineseVendorPatentMaps = isEnglish ? JSON.parse(fs.readFileSync(path.join(root,'data/nvm-vendor-patent-maps.json'),'utf8')) : vendorPatentMaps;
+const englishVendorPatentMaps = isEnglish ? vendorPatentMaps : JSON.parse(fs.readFileSync(path.join(root,'data/nvm-vendor-patent-maps-en.json'),'utf8'));
 const searchEntries = [
  {title_zh:chineseIntro.title,title_en:intro.title,url:'nvm-technology-atlas.html',tags:'NVM 全景 物理 比較 bitcell MRAM ReRAM GLOBALFOUNDRIES TSMC'},
  {title_zh:'IP 單元與操作原理',title_en:'IP Cells and Operating Principles',url:'nvm-technology-atlas.html#ip-directory',tags:'IP 單元 目錄 operating principles directory'},
  {title_zh:'IP 技術沿革與產品承接',title_en:'IP Technology Lineage and Product Succession',url:'nvm-technology-atlas.html#ip-lineage',tags:'Synopsys 收購 承接 技術沿革 acquisition lineage Kilopass Sidense Impinj Virage Logic AEON'},
- {title_zh:'全球 14 家 NVM 先鋒廠商專利全景矩陣（477 件全譜系分析）',title_en:'14 Global NVM Pioneer Vendors Patent Coverage Matrix (477 Patents)',url:'nvm-technology-atlas.html#vendor-patent-matrix',tags:'全球 14 家 NVM 先鋒廠商專利收錄矩陣 專利全景矩陣 專利矩陣 477件 14家廠商 力旺 eMemory Kilopass 上峰 Attopsemi Everspin SST NSCore YMC Sidense PUFsecurity Floadia Weebit CrossBar Nantero Impinj OTP MTP eFlash MRAM ReRAM NRAM PUF patent matrix landscape 75件 60件 52件 50件 29件 27件 26件 23件 21件 15件 11件'},
- {title_zh:'具名機構核心專利地圖（By Filing Company 分析）',title_en:'NVM Patent Maps · By Filing Company',url:'nvm-technology-atlas.html#patent-maps',tags:'專利地圖 By Filing Company 專利申請機構 專利所有權人 力旺 eMemory Kilopass Sidense YMC Impinj AEON Attopsemi Floadia SST Everspin Weebit PUFsecurity CrossBar Nantero patent map landscape 477件 14家廠商'},
- ...vendorPatentMaps.vendors.map(v=>{
-   const zhV=chineseVendorPatentMaps.vendors.find(item=>item.id===v.id)||v;
-   const enV=v;
-   const totalCount=v.families.reduce((sum,f)=>sum+f.patents.length,0);
-   const familiesZh=zhV.families.map(f=>f.name).join(' ');
-   const familiesEn=enV.families.map(f=>f.name).join(' ');
-   const patentsStr=v.families.flatMap(f=>f.patents.slice(0,6).map(p=>p.id)).join(' ');
-   return {
-     title_zh:`${zhV.name} (${zhV.shortName}) · ${totalCount} 件專利地圖`,
-     title_en:`${enV.name} (${enV.shortName}) · ${totalCount} Patents Map`,
-     url:`nvm-technology-atlas.html#vendor-${v.id}`,
-     tags:[zhV.name,zhV.shortName,enV.name,enV.shortName,zhV.headquarters,enV.headquarters,zhV.businessModel,enV.businessModel,zhV.strategy,enV.strategy,`${totalCount}件`,`${totalCount} patents`,familiesZh,familiesEn,patentsStr].join(' ')
-   };
- }),
- ...vendorPatentMaps.vendors.flatMap(v=>{
-   const zhV=chineseVendorPatentMaps.vendors.find(item=>item.id===v.id)||v;
-   const enV=v;
-   return v.families.map(f=>{
-     const zhF=zhV.families.find(item=>item.id===f.id)||f;
-     const enF=f;
-     const pCount=f.patents.length;
-     return {
-       title_zh:`${zhF.name} · ${pCount} 件代表專利`,
-       title_en:`${enF.name} · ${pCount} Curated Patents`,
-       url:`nvm-technology-atlas.html#family-${f.id}`,
-       tags:[zhF.name,enF.name,zhF.tagline,enF.tagline,zhF.technologyType,enF.technologyType,zhF.cellTopology,enF.cellTopology,zhF.physicalMechanism,enF.physicalMechanism,zhF.processNode,enF.processNode,v.shortName,`${pCount}件`,f.patents.slice(0,8).map(p=>p.id).join(' ')].join(' ')
-     };
-   });
- }),
+ ...patentMapSearchEntries(chineseVendorPatentMaps,englishVendorPatentMaps),
  {title_zh:'儲存物理專題',title_en:'Device Physics Topics',url:'nvm-technology-atlas.html#nvm-physics-overview',tags:'物理 基礎 儲存 standalone physics background'},
  ...ipCurriculum.units.map(unit=>({title_zh:chineseIPIndex.units.find(item=>item.id===unit.id).title,title_en:unit.title,url:`nvm-technology-atlas.html#ip-${unit.id}`,tags:[unit.vendor,unit.shortTitle,unit.summary,unit.program,unit.reverse,unit.readout,chineseIPIndex.units.find(item=>item.id===unit.id).summary].join(' ')})),
  ...topics.map(topic=>({title_zh:chineseTopics.find(t=>t.id===topic.id).title,title_en:topic.title,url:`nvm-technology-atlas.html#topic-${topic.id}`,tags:[topic.storage,topic.summary,topic.maturity.claim,chineseTopics.find(t=>t.id===topic.id).storage,chineseTopics.find(t=>t.id===topic.id).summary,...(topic.integrationRoutes||[]).flatMap(route=>[route.title,route.provider,route.polyLayers,route.controlTopology]),...topic.sourceIds.map(id=>sourceMap.get(id)?.label||''),...topic.patents.map(p=>p.id)].join(' ')})),
@@ -394,27 +372,8 @@ const searchEntries = [
  {title_zh:'歷史總表與有條件比較',title_en:'Historical and Current Comparisons',url:'nvm-technology-atlas.html#comparison',tags:'2016 2021 2026 比較 能量 耐久 保持 延遲 endurance retention latency energy Actt TwinBit Floadia CFX Attopsemi SST I-fuse ZA ZT G1 G2 SuperFlash LogicFlash'},
  {title_zh:chineseComparison.logicIpMap.title,title_en:isEnglish?comparison.logicIpMap.title:chineseComparison.logicIpMap.title,url:'nvm-technology-atlas.html#comparison-logic-ip',tags:'Actt TwinBit Floadia CFX Attopsemi SST I-fuse ZA ZT G1 G2 SuperFlash LogicFlash 選型矩陣 具名 IP'}
 ];
-if (isEnglish) {
-  const preservedZhAttrs = [];
-  html = html.replace(/\bdata-[a-z0-9-]+-zh="[^"]*"/gi, match => {
-    const token = `__NVM_ATLAS_ZH_ATTR_${preservedZhAttrs.length}__`;
-    preservedZhAttrs.push(match);
-    return token;
-  });
-  html = html.replace(/(?:href|src|data-language-en|data-language-zh)="([^"]+)"/g, attribute => attribute.replace(/[\u3400-\u9fff]+/g, value => encodeURIComponent(value)));
-  html = englishInterface(html).replaceAll('data/nvm-knowledge-data.json','data/'+'nvm-knowledge-data-en'+'.json').replaceAll('data/nvm-technology-topics.md','data/'+'nvm-technology-topics-en'+'.md');
-  html = html.replaceAll('WO1981000790A1-page-14', 'WO1981000790A1-page-14')
-             .replaceAll('：', ': ')
-             .replaceAll(' ／ ', ' / ')
-             .replaceAll('／', ' / ')
-             .replaceAll('＋', '+')
-             .replaceAll('；', '; ')
-             .replace(/data-search="([^"]*)"/g, (m, p1) => `data-search="${p1.replace(/[\u4e00-\u9fff\u3000-\u303f\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65]+/gu, ' ').replace(/\s+/g, ' ').trim()}"`);
-  for (let i = 0; i < preservedZhAttrs.length; i++) {
-    html = html.replaceAll(`__NVM_ATLAS_ZH_ATTR_${i}__`, preservedZhAttrs[i]);
-  }
-  markdown = englishInterface(markdown).replace(/([.!?])。/g, '$1 ').replaceAll('。', '. ').replaceAll('；', '; ').replaceAll('：', ': ').replaceAll('／', '/').replaceAll('（', '(').replaceAll('）', ')').replace(/[ \t]+$/gm, '');
-}
+html = formatAtlasHtml(html,language);
+markdown = formatAtlasMarkdown(markdown,language);
 // 頁首的搜尋按鈕與章節導覽列直接寫在 HTML，載入後不再插入而把內容往下推；章節數取實際的 data-nvm-panel，選項仍由 nvm-technology-atlas.js 填入。
 html = html.replace('__NVM_PANEL_COUNT__', String(html.match(/\sdata-nvm-panel(?=[\s>])/g).length));
 html = applySharedStyles(html, pageFile);

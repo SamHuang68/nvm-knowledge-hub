@@ -1,0 +1,2472 @@
+{
+  "schemaVersion": 1,
+  "batchId": "nantero-pretriage08",
+  "status": "reviewed-candidate-not-applied",
+  "reviewedOn": "2026-11-07",
+  "observedAtUtc": "2026-11-07T14:00:17.824626+00:00",
+  "reviewer": "Codex independent visual source review",
+  "selection": {
+    "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\next-nantero-pretriage08-selection.json",
+    "sha256": "091c3fb52bd8b3930dcb989f1a5cf7aa84325b960c2d5beab438134679fb9b5e"
+  },
+  "sourceReceipt": {
+    "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\index-nantero-pretriage08-receipt.json",
+    "sha256": "c4906d02741b478b65b65d5dba6224b45c475101b340aa4651b990de3ddaa725"
+  },
+  "scope": "Independent reading of eight actual PDF front-page images, complete inventor blocks, abstracts and bounded supplemental body images. All exact PDF bytes/hashes/pages recomputed. This is bibliography and technical-scope eligibility, not current ownership, legal status, Claim 1, product mapping or complete family review.",
+  "summary": {
+    "total": 8,
+    "eligible": 6,
+    "pendingAttribution": 2,
+    "excluded": 0,
+    "nramEditorialGroup": 5,
+    "genericNvmEditorialGroup": 1
+  },
+  "builderInstructions": "Only records with eligible=true contain metadataInput. Load actual PDF bytes into sourceEvidence.pdfBytes. suggestedEditorialFamily is editorial, not legal family. Keep the two LSI-assigned publications pending until attribution evidence is established. Preserve sourceRef to the saved audit. US6979590B2 priorityDate remains null because the body contains earlier printed priority assertions beyond the front-page-only contract.",
+  "records": [
+    {
+      "id": "US6944054B2",
+      "kindCode": "B2",
+      "originalTitle": "NRAM BIT SELECTABLE TWO-DEVICE NANOTUBE ARRAY",
+      "titleZh": "NRAM 可選定位元的雙元件奈米管陣列",
+      "grantDate": "2005-09-13",
+      "printedApplicationNumber": "10/810,962",
+      "filingDate": "2004-03-26",
+      "priorityDate": "2003-03-28",
+      "inventors": "Thomas Rueckes; Brent M. Segal; Bernhard Vogeli; Darren K. Brock; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "NRAM bit-selectable two-device nanotube memory array",
+      "decisionReason": "Page 1 prints Nantero as assignee. Title expressly identifies NRAM, and abstract describes a non-volatile memory array with nanotube electromechanical switches and selectable read/write cells.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "NRAM; non-volatile memory array with a cell-selection transistor, restore transistor, and electromechanically deflectable switch.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+            "sha256": "cfc7a6c2b573ca60144e7177375e94b172dc803ff4212bc024372ae920dcdcba",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        }
+      ],
+      "related": [
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/459,223",
+          "date": "2003-03-28",
+          "page": 1
+        }
+      ],
+      "priorPublication": {
+        "id": "US20050041465A1",
+        "date": "2005-02-24",
+        "page": 1
+      },
+      "priorityBasis": "Earliest earlier application printed on page 1 is provisional 60/459,223 filed 2003-03-28; this is a printed bibliographic statement, not adjudicated priority entitlement.",
+      "notes": [
+        "All six inventors were visually checked, including the magnified inventor block."
+      ],
+      "suggestedEditorialFamily": "nantero-nram-publications-family",
+      "applicationNumber": "US10/810,962",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2005-09-13",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/4e/57/17/31958022e9d8ea/US6944054.pdf",
+        "sha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+        "byteLength": 937148,
+        "pageCount": 9,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+        "sha256": "cfc7a6c2b573ca60144e7177375e94b172dc803ff4212bc024372ae920dcdcba",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,944,054 B2 \n7 \ndriven to high voltage Vh which turns on select transistor \nTS0. If cell 20 is in the On state (FIG.1b), a conductive path \nexists between select node SN0 and reference node REF0. \nThe bit line voltag",
+          "US 6,944,054 B2 \n4. The memory array of claim 2 wherein the nanotube \nfabric is porous. \n5. The memory array of claim 2 wherein the nanotube \nfabric is Substantially a monolayer of carbon nanotubes. \n6. The memory array "
+        ],
+        "pagesWithNoExtractableText": [],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "inventorSpellingEvidence": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-inventors-crop.png",
+        "sha256": "540582c2d3a221f6b2c75d677a066b26ed6e7df3106dc778475fa06f077556da",
+        "page": 1,
+        "visuallyReviewed": true,
+        "render": {
+          "library": "PyMuPDF 1.28.2",
+          "matrix": [
+            3,
+            3
+          ],
+          "alpha": false,
+          "clip": [
+            130,
+            140,
+            302,
+            215
+          ]
+        }
+      },
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nram-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US6944054B2",
+        "applicationNumber": "US10/810,962",
+        "originalTitle": "NRAM BIT SELECTABLE TWO-DEVICE NANOTUBE ARRAY",
+        "titleZh": "NRAM 可選定位元的雙元件奈米管陣列",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2005-09-13",
+        "grantDate": "2005-09-13",
+        "filingDate": "2004-03-26",
+        "priorityDate": "2003-03-28",
+        "inventors": "Thomas Rueckes; Brent M. Segal; Bernhard Vogeli; Darren K. Brock; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "NRAM BIT SELECTABLE TWO-DEVICE NANOTUBE ARRAY",
+        "url": "https://patents.google.com/patent/US6944054B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US6944054B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6944054B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/4e/57/17/31958022e9d8ea/US6944054.pdf",
+          "pdfSHA256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+          "pdfByteLength": 937148,
+          "pageCount": 9,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/459,223 filed 2003-03-28; this is a printed bibliographic statement, not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/4e/57/17/31958022e9d8ea/US6944054.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/459,223 filed 2003-03-28; this is a printed bibliographic statement, not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nram-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-frontpage.png",
+          "sha256": "cfc7a6c2b573ca60144e7177375e94b172dc803ff4212bc024372ae920dcdcba",
+          "bytes": 234927,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6944054B2",
+          "page": 1
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2.pdf",
+          "sha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+          "bytes": 937148,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6944054B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6944054B2-inventors-crop.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-inventors-crop.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-inventors-crop.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-inventors-crop.png",
+          "sha256": "540582c2d3a221f6b2c75d677a066b26ed6e7df3106dc778475fa06f077556da",
+          "bytes": 37797,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6944054B2",
+          "page": 1
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-frontpage-text.txt",
+          "sha256": "8608d79401ae7d47d16c1f3e38823302f96aab1e7259373e0d8143871672a559",
+          "bytes": 3193,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6944054B2",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6955937B1",
+      "kindCode": "B1",
+      "originalTitle": "CARBON NANOTUBE MEMORY CELL FOR INTEGRATED CIRCUIT STRUCTURE WITH REMOVABLE SIDE SPACERS TO PERMIT ACCESS TO MEMORY CELL AND PROCESS FOR FORMING SUCH MEMORY CELL",
+      "titleZh": "以可移除側壁間隔層提供記憶胞存取的積體電路碳奈米管記憶胞及其製程",
+      "grantDate": "2005-10-18",
+      "printedApplicationNumber": "10/917,551",
+      "filingDate": "2004-08-12",
+      "priorityDate": null,
+      "inventors": "Peter A. Burke; Sey-Shing Sun; Hong-Qiang Lu",
+      "assignee": "LSI Logic Corporation",
+      "eligible": false,
+      "decision": "pending-attribution-not-promoted",
+      "nvmClassification": "Carbon-nanotube nonvolatile memory-cell manufacturing; technical eligibility supported, Nantero attribution unresolved",
+      "decisionReason": "The actual page 1 prints LSI Logic Corporation, not Nantero. Page 11 explicitly identifies formation of non-volatile memory cells using nanotube ribbons. Query membership or citations to Nantero technology do not establish an ownership transfer. Keep pending attribution; do not exclude the technical field or infer that no relationship exists.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "Nanotube ribbon memory cell with removable side spacers.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+            "sha256": "019841b6dfaf76726f7828d5cecde1b150fdc58b937500f916905794ec652247",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 11,
+          "columns": "1",
+          "section": "Background / Field of the Invention",
+          "observation": "The invention specifically concerns formation of non-volatile memory cells using nanotube ribbons comprising a matted layer or non-woven fabric.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11.png",
+            "sha256": "0b4ac550c5888cd664dddfbd2899b1e90a62e8eade764a301c345368b4f54b45",
+            "page": 11,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "extractedText": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11-text.txt",
+            "sha256": "b5226fe6b230d37aa38416fd8ce24740bf55e0062c4ee46b6ece8f6540b253b8",
+            "role": "Text locator; actual image controls."
+          }
+        }
+      ],
+      "related": [],
+      "priorityBasis": "No earlier priority statement appears on the reviewed front page; filing date is not substituted.",
+      "notes": [
+        "No evidence of a subsequent transfer to Nantero was reviewed. NVM relevance alone is insufficient for attribution to the Nantero vendor record."
+      ],
+      "suggestedEditorialFamily": null,
+      "applicationNumber": "US10/917,551",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2005-10-18",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1.pdf",
+        "url": "https://patentimages.storage.googleapis.com/df/aa/27/7e31d91c000564/US6955937.pdf",
+        "sha256": "dd1694f252429c71dec55b8c217e59c5a58aa1bf6ef479062a9f0538ffe3c902",
+        "byteLength": 1375368,
+        "pageCount": 16,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+        "sha256": "019841b6dfaf76726f7828d5cecde1b150fdc58b937500f916905794ec652247",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,955,937 B1 \n9 \nexample, to fill a trench or a Space between adjacent lines, \nit was found that high aspect ratio openings were much more \nSusceptible to Void formation due to the tendency to neck in \nat the top of t",
+          "US 6,955,937 B1 \n11 \nnanotube ribbon a silicon oxide (SiO2) dielectric layer \nhaving a thickness ranging from about 8 nm to about 30 nm. \n13. The process for forming a carbon nanotube ribbon \nmemory cell of claim 1 where"
+        ],
+        "pagesWithNoExtractableText": [],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": null,
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "No grouping while vendor attribution is pending."
+      },
+      "formalAdmission": {
+        "admitted": false,
+        "countIncrement": 0,
+        "editorialFamilyId": null
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-frontpage.png",
+          "sha256": "019841b6dfaf76726f7828d5cecde1b150fdc58b937500f916905794ec652247",
+          "bytes": 257124,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6955937B1",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6955937B1-page11.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-page11.png",
+          "sha256": "0b4ac550c5888cd664dddfbd2899b1e90a62e8eade764a301c345368b4f54b45",
+          "bytes": 686609,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6955937B1",
+          "page": 11
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6955937B1-page11-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-page11-text.txt",
+          "sha256": "b5226fe6b230d37aa38416fd8ce24740bf55e0062c4ee46b6ece8f6540b253b8",
+          "bytes": 7164,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6955937B1",
+          "page": 11
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1.pdf",
+          "sha256": "dd1694f252429c71dec55b8c217e59c5a58aa1bf6ef479062a9f0538ffe3c902",
+          "bytes": 1375368,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6955937B1",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-frontpage-text.txt",
+          "sha256": "7670e8a41353965a867879415a9213d5a725b6756e3dfbf4482e63bbf5c1f4fd",
+          "bytes": 3396,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6955937B1",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6969651B1",
+      "kindCode": "B1",
+      "originalTitle": "LAYOUT DESIGN AND PROCESS TO FORM NANOTUBE CELL FOR NANOTUBE MEMORY APPLICATIONS",
+      "titleZh": "用於奈米管記憶體的奈米管記憶胞佈局設計與製程",
+      "grantDate": "2005-11-29",
+      "printedApplicationNumber": "10/810,760",
+      "filingDate": "2004-03-26",
+      "priorityDate": null,
+      "inventors": "Hongqiang Lu; William Barth; Peter A. Burke",
+      "assignee": "LSI Logic Corporation",
+      "eligible": false,
+      "decision": "pending-attribution-not-promoted",
+      "nvmClassification": "Nanotube nonvolatile memory-cell layout and manufacturing; technical eligibility supported, Nantero attribution unresolved",
+      "decisionReason": "The actual page 1 prints LSI Logic Corporation, not Nantero. Page 9 expressly describes the invention's nonvolatile memory cells. A cited Nantero patent and Nantero-query membership do not prove attribution or a later transfer; retain pending.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "Nanotube memory cells with upper/lower chambers and electrode contacts.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+            "sha256": "3b08d91da0dbf2818f5c6642a8155a14cacabaaec1c3bbdf0a0be2730d319be6",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 9,
+          "columns": "3-4",
+          "section": "Detailed Description of Preferred Embodiments",
+          "observation": "The invention provides low-cost, high-density nonvolatile memory cells; a separate cited Nantero patent is background, not ownership evidence for this publication.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9.png",
+            "sha256": "a38508f07758b6550da9d65bde349397198e383e902e720f037b10fe0ca208d4",
+            "page": 9,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "extractedText": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9-text.txt",
+            "sha256": "5073fe79ea66025be103ceca9b27aaa54eac4093bcac0ef13eb8916e262c4fe7",
+            "role": "Text locator; actual image controls."
+          }
+        }
+      ],
+      "related": [],
+      "priorityBasis": "No earlier priority statement appears on the reviewed front page; filing date is not substituted.",
+      "notes": [
+        "Printed inventor spelling is Hongqiang Lu, without the hyphen used in the separate US6955937B1 publication. Preserve each publication's own printed name."
+      ],
+      "suggestedEditorialFamily": null,
+      "applicationNumber": "US10/810,760",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2005-11-29",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1.pdf",
+        "url": "https://patentimages.storage.googleapis.com/fd/7b/68/709261d41d90cc/US6969651.pdf",
+        "sha256": "7b2caeff15bf21f07f87eeb0e3263a108f931a2a2ee1a2e7c56ffcfa4092bbc8",
+        "byteLength": 1380011,
+        "pageCount": 13,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+        "sha256": "3b08d91da0dbf2818f5c6642a8155a14cacabaaec1c3bbdf0a0be2730d319be6",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,969,651 B1 \nFIGS. 5B-5D are cross sectional views illustrating the \nproceSS Stage of FIG. 5A, taken along lines A, B, and C \nrespectively in FIG. 5A, each formed in accordance with one \nembodiment of the present inv",
+          "US 6,969,651 B1 \n11 \n7. The method as recited in claim 1, wherein the first and \nSecond contacts provide electrical contact with a first and \nSecond diffusion area on the Substrate. \n8. The method as recited in claim 1, "
+        ],
+        "pagesWithNoExtractableText": [],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": null,
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "No grouping while vendor attribution is pending."
+      },
+      "formalAdmission": {
+        "admitted": false,
+        "countIncrement": 0,
+        "editorialFamilyId": null
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-frontpage.png",
+          "sha256": "3b08d91da0dbf2818f5c6642a8155a14cacabaaec1c3bbdf0a0be2730d319be6",
+          "bytes": 256297,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6969651B1",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6969651B1-page9.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-page9.png",
+          "sha256": "a38508f07758b6550da9d65bde349397198e383e902e720f037b10fe0ca208d4",
+          "bytes": 683043,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6969651B1",
+          "page": 9
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6969651B1-page9-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-page9-text.txt",
+          "sha256": "5073fe79ea66025be103ceca9b27aaa54eac4093bcac0ef13eb8916e262c4fe7",
+          "bytes": 7639,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6969651B1",
+          "page": 9
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1.pdf",
+          "sha256": "7b2caeff15bf21f07f87eeb0e3263a108f931a2a2ee1a2e7c56ffcfa4092bbc8",
+          "bytes": 1380011,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6969651B1",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-frontpage-text.txt",
+          "sha256": "95a108a187275b8d2b1d883dabc4e0a9b95fd2b281addb7f6315a75b6490988d",
+          "bytes": 2127,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6969651B1",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6979590B2",
+      "kindCode": "B2",
+      "originalTitle": "METHODS OF MAKING ELECTROMECHANICAL THREE-TRACE JUNCTION DEVICES",
+      "titleZh": "機電式三導線接點元件的製造方法",
+      "grantDate": "2005-12-27",
+      "printedApplicationNumber": "10/824,679",
+      "filingDate": "2004-04-15",
+      "priorityDate": null,
+      "inventors": "Thomas Rueckes; Brent M. Segal; Darren K. Brock",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "Manufacturing electromechanical nanotube junctions for nonvolatile memory arrays",
+      "decisionReason": "Page 1 prints Nantero and a nanotube junction manufacturing abstract. The independently read page 35 Technical Field explicitly identifies nonvolatile memory devices and arrays using electromechanical nanotube technology.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "observation": "Nanotube-ribbon electromechanical circuit element between upper and lower conductive structures.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+            "sha256": "1acfb0490d84c7219a3194a1e3a5d4e5d3a87ef6410fe336aa76735e439f9781",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 35,
+          "columns": "1-2",
+          "section": "Cross Reference to Related Applications and Background / Technical Field",
+          "observation": "Technical Field expressly identifies nonvolatile memory arrays using electromechanical nanotubes. The opening paragraph prints continuation 10/033,032 (2001-12-28; patent 6,784,028) and further claims priority to three applications filed 2001-07-25.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35.png",
+            "sha256": "39499c48a081b58b21333bd0382486d17cce39a16e8d6a7619805580a3c4c067",
+            "page": 35,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "extractedText": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35-text.txt",
+            "sha256": "aea8d19017e751a4a16c27237f3e40b1b5ef4ffafaa4b844bee876f2d353f541",
+            "role": "Text locator; actual image controls."
+          }
+        }
+      ],
+      "related": [
+        {
+          "relationship": "continuation",
+          "applicationNumber": "US10/033,032",
+          "date": "2001-12-28",
+          "printedPatentNumber": "6,784,028",
+          "page": 1
+        },
+        {
+          "relationship": "printed related-and-priority statement",
+          "applicationNumber": "US09/915,093",
+          "date": "2001-07-25",
+          "page": 35
+        },
+        {
+          "relationship": "printed related-and-priority statement",
+          "applicationNumber": "US09/915,173",
+          "date": "2001-07-25",
+          "page": 35
+        },
+        {
+          "relationship": "printed related-and-priority statement",
+          "applicationNumber": "US09/915,095",
+          "date": "2001-07-25",
+          "page": 35
+        }
+      ],
+      "priorPublication": {
+        "id": "US20040191978A1",
+        "date": "2004-09-30",
+        "page": 1
+      },
+      "priorityBasis": "Page 1 identifies continuation 10/033,032 filed 2001-12-28. Body page 35 additionally prints earlier related-and-priority statements for three applications filed 2001-07-25. Canonical priorityDate remains null under the front-page-only metadata contract; all dates are preserved with their actual page sources rather than labelling 2001-12-28 the earliest priority.",
+      "notes": [
+        "Page 1 has a terminal-disclaimer notice and an asterisk by the grant date; these printed notices are not a determination of present term or legal status."
+      ],
+      "suggestedEditorialFamily": "nantero-nram-publications-family",
+      "applicationNumber": "US10/824,679",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2005-12-27",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/f8/69/48/527041df171bc4/US6979590.pdf",
+        "sha256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+        "byteLength": 3053330,
+        "pageCount": 42,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+        "sha256": "1acfb0490d84c7219a3194a1e3a5d4e5d3a87ef6410fe336aa76735e439f9781",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,979,590 B2 \n13 \ncarbon nanotubes but with different and likely reduced \ntensile Strength. For a material to qualify, its tensile Strain \nand adhesion energies would need to fall within a range that \nallowed for bist",
+          "US 6,979,590 B2 \n15 \n10. The method of claim 6, wherein the electrical trace is \nmade of doped silicon. \n11. The method of claim 6, wherein the upper electrically \nconductive element is made of doped Silicon. \n12. The me"
+        ],
+        "pagesWithNoExtractableText": [],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nram-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US6979590B2",
+        "applicationNumber": "US10/824,679",
+        "originalTitle": "METHODS OF MAKING ELECTROMECHANICAL THREE-TRACE JUNCTION DEVICES",
+        "titleZh": "機電式三導線接點元件的製造方法",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2005-12-27",
+        "grantDate": "2005-12-27",
+        "filingDate": "2004-04-15",
+        "priorityDate": null,
+        "inventors": "Thomas Rueckes; Brent M. Segal; Darren K. Brock",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "METHODS OF MAKING ELECTROMECHANICAL THREE-TRACE JUNCTION DEVICES",
+        "url": "https://patents.google.com/patent/US6979590B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US6979590B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6979590B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/f8/69/48/527041df171bc4/US6979590.pdf",
+          "pdfSHA256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+          "pdfByteLength": 3053330,
+          "pageCount": 42,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Page 1 identifies continuation 10/033,032 filed 2001-12-28. Body page 35 additionally prints earlier related-and-priority statements for three applications filed 2001-07-25. Canonical priorityDate remains null under the front-page-only metadata contract; all dates are preserved with their actual page sources rather than labelling 2001-12-28 the earliest priority. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/f8/69/48/527041df171bc4/US6979590.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Page 1 identifies continuation 10/033,032 filed 2001-12-28. Body page 35 additionally prints earlier related-and-priority statements for three applications filed 2001-07-25. Canonical priorityDate remains null under the front-page-only metadata contract; all dates are preserved with their actual page sources rather than labelling 2001-12-28 the earliest priority. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nram-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-frontpage.png",
+          "sha256": "1acfb0490d84c7219a3194a1e3a5d4e5d3a87ef6410fe336aa76735e439f9781",
+          "bytes": 218608,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6979590B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6979590B2-page35.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-page35.png",
+          "sha256": "39499c48a081b58b21333bd0382486d17cce39a16e8d6a7619805580a3c4c067",
+          "bytes": 681290,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6979590B2",
+          "page": 35
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6979590B2-page35-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-page35-text.txt",
+          "sha256": "aea8d19017e751a4a16c27237f3e40b1b5ef4ffafaa4b844bee876f2d353f541",
+          "bytes": 6969,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6979590B2",
+          "page": 35
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2.pdf",
+          "sha256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+          "bytes": 3053330,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6979590B2",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-frontpage-text.txt",
+          "sha256": "253a1c574e5f01e891fe4ccfe6521ab316d19074e259c9ead6bd69c16336acab",
+          "bytes": 3165,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6979590B2",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6982903B2",
+      "kindCode": "B2",
+      "originalTitle": "FIELD EFFECT DEVICES HAVING A SOURCE CONTROLLED VIA A NANOTUBE SWITCHING ELEMENT",
+      "titleZh": "以奈米管切換元件控制源極的場效元件",
+      "grantDate": "2006-01-03",
+      "printedApplicationNumber": "10/864,045",
+      "filingDate": "2004-06-09",
+      "priorityDate": "2003-06-09",
+      "inventors": "Claude L. Bertin; Thomas Rueckes; Brent M. Segal; Frank Guo",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "Nanotube-controlled field-effect devices supporting nonvolatile RAM arrays",
+      "decisionReason": "Page 1 prints Nantero and source-controlled nanotube switching. Image-only body page 144 columns 7-8 explicitly describes nonvolatile control, nonvolatile RAM structures and scaling to large memory arrays. This supplies the technical scope; a reference-list title alone would not suffice.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "Field-effect source region controlled by an electromechanical nanotube switch.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+            "sha256": "775052b162ab15b063e7712ff9ef1b6b793e30ff86ec283b27ee9fee4094dde7",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 144,
+          "columns": "7-8",
+          "section": "Detailed description / Overview",
+          "observation": "Carbon nanotubes provide nonvolatile switching; certain embodiments provide nonvolatile RAM structures scalable to large memory arrays. This page has no extractable PDF text and was read from its image.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page144.png",
+            "sha256": "f8925c35488bd40e273acc2aa1276856bfec055f5c38a5c2e2a03cd88414c3b2",
+            "page": 144,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "textLayerPresent": false,
+          "textLimitation": "No usable PDF text layer on this source page; observation comes from actual page image, not OCR."
+        }
+      ],
+      "related": [
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/476,976",
+          "date": "2003-06-09",
+          "page": 1
+        }
+      ],
+      "priorPublication": {
+        "id": "US20050062070A1",
+        "date": "2005-03-24",
+        "page": 1
+      },
+      "priorityBasis": "Earliest earlier application printed on page 1 is provisional 60/476,976 filed 2003-06-09; not adjudicated priority entitlement.",
+      "notes": [
+        "184-page PDF with 138 drawing sheets stated on page 1. Much of the PDF, including body pages 144, 183 and 184, has no extractable text. Last two pages were visually checked: page 183 is ordinary description and page 184 terminates with claims 1-13, not a correction certificate. This incidental view is not a Claim 1 analysis."
+      ],
+      "suggestedEditorialFamily": "nantero-nram-publications-family",
+      "applicationNumber": "US10/864,045",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2006-01-03",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/09/a4/e4/eded9f45184fbb/US6982903.pdf",
+        "sha256": "16afcc7463b8499cf65288ec33bb891e0ebd0d89e77c64e28ea79eb2f9c57588",
+        "byteLength": 11368407,
+        "pageCount": 184,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+        "sha256": "775052b162ab15b063e7712ff9ef1b6b793e30ff86ec283b27ee9fee4094dde7",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "",
+          ""
+        ],
+        "pagesWithNoExtractableText": [
+          12,
+          17,
+          21,
+          26,
+          30,
+          34,
+          35,
+          36,
+          37,
+          39,
+          41,
+          43,
+          46,
+          47,
+          48,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          59,
+          61,
+          62,
+          63,
+          64,
+          67,
+          73,
+          81,
+          88,
+          94,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184
+        ],
+        "visuallyCheckedLastPages": [
+          {
+            "page": 183,
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page183.png",
+            "sha256": "51282af7736f4cae6e4b5a81e171010c04d403697073df1c2f2a3dda5401922a",
+            "visuallyReviewed": true,
+            "purpose": "Check document ending for correction appendix; not a claim-scope analysis.",
+            "observation": "Ordinary description, columns 85-86.",
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          {
+            "page": 184,
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page184.png",
+            "sha256": "1fdb160c6220edce15e71c2f0d9afe66e6956b32e101824825493e8de7ed2ac0",
+            "visuallyReviewed": true,
+            "purpose": "Check document ending for correction appendix; not a claim-scope analysis.",
+            "observation": "Final claims page, columns 87-88, ends after claim 13; no correction heading.",
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          }
+        ],
+        "limitation": "Many pages are image-only, including all body text reviewed here. No certificate detected in available text or visually checked final two pages. No assertion that every image-only page or separately issued document was checked."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nram-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US6982903B2",
+        "applicationNumber": "US10/864,045",
+        "originalTitle": "FIELD EFFECT DEVICES HAVING A SOURCE CONTROLLED VIA A NANOTUBE SWITCHING ELEMENT",
+        "titleZh": "以奈米管切換元件控制源極的場效元件",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2006-01-03",
+        "grantDate": "2006-01-03",
+        "filingDate": "2004-06-09",
+        "priorityDate": "2003-06-09",
+        "inventors": "Claude L. Bertin; Thomas Rueckes; Brent M. Segal; Frank Guo",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "FIELD EFFECT DEVICES HAVING A SOURCE CONTROLLED VIA A NANOTUBE SWITCHING ELEMENT",
+        "url": "https://patents.google.com/patent/US6982903B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US6982903B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6982903B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/09/a4/e4/eded9f45184fbb/US6982903.pdf",
+          "pdfSHA256": "16afcc7463b8499cf65288ec33bb891e0ebd0d89e77c64e28ea79eb2f9c57588",
+          "pdfByteLength": 11368407,
+          "pageCount": 184,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/476,976 filed 2003-06-09; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "16afcc7463b8499cf65288ec33bb891e0ebd0d89e77c64e28ea79eb2f9c57588",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/09/a4/e4/eded9f45184fbb/US6982903.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/476,976 filed 2003-06-09; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nram-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-frontpage.png",
+          "sha256": "775052b162ab15b063e7712ff9ef1b6b793e30ff86ec283b27ee9fee4094dde7",
+          "bytes": 218075,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6982903B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page144.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page144.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page144.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page144.png",
+          "sha256": "f8925c35488bd40e273acc2aa1276856bfec055f5c38a5c2e2a03cd88414c3b2",
+          "bytes": 704435,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6982903B2",
+          "page": 144
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2.pdf",
+          "sha256": "16afcc7463b8499cf65288ec33bb891e0ebd0d89e77c64e28ea79eb2f9c57588",
+          "bytes": 11368407,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6982903B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page183.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page183.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page183.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page183.png",
+          "sha256": "51282af7736f4cae6e4b5a81e171010c04d403697073df1c2f2a3dda5401922a",
+          "bytes": 728729,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6982903B2",
+          "page": 183
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page184.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page184.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page184.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page184.png",
+          "sha256": "1fdb160c6220edce15e71c2f0d9afe66e6956b32e101824825493e8de7ed2ac0",
+          "bytes": 334225,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6982903B2",
+          "page": 184
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-frontpage-text.txt",
+          "sha256": "cbacf779ae07e8536383c8667ad7e72a704a8e632ea8d35a5f76a3ca0ac66231",
+          "bytes": 3513,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6982903B2",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6990009B2",
+      "kindCode": "B2",
+      "originalTitle": "NANOTUBE-BASED SWITCHING ELEMENTS WITH MULTIPLE CONTROLS",
+      "titleZh": "具有多重控制的奈米管切換元件",
+      "grantDate": "2006-01-24",
+      "printedApplicationNumber": "10/918,085",
+      "filingDate": "2004-08-13",
+      "priorityDate": "2003-08-13",
+      "inventors": "Claude L. Bertin; Thomas Rueckes; Brent M. Segal",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "Nanotube switching elements, nonvolatile logic and latches supporting NVM",
+      "decisionReason": "Page 1 prints Nantero and the abstract expressly describes nonvolatile operation, logic circuits and latches. It supports NVM-adjacent circuit inclusion under full-portfolio scope, but does not by itself establish a RAM array or a named NRAM product.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "observation": "Control/release electrodes permit nonvolatile operation; switching elements may form logic circuits and latches with differential inputs and/or nonvolatile behavior.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+            "sha256": "180e35f33b83ed5701ed46b74c45912054a2f57b07e60ada155b899f131d9649",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        }
+      ],
+      "related": [
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/494,889",
+          "date": "2003-08-13",
+          "page": 1
+        },
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/561,330",
+          "date": "2004-04-12",
+          "page": 1
+        }
+      ],
+      "priorPublication": {
+        "id": "US20050036365A1",
+        "date": "2005-02-17",
+        "page": 1
+      },
+      "priorityBasis": "Earliest of two provisional dates printed on page 1 is 2003-08-13 (60/494,889); second is 2004-04-12 (60/561,330). Printed assertions do not adjudicate priority entitlement.",
+      "notes": [
+        "Recommended broader neutral NVM editorial grouping; do not force a RAM or commercial NRAM product mapping from nonvolatile-logic evidence."
+      ],
+      "suggestedEditorialFamily": "nantero-nvm-publications-family",
+      "applicationNumber": "US10/918,085",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2006-01-24",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/bd/3f/81/24b43e201b2a05/US6990009.pdf",
+        "sha256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+        "byteLength": 1698971,
+        "pageCount": 19,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+        "sha256": "180e35f33b83ed5701ed46b74c45912054a2f57b07e60ada155b899f131d9649",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,990,009 B2 \n13 \nif the nanotube fabric of a first nanotube Switch makes \nconductive contact with the first output structure before the \nnanotube fabric of a Second nanotube Switch releases con \nductive contact with ",
+          "US 6,990,009 B2 \n15 \na control Structure disposed in relation to the nanotube \nchannel element to controllably form and unform an \nelectrically conductive channel between Said input \nnode and Said output node, wherein Sa"
+        ],
+        "pagesWithNoExtractableText": [
+          5
+        ],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nvm-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US6990009B2",
+        "applicationNumber": "US10/918,085",
+        "originalTitle": "NANOTUBE-BASED SWITCHING ELEMENTS WITH MULTIPLE CONTROLS",
+        "titleZh": "具有多重控制的奈米管切換元件",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2006-01-24",
+        "grantDate": "2006-01-24",
+        "filingDate": "2004-08-13",
+        "priorityDate": "2003-08-13",
+        "inventors": "Claude L. Bertin; Thomas Rueckes; Brent M. Segal",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "NANOTUBE-BASED SWITCHING ELEMENTS WITH MULTIPLE CONTROLS",
+        "url": "https://patents.google.com/patent/US6990009B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US6990009B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6990009B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/bd/3f/81/24b43e201b2a05/US6990009.pdf",
+          "pdfSHA256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+          "pdfByteLength": 1698971,
+          "pageCount": 19,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest of two provisional dates printed on page 1 is 2003-08-13 (60/494,889); second is 2004-04-12 (60/561,330). Printed assertions do not adjudicate priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/bd/3f/81/24b43e201b2a05/US6990009.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest of two provisional dates printed on page 1 is 2003-08-13 (60/494,889); second is 2004-04-12 (60/561,330). Printed assertions do not adjudicate priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nvm-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2-frontpage.png",
+          "sha256": "180e35f33b83ed5701ed46b74c45912054a2f57b07e60ada155b899f131d9649",
+          "bytes": 246037,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6990009B2",
+          "page": 1
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2.pdf",
+          "sha256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+          "bytes": 1698971,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6990009B2",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2-frontpage-text.txt",
+          "sha256": "b97a9ee6d00c3f27b81ddae01e4251f7c68872a51e57ad2f7b1abd1b2d8fdd72",
+          "bytes": 3588,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6990009B2",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US6995046B2",
+      "kindCode": "B2",
+      "originalTitle": "PROCESS FOR MAKING BYTE ERASABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+      "titleZh": "具有奈米管元件的可位元組抹除裝置之製程",
+      "grantDate": "2006-02-07",
+      "printedApplicationNumber": "10/824,678",
+      "filingDate": "2004-04-15",
+      "priorityDate": "2003-04-22",
+      "inventors": "Thomas Rueckes; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "Manufacturing byte-erasable nanotube memory devices",
+      "decisionReason": "Page 1 prints Nantero; title and abstract describe byte-erasable devices with nanotube memory elements, transistor trenches and suspended nanotube fabric. Page 23 also explicitly describes non-volatile switch fabrication.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "Byte-erasable nanotube memory elements with electromechanically deflectable fabric and electrodes connected for erase operations.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+            "sha256": "928ed3629217ca752a59c385833cf6d52e6ea820a526011ca05fa6ae74520a02",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 23,
+          "columns": "9-10",
+          "section": "Detailed description",
+          "observation": "The manufacturing discussion expressly permits volatile and non-volatile switching elements; it describes using nanoribbon memory cells with semiconductor addressing and processing circuitry. The lower-page claims were not analyzed.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23.png",
+            "sha256": "3e2c6846f3bc101c3da185bc7d072bc639a6ea5179b7e7fe9f2256b674562ab3",
+            "page": 23,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "extractedText": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23-text.txt",
+            "sha256": "046e2799affe39e6374a6061254beaa32e42f2bb3222b288dbfefad902657015",
+            "role": "Text locator; actual image controls."
+          }
+        }
+      ],
+      "related": [
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/464,625",
+          "date": "2003-04-22",
+          "page": 1
+        }
+      ],
+      "priorPublication": {
+        "id": "US20050059176A1",
+        "date": "2005-03-17",
+        "page": 1
+      },
+      "priorityBasis": "Earliest earlier application printed on page 1 is provisional 60/464,625 filed 2003-04-22; not adjudicated priority entitlement.",
+      "notes": [],
+      "suggestedEditorialFamily": "nantero-nram-publications-family",
+      "applicationNumber": "US10/824,678",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2006-02-07",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/bc/40/1e/503f85f6c85f68/US6995046.pdf",
+        "sha256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+        "byteLength": 2094377,
+        "pageCount": 24,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+        "sha256": "928ed3629217ca752a59c385833cf6d52e6ea820a526011ca05fa6ae74520a02",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 6,995,046 B2 \n9 \nOther embodiments involve controlled composition of \ncarbon nanotube fabrics. Specifically, methods may be \nemployed to control the relative amount of metallic and \nSemiconducting nanotubes in the nan",
+          "US 6,995,046 B2 \n11 \n4. The method of claim 2 wherein the layer is a highly \nporous fabric of nanotubes. \n5. The method of claim 2 wherein the layer of nanotubes \nis a conformal fabric of nanotubes. \n6. The method of cla"
+        ],
+        "pagesWithNoExtractableText": [],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nram-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US6995046B2",
+        "applicationNumber": "US10/824,678",
+        "originalTitle": "PROCESS FOR MAKING BYTE ERASABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+        "titleZh": "具有奈米管元件的可位元組抹除裝置之製程",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2006-02-07",
+        "grantDate": "2006-02-07",
+        "filingDate": "2004-04-15",
+        "priorityDate": "2003-04-22",
+        "inventors": "Thomas Rueckes; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "PROCESS FOR MAKING BYTE ERASABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+        "url": "https://patents.google.com/patent/US6995046B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US6995046B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US6995046B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/bc/40/1e/503f85f6c85f68/US6995046.pdf",
+          "pdfSHA256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+          "pdfByteLength": 2094377,
+          "pageCount": 24,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/464,625 filed 2003-04-22; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/bc/40/1e/503f85f6c85f68/US6995046.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/464,625 filed 2003-04-22; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nram-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-frontpage.png",
+          "sha256": "928ed3629217ca752a59c385833cf6d52e6ea820a526011ca05fa6ae74520a02",
+          "bytes": 264203,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6995046B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6995046B2-page23.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-page23.png",
+          "sha256": "3e2c6846f3bc101c3da185bc7d072bc639a6ea5179b7e7fe9f2256b674562ab3",
+          "bytes": 667521,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6995046B2",
+          "page": 23
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US6995046B2-page23-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-page23-text.txt",
+          "sha256": "046e2799affe39e6374a6061254beaa32e42f2bb3222b288dbfefad902657015",
+          "bytes": 7181,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6995046B2",
+          "page": 23
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2.pdf",
+          "sha256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+          "bytes": 2094377,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US6995046B2",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-frontpage-text.txt",
+          "sha256": "e4bfee66258fc1bb5b25be34268576d39e4d362ed25b4cfc2a9cbe7bf49580cd",
+          "bytes": 3142,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US6995046B2",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "US7045421B2",
+      "kindCode": "B2",
+      "originalTitle": "PROCESS FOR MAKING BIT SELECTABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+      "titleZh": "具有奈米管元件的可選定位元裝置之製程",
+      "grantDate": "2006-05-16",
+      "printedApplicationNumber": "10/824,706",
+      "filingDate": "2004-04-15",
+      "priorityDate": "2003-04-22",
+      "inventors": "Thomas Rueckes; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+      "assignee": "Nantero, Inc.",
+      "eligible": true,
+      "decision": "eligible-publication-metadata",
+      "nvmClassification": "Manufacturing bit-selectable nanotube memory devices",
+      "decisionReason": "Page 1 prints Nantero; title and abstract describe bit-selectable devices with nanotube memory elements and suspended nanotube fabric controlled by electrodes. Page 27 explicitly describes generating a non-volatile condition by adjusting the insulating-layer separation.",
+      "scopeEvidence": [
+        {
+          "page": 1,
+          "section": "Title and abstract",
+          "observation": "Bit-selectable device with nanotube memory elements, transistor connections and a vertically suspended electromechanically deflectable nanotube fabric.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+            "sha256": "3e33cb44d9d17b6b56a7a5e583a9a09c7da67af001f5969f2c74ba2e6dfad66b",
+            "page": 1,
+            "visuallyReviewed": true
+          }
+        },
+        {
+          "page": 27,
+          "columns": "9-10",
+          "section": "Detailed description",
+          "observation": "Insulating-layer separation can be adjusted to create a non-volatile or volatile condition; discussion connects nanotube-fabric fabrication to memory-device switching.",
+          "image": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27.png",
+            "sha256": "7e0ff0d6edafd9fa5ca8f26fcef82f6a78e0f78387ae0fcd214c19feda7e0d0b",
+            "page": 27,
+            "visuallyReviewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "matrix": [
+                2,
+                2
+              ],
+              "alpha": false,
+              "clip": null
+            }
+          },
+          "extractedText": {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27-text.txt",
+            "sha256": "52826b19f43c6dcb157e89f73da7d51aeb8063430478328223c31a898517b0b8",
+            "role": "Text locator; actual image controls."
+          }
+        }
+      ],
+      "related": [
+        {
+          "relationship": "provisional application",
+          "applicationNumber": "US60/464,472",
+          "date": "2003-04-22",
+          "page": 1
+        }
+      ],
+      "priorPublication": {
+        "id": "US20050059210A1",
+        "date": "2005-03-17",
+        "page": 1
+      },
+      "priorityBasis": "Earliest earlier application printed on page 1 is provisional 60/464,472 filed 2003-04-22; not adjudicated priority entitlement.",
+      "notes": [],
+      "suggestedEditorialFamily": "nantero-nram-publications-family",
+      "applicationNumber": "US10/824,706",
+      "publicationType": "grant",
+      "jurisdiction": "US",
+      "identityRole": "assignee",
+      "publicationDate": "2006-05-16",
+      "evidenceLevel": "pdf-frontpage-image-reviewed-with-byte-fingerprint",
+      "pdf": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/ff/6f/78/55bfdc93409baf/US7045421.pdf",
+        "sha256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+        "byteLength": 3485478,
+        "pageCount": 28,
+        "hosting": "Google-hosted publication PDF copy",
+        "independentFingerprintMatchesReceipt": true
+      },
+      "frontPageImage": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+        "sha256": "3e33cb44d9d17b6b56a7a5e583a9a09c7da67af001f5969f2c74ba2e6dfad66b",
+        "page": 1,
+        "visuallyReviewed": true
+      },
+      "inventorContinuationCheck": {
+        "frontPageVisual": "Complete inventor block ends before assignee; no inventor continuation marker. Reference-list continuation markers are not inventor continuations.",
+        "additionalInventorPageRequired": false
+      },
+      "corrections": [],
+      "correctionCheck": {
+        "method": "Broad correction/corrected/certificate-OCR-variant search over all text layers of these eight PDFs, plus final two page text-header check. The text-poor 6982903 last two pages were additionally rendered and visually checked. No project scan.",
+        "matchedPages": [],
+        "certificatePagesFound": [],
+        "lastTwoPageTextHeaders": [
+          "US 7,045,421 B2 \nsacrificial material. Likewise, the lower electrode may be \nformed of a nanofabric material if desired. \nUnder certain preferred embodiments, a nanotube patch \nhas a width of about 180 nm and is strapped",
+          "US 7,045,421 B2 \n11 \nlimited to spin coating, direct growth on a suitable Substrate \nor other application. The fabric will be horizontally oriented \nwhen the surface of the substrate that receives the fabric is \nhorizont"
+        ],
+        "pagesWithNoExtractableText": [
+          6,
+          16,
+          20
+        ],
+        "visuallyCheckedLastPages": [],
+        "limitation": "No certificate found within this bounded check. Does not rule out separately issued corrections or unidentified image-only certificates; empty text pages are explicitly listed."
+      },
+      "currentOwnershipVerified": false,
+      "legalStatusVerified": false,
+      "claim1Reviewed": false,
+      "fullGlobalFamilyVerified": false,
+      "productMappingVerified": false,
+      "editorialGrouping": {
+        "suggestedFamilyId": "nantero-nram-publications-family",
+        "productMappingVerified": false,
+        "statutoryFamilyVerified": false,
+        "note": "Editorial grouping from technical evidence, not a commercial product or statutory family conclusion."
+      },
+      "metadataInput": {
+        "id": "US7045421B2",
+        "applicationNumber": "US10/824,706",
+        "originalTitle": "PROCESS FOR MAKING BIT SELECTABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+        "titleZh": "具有奈米管元件的可選定位元裝置之製程",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2006-05-16",
+        "grantDate": "2006-05-16",
+        "filingDate": "2004-04-15",
+        "priorityDate": "2003-04-22",
+        "inventors": "Thomas Rueckes; Venkatachalam C. Jaiprakash; Claude L. Bertin",
+        "identityRole": "assignee",
+        "assignee": "Nantero, Inc.",
+        "titleEn": "PROCESS FOR MAKING BIT SELECTABLE DEVICES HAVING ELEMENTS MADE WITH NANOTUBES",
+        "url": "https://patents.google.com/patent/US7045421B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-nantero-pretriage08",
+          "sourceRef": "index-nantero-pretriage08-independent-review.json#US7045421B2"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US7045421B2",
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/ff/6f/78/55bfdc93409baf/US7045421.pdf",
+          "pdfSHA256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+          "pdfByteLength": 3485478,
+          "pageCount": 28,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/464,472 filed 2003-04-22; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion.",
+          "identityNoteZh": "已獨立視讀公報首頁，核對案號、種類碼、題名、授權日、申請號、列印申請日、全體發明人與列印受讓人。未核定現行所有權、法律狀態、Claim 1、產品對應或完整同族；日期來源與內文適格依據分開保存於獨立審查報告。"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex independent visual source review",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/ff/6f/78/55bfdc93409baf/US7045421.pdf",
+          "note": "Actual PDF front page visually checked for document ID/kind, title, grant date, application number, printed filing date, complete inventors and printed assignee. Earliest earlier application printed on page 1 is provisional 60/464,472 filed 2003-04-22; not adjudicated priority entitlement. Supplemental technical-scope images are recorded separately. No current-title, legal-status, Claim 1, commercial-product or complete-family conclusion."
+        }
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "nantero-nram-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2-frontpage.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-frontpage.png",
+          "sha256": "3e33cb44d9d17b6b56a7a5e583a9a09c7da67af001f5969f2c74ba2e6dfad66b",
+          "bytes": 298079,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US7045421B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US7045421B2-page27.png",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27.png",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-page27.png",
+          "sha256": "7e0ff0d6edafd9fa5ca8f26fcef82f6a78e0f78387ae0fcd214c19feda7e0d0b",
+          "bytes": 711279,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US7045421B2",
+          "page": 27
+        },
+        {
+          "originalPath": "index-nantero-pretriage08-evidence\\US7045421B2-page27-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-page27-text.txt",
+          "sha256": "52826b19f43c6dcb157e89f73da7d51aeb8063430478328223c31a898517b0b8",
+          "bytes": 7809,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US7045421B2",
+          "page": 27
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2.pdf",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2.pdf",
+          "sha256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+          "bytes": 3485478,
+          "purpose": "reviewed-source-evidence",
+          "recordId": "US7045421B2",
+          "page": null
+        },
+        {
+          "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2-frontpage-text.txt",
+          "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage-text.txt",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage-text.txt",
+          "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-frontpage-text.txt",
+          "sha256": "22b8eca273fdeb8ab7e03344851031e79318a4f894d82e6d7e3c53041ade5b08",
+          "bytes": 3019,
+          "purpose": "original-retrieval-text-locator",
+          "recordId": "US7045421B2",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "agyComparison": "Not yet compared; the independent image review was completed before reading the final AGY text audit. Save any later comparison separately so this source audit stays fixed.",
+  "sourceReviewPreservation": {
+    "originalPath": "index-nantero-pretriage08-independent-review.json",
+    "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\source-review.original.json",
+    "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\source-review.original.json",
+    "relativePath": ".tmp/publication-evidence-index-batch04-nantero/source-review.original.json",
+    "sha256": "9b4a38e77ee51cfa2363e4cdf16ef4e71b05506bda3b4e8f12a25526eebbe813",
+    "bytes": 79639,
+    "purpose": "unchanged-independent-source-review",
+    "recordId": null,
+    "page": null
+  },
+  "evidencePreservation": [
+    {
+      "originalPath": "index-nantero-pretriage08-independent-review.json",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\source-review.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\source-review.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/source-review.original.json",
+      "sha256": "9b4a38e77ee51cfa2363e4cdf16ef4e71b05506bda3b4e8f12a25526eebbe813",
+      "bytes": 79639,
+      "purpose": "unchanged-independent-source-review",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "next-nantero-pretriage08-selection.json",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\next-nantero-pretriage08-selection.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\next-nantero-pretriage08-selection.json",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/next-nantero-pretriage08-selection.json",
+      "sha256": "091c3fb52bd8b3930dcb989f1a5cf7aa84325b960c2d5beab438134679fb9b5e",
+      "bytes": 38744,
+      "purpose": "reviewed-source-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\index-nantero-pretriage08-receipt.json",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\index-nantero-pretriage08-receipt.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\index-nantero-pretriage08-receipt.json",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/index-nantero-pretriage08-receipt.json",
+      "sha256": "c4906d02741b478b65b65d5dba6224b45c475101b340aa4651b990de3ddaa725",
+      "bytes": 6115,
+      "purpose": "reviewed-source-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-frontpage.png",
+      "sha256": "cfc7a6c2b573ca60144e7177375e94b172dc803ff4212bc024372ae920dcdcba",
+      "bytes": 234927,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6944054B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2.pdf",
+      "sha256": "b248fd59292eed960f8f13b79f65132531db207612711dd4285d77059990af36",
+      "bytes": 937148,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6944054B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6944054B2-inventors-crop.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-inventors-crop.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-inventors-crop.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-inventors-crop.png",
+      "sha256": "540582c2d3a221f6b2c75d677a066b26ed6e7df3106dc778475fa06f077556da",
+      "bytes": 37797,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6944054B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-frontpage.png",
+      "sha256": "019841b6dfaf76726f7828d5cecde1b150fdc58b937500f916905794ec652247",
+      "bytes": 257124,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6955937B1",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6955937B1-page11.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-page11.png",
+      "sha256": "0b4ac550c5888cd664dddfbd2899b1e90a62e8eade764a301c345368b4f54b45",
+      "bytes": 686609,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6955937B1",
+      "page": 11
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6955937B1-page11-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-page11-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-page11-text.txt",
+      "sha256": "b5226fe6b230d37aa38416fd8ce24740bf55e0062c4ee46b6ece8f6540b253b8",
+      "bytes": 7164,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6955937B1",
+      "page": 11
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1.pdf",
+      "sha256": "dd1694f252429c71dec55b8c217e59c5a58aa1bf6ef479062a9f0538ffe3c902",
+      "bytes": 1375368,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6955937B1",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-frontpage.png",
+      "sha256": "3b08d91da0dbf2818f5c6642a8155a14cacabaaec1c3bbdf0a0be2730d319be6",
+      "bytes": 256297,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6969651B1",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6969651B1-page9.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-page9.png",
+      "sha256": "a38508f07758b6550da9d65bde349397198e383e902e720f037b10fe0ca208d4",
+      "bytes": 683043,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6969651B1",
+      "page": 9
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6969651B1-page9-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-page9-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-page9-text.txt",
+      "sha256": "5073fe79ea66025be103ceca9b27aaa54eac4093bcac0ef13eb8916e262c4fe7",
+      "bytes": 7639,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6969651B1",
+      "page": 9
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1.pdf",
+      "sha256": "7b2caeff15bf21f07f87eeb0e3263a108f931a2a2ee1a2e7c56ffcfa4092bbc8",
+      "bytes": 1380011,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6969651B1",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-frontpage.png",
+      "sha256": "1acfb0490d84c7219a3194a1e3a5d4e5d3a87ef6410fe336aa76735e439f9781",
+      "bytes": 218608,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6979590B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6979590B2-page35.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-page35.png",
+      "sha256": "39499c48a081b58b21333bd0382486d17cce39a16e8d6a7619805580a3c4c067",
+      "bytes": 681290,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6979590B2",
+      "page": 35
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6979590B2-page35-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-page35-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-page35-text.txt",
+      "sha256": "aea8d19017e751a4a16c27237f3e40b1b5ef4ffafaa4b844bee876f2d353f541",
+      "bytes": 6969,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6979590B2",
+      "page": 35
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2.pdf",
+      "sha256": "5d4846333d053c9513490eb43cf049518a47b2daf2b477e9e5000da6100c2816",
+      "bytes": 3053330,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6979590B2",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-frontpage.png",
+      "sha256": "775052b162ab15b063e7712ff9ef1b6b793e30ff86ec283b27ee9fee4094dde7",
+      "bytes": 218075,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6982903B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page144.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page144.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page144.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page144.png",
+      "sha256": "f8925c35488bd40e273acc2aa1276856bfec055f5c38a5c2e2a03cd88414c3b2",
+      "bytes": 704435,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6982903B2",
+      "page": 144
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2.pdf",
+      "sha256": "16afcc7463b8499cf65288ec33bb891e0ebd0d89e77c64e28ea79eb2f9c57588",
+      "bytes": 11368407,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6982903B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page183.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page183.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page183.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page183.png",
+      "sha256": "51282af7736f4cae6e4b5a81e171010c04d403697073df1c2f2a3dda5401922a",
+      "bytes": 728729,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6982903B2",
+      "page": 183
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6982903B2-page184.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page184.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-page184.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-page184.png",
+      "sha256": "1fdb160c6220edce15e71c2f0d9afe66e6956b32e101824825493e8de7ed2ac0",
+      "bytes": 334225,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6982903B2",
+      "page": 184
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2-frontpage.png",
+      "sha256": "180e35f33b83ed5701ed46b74c45912054a2f57b07e60ada155b899f131d9649",
+      "bytes": 246037,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6990009B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2.pdf",
+      "sha256": "cb91e1b155c66914a20b8fb703444fe368105f28bb60454f4b2d84e1ff14ff3a",
+      "bytes": 1698971,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6990009B2",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-frontpage.png",
+      "sha256": "928ed3629217ca752a59c385833cf6d52e6ea820a526011ca05fa6ae74520a02",
+      "bytes": 264203,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6995046B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6995046B2-page23.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-page23.png",
+      "sha256": "3e2c6846f3bc101c3da185bc7d072bc639a6ea5179b7e7fe9f2256b674562ab3",
+      "bytes": 667521,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6995046B2",
+      "page": 23
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US6995046B2-page23-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-page23-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-page23-text.txt",
+      "sha256": "046e2799affe39e6374a6061254beaa32e42f2bb3222b288dbfefad902657015",
+      "bytes": 7181,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6995046B2",
+      "page": 23
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2.pdf",
+      "sha256": "2492eebe8e0e12dc4d9b3ff48a3aab37b596af542a096e88be5a2940eab0e957",
+      "bytes": 2094377,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US6995046B2",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2-frontpage.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-frontpage.png",
+      "sha256": "3e33cb44d9d17b6b56a7a5e583a9a09c7da67af001f5969f2c74ba2e6dfad66b",
+      "bytes": 298079,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US7045421B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US7045421B2-page27.png",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27.png",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-page27.png",
+      "sha256": "7e0ff0d6edafd9fa5ca8f26fcef82f6a78e0f78387ae0fcd214c19feda7e0d0b",
+      "bytes": 711279,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US7045421B2",
+      "page": 27
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-evidence\\US7045421B2-page27-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-page27-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-page27-text.txt",
+      "sha256": "52826b19f43c6dcb157e89f73da7d51aeb8063430478328223c31a898517b0b8",
+      "bytes": 7809,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US7045421B2",
+      "page": 27
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2.pdf",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2.pdf",
+      "sha256": "5b1f43733a4b0e21aa820f266cc4bfc0d7aa73d0cc856cbbeeed852e7f26cf14",
+      "bytes": 3485478,
+      "purpose": "reviewed-source-evidence",
+      "recordId": "US7045421B2",
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6944054B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6944054B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6944054B2-frontpage-text.txt",
+      "sha256": "8608d79401ae7d47d16c1f3e38823302f96aab1e7259373e0d8143871672a559",
+      "bytes": 3193,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6944054B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6955937B1-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6955937B1-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6955937B1-frontpage-text.txt",
+      "sha256": "7670e8a41353965a867879415a9213d5a725b6756e3dfbf4482e63bbf5c1f4fd",
+      "bytes": 3396,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6955937B1",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6969651B1-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6969651B1-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6969651B1-frontpage-text.txt",
+      "sha256": "95a108a187275b8d2b1d883dabc4e0a9b95fd2b281addb7f6315a75b6490988d",
+      "bytes": 2127,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6969651B1",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6979590B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6979590B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6979590B2-frontpage-text.txt",
+      "sha256": "253a1c574e5f01e891fe4ccfe6521ab316d19074e259c9ead6bd69c16336acab",
+      "bytes": 3165,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6979590B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6982903B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6982903B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6982903B2-frontpage-text.txt",
+      "sha256": "cbacf779ae07e8536383c8667ad7e72a704a8e632ea8d35a5f76a3ca0ac66231",
+      "bytes": 3513,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6982903B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6990009B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6990009B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6990009B2-frontpage-text.txt",
+      "sha256": "b97a9ee6d00c3f27b81ddae01e4251f7c68872a51e57ad2f7b1abd1b2d8fdd72",
+      "bytes": 3588,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6990009B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US6995046B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US6995046B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US6995046B2-frontpage-text.txt",
+      "sha256": "e4bfee66258fc1bb5b25be34268576d39e4d362ed25b4cfc2a9cbe7bf49580cd",
+      "bytes": 3142,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US6995046B2",
+      "page": 1
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\US7045421B2-frontpage-text.txt",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage-text.txt",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\US7045421B2-frontpage-text.txt",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/US7045421B2-frontpage-text.txt",
+      "sha256": "22b8eca273fdeb8ab7e03344851031e79318a4f894d82e6d7e3c53041ade5b08",
+      "bytes": 3019,
+      "purpose": "original-retrieval-text-locator",
+      "recordId": "US7045421B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-nantero-pretriage08-independent-review.md",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\index-nantero-pretriage08-independent-review.md",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\index-nantero-pretriage08-independent-review.md",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/index-nantero-pretriage08-independent-review.md",
+      "sha256": "202eb89c3137edbe15fb1eb2b483cbeca42896088b47af3eb103b20657903a8b",
+      "bytes": 4718,
+      "purpose": "independent-review-summary",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\agy-bibliography-review-nantero-pretriage08.json",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\agy-text-review.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\agy-text-review.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/agy-text-review.original.json",
+      "sha256": "7be308d2fd6a89d2af94cf705332b2318a44fdf5044ba3e5d9bfd949aadf59ae",
+      "bytes": 24145,
+      "purpose": "text-only-agy-review-not-an-independent-visual-check",
+      "recordId": null,
+      "page": null
+    }
+  ],
+  "editorialFamilyScope": "neutral-publication-metadata; no statutory family or current-title conclusion",
+  "integrationSummary": {
+    "reviewed": 8,
+    "admitted": 6,
+    "notAdmitted": 2,
+    "admittedIds": [
+      "US6944054B2",
+      "US6979590B2",
+      "US6982903B2",
+      "US6990009B2",
+      "US6995046B2",
+      "US7045421B2"
+    ],
+    "notAdmittedOutcomes": [
+      {
+        "id": "US6955937B1",
+        "decision": "pending-attribution-not-promoted"
+      },
+      {
+        "id": "US6969651B1",
+        "decision": "pending-attribution-not-promoted"
+      }
+    ]
+  },
+  "laterTextReviewComparison": {
+    "path": "docs/research/patent-map/exclusive-index-batch04-nantero-agy-comparison.json",
+    "sha256": "f2d079894cb3c250d9d746ced8be95fc854704a05d60ca3b5b74544beeaf4cea",
+    "originalAgyReview": {
+      "originalPath": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\nantero-pretriage08\\agy-bibliography-review-nantero-pretriage08.json",
+      "candidatePath": "index-batch04-integration\\.tmp\\publication-evidence-index-batch04-nantero\\agy-text-review.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch04-nantero\\agy-text-review.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch04-nantero/agy-text-review.original.json",
+      "sha256": "7be308d2fd6a89d2af94cf705332b2318a44fdf5044ba3e5d9bfd949aadf59ae",
+      "bytes": 24145,
+      "purpose": "text-only-agy-review-not-an-independent-visual-check",
+      "recordId": null,
+      "page": null
+    },
+    "scope": "Separate text/OCR review. Only fixed independently image-reviewed metadata controls integration; agreement does not constitute a second visual verification."
+  }
+}

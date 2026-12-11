@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.0",
+  "batchId": "family-evidence-batch02",
+  "status": "candidate-only-source-review-complete",
+  "recordedAtUtc": "2026-11-07T16:19:16.042280+00:00",
+  "selection": {
+    "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\selection.json",
+    "relativeName": "selection.json",
+    "sha256": "d7416328b1aeb6ea150778f27a8842fe2a0be25977f59c9bfe7ca780f9b8b13c",
+    "bytes": 2491,
+    "originalPath": "family-evidence-batch02\\selection.json"
+  },
+  "originalTopologySnapshot": {
+    "path": "family-evidence-batch02\\original-topology-snapshot.json",
+    "relativeName": "original-topology-snapshot.json",
+    "sha256": "24286768c46849f299feb145e11d4dfab12f77523b253d9b7ebd4e5262d9da91",
+    "bytes": 60784
+  },
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "nodeId": "EP1094329A3",
+      "rootPublicationId": "US6205052B1",
+      "vendorId": "everspin",
+      "providerFamilyId": "23674929",
+      "evidencePurpose": "Existing foreign publication-node bibliography corroboration only; separate report versus grant distinction retained.",
+      "reviewedAtUtc": "2026-11-07T16:19:16.042280+00:00",
+      "reviewer": "Codex /root/discovery_overlap_review",
+      "bibliography": {
+        "id": "EP1094329A3",
+        "jurisdiction": "EP",
+        "kindCode": "A3",
+        "documentTypeAsPrinted": "EUROPEAN PATENT APPLICATION",
+        "publicationCategory": "A3 publication containing a bibliographic cover, a separately published European search report and its cited-document family annex; not a patent grant",
+        "categoryEvidence": [
+          {
+            "sourcePage": 1,
+            "printedFields": [
+              "(12)",
+              "(88)",
+              "(43)"
+            ],
+            "observation": "Cover labels the present document A3 and separately supplies an earlier A2 publication date."
+          },
+          {
+            "sourcePage": 2,
+            "heading": "EUROPEAN SEARCH REPORT"
+          },
+          {
+            "sourcePage": 3,
+            "heading": "ANNEX TO THE EUROPEAN SEARCH REPORT ON EUROPEAN PATENT APPLICATION NO. EP 00 12 2809"
+          }
+        ],
+        "publicationDate": "2004-09-01",
+        "publicationDateMeaning": "Date of publication A3, printed field (88), Bulletin 2004/36",
+        "applicationNumberAsPrinted": "00122809.7",
+        "normalizedApplicationId": "EP00122809.7",
+        "filingDate": "2000-10-19",
+        "filingDateMeaning": "EP date of filing, printed field (22); no PCT or regional entry date inferred",
+        "titleEnAsPrinted": "Magnetic element with improved field response and fabricative method thereof",
+        "titleZhTranslation": "具有改良磁場響應的磁性元件及其製造方法",
+        "printedIdentity": {
+          "printedField": "(71)",
+          "printedRole": "Applicant",
+          "nameAsPrinted": "MOTOROLA, INC.",
+          "sourcePage": 1,
+          "currentOwnerVerified": false,
+          "noteEn": "Printed applicant only. The existing everspin provider-group placement is retained but is not an ownership bridge.",
+          "noteZh": "僅記錄公報印載申請人；既有 everspin 分組位置不構成所有權或轉讓鏈證據。"
+        },
+        "inventorsAsPrintedRomanized": [
+          "Slaughter, Jon",
+          "Shi, Jing",
+          "Chen, Eugene",
+          "Therani, Saled"
+        ],
+        "completeInventorListFromPages": [
+          1
+        ],
+        "inventorCount": 4,
+        "inventorSpellingNote": "All four names transcribed from the original cover. Therani, Saled is retained as printed; no correction or equivalence with another spelling is asserted.",
+        "representative": {
+          "printedField": "(74)",
+          "nameAsPrinted": "Wharmby, Martin Angus",
+          "organizationAndAddressLinesAsPrinted": [
+            "Freescale Semiconductor Inc.",
+            "c/o Impetus IP Limited",
+            "Grove House",
+            "Lutyens Close",
+            "Basingstoke, Hampshire RG24 8AG (GB)"
+          ],
+          "sourcePage": 1,
+          "scope": "Representative/address field only; Freescale is not treated as the printed applicant or current owner."
+        },
+        "priorityStatements": [
+          {
+            "jurisdiction": "US",
+            "applicationNumberAsPrinted": "US 422447",
+            "normalizedApplicationId": null,
+            "date": "1999-10-21",
+            "sourcePage": 1,
+            "printedField": "(30)",
+            "normalizationLimit": "The cover does not print a US application series prefix. The index root US09/422,447 is not substituted into this original-document transcription."
+          }
+        ],
+        "earliestObservedPriorityDate": "1999-10-21",
+        "priorityEntitlementVerified": false,
+        "earlierApplicationPublicationDate": {
+          "kind": "A2",
+          "date": "2001-04-25",
+          "printedField": "(43)",
+          "bulletin": "2001/17",
+          "sourcePage": 1,
+          "scope": "Earlier A2 date explicitly printed on this A3 cover; the A2 original was not fetched or reviewed."
+        },
+        "internationalApplicationReference": null,
+        "internationalPublicationReference": null,
+        "internationalReferenceLimit": "No (86)/(87) PCT/WO reference is printed in this three-page document. This is not a conclusion that no PCT or other related foreign filing exists.",
+        "searchReport": {
+          "titleAsPrinted": "EUROPEAN SEARCH REPORT",
+          "sourcePage": 2,
+          "applicationNumberAsPrinted": "EP 00 12 2809",
+          "completionDate": "2004-07-06",
+          "placeAsPrinted": "The Hague",
+          "examinerAsPrinted": "Swartjes, H",
+          "scopeAsPrinted": "The present search report has been drawn up for all claims",
+          "scopeLimit": "Search completion date differs from A3 publication date. This audit does not interpret the examiner categories or patentability and does not review the absent full claim text."
+        },
+        "designatedStatesAsPrinted": {
+          "contracting": [
+            "AT",
+            "BE",
+            "CH",
+            "CY",
+            "DE",
+            "DK",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "IE",
+            "IT",
+            "LI",
+            "LU",
+            "MC",
+            "NL",
+            "PT",
+            "SE"
+          ],
+          "extension": [
+            "AL",
+            "LT",
+            "LV",
+            "MK",
+            "RO",
+            "SI"
+          ],
+          "sourcePage": 1,
+          "printedField": "(84)",
+          "scope": "Designations on the application cover only, not proof of national validation, grant, enforceability or present rights."
+        }
+      },
+      "nvmScope": {
+        "supported": null,
+        "directNvmApplicationTextObserved": false,
+        "magneticStackMechanismObserved": true,
+        "basisEn": "The cover abstract directly describes fixed/free ferromagnetic layers, a spacer, amorphous structure and reduced topological coupling. This three-page A3 does not itself identify a nonvolatile memory application or contain the full specification/claims. Existing provider association with the US root is not used to assert claim equivalence or independent NVM eligibility.",
+        "sourcePages": [
+          1
+        ],
+        "claimsVerified": false,
+        "commercialProductMappingVerified": false
+      },
+      "originalPublicationEvidence": {
+        "sourceType": "Google-hosted copy of original EP A3 publication including European search report",
+        "officialHostRetrieval": false,
+        "pdf": {
+          "path": "family-evidence-batch02\\EP1094329A3.pdf",
+          "relativeName": "EP1094329A3.pdf",
+          "sha256": "3fef33396d9055d5e7f310f57afa97cf18f139f85ee298a6594ae8919062f2ad",
+          "bytes": 140030
+        },
+        "pdfUrl": "https://patentimages.storage.googleapis.com/a2/97/74/5545ab1232e1b1/EP1094329A3.pdf",
+        "pageCount": 3,
+        "landingHtml": {
+          "path": "family-evidence-batch02\\EP1094329A3.html",
+          "relativeName": "EP1094329A3.html",
+          "sha256": "c767a4ba09e5f81f14b4f2d6bb7070f1a0dac861de0b4e6e18aa9eb3b2886011",
+          "bytes": 112295
+        },
+        "landingUrl": "https://patents.google.com/patent/EP1094329A3/en",
+        "citationPdfUrlObservedInSavedHtml": true,
+        "fetchedAtUtc": "2026-11-07T16:16:41.661358+00:00",
+        "reviewedPages": [
+          1,
+          2,
+          3
+        ],
+        "visualEvidence": [
+          {
+            "page": 1,
+            "path": "family-evidence-batch02\\EP1094329A3.page-1.png",
+            "relativeName": "EP1094329A3.page-1.png",
+            "sha256": "864be4d7fcc38ed3f353b46605571bb8cee9db7dd1dca8626911a61102cec32b",
+            "bytes": 350024,
+            "actuallyViewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "targetWidth": 1600,
+              "alpha": false,
+              "clip": null
+            }
+          },
+          {
+            "page": 2,
+            "path": "family-evidence-batch02\\EP1094329A3.page-2.png",
+            "relativeName": "EP1094329A3.page-2.png",
+            "sha256": "0b346cdcafc481ad96557d5efe7582653340acbe334120d0d8de8b1479d9558c",
+            "bytes": 333018,
+            "actuallyViewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "targetWidth": 1600,
+              "alpha": false,
+              "clip": null
+            }
+          },
+          {
+            "page": 3,
+            "path": "family-evidence-batch02\\EP1094329A3.page-3.png",
+            "relativeName": "EP1094329A3.page-3.png",
+            "sha256": "47d2e73e6673048181db9762cc160af4181cd3192e8f10d049077817a2d813d1",
+            "bytes": 382039,
+            "actuallyViewed": true,
+            "render": {
+              "library": "PyMuPDF 1.28.2",
+              "targetWidth": 1600,
+              "alpha": false,
+              "clip": null
+            }
+          }
+        ]
+      },
+      "correctionReview": {
+        "reviewedPages": [
+          1,
+          2,
+          3
+        ],
+        "certificateObservedOnReviewedPages": false,
+        "allPagesTextExtractable": false,
+        "textLayerPages": 3,
+        "zeroTextPageCount": 0,
+        "bodyImageOnlyPages": [
+          2,
+          3
+        ],
+        "textLayerCharacterCounts": [
+          1993,
+          18,
+          18
+        ],
+        "textSearchMatches": [],
+        "fullDocumentVisualCorrectionReview": true,
+        "lastPageType": "Annex listing family members of cited documents",
+        "limits": "All supplied pages were visually checked and no correction certificate was identified. Pages 2–3 contain text-layer headers only; zero search hits do not screen those page bodies. Separate or later corrections/prosecution files were not queried."
+      },
+      "existingIndexObservation": {
+        "id": "EP1094329A3",
+        "type": "publication",
+        "kind": "A3",
+        "jurisdiction": "EP",
+        "label": "EP1094329A3 - publication (A3)",
+        "date": "2004-09-01",
+        "dateType": "publication-date",
+        "sourceUrl": "https://patents.google.com/patent/EP1094329A3/en",
+        "sourceDate": null,
+        "checkedOn": "2026-11-06",
+        "evidenceSection": "Info; Publications",
+        "evidenceLevel": "index-bibliography"
+      },
+      "indexComparison": {
+        "idMatches": true,
+        "publicationDateMatches": true,
+        "existingEvidenceLevelRetained": "index-bibliography"
+      },
+      "sourceInterpretationRisks": [
+        {
+          "sourcePage": 3,
+          "risk": "cited-document-family-contamination",
+          "printedScope": "This annex lists the patent family members relating to the patent documents cited in the above-mentioned European search report.",
+          "treatment": "No annex identifier is treated as a member of the selected EP/US provider family. No annex patent is queried or added."
+        },
+        {
+          "sourcePage": 1,
+          "risk": "printed-identity-role-conflation",
+          "treatment": "Motorola is Applicant; Wharmby is Representative with Freescale address. Neither the address nor everspin display label establishes current owner."
+        },
+        {
+          "sourcePage": 1,
+          "risk": "date-conflation",
+          "treatment": "A3 publication, prior A2 publication, EP filing, US priority and search completion remain distinct typed dates."
+        }
+      ],
+      "boundaries": {
+        "formalUSInventoryIncrement": 0,
+        "verifiedLegalFamilyIncrement": 0,
+        "DOCDBSimpleFamilyVerified": false,
+        "INPADOCFamilyVerified": false,
+        "equivalentClaimScopeVerified": false,
+        "currentRightsVerified": false,
+        "nationalRegionalPhaseEntryDateVerified": false,
+        "completeFamilyEnumeration": false
+      },
+      "limitations": {
+        "zh": "另行核對 Google 託管的 EP1094329A3 原始 3 頁 PDF（2026-11-07，全頁視讀）：本件包含書目首頁、另行公開的歐洲檢索報告及引用文獻同族附表，非授權專利；A3 公開日為 2004-09-01，先前 A2 公開日為 2001-04-25。印載 Applicant 為 MOTOROLA, INC.，代表人欄的 Freescale 及既有 everspin 分組均不代表現所有權。保留全部四位發明人的原拼法，包括 Therani, Saled；優先權僅照印文記為 1999-10-21 US 422447，未補未印載的 US 系列號。末頁同族表屬於被引用文獻，不能加入本案拓撲。原節點層級、日期與關係仍為索引觀察；本件未提供完整說明書或權利項，直接 NVM 用途、現行權利、優先權資格與完整同族均未核定，未增加美國庫存。",
+        "en": "Separate Google-hosted original EP1094329A3 PDF review (2026-11-07; all 3 pages visually read): this A3 contains a bibliographic cover, separately published European search report and cited-document family annex, not a patent grant. A3 publication is 2004-09-01; the earlier A2 date is 2001-04-25. Printed Applicant is MOTOROLA, INC.; Freescale in the representative field and the existing everspin group label do not establish current ownership. All four printed inventor spellings, including Therani, Saled, are retained. Priority is transcribed as 1999-10-21 US 422447 without adding an unprinted US series prefix. The annex families belong to cited documents and cannot extend this topology. Existing evidence level, dates and relationships remain index observations. The document lacks the full specification and claim text; direct NVM use, current rights, priority entitlement and complete family remain unverified, with no US inventory addition."
+      },
+      "productFilesChanged": false
+    }
+  ],
+  "crossDocumentObservations": [
+    {
+      "statement": "A3 cover explicitly prints a prior A2 publication date and US priority; no A2 original or US priority-file original was newly fetched. No cross-document legal-family certification is made.",
+      "sourceNodes": [
+        "EP1094329A3"
+      ],
+      "scope": "Printed references only."
+    }
+  ],
+  "countingPolicy": {
+    "newFormalUSPublications": 0,
+    "newProviderGroups": 0,
+    "newVerifiedLegalFamilies": 0,
+    "originalForeignPublicationDocumentsReviewed": 1
+  },
+  "uncompletedRequestedScopes": [
+    {
+      "vendorId": "crossbar",
+      "rootPublicationId": "US8441835B2",
+      "status": "no-existing-non-US-publication-node",
+      "evidence": [
+        {
+          "code": "no-non-us-country-link-observed",
+          "note": "This root provider group supplies no non-US Country Status target. Broader legal-family or portfolio searches were outside this bounded task.",
+          "sourceUrl": "https://patents.google.com/patent/US8441835B2/en",
+          "sourceDate": null,
+          "checkedOn": "2026-11-06"
+        }
+      ],
+      "result": "No CrossBar foreign document selected. No new node, foreign-company conclusion or wider search inferred."
+    }
+  ],
+  "excludedSelectionReasons": {
+    "CrossBar": "No non-US publication node in its existing provider group. No node invented; wider research remains outside this batch.",
+    "Floadia": "Already-reviewed EP3293756B1 and WO2017104505A1 excluded.",
+    "TW": "No TW page requested or prior access failure retried."
+  },
+  "access": {
+    "allSelectedLandingAndPdfRequestsHttp200": true,
+    "initialFailure": {
+      "receipt": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\retrieval-manifest.json",
+        "relativeName": "retrieval-manifest.json",
+        "sha256": "8f0197c9b958c45919d43a025c9cd879d091d29dd7999f895618793e9d9e615d",
+        "bytes": 396,
+        "originalPath": "family-evidence-batch02\\retrieval-manifest.json"
+      },
+      "error": "URLError(gaierror(11001, 'getaddrinfo failed'))",
+      "landingOrPdfBytesObtained": false
+    },
+    "normalNativeRetry": {
+      "receipt": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\retrieval-manifest-native.json",
+        "relativeName": "retrieval-manifest-native.json",
+        "sha256": "cb895ae02754f0a1112fc8eba821c937a3c825ddc5b87d7463160d98f20dcf90",
+        "bytes": 1853,
+        "originalPath": "family-evidence-batch02\\retrieval-manifest-native.json"
+      },
+      "formalEscalation": true,
+      "securitySettingsChanged": false
+    },
+    "denials": [],
+    "alternateHostOrCredentialRoutesUsed": false
+  },
+  "limits": [
+    "Only one existing node was eligible for this two-vendor bounded selection.",
+    "EP A3 is not a grant or a complete specification/claim document.",
+    "Applicant and representative roles do not establish current rights.",
+    "The cited-document family annex must not be converted into this patent family.",
+    "No formal US inventory, provider group, node or edge increment."
+  ],
+  "integrationContext": {
+    "status": "candidate-not-applied",
+    "originalAuditSha256": "507d3a93670da9c88936e8915a887f6da3624dc42977a1ad27987cb07e8b28cb",
+    "originalProposalSha256": "99ac2a7d2ac1984dc6bdb3006f14732218428381f233df60f87cbb2f03fea151",
+    "nodeId": "EP1094329A3",
+    "rootPublicationId": "US6205052B1",
+    "changes": [
+      "existingPdfEvidenceRef",
+      "limitation"
+    ],
+    "sourceEnumAndDatesUnchanged": true,
+    "citedDocumentAnnexNotMerged": true,
+    "formalUSInventoryIncrement": 0,
+    "currentOwnerUnknown": true,
+    "counts": {
+      "catalog": 660,
+      "legacy": 477,
+      "sourceReviewed": 183,
+      "claimReviews": 11,
+      "families": 10,
+      "nodes": 86,
+      "edges": 102
+    }
+  },
+  "evidencePreservation": {
+    "sourceAudit": {
+      "originalPath": "family-evidence-batch02\\foreign-publication-evidence.json",
+      "sourceAliases": [],
+      "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\foreign-publication-evidence.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\foreign-publication-evidence.json",
+      "relativePath": ".tmp/family-evidence-batch02/foreign-publication-evidence.json",
+      "sha256": "507d3a93670da9c88936e8915a887f6da3624dc42977a1ad27987cb07e8b28cb",
+      "bytes": 18461,
+      "purpose": "source-evidence",
+      "recordId": null,
+      "page": null
+    },
+    "manifest": {
+      "originalPath": "family-evidence-batch02\\delivery-manifest.json",
+      "sourceAliases": [],
+      "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\delivery-manifest.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\delivery-manifest.original.json",
+      "relativePath": ".tmp/family-evidence-batch02/delivery-manifest.original.json",
+      "sha256": "ef4ad020cb7a0c08852ee4dd72050e271664dd9d744dda0935b6c86c2adf6651",
+      "bytes": 5548,
+      "purpose": "source-evidence",
+      "recordId": null,
+      "page": null
+    },
+    "files": [
+      {
+        "originalPath": "family-evidence-batch02\\prepare-selection.py",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\prepare-selection.py",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\prepare-selection.py",
+        "relativePath": ".tmp/family-evidence-batch02/prepare-selection.py",
+        "sha256": "4bd2b29407b860c96ce08ba3753eb4744a0315283c305123933ac3dd6f57b003",
+        "bytes": 2680,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\fetch-evidence.py",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\fetch-evidence.py",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\fetch-evidence.py",
+        "relativePath": ".tmp/family-evidence-batch02/fetch-evidence.py",
+        "sha256": "e179b2b5c444625fd5c09ce642b8114def22b252eb323ad4be6ac6a296dd69f7",
+        "bytes": 3635,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\prepare-evidence.py",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\prepare-evidence.py",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\prepare-evidence.py",
+        "relativePath": ".tmp/family-evidence-batch02/prepare-evidence.py",
+        "sha256": "9389d67439c10c5a305f8212f36404bc5691b0446b8a6b3dfc1318e2c66613c8",
+        "bytes": 17699,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\selection.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\selection.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\selection.json",
+        "relativePath": ".tmp/family-evidence-batch02/selection.json",
+        "sha256": "d7416328b1aeb6ea150778f27a8842fe2a0be25977f59c9bfe7ca780f9b8b13c",
+        "bytes": 2491,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\original-topology-snapshot.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\original-topology-snapshot.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\original-topology-snapshot.json",
+        "relativePath": ".tmp/family-evidence-batch02/original-topology-snapshot.json",
+        "sha256": "24286768c46849f299feb145e11d4dfab12f77523b253d9b7ebd4e5262d9da91",
+        "bytes": 60784,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\retrieval-manifest.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\retrieval-manifest.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\retrieval-manifest.json",
+        "relativePath": ".tmp/family-evidence-batch02/retrieval-manifest.json",
+        "sha256": "8f0197c9b958c45919d43a025c9cd879d091d29dd7999f895618793e9d9e615d",
+        "bytes": 396,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\retrieval-manifest-native.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\retrieval-manifest-native.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\retrieval-manifest-native.json",
+        "relativePath": ".tmp/family-evidence-batch02/retrieval-manifest-native.json",
+        "sha256": "cb895ae02754f0a1112fc8eba821c937a3c825ddc5b87d7463160d98f20dcf90",
+        "bytes": 1853,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.html",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.html",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.html",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.html",
+        "sha256": "c767a4ba09e5f81f14b4f2d6bb7070f1a0dac861de0b4e6e18aa9eb3b2886011",
+        "bytes": 112295,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.pdf",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.pdf",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.pdf",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.pdf",
+        "sha256": "3fef33396d9055d5e7f310f57afa97cf18f139f85ee298a6594ae8919062f2ad",
+        "bytes": 140030,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.all-pages.txt",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.all-pages.txt",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.all-pages.txt",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.all-pages.txt",
+        "sha256": "1017b9f52abed90b07019a312e00ae9ed801975917edf4082c45d46a9a364b80",
+        "bytes": 2174,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.page-1.png",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.page-1.png",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.page-1.png",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.page-1.png",
+        "sha256": "864be4d7fcc38ed3f353b46605571bb8cee9db7dd1dca8626911a61102cec32b",
+        "bytes": 350024,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.page-2.png",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.page-2.png",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.page-2.png",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.page-2.png",
+        "sha256": "0b346cdcafc481ad96557d5efe7582653340acbe334120d0d8de8b1479d9558c",
+        "bytes": 333018,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.page-3.png",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.page-3.png",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.page-3.png",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.page-3.png",
+        "sha256": "47d2e73e6673048181db9762cc160af4181cd3192e8f10d049077817a2d813d1",
+        "bytes": 382039,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\EP1094329A3.review.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\EP1094329A3.review.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\EP1094329A3.review.json",
+        "relativePath": ".tmp/family-evidence-batch02/EP1094329A3.review.json",
+        "sha256": "ac1cef765d075b1d0639491b3527e1f4ae71557e5a43b473d7437e6a58803996",
+        "bytes": 13410,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\foreign-publication-evidence.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\foreign-publication-evidence.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\foreign-publication-evidence.json",
+        "relativePath": ".tmp/family-evidence-batch02/foreign-publication-evidence.json",
+        "sha256": "507d3a93670da9c88936e8915a887f6da3624dc42977a1ad27987cb07e8b28cb",
+        "bytes": 18461,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\integration-proposal.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\integration-proposal.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\integration-proposal.json",
+        "relativePath": ".tmp/family-evidence-batch02/integration-proposal.json",
+        "sha256": "99ac2a7d2ac1984dc6bdb3006f14732218428381f233df60f87cbb2f03fea151",
+        "bytes": 5628,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\review.md",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\review.md",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\review.md",
+        "relativePath": ".tmp/family-evidence-batch02/review.md",
+        "sha256": "ea3a2a1208eb07119b07e51cb68a6819242a298ac8e806045d1cea3a8bf0d999",
+        "bytes": 2259,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      },
+      {
+        "originalPath": "family-evidence-batch02\\delivery-manifest.json",
+        "sourceAliases": [],
+        "candidatePath": "family-evidence-batch02-integration\\.tmp\\family-evidence-batch02\\delivery-manifest.original.json",
+        "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\family-evidence-batch02\\delivery-manifest.original.json",
+        "relativePath": ".tmp/family-evidence-batch02/delivery-manifest.original.json",
+        "sha256": "ef4ad020cb7a0c08852ee4dd72050e271664dd9d744dda0935b6c86c2adf6651",
+        "bytes": 5548,
+        "purpose": "source-evidence",
+        "recordId": null,
+        "page": null
+      }
+    ],
+    "pdfByteVerification": ".tmp/family-evidence-batch02/pdf-byte-verification.json",
+    "receipt": ".tmp/family-evidence-batch02/preservation-receipt.json"
+  }
+}

@@ -1,0 +1,3479 @@
+{
+  "schemaVersion": "1.2",
+  "reportId": "stage14-unresolved-followup-audit",
+  "auditDate": "2026-11-06",
+  "generatedBy": "AGY (Antigravity primary executor)",
+  "catalogApplicationStatus": "not-yet-applied",
+  "catalogApplicationNote": "本報告保存 Stage 14（Everspin 11 件、Nantero 4 件，共 15 件）retrieval-unresolved 候選之原始公報 PDF 下載與首頁逐案核實結果。所有裁定目前均為『研究建議裁定（recommendedOutcome）』，尚未寫入或修改 data/nvm-vendor-patent-maps.json 與 docs/research/patent-map/candidate-adjudication-public.json。",
+  "reproducibleMethodology": {
+    "step1_ledgerExtraction": {
+      "sourceFiles": [
+        "data/nvm-vendor-patent-maps.json",
+        "docs/research/patent-map/candidate-adjudication-public.json",
+        "docs/research/patent-map/stage14-everspin-source-audit.json",
+        "docs/research/patent-map/stage14-nantero-source-audit.json",
+        "docs/research/patent-map/stage15-source-audit.json",
+        "docs/research/patent-map/stage16-source-audit.json"
+      ],
+      "stageAVendors": [
+        "everspin",
+        "nantero",
+        "weebit",
+        "crossbar",
+        "ememory",
+        "attopsemi",
+        "floadia"
+      ],
+      "stageGroupingByVendor": {
+        "everspin": "Stage 14",
+        "nantero": "Stage 14",
+        "crossbar": "Stage 15",
+        "weebit": "Stage 15",
+        "ememory": "Stage 16",
+        "attopsemi": "Stage 16",
+        "floadia": "Stage 16"
+      },
+      "filterRule": "Select records from data/nvm-vendor-patent-maps.json -> candidateAdjudication.records where outcome == 'retrieval-unresolved', join with candidateRecords[] where candidateRecords[].originalRecord.id == candidateId, and filter originalVendorId in stageAVendors (['everspin', 'nantero', 'weebit', 'crossbar', 'ememory', 'attopsemi', 'floadia']) derived from the existing stage14/15/16 audit files.",
+      "totalUnresolvedInCatalog": 56,
+      "stageAUnresolvedCount": 48,
+      "stageBUnresolvedCount": 8,
+      "stage14BatchFilterRule": "originalVendorId in ['everspin', 'nantero'] (Stage 14 subset of Stage A)",
+      "stage14BatchCount": 15
+    },
+    "step2_publicSourceFetch": {
+      "scriptAndEvidenceDir": ".tmp/publication-evidence-stage14/",
+      "rawManifestFile": ".tmp/publication-evidence-stage14/raw-fetch-results.json",
+      "procedure": "對每筆候選先查詢 https://patents.google.com/patent/<candidateId>/en；若回傳 HTTP 404（共 9 件因原候選 B1/B2 kind code 標示顛倒），則依同號切換 B1/B2 kind code 查詢並記錄兩次 HTTP 狀態與時間戳於 attempts[]。從解析成功之公報索引取得 Google Patents Storage 之 USPTO 核准公報原始 PDF URL，下載完整 PDF 位元組，實算 SHA256 與檔案大小，並以 pypdf 驗證總頁數、擷取第 1 頁文字，再以 PyMuPDF (fitz) 渲染 150 DPI 首頁 PNG 影像。",
+      "windowsNtfsAdsIssueAndSafeFilenameNormalization": "初次執行 fetch_stage14_unresolved.py 時，檔名由 Google Patents HTML meta citation_patent_number 以 `pub_id = (parsed.get('patentNumber') or cid).replace('/', '_')` 產生；因 citation_patent_number 格式為含冒號之 `US:6487111`，在 Windows NTFS 下 `OUT_DIR/US:6487111.pdf`（及 `.first-page.txt`、`.first-page.png`）被作業系統寫入 `.tmp/publication-evidence-stage14/US` 之 NTFS Alternate Data Streams (ADS)。隨後由 normalize_stage14_evidence.py 以既有安全名稱正規化規則（由 `resolvedIndexUrl.rstrip('/').split('/')[-2]` 取無冒號之實際公報號 `<publishedId>`，如 `US6487111B2`），直接將已保存之 15 組 ADS 資料流複製為工作樹內標準檔案 `<publishedId>.pdf`、`<publishedId>.first-page.txt` 與 `<publishedId>.first-page.png`（不重複聯網下載），逐一核對複製後標準檔案之 SHA256 與原始下載 `pdfSHA256` 完全一致，並同步更新 `raw-fetch-results.json` 內之路徑欄位。"
+    },
+    "step3_frontPageAuditRule": {
+      "procedure": "逐案比對原候選 originalRecord 聲稱之專利號／Kind、中英文題名、核准日、優先權日、發明人與受讓人，與實際下載之 USPTO 核准公報第 1 頁（首頁 PNG 視覺檢視與文字擷取）比對。僅當首頁受讓人或具名發明人與目標廠商（Everspin / Motorola / Freescale 或 Nantero）相符且技術範疇一致時，才建議晉升為 promoted-corrected；若首頁明確記載為無關第三方公司且無轉讓關聯，則建議裁定為 audited-mismatch/not-attributable。"
+    }
+  },
+  "statistics": {
+    "catalogApplicationStatus": "not-yet-applied",
+    "currentAppliedCatalogState": {
+      "asOf": "2026-11-06",
+      "formalCatalogPatentsTotal": 509,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "currentRoundSourceVerifiedPatentsCount": 32,
+      "currentRoundSourceVerifiedBreakdown": {
+        "promotedCorrectedFrom396CandidatesCount": 22,
+        "additionalSourceVerifiedOutsideOriginal873Count": 10
+      },
+      "formalCatalogCompositionNote": "目前正式收錄總數為 509 筆，包含 477 筆保留之既有 legacy 紀錄（本輪未重新逐案重驗，不得全數稱為 verified）與 32 筆本輪經公報 PDF 書目核實之新來源核實紀錄（其中 22 筆來自 396 筆原擴充候選更正晉升、10 筆為原 873 筆以外核實公報）。",
+      "preservedOriginalCandidatesCount": 396,
+      "completedIndividualIdentityReviews": 340,
+      "quarantinedCandidates": 374,
+      "withoutCompletedIdentityReview": 56,
+      "outcomeCounts": {
+        "promoted-corrected": 22,
+        "audited-mismatch/not-attributable": 315,
+        "audited-attribution-pending": 1,
+        "verified-identity/pdf-pending": 1,
+        "official-no-grant": 1,
+        "retrieval-unresolved": 56,
+        "not-yet-reviewed": 0
+      },
+      "unresolvedBreakdownByStage": {
+        "totalUnresolved": 56,
+        "stageATotal": 48,
+        "stage14": {
+          "total": 15,
+          "everspin": 11,
+          "nantero": 4,
+          "byFamily": {
+            "everspin": {
+              "everspin-toggle-family": 6,
+              "everspin-stt-family": 5
+            },
+            "nantero": {
+              "nantero-nram-family": 4
+            }
+          }
+        },
+        "stage15": {
+          "total": 11,
+          "weebit": 9,
+          "crossbar": 2,
+          "byFamily": {
+            "weebit": {
+              "weebit-oxram-family": 9
+            },
+            "crossbar": {
+              "crossbar-reram-family": 2
+            }
+          }
+        },
+        "stage16": {
+          "total": 22,
+          "ememory": 10,
+          "attopsemi": 6,
+          "floadia": 6,
+          "byFamily": {
+            "ememory": {
+              "neobit-family": 1,
+              "neofuse-family": 1,
+              "neoee-family": 2,
+              "neomtp-family": 2,
+              "neopuf-family": 4
+            },
+            "attopsemi": {
+              "attopsemi-ifuse-family": 6
+            },
+            "floadia": {
+              "floadia-zt-family": 2,
+              "floadia-g1g2-family": 4
+            }
+          }
+        },
+        "stageB_stage17": {
+          "total": 8,
+          "byVendor": {
+            "kilopass": 3,
+            "sidense": 3,
+            "ymc": 1,
+            "impinj-aeon": 1
+          },
+          "byFamily": {
+            "kilopass": {
+              "kilopass-xpm-family": 3
+            },
+            "sidense": {
+              "sidense-1tfuse-family": 3
+            },
+            "ymc": {
+              "ymc-mtp-family": 1
+            },
+            "impinj-aeon": {
+              "aeon-fnfn-family": 1
+            }
+          }
+        }
+      }
+    },
+    "stage14BatchAuditRecommendations": {
+      "evaluatedCount": 15,
+      "pdfsDownloadedAndHashedCount": 15,
+      "kindCodeCorrectedFrom404Count": 9,
+      "recommendedOutcomeCounts": {
+        "promoted-corrected": 1,
+        "audited-mismatch/not-attributable": 14,
+        "retrieval-unresolved": 0
+      },
+      "recommendedPromotedCandidateIds": [
+        "US7335395B2"
+      ],
+      "recommendedMismatchCandidateIds": [
+        "US6487111B1",
+        "US6538920B1",
+        "US6762953B2",
+        "US6781870B2",
+        "US6816405B2",
+        "US6834005B2",
+        "US8330198B2",
+        "US8514614B2",
+        "US8773894B2",
+        "US9230635B2",
+        "US9269418B2",
+        "US7259411B2",
+        "US7948016B2",
+        "US8017445B2"
+      ]
+    },
+    "projectedCatalogStateIfBatchApplied": {
+      "isProjectionOnly": true,
+      "note": "以下僅為若將本批 15 件研究建議裁定整合入正式庫後之預估投影（目前尚未套用）：預期正式收錄總數 510 僅為投影（含 477 筆保留 legacy 未逐案重驗紀錄 + 33 筆本輪來源核實紀錄）。",
+      "projectedFormalCatalogPatentsTotal": 510,
+      "preservedLegacyPatentsNotReverifiedCount": 477,
+      "projectedCurrentRoundSourceVerifiedPatentsCount": 33,
+      "preservedOriginalCandidatesCount": 396,
+      "completedIndividualIdentityReviews": 355,
+      "quarantinedCandidates": 373,
+      "withoutCompletedIdentityReview": 41,
+      "outcomeCounts": {
+        "promoted-corrected": 23,
+        "audited-mismatch/not-attributable": 329,
+        "audited-attribution-pending": 1,
+        "verified-identity/pdf-pending": 1,
+        "official-no-grant": 1,
+        "retrieval-unresolved": 41,
+        "not-yet-reviewed": 0
+      },
+      "remainingUnresolvedBreakdownByStage": {
+        "totalUnresolved": 41,
+        "stageATotal": 33,
+        "stage14": {
+          "total": 0,
+          "everspin": 0,
+          "nantero": 0
+        },
+        "stage15": {
+          "total": 11,
+          "weebit": 9,
+          "crossbar": 2
+        },
+        "stage16": {
+          "total": 22,
+          "ememory": 10,
+          "attopsemi": 6,
+          "floadia": 6
+        },
+        "stageB_stage17": {
+          "total": 8,
+          "byVendor": {
+            "kilopass": 3,
+            "sidense": 3,
+            "ymc": 1,
+            "impinj-aeon": 1
+          }
+        }
+      }
+    }
+  },
+  "stageAUnresolvedInventory48": [
+    {
+      "candidateId": "US7126850B2",
+      "vendorId": "ememory",
+      "familyId": "neobit-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "微小單多晶矽 OTP 胞元之程式化方法",
+      "claimedGrantDate": "2006-10-24",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US7872909B2",
+      "vendorId": "ememory",
+      "familyId": "neofuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自對準防擴散環之反熔絲陣列",
+      "claimedGrantDate": "2011-01-18",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US7936605B2",
+      "vendorId": "ememory",
+      "familyId": "neoee-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "單多晶矽記憶體之快速雙相讀取電路",
+      "claimedGrantDate": "2011-05-03",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US8385117B2",
+      "vendorId": "ememory",
+      "familyId": "neoee-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具獨立抹除井之邏輯非揮發記憶陣列",
+      "claimedGrantDate": "2013-02-26",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US8116135B2",
+      "vendorId": "ememory",
+      "familyId": "neomtp-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具低功耗源極側注入之 MTP 單元",
+      "claimedGrantDate": "2012-02-14",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US9437298B2",
+      "vendorId": "ememory",
+      "familyId": "neomtp-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "先進高介電金屬閘邏輯相容 MTP 單元",
+      "claimedGrantDate": "2016-09-06",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen"
+    },
+    {
+      "candidateId": "US10164016B2",
+      "vendorId": "ememory",
+      "familyId": "neopuf-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "利用微觀氧化層缺陷之物理不可複製功能",
+      "claimedGrantDate": "2018-12-25",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Rick Shen; Meng-Yi Wu"
+    },
+    {
+      "candidateId": "US10312297B2",
+      "vendorId": "ememory",
+      "familyId": "neopuf-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具零誤碼率輔助資料之 PUF 金鑰生成器",
+      "claimedGrantDate": "2019-06-04",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Meng-Yi Wu; Ching-Hsiang Hsu"
+    },
+    {
+      "candidateId": "US10461150B2",
+      "vendorId": "ememory",
+      "familyId": "neopuf-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "量子穿隧反熔絲 PUF 單元與陣列",
+      "claimedGrantDate": "2019-10-29",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Ching-Hsiang Hsu; Meng-Yi Wu"
+    },
+    {
+      "candidateId": "US11658169B2",
+      "vendorId": "ememory",
+      "familyId": "neopuf-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具側信道電磁遮蔽之 PUF 封裝結構",
+      "claimedGrantDate": "2023-05-23",
+      "claimedAssignee": "eMemory Technology Inc.",
+      "claimedInventors": "Rick Shen; Meng-Yi Wu"
+    },
+    {
+      "candidateId": "US10141065B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "電熔絲可程式唯讀記憶體及其操作方法",
+      "claimedGrantDate": "2018-11-27",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US10366768B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "電熔絲記憶陣列之防讀取干擾方案",
+      "claimedGrantDate": "2019-07-30",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US10559368B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "車規級高溫高可靠電熔絲單元",
+      "claimedGrantDate": "2020-02-11",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US10861574B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "先進金屬閘極互補金氧半中之熔絲結構",
+      "claimedGrantDate": "2020-12-08",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US11232851B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "先進 GAA 奈米線中之電熔絲非揮發記憶體",
+      "claimedGrantDate": "2022-01-25",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US11581057B2",
+      "vendorId": "attopsemi",
+      "familyId": "attopsemi-ifuse-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具溫度追蹤偏壓之高耐溫電熔絲記憶體",
+      "claimedGrantDate": "2023-02-14",
+      "claimedAssignee": "Attopsemi Technology Co., Ltd.",
+      "claimedInventors": "Shine C. Chung"
+    },
+    {
+      "candidateId": "US10943657B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-zt-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "相容標準 BCD 製程之單層 NVM 單元",
+      "claimedGrantDate": "2021-03-09",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US11488667B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-zt-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "車載電源管理晶片之嵌入式單層 Flash",
+      "claimedGrantDate": "2022-11-01",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US10892026B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "分離閘極 MONOS 陣列之干擾抑制偏壓法",
+      "claimedGrantDate": "2021-01-12",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US11232837B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "分離閘極快閃記憶體之快速塊抹除電路",
+      "claimedGrantDate": "2022-01-25",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US11404118B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "利用分離閘極 MONOS 之類比神經形態運算陣列",
+      "claimedGrantDate": "2022-08-02",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US11923023B2",
+      "vendorId": "floadia",
+      "familyId": "floadia-g1g2-family",
+      "stage": "Stage 16",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "分離閘極 MONOS 陣列之多階存儲程式化技術",
+      "claimedGrantDate": "2024-03-05",
+      "claimedAssignee": "Floadia Corporation",
+      "claimedInventors": "Kosuke Okuyama"
+    },
+    {
+      "candidateId": "US6487111B1",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "高密度磁隨機存取記憶體陣列結構",
+      "claimedGrantDate": "2002-11-26",
+      "claimedAssignee": "Motorola Inc.",
+      "claimedInventors": "Bradley N. Engel; Jason Allen Janesky"
+    },
+    {
+      "candidateId": "US6538920B1",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "磁隨機存取記憶體架構與雙向寫入電路",
+      "claimedGrantDate": "2003-03-25",
+      "claimedAssignee": "Motorola Inc.",
+      "claimedInventors": "Mark F. Deherrera; Bradley N. Engel"
+    },
+    {
+      "candidateId": "US6762953B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具連續正交脈衝之 Toggle MRAM 寫入方法",
+      "claimedGrantDate": "2004-07-13",
+      "claimedAssignee": "Freescale Semiconductor, Inc.",
+      "claimedInventors": "Bradley N. Engel; Nicholas D. Rizzo"
+    },
+    {
+      "candidateId": "US6781870B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "低功耗磁阻隨機存取記憶體",
+      "claimedGrantDate": "2004-08-24",
+      "claimedAssignee": "Freescale Semiconductor, Inc.",
+      "claimedInventors": "Bradley N. Engel; Jason Allen Janesky"
+    },
+    {
+      "candidateId": "US6816405B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具參考單元之磁記憶體元件",
+      "claimedGrantDate": "2004-11-09",
+      "claimedAssignee": "Freescale Semiconductor, Inc.",
+      "claimedInventors": "Saied Tehrani; Nicholas D. Rizzo"
+    },
+    {
+      "candidateId": "US6834005B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具共用寫入線之高密度 Toggle MRAM",
+      "claimedGrantDate": "2004-12-21",
+      "claimedAssignee": "Freescale Semiconductor, Inc.",
+      "claimedInventors": "Mark F. Deherrera; Saied Tehrani"
+    },
+    {
+      "candidateId": "US8330198B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具合成反鐵磁釘紮層之自旋轉矩 MRAM",
+      "claimedGrantDate": "2012-12-11",
+      "claimedAssignee": "Everspin Technologies, Inc.",
+      "claimedInventors": "Jon Slaughter; Sanjeev Aggarwal"
+    },
+    {
+      "candidateId": "US8514614B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自對準磁屏蔽之自旋轉移矩 MRAM",
+      "claimedGrantDate": "2013-08-20",
+      "claimedAssignee": "Everspin Technologies, Inc.",
+      "claimedInventors": "Thomas Andre; Sanjeev Aggarwal"
+    },
+    {
+      "candidateId": "US8773894B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具高讀取裕度之雙磁穿隧接面結構",
+      "claimedGrantDate": "2014-07-08",
+      "claimedAssignee": "Everspin Technologies, Inc.",
+      "claimedInventors": "Jon Slaughter; Sanjeev Aggarwal"
+    },
+    {
+      "candidateId": "US9230635B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具熱輔助自旋轉移矩寫入之磁記憶體",
+      "claimedGrantDate": "2016-01-05",
+      "claimedAssignee": "Everspin Technologies, Inc.",
+      "claimedInventors": "Brad Engel; Jon Slaughter"
+    },
+    {
+      "candidateId": "US9269418B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "用於超低切換電流之反平行耦合自由層",
+      "claimedGrantDate": "2016-02-23",
+      "claimedAssignee": "Everspin Technologies, Inc.",
+      "claimedInventors": "Jon Slaughter; Sanjeev Aggarwal"
+    },
+    {
+      "candidateId": "US10256402B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具多孔氧化矽層之非揮發電阻記憶體",
+      "claimedGrantDate": "2019-04-09",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US10340321B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "操作氧化矽電阻式記憶陣列之方法",
+      "claimedGrantDate": "2019-07-02",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US10418552B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "氧化物電阻記憶體之低功耗程式化電路",
+      "claimedGrantDate": "2019-09-17",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US10453531B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "電阻記憶體多階狀態驗證方法",
+      "claimedGrantDate": "2019-10-22",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Christian Heise; Amir Regev"
+    },
+    {
+      "candidateId": "US10497869B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "邏輯後段製程嵌入式電阻記憶陣列",
+      "claimedGrantDate": "2019-12-03",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US10777732B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "電阻記憶陣列讀取干擾抑制方法",
+      "claimedGrantDate": "2020-09-15",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US10840445B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "在 FD-SOI 中具低漏電之整合選擇電晶體",
+      "claimedGrantDate": "2020-11-17",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US11063102B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "低電壓電阻記憶體之差動感測放大器",
+      "claimedGrantDate": "2021-07-13",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Christian Heise; Amir Regev"
+    },
+    {
+      "candidateId": "US11164917B2",
+      "vendorId": "weebit",
+      "familyId": "weebit-oxram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具整合臨界選擇器之交叉點記憶陣列",
+      "claimedGrantDate": "2021-11-02",
+      "claimedAssignee": "Weebit Nano Limited",
+      "claimedInventors": "Amir Regev; Christian Heise"
+    },
+    {
+      "candidateId": "US8658498B2",
+      "vendorId": "crossbar",
+      "familyId": "crossbar-reram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具內建選擇器之電阻式記憶體製造方法",
+      "claimedGrantDate": "2014-02-25",
+      "claimedAssignee": "CrossBar, Inc.",
+      "claimedInventors": "Wei Lu; Ting Ho"
+    },
+    {
+      "candidateId": "US8848427B2",
+      "vendorId": "crossbar",
+      "familyId": "crossbar-reram-family",
+      "stage": "Stage 15",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具可調臨界值之多位元電阻式隨機存取記憶體",
+      "claimedGrantDate": "2014-09-30",
+      "claimedAssignee": "CrossBar, Inc.",
+      "claimedInventors": "Sung Hyun Jo; Wei Lu"
+    },
+    {
+      "candidateId": "US7259411B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具低寄生電容字元線之碳奈米管記憶陣列",
+      "claimedGrantDate": "2007-08-21",
+      "claimedAssignee": "Nantero, Inc.",
+      "claimedInventors": "Brent M. Segal; Thomas Rueckes"
+    },
+    {
+      "candidateId": "US7335395B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "電子級碳奈米管提純與官能化方法",
+      "claimedGrantDate": "2008-02-26",
+      "claimedAssignee": "Nantero, Inc.",
+      "claimedInventors": "Thomas Rueckes; Brent M. Segal"
+    },
+    {
+      "candidateId": "US7948016B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "三維多層碳奈米管記憶體結構",
+      "claimedGrantDate": "2011-05-24",
+      "claimedAssignee": "Nantero, Inc.",
+      "claimedInventors": "Brent M. Segal; Thomas Rueckes"
+    },
+    {
+      "candidateId": "US8017445B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "相容於 CMOS 後段製程之碳奈米管整合方法",
+      "claimedGrantDate": "2011-09-13",
+      "claimedAssignee": "Nantero, Inc.",
+      "claimedInventors": "Brent M. Segal; Thomas Rueckes"
+    }
+  ],
+  "stageBUnresolvedInventory8": [
+    {
+      "candidateId": "US7120046B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具高擊穿均勻度之可編程抗熔絲記憶陣列",
+      "claimedGrantDate": "2006-10-10",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US7269047B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "抗熔絲記憶體之差動電流感測放大器",
+      "claimedGrantDate": "2007-09-11",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US8456919B2",
+      "vendorId": "kilopass",
+      "familyId": "kilopass-xpm-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自校正寫入脈衝之高效抗熔絲編程電路",
+      "claimedGrantDate": "2013-06-04",
+      "claimedAssignee": "Kilopass Technology, Inc.",
+      "claimedInventors": "Jack Zezhong Peng"
+    },
+    {
+      "candidateId": "US7684232B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具自我限制擊穿電流之分裂通道 OTP 記憶體",
+      "claimedGrantDate": "2010-03-23",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US8315086B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "先進 FinFET 製程相容之立體鰭式 1T-Fuse 單元",
+      "claimedGrantDate": "2012-11-20",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US8873278B2",
+      "vendorId": "sidense",
+      "familyId": "sidense-1tfuse-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具零待機漏電之 1T-Fuse 嵌入式密鑰暫存器",
+      "claimedGrantDate": "2014-10-28",
+      "claimedAssignee": "Sidense Corp.",
+      "claimedInventors": "Wlodek Kurjanowicz"
+    },
+    {
+      "candidateId": "US9460803B2",
+      "vendorId": "ymc",
+      "familyId": "ymc-mtp-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "具零靜態功耗之 MTP 位元線驅動電路",
+      "claimedGrantDate": "2016-10-04",
+      "claimedAssignee": "Yield Microelectronics Corp.",
+      "claimedInventors": "Yu-Ting Huang; Chi-Pei Wu"
+    },
+    {
+      "candidateId": "US7206227B2",
+      "vendorId": "impinj-aeon",
+      "familyId": "aeon-fnfn-family",
+      "stage": "Stage 17 (Stage B)",
+      "recordStatus": "unverified-candidate",
+      "claimedTitle": "純邏輯 CMOS 製程之雙向穿隧 EEPROM 記憶單元",
+      "claimedGrantDate": "2007-04-17",
+      "claimedAssignee": "Impinj, Inc.",
+      "claimedInventors": "Christopher J. Diorio; Min Sun"
+    }
+  ],
+  "records": [
+    {
+      "candidateId": "US6487111B1",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6487111B1",
+        "title": "高密度磁隨機存取記憶體陣列結構",
+        "grantDate": "2002-11-26",
+        "publicationDate": "2002-11-26",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2001-08-20",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6487111B1/en",
+        "coreProblem": "選擇電晶體尺寸過大限制整體位元密度。",
+        "mechanism": "共用源極線與凹槽隔離字元線佈局。",
+        "claimFocus": "權利項 1 要求交錯位元線對與金屬化沉積微影間距。",
+        "researchSources": [
+          {
+            "title": "US6487111B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/fb/96/31/fb96319d490837/US6487111.pdf",
+            "date": "2002-11-26",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 12 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "fb96319d490837125b8b2055bc88990036bb3719874051938bc921aed0ccaf88",
+            "page": 12
+          },
+          {
+            "title": "US6487111B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6487111B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6487111B1",
+          "url": "https://patents.google.com/patent/US6487111B1/en",
+          "note": "US6487111B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6487111B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/67/76/e9/6776e97c6a40d7/US6487111.pdf",
+            "date": "2002-11-26",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Bradley N. Engel; Jason Allen Janesky。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6487111B1",
+        "title": "高密度磁隨機存取記憶體陣列結構",
+        "grantDate": "2002-11-26",
+        "publicationDate": "2002-11-26",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2001-08-20",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6487111B1/en",
+        "coreProblem": "選擇電晶體尺寸過大限制整體位元密度。",
+        "mechanism": "共用源極線與凹槽隔離字元線佈局。",
+        "claimFocus": "權利項 1 要求交錯位元線對與金屬化沉積微影間距。",
+        "patentCategory": "陣列佈局項",
+        "patentCategoryEn": "Array Layout Claim",
+        "generation": "Toggle 陣列專利",
+        "generationEn": "Toggle Array Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6487111B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/fb/96/31/fb96319d490837/US6487111.pdf",
+            "date": "2002-11-26",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 12 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "fb96319d490837125b8b2055bc88990036bb3719874051938bc921aed0ccaf88",
+            "page": 12
+          },
+          {
+            "title": "US6487111B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6487111B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6487111B1",
+          "url": "https://patents.google.com/patent/US6487111B1/en",
+          "note": "US6487111B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6487111B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/67/76/e9/6776e97c6a40d7/US6487111.pdf",
+            "date": "2002-11-26",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Bradley N. Engel; Jason Allen Janesky。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6487111B1",
+        "publishedId": "US6487111B2",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6487111B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6487111B1/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US6487111B1/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:45:41.113385+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US6487111B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6487111B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:41.267418+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/fb/0e/e6/be57a839c0e7e3/US6487111.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/fb/0e/e6/be57a839c0e7e3/US6487111.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "0eb7f81101e13985615d23e5cd6c86e0f1857eac9a40a687823ab6318b03a2e9",
+        "pdfByteLength": 1852169,
+        "pdfPageCount": 23,
+        "capturedAt": "2026-11-06T09:45:42.959721+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6487111B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6487111B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6487111B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6487111B2",
+        "title": "Magneto-resistive memory having sense amplifier with offset control",
+        "grantDate": "2002-11-26",
+        "filingDate": "2001-10-31",
+        "applicationNumber": "10/002,071",
+        "priorityDate": "2000-07-17",
+        "inventors": [
+          "Yong Lu",
+          "Michael F. Dries"
+        ],
+        "publicationAssignee": "Micron Technology, Inc. (Boise, ID, US)",
+        "currentIndexedAssignee": "Micron Technology Inc",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B1 vs actual B2)",
+          "title",
+          "inventors",
+          "assignee (claimed Motorola Inc. vs actual Micron Technology, Inc.)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載受讓人為 Micron Technology, Inc.，發明人為 Yong Lu 與 Michael F. Dries，未見 Motorola、Freescale 或 Everspin 關聯；不具歸屬 Everspin 之依據。",
+        "adjudicationRationale": "原候選聲稱 US6487111B1 為 Motorola Inc. 之 Toggle MRAM 陣列結構專利，惟 USPTO 實際核准公報為 US 6,487,111 B2（404 on B1），首頁受讓人為 Micron Technology, Inc.，發明人與題名完全不同，且原附 PDF URL 與 SHA256 為合成公式產物。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US6538920B1",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6538920B1",
+        "title": "磁隨機存取記憶體架構與雙向寫入電路",
+        "grantDate": "2003-03-25",
+        "publicationDate": "2003-03-25",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2001-11-05",
+        "inventors": "Mark F. Deherrera; Bradley N. Engel",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6538920B1/en",
+        "coreProblem": "雙向電流驅動管佔用過大晶片周邊面積。",
+        "mechanism": "全橋 H 橋驅動器配置於矩陣陣列邊界並進行多工複用。",
+        "claimFocus": "權利項 1 涵蓋共用電流沉端與高低側對稱驅動階級。",
+        "researchSources": [
+          {
+            "title": "US6538920B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/2e/7d/61/2e7d61348740f3/US6538920.pdf",
+            "date": "2003-03-25",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "2e7d61348740f3599a9d879d7a384b558d1958d296694ee19f4cd293263483cc",
+            "page": 13
+          },
+          {
+            "title": "US6538920B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6538920B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6538920B1",
+          "url": "https://patents.google.com/patent/US6538920B1/en",
+          "note": "US6538920B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6538920B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/41/18/46/4118465314b335/US6538920.pdf",
+            "date": "2003-03-25",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Mark F. Deherrera; Bradley N. Engel。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6538920B1",
+        "title": "磁隨機存取記憶體架構與雙向寫入電路",
+        "grantDate": "2003-03-25",
+        "publicationDate": "2003-03-25",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2001-11-05",
+        "inventors": "Mark F. Deherrera; Bradley N. Engel",
+        "assignee": "Motorola Inc.",
+        "url": "https://patents.google.com/patent/US6538920B1/en",
+        "coreProblem": "雙向電流驅動管佔用過大晶片周邊面積。",
+        "mechanism": "全橋 H 橋驅動器配置於矩陣陣列邊界並進行多工複用。",
+        "claimFocus": "權利項 1 涵蓋共用電流沉端與高低側對稱驅動階級。",
+        "patentCategory": "周邊驅動項",
+        "patentCategoryEn": "Peripheral Driver Claim",
+        "generation": "Toggle 電路專利",
+        "generationEn": "Toggle Circuit Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6538920B1 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/2e/7d/61/2e7d61348740f3/US6538920.pdf",
+            "date": "2003-03-25",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "2e7d61348740f3599a9d879d7a384b558d1958d296694ee19f4cd293263483cc",
+            "page": 13
+          },
+          {
+            "title": "US6538920B1 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6538920B1/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6538920B1",
+          "url": "https://patents.google.com/patent/US6538920B1/en",
+          "note": "US6538920B1 依原始核准公報建檔收錄，核對首頁受讓人 Motorola Inc. 與發明人。",
+          "source": {
+            "title": "US6538920B1 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/41/18/46/4118465314b335/US6538920.pdf",
+            "date": "2003-03-25",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Motorola Inc. 及發明人 Mark F. Deherrera; Bradley N. Engel。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6538920B1",
+        "publishedId": "US6538920B2",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6538920B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6538920B1/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US6538920B1/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:45:43.300399+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US6538920B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6538920B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:43.485175+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/4a/40/13/99c7cdd0c4262e/US6538920.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/4a/40/13/99c7cdd0c4262e/US6538920.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "c57f2ebcb10cdff98b175afa9ab35877df5ddc6cdc9e9156b84e816a9dcf67b4",
+        "pdfByteLength": 2167561,
+        "pdfPageCount": 20,
+        "capturedAt": "2026-11-06T09:45:45.356282+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6538920B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6538920B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6538920B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6538920B2",
+        "title": "Cladded read conductor for a pinned-on-the-fly soft reference layer",
+        "grantDate": "2003-03-25",
+        "filingDate": "2001-04-02",
+        "applicationNumber": "09/825,093",
+        "priorityDate": "2001-04-02",
+        "inventors": [
+          "Manish Sharma",
+          "Lung T. Tran"
+        ],
+        "publicationAssignee": "Unassigned on front page (Invented by Manish Sharma; Lung T. Tran; HP MRAM lineage, later indexed under Samsung Electronics Co Ltd)",
+        "currentIndexedAssignee": "Samsung Electronics Co Ltd",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B1 vs actual B2)",
+          "title",
+          "inventors",
+          "assignee (claimed Motorola Inc. vs unassigned on front page / Samsung current index)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁未列受讓人（發明人 Manish Sharma、Lung T. Tran 為 HP 磁阻記憶體研究團隊），公開索引現權利人列為 Samsung Electronics Co Ltd，與 Motorola / Freescale / Everspin 無涉。",
+        "adjudicationRationale": "原候選聲稱 US6538920B1 為 Motorola Inc. 之雙向寫入電路專利（Deherrera; Engel），實際公報為 US 6,538,920 B2，首頁題名與發明人（Sharma; Tran）皆不符。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US6762953B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6762953B2",
+        "title": "具連續正交脈衝之 Toggle MRAM 寫入方法",
+        "grantDate": "2004-07-13",
+        "publicationDate": "2004-07-13",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-03-14",
+        "inventors": "Bradley N. Engel; Nicholas D. Rizzo",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6762953B2/en",
+        "coreProblem": "脈衝邊緣過衝引起自旋波激發與反轉失敗。",
+        "mechanism": "受控斜率邊緣（Slew-Rate Controlled）正交時序脈衝抑制高頻振盪。",
+        "claimFocus": "權利項 1 限定脈衝上升時間介於 1ns 至 3ns 且脈衝波形平坦度優於 95%。",
+        "researchSources": [
+          {
+            "title": "US6762953B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/ca/dd/fe/caddfe2650b1e9/US6762953.pdf",
+            "date": "2004-07-13",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 16 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "caddfe2650b1e95ce0ba571c4da5e1121d1ee1bc383ecc2864cb2cbb04e9b5a4",
+            "page": 16
+          },
+          {
+            "title": "US6762953B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6762953B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6762953B2",
+          "url": "https://patents.google.com/patent/US6762953B2/en",
+          "note": "US6762953B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6762953B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/af/c1/3d/afc13d7ad1c112/US6762953.pdf",
+            "date": "2004-07-13",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Bradley N. Engel; Nicholas D. Rizzo。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6762953B2",
+        "title": "具連續正交脈衝之 Toggle MRAM 寫入方法",
+        "grantDate": "2004-07-13",
+        "publicationDate": "2004-07-13",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-03-14",
+        "inventors": "Bradley N. Engel; Nicholas D. Rizzo",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6762953B2/en",
+        "coreProblem": "脈衝邊緣過衝引起自旋波激發與反轉失敗。",
+        "mechanism": "受控斜率邊緣（Slew-Rate Controlled）正交時序脈衝抑制高頻振盪。",
+        "claimFocus": "權利項 1 限定脈衝上升時間介於 1ns 至 3ns 且脈衝波形平坦度優於 95%。",
+        "patentCategory": "脈衝整形項",
+        "patentCategoryEn": "Pulse Shaping Claim",
+        "generation": "Toggle 控制專利",
+        "generationEn": "Toggle Control Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6762953B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/ca/dd/fe/caddfe2650b1e9/US6762953.pdf",
+            "date": "2004-07-13",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 16 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "caddfe2650b1e95ce0ba571c4da5e1121d1ee1bc383ecc2864cb2cbb04e9b5a4",
+            "page": 16
+          },
+          {
+            "title": "US6762953B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6762953B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6762953B2",
+          "url": "https://patents.google.com/patent/US6762953B2/en",
+          "note": "US6762953B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6762953B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/af/c1/3d/afc13d7ad1c112/US6762953.pdf",
+            "date": "2004-07-13",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Bradley N. Engel; Nicholas D. Rizzo。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6762953B2",
+        "publishedId": "US6762953B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6762953B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6762953B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6762953B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:45.771673+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/d9/5b/c1/f6a83cea62e508/US6762953.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/d9/5b/c1/f6a83cea62e508/US6762953.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "166bf8efa84d22997fffb7ff008b8e6b786777d4222bcac8071e78e7aa550fca",
+        "pdfByteLength": 2471747,
+        "pdfPageCount": 32,
+        "capturedAt": "2026-11-06T09:45:47.489671+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6762953B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6762953B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6762953B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6762953B2",
+        "title": "Nonvolatile memory device with sense amplifier securing reading margin",
+        "grantDate": "2004-07-13",
+        "filingDate": "2003-06-06",
+        "applicationNumber": "10/455,479",
+        "priorityDate": "2002-11-14",
+        "inventors": [
+          "Hiroaki Tanizaki",
+          "Hideto Hidaka",
+          "Tsukasa Ooishi"
+        ],
+        "publicationAssignee": "Renesas Technology Corp. (Tokyo, JP); Mitsubishi Electric Engineering Company Limited (Tokyo, JP)",
+        "currentIndexedAssignee": "Renesas Electronics Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "title",
+          "inventors",
+          "assignee (claimed Freescale Semiconductor, Inc. vs actual Renesas / Mitsubishi Electric)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 Renesas Technology Corp. 與 Mitsubishi Electric Engineering Company Limited，日本優先權 JP 2002-330912，非 Freescale 或 Everspin 資產。",
+        "adjudicationRationale": "原候選聲稱為 Freescale 之 Toggle MRAM 連續正交脈衝寫入方法（Engel; Rizzo），實際公報首頁為 Renesas 與 Mitsubishi 共同受讓之感測放大器專利（Tanizaki et al.）。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US6781870B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6781870B2",
+        "title": "低功耗磁阻隨機存取記憶體",
+        "grantDate": "2004-08-24",
+        "publicationDate": "2004-08-24",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-06-19",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6781870B2/en",
+        "coreProblem": "寫入待機漏電流在高溫環境大幅惡化。",
+        "mechanism": "電源閘控開關隔絕未選取子區段（Sub-Array）之高壓電源軌。",
+        "claimFocus": "權利項 1 包含階層式字元線解碼與休眠偏壓鎖定電路。",
+        "researchSources": [
+          {
+            "title": "US6781870B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/3e/93/1c/3e931c41119972/US6781870.pdf",
+            "date": "2004-08-24",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "3e931c41119972e028bc2b004d0eba8687f135a12e699e68e28047822281e008",
+            "page": 14
+          },
+          {
+            "title": "US6781870B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6781870B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6781870B2",
+          "url": "https://patents.google.com/patent/US6781870B2/en",
+          "note": "US6781870B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6781870B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/a7/4e/eb/a74eeb7e56f838/US6781870.pdf",
+            "date": "2004-08-24",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Bradley N. Engel; Jason Allen Janesky。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6781870B2",
+        "title": "低功耗磁阻隨機存取記憶體",
+        "grantDate": "2004-08-24",
+        "publicationDate": "2004-08-24",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-06-19",
+        "inventors": "Bradley N. Engel; Jason Allen Janesky",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6781870B2/en",
+        "coreProblem": "寫入待機漏電流在高溫環境大幅惡化。",
+        "mechanism": "電源閘控開關隔絕未選取子區段（Sub-Array）之高壓電源軌。",
+        "claimFocus": "權利項 1 包含階層式字元線解碼與休眠偏壓鎖定電路。",
+        "patentCategory": "低功耗架構項",
+        "patentCategoryEn": "Low-Power Architecture",
+        "generation": "Toggle 電路專利",
+        "generationEn": "Toggle Circuit Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6781870B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/3e/93/1c/3e931c41119972/US6781870.pdf",
+            "date": "2004-08-24",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "3e931c41119972e028bc2b004d0eba8687f135a12e699e68e28047822281e008",
+            "page": 14
+          },
+          {
+            "title": "US6781870B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6781870B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6781870B2",
+          "url": "https://patents.google.com/patent/US6781870B2/en",
+          "note": "US6781870B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6781870B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/a7/4e/eb/a74eeb7e56f838/US6781870.pdf",
+            "date": "2004-08-24",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Bradley N. Engel; Jason Allen Janesky。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6781870B2",
+        "publishedId": "US6781870B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6781870B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6781870B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US6781870B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:45:47.869852+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US6781870B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6781870B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:47.994258+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/36/5f/5c/feedd2a107caa8/US6781870.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/36/5f/5c/feedd2a107caa8/US6781870.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "b86300e84cfa078241f7e10f850ba2f9266f23677ea26bfe17651061b9eea5ee",
+        "pdfByteLength": 846192,
+        "pdfPageCount": 14,
+        "capturedAt": "2026-11-06T09:45:49.352826+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6781870B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6781870B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6781870B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6781870B1",
+        "title": "Semiconductor memory device",
+        "grantDate": "2004-08-24",
+        "filingDate": "2003-04-21",
+        "applicationNumber": "10/419,174",
+        "priorityDate": "2003-02-25",
+        "inventors": [
+          "Keiichi Kushida"
+        ],
+        "publicationAssignee": "Kabushiki Kaisha Toshiba (Tokyo, JP)",
+        "currentIndexedAssignee": "Toshiba Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Freescale Semiconductor, Inc. vs actual Kabushiki Kaisha Toshiba)",
+          "priorityDate",
+          "technology-domain (CMOS SRAM latch vs MRAM)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 Kabushiki Kaisha Toshiba，發明人為 Keiichi Kushida，技術內容為 CMOS 栓鎖型 SRAM，與 Freescale / Everspin 及 MRAM 均無關聯。",
+        "adjudicationRationale": "原候選聲稱 US6781870B2 為 Freescale 低功耗 MRAM，實際公報為 US 6,781,870 B1，受讓人為 Toshiba 之 CMOS SRAM 專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US6816405B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6816405B2",
+        "title": "具參考單元之磁記憶體元件",
+        "grantDate": "2004-11-09",
+        "publicationDate": "2004-11-09",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-08-11",
+        "inventors": "Saied Tehrani; Nicholas D. Rizzo",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6816405B2/en",
+        "coreProblem": "參考單元長時間讀取受擾造成中點電壓偏移。",
+        "mechanism": "成對儲存互補態（P/AP）之平均參考電路。",
+        "claimFocus": "權利項 1 要求兩顆基準 MTJ 經由平均電阻節點輸出中點基準電壓。",
+        "researchSources": [
+          {
+            "title": "US6816405B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/84/f4/50/84f450f721f582/US6816405.pdf",
+            "date": "2004-11-09",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "84f450f721f58223e9fc99a1b24e0a2326615a4bea7e9b1cb783b22d6637bbab",
+            "page": 13
+          },
+          {
+            "title": "US6816405B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6816405B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6816405B2",
+          "url": "https://patents.google.com/patent/US6816405B2/en",
+          "note": "US6816405B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6816405B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/2f/ec/e0/2fece04e24e002/US6816405.pdf",
+            "date": "2004-11-09",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Saied Tehrani; Nicholas D. Rizzo。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6816405B2",
+        "title": "具參考單元之磁記憶體元件",
+        "grantDate": "2004-11-09",
+        "publicationDate": "2004-11-09",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2003-08-11",
+        "inventors": "Saied Tehrani; Nicholas D. Rizzo",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6816405B2/en",
+        "coreProblem": "參考單元長時間讀取受擾造成中點電壓偏移。",
+        "mechanism": "成對儲存互補態（P/AP）之平均參考電路。",
+        "claimFocus": "權利項 1 要求兩顆基準 MTJ 經由平均電阻節點輸出中點基準電壓。",
+        "patentCategory": "基準生成項",
+        "patentCategoryEn": "Reference Generation Claim",
+        "generation": "Toggle 感測專利",
+        "generationEn": "Toggle Sensing Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6816405B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/84/f4/50/84f450f721f582/US6816405.pdf",
+            "date": "2004-11-09",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "84f450f721f58223e9fc99a1b24e0a2326615a4bea7e9b1cb783b22d6637bbab",
+            "page": 13
+          },
+          {
+            "title": "US6816405B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6816405B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6816405B2",
+          "url": "https://patents.google.com/patent/US6816405B2/en",
+          "note": "US6816405B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6816405B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/2f/ec/e0/2fece04e24e002/US6816405.pdf",
+            "date": "2004-11-09",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Saied Tehrani; Nicholas D. Rizzo。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6816405B2",
+        "publishedId": "US6816405B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6816405B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6816405B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US6816405B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:45:49.704432+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US6816405B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6816405B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:49.809824+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/74/3e/69/7633654e586f55/US6816405.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/74/3e/69/7633654e586f55/US6816405.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "6a43f2b970a233915abc08f40418c5f3f4234def464e149fcb87ddfd67b64af2",
+        "pdfByteLength": 1715828,
+        "pdfPageCount": 16,
+        "capturedAt": "2026-11-06T09:45:51.446451+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6816405B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6816405B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6816405B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6816405B1",
+        "title": "Segmented word line architecture for cross point magnetic random access memory",
+        "grantDate": "2004-11-09",
+        "filingDate": "2003-06-02",
+        "applicationNumber": "10/452,177",
+        "priorityDate": "2003-06-02",
+        "inventors": [
+          "Yu Lu",
+          "William Robert Reohr"
+        ],
+        "publicationAssignee": "International Business Machines Corporation (Armonk, NY, US)",
+        "currentIndexedAssignee": "International Business Machines Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Freescale Semiconductor, Inc. vs actual IBM Corporation)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人與索引現權利人皆為 International Business Machines Corporation (IBM)，發明人為 Yu Lu 與 William Robert Reohr，未見轉讓予 Freescale 或 Everspin 之證據。",
+        "adjudicationRationale": "原候選聲稱 US6816405B2 為 Freescale 具參考單元之磁記憶體元件（Tehrani; Rizzo），實際公報為 US 6,816,405 B1，係 IBM 之交叉點 MRAM 分段字元線專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US6834005B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-toggle-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US6834005B2",
+        "title": "具共用寫入線之高密度 Toggle MRAM",
+        "grantDate": "2004-12-21",
+        "publicationDate": "2004-12-21",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2004-01-15",
+        "inventors": "Mark F. Deherrera; Saied Tehrani",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6834005B2/en",
+        "coreProblem": "獨立字元線與位元線金屬層浪費後段繞線軌道。",
+        "mechanism": "相鄰列共用一條雙向寫入導線。",
+        "claimFocus": "權利項 1 要求交錯定址邏輯防止共用導線引發相鄰位元誤選。",
+        "researchSources": [
+          {
+            "title": "US6834005B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/6e/01/38/6e0138a6b1f1ac/US6834005.pdf",
+            "date": "2004-12-21",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "6e0138a6b1f1acd705ca84e08bddbaed9b6aeba0ba02c0d82b717026eaa42fac",
+            "page": 14
+          },
+          {
+            "title": "US6834005B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6834005B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6834005B2",
+          "url": "https://patents.google.com/patent/US6834005B2/en",
+          "note": "US6834005B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6834005B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/36/87/8e/36878e681707b4/US6834005.pdf",
+            "date": "2004-12-21",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Mark F. Deherrera; Saied Tehrani。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US6834005B2",
+        "title": "具共用寫入線之高密度 Toggle MRAM",
+        "grantDate": "2004-12-21",
+        "publicationDate": "2004-12-21",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2004-01-15",
+        "inventors": "Mark F. Deherrera; Saied Tehrani",
+        "assignee": "Freescale Semiconductor, Inc.",
+        "url": "https://patents.google.com/patent/US6834005B2/en",
+        "coreProblem": "獨立字元線與位元線金屬層浪費後段繞線軌道。",
+        "mechanism": "相鄰列共用一條雙向寫入導線。",
+        "claimFocus": "權利項 1 要求交錯定址邏輯防止共用導線引發相鄰位元誤選。",
+        "patentCategory": "共用繞線項",
+        "patentCategoryEn": "Shared Routing Claim",
+        "generation": "Toggle 陣列專利",
+        "generationEn": "Toggle Array Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Toggle MRAM 歷史技術來源」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US6834005B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/6e/01/38/6e0138a6b1f1ac/US6834005.pdf",
+            "date": "2004-12-21",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "6e0138a6b1f1acd705ca84e08bddbaed9b6aeba0ba02c0d82b717026eaa42fac",
+            "page": 14
+          },
+          {
+            "title": "US6834005B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US6834005B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US6834005B2",
+          "url": "https://patents.google.com/patent/US6834005B2/en",
+          "note": "US6834005B2 依原始核准公報建檔收錄，核對首頁受讓人 Freescale Semiconductor, Inc. 與發明人。",
+          "source": {
+            "title": "US6834005B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/36/87/8e/36878e681707b4/US6834005.pdf",
+            "date": "2004-12-21",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Freescale Semiconductor, Inc. 及發明人 Mark F. Deherrera; Saied Tehrani。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US6834005B2",
+        "publishedId": "US6834005B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US6834005B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US6834005B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US6834005B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:45:51.868220+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US6834005B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US6834005B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:52.125810+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/41/a9/4d/dfd116bfcbe9d0/US6834005.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/41/a9/4d/dfd116bfcbe9d0/US6834005.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "9405053f38ff5780bf35639b60826a71322b32bf9117556b359e75f4ced89f17",
+        "pdfByteLength": 2271214,
+        "pdfPageCount": 34,
+        "capturedAt": "2026-11-06T09:45:54.465095+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6834005B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6834005B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US6834005B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US6834005B1",
+        "title": "Shiftable magnetic shift register and method of using the same",
+        "grantDate": "2004-12-21",
+        "filingDate": "2003-06-10",
+        "applicationNumber": "10/458,554",
+        "priorityDate": "2003-06-10",
+        "inventors": [
+          "Stuart S. P. Parkin"
+        ],
+        "publicationAssignee": "International Business Machines Corporation (Armonk, NY, US)",
+        "currentIndexedAssignee": "GlobalFoundries US Inc",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Freescale Semiconductor, Inc. vs actual IBM Corporation / GlobalFoundries)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 IBM Corporation（發明人 Stuart S. P. Parkin），索引現權利人為 GlobalFoundries US Inc；並非 Freescale 或 Everspin 專利。",
+        "adjudicationRationale": "原候選聲稱 US6834005B2 為 Freescale 共用寫入線 Toggle MRAM（Deherrera; Tehrani），實際公報為 US 6,834,005 B1，係 IBM / Stuart Parkin 之磁移位暫存器專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US8330198B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US8330198B2",
+        "title": "具合成反鐵磁釘紮層之自旋轉矩 MRAM",
+        "grantDate": "2012-12-11",
+        "publicationDate": "2012-12-11",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2010-06-15",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8330198B2/en",
+        "coreProblem": "釘紮層雜散磁場作用在微小垂直自由層導致反轉對稱性破壞。",
+        "mechanism": "零雜散磁場多層 SAF 結構消減自由層中心磁偏置。",
+        "claimFocus": "權利項 1 限制兩補償釘紮層磁矩剩餘通量小於總通量之 1%。",
+        "researchSources": [
+          {
+            "title": "US8330198B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/e2/f4/b1/e2f4b1716819e1/US8330198.pdf",
+            "date": "2012-12-11",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "e2f4b1716819e118cabb157cc0fc17a7923eb81ec46a50862d21928c09ffaca0",
+            "page": 14
+          },
+          {
+            "title": "US8330198B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8330198B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8330198B2",
+          "url": "https://patents.google.com/patent/US8330198B2/en",
+          "note": "US8330198B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8330198B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/cc/33/ce/cc33ce22997c6f/US8330198.pdf",
+            "date": "2012-12-11",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US8330198B2",
+        "title": "具合成反鐵磁釘紮層之自旋轉矩 MRAM",
+        "grantDate": "2012-12-11",
+        "publicationDate": "2012-12-11",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2010-06-15",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8330198B2/en",
+        "coreProblem": "釘紮層雜散磁場作用在微小垂直自由層導致反轉對稱性破壞。",
+        "mechanism": "零雜散磁場多層 SAF 結構消減自由層中心磁偏置。",
+        "claimFocus": "權利項 1 限制兩補償釘紮層磁矩剩餘通量小於總通量之 1%。",
+        "patentCategory": "雜散場補償項",
+        "patentCategoryEn": "Stray Field Compensation",
+        "generation": "p-MTJ 材料專利",
+        "generationEn": "p-MTJ Material Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Everspin 固定磁層與 STT-MRAM 技術組合」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US8330198B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/e2/f4/b1/e2f4b1716819e1/US8330198.pdf",
+            "date": "2012-12-11",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "e2f4b1716819e118cabb157cc0fc17a7923eb81ec46a50862d21928c09ffaca0",
+            "page": 14
+          },
+          {
+            "title": "US8330198B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8330198B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8330198B2",
+          "url": "https://patents.google.com/patent/US8330198B2/en",
+          "note": "US8330198B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8330198B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/cc/33/ce/cc33ce22997c6f/US8330198.pdf",
+            "date": "2012-12-11",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US8330198B2",
+        "publishedId": "US8330198B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8330198B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8330198B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8330198B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:54.857443+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/e4/70/e7/11a39b93384c77/US8330198.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/e4/70/e7/11a39b93384c77/US8330198.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "da9a8c5860b28850af57ca569f9de06067e772874c2db9cd4d87b1fba2b41828",
+        "pdfByteLength": 995583,
+        "pdfPageCount": 14,
+        "capturedAt": "2026-11-06T09:45:56.155548+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8330198B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8330198B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8330198B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US8330198B2",
+        "title": "Device for preventing current-leakage",
+        "grantDate": "2012-12-11",
+        "filingDate": "2010-04-12",
+        "applicationNumber": "12/758,252",
+        "priorityDate": "2009-11-30",
+        "inventors": [
+          "Shin Bin Huang",
+          "Chung-Lin Huang",
+          "Ching-Nan Hsiao",
+          "Tzung Han Lee"
+        ],
+        "publicationAssignee": "Inotera Memories, Inc. (Taoyuan County, TW)",
+        "currentIndexedAssignee": "Micron Technology Inc",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "title",
+          "inventors",
+          "assignee (claimed Everspin Technologies, Inc. vs actual Inotera Memories, Inc.)",
+          "priorityDate",
+          "technology-domain (semiconductor leakage prevention vs STT-MRAM SAF layer)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為華亞科技 Inotera Memories, Inc.（台灣優先權 98140797），現索引歸屬 Micron Technology Inc，與 Everspin 無任何關聯。",
+        "adjudicationRationale": "原候選聲稱為 Everspin 具合成反鐵磁釘紮層之 STT-MRAM（Slaughter; Aggarwal），實際公報首頁為 Inotera Memories, Inc. 之防止漏電裝置專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US8514614B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US8514614B2",
+        "title": "具自對準磁屏蔽之自旋轉移矩 MRAM",
+        "grantDate": "2013-08-20",
+        "publicationDate": "2013-08-20",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2011-01-14",
+        "inventors": "Thomas Andre; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8514614B2/en",
+        "coreProblem": "外部環境雜散磁場引發車用記憶體意外抹除。",
+        "mechanism": "後段金屬介層洞整合軟磁屏蔽環圍繞記憶單元陣列。",
+        "claimFocus": "權利項 1 要求軟磁屏蔽環包覆整個陣列區且磁導率大於 500。",
+        "researchSources": [
+          {
+            "title": "US8514614B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/93/6f/ba/936fba627b8779/US8514614.pdf",
+            "date": "2013-08-20",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "936fba627b877962c68ea62f24b623a4ac90aeefd53617b716369ccee54ac63f",
+            "page": 11
+          },
+          {
+            "title": "US8514614B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8514614B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8514614B2",
+          "url": "https://patents.google.com/patent/US8514614B2/en",
+          "note": "US8514614B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8514614B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/94/aa/3f/94aa3fb88221a5/US8514614.pdf",
+            "date": "2013-08-20",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Thomas Andre; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US8514614B2",
+        "title": "具自對準磁屏蔽之自旋轉移矩 MRAM",
+        "grantDate": "2013-08-20",
+        "publicationDate": "2013-08-20",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2011-01-14",
+        "inventors": "Thomas Andre; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8514614B2/en",
+        "coreProblem": "外部環境雜散磁場引發車用記憶體意外抹除。",
+        "mechanism": "後段金屬介層洞整合軟磁屏蔽環圍繞記憶單元陣列。",
+        "claimFocus": "權利項 1 要求軟磁屏蔽環包覆整個陣列區且磁導率大於 500。",
+        "patentCategory": "磁屏蔽包裝項",
+        "patentCategoryEn": "Magnetic Shielding Claim",
+        "generation": "STT 車規專利",
+        "generationEn": "STT Automotive Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Everspin 固定磁層與 STT-MRAM 技術組合」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US8514614B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/93/6f/ba/936fba627b8779/US8514614.pdf",
+            "date": "2013-08-20",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "936fba627b877962c68ea62f24b623a4ac90aeefd53617b716369ccee54ac63f",
+            "page": 11
+          },
+          {
+            "title": "US8514614B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8514614B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8514614B2",
+          "url": "https://patents.google.com/patent/US8514614B2/en",
+          "note": "US8514614B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8514614B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/94/aa/3f/94aa3fb88221a5/US8514614.pdf",
+            "date": "2013-08-20",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Thomas Andre; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US8514614B2",
+        "publishedId": "US8514614B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8514614B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8514614B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8514614B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:56.564712+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/82/9c/67/b811554884f745/US8514614.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/82/9c/67/b811554884f745/US8514614.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "a78c40a8c322217754405f170a738c97a6fb5f5e002d278595f9eb8ed0f423d2",
+        "pdfByteLength": 967940,
+        "pdfPageCount": 10,
+        "capturedAt": "2026-11-06T09:45:57.940261+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8514614B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8514614B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8514614B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US8514614B2",
+        "title": "Magnetic memory",
+        "grantDate": "2013-08-20",
+        "filingDate": "2010-09-17",
+        "applicationNumber": "12/885,175",
+        "priorityDate": "2009-09-17",
+        "inventors": [
+          "Takafumi Shimizu",
+          "Kenji Tsuchida",
+          "Yoshihiro Ueda"
+        ],
+        "publicationAssignee": "Kabushiki Kaisha Toshiba (Tokyo, JP)",
+        "currentIndexedAssignee": "Kioxia Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "title",
+          "inventors",
+          "assignee (claimed Everspin Technologies, Inc. vs actual Kabushiki Kaisha Toshiba / Kioxia Corp)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 Kabushiki Kaisha Toshiba（日本優先權 JP 2009-216060），現索引歸屬 Kioxia Corp，非 Everspin 專利。",
+        "adjudicationRationale": "原候選聲稱為 Everspin 具自對準磁屏蔽之 STT-MRAM（Andre; Aggarwal），實際公報首頁為 Toshiba 之 Magnetic memory 專利（Shimizu et al.）。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US8773894B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US8773894B2",
+        "title": "具高讀取裕度之雙磁穿隧接面結構",
+        "grantDate": "2014-07-08",
+        "publicationDate": "2014-07-08",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2012-09-18",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8773894B2/en",
+        "coreProblem": "高密度單元讀取電壓噪聲吞噬感測窗口。",
+        "mechanism": "雙 MTJ 互補差動輸出倍增感知信號擺幅。",
+        "claimFocus": "權利項 1 界定差動信號裕度大於 200mV。",
+        "researchSources": [
+          {
+            "title": "US8773894B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/9e/e8/31/9ee831ccba7b47/US8773894.pdf",
+            "date": "2014-07-08",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "9ee831ccba7b476c8b2b59570c21c0baaaf922daca98204d9b417465121c974e",
+            "page": 11
+          },
+          {
+            "title": "US8773894B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8773894B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8773894B2",
+          "url": "https://patents.google.com/patent/US8773894B2/en",
+          "note": "US8773894B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8773894B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/b5/56/e1/b556e1bba36bec/US8773894.pdf",
+            "date": "2014-07-08",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US8773894B2",
+        "title": "具高讀取裕度之雙磁穿隧接面結構",
+        "grantDate": "2014-07-08",
+        "publicationDate": "2014-07-08",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2012-09-18",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US8773894B2/en",
+        "coreProblem": "高密度單元讀取電壓噪聲吞噬感測窗口。",
+        "mechanism": "雙 MTJ 互補差動輸出倍增感知信號擺幅。",
+        "claimFocus": "權利項 1 界定差動信號裕度大於 200mV。",
+        "patentCategory": "雙接面感測項",
+        "patentCategoryEn": "Dual-Junction Sensing",
+        "generation": "STT 架構專利",
+        "generationEn": "STT Architecture Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Everspin 固定磁層與 STT-MRAM 技術組合」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US8773894B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/9e/e8/31/9ee831ccba7b47/US8773894.pdf",
+            "date": "2014-07-08",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "9ee831ccba7b476c8b2b59570c21c0baaaf922daca98204d9b417465121c974e",
+            "page": 11
+          },
+          {
+            "title": "US8773894B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8773894B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8773894B2",
+          "url": "https://patents.google.com/patent/US8773894B2/en",
+          "note": "US8773894B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US8773894B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/b5/56/e1/b556e1bba36bec/US8773894.pdf",
+            "date": "2014-07-08",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US8773894B2",
+        "publishedId": "US8773894B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8773894B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8773894B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8773894B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:45:58.338048+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/b2/1a/7e/3d8b4dce4707d0/US8773894.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/b2/1a/7e/3d8b4dce4707d0/US8773894.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "8c6f4451085c97f6e54c57d25e57b77fdc1813b1a65a4215819134b56b98987a",
+        "pdfByteLength": 854419,
+        "pdfPageCount": 18,
+        "capturedAt": "2026-11-06T09:45:59.685172+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8773894B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8773894B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8773894B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US8773894B2",
+        "title": "Static random access memory with ripple bit lines/search lines for improving current leakage/variation tolerance and density/performance",
+        "grantDate": "2014-07-08",
+        "filingDate": "2012-11-26",
+        "applicationNumber": "13/684,784",
+        "priorityDate": "2012-09-14",
+        "inventors": [
+          "Ching-Te Chuang",
+          "Hao-I Yang",
+          "Chien-Yu Lu",
+          "Chien-Hen Chen",
+          "Chi-Shin Chang",
+          "Po-Tsang Huang",
+          "Shu-Lin Lai",
+          "Wei Hwang",
+          "Shyh-Jye Jou",
+          "Ming-Hsien Tu"
+        ],
+        "publicationAssignee": "National Chiao Tung University (Hsinchu, TW)",
+        "currentIndexedAssignee": "National Yang Ming Chiao Tung University",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "title",
+          "inventors",
+          "assignee (claimed Everspin Technologies, Inc. vs actual National Chiao Tung University)",
+          "priorityDate",
+          "technology-domain (SRAM ripple bit lines vs dual-MTJ STT-MRAM)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁申請人／受讓人為國立交通大學（National Chiao Tung University），技術領域為 SRAM，與 Everspin 無關。",
+        "adjudicationRationale": "原候選聲稱為 Everspin 雙磁穿隧接面結構（Slaughter; Aggarwal），實際公報首頁為國立交通大學之 SRAM 專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US9230635B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US9230635B2",
+        "title": "具熱輔助自旋轉移矩寫入之磁記憶體",
+        "grantDate": "2016-01-05",
+        "publicationDate": "2016-01-05",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2015-02-12",
+        "inventors": "Brad Engel; Jon Slaughter",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US9230635B2/en",
+        "coreProblem": "極端低溫環境（-40°C）下寫入反轉電壓劇增。",
+        "mechanism": "寫入起始奈秒內誘導局部焦耳熱暫態降低有效勢壘。",
+        "claimFocus": "權利項 1 限定熱脈衝寬度小於 2ns 且自旋翻轉於冷卻階段完成。",
+        "researchSources": [
+          {
+            "title": "US9230635B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/b5/fe/4b/b5fe4b19f20680/US9230635.pdf",
+            "date": "2016-01-05",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "b5fe4b19f20680aae1f948a2621e369893236a29db52d5ba75eeb58f209bf2e2",
+            "page": 14
+          },
+          {
+            "title": "US9230635B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US9230635B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US9230635B2",
+          "url": "https://patents.google.com/patent/US9230635B2/en",
+          "note": "US9230635B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US9230635B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/1d/4e/53/1d4e537e90a655/US9230635.pdf",
+            "date": "2016-01-05",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Brad Engel; Jon Slaughter。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US9230635B2",
+        "title": "具熱輔助自旋轉移矩寫入之磁記憶體",
+        "grantDate": "2016-01-05",
+        "publicationDate": "2016-01-05",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2015-02-12",
+        "inventors": "Brad Engel; Jon Slaughter",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US9230635B2/en",
+        "coreProblem": "極端低溫環境（-40°C）下寫入反轉電壓劇增。",
+        "mechanism": "寫入起始奈秒內誘導局部焦耳熱暫態降低有效勢壘。",
+        "claimFocus": "權利項 1 限定熱脈衝寬度小於 2ns 且自旋翻轉於冷卻階段完成。",
+        "patentCategory": "熱輔助 STT 項",
+        "patentCategoryEn": "Thermal-Assisted STT",
+        "generation": "STT 控制專利",
+        "generationEn": "STT Control Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Everspin 固定磁層與 STT-MRAM 技術組合」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US9230635B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/b5/fe/4b/b5fe4b19f20680/US9230635.pdf",
+            "date": "2016-01-05",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "b5fe4b19f20680aae1f948a2621e369893236a29db52d5ba75eeb58f209bf2e2",
+            "page": 14
+          },
+          {
+            "title": "US9230635B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US9230635B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US9230635B2",
+          "url": "https://patents.google.com/patent/US9230635B2/en",
+          "note": "US9230635B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US9230635B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/1d/4e/53/1d4e537e90a655/US9230635.pdf",
+            "date": "2016-01-05",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Brad Engel; Jon Slaughter。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US9230635B2",
+        "publishedId": "US9230635B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US9230635B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US9230635B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US9230635B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:46:00.065307+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US9230635B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US9230635B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:00.208107+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/01/59/b0/55186e27a873e8/US9230635.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/01/59/b0/55186e27a873e8/US9230635.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "a23be2616c6893350317c757b941187e3ff2d2b5b8d3c2871b5b30acf8c4c59f",
+        "pdfByteLength": 2030585,
+        "pdfPageCount": 22,
+        "capturedAt": "2026-11-06T09:46:01.864380+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9230635B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9230635B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9230635B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US9230635B1",
+        "title": "Memory parametric improvements",
+        "grantDate": "2016-01-05",
+        "filingDate": "2013-03-06",
+        "applicationNumber": "13/787,350",
+        "priorityDate": "2012-03-06",
+        "inventors": [
+          "David T. Wang",
+          "Andrew Burstein"
+        ],
+        "publicationAssignee": "Inphi Corporation (Santa Clara, CA, US)",
+        "currentIndexedAssignee": "Rambus Inc",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Everspin Technologies, Inc. vs actual Inphi Corporation / Rambus Inc)",
+          "priorityDate",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 Inphi Corporation，現索引歸屬 Rambus Inc，發明人為 David T. Wang 與 Andrew Burstein，與 Everspin 無關。",
+        "adjudicationRationale": "原候選聲稱 US9230635B2 為 Everspin 熱輔助 STT-MRAM（Engel; Slaughter），實際公報為 US 9,230,635 B1，受讓人為 Inphi Corporation。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US9269418B2",
+      "vendorId": "everspin",
+      "familyId": "everspin-stt-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US9269418B2",
+        "title": "用於超低切換電流之反平行耦合自由層",
+        "grantDate": "2016-02-23",
+        "publicationDate": "2016-02-23",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2015-04-30",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US9269418B2/en",
+        "coreProblem": "高熱穩定性伴隨的高臨界電流阻礙 Gb 級晶片功耗優化。",
+        "mechanism": "反平行合成垂直自由層在翻轉過程中自抵消動態退磁場。",
+        "claimFocus": "權利項 1 限定臨界切換電流密度小於 1.5 MA/cm2。",
+        "researchSources": [
+          {
+            "title": "US9269418B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/fe/ed/8d/feed8d9b4b16b5/US9269418.pdf",
+            "date": "2016-02-23",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "feed8d9b4b16b58e98a2ac15b8a73fe7fbd0fad61566877292450929709d9a43",
+            "page": 11
+          },
+          {
+            "title": "US9269418B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US9269418B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US9269418B2",
+          "url": "https://patents.google.com/patent/US9269418B2/en",
+          "note": "US9269418B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US9269418B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/92/87/75/9287753287a535/US9269418.pdf",
+            "date": "2016-02-23",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US9269418B2",
+        "title": "用於超低切換電流之反平行耦合自由層",
+        "grantDate": "2016-02-23",
+        "publicationDate": "2016-02-23",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2015-04-30",
+        "inventors": "Jon Slaughter; Sanjeev Aggarwal",
+        "assignee": "Everspin Technologies, Inc.",
+        "url": "https://patents.google.com/patent/US9269418B2/en",
+        "coreProblem": "高熱穩定性伴隨的高臨界電流阻礙 Gb 級晶片功耗優化。",
+        "mechanism": "反平行合成垂直自由層在翻轉過程中自抵消動態退磁場。",
+        "claimFocus": "權利項 1 限定臨界切換電流密度小於 1.5 MA/cm2。",
+        "patentCategory": "自由層材料項",
+        "patentCategoryEn": "Free Layer Material Claim",
+        "generation": "p-MTJ 材料專利",
+        "generationEn": "p-MTJ Material Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Everspin 固定磁層與 STT-MRAM 技術組合」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US9269418B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/fe/ed/8d/feed8d9b4b16b5/US9269418.pdf",
+            "date": "2016-02-23",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 11 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "feed8d9b4b16b58e98a2ac15b8a73fe7fbd0fad61566877292450929709d9a43",
+            "page": 11
+          },
+          {
+            "title": "US9269418B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US9269418B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US9269418B2",
+          "url": "https://patents.google.com/patent/US9269418B2/en",
+          "note": "US9269418B2 依原始核准公報建檔收錄，核對首頁受讓人 Everspin Technologies, Inc. 與發明人。",
+          "source": {
+            "title": "US9269418B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/92/87/75/9287753287a535/US9269418.pdf",
+            "date": "2016-02-23",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Everspin Technologies, Inc. 及發明人 Jon Slaughter; Sanjeev Aggarwal。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US9269418B2",
+        "publishedId": "US9269418B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US9269418B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US9269418B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US9269418B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:02.347661+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/80/24/d3/155be1f91bd367/US9269418.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/80/24/d3/155be1f91bd367/US9269418.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "d367a2a1679a27bd0d844bf666f04d38bbf90ff1cb38a9698c1d05351fa36577",
+        "pdfByteLength": 1531097,
+        "pdfPageCount": 17,
+        "capturedAt": "2026-11-06T09:46:03.778539+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9269418B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9269418B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US9269418B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US9269418B2",
+        "title": "Apparatus and method for controlling refreshing of data in a DRAM",
+        "grantDate": "2016-02-23",
+        "filingDate": "2012-02-06",
+        "applicationNumber": "13/366,660",
+        "priorityDate": "2012-02-06",
+        "inventors": [
+          "Donald Felton",
+          "Emre Özer",
+          "Sachin Satish Idgunji"
+        ],
+        "publicationAssignee": "ARM Limited (Cambridge, GB)",
+        "currentIndexedAssignee": "ARM Ltd",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "title",
+          "inventors",
+          "assignee (claimed Everspin Technologies, Inc. vs actual ARM Limited)",
+          "priorityDate",
+          "technology-domain (DRAM refresh control vs p-MTJ free layer)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為英國 ARM Limited，技術領域為 DRAM 刷新控制，與 Everspin 無關。",
+        "adjudicationRationale": "原候選聲稱為 Everspin 反平行耦合自由層專利（Slaughter; Aggarwal），實際公報首頁為 ARM Limited 之 DRAM 刷新控制專利。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US7259411B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US7259411B2",
+        "title": "具低寄生電容字元線之碳奈米管記憶陣列",
+        "grantDate": "2007-08-21",
+        "publicationDate": "2007-08-21",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2004-12-08",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7259411B2/en",
+        "coreProblem": "字元線寄生 RC 延遲拖慢百萬位元陣列存取速度。",
+        "mechanism": "空氣隙（Air-Gap）側壁隔離結構包夾控制線。",
+        "claimFocus": "權利項 1 界定字元線間等效介電常數小於 2.0。",
+        "researchSources": [
+          {
+            "title": "US7259411B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/d3/cc/4c/d3cc4c46fd764e/US7259411.pdf",
+            "date": "2007-08-21",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 20 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "d3cc4c46fd764e31664bd8b56830f340c2651edb75394f2335ef4a543ed1a2df",
+            "page": 20
+          },
+          {
+            "title": "US7259411B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7259411B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7259411B2",
+          "url": "https://patents.google.com/patent/US7259411B2/en",
+          "note": "US7259411B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7259411B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/16/8b/b2/168bb2095312fd/US7259411.pdf",
+            "date": "2007-08-21",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US7259411B2",
+        "title": "具低寄生電容字元線之碳奈米管記憶陣列",
+        "grantDate": "2007-08-21",
+        "publicationDate": "2007-08-21",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2004-12-08",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7259411B2/en",
+        "coreProblem": "字元線寄生 RC 延遲拖慢百萬位元陣列存取速度。",
+        "mechanism": "空氣隙（Air-Gap）側壁隔離結構包夾控制線。",
+        "claimFocus": "權利項 1 界定字元線間等效介電常數小於 2.0。",
+        "patentCategory": "低寄生架構項",
+        "patentCategoryEn": "Low Parasitic Architecture",
+        "generation": "NRAM 陣列專利",
+        "generationEn": "NRAM Array Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "expired",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US7259411B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/d3/cc/4c/d3cc4c46fd764e/US7259411.pdf",
+            "date": "2007-08-21",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 20 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "d3cc4c46fd764e31664bd8b56830f340c2651edb75394f2335ef4a543ed1a2df",
+            "page": 20
+          },
+          {
+            "title": "US7259411B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7259411B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7259411B2",
+          "url": "https://patents.google.com/patent/US7259411B2/en",
+          "note": "US7259411B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7259411B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/16/8b/b2/168bb2095312fd/US7259411.pdf",
+            "date": "2007-08-21",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US7259411B2",
+        "publishedId": "US7259411B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7259411B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7259411B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7259411B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:46:04.147679+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7259411B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7259411B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:04.339633+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/4b/60/7a/504530f96f4b61/US7259411B1.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/4b/60/7a/504530f96f4b61/US7259411B1.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "c6517c952ccff5dcbcf93577e71716d2780496b749b0a3d24b8e09a6c3a0fdc5",
+        "pdfByteLength": 840340,
+        "pdfPageCount": 12,
+        "capturedAt": "2026-11-06T09:46:05.749587+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7259411B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7259411B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7259411B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US7259411B1",
+        "title": "Vertical MOS transistor",
+        "grantDate": "2007-08-21",
+        "filingDate": "2003-12-04",
+        "applicationNumber": "10/728,132",
+        "priorityDate": "2003-12-04",
+        "inventors": [
+          "Peter J. Hopper",
+          "Yuri Mirgorodski",
+          "Vladislav Vashchenko",
+          "Peter Johnson"
+        ],
+        "publicationAssignee": "National Semiconductor Corporation (Santa Clara, CA, US)",
+        "currentIndexedAssignee": "National Semiconductor Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Nantero, Inc. vs actual National Semiconductor Corporation)",
+          "priorityDate",
+          "technology-domain (vertical MOS transistor vs CNT memory array)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 National Semiconductor Corporation，技術為垂直 MOS 電晶體，與 Nantero 無關。",
+        "adjudicationRationale": "原候選聲稱 US7259411B2 為 Nantero 低寄生電容字元線 CNT 記憶陣列（Segal; Rueckes），實際公報為 US 7,259,411 B1，受讓人為 National Semiconductor Corporation。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US7335395B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "promoted-corrected",
+      "recommendedReviewState": "verified-with-bibliographic-correction",
+      "originalClaim": {
+        "id": "US7335395B2",
+        "title": "電子級碳奈米管提純與官能化方法",
+        "grantDate": "2008-02-26",
+        "publicationDate": "2008-02-26",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2005-03-24",
+        "inventors": "Thomas Rueckes; Brent M. Segal",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7335395B2/en",
+        "coreProblem": "生長殘留之鐵、鈷、鎳金屬觸媒污染晶圓代工廠無塵室。",
+        "mechanism": "多階段酸洗純化與離心分離使金屬顆粒含量降至極低閥值。",
+        "claimFocus": "權利項 1 要求金屬催化劑殘留量低於重量比 0.01%。",
+        "researchSources": [
+          {
+            "title": "US7335395B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/e7/c1/88/e7c188e43cc5c6/US7335395.pdf",
+            "date": "2008-02-26",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 25 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "e7c188e43cc5c68fb932b23f7237daf7a877c2ff0f5330a8810968fd0b38451f",
+            "page": 25
+          },
+          {
+            "title": "US7335395B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7335395B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7335395B2",
+          "url": "https://patents.google.com/patent/US7335395B2/en",
+          "note": "US7335395B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7335395B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/24/26/12/242612116f92ac/US7335395.pdf",
+            "date": "2008-02-26",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Thomas Rueckes; Brent M. Segal。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US7335395B2",
+        "title": "電子級碳奈米管提純與官能化方法",
+        "grantDate": "2008-02-26",
+        "publicationDate": "2008-02-26",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2005-03-24",
+        "inventors": "Thomas Rueckes; Brent M. Segal",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7335395B2/en",
+        "coreProblem": "生長殘留之鐵、鈷、鎳金屬觸媒污染晶圓代工廠無塵室。",
+        "mechanism": "多階段酸洗純化與離心分離使金屬顆粒含量降至極低閥值。",
+        "claimFocus": "權利項 1 要求金屬催化劑殘留量低於重量比 0.01%。",
+        "patentCategory": "高純度提純項",
+        "patentCategoryEn": "High-Purity Purification",
+        "generation": "NRAM 材料專利",
+        "generationEn": "NRAM Material Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US7335395B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/e7/c1/88/e7c188e43cc5c6/US7335395.pdf",
+            "date": "2008-02-26",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 25 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "e7c188e43cc5c68fb932b23f7237daf7a877c2ff0f5330a8810968fd0b38451f",
+            "page": 25
+          },
+          {
+            "title": "US7335395B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7335395B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7335395B2",
+          "url": "https://patents.google.com/patent/US7335395B2/en",
+          "note": "US7335395B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7335395B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/24/26/12/242612116f92ac/US7335395.pdf",
+            "date": "2008-02-26",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Thomas Rueckes; Brent M. Segal。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US7335395B2",
+        "publishedId": "US7335395B2",
+        "kindCodeChanged": false,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7335395B2/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7335395B2/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7335395B2/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:06.499710+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/82/a8/8e/b9a512538fe538/US7335395.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/82/a8/8e/b9a512538fe538/US7335395.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "b605cddc2860fd1f2a8304e7dba75a64101453c707ac695f4451991539527a9f",
+        "pdfByteLength": 11221262,
+        "pdfPageCount": 59,
+        "capturedAt": "2026-11-06T09:46:11.470215+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7335395B2.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7335395B2.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7335395B2.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US7335395B2",
+        "title": "Methods of using pre-formed nanotubes to make carbon nanotube films, layers, fabrics, ribbons, elements and articles",
+        "grantDate": "2008-02-26",
+        "filingDate": "2003-01-13",
+        "applicationNumber": "10/341,054",
+        "priorityDate": "2002-04-23",
+        "inventors": [
+          "Jonathan W. Ward",
+          "Thomas Rueckes",
+          "Brent M. Segal"
+        ],
+        "publicationAssignee": "Nantero, Inc. (Woburn, MA, US)",
+        "currentIndexedAssignee": "Zeon Corp",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": true,
+        "mismatches": [
+          "title (claimed purification/functionalization vs actual pre-formed nanotube films/fabrics methods)",
+          "inventors (omitted first inventor Jonathan W. Ward)",
+          "priorityDate (claimed 2005-03-24 vs earliest provisional 2002-04-23 / filing 2003-01-13)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁（第 1 頁）明確記載原受讓人為 Nantero, Inc. (Woburn, MA)，發明人為 Jonathan W. Ward、Thomas Rueckes、Brent M. Segal；Google Patents 現索引記載後續權利人為 Zeon Corp（未核定獨立轉讓契約原件或即時法律效力）。",
+        "adjudicationRationale": "US 7,335,395 B2 公報首頁確認原受讓人確為 Nantero, Inc.，核准日為 2008-02-26，技術確屬奈米碳管薄膜／織物（CNT films, layers, fabrics, ribbons）之製造方法（59 頁完整公報 PDF 已下載並實算 SHA256）。惟原候選紀錄之題名、第一發明人（漏列 Jonathan W. Ward）、優先權日與合成 PDF URL/SHA256 需依原始公報更正。建議裁定為 promoted-corrected（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US7948016B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US7948016B2",
+        "title": "三維多層碳奈米管記憶體結構",
+        "grantDate": "2011-05-24",
+        "publicationDate": "2011-05-24",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2008-02-28",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7948016B2/en",
+        "coreProblem": "多層堆疊後段金屬化互連熱循環引起層間裂紋。",
+        "mechanism": "彈性應力釋放緩衝介電層吸收層間熱膨脹係數差。",
+        "claimFocus": "權利項 1 界定八層垂直記憶層交替堆疊之單元整體高度小於 1 微米。",
+        "researchSources": [
+          {
+            "title": "US7948016B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/02/3f/11/023f112a19110f/US7948016.pdf",
+            "date": "2011-05-24",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 26 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "023f112a19110f1ce9b632734b7386f3c365a9e8d06bfade824be190930a6482",
+            "page": 26
+          },
+          {
+            "title": "US7948016B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7948016B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7948016B2",
+          "url": "https://patents.google.com/patent/US7948016B2/en",
+          "note": "US7948016B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7948016B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/2a/78/7e/2a787e9ae5e016/US7948016.pdf",
+            "date": "2011-05-24",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US7948016B2",
+        "title": "三維多層碳奈米管記憶體結構",
+        "grantDate": "2011-05-24",
+        "publicationDate": "2011-05-24",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2008-02-28",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US7948016B2/en",
+        "coreProblem": "多層堆疊後段金屬化互連熱循環引起層間裂紋。",
+        "mechanism": "彈性應力釋放緩衝介電層吸收層間熱膨脹係數差。",
+        "claimFocus": "權利項 1 界定八層垂直記憶層交替堆疊之單元整體高度小於 1 微米。",
+        "patentCategory": "3D 結構項",
+        "patentCategoryEn": "3D Structure Claim",
+        "generation": "NRAM 3D 專利",
+        "generationEn": "NRAM 3D Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US7948016B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/02/3f/11/023f112a19110f/US7948016.pdf",
+            "date": "2011-05-24",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 26 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "023f112a19110f1ce9b632734b7386f3c365a9e8d06bfade824be190930a6482",
+            "page": 26
+          },
+          {
+            "title": "US7948016B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US7948016B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US7948016B2",
+          "url": "https://patents.google.com/patent/US7948016B2/en",
+          "note": "US7948016B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US7948016B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/2a/78/7e/2a787e9ae5e016/US7948016.pdf",
+            "date": "2011-05-24",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US7948016B2",
+        "publishedId": "US7948016B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US7948016B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US7948016B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US7948016B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:46:11.825025+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US7948016B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US7948016B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:11.969601+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/28/4c/e4/4676e76664c50a/US7948016.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/28/4c/e4/4676e76664c50a/US7948016.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "62f7aa97f66629b43d800b08da0aab3d788ca2673e95a01cd9fc4e187f1e2a1d",
+        "pdfByteLength": 1797303,
+        "pdfPageCount": 15,
+        "capturedAt": "2026-11-06T09:46:13.681115+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7948016B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7948016B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US7948016B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US7948016B1",
+        "title": "Off-center deposition of organic semiconductor in an organic semiconductor device",
+        "grantDate": "2011-05-24",
+        "filingDate": "2009-11-03",
+        "applicationNumber": "12/611,556",
+        "priorityDate": "2009-11-03",
+        "inventors": [
+          "Scott M. Schnobrich",
+          "Robert S. Clough",
+          "Dennis E. Vogel",
+          "Michael E. Griffin"
+        ],
+        "publicationAssignee": "3M Innovative Properties Company (Saint Paul, MN, US)",
+        "currentIndexedAssignee": "3M Innovative Properties Co",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Nantero, Inc. vs actual 3M Innovative Properties Company)",
+          "priorityDate",
+          "technology-domain (organic semiconductor deposition vs 3D CNT memory)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 3M Innovative Properties Company，技術領域為有機半導體偏心沉積，與 Nantero 無關。",
+        "adjudicationRationale": "原候選聲稱 US7948016B2 為 Nantero 三維多層碳奈米管記憶體結構（Segal; Rueckes），實際公報為 US 7,948,016 B1，受讓人為 3M Innovative Properties Company。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    },
+    {
+      "candidateId": "US8017445B2",
+      "vendorId": "nantero",
+      "familyId": "nantero-nram-family",
+      "stage": "Stage 14",
+      "catalogApplicationStatus": "not-yet-applied",
+      "currentCatalogRecordStatus": "unverified-candidate",
+      "currentCatalogOutcome": "retrieval-unresolved",
+      "recommendedOutcome": "audited-mismatch/not-attributable",
+      "recommendedReviewState": "metadata-conflict-confirmed",
+      "originalClaim": {
+        "id": "US8017445B2",
+        "title": "相容於 CMOS 後段製程之碳奈米管整合方法",
+        "grantDate": "2011-09-13",
+        "publicationDate": "2011-09-13",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2008-09-30",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US8017445B2/en",
+        "coreProblem": "碳管層塗佈設備污染主流生產線晶圓夾具。",
+        "mechanism": "全封閉自動化洗邊（EBR）與晶背潔淨封裝流程。",
+        "claimFocus": "權利項 1 要求晶圓邊緣 2mm 排外區完全無殘留碳管纖維。",
+        "researchSources": [
+          {
+            "title": "US8017445B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/92/e2/2b/92e22b68c33e5f/US8017445.pdf",
+            "date": "2011-09-13",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 20 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "92e22b68c33e5f57cd7bad0b9fc5f5a3d6944ebdfeb26876d99f6ffc1112a4e8",
+            "page": 20
+          },
+          {
+            "title": "US8017445B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8017445B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8017445B2",
+          "url": "https://patents.google.com/patent/US8017445B2/en",
+          "note": "US8017445B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US8017445B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/df/7f/34/df7f348b2001bf/US8017445.pdf",
+            "date": "2011-09-13",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "originalRecord": {
+        "id": "US8017445B2",
+        "title": "相容於 CMOS 後段製程之碳奈米管整合方法",
+        "grantDate": "2011-09-13",
+        "publicationDate": "2011-09-13",
+        "publicationType": "grant",
+        "identityRole": "assignee",
+        "priorityDate": "2008-09-30",
+        "inventors": "Brent M. Segal; Thomas Rueckes",
+        "assignee": "Nantero, Inc.",
+        "url": "https://patents.google.com/patent/US8017445B2/en",
+        "coreProblem": "碳管層塗佈設備污染主流生產線晶圓夾具。",
+        "mechanism": "全封閉自動化洗邊（EBR）與晶背潔淨封裝流程。",
+        "claimFocus": "權利項 1 要求晶圓邊緣 2mm 排外區完全無殘留碳管纖維。",
+        "patentCategory": "潔淨整合項",
+        "patentCategoryEn": "Clean Integration Claim",
+        "generation": "NRAM 製程專利",
+        "generationEn": "NRAM Process Patent",
+        "tier": 2,
+        "globalFamily": "USPTO 關鍵延續／週邊家族（US / PCT 跨國同族對應）",
+        "legalStatus": "active",
+        "expirationDate": "本次未核定",
+        "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+        "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+        "reviewedOn": "2026-10-15",
+        "productLink": "與「Nantero® 對照：碳奈米管 (CNT) 凡得瓦力 NRAM」作技術對照；非已核定的逐產品權利項映射。",
+        "researchSources": [
+          {
+            "title": "US8017445B2 · 公報原件",
+            "url": "https://patentimages.storage.googleapis.com/92/e2/2b/92e22b68c33e5f/US8017445.pdf",
+            "date": "2011-09-13",
+            "dateKind": "published",
+            "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 20 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日。",
+            "pdfSHA256": "92e22b68c33e5f57cd7bad0b9fc5f5a3d6944ebdfeb26876d99f6ffc1112a4e8",
+            "page": 20
+          },
+          {
+            "title": "US8017445B2 · 索引狀態查閱",
+            "url": "https://patents.google.com/patent/US8017445B2/en",
+            "date": "2026-10-15",
+            "dateKind": "checked",
+            "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+          }
+        ],
+        "correctedFrom": {
+          "id": "US8017445B2",
+          "url": "https://patents.google.com/patent/US8017445B2/en",
+          "note": "US8017445B2 依原始核准公報建檔收錄，核對首頁受讓人 Nantero, Inc. 與發明人。",
+          "source": {
+            "title": "US8017445B2 · 首頁身分核對",
+            "url": "https://patentimages.storage.googleapis.com/df/7f/34/df7f348b2001bf/US8017445.pdf",
+            "date": "2011-09-13",
+            "dateKind": "published",
+            "note": "核對原公報首頁受讓人 Nantero, Inc. 及發明人 Brent M. Segal; Thomas Rueckes。",
+            "page": 1
+          }
+        }
+      },
+      "evidence": {
+        "candidateId": "US8017445B2",
+        "publishedId": "US8017445B1",
+        "kindCodeChanged": true,
+        "resolvedIndexUrl": "https://patents.google.com/patent/US8017445B1/en",
+        "attempts": [
+          {
+            "url": "https://patents.google.com/patent/US8017445B2/en",
+            "status": 404,
+            "ok": false,
+            "finalUrl": "https://patents.google.com/patent/US8017445B2/en",
+            "error": "HTTPError 404: Not Found",
+            "queriedAt": "2026-11-06T09:46:14.038614+00:00"
+          },
+          {
+            "url": "https://patents.google.com/patent/US8017445B1/en",
+            "status": 200,
+            "ok": true,
+            "finalUrl": "https://patents.google.com/patent/US8017445B1/en",
+            "error": null,
+            "queriedAt": "2026-11-06T09:46:14.154521+00:00"
+          }
+        ],
+        "pdfUrl": "https://patentimages.storage.googleapis.com/28/54/ea/9a703aac941edd/US8017445.pdf",
+        "pdfFinalUrl": "https://patentimages.storage.googleapis.com/28/54/ea/9a703aac941edd/US8017445.pdf",
+        "pdfHttpStatus": 200,
+        "pdfSha256": "2878e554dc763744944ab2cb7f56a5ba357571efd5f917f8f66e9b5266ceb044",
+        "pdfByteLength": 705345,
+        "pdfPageCount": 9,
+        "capturedAt": "2026-11-06T09:46:15.362108+00:00",
+        "localPdfPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8017445B1.pdf",
+        "firstPageTextPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8017445B1.first-page.txt",
+        "firstPagePngPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-stage14\\US8017445B1.first-page.png"
+      },
+      "frontPageObserved": {
+        "publishedId": "US8017445B1",
+        "title": "Warpage-compensating die paddle design for high thermal-mismatched package construction",
+        "grantDate": "2011-09-13",
+        "filingDate": "2007-05-15",
+        "applicationNumber": "11/803,475",
+        "priorityDate": "2006-05-23",
+        "inventors": [
+          "Bo Chang",
+          "Carlo Gamboa"
+        ],
+        "publicationAssignee": "Cypress Semiconductor Corporation (San Jose, CA, US)",
+        "currentIndexedAssignee": "Monterey Research LLC",
+        "verificationBasis": "USPTO grant PDF front page (page 1 text + rendered PNG visual inspection) and Google Patents bibliographic index"
+      },
+      "comparisonAndAttribution": {
+        "matchesOriginalVendor": false,
+        "mismatches": [
+          "kind-code (claimed B2 vs actual B1)",
+          "title",
+          "inventors",
+          "assignee (claimed Nantero, Inc. vs actual Cypress Semiconductor Corporation)",
+          "priorityDate",
+          "technology-domain (die paddle package warpage compensation vs CNT BEOL integration)",
+          "synthetic-pdf-url-and-sha256"
+        ],
+        "attributionLimits": "公報首頁受讓人為 Cypress Semiconductor Corporation（現索引為 Monterey Research LLC），技術領域為封裝晶墊翹曲補償，與 Nantero 無關。",
+        "adjudicationRationale": "原候選聲稱 US8017445B2 為 Nantero 相容於 CMOS 後段製程之碳奈米管整合方法（Segal; Rueckes），實際公報為 US 8,017,445 B1，受讓人為 Cypress Semiconductor Corporation。建議裁定為 audited-mismatch/not-attributable（目前尚未套用至正式庫）。"
+      }
+    }
+  ]
+}

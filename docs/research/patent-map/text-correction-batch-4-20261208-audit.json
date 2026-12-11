@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "text-correction-batch-4-20261208",
+  "kind": "wording corrections to five committed ClaimReviews (follow-up of text-correction batch 2, items for US7211854B2, US7268044B2, US7274064B2, US7280394B2 and US7301802B2); no new publication, no new ClaimReview, no change to claim text, sources, structured fields or counts",
+  "date": "2026-12-08",
+  "integrationTarget": "docs/research/patent-map/text-correction-batch-4-20261208-audit.json",
+  "scope": "Batch 2 stated the qualifier \"preferably\" only for switch 30 and left the other devices of the same sentence as a known limit. This batch reads all twelve switch-to-contact sentences (FED1 to FED12) of each case on the page images and states the qualifier for every switch connection; the switch-plate connections, which carry no qualifier on the pages, are stated without it.",
+  "authors": "Page readings: Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08. Corrections, rulings and tools: Claude integration controller (Anthropic), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151. The tools were derived from the third batch and were not reviewed by anyone other than their author.",
+  "principle": "A correction is applied only where the page image supports it. No correction removes a statement of fact from the public text.",
+  "textReview": "Gemini 4 Hydrogen (High) (Google, through Antigravity), 2026-12-08: a non-author review of the five items; the page readings were made by a model of the same vendor. Not an isolated review and not an independent one. Result: 2 accepted; 3 with one Required point each, all on a source location (the quoted sentence ends one column or page earlier than recorded), applied in proposal e2; the edits were accepted in all five items.",
+  "ocrPageCheck": "The twelve batch-2 items of the cases without a text-layer file (US7211854B2, US7264990B2, US7268044B2, US7269052B2, US7274064B2, US7274078B2, US7280394B2, US7301802B2) were checked on the page images by Gemini 4 Neon (Medium), 2026-12-08: all twelve quoted sentences were found; four scan quotes were cut short (the committed text follows the whole sentence); no committed text disagrees with the page. US12165684B2 and US11908513B2 had no batch-2 item.",
+  "knownLimits": [
+    "Line numbers of the twelve sentences are not recorded; only page and column."
+  ],
+  "rBaselineCommit": "5c0e0598dd49fe31eca6b4584225acd559e5ecf0",
+  "counts": {
+    "catalog": 845,
+    "legacy": 462,
+    "sourceReviewed": 383,
+    "claimReviews": 382
+  },
+  "countsChanged": false,
+  "itemsApplied": 5,
+  "casesChanged": [
+    "US7211854B2",
+    "US7268044B2",
+    "US7274064B2",
+    "US7280394B2",
+    "US7301802B2"
+  ],
+  "batchAuditFilesChanged": [
+    "docs/research/patent-map/claim-review-batch50-audit.json",
+    "docs/research/patent-map/claim-review-batch51-audit.json"
+  ],
+  "records": [
+    {
+      "publicationId": "US7211854B2",
+      "itemIds": [
+        "TC4-US7211854B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch50-audit.json",
+      "claimReviewSha256Before": "38ec44fa269049f90e109749f7071cf193357d4fb022b56078c8f9bc3299bd64",
+      "claimReviewSha256After": "7a59b7176a1593d6c4a2e6523d5a61861d3fe729d122747ec2a493d38e1c7740"
+    },
+    {
+      "publicationId": "US7268044B2",
+      "itemIds": [
+        "TC4-US7268044B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch50-audit.json",
+      "claimReviewSha256Before": "30b98f0118b937a5aaaf3737e0a6e19064ac0ef53b0b5eec0abeb8b61211c58a",
+      "claimReviewSha256After": "3c6074632a7e5ffd83b823e802c49010b38ea03d82f60015ec52656669447645"
+    },
+    {
+      "publicationId": "US7274064B2",
+      "itemIds": [
+        "TC4-US7274064B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch51-audit.json",
+      "claimReviewSha256Before": "d9936522206d7230955667559e3e8a1fd8a43c43157cfa90f13c0a4e1a4e8c8e",
+      "claimReviewSha256After": "f36fd2e0877bb51d354e09466ebf86dffd1ba6416d20ea46455da54361e5346c"
+    },
+    {
+      "publicationId": "US7280394B2",
+      "itemIds": [
+        "TC4-US7280394B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch51-audit.json",
+      "claimReviewSha256Before": "2f2cd19747e67d01bea471ab04e55b5473385cd0bfac1a6a8d1d4f1e3686029e",
+      "claimReviewSha256After": "466cf05da1ce9a2bb6a0292c124932e7e0a79733eaf7d34624220531f2897246"
+    },
+    {
+      "publicationId": "US7301802B2",
+      "itemIds": [
+        "TC4-US7301802B2-1"
+      ],
+      "fieldPaths": [
+        "/content/en/specificationBoundary",
+        "/content/zh/specificationBoundary"
+      ],
+      "batchAudit": "docs/research/patent-map/claim-review-batch51-audit.json",
+      "claimReviewSha256Before": "28675ff01d8f32ba4d180992b972d185fc5213ad3606558f2c18053169600eef",
+      "claimReviewSha256After": "f495c7ca8aa818e14f739c2b80471d6942c6f0529d356ef31567c6a158e26f37"
+    }
+  ],
+  "items": [
+    {
+      "id": "TC4-US7211854B2-1",
+      "publicationId": "US7211854B2",
+      "origin": "follow-up of text-correction batch 2 item TD-G036 (that item stated the qualifier for switch 30 only; the other devices were left as a known limit)",
+      "ruling": "adopt; the review accepted it",
+      "source": {
+        "quote": [
+          "Switch 30 is preferably physically and electrically connected to controllable source 26 by contact 28.",
+          "Switch 70 is preferably physically and electrically connected to controllable source 66 by contact 68.",
+          "Switch 110 is preferably physically and electrically connected to controllable drain 104 by contact 108.",
+          "Switch 150 is preferably physically and electrically connected to controllable drain 144 by contact 148.",
+          "Switch 190 is preferably physically and electrically connected to controllable gate 182 by contact 188.",
+          "Switch 230 is preferably physically and electrically connected to controllable gate 222 by contact 228.",
+          "Switch 50 is preferably physically and electrically connected to contact 52, which is connected to a terminal T3.",
+          "Switch 90 is preferably physically and electrically connected to contact 92, which is connected to a terminal T3.",
+          "Switch 130 is preferably physically and electrically connected to contact 132, which is connected to terminal T2.",
+          "Switch 170 is preferably physically and electrically connected to contact 172, which is connected to terminal T2.",
+          "Switch 210 is preferably physically and electrically connected to contact 212, which is connected to terminal T1.",
+          "Switch 250 is preferably physically and electrically connected to contact 252, which is connected to terminal T1."
+        ],
+        "location": [
+          "PDF page 144, column 7",
+          "PDF page 144, column 8",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 10",
+          "PDF page 145, column 10",
+          "PDF page 144, column 7",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 9",
+          "PDF page 145, column 10",
+          "PDF page 145-146, column 10-11"
+        ]
+      },
+      "note": "All twelve switch-to-contact sentences of FED1-FED12 print \"preferably physically and electrically connected\"; the sentences on where the switch-plate is connected carry no such qualifier. Read on page images by Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact (of switch 30 the specification says that it is preferably physically and electrically connected to controllable source 26 by contact 28) and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate",
+          "new": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is preferably physically and electrically connected to the controllable source, drain or gate by a contact (for example, switch 30 to controllable source 26 by contact 28), and the switch-plate is connected to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is preferably physically and electrically connected to a contact at that terminal, and the switch-plate is connected to the controllable source, drain or gate",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極（就開關 30，說明書稱其較佳以實體及電性方式經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "new": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關較佳以實體及電性方式經接點連至可控源極、汲極或閘極（例如開關 30 經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則較佳以實體及電性方式連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC4-US7268044B2-1",
+      "publicationId": "US7268044B2",
+      "origin": "follow-up of text-correction batch 2 item TD-G037 (that item stated the qualifier for switch 30 only; the other devices were left as a known limit)",
+      "ruling": "adopt; the review asked only to narrow one source location, done in proposal e2",
+      "source": {
+        "quote": [
+          "Switch 30 is preferably physically and electrically connected to controllable source 26 by contact 28.",
+          "Switch 70 is preferably physically and electrically connected to controllable source 66 by contact 68.",
+          "Switch 110 is preferably physically and electrically connected to controllable drain 104 by contact 108.",
+          "Switch 150 is preferably physically and electrically connected to controllable drain 144 by contact 148.",
+          "Switch 190 is preferably physically and electrically connected to controllable gate 182 by contact 188.",
+          "Switch 230 is preferably physically and electrically connected to controllable gate 222 by contact 228.",
+          "Switch 50 is preferably physically and electrically connected to contact 52, which is connected to a terminal T3.",
+          "Switch 90 is preferably physically and electrically connected to contact 92, which is connected to a terminal T3.",
+          "Switch 130 is preferably physically and electrically connected to contact 132, which is connected to terminal T2.",
+          "Switch 170 is preferably physically and electrically connected to contact 172, which is connected to terminal T2.",
+          "Switch 210 is preferably physically and electrically connected to contact 212, which is connected to terminal T1.",
+          "Switch 250 is preferably physically and electrically connected to contact 252, which is connected to terminal T1."
+        ],
+        "location": [
+          "PDF page 144, column 7",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 9",
+          "PDF page 145, column 10",
+          "PDF page 145, column 10",
+          "PDF page 144, column 8",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 9",
+          "PDF page 145, column 10",
+          "PDF page 146, column 11"
+        ]
+      },
+      "note": "All twelve switch-to-contact sentences of FED1-FED12 print \"preferably physically and electrically connected\"; the sentences on where the switch-plate is connected carry no such qualifier. Read on page images by Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact (of switch 30 the specification says that it is preferably physically and electrically connected to controllable source 26 by contact 28) and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate",
+          "new": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is preferably physically and electrically connected to the controllable source, drain or gate by a contact (for example, switch 30 to controllable source 26 by contact 28), and the switch-plate is connected to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is preferably physically and electrically connected to a contact at that terminal, and the switch-plate is connected to the controllable source, drain or gate",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極（就開關 30，說明書稱其較佳以實體及電性方式經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "new": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關較佳以實體及電性方式經接點連至可控源極、汲極或閘極（例如開關 30 經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則較佳以實體及電性方式連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC4-US7274064B2-1",
+      "publicationId": "US7274064B2",
+      "origin": "follow-up of text-correction batch 2 item TD-G032 (that item stated the qualifier for switch 30 only; the other devices were left as a known limit)",
+      "ruling": "adopt; the review asked only to narrow one source location, done in proposal e2",
+      "source": {
+        "quote": [
+          "Switch 30 is preferably physically and electrically connected to controllable source 26 by contact 28.",
+          "Switch 70 is preferably physically and electrically connected to controllable source 66 by contact 68.",
+          "Switch 110 is preferably physically and electrically connected to controllable drain 104 by contact 108.",
+          "Switch 150 is preferably physically and electrically connected to controllable drain 144 by contact 148.",
+          "Switch 190 is preferably physically and electrically connected to controllable gate 182 by contact 188.",
+          "Switch 230 is preferably physically and electrically connected to controllable gate 222 by contact 228.",
+          "Switch 50 is preferably physically and electrically connected to contact 52, which is connected to a terminal T3.",
+          "Switch 90 is preferably physically and electrically connected to contact 92, which is connected to a terminal T3.",
+          "Switch 130 is preferably physically and electrically connected to contact 132, which is connected to terminal T2.",
+          "Switch 170 is preferably physically and electrically connected to contact 172, which is connected to terminal T2.",
+          "Switch 210 is preferably physically and electrically connected to contact 212, which is connected to terminal T1.",
+          "Switch 250 is preferably physically and electrically connected to contact 252, which is connected to terminal T1."
+        ],
+        "location": [
+          "PDF page 150, column 8",
+          "PDF page 150, column 8",
+          "PDF page 151, column 9",
+          "PDF page 151, column 10",
+          "PDF page 151, column 10",
+          "PDF page 152, column 11",
+          "PDF page 150, column 8",
+          "PDF page 151, column 9",
+          "PDF page 151, column 9",
+          "PDF page 151, column 10",
+          "PDF page 152, column 11",
+          "PDF page 152, column 11"
+        ]
+      },
+      "note": "All twelve switch-to-contact sentences of FED1-FED12 print \"preferably physically and electrically connected\"; the sentences on where the switch-plate is connected carry no such qualifier. Read on page images by Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact (of switch 30 the specification says that it is preferably physically and electrically connected to controllable source 26 by contact 28) and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate",
+          "new": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is preferably physically and electrically connected to the controllable source, drain or gate by a contact (for example, switch 30 to controllable source 26 by contact 28), and the switch-plate is connected to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is preferably physically and electrically connected to a contact at that terminal, and the switch-plate is connected to the controllable source, drain or gate",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極（就開關 30，說明書稱其較佳以實體及電性方式經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "new": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關較佳以實體及電性方式經接點連至可控源極、汲極或閘極（例如開關 30 經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則較佳以實體及電性方式連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC4-US7280394B2-1",
+      "publicationId": "US7280394B2",
+      "origin": "follow-up of text-correction batch 2 item TD-G033 (that item stated the qualifier for switch 30 only; the other devices were left as a known limit)",
+      "ruling": "adopt; the review accepted it",
+      "source": {
+        "quote": [
+          "Switch 30 is preferably physically and electrically connected to controllable source 26 by contact 28.",
+          "Switch 70 is preferably physically and electrically connected to controllable source 66 by contact 68.",
+          "Switch 110 is preferably physically and electrically connected to controllable drain 104 by contact 108.",
+          "Switch 150 is preferably physically and electrically connected to controllable drain 144 by contact 148.",
+          "Switch 190 is preferably physically and electrically connected to controllable gate 182 by contact 188.",
+          "Switch 230 is preferably physically and electrically connected to controllable gate 222 by contact 228.",
+          "Switch 50 is preferably physically and electrically connected to contact 52, which is connected to a terminal T3.",
+          "Switch 90 is preferably physically and electrically connected to contact 92, which is connected to a terminal T3.",
+          "Switch 130 is preferably physically and electrically connected to contact 132, which is connected to terminal T2.",
+          "Switch 170 is preferably physically and electrically connected to contact 172, which is connected to terminal T2.",
+          "Switch 210 is preferably physically and electrically connected to contact 212, which is connected to terminal T1.",
+          "Switch 250 is preferably physically and electrically connected to contact 252, which is connected to terminal T1."
+        ],
+        "location": [
+          "PDF page 145, column 7",
+          "PDF page 145, column 7",
+          "PDF page 145, column 8",
+          "PDF page 146, column 9",
+          "PDF page 146, column 9-10",
+          "PDF page 146, column 10",
+          "PDF page 145, column 7",
+          "PDF page 145, column 8",
+          "PDF page 146, column 9",
+          "PDF page 146, column 9",
+          "PDF page 146, column 10",
+          "PDF page 146, column 10"
+        ]
+      },
+      "note": "All twelve switch-to-contact sentences of FED1-FED12 print \"preferably physically and electrically connected\"; the sentences on where the switch-plate is connected carry no such qualifier. Read on page images by Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact (of switch 30 the specification says that it is preferably physically and electrically connected to controllable source 26 by contact 28) and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate",
+          "new": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is preferably physically and electrically connected to the controllable source, drain or gate by a contact (for example, switch 30 to controllable source 26 by contact 28), and the switch-plate is connected to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is preferably physically and electrically connected to a contact at that terminal, and the switch-plate is connected to the controllable source, drain or gate",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極（就開關 30，說明書稱其較佳以實體及電性方式經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "new": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關較佳以實體及電性方式經接點連至可控源極、汲極或閘極（例如開關 30 經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則較佳以實體及電性方式連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "occurrencesInField": 1
+        }
+      ]
+    },
+    {
+      "id": "TC4-US7301802B2-1",
+      "publicationId": "US7301802B2",
+      "origin": "follow-up of text-correction batch 2 item TD-G034 (that item stated the qualifier for switch 30 only; the other devices were left as a known limit)",
+      "ruling": "adopt; the review asked only to narrow one source location, done in proposal e2",
+      "source": {
+        "quote": [
+          "Switch 30 is preferably physically and electrically connected to controllable source 26 by contact 28.",
+          "Switch 70 is preferably physically and electrically connected to controllable source 66 by contact 68.",
+          "Switch 110 is preferably physically and electrically connected to controllable drain 104 by contact 108.",
+          "Switch 150 is preferably physically and electrically connected to controllable drain 144 by contact 148.",
+          "Switch 190 is preferably physically and electrically connected to controllable gate 182 by contact 188.",
+          "Switch 230 is preferably physically and electrically connected to controllable gate 222 by contact 228.",
+          "Switch 50 is preferably physically and electrically connected to contact 52, which is connected to a terminal T3.",
+          "Switch 90 is preferably physically and electrically connected to contact 92, which is connected to a terminal T3.",
+          "Switch 130 is preferably physically and electrically connected to contact 132, which is connected to terminal T2.",
+          "Switch 170 is preferably physically and electrically connected to contact 172, which is connected to terminal T2.",
+          "Switch 210 is preferably physically and electrically connected to contact 212, which is connected to terminal T1.",
+          "Switch 250 is preferably physically and electrically connected to contact 252, which is connected to terminal T1."
+        ],
+        "location": [
+          "PDF page 144, column 8",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 9-10",
+          "PDF page 145, column 10",
+          "PDF page 146, column 11",
+          "PDF page 144, column 8",
+          "PDF page 145, column 9",
+          "PDF page 145, column 9",
+          "PDF page 145, column 10",
+          "PDF page 145, column 10",
+          "PDF page 146, column 11"
+        ]
+      },
+      "note": "All twelve switch-to-contact sentences of FED1-FED12 print \"preferably physically and electrically connected\"; the sentences on where the switch-plate is connected carry no such qualifier. Read on page images by Gemini 4 Neon (Medium) (Google, through Antigravity), 2026-12-08; the controller checked the sentences of switches 90, 110, 130, 150, 170 and 190 of US7274064B2 on PDF page 151.",
+      "editsAmendedAfterTextReview": [],
+      "edits": [
+        {
+          "path": "/content/en/specificationBoundary",
+          "lang": "en",
+          "old": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is connected to the controllable source, drain or gate by a contact (of switch 30 the specification says that it is preferably physically and electrically connected to controllable source 26 by contact 28) and the switch-plate to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is connected to a contact at that terminal and the switch-plate to the controllable source, drain or gate",
+          "new": "in FED1, FED3, FED5, FED7, FED9 and FED11 the switch is preferably physically and electrically connected to the controllable source, drain or gate by a contact (for example, switch 30 to controllable source 26 by contact 28), and the switch-plate is connected to a terminal (T3, T2 or T1), and in FED2, FED4, FED6, FED8, FED10 and FED12 the switch is preferably physically and electrically connected to a contact at that terminal, and the switch-plate is connected to the controllable source, drain or gate",
+          "occurrencesInField": 1
+        },
+        {
+          "path": "/content/zh/specificationBoundary",
+          "lang": "zh",
+          "old": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關經接點連至可控源極、汲極或閘極（就開關 30，說明書稱其較佳以實體及電性方式經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "new": "FED1、FED3、FED5、FED7、FED9 與 FED11 之開關較佳以實體及電性方式經接點連至可控源極、汲極或閘極（例如開關 30 經接點 28 連至可控源極 26），開關板連至端子（T3、T2 或 T1），FED2、FED4、FED6、FED8、FED10 與 FED12 之開關則較佳以實體及電性方式連至該端子之接點，開關板連至可控源極、汲極或閘極",
+          "occurrencesInField": 1
+        }
+      ]
+    }
+  ],
+  "amendmentsAfterTextReview": null,
+  "notApplied": []
+}

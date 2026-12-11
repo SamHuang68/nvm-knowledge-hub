@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NVM Patent Discovery Source-Index Catalog",
+  "description": "Structural schema only. Cross-record uniqueness, page ordering, URL/filter relationships, calendar dates and formal intersections are enforced by nvm-patent-discovery-ui.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedOn",
+    "companies",
+    "publications"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "nvm-patent-discovery/1.0"
+    },
+    "generatedOn": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/company"
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/publication"
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,79}$"
+    },
+    "publicationId": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[A-Z]{2}(?:RE|[A-Z])?\\d+[A-Z]\\d?$"
+    },
+    "queryUrl": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^https://patents\\.google\\.com/\\?[^#\\s\\\\]+$"
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "queries"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/query"
+          }
+        }
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "assigneeQuery",
+        "url",
+        "status",
+        "nextCursor",
+        "pages",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "alias",
+            "broad"
+          ]
+        },
+        "assigneeQuery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "$ref": "#/$defs/queryUrl"
+        },
+        "status": {
+          "enum": [
+            "observed-terminal-page",
+            "partial",
+            "observed-ui-limit"
+          ]
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/cursor"
+            }
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page"
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pageIndex",
+        "url",
+        "terminal",
+        "observedRowCount"
+      ],
+      "properties": {
+        "pageIndex": {
+          "$ref": "#/$defs/index"
+        },
+        "url": {
+          "$ref": "#/$defs/queryUrl"
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "observedRowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "pageIndex"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/queryUrl"
+        },
+        "pageIndex": {
+          "$ref": "#/$defs/index"
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kindCode",
+        "jurisdiction",
+        "publicationUrl",
+        "observations",
+        "evidenceStatus",
+        "currentOwnerStatus",
+        "nvmStatus"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/publicationId"
+        },
+        "kindCode": {
+          "type": "string",
+          "pattern": "^[A-Z]\\d?$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "publicationUrl": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^https://patents\\.google\\.com/patent/[A-Z]{2}(?:RE|[A-Z])?\\d+[A-Z]\\d?/en$"
+        },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        },
+        "evidenceStatus": {
+          "const": "search-index-only"
+        },
+        "currentOwnerStatus": {
+          "const": "unknown"
+        },
+        "nvmStatus": {
+          "const": "unreviewed"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queryId",
+        "pageIndex",
+        "title",
+        "visibleAssignee"
+      ],
+      "properties": {
+        "queryId": {
+          "$ref": "#/$defs/slug"
+        },
+        "pageIndex": {
+          "$ref": "#/$defs/index"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "visibleAssignee": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "flags": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      }
+    }
+  }
+}

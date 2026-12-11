@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "publicationId": "US12755787B2",
+  "reviewedOn": "2026-11-07",
+  "reviewer": "Codex independent document review",
+  "officialPdf": {
+    "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-unresolved-probe\\run-2026-11-07T07-50-09-899Z\\US12755787_official_grant.candidate.pdf",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12755787",
+    "sha256": "3887c7d1d73319f45b60195a3e9652f0c875467b835eff7a3d5f1b2c64e1de6f",
+    "bytes": 969881,
+    "pages": 11
+  },
+  "reviewArtifacts": [
+    {
+      "path": "ymc-claim1-review.md",
+      "bytes": 10765,
+      "sha256": "8d6061c77884e2e67619b27f2ee63142bfb61b5dee1fb29f1f0697f746265c9d"
+    },
+    {
+      "path": "ymc-claim1-evidence\\manifest.json",
+      "bytes": 4445,
+      "sha256": "5fccc9ccdac8401e28ebfbf71738bbfcb6fc5171fc3af8367d43ca3eb6b798bb"
+    }
+  ],
+  "claimReview": {
+    "schemaVersion": "1.0",
+    "status": "claim1-text-reviewed",
+    "claimNumber": 1,
+    "reviewedOn": "2026-11-07",
+    "reviewer": "Codex independent document review",
+    "reviewTimeZone": "Etc/UTC",
+    "publicationId": "US12755787B2",
+    "pdfPageCount": 11,
+    "source": {
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12755787",
+      "date": "2026-10-06",
+      "dateKind": "published",
+      "page": 10,
+      "printedColumn": 11,
+      "pdfSHA256": "3887c7d1d73319f45b60195a3e9652f0c875467b835eff7a3d5f1b2c64e1de6f"
+    },
+    "auditRef": "docs/research/patent-map/ymc-claim1-review-audit.json#US12755787B2",
+    "evidenceScope": {
+      "claim1": "text-reviewed",
+      "dependentClaims": "boundary-notes-only",
+      "figures": "figures-1-to-3-aligned",
+      "specification": "disclosure-only",
+      "currentTitle": "unverified",
+      "legalStatus": "unverified",
+      "globalFamily": "unverified",
+      "measuredPerformance": "unverified"
+    },
+    "figureAlignment": [
+      {
+        "figure": 1,
+        "page": 2,
+        "discussionPage": 8,
+        "discussionColumn": 7,
+        "note": {
+          "zh": "整體電路：儲存電容群 12／13、解碼器、升壓電路與兩個開關；不可將儲存電容群與單元電容 C1–C4 混為一談。",
+          "en": "Overall circuit: storage-capacitor groups 12/13, decoder, booster and two switches; the storage groups are distinct from cell capacitors C1–C4."
+        }
+      },
+      {
+        "figure": 2,
+        "page": 3,
+        "discussionPage": 8,
+        "discussionColumn": 7,
+        "note": {
+          "zh": "兩個開關關閉時，升壓電路對第一儲存電容群預充電。",
+          "en": "The booster precharges the first storage-capacitor group with both switches off."
+        }
+      },
+      {
+        "figure": 3,
+        "page": 4,
+        "discussionPage": 8,
+        "discussionColumn": 7,
+        "note": {
+          "zh": "兩個開關開啟後，第一儲存電容群經選定陣列對第二群充電。",
+          "en": "With both switches on, the first storage-capacitor group charges the second through the selected array."
+        }
+      }
+    ],
+    "content": {
+      "zh": {
+        "summary": "Claim 1 描述可程式化、可擦除非揮發性記憶體的電路與分階段充電：兩個開關關閉時，升壓電路先對第一儲存電容群充電；開啟時，經解碼器選定陣列，使第一群經該陣列對第二群充電，以進行寫入或擦除。以下為原文技術導讀，不是法律上的權利範圍判定。",
+        "limitations": [
+          "多條互相平行的共同源極線與字線；位元線互相平行，並與共同源極線垂直。",
+          "每個記憶體陣列連接一條共同源極線、一條字線及四條位元線。",
+          "設有第一與第二電子開關。",
+          "解碼器連接上述線路及高、中、低、接地電壓，電壓順序為高 > 中 > 低 > 接地。",
+          "至少一個第一儲存電容，一端連接參考電壓，另一端經第一開關連接解碼器。",
+          "至少一個第二儲存電容，一端連接供應電壓，另一端經第二開關連接解碼器。",
+          "升壓電路連接第一儲存電容群。",
+          "兩個開關關閉時，升壓電路接收輸入電壓，將第一儲存電容群充至高於參考電壓的充電電壓。",
+          "兩個開關開啟時，解碼器以其連接電壓偏壓目標陣列；第一群經目標陣列對第二群充電，以進行寫入或擦除。"
+        ],
+        "dependentClaimBoundary": "四個單元及對稱排列是 Claim 3 的附加條件；NMOS 與單元電容接法屬 Claim 4；寫入／擦除選取偏壓屬 Claims 5–20。Claim 2 另限定三個解碼器。這些不可混列為 Claim 1 本身的條件。",
+        "specificationBoundary": "附圖 1–3 與說明書描述預充電及經陣列轉移電荷的操作；說明書的電壓比例及低功耗／穩定性敘述不等於 Claim 1 的數值限制或實測效能。",
+        "unknowns": "本次未核實 FN／CHE 等微觀注入機制、絕對操作電壓、脈衝寬度、耐久度、保存時間或量測節能。現權利人、即時法律狀態、逐權利項優先權效力、完整全球同族及產品映射仍未核實。"
+      },
+      "en": {
+        "summary": "Claim 1 describes a programmable, erasable nonvolatile-memory circuit with staged charging. With both switches off, a booster charges the first storage-capacitor group. With both switches on, decoder biasing selects an array through which the first group charges the second to perform programming or erasing. This is a technical reading of the printed claim, not a legal construction.",
+        "limitations": [
+          "Parallel common-source lines and word lines; parallel bit lines perpendicular to the common-source lines.",
+          "Each memory array connects to one common-source line, one word line and four bit lines.",
+          "First and second electronic switches.",
+          "A decoder coupled to those lines and high, middle, low and grounding voltages, ordered high > middle > low > grounding.",
+          "At least one first storage capacitor, with one end coupled to a reference voltage and the other to the decoder through the first switch.",
+          "At least one second storage capacitor, with one end coupled to a supply voltage and the other to the decoder through the second switch.",
+          "A voltage-boosting circuit coupled to the first storage-capacitor group.",
+          "With both switches off, the booster receives an input voltage and charges the first group to a charging voltage greater than the reference voltage.",
+          "With both switches on, the decoder biases a target array from its coupled voltages; the first group charges the second through that array to program or erase."
+        ],
+        "dependentClaimBoundary": "Claim 3 adds four cells and symmetry; Claim 4 adds NMOS/cell-capacitor connections; Claims 5–20 add selected/unselected program/erase biases. Claim 2 separately specifies three decoders. These are not limitations of Claim 1 alone.",
+        "specificationBoundary": "Figures 1–3 and the specification describe precharging and charge transfer through an array. Specification voltage ratios and low-power/stability statements are not numerical limitations of Claim 1 or measured performance evidence.",
+        "unknowns": "FN/CHE or other microscopic injection mechanisms, absolute operating voltage, pulse width, endurance, retention and measured energy savings were not established. Current ownership, legal status, per-claim priority entitlement, complete global family and product mapping remain unverified."
+      }
+    }
+  },
+  "provenanceLimits": [
+    "Claim/figure review visually read PDF pages 2–11; front-page metadata is the retained AGY review, not independently reread here.",
+    "No fresh network download; same hash-matching saved official-retrieval artifact.",
+    "Only this publication reviewed; no increase in distinct-publication count."
+  ]
+}

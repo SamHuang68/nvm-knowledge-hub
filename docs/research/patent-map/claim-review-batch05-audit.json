@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch05",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch05-audit.json",
+  "selection": {
+    "schemaVersion": 1,
+    "selectedBeforeReadingClaims": true,
+    "selectedAtUtc": "2026-11-07T15:56:55.398852+00:00",
+    "baseline": {
+      "publications": 650,
+      "sourceReviewed": 173,
+      "claimReviewed": 9
+    },
+    "rationale": "Select one existing source-verified publication from each requested vendor by contrasting technical mechanisms identified in metadata, before looking at claim length. Selection does not imply final Claim 1 content. No new publication or reassignment.",
+    "publicationCountDelta": 0,
+    "records": [
+      {
+        "id": "US7502253B2",
+        "vendor": "everspin",
+        "originalTitle": "SPIN-TRANSFER BASED MRAM WITH REDUCED CRITICAL CURRENT DENSITY",
+        "selectionReason": "Cell-level spin-transfer switching and critical-current mechanism, contrasting the command/timing overlap method already reviewed in US8976610B2.",
+        "source": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\US7502253B2.pdf",
+          "bytes": 829742,
+          "sha256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557",
+          "originalSavedSource": {
+            "path": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\index-batch-8-20261107\\US7502253B2.pdf",
+            "bytes": 829742,
+            "sha256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557"
+          },
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\US7502253B2.pdf",
+          "url": "https://patentimages.storage.googleapis.com/52/c4/e8/d504330d8ab1b3/US7502253.pdf",
+          "publicationDate": "2009-03-10",
+          "pdfPageCount": 8,
+          "origin": "Exact bytes copied from previously saved Google-hosted original grant PDF; no new network.",
+          "originalPath": "claim-review-batch05\\everspin\\US7502253B2.pdf"
+        }
+      },
+      {
+        "id": "US8394670B2",
+        "vendor": "crossbar",
+        "originalTitle": "VERTICAL DIODES FOR NON-VOLATILE MEMORY DEVICE",
+        "selectionReason": "Vertical-diode selector structure and integration for NVM, contrasting the bias/current-monitoring write termination method already reviewed in US8274812B2.",
+        "source": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\US8394670B2.pdf",
+          "bytes": 1396128,
+          "sha256": "0f1e9d00f7c1b137b79e26d1e082c2c9a23950db9155bf1d74e460b6764ed67a",
+          "originalSavedSource": {
+            "path": "index-batch03-crossbar-evidence\\US8394670B2.pdf",
+            "bytes": 1396128,
+            "sha256": "0f1e9d00f7c1b137b79e26d1e082c2c9a23950db9155bf1d74e460b6764ed67a"
+          },
+          "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\US8394670B2.pdf",
+          "url": "https://patentimages.storage.googleapis.com/36/e9/4c/deb041d14b15ff/US8394670.pdf",
+          "publicationDate": "2013-03-12",
+          "pdfPageCount": 15,
+          "origin": "Exact bytes copied from previously saved Google-hosted original grant PDF; no new network.",
+          "originalPath": "claim-review-batch05\\crossbar\\US8394670B2.pdf"
+        }
+      }
+    ],
+    "baselineSources": [
+      {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps.json",
+        "bytes": 4755195,
+        "sha256": "58e954f0e8323b569bf87545d7f7f6537ab3c0c727ca068e473da7482061a2a8"
+      },
+      {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\data\\nvm-vendor-patent-maps-en.json",
+        "bytes": 4859585,
+        "sha256": "25a06a299e4eb095e081f1d12040792ce8bd86c2771bb770220b0020cdcdc3e1"
+      },
+      {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\docs\\research\\patent-map\\verified-publications.json",
+        "bytes": 600955,
+        "sha256": "dc57f42067cf6b82ff517d1624413d97b289fda2a691fc6e25b7e49ed70066fb"
+      }
+    ]
+  },
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US7502253B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T16:03:26.818936+00:00",
+      "reviewLevel": "claim1-text-reviewed",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\US7502253B2.pdf",
+        "bytes": 829742,
+        "sha256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557",
+        "originalSavedSource": {
+          "path": "[home]\\.gemini\\antigravity-cli\\brain\\db2b2cdd-e765-4f38-be39-ac4c399d27a8\\scratch\\index-batch-8-20261107\\US7502253B2.pdf",
+          "bytes": 829742,
+          "sha256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557"
+        },
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\US7502253B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/52/c4/e8/d504330d8ab1b3/US7502253.pdf",
+        "publicationDate": "2009-03-10",
+        "pdfPageCount": 8,
+        "origin": "Exact bytes copied from previously saved Google-hosted original grant PDF; no new network.",
+        "sourceUnchangedAtReview": true,
+        "originalPath": "claim-review-batch05\\everspin\\US7502253B2.pdf"
+      },
+      "selectionEvidence": {
+        "receipt": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\selection.json",
+          "bytes": 3900,
+          "sha256": "9e4220cdb5ad216286c81877a18bf9b5695ccfbc89f828cd234624c16a166e87",
+          "originalPath": "claim-review-batch05\\selection.json"
+        },
+        "selectedBeforeClaimExtraction": true,
+        "reason": "Cell-level keeper/anisotropy switching mechanism complements previously reviewed command-level MRAM subject matter; not selected for short claim length."
+      },
+      "claim1": {
+        "publicationId": "US7502253B2",
+        "claimNumber": 1,
+        "text": "1. A magnetic random access memory device comprising:\na fixed magnetic element;\na free magnetic element having a first magnetization and a first anisotropy;\nan insulator positioned between the fixed magnetic element and the free magnetic element; and\na keeper layer positioned contiguous to the free magnetic element and having a second anisotropy orthogonal to the first anisotropy.",
+        "sourceSegments": [
+          {
+            "page": 8,
+            "printedColumn": 7,
+            "description": "Claim preamble and first two structural clauses at bottom of column."
+          },
+          {
+            "page": 8,
+            "printedColumn": 8,
+            "description": "Remaining insulator and keeper clauses at top of column, ending before Claim 2."
+          }
+        ],
+        "normalization": "Only printed line wrapping and line-end word hyphenation normalized; punctuation, word order and contiguous retained. Visually compared against PDF page 8.",
+        "pdfSHA256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557",
+        "transcriptFile": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\claim1-transcript.txt",
+          "bytes": 389,
+          "sha256": "76e82a43e20f42639e2c8c2a7361e91ad9dfe05f09a53018d038f68bd1289253",
+          "originalPath": "claim-review-batch05\\everspin\\claim1-transcript.txt"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "textExtractionPages": [
+        {
+          "page": 1,
+          "extractedCharacters": 2370
+        },
+        {
+          "page": 2,
+          "extractedCharacters": 102
+        },
+        {
+          "page": 3,
+          "extractedCharacters": 126
+        },
+        {
+          "page": 4,
+          "extractedCharacters": 675
+        },
+        {
+          "page": 5,
+          "extractedCharacters": 7555
+        },
+        {
+          "page": 6,
+          "extractedCharacters": 7508
+        },
+        {
+          "page": 7,
+          "extractedCharacters": 7921
+        },
+        {
+          "page": 8,
+          "extractedCharacters": 7367
+        }
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 6,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖 1 的固定磁性元件 112、自由元件 108、其間絕緣體 110 與 keeper 104 對應 Claim 1 的四結構。第二異向性正交關係需連同文字說明讀取，不能僅由箭頭 130 推定；圖示另含間隔層 106，不將 contiguous 擅解為直接接觸。",
+            "en": "Figure 1 maps fixed element 112, free element 108, intervening insulator 110 and keeper 104 to the four structural clauses. Orthogonal anisotropies require the accompanying text rather than inference from arrow 130 alone. The drawing also includes spacer 106; contiguous is not silently construed as direct contact."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 2,
+          "discussionPage": 7,
+          "discussionColumn": 6,
+          "note": {
+            "zh": "圖 2 為 keeper 104 的多層實施例，磁性層 132／134 以相反箭頭表示，間隔層為 136；對應附屬 Claims 2–5 的部分額外內容，不代表 Claim 1 必須採多層反鐵磁結構。",
+            "en": "Figure 2 illustrates multilayer keeper 104, with oppositely directed arrows in magnetic layers 132/134 and spacers 136. It aligns aspects added by dependent Claims 2–5; Claim 1 is not rewritten to require this multilayer antiferromagnetic embodiment."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 3,
+          "discussionPage": 8,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖 3 為含元件 100、隔離電晶體 202、寫入線 210／212／214 與選擇邏輯 218／220 的陣列 200。它提供應用情境；Claim 1 未明文限定這些陣列配線、選擇邏輯或隔離電晶體。",
+            "en": "Figure 3 shows array 200 with cells 100, isolation transistors 202, write lines 210/212/214 and selection logic 218/220. It supplies implementation context; these array connections, selection logic and isolation transistors are not express Claim 1 requirements."
+          }
+        }
+      ],
+      "supplementaryEvidence": [
+        {
+          "figure": 4,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 7,
+          "note": {
+            "zh": "圖 4 左支 1 對應第一電流方向與平行態，右支 0 對應第二方向與反平行態；欄 7 文字則以 0 對應第一方向／平行、1 對應第二方向／反平行。保留原始差異，不自行更正位元標籤。Claim 1 未規定這些位元編碼。",
+            "en": "Figure 4 labels its first-direction/parallel left branch 1 and its second-direction/antiparallel right branch 0, whereas column 7 assigns 0 to the first/parallel path and 1 to the second/antiparallel path. This printed discrepancy is retained without correction; Claim 1 does not specify this bit encoding."
+          }
+        }
+      ],
+      "limitations": [
+        {
+          "id": "L1",
+          "claimText": "a fixed magnetic element;",
+          "claimSource": {
+            "pdfPage": 8,
+            "printedColumn": 7
+          },
+          "summary": {
+            "zh": "磁性隨機存取記憶體裝置包括固定磁性元件。",
+            "en": "The magnetic random access memory device includes a fixed magnetic element."
+          },
+          "figureSources": [
+            1
+          ],
+          "boundary": "Figures are disclosure alignment; embodiment-only details are not additional express claim requirements."
+        },
+        {
+          "id": "L2",
+          "claimText": "a free magnetic element having a first magnetization and a first anisotropy;",
+          "claimSource": {
+            "pdfPage": 8,
+            "printedColumn": 7
+          },
+          "summary": {
+            "zh": "自由磁性元件具有第一磁化與第一異向性。",
+            "en": "A free magnetic element has a first magnetization and a first anisotropy."
+          },
+          "figureSources": [
+            1
+          ],
+          "boundary": "Figures are disclosure alignment; embodiment-only details are not additional express claim requirements."
+        },
+        {
+          "id": "L3",
+          "claimText": "an insulator positioned between the fixed magnetic element and the free magnetic element; and",
+          "claimSource": {
+            "pdfPage": 8,
+            "printedColumn": 8
+          },
+          "summary": {
+            "zh": "絕緣體位於固定磁性元件與自由磁性元件之間。",
+            "en": "An insulator is positioned between the fixed magnetic element and the free magnetic element."
+          },
+          "figureSources": [
+            1
+          ],
+          "boundary": "Figures are disclosure alignment; embodiment-only details are not additional express claim requirements."
+        },
+        {
+          "id": "L4",
+          "claimText": "a keeper layer positioned contiguous to the free magnetic element and having a second anisotropy orthogonal to the first anisotropy.",
+          "claimSource": {
+            "pdfPage": 8,
+            "printedColumn": 8
+          },
+          "summary": {
+            "zh": "keeper layer 與自由磁性元件呈原文 contiguous 所述的位置關係，並具有正交於第一異向性的第二異向性。保留原用語，不自行裁定必須直接接觸。",
+            "en": "A keeper layer is positioned contiguous to the free magnetic element and has a second anisotropy orthogonal to the first anisotropy. The printed term contiguous is retained without deciding that direct contact is mandatory."
+          },
+          "figureSources": [
+            1,
+            2
+          ],
+          "boundary": "Figures are disclosure alignment; embodiment-only details are not additional express claim requirements."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 界定含固定磁性元件、自由磁性元件、兩者間的絕緣體與 keeper layer 的磁性隨機存取記憶體。自由元件具有第一磁化與第一異向性；keeper layer 與自由元件的關係原文為 contiguous，且具有正交於第一異向性的第二異向性。這裡的正交關係是異向性之間的關係，不是直接宣稱兩層磁化向量互相垂直。Claim 1 本身未明文要求降低切換電流；該條件另見 Claim 7 與獨立 Claim 10。本項為技術文字核對，未作法律上的權利範圍判定。",
+          "limitations": [
+            "磁性隨機存取記憶體裝置包括固定磁性元件。",
+            "自由磁性元件具有第一磁化與第一異向性。",
+            "絕緣體位於固定磁性元件與自由磁性元件之間。",
+            "keeper layer 與自由磁性元件呈原文 contiguous 所述的位置關係，並具有正交於第一異向性的第二異向性。保留原用語，不自行裁定必須直接接觸。"
+          ],
+          "dependentClaimBoundary": "Claims 2–5 依序涉及多磁性層與非磁性間隔層、指定交替材料、相鄰磁性層約等大反向磁化，以及層間反鐵磁交換耦合。Claim 6 增加 keeper 與自由層的靜磁耦合及交換解耦；Claim 7 增加 keeper 降低自旋力矩切換電流。Claim 8 增加 keeper 與自由元件之間的間隔層，Claim 9 再限定其為導電非磁性材料。這些附加條件不回填至 Claim 1。Claim 10 是另一獨立項，明文涉及電子極化、自旋力矩及異向性降低所致的電流降低；Claims 11–17 屬於該支，非 Claim 1 的直接分析範圍。",
+          "specificationBoundary": "圖 1 以 112／108／110／104 對照固定元件、自由元件、絕緣體與 keeper；106 間隔層、114 隔離電晶體與固定元件內的複合層只是所畫實施例。圖 2 為多層 keeper 實施例，圖 3 為陣列，均不增加 Claim 1 的明文限制。PDF p7 欄 6 說明垂直異向性可與面內 keeper 磁化同時存在，因此不把異向性方向等同磁化方向。降低表面異向性、特定厚度／材料、臨界電流公式及降低電流效果均保留為說明書或其他權利項內容。圖 4 的位元分支標籤與 p8 欄 7 敘述相反；此差異保留在 audit，不指定哪一者正確，也不加入 Claim 1。",
+          "unknowns": "現行所有權、法律狀態、有效性、個別權利項優先權、完整全球同族、審查歷程與產品實施情形未核定；未作自由實施判斷。降低電流的幅度、耐久度、保存時間與其他效能未獨立量測。對此 8 頁 PDF 的文字搜尋及全頁視讀未見更正證書，但不代表不存在獨立更正文件或後續程序。contiguous 與其他用語的法律解釋保持未決。"
+        },
+        "en": {
+          "summary": "Claim 1 recites an MRAM device with a fixed magnetic element, a free magnetic element, an intervening insulator and a keeper layer. The free element has a first magnetization and first anisotropy; the keeper is positioned contiguous to the free element and has a second anisotropy orthogonal to the first. Orthogonality is stated for anisotropies, not expressly for the two layers' magnetization vectors. Claim 1 itself does not expressly require reduced switching current; that condition appears separately in Claim 7 and independent Claim 10. This is a technical textual review, not a legal claim construction.",
+          "limitations": [
+            "The magnetic random access memory device includes a fixed magnetic element.",
+            "A free magnetic element has a first magnetization and a first anisotropy.",
+            "An insulator is positioned between the fixed magnetic element and the free magnetic element.",
+            "A keeper layer is positioned contiguous to the free magnetic element and has a second anisotropy orthogonal to the first anisotropy. The printed term contiguous is retained without deciding that direct contact is mandatory."
+          ],
+          "dependentClaimBoundary": "Claims 2–5 concern multiple magnetic layers separated by nonmagnetic spacers, specified alternating materials, approximately equal and opposite adjacent-layer magnetizations, and antiferromagnetic exchange coupling. Claim 6 adds magnetostatic coupling and exchange decoupling between keeper and free layer; Claim 7 adds reduction of spin-torque switching current by the keeper. Claim 8 adds a spacer between keeper and free element, and Claim 9 requires electrically conducting nonmagnetic spacer material. These additions are not imported into Claim 1. Claim 10 is a separate independent claim expressly addressing electron polarization, spin torque and current reduction through anisotropy reduction; Claims 11–17 belong to that branch and are outside the direct Claim 1 analysis.",
+          "specificationBoundary": "Figure 1 aligns 112/108/110/104 with the fixed element, free element, insulator and keeper. Spacer 106, isolation transistor 114 and the fixed element's composite layers are features of the illustrated embodiment. Figure 2 shows a multilayer keeper and Figure 3 an array; neither adds express Claim 1 limitations. PDF p7 column 6 explains that perpendicular anisotropy can coexist with in-plane keeper magnetization, so anisotropy direction is not equated with magnetization direction. Surface-anisotropy reduction, particular thicknesses/materials, the critical-current formula and current-reduction benefits remain specification or other-claim content. Figure 4's bit branch labels conflict with the description at p8 column 7; the audit preserves this discrepancy without choosing a correction or importing bit coding into Claim 1.",
+          "unknowns": "Current ownership, legal status, validity, per-claim priority, complete global family, prosecution history and product implementation are undetermined; no freedom-to-operate conclusion is made. Current-reduction magnitude, endurance, retention and other performance were not independently measured. Text search and visual inspection of this entire eight-page PDF identified no correction certificate, which does not establish that separate corrections or later proceedings do not exist. Legal interpretations of contiguous and other terms remain unresolved."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7502253B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 8,
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/52/c4/e8/d504330d8ab1b3/US7502253.pdf",
+          "date": "2009-03-10",
+          "dateKind": "published",
+          "page": 8,
+          "printedColumn": 7,
+          "pdfSHA256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch05-audit.json#US7502253B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 界定含固定磁性元件、自由磁性元件、兩者間的絕緣體與 keeper layer 的磁性隨機存取記憶體。自由元件具有第一磁化與第一異向性；keeper layer 與自由元件的關係原文為 contiguous，且具有正交於第一異向性的第二異向性。這裡的正交關係是異向性之間的關係，不是直接宣稱兩層磁化向量互相垂直。Claim 1 本身未明文要求降低切換電流；該條件另見 Claim 7 與獨立 Claim 10。本項為技術文字核對，未作法律上的權利範圍判定。",
+            "limitations": [
+              "磁性隨機存取記憶體裝置包括固定磁性元件。",
+              "自由磁性元件具有第一磁化與第一異向性。",
+              "絕緣體位於固定磁性元件與自由磁性元件之間。",
+              "keeper layer 與自由磁性元件呈原文 contiguous 所述的位置關係，並具有正交於第一異向性的第二異向性。保留原用語，不自行裁定必須直接接觸。"
+            ],
+            "dependentClaimBoundary": "Claims 2–5 依序涉及多磁性層與非磁性間隔層、指定交替材料、相鄰磁性層約等大反向磁化，以及層間反鐵磁交換耦合。Claim 6 增加 keeper 與自由層的靜磁耦合及交換解耦；Claim 7 增加 keeper 降低自旋力矩切換電流。Claim 8 增加 keeper 與自由元件之間的間隔層，Claim 9 再限定其為導電非磁性材料。這些附加條件不回填至 Claim 1。Claim 10 是另一獨立項，明文涉及電子極化、自旋力矩及異向性降低所致的電流降低；Claims 11–17 屬於該支，非 Claim 1 的直接分析範圍。",
+            "specificationBoundary": "圖 1 以 112／108／110／104 對照固定元件、自由元件、絕緣體與 keeper；106 間隔層、114 隔離電晶體與固定元件內的複合層只是所畫實施例。圖 2 為多層 keeper 實施例，圖 3 為陣列，均不增加 Claim 1 的明文限制。PDF p7 欄 6 說明垂直異向性可與面內 keeper 磁化同時存在，因此不把異向性方向等同磁化方向。降低表面異向性、特定厚度／材料、臨界電流公式及降低電流效果均保留為說明書或其他權利項內容。圖 4 的位元分支標籤與 p8 欄 7 敘述相反；此差異保留在 audit，不指定哪一者正確，也不加入 Claim 1。",
+            "unknowns": "現行所有權、法律狀態、有效性、個別權利項優先權、完整全球同族、審查歷程與產品實施情形未核定；未作自由實施判斷。降低電流的幅度、耐久度、保存時間與其他效能未獨立量測。對此 8 頁 PDF 的文字搜尋及全頁視讀未見更正證書，但不代表不存在獨立更正文件或後續程序。contiguous 與其他用語的法律解釋保持未決。"
+          },
+          "en": {
+            "summary": "Claim 1 recites an MRAM device with a fixed magnetic element, a free magnetic element, an intervening insulator and a keeper layer. The free element has a first magnetization and first anisotropy; the keeper is positioned contiguous to the free element and has a second anisotropy orthogonal to the first. Orthogonality is stated for anisotropies, not expressly for the two layers' magnetization vectors. Claim 1 itself does not expressly require reduced switching current; that condition appears separately in Claim 7 and independent Claim 10. This is a technical textual review, not a legal claim construction.",
+            "limitations": [
+              "The magnetic random access memory device includes a fixed magnetic element.",
+              "A free magnetic element has a first magnetization and a first anisotropy.",
+              "An insulator is positioned between the fixed magnetic element and the free magnetic element.",
+              "A keeper layer is positioned contiguous to the free magnetic element and has a second anisotropy orthogonal to the first anisotropy. The printed term contiguous is retained without deciding that direct contact is mandatory."
+            ],
+            "dependentClaimBoundary": "Claims 2–5 concern multiple magnetic layers separated by nonmagnetic spacers, specified alternating materials, approximately equal and opposite adjacent-layer magnetizations, and antiferromagnetic exchange coupling. Claim 6 adds magnetostatic coupling and exchange decoupling between keeper and free layer; Claim 7 adds reduction of spin-torque switching current by the keeper. Claim 8 adds a spacer between keeper and free element, and Claim 9 requires electrically conducting nonmagnetic spacer material. These additions are not imported into Claim 1. Claim 10 is a separate independent claim expressly addressing electron polarization, spin torque and current reduction through anisotropy reduction; Claims 11–17 belong to that branch and are outside the direct Claim 1 analysis.",
+            "specificationBoundary": "Figure 1 aligns 112/108/110/104 with the fixed element, free element, insulator and keeper. Spacer 106, isolation transistor 114 and the fixed element's composite layers are features of the illustrated embodiment. Figure 2 shows a multilayer keeper and Figure 3 an array; neither adds express Claim 1 limitations. PDF p7 column 6 explains that perpendicular anisotropy can coexist with in-plane keeper magnetization, so anisotropy direction is not equated with magnetization direction. Surface-anisotropy reduction, particular thicknesses/materials, the critical-current formula and current-reduction benefits remain specification or other-claim content. Figure 4's bit branch labels conflict with the description at p8 column 7; the audit preserves this discrepancy without choosing a correction or importing bit coding into Claim 1.",
+            "unknowns": "Current ownership, legal status, validity, per-claim priority, complete global family, prosecution history and product implementation are undetermined; no freedom-to-operate conclusion is made. Current-reduction magnitude, endurance, retention and other performance were not independently measured. Text search and visual inspection of this entire eight-page PDF identified no correction certificate, which does not establish that separate corrections or later proceedings do not exist. Legal interpretations of contiguous and other terms remain unresolved."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "圖 1 的固定磁性元件 112、自由元件 108、其間絕緣體 110 與 keeper 104 對應 Claim 1 的四結構。第二異向性正交關係需連同文字說明讀取，不能僅由箭頭 130 推定；圖示另含間隔層 106，不將 contiguous 擅解為直接接觸。",
+              "en": "Figure 1 maps fixed element 112, free element 108, intervening insulator 110 and keeper 104 to the four structural clauses. Orthogonal anisotropies require the accompanying text rather than inference from arrow 130 alone. The drawing also includes spacer 106; contiguous is not silently construed as direct contact."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 7,
+            "discussionColumn": 6,
+            "note": {
+              "zh": "圖 2 為 keeper 104 的多層實施例，磁性層 132／134 以相反箭頭表示，間隔層為 136；對應附屬 Claims 2–5 的部分額外內容，不代表 Claim 1 必須採多層反鐵磁結構。",
+              "en": "Figure 2 illustrates multilayer keeper 104, with oppositely directed arrows in magnetic layers 132/134 and spacers 136. It aligns aspects added by dependent Claims 2–5; Claim 1 is not rewritten to require this multilayer antiferromagnetic embodiment."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 8,
+            "discussionColumn": 7,
+            "note": {
+              "zh": "圖 3 為含元件 100、隔離電晶體 202、寫入線 210／212／214 與選擇邏輯 218／220 的陣列 200。它提供應用情境；Claim 1 未明文限定這些陣列配線、選擇邏輯或隔離電晶體。",
+              "en": "Figure 3 shows array 200 with cells 100, isolation transistors 202, write lines 210/212/214 and selection logic 218/220. It supplies implementation context; these array connections, selection logic and isolation transistors are not express Claim 1 requirements."
+            }
+          }
+        ]
+      },
+      "observations": {
+        "correctionCertificate": {
+          "searchTerms": "case-insensitive whole words certificate, correct, correction, corrected, correcting, corrects",
+          "searchPages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "matches": [],
+          "visualLastPage": 8,
+          "result": "No correction certificate identified in supplied eight-page PDF. Separate correction/publication/prosecution files were not searched."
+        },
+        "anisotropyVersusMagnetization": {
+          "page": 7,
+          "printedColumn": 6,
+          "observation": "The embodiment chooses perpendicular anisotropy below the keeper out-of-plane demagnetizing field so that keeper magnetization remains in-plane. Orthogonal anisotropies must not be paraphrased as necessarily orthogonal magnetization vectors."
+        },
+        "contiguousBoundary": {
+          "claimPage": 8,
+          "printedColumns": [
+            7,
+            8
+          ],
+          "dependentClaim": 8,
+          "observation": "The claim uses contiguous; dependent Claim 8 adds a spacer between keeper and free element. Direct-contact construction is not resolved in this technical audit."
+        },
+        "claim10Boundary": {
+          "page": 8,
+          "printedColumn": 8,
+          "observation": "Independent Claim 10 expressly recites electron polarization/spin torque and current reduction via reduction of the first plane anisotropy. This wording is not silently added to Claim 1."
+        },
+        "printedMinorReferences": [
+          {
+            "page": 7,
+            "printedColumn": 5,
+            "text": "fixed magnetic layer 119 appears once; Figure 1 and adjacent description use 118.",
+            "treatment": "Recorded without editing the source; not a Claim 1 numeral."
+          },
+          {
+            "page": 7,
+            "printedColumn": 6,
+            "text": "The description refers to spacer layers 104 once and ellipses in FIG. 2 after introducing the array FIG. 3.",
+            "treatment": "Printed reference inconsistencies retained; no correction certificate inferred."
+          }
+        ]
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": {
+        "productFilesModified": false,
+        "metadataPromotions": 0,
+        "claimReviewOnly": true,
+        "newNetworkRequests": 0,
+        "fullSuiteRun": false,
+        "additionalPaidServicesUsed": false,
+        "existingPrintedAssigneeUnchanged": true,
+        "legalStatusUnchanged": true,
+        "globalFamilyUnchanged": true
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\US7502253B2.pdf",
+          "bytes": 829742,
+          "sha256": "a5d80cde59e100c7c0ea364df6d2567a80352d8d5a1581ee2350e7db62f87557",
+          "originalPath": "claim-review-batch05\\everspin\\US7502253B2.pdf"
+        },
+        {
+          "page": 1,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-1.png",
+          "sha256": "e03cec27b24c260a749392f5655d6c29f61db60993612044ea375acc31dd3132",
+          "actuallyViewed": true,
+          "bytes": 377914,
+          "originalPath": "claim-review-batch05\\everspin\\page-1.png"
+        },
+        {
+          "page": 2,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-2.png",
+          "sha256": "f6aaa138983a190e1cf96e22197183c13df14850eed50c1f24fab72c4aa9e1e6",
+          "actuallyViewed": true,
+          "bytes": 80567,
+          "originalPath": "claim-review-batch05\\everspin\\page-2.png"
+        },
+        {
+          "page": 3,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-3.png",
+          "sha256": "183ef612a4875f972456036f7eda89e11d65c9df29128bf10901ffb45ad38931",
+          "actuallyViewed": true,
+          "bytes": 81959,
+          "originalPath": "claim-review-batch05\\everspin\\page-3.png"
+        },
+        {
+          "page": 4,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-4.png",
+          "sha256": "094b43abec5ccbd487743a1f298f43cdddf73678fed9f15d4bd7252268c61a7e",
+          "actuallyViewed": true,
+          "bytes": 157493,
+          "originalPath": "claim-review-batch05\\everspin\\page-4.png"
+        },
+        {
+          "page": 5,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-5.png",
+          "sha256": "5f820e2a866f7a6a5767979faca0ea6e12a7de3eb85e473d2f40e908d818e9e4",
+          "actuallyViewed": true,
+          "bytes": 634424,
+          "originalPath": "claim-review-batch05\\everspin\\page-5.png"
+        },
+        {
+          "page": 6,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-6.png",
+          "sha256": "609854f86d69a81fdb921ed7b9b3b376660e40664fdd5a46b2ff04555e98ec28",
+          "actuallyViewed": true,
+          "bytes": 634727,
+          "originalPath": "claim-review-batch05\\everspin\\page-6.png"
+        },
+        {
+          "page": 7,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-7.png",
+          "sha256": "3ff4c52ef799cfe4ee9ba5b8fd634651e75ed0c147c54f6dd3e7d339dec179a1",
+          "actuallyViewed": true,
+          "bytes": 960267,
+          "originalPath": "claim-review-batch05\\everspin\\page-7.png"
+        },
+        {
+          "page": 8,
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-8.png",
+          "sha256": "fd4a0b2ac73788c148623e4ab30699dd3c97808c2020db83fdf7211883e18d9b",
+          "actuallyViewed": true,
+          "bytes": 892936,
+          "originalPath": "claim-review-batch05\\everspin\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\claim1-transcript.txt",
+          "bytes": 389,
+          "sha256": "76e82a43e20f42639e2c8c2a7361e91ad9dfe05f09a53018d038f68bd1289253",
+          "originalPath": "claim-review-batch05\\everspin\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\selection.json",
+          "bytes": 3900,
+          "sha256": "9e4220cdb5ad216286c81877a18bf9b5695ccfbc89f828cd234624c16a166e87",
+          "originalPath": "claim-review-batch05\\selection.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\record-en-before.json",
+          "bytes": 3613,
+          "sha256": "9e43837f4bd2c79c4601d803541ace5aaad16b037ced5d64c0547b32da4ae726",
+          "originalPath": "claim-review-batch05\\everspin\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\record-zh-before.json",
+          "bytes": 3354,
+          "sha256": "8fced360f870254608a73189c0ae0bbe49dbca3fb78ed69241f0d84b66a50c6f",
+          "originalPath": "claim-review-batch05\\everspin\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-1-text.txt",
+          "bytes": 3841,
+          "sha256": "b0a94320b07ba059adba7d94b05f5b51990e07b81cfb4ac1640008f238eb3255",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch05\\everspin\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-2-text.txt",
+          "bytes": 550,
+          "sha256": "e142c2f56e3df706004f93671a5e4f3beb71e8212394d888397433b39028266c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch05\\everspin\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-3-text.txt",
+          "bytes": 639,
+          "sha256": "e313e9635df9bd8f8127791ee6a7bee9257dab62144531688bf4f2f9a944af65",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch05\\everspin\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-4-text.txt",
+          "bytes": 1552,
+          "sha256": "e7eb7a5e382435e1e6be50f7e44131afac0f47cad04b03737146f35df7bf8a41",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch05\\everspin\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-5-text.txt",
+          "bytes": 9654,
+          "sha256": "86de0ff6d20e8bcaa8fef148d25f206327babae0c586038bff1baa696a7a6f04",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch05\\everspin\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-6-text.txt",
+          "bytes": 9122,
+          "sha256": "8091e7528494a4adf3e237fa24210e58748a55f8f95f5c0edc35d8766f98d6f9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch05\\everspin\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-7-text.txt",
+          "bytes": 8969,
+          "sha256": "ddd61ffd106e4ac35da2944c6c98af2e7f120d98a5589871c5c106e3b34e7ea5",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch05\\everspin\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\page-8-text.txt",
+          "bytes": 8113,
+          "sha256": "a57f611f9798aeca70d358c6718a4e1d010d2fb1f1cb26008a02ad620c415aa7",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch05\\everspin\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\claimReview-object.json",
+          "bytes": 9400,
+          "sha256": "8ffd4d4c2fb0bdcbd7bacc512fb2428cf11303217b0790acb8d5510e155fea9b",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch05\\everspin\\claimReview-object.json"
+        }
+      ],
+      "unicodeCheck": {
+        "replacementCharacterCount": 0,
+        "hanCharacterCount": 698
+      },
+      "independentAudit": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\everspin\\audit.json",
+        "bytes": 31663,
+        "sha256": "0af594b7f88c7e6883d585e8958c4c462c4789f88383062f28f05c4e29fb6ac8",
+        "originalPath": "claim-review-batch05\\everspin\\audit.json"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "publicationId": "US8394670B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T16:03:17.674768+00:00",
+      "reviewLevel": "Bounded Claim 1 technical text, dependent boundaries, and selected figure/specification reading; not a whole-patent or legal assessment.",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\US8394670B2.pdf",
+        "url": "https://patentimages.storage.googleapis.com/36/e9/4c/deb041d14b15ff/US8394670.pdf",
+        "sha256": "0f1e9d00f7c1b137b79e26d1e082c2c9a23950db9155bf1d74e460b6764ed67a",
+        "bytes": 1396128,
+        "pages": 15,
+        "publicationDate": "2013-03-12",
+        "provenance": "Exact bytes copied from previously saved Google-hosted original grant PDF; no new network.",
+        "originalSavedSource": {
+          "path": "index-batch03-crossbar-evidence\\US8394670B2.pdf",
+          "bytes": 1396128,
+          "sha256": "0f1e9d00f7c1b137b79e26d1e082c2c9a23950db9155bf1d74e460b6764ed67a"
+        },
+        "originalPath": "claim-review-batch05\\crossbar\\US8394670B2.pdf"
+      },
+      "claim1": {
+        "transcript": "1. A method of forming a non-volatile memory device, comprising:\nproviding a substrate having a surface region;\ndepositing a first dielectric material overlying the surface region;\nforming a first wiring structure overlying the first dielectric material;\ndepositing a metal oxide material having an n− type impurity characteristic overlying the first wiring structure;\ndepositing a silicon germanium material having a p+ type impurity characteristic overlying the metal oxide material having the n− type impurity characteristic, wherein a p+n− junction region is formed between the metal oxide material having the n− type impurity characteristic and the silicon germanium material having the p+ type impurity characteristic;\ndepositing a resistive switching material comprising an amorphous silicon material overlying the silicon germanium material having the p+ type impurity characteristic; and\nforming a second wiring structure overlying the resistive switching material, the second wiring structure comprising at least an active metal material in physical and electrical contact with the resistive switching material.",
+        "sourceSpans": [
+          {
+            "pdfPage": 14,
+            "printedColumn": 8,
+            "scope": "Entire Claim 1 from method preamble through active-metal physical/electrical contact; ends before Claim 2"
+          }
+        ],
+        "transcriptionPolicy": "Visually checked complete Claim 1; line wraps and line-break hyphenation reflowed; n− uses a Unicode minus and p+ is retained; no estimated printed line numbers. Printed preamble is \"A method of forming\", not \"for forming\"."
+      },
+      "visualPagesInspected": [
+        1,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 5,
+          "discussionPage": 12,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖 1 的基板 102 與表面區域 104 對應第一個形成步驟；不展示後續二極體或切換層。",
+            "en": "Figure 1 aligns substrate 102 and surface region 104 with the first formation step; it does not show the later diode or switching layers."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 5,
+          "discussionPage": 12,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖 2 的第一介電材料 202 位於表面區域 104 上方，對應介電材料沉積步驟；說明書材料例不增列為 Claim 1 的指定材料。",
+            "en": "Figure 2 aligns first dielectric material 202 over surface region 104 with dielectric deposition; specification examples do not become specified Claim 1 materials."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 5,
+          "discussionPage": 12,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖 3 的第一佈線材料 302 位於介電材料 202 上方，對應下部佈線步驟。圖 1–3 僅涵蓋起始結構；其餘接面與切換堆疊另對照圖 4、8–10、14–16 並保存於 audit。",
+            "en": "Figure 3 aligns first wiring material 302 over dielectric 202 with the lower-wiring step. Figures 1–3 cover only the initial structures; the junction and switching stack are separately aligned to Figures 4, 8–10 and 14–16 in the audit."
+          }
+        }
+      ],
+      "supplementaryEvidence": [
+        {
+          "figure": "4",
+          "pdfPage": 5,
+          "discussionPage": 12,
+          "discussionColumn": 4,
+          "elements": [
+            "402",
+            "302"
+          ],
+          "role": "n− semiconductor metal oxide over first wiring; zinc oxide is an example, and is separately required by Claim 2."
+        },
+        {
+          "figure": "8",
+          "pdfPage": 7,
+          "discussionPage": 13,
+          "discussionColumn": 5,
+          "elements": [
+            "802",
+            "402",
+            "804"
+          ],
+          "role": "p+ silicon germanium over n− metal oxide, forming the p+n− junction/diode."
+        },
+        {
+          "figure": "9",
+          "pdfPage": 7,
+          "discussionPage": 13,
+          "discussionColumn": 5,
+          "elements": [
+            "902",
+            "802"
+          ],
+          "role": "Resistive switching material, including the stated amorphous-silicon embodiment, over silicon germanium."
+        },
+        {
+          "figure": "10",
+          "pdfPage": 8,
+          "discussionPage": 13,
+          "discussionColumn": 6,
+          "elements": [
+            "1002",
+            "902"
+          ],
+          "role": "Active metal in contact with resistive switching material. No particular active metal is specified in Claim 1."
+        },
+        {
+          "figure": "14",
+          "pdfPage": 9,
+          "discussionPage": 13,
+          "discussionColumn": 6,
+          "elements": [
+            "1402",
+            "1302"
+          ],
+          "role": "Upper wiring embodiment after patterning. Orthogonal elongated wiring is an addition in Claim 12, not imported into Claim 1."
+        },
+        {
+          "figure": "15",
+          "pdfPage": 9,
+          "discussionPage": 14,
+          "discussionColumn": 7,
+          "elements": [
+            "1502",
+            "1504",
+            "1506",
+            "1508",
+            "1510",
+            "1512",
+            "1514",
+            "1516"
+          ],
+          "role": "Device embodiment combines diode 1506 in series with resistive switching device 1516. The diagram is explanatory, not a separate independent device claim."
+        },
+        {
+          "figure": "16",
+          "pdfPage": 10,
+          "discussionPage": 14,
+          "discussionColumn": 8,
+          "elements": [
+            "1602",
+            "1604",
+            "1606"
+          ],
+          "role": "Steering diode schematic with p+ and n− regions and their junction. Deposition temperatures and rectification benefits in the discussion are not measured results or additional Claim 1 limits."
+        }
+      ],
+      "limitations": [
+        {
+          "id": "C1-L1",
+          "quote": "A method of forming a non-volatile memory device, comprising:",
+          "summary": {
+            "zh": "非揮發性記憶體元件的形成方法。",
+            "en": "A method of forming a non-volatile memory device."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": []
+        },
+        {
+          "id": "C1-L2",
+          "quote": "providing a substrate having a surface region;",
+          "summary": {
+            "zh": "提供具有表面區域的基板。",
+            "en": "Provide a substrate having a surface region."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": 1,
+              "page": 5,
+              "discussionPage": 12,
+              "discussionColumn": 4,
+              "note": {
+                "zh": "圖 1 的基板 102 與表面區域 104 對應第一個形成步驟；不展示後續二極體或切換層。",
+                "en": "Figure 1 aligns substrate 102 and surface region 104 with the first formation step; it does not show the later diode or switching layers."
+              }
+            }
+          ]
+        },
+        {
+          "id": "C1-L3",
+          "quote": "depositing a first dielectric material overlying the surface region;",
+          "summary": {
+            "zh": "在該表面區域上方沉積第一介電材料。",
+            "en": "Deposit a first dielectric material overlying the surface region."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": 2,
+              "page": 5,
+              "discussionPage": 12,
+              "discussionColumn": 4,
+              "note": {
+                "zh": "圖 2 的第一介電材料 202 位於表面區域 104 上方，對應介電材料沉積步驟；說明書材料例不增列為 Claim 1 的指定材料。",
+                "en": "Figure 2 aligns first dielectric material 202 over surface region 104 with dielectric deposition; specification examples do not become specified Claim 1 materials."
+              }
+            }
+          ]
+        },
+        {
+          "id": "C1-L4",
+          "quote": "forming a first wiring structure overlying the first dielectric material;",
+          "summary": {
+            "zh": "在第一介電材料上方形成第一佈線結構。",
+            "en": "Form a first wiring structure overlying the first dielectric material."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": 3,
+              "page": 5,
+              "discussionPage": 12,
+              "discussionColumn": 4,
+              "note": {
+                "zh": "圖 3 的第一佈線材料 302 位於介電材料 202 上方，對應下部佈線步驟。圖 1–3 僅涵蓋起始結構；其餘接面與切換堆疊另對照圖 4、8–10、14–16 並保存於 audit。",
+                "en": "Figure 3 aligns first wiring material 302 over dielectric 202 with the lower-wiring step. Figures 1–3 cover only the initial structures; the junction and switching stack are separately aligned to Figures 4, 8–10 and 14–16 in the audit."
+              }
+            }
+          ]
+        },
+        {
+          "id": "C1-L5",
+          "quote": "depositing a metal oxide material having an n− type impurity characteristic overlying the first wiring structure;",
+          "summary": {
+            "zh": "在第一佈線結構上方沉積具有 n− 型雜質特性的金屬氧化物材料。",
+            "en": "Deposit metal oxide material with an n− type impurity characteristic overlying the first wiring structure."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": "4",
+              "pdfPage": 5,
+              "discussionPage": 12,
+              "discussionColumn": 4,
+              "elements": [
+                "402",
+                "302"
+              ],
+              "role": "n− semiconductor metal oxide over first wiring; zinc oxide is an example, and is separately required by Claim 2."
+            }
+          ]
+        },
+        {
+          "id": "C1-L6",
+          "quote": "depositing a silicon germanium material having a p+ type impurity characteristic overlying the metal oxide material having the n− type impurity characteristic, wherein a p+n− junction region is formed between the metal oxide material having the n− type impurity characteristic and the silicon germanium material having the p+ type impurity characteristic;",
+          "summary": {
+            "zh": "在該 n− 型金屬氧化物材料上方沉積 p+ 型矽鍺材料，並在兩種材料之間形成 p+n− 接面區域。",
+            "en": "Deposit p+ type silicon germanium over the n− type metal oxide, with a p+n− junction region formed between those materials."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": "8",
+              "pdfPage": 7,
+              "discussionPage": 13,
+              "discussionColumn": 5,
+              "elements": [
+                "802",
+                "402",
+                "804"
+              ],
+              "role": "p+ silicon germanium over n− metal oxide, forming the p+n− junction/diode."
+            },
+            {
+              "figure": "16",
+              "pdfPage": 10,
+              "discussionPage": 14,
+              "discussionColumn": 8,
+              "elements": [
+                "1602",
+                "1604",
+                "1606"
+              ],
+              "role": "Steering diode schematic with p+ and n− regions and their junction. Deposition temperatures and rectification benefits in the discussion are not measured results or additional Claim 1 limits."
+            }
+          ]
+        },
+        {
+          "id": "C1-L7",
+          "quote": "depositing a resistive switching material comprising an amorphous silicon material overlying the silicon germanium material having the p+ type impurity characteristic; and",
+          "summary": {
+            "zh": "在 p+ 型矽鍺材料上方沉積包含非晶矽的電阻切換材料。",
+            "en": "Deposit resistive switching material comprising amorphous silicon overlying the p+ type silicon germanium."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": "9",
+              "pdfPage": 7,
+              "discussionPage": 13,
+              "discussionColumn": 5,
+              "elements": [
+                "902",
+                "802"
+              ],
+              "role": "Resistive switching material, including the stated amorphous-silicon embodiment, over silicon germanium."
+            },
+            {
+              "figure": "15",
+              "pdfPage": 9,
+              "discussionPage": 14,
+              "discussionColumn": 7,
+              "elements": [
+                "1502",
+                "1504",
+                "1506",
+                "1508",
+                "1510",
+                "1512",
+                "1514",
+                "1516"
+              ],
+              "role": "Device embodiment combines diode 1506 in series with resistive switching device 1516. The diagram is explanatory, not a separate independent device claim."
+            }
+          ]
+        },
+        {
+          "id": "C1-L8",
+          "quote": "forming a second wiring structure overlying the resistive switching material, the second wiring structure comprising at least an active metal material in physical and electrical contact with the resistive switching material.",
+          "summary": {
+            "zh": "在電阻切換材料上方形成第二佈線結構；其至少包含與電阻切換材料實體及電性接觸的活性金屬材料。",
+            "en": "Form a second wiring structure overlying the resistive switching material, comprising at least an active metal material in physical and electrical contact with that switching material."
+          },
+          "claimSource": {
+            "pdfPage": 14,
+            "printedColumn": 8
+          },
+          "figureSources": [
+            {
+              "figure": "10",
+              "pdfPage": 8,
+              "discussionPage": 13,
+              "discussionColumn": 6,
+              "elements": [
+                "1002",
+                "902"
+              ],
+              "role": "Active metal in contact with resistive switching material. No particular active metal is specified in Claim 1."
+            },
+            {
+              "figure": "14",
+              "pdfPage": 9,
+              "discussionPage": 13,
+              "discussionColumn": 6,
+              "elements": [
+                "1402",
+                "1302"
+              ],
+              "role": "Upper wiring embodiment after patterning. Orthogonal elongated wiring is an addition in Claim 12, not imported into Claim 1."
+            },
+            {
+              "figure": "15",
+              "pdfPage": 9,
+              "discussionPage": 14,
+              "discussionColumn": 7,
+              "elements": [
+                "1502",
+                "1504",
+                "1506",
+                "1508",
+                "1510",
+                "1512",
+                "1514",
+                "1516"
+              ],
+              "role": "Device embodiment combines diode 1506 in series with resistive switching device 1516. The diagram is explanatory, not a separate independent device claim."
+            }
+          ]
+        }
+      ],
+      "dependentClaimBoundaries": {
+        "sourceSpans": [
+          {
+            "pdfPage": 14,
+            "printedColumn": 8,
+            "claims": [
+              2
+            ]
+          },
+          {
+            "pdfPage": 15,
+            "printedColumn": 9,
+            "claims": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "pdfPage": 15,
+            "printedColumn": 10,
+            "claims": [
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "en": "Claim 2 specifies zinc oxide; Claims 3–5 add its PVD at about 25–100°C, polycrystallinity or listed sputtering processes. Claims 6 and 7 expressly depend on Claim 1 yet refer to \"the physical vapor deposition process\", which Claim 1 does not introduce; that antecedent issue is preserved, not silently rewritten as dependency on Claim 3. Claim 8 narrows p+ impurity options; Claims 9 and 10 add silicon-germanium CVD precursors/processes; Claim 11 adds upper-wiring conductive-material options; Claim 12 adds elongated wiring and substantially orthogonal directions. These additions are not imported into Claim 1.",
+        "zh": "Claim 2 指定氧化鋅；Claims 3–5 分別加上其 PVD 約 25–100°C、多晶特性或所列濺鍍製程。Claims 6、7 原文直接依附 Claim 1，卻引用其未引入的「the physical vapor deposition process」；本審查保留這個先行用語疑點，不擅自改成依附 Claim 3。Claim 8 限定 p+ 雜質選項；Claims 9、10 增列矽鍺 CVD 前驅物與製程；Claim 11 增列第二佈線導電材料選項；Claim 12 增列長條佈線與大致正交方向。這些附加條件不回填 Claim 1。",
+        "printedAntecedentIssue": {
+          "claims": [
+            6,
+            7
+          ],
+          "printedDependency": 1,
+          "term": "the physical vapor deposition process",
+          "observation": "Claim 1 does not introduce a PVD process; preserved without correction or legal validity inference."
+        }
+      },
+      "specificationBoundary": {
+        "en": "Figures 1–3 align only the substrate, first dielectric and first wiring and cannot alone represent complete Claim 1. Figures 4, 8–10 and 14–16 with PDF pp12–14, columns 4–8, supply the oxide, silicon-germanium junction, switching-layer and active-metal relationships. Zinc oxide, silver/other metal examples, deposition temperatures, CMOS compatibility, patterning steps, operating biases and leakage benefits remain disclosure or dependent-claim content; they are not extra Claim 1 limitations or independently measured performance.",
+        "zh": "圖 1–3 只對應基板、第一介電層及第一佈線，不能單獨代表完整 Claim 1。圖 4、8–10、14–16 與 PDF p12–14 的欄 4–8 補充金屬氧化物、矽鍺接面、切換層及活性金屬的關係。說明書中的氧化鋅、銀等金屬例、沉積溫度、CMOS 相容性、圖案化步驟、操作偏壓及漏電改善均保持為揭露或依附權項內容；沒有升格為 Claim 1 額外限制或實測效能。"
+      },
+      "unknowns": {
+        "en": "Current title, legal status, validity, per-claim priority, complete family, prosecution history and product mapping are not determined. Leakage, speed, endurance and retention were not independently measured. Correction-keyword locating over all text of the saved 15-page PDF plus visual reading of its last two pages identified no correction certificate; this does not establish that no separate corrections or later documents exist.",
+        "zh": "現行所有權、法律狀態、效力、逐權項優先權、完整同族、審查歷史及產品對應未核定。未獨立量測漏電、速度、耐久度或保存時間。對所存 15 頁 PDF 全部文字作更正關鍵字定位並視讀末兩頁，未識別更正證書；這不證明沒有另行公布的更正或後續文件。"
+      },
+      "correctionCheck": {
+        "textSearchPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "pattern": "cert* near correct*, either order, case insensitive",
+        "hits": [],
+        "terminalPagesVisuallyReviewed": [
+          14,
+          15
+        ],
+        "certificateIdentified": false,
+        "limits": "Not all page images were reviewed; no external correction search or prosecution review."
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\US8394670B2.pdf",
+          "bytes": 1396128,
+          "sha256": "0f1e9d00f7c1b137b79e26d1e082c2c9a23950db9155bf1d74e460b6764ed67a",
+          "kind": "Complete original grant PDF exact-byte copy",
+          "originalPath": "claim-review-batch05\\crossbar\\US8394670B2.pdf"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\claim1-transcript.txt",
+          "bytes": 1138,
+          "sha256": "1683c85f9c8e24330c4a175e8325422170c9d2076fd9ec06cae318e374b1ac43",
+          "kind": "Complete visually checked Claim 1 transcript",
+          "originalPath": "claim-review-batch05\\crossbar\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\claimReview-object.json",
+          "bytes": 8312,
+          "sha256": "1db9ca36662bec308b9cd07746813904faf58126dbb929e97e2cfe440548f805",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch05\\crossbar\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-1.png",
+          "bytes": 493678,
+          "sha256": "7312d4469f7f9225b0edcaf4dacf6761c4c7b00f5d4ace81f2344728c8acc57c",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch05\\crossbar\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-5.png",
+          "bytes": 196109,
+          "sha256": "f954a2787391652cda1668bca2aefeaa81b0824059b61b31d58fd2a4544797a2",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch05\\crossbar\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-7.png",
+          "bytes": 250744,
+          "sha256": "957e5659c6fa7fc37e7f7585ca157c9c31999e590abad818e1908eae0461b033",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch05\\crossbar\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-8.png",
+          "bytes": 295894,
+          "sha256": "11d9e4af3475dd3fd71f37be0f8913054f3c7aff764ab29cf247a6acd7ff0b8f",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch05\\crossbar\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-9.png",
+          "bytes": 303800,
+          "sha256": "2ae4cf8dc4ef9b87f51d9856b8a4077e468204456c3e37b4fc31c353782694ec",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch05\\crossbar\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-10.png",
+          "bytes": 54717,
+          "sha256": "7e0e6cf198be2f2e149818abfe2f55f7e1b7836e46571fac51b7c8460a350a58",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch05\\crossbar\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-12.png",
+          "bytes": 901854,
+          "sha256": "5c97e9ba72bb7f403c79f152afa935a3a3351b2221ce331b339ca91fa9edd040",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 12,
+          "originalPath": "claim-review-batch05\\crossbar\\page-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-13.png",
+          "bytes": 917266,
+          "sha256": "596c87fd026a51c5bba71a4a1a01dd34ebf9e4a54b7ae3d18034765871df6110",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 13,
+          "originalPath": "claim-review-batch05\\crossbar\\page-13.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-14.png",
+          "bytes": 882812,
+          "sha256": "72c85f4415d7fffa12e0164b079e8f112098168cdff00614745f2bc1f2e384cd",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 14,
+          "originalPath": "claim-review-batch05\\crossbar\\page-14.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-15.png",
+          "bytes": 303752,
+          "sha256": "755414d0b7a894bbe6116f3be7952c314a046b5886b931b5fa8355209a6480eb",
+          "kind": "Visually reviewed PDF page image",
+          "pdfPage": 15,
+          "originalPath": "claim-review-batch05\\crossbar\\page-15.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-1-text.txt",
+          "bytes": 4830,
+          "sha256": "dcfb8f739f20bcc034649a10e3623c2cb0b62d5f08c218c537d1a662c209d7a7",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch05\\crossbar\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-2-text.txt",
+          "bytes": 10446,
+          "sha256": "a93997b3536b0710a71376735925cf57973530fb88468ee99250ba496770d985",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch05\\crossbar\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-3-text.txt",
+          "bytes": 10124,
+          "sha256": "50c65ea2c2fbd7171567120d0959363a192aa8400464a564779c54ea54895004",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch05\\crossbar\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-4-text.txt",
+          "bytes": 4040,
+          "sha256": "e61d9270ebdc1ee783fa9343825fa52b2ea5829da2c83f689436bea38a0a1b1f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch05\\crossbar\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-5-text.txt",
+          "bytes": 461,
+          "sha256": "82452061f0aba67621b049ebfd5ed18321ecb3159781c6988f8641a086e09172",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch05\\crossbar\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-6-text.txt",
+          "bytes": 477,
+          "sha256": "e4aec6a3c13f2e71fdd71cbb3c127d5f6f55e7efaa8b9c57a07cfb3bb232549b",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch05\\crossbar\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-7-text.txt",
+          "bytes": 339,
+          "sha256": "d801acd9308412ae3c8deebe2f43f54c92e72095f3245e363ccaf3580edcdf75",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch05\\crossbar\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-8-text.txt",
+          "bytes": 666,
+          "sha256": "0e7ebf2207800a8d10aa4ce11e456f7ecf4955664d6313d5d8abddcaff2728b4",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch05\\crossbar\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-9-text.txt",
+          "bytes": 264,
+          "sha256": "cad56d2f0afaba6c41552b1f965e37d81929bde1cbd10c4e947955b148d79689",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch05\\crossbar\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-10-text.txt",
+          "bytes": 256,
+          "sha256": "08cb204ede24a4a04afb26dbe02fe9fe8e766526b8acb2c5993a96fde43c9abc",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch05\\crossbar\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-11-text.txt",
+          "bytes": 8142,
+          "sha256": "5bb65c59c516a4f0b4d4a9246e29bfbf24ec8b716916d81ccdca9ff1ac1e671e",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "claim-review-batch05\\crossbar\\page-11-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-12-text.txt",
+          "bytes": 8710,
+          "sha256": "a101622acbfe105d313e5e93c0a443c46e6cf259f6235722e1b11c7f55e89ed7",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "claim-review-batch05\\crossbar\\page-12-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-13-text.txt",
+          "bytes": 8638,
+          "sha256": "631dac37ad60542622cf7466e3b8a22fdf48872d89bad28c1229086bb1ee72a9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "claim-review-batch05\\crossbar\\page-13-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-14-text.txt",
+          "bytes": 8113,
+          "sha256": "90734add7355ac92ba84ea0d0c2ea8d742140328db8d5f4dd38fd0034b70b371",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "claim-review-batch05\\crossbar\\page-14-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\page-15-text.txt",
+          "bytes": 2913,
+          "sha256": "8b2aee96766ab73d838a62291bafe6367b9f39ca668cd5ddcf2ce62539865334",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "claim-review-batch05\\crossbar\\page-15-text.txt"
+        }
+      ],
+      "integrationBoundary": {
+        "compatibleWithCurrentClaimReviewSchema": true,
+        "productCodeChangesRequired": false,
+        "addition": "claimReview and supporting audit only",
+        "preserveAllOtherRecordFieldsAndNotes": true,
+        "tierRemains": 2,
+        "recordStatusRemains": "source-verified",
+        "distinctPublicationCountIncrement": 0,
+        "productWritesByThisSubagent": false
+      },
+      "unicodeCheck": {
+        "encoding": "UTF-8",
+        "replacementCharacterPresent": false,
+        "zhEnLimitationCount": 8
+      },
+      "independentAudit": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch05\\crossbar\\audit.json",
+        "bytes": 30537,
+        "sha256": "7b9721aaa1bd0970afeb34581eecd89f6f2dc702d059f5df368553e45fbe64a2",
+        "originalPath": "claim-review-batch05\\crossbar\\audit.json"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch05/claim-review-batch05-audit.json",
+      "sha256": "55387c04c9f1c4246a3984d3625001892fd9dc819c40f8c8a7471f82655b5136"
+    },
+    "receipt": ".tmp/claim-review-batch05/preservation-receipt.json",
+    "pdfByteVerification": ".tmp/claim-review-batch05/pdf-byte-verification.json",
+    "scope": "Original source audit retained byte-identically. Referenced review artifacts rebound to preserved copies; existing publication PDFs verified in place."
+  }
+}

@@ -1,0 +1,2201 @@
+{
+  "schemaVersion": "1.0",
+  "auditDate": "2026-11-06",
+  "scope": {
+    "stage17SelectedPublications": 3,
+    "stage18NewVendorPublications": 2,
+    "maximumDownloadedPDFs": 5,
+    "actualDownloadedPDFs": 5,
+    "canonicalRepoModified": false,
+    "testsRun": false,
+    "fullRepositoryScan": false,
+    "dependenciesInstalled": false,
+    "agyUsed": false
+  },
+  "methodology": "只讀 task 保存的 Stage 17 腳本；三組各核查一份選定公報，另找兩個新廠商各一份美國授權公報。五份 PDF 都已下載、計算 bytes/SHA256、以 pypdf 讀頁數/首頁並以圖像視覺覆核。所有權、法律狀態及完整法定家族保留未知。",
+  "selectionNotes": [
+    {
+      "group": "Kilopass / Sidense",
+      "initialCandidate": "US7120046B2",
+      "initialCandidateArray": "kilopassPatents[0]",
+      "result": "Google Patents URL HTTP 404",
+      "evidencePath": "publication-evidence/stage17-index-retrieval.json",
+      "interpretation": "僅代表本次該索引 URL 404，不足以判定專利號不存在或自動改成其他 kind。",
+      "selectedInstead": "US7545694B2",
+      "reason": "在同一授權群組內選 Sidense 陣列第一筆；未為失敗候選猜測 PDF URL 或下載額外公報。"
+    }
+  ],
+  "summary": {
+    "stage17EligibleForOriginalVendor": 0,
+    "stage17ExcludedFromOriginalVendor": 3,
+    "stage17AssigneesContradicted": 2,
+    "stage17AssigneeNotDisclosedOnFrontPage": 1,
+    "stage17TitleMismatches": 2,
+    "stage17InventorMismatches": 3,
+    "stage17PriorityMismatches": 3,
+    "stage17GrantDatesMatching": 3,
+    "stage18HistoricalPortfolioCandidates": 2,
+    "stage17ClaimedPagesExceedActualPdfLength": 3
+  },
+  "sources": [
+    {
+      "id": "local:stage17-script",
+      "path": "takeover-evidence\\original-untracked-files\\scripts\\stage17-expansion.mjs",
+      "kind": "original_unverified_input",
+      "readOnly": true,
+      "fileSHA256": "4ece843c07c97c38612f0d60aaf60ab4422ebcc0286d17833a24ee0fef670bc5"
+    },
+    {
+      "id": "adesto:2015-10k",
+      "url": "https://www.sec.gov/Archives/edgar/data/1395848/000119312516523800/d153286d10k.htm",
+      "kind": "company_SEC_filing",
+      "reportingPeriodEnd": "2015-12-31",
+      "locator": "Item 1 Business / Overview and Our Products; web lines 158–172",
+      "accessedOn": "2026-11-06",
+      "scope": "只支持 Adesto 當時 NVM/CBRAM 技術分類，不用於個別專利所有權或產品權利項映射"
+    },
+    {
+      "id": "local:download-manifest",
+      "path": "publication-evidence\\stage17-18-downloads.json",
+      "kind": "actual_download_and_pdf_processing_evidence",
+      "fileSHA256": "eb55720d46e896d2b270b11ceb974af311560c3408c59cb0893d5efac1764e37"
+    },
+    {
+      "id": "US5045904A:pdf",
+      "url": "https://patentimages.storage.googleapis.com/43/8b/72/23903827c979ec/US5045904.pdf",
+      "kind": "USPTO_grant_publication_mirrored_by_Google",
+      "accessedOn": "2026-11-06",
+      "firstPageTextRead": true,
+      "firstPageImageVisuallyRead": true,
+      "claimChartComplete": false,
+      "localPath": "publication-evidence\\US5045904A.pdf",
+      "sha256": "e7dec79a65d630c00e257cd133f9b205d5053822d8e9d8f26e008f58397e1cb0",
+      "bytes": 665295,
+      "pageCount": 9,
+      "fetchedAt": "2026-11-06T02:35:06.215916+00:00",
+      "firstPageTextPath": "publication-evidence\\US5045904A.first-page.txt",
+      "firstPageImagePath": "publication-evidence\\US5045904A.first-page.png"
+    },
+    {
+      "id": "US5045904A:index",
+      "url": "https://patents.google.com/patent/US5045904A/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "scope": "書目索引；不是當前所有權或法律狀態的法律判定",
+      "retrieval": "HTTP 200 本地保存 HTML；web 工具無法開啟此頁"
+    },
+    {
+      "id": "US7545694B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/47/fe/8e/9ca10c460d9ce9/US7545694.pdf",
+      "kind": "USPTO_grant_publication_mirrored_by_Google",
+      "accessedOn": "2026-11-06",
+      "firstPageTextRead": true,
+      "firstPageImageVisuallyRead": true,
+      "claimChartComplete": false,
+      "localPath": "publication-evidence\\US7545694B2.pdf",
+      "sha256": "de6ff57c57edcc935a20d88ff3dcce46337f98ed3f1777edb9e2277b468d1bdb",
+      "bytes": 886135,
+      "pageCount": 11,
+      "fetchedAt": "2026-11-06T02:35:06.353976+00:00",
+      "firstPageTextPath": "publication-evidence\\US7545694B2.first-page.txt",
+      "firstPageImagePath": "publication-evidence\\US7545694B2.first-page.png"
+    },
+    {
+      "id": "US7545694B2:index",
+      "url": "https://patents.google.com/patent/US7545694B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "scope": "書目索引；不是當前所有權或法律狀態的法律判定",
+      "retrieval": "opened full Google Patents page"
+    },
+    {
+      "id": "US8362535B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/1f/61/4c/92d77bba1c5557/US8362535.pdf",
+      "kind": "USPTO_grant_publication_mirrored_by_Google",
+      "accessedOn": "2026-11-06",
+      "firstPageTextRead": true,
+      "firstPageImageVisuallyRead": true,
+      "claimChartComplete": false,
+      "localPath": "publication-evidence\\US8362535B2.pdf",
+      "sha256": "5f15ff95950eaa701e28796d4ad36d16559e12c1dbdc71967666fea494e20376",
+      "bytes": 1261844,
+      "pageCount": 10,
+      "fetchedAt": "2026-11-06T02:35:06.422965+00:00",
+      "firstPageTextPath": "publication-evidence\\US8362535B2.first-page.txt",
+      "firstPageImagePath": "publication-evidence\\US8362535B2.first-page.png"
+    },
+    {
+      "id": "US8362535B2:index",
+      "url": "https://patents.google.com/patent/US8362535B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "scope": "書目索引；不是當前所有權或法律狀態的法律判定",
+      "retrieval": "opened full Google Patents page"
+    },
+    {
+      "id": "US8426839B1:pdf",
+      "url": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+      "kind": "USPTO_grant_publication_mirrored_by_Google",
+      "accessedOn": "2026-11-06",
+      "firstPageTextRead": true,
+      "firstPageImageVisuallyRead": true,
+      "claimChartComplete": false,
+      "localPath": "publication-evidence\\US8426839B1.pdf",
+      "sha256": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+      "bytes": 2079745,
+      "pageCount": 28,
+      "fetchedAt": "2026-11-06T02:35:06.624962+00:00",
+      "firstPageTextPath": "publication-evidence\\US8426839B1.first-page.txt",
+      "firstPageImagePath": "publication-evidence\\US8426839B1.first-page.png"
+    },
+    {
+      "id": "US8426839B1:index",
+      "url": "https://patents.google.com/patent/US8426839B1/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "scope": "書目索引；不是當前所有權或法律狀態的法律判定",
+      "retrieval": "opened full Google Patents page"
+    },
+    {
+      "id": "US8203187B2:pdf",
+      "url": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+      "kind": "USPTO_grant_publication_mirrored_by_Google",
+      "accessedOn": "2026-11-06",
+      "firstPageTextRead": true,
+      "firstPageImageVisuallyRead": true,
+      "claimChartComplete": false,
+      "localPath": "publication-evidence\\US8203187B2.pdf",
+      "sha256": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+      "bytes": 5415591,
+      "pageCount": 40,
+      "fetchedAt": "2026-11-06T02:35:06.813773+00:00",
+      "firstPageTextPath": "publication-evidence\\US8203187B2.first-page.txt",
+      "firstPageImagePath": "publication-evidence\\US8203187B2.first-page.png"
+    },
+    {
+      "id": "US8203187B2:index",
+      "url": "https://patents.google.com/patent/US8203187B2/en",
+      "kind": "patent_index",
+      "accessedOn": "2026-11-06",
+      "scope": "書目索引；不是當前所有權或法律狀態的法律判定",
+      "retrieval": "opened full Google Patents page"
+    }
+  ],
+  "records": [
+    {
+      "publicationNumber": "US5045904A",
+      "stage": 17,
+      "requestedVendorId": "sst",
+      "selection": {
+        "group": "SST",
+        "array": "sstPatents",
+        "arrayPosition": 1,
+        "method": "原腳本陣列第一筆，為本群組選定的公報核查案"
+      },
+      "original": {
+        "scriptSourceId": "local:stage17-script",
+        "titleEn": "Split gate non-volatile memory cell with asymmetric source/drain",
+        "inventors": "Bing Yeh",
+        "assignee": "Silicon Storage Technology, Inc.",
+        "priorityDate": "1989-10-16",
+        "grantDate": "1991-09-03",
+        "claimedPdfPage": 12,
+        "stage17ObjectText": "{ id: 'US5045904A', titleZh: '非對稱源汲極分裂閘非揮發記憶單元', titleEn: 'Split gate non-volatile memory cell with asymmetric source/drain', grantDate: '1991-09-03', priorityDate: '1989-10-16', inventors: 'Bing Yeh', assignee: 'Silicon Storage Technology, Inc.', coreProblemZh: '控制閘對浮閘電容耦合過低需高寫入電壓。', coreProblemEn: 'Low control gate to floating gate capacitive coupling necessitates high write voltage.', mechanismZh: '非對稱高階梯重疊結構提高邊緣場發射。', mechanismEn: 'Asymmetric stepped overlapping structure boosting edge field emission.', claimFocusZh: '權利項 1 界定浮閘具有突出側翼重疊於源極擴散區上方。', claimFocusEn: 'Claim 1 specifies floating gate with protruding wing overlapping source.', categoryZh: '分裂閘結構項', categoryEn: 'Split-Gate Structure', genZh: 'SuperFlash 核心專利', genEn: 'SuperFlash Core Patent', page: 12, legalStatus: 'expired' }"
+      },
+      "metadata": {
+        "publicationNumber": {
+          "value": "US5045904A",
+          "status": "verified_publication_identity",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "locator": "PDF 第 1 頁 Patent No.；Google Patents publication number",
+          "note": "1991 年美國授權公報；A 為該年代授權 kind，不可誤當現代 A1 公開申請。",
+          "unknownReason": null
+        },
+        "titleEn": {
+          "value": "Semiconductor device including an improved trench arrangement",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "locator": "PDF 第 1 頁 (54)，已檢視圖像修正 OCR 空格/字母錯誤",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleZh": {
+          "value": "包含改良溝槽配置的半導體元件",
+          "status": "translation_not_official_title",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "依原文題名人工翻譯",
+          "note": null,
+          "unknownReason": null
+        },
+        "inventors": {
+          "value": [
+            "Yutaka Kobayashi",
+            "Akihiro Tanba",
+            "Ryoichi Hori",
+            "Kyoichiro Asayama",
+            "Seigoh Yukutake",
+            "Hiroyuki Miyazawa",
+            "Kazumasa Yanagisawa",
+            "Goro Kitsukawa"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (76)，僅保存姓名",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationAssignee": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "unknownReason": "公報首頁沒有 (73) 受讓人欄；(76) 列發明人，不能因此推定公司所有權。"
+        },
+        "originalAssigneeIndex": {
+          "value": "Individual",
+          "status": "index_label_only",
+          "sourceIds": [
+            "US5045904A:index"
+          ],
+          "locator": "Google Patents Info / Original Assignee",
+          "note": "Individual 是索引標籤，未核實最初權利人。",
+          "unknownReason": null
+        },
+        "applicationNumber": {
+          "value": "US 07/286,870",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "locator": "PDF 第 1 頁 (21)；系列碼必要時依 Google Patents",
+          "note": "公報首頁只印 286,870；Google Patents 為 US07/286,870。",
+          "unknownReason": null
+        },
+        "filingDate": {
+          "value": "1988-12-20",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (22)",
+          "note": null,
+          "unknownReason": null
+        },
+        "priorityDate": {
+          "value": "1987-12-21",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "locator": "日本 62-321376，1987-12-21，公報首頁 (30)",
+          "note": "最早書目主張日，不判定逐權利項是否有效享有該日。",
+          "unknownReason": null
+        },
+        "grantDate": {
+          "value": "1991-09-03",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationType": {
+          "value": "grant",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "公報標示 United States Patent 及 Date of Patent",
+          "note": null,
+          "unknownReason": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/43/8b/72/23903827c979ec/US5045904.pdf",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US5045904A:index",
+            "US5045904A:pdf"
+          ],
+          "locator": "實際頁面 Download PDF / citation_pdf_url；已下載並核對公報",
+          "note": null,
+          "unknownReason": null
+        },
+        "technologyClassification": {
+          "value": "BiCMOS DRAM 的隔離溝槽與電容溝槽結構，非所稱 SST 分裂閘 NVM。",
+          "status": "bounded_technical_classification",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "PDF 第 1 頁摘要；第 7 頁 FIELD OF THE INVENTION 明列 BiCMOS dynamic RAM；第 8 頁實施例。",
+          "note": null,
+          "unknownReason": null
+        },
+        "technicalAbstractZh": {
+          "value": "使用隔離溝槽隔離雙極電晶體，並以電容溝槽提供記憶單元的電容。",
+          "status": "paraphrase_not_claim_scope",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (57) 摘要",
+          "note": null,
+          "unknownReason": null
+        },
+        "historicalAttribution": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "unknownReason": "公報沒有公司受讓人；沒有可支持 SST 歷史歸屬的讓與原件。"
+        },
+        "currentOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:index"
+          ],
+          "unknownReason": "未審查最新讓與原件及完整權利鏈；不採 Google current assignee 當法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:index"
+          ],
+          "unknownReason": "未核對最新官方案卷、維持費、期限與程序事件。"
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "unknownReason": "未核對完整法定同族定義、跨國優先權鏈及延續/分案關係。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:pdf",
+            "US5045904A:index"
+          ],
+          "unknownReason": "未核對法定期間及全部調整、延長、免責或程序因素。"
+        },
+        "claimScopeAndProductMapping": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "unknownReason": "本批為書目及摘要分類，不作完整權利項分析或逐產品映射。"
+        },
+        "pdfSHA256": {
+          "value": "e7dec79a65d630c00e257cd133f9b205d5053822d8e9d8f26e008f58397e1cb0",
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US5045904A:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US5045904A]",
+          "unknownReason": null
+        },
+        "pdfBytes": {
+          "value": 665295,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US5045904A:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US5045904A]",
+          "unknownReason": null
+        },
+        "pdfPageCount": {
+          "value": 9,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US5045904A:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US5045904A]",
+          "unknownReason": null
+        },
+        "fetchedAt": {
+          "value": "2026-11-06T02:35:06.215916+00:00",
+          "status": "recorded_at_fetch",
+          "sourceIds": [
+            "local:download-manifest",
+            "US5045904A:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US5045904A]",
+          "unknownReason": null
+        }
+      },
+      "disposition": {
+        "status": "exclude_from_requested_vendor_tier2",
+        "suggestedTier": null,
+        "promoteAutomatically": false,
+        "reason": "題名、發明人、優先日錯誤；公報無 (73) 受讓人欄，不能支持 SST 歸屬；技術內容為 BiCMOS DRAM。",
+        "suggestedVendorId": null,
+        "schemaIdStatus": null
+      },
+      "downloadEvidence": {
+        "publicationNumber": "US5045904A",
+        "observedPdfUrl": "https://patentimages.storage.googleapis.com/43/8b/72/23903827c979ec/US5045904.pdf",
+        "attemptedAt": "2026-11-06T02:35:04.999112+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "fetchedAt": "2026-11-06T02:35:06.215916+00:00",
+        "bytes": 665295,
+        "sha256": "e7dec79a65d630c00e257cd133f9b205d5053822d8e9d8f26e008f58397e1cb0",
+        "pageCount": 9,
+        "localPath": "publication-evidence\\US5045904A.pdf",
+        "unknownReason": null,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "finalUrl": "https://patentimages.storage.googleapis.com/43/8b/72/23903827c979ec/US5045904.pdf",
+        "firstPageTextPath": "publication-evidence\\US5045904A.first-page.txt",
+        "firstPageImagePath": "publication-evidence\\US5045904A.first-page.png",
+        "pdfReadStatus": "page_count_text_and_image_extracted"
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Split gate non-volatile memory cell with asymmetric source/drain",
+          "observed": "Semiconductor device including an improved trench arrangement",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "mismatch",
+          "original": "Bing Yeh",
+          "observed": [
+            "Yutaka Kobayashi",
+            "Akihiro Tanba",
+            "Ryoichi Hori",
+            "Kyoichiro Asayama",
+            "Seigoh Yukutake",
+            "Hiroyuki Miyazawa",
+            "Kazumasa Yanagisawa",
+            "Goro Kitsukawa"
+          ],
+          "sourceIds": [
+            "US5045904A:pdf"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "1989-10-16",
+          "observed": "1987-12-21",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "original_claim_unsupported",
+          "original": "Silicon Storage Technology, Inc.",
+          "observed": null,
+          "sourceIds": [
+            "US5045904A:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "1991-09-03",
+          "observed": "1991-09-03",
+          "sourceIds": [
+            "US5045904A:pdf"
+          ]
+        },
+        {
+          "field": "claimedPdfPage",
+          "status": "original_claimed_page_exceeds_true_pdf_length",
+          "original": 12,
+          "sourceIds": [
+            "US5045904A:pdf"
+          ],
+          "observedPdfPageCount": 9
+        }
+      ]
+    },
+    {
+      "publicationNumber": "US7545694B2",
+      "stage": 17,
+      "requestedVendorId": "sidense",
+      "selection": {
+        "group": "Kilopass / Sidense",
+        "array": "sidensePatents",
+        "arrayPosition": 1,
+        "method": "原腳本陣列第一筆，為本群組選定的公報核查案"
+      },
+      "original": {
+        "scriptSourceId": "local:stage17-script",
+        "titleEn": "Asymmetric split-channel 1T-Fuse antifuse cell",
+        "inventors": "Wlodek Kurjanowicz",
+        "assignee": "Sidense Corp.",
+        "priorityDate": "2005-04-12",
+        "grantDate": "2009-06-09",
+        "claimedPdfPage": 13,
+        "stage17ObjectText": "{ id: 'US7545694B2', titleZh: '非對稱分裂通道 1T-Fuse 反熔絲單元架構', titleEn: 'Asymmetric split-channel 1T-Fuse antifuse cell', grantDate: '2009-06-09', priorityDate: '2005-04-12', inventors: 'Wlodek Kurjanowicz', assignee: 'Sidense Corp.', coreProblemZh: '傳統單電晶體抗熔絲擊穿後漏電過大導致行干擾。', coreProblemEn: 'Uncontrolled filament breakdown induces column leakage disturb.', mechanismZh: '閘極下方整合厚氧化層選擇區與薄氧化層擊穿區。', mechanismEn: 'Integrated thick-oxide access zone and thin-oxide breakdown zone under single gate.', claimFocusZh: '權利項 1 界定單一連續多晶矽閘極跨越雙重厚度之閘介電層。', claimFocusEn: 'Claim 1 defines single continuous polysilicon gate spanning dual-thickness oxide.', categoryZh: '1T-Fuse 核心項', categoryEn: '1T-Fuse Core Claim', genZh: '1T-Fuse 核心專利', genEn: '1T-Fuse Core Patent', page: 13, legalStatus: 'active' }"
+      },
+      "metadata": {
+        "publicationNumber": {
+          "value": "US7545694B2",
+          "status": "verified_publication_identity",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "locator": "PDF 第 1 頁 Patent No.；Google Patents publication number",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleEn": {
+          "value": "Sense amplifier with leakage testing and read debug capability",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (54)，已檢視圖像修正 OCR 空格/字母錯誤",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleZh": {
+          "value": "具漏電測試及讀取除錯功能的感測放大器",
+          "status": "translation_not_official_title",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "依原文題名人工翻譯",
+          "note": null,
+          "unknownReason": null
+        },
+        "inventors": {
+          "value": [
+            "Vijay Kumar Srinivasa Raghavan",
+            "Ryan Tasuo Hirose"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationAssignee": {
+          "value": "Cypress Semiconductor Corporation",
+          "status": "verified_historical_grant_assignee",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73)",
+          "note": "不等同目前權利人",
+          "unknownReason": null
+        },
+        "originalAssigneeIndex": {
+          "value": "Cypress Semiconductor Corp",
+          "status": "index_label_only",
+          "sourceIds": [
+            "US7545694B2:index"
+          ],
+          "locator": "Google Patents Info / Original Assignee",
+          "note": "索引原始受讓人與公報 (73) 名稱相符；未審查成立之初的完整讓與鏈。",
+          "unknownReason": null
+        },
+        "applicationNumber": {
+          "value": "US 11/839,632",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (21)；系列碼必要時依 Google Patents",
+          "note": null,
+          "unknownReason": null
+        },
+        "filingDate": {
+          "value": "2007-08-16",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (22)",
+          "note": null,
+          "unknownReason": null
+        },
+        "priorityDate": {
+          "value": "2006-08-16",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "locator": "美國 provisional 60/838,485，2006-08-16，公報首頁 (60)",
+          "note": "最早書目主張日，不判定逐權利項是否有效享有該日。",
+          "unknownReason": null
+        },
+        "grantDate": {
+          "value": "2009-06-09",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationType": {
+          "value": "grant",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "公報標示 United States Patent 及 Date of Patent",
+          "note": null,
+          "unknownReason": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/47/fe/8e/9ca10c460d9ce9/US7545694.pdf",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US7545694B2:index",
+            "US7545694B2:pdf"
+          ],
+          "locator": "實際頁面 Download PDF / citation_pdf_url；已下載並核對公報",
+          "note": null,
+          "unknownReason": null
+        },
+        "technologyClassification": {
+          "value": "記憶體周邊感測、漏電測試及讀取除錯電路；不是所稱 Sidense 1T-Fuse 記憶單元結構。",
+          "status": "bounded_technical_classification",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁題名/摘要；第 7 頁 TECHNICAL FIELD。",
+          "note": null,
+          "unknownReason": null
+        },
+        "technicalAbstractZh": {
+          "value": "雙模式感測放大器整合讀取、除錯與備援讀取電路，以及可控制輸入節點與差動訊號產生器。",
+          "status": "paraphrase_not_claim_scope",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (57) 摘要",
+          "note": null,
+          "unknownReason": null
+        },
+        "historicalAttribution": {
+          "value": [
+            {
+              "date": "2009-06-09",
+              "entity": "Cypress Semiconductor Corporation",
+              "basis": "grant_publication_assignee"
+            }
+          ],
+          "status": "verified_historical_event_only",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73), (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "currentOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US7545694B2:index"
+          ],
+          "unknownReason": "未審查最新讓與原件及完整權利鏈；不採 Google current assignee 當法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US7545694B2:index"
+          ],
+          "unknownReason": "未核對最新官方案卷、維持費、期限與程序事件。"
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "unknownReason": "未核對完整法定同族定義、跨國優先權鏈及延續/分案關係。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US7545694B2:pdf",
+            "US7545694B2:index"
+          ],
+          "unknownReason": "未核對法定期間及全部調整、延長、免責或程序因素。"
+        },
+        "claimScopeAndProductMapping": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "unknownReason": "本批為書目及摘要分類，不作完整權利項分析或逐產品映射。"
+        },
+        "pdfSHA256": {
+          "value": "de6ff57c57edcc935a20d88ff3dcce46337f98ed3f1777edb9e2277b468d1bdb",
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US7545694B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US7545694B2]",
+          "unknownReason": null
+        },
+        "pdfBytes": {
+          "value": 886135,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US7545694B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US7545694B2]",
+          "unknownReason": null
+        },
+        "pdfPageCount": {
+          "value": 11,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US7545694B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US7545694B2]",
+          "unknownReason": null
+        },
+        "fetchedAt": {
+          "value": "2026-11-06T02:35:06.353976+00:00",
+          "status": "recorded_at_fetch",
+          "sourceIds": [
+            "local:download-manifest",
+            "US7545694B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US7545694B2]",
+          "unknownReason": null
+        }
+      },
+      "disposition": {
+        "status": "exclude_from_requested_vendor_tier2",
+        "suggestedTier": null,
+        "promoteAutomatically": false,
+        "reason": "題名、發明人、優先日與受讓人皆不符；公報受讓人為 Cypress。",
+        "suggestedVendorId": null,
+        "schemaIdStatus": null
+      },
+      "downloadEvidence": {
+        "publicationNumber": "US7545694B2",
+        "observedPdfUrl": "https://patentimages.storage.googleapis.com/47/fe/8e/9ca10c460d9ce9/US7545694.pdf",
+        "attemptedAt": "2026-11-06T02:35:04.999112+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "fetchedAt": "2026-11-06T02:35:06.353976+00:00",
+        "bytes": 886135,
+        "sha256": "de6ff57c57edcc935a20d88ff3dcce46337f98ed3f1777edb9e2277b468d1bdb",
+        "pageCount": 11,
+        "localPath": "publication-evidence\\US7545694B2.pdf",
+        "unknownReason": null,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "finalUrl": "https://patentimages.storage.googleapis.com/47/fe/8e/9ca10c460d9ce9/US7545694.pdf",
+        "firstPageTextPath": "publication-evidence\\US7545694B2.first-page.txt",
+        "firstPageImagePath": "publication-evidence\\US7545694B2.first-page.png",
+        "pdfReadStatus": "page_count_text_and_image_extracted"
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "mismatch",
+          "original": "Asymmetric split-channel 1T-Fuse antifuse cell",
+          "observed": "Sense amplifier with leakage testing and read debug capability",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "mismatch",
+          "original": "Wlodek Kurjanowicz",
+          "observed": [
+            "Vijay Kumar Srinivasa Raghavan",
+            "Ryan Tasuo Hirose"
+          ],
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2005-04-12",
+          "observed": "2006-08-16",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "mismatch",
+          "original": "Sidense Corp.",
+          "observed": "Cypress Semiconductor Corporation",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2009-06-09",
+          "observed": "2009-06-09",
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ]
+        },
+        {
+          "field": "claimedPdfPage",
+          "status": "original_claimed_page_exceeds_true_pdf_length",
+          "original": 13,
+          "sourceIds": [
+            "US7545694B2:pdf"
+          ],
+          "observedPdfPageCount": 11
+        }
+      ]
+    },
+    {
+      "publicationNumber": "US8362535B2",
+      "stage": 17,
+      "requestedVendorId": "ymc",
+      "selection": {
+        "group": "YMC / NSCore / Impinj",
+        "array": "ymcPatents",
+        "arrayPosition": 1,
+        "method": "原腳本陣列第一筆，為本群組選定的公報核查案"
+      },
+      "original": {
+        "scriptSourceId": "local:stage17-script",
+        "titleEn": "Layout structure of non-volatile memory device",
+        "inventors": "Yu-Ting Huang; Chi-Pei Wu",
+        "assignee": "Yield Microelectronics Corp.",
+        "priorityDate": "2010-04-15",
+        "grantDate": "2013-01-29",
+        "claimedPdfPage": 12,
+        "stage17ObjectText": "{ id: 'US8362535B2', titleZh: '非揮發記憶體元件之佈局結構', titleEn: 'Layout structure of non-volatile memory device', grantDate: '2013-01-29', priorityDate: '2010-04-15', inventors: 'Yu-Ting Huang; Chi-Pei Wu', assignee: 'Yield Microelectronics Corp.', coreProblemZh: '單層多晶矽 MTP 單元電容耦合板佔用過大晶片佈局面積。', coreProblemEn: 'Single-poly MTP capacitive coupling plates occupy excessive silicon area.', mechanismZh: '叉指交錯式共用井區極板佈局大幅提高面積利用率。', mechanismEn: 'Interdigitated shared-well capacitor plates maximizing area efficiency.', claimFocusZh: '權利項 1 界定記憶單元佈局面積縮減達 30% 以上。', claimFocusEn: 'Claim 1 specifies memory bitcell layout area reduction > 30%.', categoryZh: '佈局結構項', categoryEn: 'Layout Structure', genZh: 'YMC MTP 核心專利', genEn: 'YMC MTP Core Patent', page: 12, legalStatus: 'active' }"
+      },
+      "metadata": {
+        "publicationNumber": {
+          "value": "US8362535B2",
+          "status": "verified_publication_identity",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "locator": "PDF 第 1 頁 Patent No.；Google Patents publication number",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleEn": {
+          "value": "Layout structure of non-volatile memory device",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (54)，已檢視圖像修正 OCR 空格/字母錯誤",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleZh": {
+          "value": "非揮發記憶體元件的佈局結構",
+          "status": "translation_not_official_title",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "依原文題名人工翻譯",
+          "note": null,
+          "unknownReason": null
+        },
+        "inventors": {
+          "value": [
+            "Hung-Lin Shih",
+            "Jr-Bin Chen",
+            "Pei-Ching Yin",
+            "Hui-Fang Tsai"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationAssignee": {
+          "value": "United Microelectronics Corp.",
+          "status": "verified_historical_grant_assignee",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73)",
+          "note": "不等同目前權利人",
+          "unknownReason": null
+        },
+        "originalAssigneeIndex": {
+          "value": "United Microelectronics Corp",
+          "status": "index_label_only",
+          "sourceIds": [
+            "US8362535B2:index"
+          ],
+          "locator": "Google Patents Info / Original Assignee",
+          "note": "索引原始受讓人與公報 (73) 名稱相符；未審查成立之初的完整讓與鏈。",
+          "unknownReason": null
+        },
+        "applicationNumber": {
+          "value": "US 12/568,953",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (21)；系列碼必要時依 Google Patents",
+          "note": null,
+          "unknownReason": null
+        },
+        "filingDate": {
+          "value": "2009-09-29",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (22)",
+          "note": null,
+          "unknownReason": null
+        },
+        "priorityDate": {
+          "value": "2009-09-29",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "locator": "Google Patents 最早日期為本案 2009-09-29 申請日；公報首頁 (22)；封面未列更早優先案。",
+          "note": "最早書目主張日，不判定逐權利項是否有效享有該日。",
+          "unknownReason": null
+        },
+        "grantDate": {
+          "value": "2013-01-29",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationType": {
+          "value": "grant",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "公報標示 United States Patent 及 Date of Patent",
+          "note": null,
+          "unknownReason": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/1f/61/4c/92d77bba1c5557/US8362535.pdf",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8362535B2:index",
+            "US8362535B2:pdf"
+          ],
+          "locator": "實際頁面 Download PDF / citation_pdf_url；已下載並核對公報",
+          "note": null,
+          "unknownReason": null
+        },
+        "technologyClassification": {
+          "value": "聯電單層多晶矽 NVM 單元及佈局；公報引用 YMC 文獻不構成 YMC 所有權。",
+          "status": "bounded_technical_classification",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73)、摘要與 OTHER PUBLICATIONS；第 5 頁 BACKGROUND。",
+          "note": null,
+          "unknownReason": null
+        },
+        "technicalAbstractZh": {
+          "value": "記憶單元結合電晶體區、電容區、隔離結構與跨越區域的導體部分，形成電晶體與電容的佈局。",
+          "status": "paraphrase_not_claim_scope",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (57) 摘要",
+          "note": null,
+          "unknownReason": null
+        },
+        "historicalAttribution": {
+          "value": [
+            {
+              "date": "2013-01-29",
+              "entity": "United Microelectronics Corp.",
+              "basis": "grant_publication_assignee"
+            }
+          ],
+          "status": "verified_historical_event_only",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73), (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "currentOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8362535B2:index"
+          ],
+          "unknownReason": "未審查最新讓與原件及完整權利鏈；不採 Google current assignee 當法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8362535B2:index"
+          ],
+          "unknownReason": "未核對最新官方案卷、維持費、期限與程序事件。"
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "unknownReason": "未核對完整法定同族定義、跨國優先權鏈及延續/分案關係。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8362535B2:pdf",
+            "US8362535B2:index"
+          ],
+          "unknownReason": "未核對法定期間及全部調整、延長、免責或程序因素。"
+        },
+        "claimScopeAndProductMapping": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "unknownReason": "本批為書目及摘要分類，不作完整權利項分析或逐產品映射。"
+        },
+        "pdfSHA256": {
+          "value": "5f15ff95950eaa701e28796d4ad36d16559e12c1dbdc71967666fea494e20376",
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8362535B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8362535B2]",
+          "unknownReason": null
+        },
+        "pdfBytes": {
+          "value": 1261844,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8362535B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8362535B2]",
+          "unknownReason": null
+        },
+        "pdfPageCount": {
+          "value": 10,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8362535B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8362535B2]",
+          "unknownReason": null
+        },
+        "fetchedAt": {
+          "value": "2026-11-06T02:35:06.422965+00:00",
+          "status": "recorded_at_fetch",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8362535B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8362535B2]",
+          "unknownReason": null
+        }
+      },
+      "disposition": {
+        "status": "exclude_from_requested_vendor_tier2",
+        "suggestedTier": null,
+        "promoteAutomatically": false,
+        "reason": "題名與授權日相符，但發明人、優先日、受讓人不符；公報受讓人為聯電。YMC 只出現在被引文獻。",
+        "suggestedVendorId": null,
+        "schemaIdStatus": null
+      },
+      "downloadEvidence": {
+        "publicationNumber": "US8362535B2",
+        "observedPdfUrl": "https://patentimages.storage.googleapis.com/1f/61/4c/92d77bba1c5557/US8362535.pdf",
+        "attemptedAt": "2026-11-06T02:35:05.000915+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "fetchedAt": "2026-11-06T02:35:06.422965+00:00",
+        "bytes": 1261844,
+        "sha256": "5f15ff95950eaa701e28796d4ad36d16559e12c1dbdc71967666fea494e20376",
+        "pageCount": 10,
+        "localPath": "publication-evidence\\US8362535B2.pdf",
+        "unknownReason": null,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "finalUrl": "https://patentimages.storage.googleapis.com/1f/61/4c/92d77bba1c5557/US8362535.pdf",
+        "firstPageTextPath": "publication-evidence\\US8362535B2.first-page.txt",
+        "firstPageImagePath": "publication-evidence\\US8362535B2.first-page.png",
+        "pdfReadStatus": "page_count_text_and_image_extracted"
+      },
+      "differences": [
+        {
+          "field": "titleEn",
+          "status": "match",
+          "original": "Layout structure of non-volatile memory device",
+          "observed": "Layout structure of non-volatile memory device",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ]
+        },
+        {
+          "field": "inventors",
+          "status": "mismatch",
+          "original": "Yu-Ting Huang; Chi-Pei Wu",
+          "observed": [
+            "Hung-Lin Shih",
+            "Jr-Bin Chen",
+            "Pei-Ching Yin",
+            "Hui-Fang Tsai"
+          ],
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ]
+        },
+        {
+          "field": "priorityDate",
+          "status": "mismatch",
+          "original": "2010-04-15",
+          "observed": "2009-09-29",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ]
+        },
+        {
+          "field": "assignee",
+          "status": "mismatch",
+          "original": "Yield Microelectronics Corp.",
+          "observed": "United Microelectronics Corp.",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ]
+        },
+        {
+          "field": "grantDate",
+          "status": "match",
+          "original": "2013-01-29",
+          "observed": "2013-01-29",
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ]
+        },
+        {
+          "field": "claimedPdfPage",
+          "status": "original_claimed_page_exceeds_true_pdf_length",
+          "original": 12,
+          "sourceIds": [
+            "US8362535B2:pdf"
+          ],
+          "observedPdfPageCount": 10
+        }
+      ]
+    },
+    {
+      "publicationNumber": "US8426839B1",
+      "stage": 18,
+      "requestedVendorId": "adesto",
+      "selection": {
+        "group": "Adesto 新廠商",
+        "array": null,
+        "arrayPosition": null,
+        "method": "公開來源搜尋後按授權書目、歷史原受讓人與 NVM 核心主題選錄"
+      },
+      "original": null,
+      "metadata": {
+        "publicationNumber": {
+          "value": "US8426839B1",
+          "status": "verified_publication_identity",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "locator": "PDF 第 1 頁 Patent No.；Google Patents publication number",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleEn": {
+          "value": "Conducting bridge random access memory (CBRAM) device structures",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "locator": "PDF 第 1 頁 (54)，已檢視圖像修正 OCR 空格/字母錯誤",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleZh": {
+          "value": "導電橋隨機存取記憶體（CBRAM）元件結構",
+          "status": "translation_not_official_title",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "依原文題名人工翻譯",
+          "note": null,
+          "unknownReason": null
+        },
+        "inventors": {
+          "value": [
+            "Yi Ma",
+            "Chakravarthy Gopalan",
+            "Antonio R. Gallo",
+            "Janet Wang"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationAssignee": {
+          "value": "Adesto Technologies Corporation",
+          "status": "verified_historical_grant_assignee",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73)",
+          "note": "不等同目前權利人",
+          "unknownReason": null
+        },
+        "originalAssigneeIndex": {
+          "value": "Adesto Technologies Corp",
+          "status": "index_label_only",
+          "sourceIds": [
+            "US8426839B1:index"
+          ],
+          "locator": "Google Patents Info / Original Assignee",
+          "note": "索引原始受讓人與公報 (73) 名稱相符；未審查成立之初的完整讓與鏈。",
+          "unknownReason": null
+        },
+        "applicationNumber": {
+          "value": "US 12/767,552",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "locator": "PDF 第 1 頁 (21)；系列碼必要時依 Google Patents",
+          "note": null,
+          "unknownReason": null
+        },
+        "filingDate": {
+          "value": "2010-04-26",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (22)",
+          "note": null,
+          "unknownReason": null
+        },
+        "priorityDate": {
+          "value": "2009-04-24",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "locator": "美國 provisional 61/172,667，2009-04-24，公報首頁 (60)",
+          "note": "最早書目主張日，不判定逐權利項是否有效享有該日。",
+          "unknownReason": null
+        },
+        "grantDate": {
+          "value": "2013-04-23",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationType": {
+          "value": "grant",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "公報標示 United States Patent 及 Date of Patent",
+          "note": null,
+          "unknownReason": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8426839B1:index",
+            "US8426839B1:pdf"
+          ],
+          "locator": "實際頁面 Download PDF / citation_pdf_url；已下載並核對公報",
+          "note": null,
+          "unknownReason": null
+        },
+        "technologyClassification": {
+          "value": "CBRAM 元件結構，屬 NVM 核心技術；公司 2015 年度 10-K 的 NVM 產品與 CBRAM 技術平台敘述提供分類佐證。",
+          "status": "bounded_technical_classification",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "adesto:2015-10k"
+          ],
+          "locator": "PDF 第 1 頁題名與摘要、第 19 頁 TECHNICAL FIELD；Adesto FY2015 10-K Item 1 / Our Products。",
+          "note": null,
+          "unknownReason": null
+        },
+        "technicalAbstractZh": {
+          "value": "導電橋記憶單元包含離子導體層、可供應導電離子的活性電極、導電層及阻擋層，以抑制離子穿越阻擋層。",
+          "status": "paraphrase_not_claim_scope",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (57) 摘要",
+          "note": null,
+          "unknownReason": null
+        },
+        "historicalAttribution": {
+          "value": [
+            {
+              "date": "2013-04-23",
+              "entity": "Adesto Technologies Corporation",
+              "basis": "grant_publication_assignee"
+            }
+          ],
+          "status": "verified_historical_event_only",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73), (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "currentOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8426839B1:index"
+          ],
+          "unknownReason": "未審查最新讓與原件及完整權利鏈；不採 Google current assignee 當法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8426839B1:index"
+          ],
+          "unknownReason": "未核對最新官方案卷、維持費、期限與程序事件。"
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "unknownReason": "未核對完整法定同族定義、跨國優先權鏈及延續/分案關係。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8426839B1:pdf",
+            "US8426839B1:index"
+          ],
+          "unknownReason": "未核對法定期間及全部調整、延長、免責或程序因素。"
+        },
+        "claimScopeAndProductMapping": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8426839B1:pdf"
+          ],
+          "unknownReason": "本批為書目及摘要分類，不作完整權利項分析或逐產品映射。"
+        },
+        "pdfSHA256": {
+          "value": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8426839B1:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8426839B1]",
+          "unknownReason": null
+        },
+        "pdfBytes": {
+          "value": 2079745,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8426839B1:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8426839B1]",
+          "unknownReason": null
+        },
+        "pdfPageCount": {
+          "value": 28,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8426839B1:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8426839B1]",
+          "unknownReason": null
+        },
+        "fetchedAt": {
+          "value": "2026-11-06T02:35:06.624962+00:00",
+          "status": "recorded_at_fetch",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8426839B1:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8426839B1]",
+          "unknownReason": null
+        }
+      },
+      "disposition": {
+        "status": "tier2_historical_portfolio_candidate",
+        "suggestedTier": 2,
+        "promoteAutomatically": false,
+        "reason": "公報身分、歷史受讓人、優先日及 CBRAM 元件主題可追溯；可作歷史 Adesto 組合的書目層候選，不主張現權利人。",
+        "suggestedVendorId": "adesto",
+        "schemaIdStatus": "suggested_not_validated_against_canonical_schema"
+      },
+      "downloadEvidence": {
+        "publicationNumber": "US8426839B1",
+        "observedPdfUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "attemptedAt": "2026-11-06T02:35:05.000915+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "fetchedAt": "2026-11-06T02:35:06.624962+00:00",
+        "bytes": 2079745,
+        "sha256": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+        "pageCount": 28,
+        "localPath": "publication-evidence\\US8426839B1.pdf",
+        "unknownReason": null,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "finalUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "firstPageTextPath": "publication-evidence\\US8426839B1.first-page.txt",
+        "firstPageImagePath": "publication-evidence\\US8426839B1.first-page.png",
+        "pdfReadStatus": "page_count_text_and_image_extracted"
+      },
+      "differences": [],
+      "metadataInput": {
+        "vendorId": "adesto",
+        "familyId": "adesto-cbram-family",
+        "pdfPath": "publication-evidence\\US8426839B1.pdf",
+        "id": "US8426839B1",
+        "applicationNumber": "US12/767,552",
+        "originalTitle": "Conducting bridge random access memory (CBRAM) device structures",
+        "jurisdiction": "US",
+        "kindCode": "B1",
+        "publicationType": "grant",
+        "publicationDate": "2013-04-23",
+        "grantDate": "2013-04-23",
+        "priorityDate": "2009-04-24",
+        "filingDate": "2010-04-26",
+        "identityRole": "assignee",
+        "assignee": "Adesto Technologies Corporation",
+        "inventors": "Yi Ma; Chakravarthy Gopalan; Antonio R. Gallo; Janet Wang",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "source-researched-addition",
+          "sourceRef": "stage17-18-source-audit.json"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-06",
+          "reviewer": "Codex",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+          "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US8426839B1",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+          "fetchedOn": "2026-11-06",
+          "reviewedOn": "2026-11-06",
+          "pageCount": 28,
+          "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+          "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+        },
+        "attributionNote": "2013-04-23 授權公報列載 Adesto Technologies Corporation；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+      }
+    },
+    {
+      "publicationNumber": "US8203187B2",
+      "stage": 18,
+      "requestedVendorId": "macronix",
+      "selection": {
+        "group": "Macronix 新廠商",
+        "array": null,
+        "arrayPosition": null,
+        "method": "公開來源搜尋後按授權書目、歷史原受讓人與 NVM 核心主題選錄"
+      },
+      "original": null,
+      "metadata": {
+        "publicationNumber": {
+          "value": "US8203187B2",
+          "status": "verified_publication_identity",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "locator": "PDF 第 1 頁 Patent No.；Google Patents publication number",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleEn": {
+          "value": "3D memory array arranged for FN tunneling program and erase",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (54)，已檢視圖像修正 OCR 空格/字母錯誤",
+          "note": null,
+          "unknownReason": null
+        },
+        "titleZh": {
+          "value": "適用 FN 穿隧寫入及抹除的三維記憶體陣列",
+          "status": "translation_not_official_title",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "依原文題名人工翻譯",
+          "note": null,
+          "unknownReason": null
+        },
+        "inventors": {
+          "value": [
+            "Hsiang-Lan Lung",
+            "Yen-Hao Shih",
+            "Erh-Kun Lai",
+            "Ming Hsiu Lee",
+            "Hang-Ting Lue"
+          ],
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (75)，依公報順序",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationAssignee": {
+          "value": "Macronix International Co., Ltd.",
+          "status": "verified_historical_grant_assignee",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73)",
+          "note": "不等同目前權利人",
+          "unknownReason": null
+        },
+        "originalAssigneeIndex": {
+          "value": "Macronix International Co Ltd",
+          "status": "index_label_only",
+          "sourceIds": [
+            "US8203187B2:index"
+          ],
+          "locator": "Google Patents Info / Original Assignee",
+          "note": "索引原始受讓人與公報 (73) 名稱相符；未審查成立之初的完整讓與鏈。",
+          "unknownReason": null
+        },
+        "applicationNumber": {
+          "value": "US 12/705,158",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "locator": "PDF 第 1 頁 (21)；系列碼必要時依 Google Patents",
+          "note": null,
+          "unknownReason": null
+        },
+        "filingDate": {
+          "value": "2010-02-12",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (22)",
+          "note": null,
+          "unknownReason": null
+        },
+        "priorityDate": {
+          "value": "2009-03-03",
+          "status": "supported_bibliographic_priority_not_legal_entitlement",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "locator": "美國 provisional 61/209,095，2009-03-03，公報首頁 (60)",
+          "note": "最早書目主張日，不判定逐權利項是否有效享有該日。",
+          "unknownReason": null
+        },
+        "grantDate": {
+          "value": "2012-06-19",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "publicationType": {
+          "value": "grant",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "公報標示 United States Patent 及 Date of Patent",
+          "note": null,
+          "unknownReason": null
+        },
+        "pdfUrl": {
+          "value": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+          "status": "verified_publication_bibliography",
+          "sourceIds": [
+            "US8203187B2:index",
+            "US8203187B2:pdf"
+          ],
+          "locator": "實際頁面 Download PDF / citation_pdf_url；已下載並核對公報",
+          "note": null,
+          "unknownReason": null
+        },
+        "technologyClassification": {
+          "value": "介電層電荷捕捉式 3D flash 陣列；摘要明列 3D AND-decoded flash，不能改寫成 NAND。",
+          "status": "bounded_technical_classification",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁題名及 (57) ABSTRACT。",
+          "note": null,
+          "unknownReason": null
+        },
+        "technicalAbstractZh": {
+          "value": "以半導體柱、位元線柱、多層字元線及介電層電荷捕捉結構建立三維陣列，於柱體兩側提供儲存位置，可採 AND 解碼 flash 操作。",
+          "status": "paraphrase_not_claim_scope",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (57) 摘要",
+          "note": null,
+          "unknownReason": null
+        },
+        "historicalAttribution": {
+          "value": [
+            {
+              "date": "2012-06-19",
+              "entity": "Macronix International Co., Ltd.",
+              "basis": "grant_publication_assignee"
+            }
+          ],
+          "status": "verified_historical_event_only",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "locator": "PDF 第 1 頁 (73), (45)",
+          "note": null,
+          "unknownReason": null
+        },
+        "currentOwner": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8203187B2:index"
+          ],
+          "unknownReason": "未審查最新讓與原件及完整權利鏈；不採 Google current assignee 當法律結論。"
+        },
+        "currentLegalStatus": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8203187B2:index"
+          ],
+          "unknownReason": "未核對最新官方案卷、維持費、期限與程序事件。"
+        },
+        "completeStatutoryFamily": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "unknownReason": "未核對完整法定同族定義、跨國優先權鏈及延續/分案關係。"
+        },
+        "effectiveExpirationDate": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8203187B2:pdf",
+            "US8203187B2:index"
+          ],
+          "unknownReason": "未核對法定期間及全部調整、延長、免責或程序因素。"
+        },
+        "claimScopeAndProductMapping": {
+          "value": null,
+          "status": "unknown",
+          "sourceIds": [
+            "US8203187B2:pdf"
+          ],
+          "unknownReason": "本批為書目及摘要分類，不作完整權利項分析或逐產品映射。"
+        },
+        "pdfSHA256": {
+          "value": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8203187B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8203187B2]",
+          "unknownReason": null
+        },
+        "pdfBytes": {
+          "value": 5415591,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8203187B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8203187B2]",
+          "unknownReason": null
+        },
+        "pdfPageCount": {
+          "value": 40,
+          "status": "computed_from_downloaded_bytes",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8203187B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8203187B2]",
+          "unknownReason": null
+        },
+        "fetchedAt": {
+          "value": "2026-11-06T02:35:06.813773+00:00",
+          "status": "recorded_at_fetch",
+          "sourceIds": [
+            "local:download-manifest",
+            "US8203187B2:pdf"
+          ],
+          "locator": "downloads[publicationNumber=US8203187B2]",
+          "unknownReason": null
+        }
+      },
+      "disposition": {
+        "status": "tier2_historical_portfolio_candidate",
+        "suggestedTier": 2,
+        "promoteAutomatically": false,
+        "reason": "公報身分、歷史受讓人、優先日及 3D charge-trapping flash 主題可追溯，可作 Macronix 歷史組合的書目層候選。",
+        "suggestedVendorId": "macronix",
+        "schemaIdStatus": "suggested_not_validated_against_canonical_schema"
+      },
+      "downloadEvidence": {
+        "publicationNumber": "US8203187B2",
+        "observedPdfUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "attemptedAt": "2026-11-06T02:35:05.001921+00:00",
+        "attemptCount": 1,
+        "status": "downloaded",
+        "fetchedAt": "2026-11-06T02:35:06.813773+00:00",
+        "bytes": 5415591,
+        "sha256": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+        "pageCount": 40,
+        "localPath": "publication-evidence\\US8203187B2.pdf",
+        "unknownReason": null,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "finalUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "firstPageTextPath": "publication-evidence\\US8203187B2.first-page.txt",
+        "firstPageImagePath": "publication-evidence\\US8203187B2.first-page.png",
+        "pdfReadStatus": "page_count_text_and_image_extracted"
+      },
+      "differences": [],
+      "metadataInput": {
+        "vendorId": "macronix",
+        "familyId": "macronix-flash-family",
+        "pdfPath": "publication-evidence\\US8203187B2.pdf",
+        "id": "US8203187B2",
+        "applicationNumber": "US12/705,158",
+        "originalTitle": "3D memory array arranged for FN tunneling program and erase",
+        "jurisdiction": "US",
+        "kindCode": "B2",
+        "publicationType": "grant",
+        "publicationDate": "2012-06-19",
+        "grantDate": "2012-06-19",
+        "priorityDate": "2009-03-03",
+        "filingDate": "2010-02-12",
+        "identityRole": "assignee",
+        "assignee": "Macronix International Co., Ltd.",
+        "inventors": "Hsiang-Lan Lung; Yen-Hao Shih; Erh-Kun Lai; Ming Hsiu Lee; Hang-Ting Lue",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "source-researched-addition",
+          "sourceRef": "stage17-18-source-audit.json"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-06",
+          "reviewer": "Codex",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+          "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US8203187B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+          "fetchedOn": "2026-11-06",
+          "reviewedOn": "2026-11-06",
+          "pageCount": 40,
+          "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+          "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+        },
+        "attributionNote": "2012-06-19 授權公報列載 Macronix International Co., Ltd.；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+      }
+    }
+  ],
+  "promotionInputs": [
+    {
+      "vendorId": "adesto",
+      "familyId": "adesto-cbram-family",
+      "pdfPath": "publication-evidence\\US8426839B1.pdf",
+      "id": "US8426839B1",
+      "applicationNumber": "US12/767,552",
+      "originalTitle": "Conducting bridge random access memory (CBRAM) device structures",
+      "jurisdiction": "US",
+      "kindCode": "B1",
+      "publicationType": "grant",
+      "publicationDate": "2013-04-23",
+      "grantDate": "2013-04-23",
+      "priorityDate": "2009-04-24",
+      "filingDate": "2010-04-26",
+      "identityRole": "assignee",
+      "assignee": "Adesto Technologies Corporation",
+      "inventors": "Yi Ma; Chakravarthy Gopalan; Antonio R. Gallo; Janet Wang",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "stage17-18-source-audit.json"
+      },
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US8426839B1",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 28,
+        "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+        "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+      },
+      "attributionNote": "2013-04-23 授權公報列載 Adesto Technologies Corporation；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+    },
+    {
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "pdfPath": "publication-evidence\\US8203187B2.pdf",
+      "id": "US8203187B2",
+      "applicationNumber": "US12/705,158",
+      "originalTitle": "3D memory array arranged for FN tunneling program and erase",
+      "jurisdiction": "US",
+      "kindCode": "B2",
+      "publicationType": "grant",
+      "publicationDate": "2012-06-19",
+      "grantDate": "2012-06-19",
+      "priorityDate": "2009-03-03",
+      "filingDate": "2010-02-12",
+      "identityRole": "assignee",
+      "assignee": "Macronix International Co., Ltd.",
+      "inventors": "Hsiang-Lan Lung; Yen-Hao Shih; Erh-Kun Lai; Ming Hsiu Lee; Hang-Ting Lue",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "stage17-18-source-audit.json"
+      },
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US8203187B2",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 40,
+        "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+        "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+      },
+      "attributionNote": "2012-06-19 授權公報列載 Macronix International Co., Ltd.；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+    }
+  ],
+  "createdAt": "2026-11-06T02:38:47.283128+00:00",
+  "metadataInputs": [
+    {
+      "vendorId": "adesto",
+      "familyId": "adesto-cbram-family",
+      "pdfPath": "publication-evidence\\US8426839B1.pdf",
+      "id": "US8426839B1",
+      "applicationNumber": "US12/767,552",
+      "originalTitle": "Conducting bridge random access memory (CBRAM) device structures",
+      "jurisdiction": "US",
+      "kindCode": "B1",
+      "publicationType": "grant",
+      "publicationDate": "2013-04-23",
+      "grantDate": "2013-04-23",
+      "priorityDate": "2009-04-24",
+      "filingDate": "2010-04-26",
+      "identityRole": "assignee",
+      "assignee": "Adesto Technologies Corporation",
+      "inventors": "Yi Ma; Chakravarthy Gopalan; Antonio R. Gallo; Janet Wang",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "stage17-18-source-audit.json"
+      },
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "25c73fcdfd03d4f3d7486b19d2c87ccbdf80c79736f1a5c1310ea4d504f1dd45",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US8426839B1",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/ba/92/1b/53111538b293e1/US8426839.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 28,
+        "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+        "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+      },
+      "attributionNote": "2013-04-23 授權公報列載 Adesto Technologies Corporation；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+    },
+    {
+      "vendorId": "macronix",
+      "familyId": "macronix-flash-family",
+      "pdfPath": "publication-evidence\\US8203187B2.pdf",
+      "id": "US8203187B2",
+      "applicationNumber": "US12/705,158",
+      "originalTitle": "3D memory array arranged for FN tunneling program and erase",
+      "jurisdiction": "US",
+      "kindCode": "B2",
+      "publicationType": "grant",
+      "publicationDate": "2012-06-19",
+      "grantDate": "2012-06-19",
+      "priorityDate": "2009-03-03",
+      "filingDate": "2010-02-12",
+      "identityRole": "assignee",
+      "assignee": "Macronix International Co., Ltd.",
+      "inventors": "Hsiang-Lan Lung; Yen-Hao Shih; Erh-Kun Lai; Ming Hsiu Lee; Hang-Ting Lue",
+      "legalStatus": "unverified",
+      "origin": {
+        "cohort": "source-researched-addition",
+        "sourceRef": "stage17-18-source-audit.json"
+      },
+      "metadataReview": {
+        "reviewedOn": "2026-11-06",
+        "reviewer": "Codex",
+        "fields": [
+          "id",
+          "applicationNumber",
+          "originalTitle",
+          "jurisdiction",
+          "kindCode",
+          "publicationType",
+          "publicationDate",
+          "identityRole",
+          "assignee",
+          "inventors",
+          "filingDate",
+          "grantDate",
+          "priorityDate"
+        ],
+        "artifactSha256": "3d872b543ec61332bdfbfbd26b8ac52c4abe3d135dc8b1ba4aee998736d66dfc",
+        "sourceUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "note": "已讀取實際 PDF 並視覺核對首頁書目；priorityDate 依首頁 (60) 所列 provisional 主張日。未判定逐權利項優先權效力、現權利人、法律狀態、完整法定同族或 Claim 1。"
+      },
+      "sourceEvidence": {
+        "publicationNumber": "US8203187B2",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/25/85/20/0cc40e212cad56/US8203187.pdf",
+        "fetchedOn": "2026-11-06",
+        "reviewedOn": "2026-11-06",
+        "pageCount": 40,
+        "identityNoteZh": "已比對實際下載公報首頁的案號、題名、申請號、授權日、優先主張、發明人及列載受讓人；已計算 PDF SHA-256。只屬書目與歷史歸屬核對，現權利人、法律效力及完整法定同族未核定。",
+        "identityNoteEn": "Downloaded grant front page checked for publication number, title, application number, grant date, priority claim, inventors and recorded assignee; PDF SHA-256 computed. Historical bibliographic review only; current ownership, legal effect and complete statutory family remain unverified."
+      },
+      "attributionNote": "2012-06-19 授權公報列載 Macronix International Co., Ltd.；此分組反映授權當時的公報歸屬，不能視為已核實的當前資產。"
+    }
+  ],
+  "suggestedVendorProfiles": [
+    {
+      "id": "adesto",
+      "name": "Adesto Technologies Corporation",
+      "families": [
+        {
+          "id": "adesto-cbram-family",
+          "name": "CBRAM 元件與結構"
+        }
+      ],
+      "profileScope": "metadata-only historical grant bibliography"
+    },
+    {
+      "id": "macronix",
+      "name": "Macronix International Co., Ltd.",
+      "families": [
+        {
+          "id": "macronix-flash-family",
+          "name": "Flash 與電荷捕捉記憶體"
+        }
+      ],
+      "profileScope": "metadata-only historical grant bibliography"
+    }
+  ],
+  "metadataInputFormatReference": "crossbar-additional-source.json.metadataInput; plus explicit vendorId/familyId",
+  "familyIdSemantics": "adesto-cbram-family 與 macronix-flash-family 為 UI 技術分類分組 ID，不代表已核實的法定專利家族。"
+}

@@ -1,0 +1,2351 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-11-07T23:00:59.716136+00:00",
+  "status": "source-adjudication-and-admission-specification",
+  "scope": "Four selected Everspin publication outcomes; only actual eligible original PDFs provide metadata inputs. No Claim or legal-family review.",
+  "counts": {
+    "selected": 4,
+    "metadataEligible": 2,
+    "pending": 2,
+    "excluded": 0,
+    "newClaimReviews": 0,
+    "newFormalRecordsAppliedByThisTask": 0
+  },
+  "selection": {
+    "path": ".tmp/publication-evidence-index-batch25-everspin/selection.original.json",
+    "sha256": "5a7b4615367f02395b7b306c9005ace869b9246b77d49829727b13a94c791f5e",
+    "byteLength": 16698,
+    "originalPath": "index-batch25-everspin-evidence\\selection.original.json"
+  },
+  "sourceBinding": {
+    "path": ".tmp/publication-evidence-index-batch25-everspin/source-binding.json",
+    "sha256": "863379728507738b279599883534de05c0bc0d302d1dc32878f896f4bddf1334",
+    "byteLength": 19534,
+    "originalPath": "index-batch25-everspin-evidence\\source-binding.json"
+  },
+  "sourceAcquisitionExecutor": "Codex root; independent authorized source work; not AGY",
+  "reviewContract": {
+    "path": ".tmp/publication-evidence-index-batch25-everspin/review-contract.json",
+    "sha256": "d39dc2ca3bbbd2e9903e57f5889591aa8c8cf364e099ca38baff0ab2ab7e1e2c",
+    "byteLength": 3352,
+    "originalPath": "index-batch25-everspin-evidence\\review-contract.json"
+  },
+  "records": [
+    {
+      "id": "US12525272B2",
+      "editorialVendorId": "everspin",
+      "editorialFamilyId": "everspin-nvm-publications-family",
+      "eligible": false,
+      "decision": "pending-missing-original-grant-pdf",
+      "reason": "HTML was acquired successfully but citation_pdf_url was absent; no original PDF has been supplied to this source reviewer. Discovery/HTML metadata is not admitted as original-PDF review.",
+      "builderInput": null,
+      "metadataInput": null,
+      "sourceEvidenceBinding": {
+        "html": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12525272B2-google-patents.html",
+          "byteLength": 294281,
+          "sha256": "fa8e117608fc81e616f05d220d0350bf8b9cbf2ac29c8e2d2b1efdc6daf0a000",
+          "originalPath": "index-batch25-everspin-source\\US12525272B2-google-patents.html"
+        },
+        "receipt": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+          "byteLength": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "index-batch25-everspin-source\\index-batch25-everspin-source-receipt.json"
+        }
+      },
+      "unknowns": {
+        "currentOwner": null,
+        "legalStatus": "unverified",
+        "globalFamily": null,
+        "claim1Verified": false
+      },
+      "formalAdmission": {
+        "admitted": false,
+        "countIncrement": 0,
+        "editorialFamilyId": null
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12525272B2-google-patents.html",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12525272B2-google-patents.html"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12525272B2-google-patents.html",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12525272B2-google-patents.html",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12525272B2-google-patents.html",
+          "sha256": "fa8e117608fc81e616f05d220d0350bf8b9cbf2ac29c8e2d2b1efdc6daf0a000",
+          "bytes": 294281,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12525272B2",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "US12142309B2",
+      "editorialVendorId": "everspin",
+      "editorialFamilyId": "everspin-nvm-publications-family",
+      "decision": "evidence-complete-metadata-eligible",
+      "eligible": true,
+      "builderInput": {
+        "applicationNumber": "17/847,265",
+        "filingDate": "2022-06-23",
+        "grantDate": "2024-11-12",
+        "priorityDate": "2022-02-24",
+        "originalTitle": "LOW RESISTANCE MTJ ANTIFUSE CIRCUITRY DESIGNS AND METHODS OF OPERATION",
+        "titleEn": "Low Resistance MTJ Antifuse Circuitry Designs and Methods of Operation",
+        "titleZh": "低電阻 MTJ 反熔絲電路設計及操作方法",
+        "id": "US12142309B2",
+        "assignee": "Everspin Technologies, Inc.",
+        "identityRole": "assignee",
+        "kindCode": "B2",
+        "jurisdiction": "US",
+        "publicationType": "grant",
+        "publicationDate": "2024-11-12",
+        "inventors": "Syed M. Alam",
+        "url": "https://patents.google.com/patent/US12142309B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-index-batch25-everspin",
+          "sourceRef": "docs/research/patent-map/exclusive-index-batch25-everspin-audit.json#US12142309B2"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex Everspin4 original-publication bibliography author",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "note": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date. PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 14-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page14 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US12142309B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+          "pdfSha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "pdfByteLength": 1028698,
+          "pageCount": 14,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date. PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 14-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page14 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+          "identityNoteZh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄及相關申請區印載申請17/847,265於2022-06-23提出、2024-11-12核發，先前公開US2023/0267982A1日期2023-08-24。首頁60欄與PDF第7頁欄1均載暫時申請63/313,419於2022-02-24提出；僅記錄原印暫時申請利益引用日期，不認定法律資格或完整同族。首頁通知印201日調整，不推算屆滿日。 PDF第7頁欄1技術領域與引言說明MTJ反熔絲電路，以及MTJ崩潰後永久維持的低阻程式化狀態；第9頁欄5說明以電阻狀態儲存資料的MRAM單元。足以支持NVM公報書目相關性，不據此認定Claim1範圍或實測效益。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份14頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第14頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+        }
+      },
+      "metadataInput": {
+        "applicationNumber": "17/847,265",
+        "filingDate": "2022-06-23",
+        "grantDate": "2024-11-12",
+        "priorityDate": "2022-02-24",
+        "originalTitle": "LOW RESISTANCE MTJ ANTIFUSE CIRCUITRY DESIGNS AND METHODS OF OPERATION",
+        "titleEn": "Low Resistance MTJ Antifuse Circuitry Designs and Methods of Operation",
+        "titleZh": "低電阻 MTJ 反熔絲電路設計及操作方法",
+        "id": "US12142309B2",
+        "assignee": "Everspin Technologies, Inc.",
+        "identityRole": "assignee",
+        "kindCode": "B2",
+        "jurisdiction": "US",
+        "publicationType": "grant",
+        "publicationDate": "2024-11-12",
+        "inventors": "Syed M. Alam",
+        "url": "https://patents.google.com/patent/US12142309B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-index-batch25-everspin",
+          "sourceRef": "docs/research/patent-map/exclusive-index-batch25-everspin-audit.json#US12142309B2"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex Everspin4 original-publication bibliography author",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "note": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date. PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 14-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page14 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US12142309B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+          "pdfSha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "pdfByteLength": 1028698,
+          "pageCount": 14,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date. PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 14-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page14 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+          "identityNoteZh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄及相關申請區印載申請17/847,265於2022-06-23提出、2024-11-12核發，先前公開US2023/0267982A1日期2023-08-24。首頁60欄與PDF第7頁欄1均載暫時申請63/313,419於2022-02-24提出；僅記錄原印暫時申請利益引用日期，不認定法律資格或完整同族。首頁通知印201日調整，不推算屆滿日。 PDF第7頁欄1技術領域與引言說明MTJ反熔絲電路，以及MTJ崩潰後永久維持的低阻程式化狀態；第9頁欄5說明以電阻狀態儲存資料的MRAM單元。足以支持NVM公報書目相關性，不據此認定Claim1範圍或實測效益。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份14頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第14頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+        }
+      },
+      "abstractReview": {
+        "nvmRelevant": true,
+        "reasonEn": "PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits.",
+        "reasonZh": "PDF第7頁欄1技術領域與引言說明MTJ反熔絲電路，以及MTJ崩潰後永久維持的低阻程式化狀態；第9頁欄5說明以電阻狀態儲存資料的MRAM單元。足以支持NVM公報書目相關性，不據此認定Claim1範圍或實測效益。",
+        "abstractSourcePage": 1,
+        "abstractVisuallyRead": true,
+        "substantiveScopePdfPage": 7,
+        "substantiveScopePrintedColumn": 1,
+        "substantiveScopeVisuallyRead": true
+      },
+      "printedRoleObservations": [
+        {
+          "role": "applicant",
+          "names": [
+            "Everspin Technologies, Inc."
+          ],
+          "printedLocation": "front page item(71)",
+          "sourcePdfPage": 1,
+          "label": "(71)"
+        },
+        {
+          "role": "assignee",
+          "names": [
+            "Everspin Technologies, Inc."
+          ],
+          "printedLocation": "front page item(73)",
+          "sourcePdfPage": 1,
+          "label": "(73)"
+        },
+        {
+          "role": "inventor",
+          "names": [
+            "Syed M. Alam"
+          ],
+          "sourcePdfPage": 1,
+          "label": "(72)",
+          "orderPreserved": true
+        }
+      ],
+      "observedRelatedApplications": [
+        {
+          "relationship": "provisional-benefit-reference",
+          "applicationNumber": "63/313,419",
+          "filingDate": "2022-02-24",
+          "sourcePdfPages": [
+            1,
+            7
+          ]
+        }
+      ],
+      "bodyRelatedDateObservations": [
+        {
+          "relationship": "provisional-benefit-reference",
+          "applicationNumber": "63/313,419",
+          "filingDate": "2022-02-24",
+          "sourcePdfPages": [
+            1,
+            7
+          ]
+        }
+      ],
+      "priorPublication": {
+        "id": "US20230267982A1",
+        "date": "2023-08-24",
+        "sourcePdfPage": 1
+      },
+      "priorityScope": {
+        "value": "2022-02-24",
+        "basis": "provisional-benefit-reference",
+        "sourcePages": [
+          1,
+          7
+        ],
+        "noteEn": "Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date.",
+        "noteZh": "首頁21/22/45/65欄及相關申請區印載申請17/847,265於2022-06-23提出、2024-11-12核發，先前公開US2023/0267982A1日期2023-08-24。首頁60欄與PDF第7頁欄1均載暫時申請63/313,419於2022-02-24提出；僅記錄原印暫時申請利益引用日期，不認定法律資格或完整同族。首頁通知印201日調整，不推算屆滿日。",
+        "legalEntitlementVerified": false
+      },
+      "fieldSourcePages": {
+        "bibliography": [
+          1,
+          2
+        ],
+        "nvmScope": [
+          7,
+          9
+        ],
+        "tail": [
+          14
+        ],
+        "relatedApplications": [
+          1,
+          7
+        ]
+      },
+      "reviewNotes": {
+        "en": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 and the related-application block print application17/847,265 filed2022-06-23, grant2024-11-12 and prior publication US2023/0267982A1 dated2023-08-24. Front item60 and PDF7 column1 both reference provisional63/313,419 filed2022-02-24; this date is recorded as a printed provisional-benefit reference, not legal entitlement or complete family. The front notice prints201 adjustment days, not a verified expiration date. PDF7 column1 technical-field/introduction describes MTJ antifuse circuits with permanently programmed low resistance after MTJ breakdown; PDF9 column5 discusses MRAM cells storing data in resistance states. This supports NVM publication-metadata relevance without adopting particular circuitry as Claim1 scope or asserting measured benefits. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 14-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page14 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+        "zh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄及相關申請區印載申請17/847,265於2022-06-23提出、2024-11-12核發，先前公開US2023/0267982A1日期2023-08-24。首頁60欄與PDF第7頁欄1均載暫時申請63/313,419於2022-02-24提出；僅記錄原印暫時申請利益引用日期，不認定法律資格或完整同族。首頁通知印201日調整，不推算屆滿日。 PDF第7頁欄1技術領域與引言說明MTJ反熔絲電路，以及MTJ崩潰後永久維持的低阻程式化狀態；第9頁欄5說明以電阻狀態儲存資料的MRAM單元。足以支持NVM公報書目相關性，不據此認定Claim1範圍或實測效益。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份14頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第14頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+      },
+      "fullPageVisualReviewPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "visualReviewPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "visualReviewImages": [
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-1.png",
+          "byteLength": 351767,
+          "sha256": "7cf8768570524ceee5328baffdef63e8020f804b3b0dc873f1f069813dc9b523",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page1-zerotext.png",
+          "pdfPage": 1,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-2.png",
+          "byteLength": 91507,
+          "sha256": "9827caca76acf61f4ad3cfa991c47c21814d226106dd48cdfe787a4869323f93",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page2-zerotext.png",
+          "pdfPage": 2,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-3.png",
+          "byteLength": 134690,
+          "sha256": "3d19cbd84e0a0e99487574be23612d487b802690578a3abfd92a944254d89d6d",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page3-zerotext.png",
+          "pdfPage": 3,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-4.png",
+          "byteLength": 192087,
+          "sha256": "9954bbe1eb3b23591f2420b1a6d46304975ee857bed23ebabcc8c2597aaf2146",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page4-zerotext.png",
+          "pdfPage": 4,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-5.png",
+          "byteLength": 213463,
+          "sha256": "df374c48a87a85ed76b401a8eb802d0a94d84b26ff58d28a48e80827cec1005f",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page5-zerotext.png",
+          "pdfPage": 5,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-6.png",
+          "byteLength": 134371,
+          "sha256": "2a6f7b234a3f424ed60ffac78140be8f0d89b4433218c83911dd735096dcc741",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page6-zerotext.png",
+          "pdfPage": 6,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-7.png",
+          "byteLength": 670859,
+          "sha256": "3c976e15224c240923b5138d4ae7015036f6ccdcb92e27ba5c697acbf8948f90",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page7-zerotext.png",
+          "pdfPage": 7,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-8.png",
+          "byteLength": 678961,
+          "sha256": "2516ce48dbf2219ab8c344f034e5dcd62ddece12b0af6d6ad890e80692f10bd1",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page8-zerotext.png",
+          "pdfPage": 8,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-9.png",
+          "byteLength": 723719,
+          "sha256": "2f9b6937e56abad3ad8b5762fc1d6bfda5a77641fcb859b1440077fe4d30bc9d",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page9-zerotext.png",
+          "pdfPage": 9,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-10.png",
+          "byteLength": 727013,
+          "sha256": "6712f74b79d414fe5362cd1b2b14359fefa8d2ed3692b80a4b3421bffccfecd0",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page10-zerotext.png",
+          "pdfPage": 10,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-11.png",
+          "byteLength": 720880,
+          "sha256": "a2f5d26be0001c9d45aaf900ff37388c8e8fca6d3e0c5cc9d6f51181c00e99e8",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page11-zerotext.png",
+          "pdfPage": 11,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-12.png",
+          "byteLength": 619019,
+          "sha256": "bd7f46632f3d7d2397ca30d7be6194ea00664c00a51fbd51f223ae348c3a9400",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page12-zerotext.png",
+          "pdfPage": 12,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-13.png",
+          "byteLength": 644253,
+          "sha256": "1e95bf547fd06173be9a6127d807533b628679a1208429fcb96c6441d8a82163",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page13-zerotext.png",
+          "pdfPage": 13,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-14.png",
+          "byteLength": 181951,
+          "sha256": "6ea23094d7cfa8420051549657a46fc16e2062c54f965fcdd27b1bd5f64583dd",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-page14-zerotext.png",
+          "pdfPage": 14,
+          "actualFullPageVisualReview": true
+        }
+      ],
+      "pageTypeContacts": [],
+      "pageTypeInventory": [
+        {
+          "page": 1,
+          "type": "front-page",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 2,
+          "type": "references-continuation",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 3,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 4,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 5,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 6,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 7,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 8,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 9,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 10,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 11,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 12,
+          "type": "claims",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 13,
+          "type": "claims",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 14,
+          "type": "claims",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        }
+      ],
+      "originalRelatedPrinting": null,
+      "corrections": [],
+      "correctionCheck": {
+        "allPageTextLayerMarkersChecked": true,
+        "textLayerSearchProvidesNoAbsenceEvidence": true,
+        "zeroTextPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "zeroTextPageVisualClassifications": [
+          {
+            "pdfPage": 1,
+            "type": "front-page",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 2,
+            "type": "references-continuation",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 3,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 4,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 5,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 6,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 7,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 8,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 9,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 10,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 11,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 12,
+            "type": "claims",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 13,
+            "type": "claims",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 14,
+            "type": "claims",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          }
+        ],
+        "textHitPages": [],
+        "allPagesInspectedForPageType": true,
+        "allPageTypeMethod": "Every supplied page visually inspected at full size for page-type/certificate screening; named bibliography and NVM passages read semantically; no Claim analysis",
+        "normalTailVisuallyRead": true,
+        "normalTailObservation": "PDF14 printed columns15-16 continues Claim19, ends Claim20 and terminal stars; no appended certificate in the supplied14-page copy.",
+        "certificateIdentifiedInSuppliedPdf": false,
+        "laterOrSeparateCertificatesChecked": false,
+        "scope": "Only the supplied PDF; all identified appended certificates recorded with actual visual observations; no global absence claim."
+      },
+      "unknowns": {
+        "legalStatus": "unverified",
+        "expirationDate": null,
+        "globalFamily": null,
+        "currentOwner": null,
+        "claim1Verified": false,
+        "figuresVerified": false,
+        "priorityEntitlementVerified": false,
+        "productMappingVerified": false,
+        "measuredPerformanceVerified": false,
+        "licensingStatus": "unverified",
+        "aeonMapping": "not-asserted"
+      },
+      "reviewInputPath": ".tmp/publication-evidence-index-batch25-everspin/source-observations.json",
+      "reviewInputBinding": {
+        "path": ".tmp/publication-evidence-index-batch25-everspin/source-observations.json",
+        "sha256": "d6f68827dc2fbde370a7f4c77c1b72a94a87c5736c0802edd427416349c70c23",
+        "byteLength": 15668,
+        "originalPath": "index-batch25-everspin-evidence\\source-observations.json"
+      },
+      "retrievalManifestPath": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+      "sourceEvidenceBinding": {
+        "pdf": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+          "byteLength": 1028698,
+          "sha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2.pdf",
+          "url": "https://patentimages.storage.googleapis.com/8c/8c/e9/abf6b1d7dc70ea/US12142309.pdf",
+          "pageCount": 14
+        },
+        "html": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2-google-patents.html",
+          "byteLength": 282456,
+          "sha256": "3afca09f3f4511511626089ace9bff5a54cce65d46cec3c6eb0ecc3c20ce1e1a",
+          "originalPath": "index-batch25-everspin-source\\US12142309B2-google-patents.html"
+        },
+        "receipt": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+          "byteLength": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "index-batch25-everspin-source\\index-batch25-everspin-source-receipt.json"
+        },
+        "allPagesText": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.pages-text.json",
+          "byteLength": 1074,
+          "sha256": "7724f6d0e02dd6fa2982116fa9fd802aea745f7bcd70ec0f3571579aef081f63",
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.pages-text.json"
+        },
+        "sourceBinding": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/source-binding.json",
+          "sha256": "863379728507738b279599883534de05c0bc0d302d1dc32878f896f4bddf1334",
+          "byteLength": 19534,
+          "originalPath": "index-batch25-everspin-evidence\\source-binding.json"
+        }
+      },
+      "sourceRequestTimestampUtc": "2026-11-07T22:54:39.605016+00:00",
+      "receiptRawTimestampFields": {
+        "createdUtc": "2026-11-07T22:54:48.123381+00:00",
+        "requestTimestampUtc": "2026-11-07T22:54:39.605016+00:00"
+      },
+      "sourceEvidence": {
+        "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+        "pdfSha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+        "pdfByteLength": 1028698
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "everspin-nvm-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12142309B2-google-patents.html",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12142309B2-google-patents.html"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2-google-patents.html",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2-google-patents.html",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2-google-patents.html",
+          "sha256": "3afca09f3f4511511626089ace9bff5a54cce65d46cec3c6eb0ecc3c20ce1e1a",
+          "bytes": 282456,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12142309B2.pdf",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12142309B2.pdf"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+          "sha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+          "bytes": 1028698,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-1.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-1.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-1.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-1.png",
+          "sha256": "7cf8768570524ceee5328baffdef63e8020f804b3b0dc873f1f069813dc9b523",
+          "bytes": 351767,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-10.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-10.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-10.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-10.png",
+          "sha256": "6712f74b79d414fe5362cd1b2b14359fefa8d2ed3692b80a4b3421bffccfecd0",
+          "bytes": 727013,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 10
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-11.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-11.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-11.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-11.png",
+          "sha256": "a2f5d26be0001c9d45aaf900ff37388c8e8fca6d3e0c5cc9d6f51181c00e99e8",
+          "bytes": 720880,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 11
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-12.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-12.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-12.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-12.png",
+          "sha256": "bd7f46632f3d7d2397ca30d7be6194ea00664c00a51fbd51f223ae348c3a9400",
+          "bytes": 619019,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 12
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-13.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-13.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-13.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-13.png",
+          "sha256": "1e95bf547fd06173be9a6127d807533b628679a1208429fcb96c6441d8a82163",
+          "bytes": 644253,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 13
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-14.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-14.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-14.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-14.png",
+          "sha256": "6ea23094d7cfa8420051549657a46fc16e2062c54f965fcdd27b1bd5f64583dd",
+          "bytes": 181951,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 14
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-2.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-2.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-2.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-2.png",
+          "sha256": "9827caca76acf61f4ad3cfa991c47c21814d226106dd48cdfe787a4869323f93",
+          "bytes": 91507,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 2
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-3.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-3.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-3.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-3.png",
+          "sha256": "3d19cbd84e0a0e99487574be23612d487b802690578a3abfd92a944254d89d6d",
+          "bytes": 134690,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 3
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-4.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-4.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-4.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-4.png",
+          "sha256": "9954bbe1eb3b23591f2420b1a6d46304975ee857bed23ebabcc8c2597aaf2146",
+          "bytes": 192087,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 4
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-5.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-5.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-5.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-5.png",
+          "sha256": "df374c48a87a85ed76b401a8eb802d0a94d84b26ff58d28a48e80827cec1005f",
+          "bytes": 213463,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 5
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-6.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-6.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-6.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-6.png",
+          "sha256": "2a6f7b234a3f424ed60ffac78140be8f0d89b4433218c83911dd735096dcc741",
+          "bytes": 134371,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 6
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-7.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-7.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-7.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-7.png",
+          "sha256": "3c976e15224c240923b5138d4ae7015036f6ccdcb92e27ba5c697acbf8948f90",
+          "bytes": 670859,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 7
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-8.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-8.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-8.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-8.png",
+          "sha256": "2516ce48dbf2219ab8c344f034e5dcd62ddece12b0af6d6ad890e80692f10bd1",
+          "bytes": 678961,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 8
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-9.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-9.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-9.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-9.png",
+          "sha256": "2f9b6937e56abad3ad8b5762fc1d6bfda5a77641fcb859b1440077fe4d30bc9d",
+          "bytes": 723719,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": 9
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12142309B2.pages-text.json",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.pages-text.json",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.pages-text.json",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.pages-text.json",
+          "sha256": "7724f6d0e02dd6fa2982116fa9fd802aea745f7bcd70ec0f3571579aef081f63",
+          "bytes": 1074,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12142309B2",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "US12431905B2",
+      "editorialVendorId": "everspin",
+      "editorialFamilyId": "everspin-nvm-publications-family",
+      "eligible": false,
+      "decision": "pending-missing-original-grant-pdf",
+      "reason": "HTML was acquired successfully but citation_pdf_url was absent; no original PDF has been supplied to this source reviewer. Discovery/HTML metadata is not admitted as original-PDF review.",
+      "builderInput": null,
+      "metadataInput": null,
+      "sourceEvidenceBinding": {
+        "html": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12431905B2-google-patents.html",
+          "byteLength": 170582,
+          "sha256": "97c59a860349ade87746a5ba7559390def5fa64fabe5f0083c932fc7457d666a",
+          "originalPath": "index-batch25-everspin-source\\US12431905B2-google-patents.html"
+        },
+        "receipt": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+          "byteLength": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "index-batch25-everspin-source\\index-batch25-everspin-source-receipt.json"
+        }
+      },
+      "unknowns": {
+        "currentOwner": null,
+        "legalStatus": "unverified",
+        "globalFamily": null,
+        "claim1Verified": false
+      },
+      "formalAdmission": {
+        "admitted": false,
+        "countIncrement": 0,
+        "editorialFamilyId": null
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12431905B2-google-patents.html",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12431905B2-google-patents.html"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12431905B2-google-patents.html",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12431905B2-google-patents.html",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12431905B2-google-patents.html",
+          "sha256": "97c59a860349ade87746a5ba7559390def5fa64fabe5f0083c932fc7457d666a",
+          "bytes": 170582,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12431905B2",
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "US12299182B2",
+      "editorialVendorId": "everspin",
+      "editorialFamilyId": "everspin-nvm-publications-family",
+      "decision": "evidence-complete-metadata-eligible",
+      "eligible": true,
+      "builderInput": {
+        "applicationNumber": "17/660,253",
+        "filingDate": "2022-04-22",
+        "grantDate": "2025-05-13",
+        "priorityDate": "2021-04-26",
+        "originalTitle": "CRYPTOGRAPHIC MRAM AND METHODS THEREOF",
+        "titleEn": "Cryptographic MRAM and Methods Thereof",
+        "titleZh": "密碼學 MRAM 及其方法",
+        "id": "US12299182B2",
+        "assignee": "Everspin Technologies, Inc.",
+        "identityRole": "assignee",
+        "kindCode": "B2",
+        "jurisdiction": "US",
+        "publicationType": "grant",
+        "publicationDate": "2025-05-13",
+        "inventors": "Syed M. Alam; Sanjeev Aggarwal",
+        "url": "https://patents.google.com/patent/US12299182B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-index-batch25-everspin",
+          "sourceRef": "docs/research/patent-map/exclusive-index-batch25-everspin-audit.json#US12299182B2"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex Everspin4 original-publication bibliography author",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "note": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date. PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 10-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page10 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US12299182B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+          "pdfSha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "pdfByteLength": 682675,
+          "pageCount": 10,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date. PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 10-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page10 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+          "identityNoteZh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄印載申請17/660,253於2022-04-22提出、2025-05-13核發，先前公開US2022/0343030A1日期2022-10-27。首頁60欄與PDF第6頁欄1均載暫時申請63/179,681於2021-04-26提出；僅為原印暫時申請利益引用，不認定優先權資格或完整同族。首頁通知印337日調整，不推算屆滿日。 PDF第6頁欄1明載用於產生／儲存資訊與回應竄改偵測的密碼學MRAM裝置；第7頁欄3明示斷電仍保持資料的非揮發性記憶體（含MRAM），欄4說明MTJ儲存陣列。僅據此確認NVM內容範圍，未驗證密碼安全性、銷毀效力或特定請求項限制。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份10頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第10頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+        }
+      },
+      "metadataInput": {
+        "applicationNumber": "17/660,253",
+        "filingDate": "2022-04-22",
+        "grantDate": "2025-05-13",
+        "priorityDate": "2021-04-26",
+        "originalTitle": "CRYPTOGRAPHIC MRAM AND METHODS THEREOF",
+        "titleEn": "Cryptographic MRAM and Methods Thereof",
+        "titleZh": "密碼學 MRAM 及其方法",
+        "id": "US12299182B2",
+        "assignee": "Everspin Technologies, Inc.",
+        "identityRole": "assignee",
+        "kindCode": "B2",
+        "jurisdiction": "US",
+        "publicationType": "grant",
+        "publicationDate": "2025-05-13",
+        "inventors": "Syed M. Alam; Sanjeev Aggarwal",
+        "url": "https://patents.google.com/patent/US12299182B2/en",
+        "legalStatus": "unverified",
+        "origin": {
+          "cohort": "discovery-index-batch25-everspin",
+          "sourceRef": "docs/research/patent-map/exclusive-index-batch25-everspin-audit.json#US12299182B2"
+        },
+        "metadataReview": {
+          "reviewedOn": "2026-11-07",
+          "reviewer": "Codex Everspin4 original-publication bibliography author",
+          "fields": [
+            "id",
+            "applicationNumber",
+            "originalTitle",
+            "jurisdiction",
+            "kindCode",
+            "publicationType",
+            "publicationDate",
+            "identityRole",
+            "assignee",
+            "inventors",
+            "filingDate",
+            "grantDate",
+            "priorityDate"
+          ],
+          "artifactSha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "sourceUrl": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "note": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date. PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 10-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page10 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed."
+        },
+        "sourceEvidence": {
+          "publicationNumber": "US12299182B2",
+          "pdfUrl": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+          "pdfSha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "pdfByteLength": 682675,
+          "pageCount": 10,
+          "fetchedOn": "2026-11-07",
+          "reviewedOn": "2026-11-07",
+          "reviewTimeZone": "Etc/UTC",
+          "identityNoteEn": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date. PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 10-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page10 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+          "identityNoteZh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄印載申請17/660,253於2022-04-22提出、2025-05-13核發，先前公開US2022/0343030A1日期2022-10-27。首頁60欄與PDF第6頁欄1均載暫時申請63/179,681於2021-04-26提出；僅為原印暫時申請利益引用，不認定優先權資格或完整同族。首頁通知印337日調整，不推算屆滿日。 PDF第6頁欄1明載用於產生／儲存資訊與回應竄改偵測的密碼學MRAM裝置；第7頁欄3明示斷電仍保持資料的非揮發性記憶體（含MRAM），欄4說明MTJ儲存陣列。僅據此確認NVM內容範圍，未驗證密碼安全性、銷毀效力或特定請求項限制。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份10頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第10頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+        }
+      },
+      "abstractReview": {
+        "nvmRelevant": true,
+        "reasonEn": "PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified.",
+        "reasonZh": "PDF第6頁欄1明載用於產生／儲存資訊與回應竄改偵測的密碼學MRAM裝置；第7頁欄3明示斷電仍保持資料的非揮發性記憶體（含MRAM），欄4說明MTJ儲存陣列。僅據此確認NVM內容範圍，未驗證密碼安全性、銷毀效力或特定請求項限制。",
+        "abstractSourcePage": 1,
+        "abstractVisuallyRead": true,
+        "substantiveScopePdfPage": 6,
+        "substantiveScopePrintedColumn": 1,
+        "substantiveScopeVisuallyRead": true
+      },
+      "printedRoleObservations": [
+        {
+          "role": "applicant",
+          "names": [
+            "Everspin Technologies, Inc."
+          ],
+          "printedLocation": "front page item(71)",
+          "sourcePdfPage": 1,
+          "label": "(71)"
+        },
+        {
+          "role": "assignee",
+          "names": [
+            "Everspin Technologies, Inc."
+          ],
+          "printedLocation": "front page item(73)",
+          "sourcePdfPage": 1,
+          "label": "(73)"
+        },
+        {
+          "role": "inventor",
+          "names": [
+            "Syed M. Alam",
+            "Sanjeev Aggarwal"
+          ],
+          "sourcePdfPage": 1,
+          "label": "(72)",
+          "orderPreserved": true
+        }
+      ],
+      "observedRelatedApplications": [
+        {
+          "relationship": "provisional-benefit-reference",
+          "applicationNumber": "63/179,681",
+          "filingDate": "2021-04-26",
+          "sourcePdfPages": [
+            1,
+            6
+          ]
+        }
+      ],
+      "bodyRelatedDateObservations": [
+        {
+          "relationship": "provisional-benefit-reference",
+          "applicationNumber": "63/179,681",
+          "filingDate": "2021-04-26",
+          "sourcePdfPages": [
+            1,
+            6
+          ]
+        }
+      ],
+      "priorPublication": {
+        "id": "US20220343030A1",
+        "date": "2022-10-27",
+        "sourcePdfPage": 1
+      },
+      "priorityScope": {
+        "value": "2021-04-26",
+        "basis": "provisional-benefit-reference",
+        "sourcePages": [
+          1,
+          6
+        ],
+        "noteEn": "Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date.",
+        "noteZh": "首頁21/22/45/65欄印載申請17/660,253於2022-04-22提出、2025-05-13核發，先前公開US2022/0343030A1日期2022-10-27。首頁60欄與PDF第6頁欄1均載暫時申請63/179,681於2021-04-26提出；僅為原印暫時申請利益引用，不認定優先權資格或完整同族。首頁通知印337日調整，不推算屆滿日。",
+        "legalEntitlementVerified": false
+      },
+      "fieldSourcePages": {
+        "bibliography": [
+          1
+        ],
+        "nvmScope": [
+          6,
+          7
+        ],
+        "tail": [
+          10
+        ],
+        "relatedApplications": [
+          1,
+          6
+        ]
+      },
+      "reviewNotes": {
+        "en": "Front items71/72/73 were visually read in full: applicant and assignee are Everspin Technologies, Inc.; all inventor names are retained in printed order. The complete inventor list is on page1; no inventor continuation was identified.  Front items21/22/45/65 print application17/660,253 filed2022-04-22, grant2025-05-13 and prior publication US2022/0343030A1 dated2022-10-27. Front item60 and PDF6 column1 both reference provisional63/179,681 filed2021-04-26; this is a printed provisional-benefit reference, not verified priority entitlement or complete family. The notice prints337 adjustment days, not a verified expiration date. PDF6 column1 identifies cryptographic MRAM devices generating/storing information and responding to tamper detection. PDF7 column3 expressly describes non-volatile memory retaining data when power is deactivated, including MRAM, while column4 describes an MTJ-based storage array. This establishes NVM scope only; cryptographic security, destruction efficacy and particular claim limitations are not verified. All pages of this PDF have empty text extraction. Every page was actually viewed at full size for page-type continuity, continued bibliography and appended-certificate screening; front-page bibliography and the named NVM passages were read semantically. No OCR or full claim/figure technical review is asserted. The entire supplied 10-page PDF has empty text extraction. All pages were actually viewed full size for page type, continued bibliography, document continuity and correction/reexamination-certificate screening. No appended certificate was identified. Normal tail PDF page10 was read. No OCR was performed; empty extraction is not evidence of missing claims or absent certificates. Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+        "zh": "已完整實讀首頁71/72/73欄：申請人與受讓人均為Everspin Technologies, Inc.，發明人保留原印完整姓名與順序。全體發明人列於第1頁，未見發明人續頁。 首頁21/22/45/65欄印載申請17/660,253於2022-04-22提出、2025-05-13核發，先前公開US2022/0343030A1日期2022-10-27。首頁60欄與PDF第6頁欄1均載暫時申請63/179,681於2021-04-26提出；僅為原印暫時申請利益引用，不認定優先權資格或完整同族。首頁通知印337日調整，不推算屆滿日。 PDF第6頁欄1明載用於產生／儲存資訊與回應竄改偵測的密碼學MRAM裝置；第7頁欄3明示斷電仍保持資料的非揮發性記憶體（含MRAM），欄4說明MTJ儲存陣列。僅據此確認NVM內容範圍，未驗證密碼安全性、銷毀效力或特定請求項限制。 本PDF全部頁面文字擷取為空，已逐頁全尺寸實視頁型連續性、書目續頁及附加證書，另實讀首頁書目與具名NVM段落；未宣稱OCR結果或完整請求項／附圖技術審查。 本份10頁PDF全頁文字擷取為空；全部頁面均逐頁全尺寸實視頁型、續頁書目、文件連續性及更正／再審證書。本副本未辨識到附加證書，一般尾頁第10頁已實視。未執行OCR，空白擷取不代表缺少請求項或證書。 僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+      },
+      "fullPageVisualReviewPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visualReviewPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visualReviewImages": [
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-1.png",
+          "byteLength": 323526,
+          "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page1-zerotext.png",
+          "pdfPage": 1,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-2.png",
+          "byteLength": 252744,
+          "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page2-zerotext.png",
+          "pdfPage": 2,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-3.png",
+          "byteLength": 132165,
+          "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page3-zerotext.png",
+          "pdfPage": 3,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-4.png",
+          "byteLength": 192545,
+          "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page4-zerotext.png",
+          "pdfPage": 4,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-5.png",
+          "byteLength": 81547,
+          "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page5-zerotext.png",
+          "pdfPage": 5,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-6.png",
+          "byteLength": 649531,
+          "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page6-zerotext.png",
+          "pdfPage": 6,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-7.png",
+          "byteLength": 713647,
+          "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page7-zerotext.png",
+          "pdfPage": 7,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-8.png",
+          "byteLength": 717060,
+          "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page8-zerotext.png",
+          "pdfPage": 8,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-9.png",
+          "byteLength": 670686,
+          "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page9-zerotext.png",
+          "pdfPage": 9,
+          "actualFullPageVisualReview": true
+        },
+        {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-10.png",
+          "byteLength": 99050,
+          "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-page10-zerotext.png",
+          "pdfPage": 10,
+          "actualFullPageVisualReview": true
+        }
+      ],
+      "pageTypeContacts": [],
+      "pageTypeInventory": [
+        {
+          "page": 1,
+          "type": "front-page",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 2,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 3,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 4,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 5,
+          "type": "drawing-sheet",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 6,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 7,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 8,
+          "type": "specification",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 9,
+          "type": "specification-and-claims",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        },
+        {
+          "page": 10,
+          "type": "claims",
+          "reviewMethod": "actual-full-size-visual-page-type-review"
+        }
+      ],
+      "originalRelatedPrinting": null,
+      "corrections": [],
+      "correctionCheck": {
+        "allPageTextLayerMarkersChecked": true,
+        "textLayerSearchProvidesNoAbsenceEvidence": true,
+        "zeroTextPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "zeroTextPageVisualClassifications": [
+          {
+            "pdfPage": 1,
+            "type": "front-page",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 2,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 3,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 4,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 5,
+            "type": "drawing-sheet",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 6,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 7,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 8,
+            "type": "specification",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 9,
+            "type": "specification-and-claims",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          },
+          {
+            "pdfPage": 10,
+            "type": "claims",
+            "actualFullPageVisualReview": true,
+            "scope": "Full-size visual page-type/certificate screening; bibliography and named NVM passages semantically read, not a full Claim interpretation."
+          }
+        ],
+        "textHitPages": [],
+        "allPagesInspectedForPageType": true,
+        "allPageTypeMethod": "Every supplied page visually inspected at full size for page-type/certificate screening; named bibliography and NVM passages read semantically; no Claim analysis",
+        "normalTailVisuallyRead": true,
+        "normalTailObservation": "PDF10 printed columns9-10 contains Claims11-14 and terminal stars; no appended certificate in the supplied10-page copy.",
+        "certificateIdentifiedInSuppliedPdf": false,
+        "laterOrSeparateCertificatesChecked": false,
+        "scope": "Only the supplied PDF; all identified appended certificates recorded with actual visual observations; no global absence claim."
+      },
+      "unknowns": {
+        "legalStatus": "unverified",
+        "expirationDate": null,
+        "globalFamily": null,
+        "currentOwner": null,
+        "claim1Verified": false,
+        "figuresVerified": false,
+        "priorityEntitlementVerified": false,
+        "productMappingVerified": false,
+        "measuredPerformanceVerified": false,
+        "licensingStatus": "unverified",
+        "aeonMapping": "not-asserted"
+      },
+      "reviewInputPath": ".tmp/publication-evidence-index-batch25-everspin/source-observations.json",
+      "reviewInputBinding": {
+        "path": ".tmp/publication-evidence-index-batch25-everspin/source-observations.json",
+        "sha256": "d6f68827dc2fbde370a7f4c77c1b72a94a87c5736c0802edd427416349c70c23",
+        "byteLength": 15668,
+        "originalPath": "index-batch25-everspin-evidence\\source-observations.json"
+      },
+      "retrievalManifestPath": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+      "sourceEvidenceBinding": {
+        "pdf": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+          "byteLength": 682675,
+          "sha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2.pdf",
+          "url": "https://patentimages.storage.googleapis.com/17/55/02/f8ad9b4499fce8/US12299182B2.pdf",
+          "pageCount": 10
+        },
+        "html": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2-google-patents.html",
+          "byteLength": 185930,
+          "sha256": "f715c5c109e8a220988a42edd3d73f9e2f7cd4c3f723a1ca4084de5e4f7fdf96",
+          "originalPath": "index-batch25-everspin-source\\US12299182B2-google-patents.html"
+        },
+        "receipt": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+          "byteLength": 11794,
+          "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+          "originalPath": "index-batch25-everspin-source\\index-batch25-everspin-source-receipt.json"
+        },
+        "allPagesText": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.pages-text.json",
+          "byteLength": 766,
+          "sha256": "56b5dce2bd95e760698bdcdf26cd0d9d018a4d5bcb7dbda99c3d255c6ba3a91c",
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.pages-text.json"
+        },
+        "sourceBinding": {
+          "path": ".tmp/publication-evidence-index-batch25-everspin/source-binding.json",
+          "sha256": "863379728507738b279599883534de05c0bc0d302d1dc32878f896f4bddf1334",
+          "byteLength": 19534,
+          "originalPath": "index-batch25-everspin-evidence\\source-binding.json"
+        }
+      },
+      "sourceRequestTimestampUtc": "2026-11-07T22:54:44.725331+00:00",
+      "receiptRawTimestampFields": {
+        "createdUtc": "2026-11-07T22:54:48.123381+00:00",
+        "requestTimestampUtc": "2026-11-07T22:54:44.725331+00:00"
+      },
+      "sourceEvidence": {
+        "pdfLocalPath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+        "pdfSha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+        "pdfByteLength": 682675
+      },
+      "formalAdmission": {
+        "admitted": true,
+        "countIncrement": 1,
+        "editorialFamilyId": "everspin-nvm-publications-family"
+      },
+      "evidencePreservation": [
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12299182B2-google-patents.html",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12299182B2-google-patents.html"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2-google-patents.html",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2-google-patents.html",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2-google-patents.html",
+          "sha256": "f715c5c109e8a220988a42edd3d73f9e2f7cd4c3f723a1ca4084de5e4f7fdf96",
+          "bytes": 185930,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\raw\\US12299182B2.pdf",
+          "sourceAliases": [
+            "index-batch25-everspin-source\\US12299182B2.pdf"
+          ],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2.pdf",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2.pdf",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+          "sha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+          "bytes": 682675,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": null
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-1.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-1.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-1.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-1.png",
+          "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+          "bytes": 323526,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 1
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-10.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-10.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-10.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-10.png",
+          "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+          "bytes": 99050,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 10
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-2.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-2.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-2.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-2.png",
+          "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+          "bytes": 252744,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 2
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-3.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-3.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-3.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-3.png",
+          "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+          "bytes": 132165,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 3
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-4.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-4.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-4.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-4.png",
+          "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+          "bytes": 192545,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 4
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-5.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-5.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-5.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-5.png",
+          "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+          "bytes": 81547,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 5
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-6.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-6.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-6.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-6.png",
+          "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+          "bytes": 649531,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 6
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-7.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-7.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-7.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-7.png",
+          "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+          "bytes": 713647,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 7
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-8.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-8.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-8.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-8.png",
+          "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+          "bytes": 717060,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 8
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-9.png",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-9.png",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-9.png",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-9.png",
+          "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+          "bytes": 670686,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": 9
+        },
+        {
+          "originalPath": "index-batch25-everspin-evidence\\US12299182B2.pages-text.json",
+          "sourceAliases": [],
+          "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.pages-text.json",
+          "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.pages-text.json",
+          "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.pages-text.json",
+          "sha256": "56b5dce2bd95e760698bdcdf26cd0d9d018a4d5bcb7dbda99c3d255c6ba3a91c",
+          "bytes": 766,
+          "purpose": "unchanged-original-source-or-review-evidence",
+          "recordId": "US12299182B2",
+          "page": null
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "en": "Original-publication bibliography and NVM scope only. Printed applicants/assignees are historical publication roles. Current ownership, legal status, legal priority entitlement, complete family, licensing, commercial product mapping, Claim 1, figure interpretation and independent measured performance remain unverified. No later/separate correction search was performed.",
+    "zh": "僅核對原公報書目與NVM用途；原印申請人／受讓人屬公報時點角色。目前所有權、法律狀態、法律優先權資格、完整同族、授權許可、商業產品對應、Claim 1、附圖技術解析及獨立實測效能均未核實；未另查後出或獨立更正證書。"
+  },
+  "productWrites": false,
+  "applicationStatus": "Actual product admission is established only by the integration apply receipt.",
+  "sourceReviewPreservation": {
+    "originalPath": "index-batch25-everspin-evidence\\review.json",
+    "sourceAliases": [],
+    "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\source-review.original.json",
+    "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\source-review.original.json",
+    "relativePath": ".tmp/publication-evidence-index-batch25-everspin/source-review.original.json",
+    "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1",
+    "bytes": 87512,
+    "purpose": "unchanged-independent-source-review",
+    "recordId": null,
+    "page": null
+  },
+  "evidencePreservation": [
+    {
+      "originalPath": "index-batch25-everspin-evidence\\review.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\source-review.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\source-review.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/source-review.original.json",
+      "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1",
+      "bytes": 87512,
+      "purpose": "unchanged-independent-source-review",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\assemble-source.py",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\assemble-source.py",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\assemble-source.py",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/assemble-source.py",
+      "sha256": "eaa656cd6abd709b21a058dc9fc9553b2116bafab50facf06d366b49ec2675cb",
+      "bytes": 11048,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\builder-contract-check.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\builder-contract-check.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\builder-contract-check.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/builder-contract-check.json",
+      "sha256": "a9abb55404d216e92db5b3debab23c7d54adb856347f8efbc23fe91f05e34a23",
+      "bytes": 2404,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\full-review.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\full-review.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\full-review.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/full-review.json",
+      "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1",
+      "bytes": 87512,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-payload.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-payload.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-payload.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-payload.json",
+      "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1",
+      "bytes": 87512,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-validation.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-validation.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-validation.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-validation.json",
+      "sha256": "a9abb55404d216e92db5b3debab23c7d54adb856347f8efbc23fe91f05e34a23",
+      "bytes": 2404,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-evidence\\61cff75184eedb7ef2fc6488ba0a1e01f56a9c7f8a648d297546d00570ceb61e.latest.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\61cff75184eedb7ef2fc6488ba0a1e01f56a9c7f8a648d297546d00570ceb61e.latest.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\61cff75184eedb7ef2fc6488ba0a1e01f56a9c7f8a648d297546d00570ceb61e.latest.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-evidence/61cff75184eedb7ef2fc6488ba0a1e01f56a9c7f8a648d297546d00570ceb61e.latest.json",
+      "sha256": "ea498eb176d52aeafc6eb4ebc4e7917646a3b139f73ca0f23c093a8e9145a20f",
+      "bytes": 16910,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\result.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\result.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\result.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-evidence/run-20261108T070135-79adb0b8/result.json",
+      "sha256": "ea498eb176d52aeafc6eb4ebc4e7917646a3b139f73ca0f23c093a8e9145a20f",
+      "bytes": 16910,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\started.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\started.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\started.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-evidence/run-20261108T070135-79adb0b8/started.json",
+      "sha256": "8e11a67a1d77a50a85096dd30d2f2f8babf194a74e9f04910e7837a301dc8b6f",
+      "bytes": 16862,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stderr.log",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stderr.log",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stderr.log",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-evidence/run-20261108T070135-79adb0b8/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stdout.log",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stdout.log",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-evidence\\run-20261108T070135-79adb0b8\\stdout.log",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-evidence/run-20261108T070135-79adb0b8/stdout.log",
+      "sha256": "c9fd0cf36f6a125ce545ee169430b3c944f2b3049d5024d6ef8c0bff968e6419",
+      "bytes": 285,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\metadata-verification-plan.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-plan.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\metadata-verification-plan.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/metadata-verification-plan.json",
+      "sha256": "72ba08a8266d904dfd30d4495ecb78c6286f446b5eecb37f2d65fe21df912f30",
+      "bytes": 12971,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\index-batch25-everspin-source-receipt.json",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\index-batch25-everspin-source-receipt.json"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\index-batch25-everspin-source-receipt.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\index-batch25-everspin-source-receipt.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/index-batch25-everspin-source-receipt.json",
+      "sha256": "8e461d86a037fd1f71e7965fa75fa35065e74725e1ed34bb0f5b058484098123",
+      "bytes": 11794,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12142309B2-google-patents.html",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12142309B2-google-patents.html"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2-google-patents.html",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2-google-patents.html",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2-google-patents.html",
+      "sha256": "3afca09f3f4511511626089ace9bff5a54cce65d46cec3c6eb0ecc3c20ce1e1a",
+      "bytes": 282456,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12142309B2.pdf",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12142309B2.pdf"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12142309B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12142309B2.pdf",
+      "sha256": "bb6c834bdb7e24c2faee2a2ab4599fc8569e6eaeb54172600aa81364cca40081",
+      "bytes": 1028698,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12299182B2-google-patents.html",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12299182B2-google-patents.html"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2-google-patents.html",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2-google-patents.html",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2-google-patents.html",
+      "sha256": "f715c5c109e8a220988a42edd3d73f9e2f7cd4c3f723a1ca4084de5e4f7fdf96",
+      "bytes": 185930,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12299182B2.pdf",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12299182B2.pdf"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2.pdf",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12299182B2.pdf",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12299182B2.pdf",
+      "sha256": "bf090093e466d0fde851cc2e2d1f8429d204d0b188ec05d9ad8521b816d9e4b2",
+      "bytes": 682675,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12431905B2-google-patents.html",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12431905B2-google-patents.html"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12431905B2-google-patents.html",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12431905B2-google-patents.html",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12431905B2-google-patents.html",
+      "sha256": "97c59a860349ade87746a5ba7559390def5fa64fabe5f0083c932fc7457d666a",
+      "bytes": 170582,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12431905B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\raw\\US12525272B2-google-patents.html",
+      "sourceAliases": [
+        "index-batch25-everspin-source\\US12525272B2-google-patents.html"
+      ],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12525272B2-google-patents.html",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\raw\\US12525272B2-google-patents.html",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/raw/US12525272B2-google-patents.html",
+      "sha256": "fa8e117608fc81e616f05d220d0350bf8b9cbf2ac29c8e2d2b1efdc6daf0a000",
+      "bytes": 294281,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12525272B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\review-contract.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\review-contract.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\review-contract.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/review-contract.json",
+      "sha256": "d39dc2ca3bbbd2e9903e57f5889591aa8c8cf364e099ca38baff0ab2ab7e1e2c",
+      "bytes": 3352,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\review.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\review.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\review.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/review.json",
+      "sha256": "808d3408949618bc634fb561aadaac5671c60ec7fbaccc1060833c089d6c05d1",
+      "bytes": 87512,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\selection.original.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\selection.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\selection.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/selection.original.json",
+      "sha256": "5a7b4615367f02395b7b306c9005ace869b9246b77d49829727b13a94c791f5e",
+      "bytes": 16698,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\source-binding.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\source-binding.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\source-binding.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/source-binding.json",
+      "sha256": "863379728507738b279599883534de05c0bc0d302d1dc32878f896f4bddf1334",
+      "bytes": 19534,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\source-observations.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\source-observations.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\source-observations.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/source-observations.json",
+      "sha256": "d6f68827dc2fbde370a7f4c77c1b72a94a87c5736c0802edd427416349c70c23",
+      "bytes": 15668,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-1.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-1.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-1.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-1.png",
+      "sha256": "7cf8768570524ceee5328baffdef63e8020f804b3b0dc873f1f069813dc9b523",
+      "bytes": 351767,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-10.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-10.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-10.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-10.png",
+      "sha256": "6712f74b79d414fe5362cd1b2b14359fefa8d2ed3692b80a4b3421bffccfecd0",
+      "bytes": 727013,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 10
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-11.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-11.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-11.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-11.png",
+      "sha256": "a2f5d26be0001c9d45aaf900ff37388c8e8fca6d3e0c5cc9d6f51181c00e99e8",
+      "bytes": 720880,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 11
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-12.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-12.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-12.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-12.png",
+      "sha256": "bd7f46632f3d7d2397ca30d7be6194ea00664c00a51fbd51f223ae348c3a9400",
+      "bytes": 619019,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 12
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-13.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-13.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-13.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-13.png",
+      "sha256": "1e95bf547fd06173be9a6127d807533b628679a1208429fcb96c6441d8a82163",
+      "bytes": 644253,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 13
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-14.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-14.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-14.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-14.png",
+      "sha256": "6ea23094d7cfa8420051549657a46fc16e2062c54f965fcdd27b1bd5f64583dd",
+      "bytes": 181951,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 14
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-2.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-2.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-2.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-2.png",
+      "sha256": "9827caca76acf61f4ad3cfa991c47c21814d226106dd48cdfe787a4869323f93",
+      "bytes": 91507,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 2
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-3.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-3.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-3.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-3.png",
+      "sha256": "3d19cbd84e0a0e99487574be23612d487b802690578a3abfd92a944254d89d6d",
+      "bytes": 134690,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 3
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-4.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-4.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-4.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-4.png",
+      "sha256": "9954bbe1eb3b23591f2420b1a6d46304975ee857bed23ebabcc8c2597aaf2146",
+      "bytes": 192087,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 4
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-5.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-5.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-5.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-5.png",
+      "sha256": "df374c48a87a85ed76b401a8eb802d0a94d84b26ff58d28a48e80827cec1005f",
+      "bytes": 213463,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 5
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-6.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-6.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-6.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-6.png",
+      "sha256": "2a6f7b234a3f424ed60ffac78140be8f0d89b4433218c83911dd735096dcc741",
+      "bytes": 134371,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 6
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-7.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-7.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-7.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-7.png",
+      "sha256": "3c976e15224c240923b5138d4ae7015036f6ccdcb92e27ba5c697acbf8948f90",
+      "bytes": 670859,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 7
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-8.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-8.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-8.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-8.png",
+      "sha256": "2516ce48dbf2219ab8c344f034e5dcd62ddece12b0af6d6ad890e80692f10bd1",
+      "bytes": 678961,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 8
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.page-9.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-9.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.page-9.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.page-9.png",
+      "sha256": "2f9b6937e56abad3ad8b5762fc1d6bfda5a77641fcb859b1440077fe4d30bc9d",
+      "bytes": 723719,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": 9
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12142309B2.pages-text.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.pages-text.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12142309B2.pages-text.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12142309B2.pages-text.json",
+      "sha256": "7724f6d0e02dd6fa2982116fa9fd802aea745f7bcd70ec0f3571579aef081f63",
+      "bytes": 1074,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12142309B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-1.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-1.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-1.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-1.png",
+      "sha256": "ea380c1318d05217ad7b7301d592073e8432c80fdd9278736f5ed0e7dceca4e4",
+      "bytes": 323526,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 1
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-10.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-10.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-10.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-10.png",
+      "sha256": "d226a4d975fa977f1bab534511bddef9304a738f3a592e78cea54536388b730a",
+      "bytes": 99050,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 10
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-2.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-2.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-2.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-2.png",
+      "sha256": "de4bf56856b86842f0fceccf14c00b8680a4868b79ce024bfc35178f13c6952a",
+      "bytes": 252744,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 2
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-3.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-3.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-3.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-3.png",
+      "sha256": "f233731fdae2eced20a7744a6de0a02f57b88f0cac71331333d08059c64a6cbf",
+      "bytes": 132165,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 3
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-4.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-4.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-4.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-4.png",
+      "sha256": "13d6b92a8574d6a4a58ea217c3a27ae1f9b598d640cd74a870af114bdab1a01d",
+      "bytes": 192545,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 4
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-5.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-5.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-5.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-5.png",
+      "sha256": "f290917154a863c028232025e9cca93246cbba3c057ff4903a1b5f78e298def6",
+      "bytes": 81547,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 5
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-6.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-6.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-6.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-6.png",
+      "sha256": "9ce94a28ca7a9d59fb109f521ce0f25ba7e8f2b49ba0d7af4c975c8bb4f48f57",
+      "bytes": 649531,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 6
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-7.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-7.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-7.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-7.png",
+      "sha256": "2d231fd5a9f974cda587c221b6d8da577545cb11fac835eff411ccb06f15fd2a",
+      "bytes": 713647,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 7
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-8.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-8.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-8.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-8.png",
+      "sha256": "ea28073e0968ffe5dd3ce83c4c4ae8d118c880ac27e746c2dccf787c39e36469",
+      "bytes": 717060,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 8
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.page-9.png",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-9.png",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.page-9.png",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.page-9.png",
+      "sha256": "d79ddfdd4223102dcc2d9a786b04d738adbf146e262a527eaef16cb8871e82da",
+      "bytes": 670686,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": 9
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\US12299182B2.pages-text.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.pages-text.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\US12299182B2.pages-text.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/US12299182B2.pages-text.json",
+      "sha256": "56b5dce2bd95e760698bdcdf26cd0d9d018a4d5bcb7dbda99c3d255c6ba3a91c",
+      "bytes": 766,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": "US12299182B2",
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\validate-builder-inputs.mjs",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\validate-builder-inputs.mjs",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\validate-builder-inputs.mjs",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/validate-builder-inputs.mjs",
+      "sha256": "c145989d428dea17cb5c0b2146d9945bdba8ca50f0ac217769e9a5d0f68e60a2",
+      "bytes": 6213,
+      "purpose": "unchanged-original-source-or-review-evidence",
+      "recordId": null,
+      "page": null
+    },
+    {
+      "originalPath": "index-batch25-everspin-evidence\\artifact-manifest.json",
+      "sourceAliases": [],
+      "candidatePath": "index-batch25-integration\\.tmp\\publication-evidence-index-batch25-everspin\\artifact-manifest.original.json",
+      "targetPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch25-everspin\\artifact-manifest.original.json",
+      "relativePath": ".tmp/publication-evidence-index-batch25-everspin/artifact-manifest.original.json",
+      "sha256": "06e6ae586dfa81800234de4e7eb160dbee34517a1d871ed7dc09b1f7c6b5abb9",
+      "bytes": 27325,
+      "purpose": "frozen-source-manifest-or-validation",
+      "recordId": null,
+      "page": null
+    }
+  ],
+  "editorialFamilyScope": "neutral-publication-metadata; no statutory family or current-title conclusion",
+  "integrationSummary": {
+    "reviewed": 4,
+    "admitted": 2,
+    "notAdmitted": 2,
+    "admittedIds": [
+      "US12142309B2",
+      "US12299182B2"
+    ],
+    "notAdmittedOutcomes": [
+      {
+        "id": "US12525272B2",
+        "decision": "pending-missing-original-grant-pdf"
+      },
+      {
+        "id": "US12431905B2",
+        "decision": "pending-missing-original-grant-pdf"
+      }
+    ]
+  }
+}

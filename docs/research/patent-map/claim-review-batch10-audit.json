@@ -1,0 +1,1877 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "claim-review-batch10",
+  "reviewedOn": "2026-11-07",
+  "recordCount": 2,
+  "reviewLevel": "bounded-claim1-text-and-selected-figure-reading",
+  "integrationTarget": "docs/research/patent-map/claim-review-batch10-audit.json",
+  "selection": {
+    "status": "two-existing-source-reviewed-records-selected",
+    "selectedAtUtc": "2026-11-07T18:09:23.796664+00:00",
+    "actualCatalogAtSelection": 708,
+    "selected": [
+      {
+        "id": "US7245520B2",
+        "vendor": "nantero",
+        "selectionRationaleBeforeClaimLength": "RAM organization with nanotube switching elements, complementing prior single-cell and oscillator reviews.",
+        "pdfSHA256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+        "publicationSourceUrl": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf"
+      },
+      {
+        "id": "US9576636B1",
+        "vendor": "everspin",
+        "selectionRationaleBeforeClaimLength": "Magnetic ROM-like storage, complementing prior pulse-programming and timing reviews.",
+        "pdfSHA256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598",
+        "publicationSourceUrl": "https://patentimages.storage.googleapis.com/bb/71/19/fcba3e2d1a52f4/US9576636.pdf"
+      }
+    ],
+    "exclusions": "No current new Nantero eight or Attopsemi six candidates; no source download/network. Selection follows technology coverage, not short Claim length.",
+    "codeAtSelection": {
+      "patent-builder-helper.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\patent-builder-helper.mjs",
+        "bytes": 29464,
+        "sha256": "0968e0fb046d4f74e2a68f5e9c684062f1592b148141716447407e33ce609339"
+      },
+      "nvm-vendor-patent-maps-ui.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\nvm-vendor-patent-maps-ui.mjs",
+        "bytes": 97902,
+        "sha256": "5b3a6128c009195db03c93e25835241937533ac7e0fb9f4011ac7ecc8c6e8c8d"
+      },
+      "nvm-historical-attribution.mjs": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\scripts\\nvm-historical-attribution.mjs",
+        "bytes": 6419,
+        "sha256": "c30f8afb88f2c9864578b12075bc3756ebc1a1c7a519e76cbc0968bbc229a891"
+      }
+    },
+    "gatePlan": "After source review, one execution of3 meaningful checks: real-PDF/bilingual builder and validator; exact original-record preservation and invalid-source rejection; bilingual rendering. Historical module may change independently; rebind runtime honestly and never apply runtime copies.",
+    "productWrites": false
+  },
+  "parentVisualReview": {
+    "path": "claim-review-batch10\\parent-nantero-cross-review.json",
+    "bytes": 4071,
+    "sha256": "3f66b4b3102325a27d5a627b801154a2400346e002b6297b9bca0e623ad47e49"
+  },
+  "crossReviews": [
+    {
+      "path": "claim-review-batch10\\nantero\\everspin-cross-review.json",
+      "bytes": 4212,
+      "sha256": "7e009905fd7372338119a9e60e00985d67ef8a3d4c31c8bae956072727903847"
+    },
+    {
+      "path": "claim-review-batch10\\nantero\\everspin-cross-review-final-binding.json",
+      "bytes": 1936,
+      "sha256": "8ba2b7925921e0f8a8909ac07b42b98126a9ad5f2fc51cd2d212ace0a5df2510"
+    },
+    {
+      "path": "claim-review-batch10\\nantero\\nantero-cross-review.json",
+      "bytes": 9592,
+      "sha256": "de062805948ace243a2245807cbfac8f20fc1294536386cf6ea0d05b8c2cd6ab"
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US9576636B1",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent original-PDF review",
+      "recordedAtUtc": "2026-11-07T18:13:38.525921+00:00",
+      "reviewLevel": "Claim1 text and bounded figure/specification alignment; Tier2 retained",
+      "integrationStatus": "task-only-not-applied",
+      "source": {
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\US9576636B1.pdf",
+        "bytes": 1583153,
+        "sha256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598",
+        "url": "https://patentimages.storage.googleapis.com/bb/71/19/fcba3e2d1a52f4/US9576636.pdf",
+        "pageCount": 16,
+        "originalSource": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch13-everspin\\US9576636B1.pdf",
+          "bytes": 1583153,
+          "sha256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598"
+        },
+        "originalReviewPath": "claim-review-batch10\\everspin\\US9576636B1.pdf",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\US9576636B1.pdf"
+      },
+      "selectionEvidence": {
+        "source": {
+          "path": "claim-review-batch10\\selection-contract.json",
+          "bytes": 2403,
+          "sha256": "91d8a3ce52b070bb7e32c9ba0bbff66c18a87a8f110ecb74a1bd21e2833f1a98"
+        },
+        "reason": "Magnetic ROM-like reference-portion operation complements prior normal free-portion write/timing reviews; selected before measuring Claim1 length."
+      },
+      "claim1": {
+        "text": "1. A method of operation of a magnetoresistive memory, wherein the magnetoresistive memory includes plurality of non-volatile magnetoresistive memory cells, wherein each memory cell includes a reference portion and a free portion, wherein during normal operation, data is written into each memory cell by forcing a magnetic moment of the free portion into one of a parallel and an antiparallel orientation with respect to a magnetic moment of the reference portion, the method comprising:\nlowering a switching barrier for the reference portion of each memory cell of the plurality of memory cells; and\nafter lowering the switching barrier:\nfor a first set of memory cells of the plurality of memory cells, applying a first current through each of the memory cells in the first set, wherein the first current is sufficient to force the reference portion of each memory cell to a first state.",
+        "sourceSegments": [
+          {
+            "page": 15,
+            "printedColumn": 14,
+            "scope": "entire Claim1; ends beforeClaim2 on the same column"
+          }
+        ],
+        "normalization": "Visually transcribed; line-wrap hyphenation joined and whitespace normalized. Printed includes plurality is retained without adding an article.",
+        "pdfSHA256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598",
+        "transcriptFile": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\claim1-transcript.txt",
+          "bytes": 895,
+          "sha256": "86a7d430d6e585162a620bcd7901ee977810c6f0e11cd13731feb54ebd6c1bb2",
+          "originalPath": "claim-review-batch10\\everspin\\claim1-transcript.txt"
+        }
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "visualReviewDepth": {
+        "allPages": "Source structure/correction screen; not a legal-file review.",
+        "claims": [
+          15,
+          16
+        ],
+        "positiveFigurePages": [
+          2,
+          3,
+          5,
+          7,
+          8
+        ],
+        "necessarySpecificationPages": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 10,
+          "discussionColumn": 3,
+          "note": {
+            "zh": "圖1示面內單元100/150，自由部110/160、參考部130/180及相反參考方向，對照Claim1兩部分與正常自由部寫入的背景。未單獨顯示降低能障及施電流順序；SAF層132/134/136不由圖形升為Claim1限制。",
+            "en": "Figure 1 shows in-plane cells 100/150, free portions110/160 and reference portions130/180 with opposite reference orientations. It aligns with the two portions and normal free-portion writing context, not the barrier/current sequence by itself. SAF layers 132/134/136 are not imposed as Claim 1 limitations."
+          }
+        },
+        {
+          "figure": 2,
+          "page": 2,
+          "discussionPage": 10,
+          "discussionColumn": 4,
+          "note": {
+            "zh": "圖2示垂直單元200/250，自由部210/260及參考部230/280，為另一磁化方向實施例。Claim1未限垂直異向性、特定層數或材料；要素的操作順序另見圖7。",
+            "en": "Figure 2 shows perpendicular cells 200/250 with free portions210/260 and reference portions230/280, an alternative orientation embodiment. Claim 1 does not specify perpendicular anisotropy, layer count or materials; the operative sequence is separately illustrated by Figure 7."
+          }
+        },
+        {
+          "figure": 3,
+          "page": 3,
+          "discussionPage": 11,
+          "discussionColumn": 5,
+          "note": {
+            "zh": "圖3以外磁場302穩定自由部210並配合電流301切換參考部230，是降低能障／電流步驟的一個正向實施例。該圖未獨立畫出全部單元／第一組，且外磁場及特定磁矩方向不變成Claim1額外限制。",
+            "en": "Figure 3 uses external field 302 with current 301 to switch reference portion230 while orienting free portion210, a positive embodiment of barrier assistance and current programming. It does not independently depict the entire plurality/first set; its field and exact moment directions are not extra Claim 1 requirements."
+          }
+        }
+      ],
+      "additionalFigureAlignment": [
+        {
+          "figure": 7,
+          "page": 5,
+          "discussionPages": [
+            12,
+            13
+          ],
+          "printedColumns": [
+            8,
+            9
+          ],
+          "claim1Relation": "Operations420 then430 support barrier-lowering/current order. Initial reset410 and state labels are embodiment-specific; not every flowchart step is required byClaim1.",
+          "image": {
+            "path": "claim-review-batch10\\everspin\\page-5.png",
+            "bytes": 119414,
+            "sha256": "1e2095c9ca7929ee6536baec8e7e7bd7b5cb41377ade08bc09fff12dcf9b262b"
+          }
+        },
+        {
+          "figure": 9,
+          "page": 7,
+          "discussionPage": 13,
+          "printedColumn": 10,
+          "claim1Relation": "Array610/cells611–616 show the plurality and alternative reference-state groups; explicit control circuit620 belongs to the embodiment/separate apparatus claim, not Claim1.",
+          "image": {
+            "path": "claim-review-batch10\\everspin\\page-7.png",
+            "bytes": 55243,
+            "sha256": "e2cb5321280e629d47cc4437d8fe95b744f78ea9a27afc509930c98feae7850e"
+          }
+        },
+        {
+          "figure": 10,
+          "page": 8,
+          "discussionPages": [
+            14,
+            15
+          ],
+          "printedColumns": [
+            12,
+            13
+          ],
+          "claim1Relation": "Illustrates magnetic moment/field states and assistance at bias735; no numerical field/performance limitation or independent measurement is inferred.",
+          "image": {
+            "path": "claim-review-batch10\\everspin\\page-8.png",
+            "bytes": 59016,
+            "sha256": "8ea57eae0536cea1d6a7388553f296713bace5a0b7b9c0e9e46e591da1d6c8c6"
+          }
+        }
+      ],
+      "limitations": [
+        {
+          "number": 1,
+          "zh": "這是磁阻記憶體的操作方法；記憶體包含複數非揮發性磁阻單元，每一單元有參考部與自由部。",
+          "en": "The claim is a method of operating a magnetoresistive memory comprising a plurality of nonvolatile magnetoresistive cells, each with reference and free portions.",
+          "verbatimClaimSegment": "1. A method of operation of a magnetoresistive memory, wherein the magnetoresistive memory includes plurality of non-volatile magnetoresistive memory cells, wherein each memory cell includes a reference portion and a free portion,",
+          "claimSource": {
+            "page": 15,
+            "printedColumn": 14
+          },
+          "positiveEmbodimentAlignment": {
+            "figures": [
+              1,
+              2,
+              9
+            ],
+            "pages": [
+              2,
+              7
+            ],
+            "elements": [
+              "110/130",
+              "210/230",
+              "610"
+            ],
+            "discussionPages": [
+              10,
+              13
+            ],
+            "printedColumns": [
+              3,
+              4,
+              10
+            ]
+          },
+          "boundary": "Embodiment alignment is not an additional limitation. Figure7 labels the initial state first and programmed state second, while Claim1 calls the programmed target first state; retain each text rather than silently equating labels."
+        },
+        {
+          "number": 2,
+          "zh": "正常操作時，藉使自由部磁矩相對參考部磁矩呈平行或反平行方向，將資料寫入各單元。",
+          "en": "During normal operation, data is written into each cell by forcing the free-portion magnetic moment parallel or antiparallel to the reference-portion magnetic moment.",
+          "verbatimClaimSegment": "wherein during normal operation, data is written into each memory cell by forcing a magnetic moment of the free portion into one of a parallel and an antiparallel orientation with respect to a magnetic moment of the reference portion,",
+          "claimSource": {
+            "page": 15,
+            "printedColumn": 14
+          },
+          "positiveEmbodimentAlignment": {
+            "figures": [
+              1,
+              2
+            ],
+            "pages": [
+              2
+            ],
+            "elements": [
+              "110",
+              "210"
+            ],
+            "discussionPages": [
+              10,
+              12
+            ],
+            "printedColumns": [
+              3,
+              4,
+              8
+            ]
+          },
+          "boundary": "Embodiment alignment is not an additional limitation. Figure7 labels the initial state first and programmed state second, while Claim1 calls the programmed target first state; retain each text rather than silently equating labels."
+        },
+        {
+          "number": 3,
+          "zh": "降低該複數單元中每一單元參考部的切換能障。",
+          "en": "Lower a switching barrier for the reference portion of each cell of the plurality.",
+          "verbatimClaimSegment": "lowering a switching barrier for the reference portion of each memory cell of the plurality of memory cells;",
+          "claimSource": {
+            "page": 15,
+            "printedColumn": 14
+          },
+          "positiveEmbodimentAlignment": {
+            "figures": [
+              7
+            ],
+            "pages": [
+              5
+            ],
+            "elements": [
+              "420"
+            ],
+            "discussionPages": [
+              13
+            ],
+            "printedColumns": [
+              9
+            ]
+          },
+          "boundary": "Embodiment alignment is not an additional limitation. Figure7 labels the initial state first and programmed state second, while Claim1 calls the programmed target first state; retain each text rather than silently equating labels."
+        },
+        {
+          "number": 4,
+          "zh": "在降低切換能障之後，對該複數單元中的第一組單元之每一單元施加第一電流。",
+          "en": "After lowering that barrier, apply a first current through each cell in a first set of the plurality.",
+          "verbatimClaimSegment": "after lowering the switching barrier: for a first set of memory cells of the plurality of memory cells, applying a first current through each of the memory cells in the first set,",
+          "claimSource": {
+            "page": 15,
+            "printedColumn": 14
+          },
+          "positiveEmbodimentAlignment": {
+            "figures": [
+              3,
+              7
+            ],
+            "pages": [
+              3,
+              5
+            ],
+            "elements": [
+              "301",
+              "430"
+            ],
+            "discussionPages": [
+              11,
+              13
+            ],
+            "printedColumns": [
+              5,
+              9
+            ]
+          },
+          "boundary": "Embodiment alignment is not an additional limitation. Figure7 labels the initial state first and programmed state second, while Claim1 calls the programmed target first state; retain each text rather than silently equating labels."
+        },
+        {
+          "number": 5,
+          "zh": "第一電流足以使所述各單元的參考部成為第一狀態；此段作用於第一組，不另推定第二組或完整資料圖樣。",
+          "en": "That first current is sufficient to force each such cell's reference portion to a first state. The current step addresses the first set; a second set or complete data pattern is not added.",
+          "verbatimClaimSegment": "wherein the first current is sufficient to force the reference portion of each memory cell to a first state.",
+          "claimSource": {
+            "page": 15,
+            "printedColumn": 14
+          },
+          "positiveEmbodimentAlignment": {
+            "figures": [
+              3,
+              7
+            ],
+            "pages": [
+              3,
+              5
+            ],
+            "elements": [
+              "230",
+              "430"
+            ],
+            "discussionPages": [
+              11,
+              13
+            ],
+            "printedColumns": [
+              5,
+              9
+            ]
+          },
+          "boundary": "Embodiment alignment is not an additional limitation. Figure7 labels the initial state first and programmed state second, while Claim1 calls the programmed target first state; retain each text rather than silently equating labels."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是磁阻記憶體的操作方法：先降低複數單元各自參考部的切換能障，再對第一組的每一單元施加足以使參考部到達第一狀態的第一電流。正常操作的自由部平行／反平行寫入是明文背景條件。外磁場、升溫、第二組寫入及特定 SAF 結構不自動成為 Claim 1 限制；本層是技術文字核對，不是法律權利範圍判定。",
+          "limitations": [
+            "這是磁阻記憶體的操作方法；記憶體包含複數非揮發性磁阻單元，每一單元有參考部與自由部。",
+            "正常操作時，藉使自由部磁矩相對參考部磁矩呈平行或反平行方向，將資料寫入各單元。",
+            "降低該複數單元中每一單元參考部的切換能障。",
+            "在降低切換能障之後，對該複數單元中的第一組單元之每一單元施加第一電流。",
+            "第一電流足以使所述各單元的參考部成為第一狀態；此段作用於第一組，不另推定第二組或完整資料圖樣。"
+          ],
+          "dependentClaimBoundary": "p15 欄14至 p16 欄15：Claim 2 加第二組、第二電流與第二狀態；Claim 3 加先將各參考部置於第二狀態，Claim 4 依 Claim 3 加定向磁場；Claim 5 依 Claim 3 加外磁場及其單獨不足以切換的條件，Claim 6 依 Claim 5 加升溫；Claim 7 才限定 unpinned synthetic antiferromagnetic structure (SAF)。Claim 8 是另立的讀取方法，Claim 12 是另立的記憶體裝置，不能倒灌 Claim 1。",
+          "specificationBoundary": "圖1/2（p2）與 p10 欄3–4 分別示面內／垂直自由部與 SAF 參考部；它們不是 Prior Art 標示圖，但圖中 SAF／層數不是 Claim 1 必要材料結構。圖3（p3；p11 欄5）顯示電流301配合外磁場302的寫入例。圖7（p5；p12 欄8至 p13 欄9）的420→430可對照降低能障後施電流；410初始定向及421磁場／422升溫是實施例，且圖中 first→second 的狀態命名不可改寫 Claim 1 的目標 first state。圖10（p8；p14 欄12至 p15 欄13）為磁場／磁矩示意，未提供本次獨立量測。耐熱、回焊保存、非破壞電流、製造時預寫及 ROM-like 的效益敘述不增列為 Claim 1 性能限制。",
+          "unknowns": "現權利人、法律狀態、有效性、Claim 優先權資格、審查歷程、完整全球同族、特定產品、自由實施與實測性能未核實。此原 PDF 全16頁均作來源結構視讀，末頁為Claims續文，未見附加更正證書；沒有檢索另外發布的更正或後續程序。保持 Tier 2 與原書目 notes，不宣稱全案技術／法律結案。"
+        },
+        "en": {
+          "summary": "Claim 1 is a method of operating magnetoresistive memory: lower the reference-portion switching barrier for the plurality of cells, then apply to each cell of a first set a first current sufficient to place its reference portion in a first state. Normal free-portion parallel/antiparallel writing is expressly described. External fields, elevated temperature, second-set writes and a particular SAF structure are not automatically Claim 1 limitations. This is a technical textual review, not legal claim construction.",
+          "limitations": [
+            "The claim is a method of operating a magnetoresistive memory comprising a plurality of nonvolatile magnetoresistive cells, each with reference and free portions.",
+            "During normal operation, data is written into each cell by forcing the free-portion magnetic moment parallel or antiparallel to the reference-portion magnetic moment.",
+            "Lower a switching barrier for the reference portion of each cell of the plurality.",
+            "After lowering that barrier, apply a first current through each cell in a first set of the plurality.",
+            "That first current is sufficient to force each such cell's reference portion to a first state. The current step addresses the first set; a second set or complete data pattern is not added."
+          ],
+          "dependentClaimBoundary": "Page 15 column 14 through page 16 column 15: Claim 2 adds a second set, second current and second state. Claim 3 adds initial reference-portion setting to a second state; Claim 4 depends on 3 and adds an orienting magnetic field. Claim 5 depends on 3 and adds an external field insufficient by itself to switch; Claim 6 depends on 5 and adds elevated temperature. Claim 7 specifies an unpinned synthetic antiferromagnetic structure (SAF). Claim 8 is a separate reading method and Claim 12 a separate memory apparatus, not extra limitations of Claim 1.",
+          "specificationBoundary": "Figures 1/2 (p2), discussed at p10 columns 3–4, show in-plane/perpendicular free portions and SAF reference portions. They are not labeled Prior Art, but their SAF/layer construction is not mandatory in Claim 1. Figure 3 (p3; p11 column 5) is a current 301 plus external-field 302 writing embodiment. Figure 7 (p5; p12 column 8 to p13 column 9) operations 420→430 align with barrier lowering followed by current. Its initial orientation 410 and field 421/temperature 422 are embodiment details; its first-to-second state labels must not rewrite Claim 1 target first state. Figure 10 (p8; p14 column 12 to p15 column 13) is an illustrative magnetic-field/moment diagram, not an independently measured result. Heat/reflow retention, nondestructive currents, factory programming and ROM-like benefits are not added performance requirements.",
+          "unknowns": "Current title, legal status, validity, claim-specific priority entitlement, prosecution history, complete global family, branded product, freedom to operate and measured performance remain unverified. All16 pages of this supplied original PDF were visually checked for document structure; the last page continues claims and no appended correction certificate was observed. Separately issued corrections/later proceedings were not searched. Retain Tier2 and original bibliography notes; this is not a full technical/legal dossier completion."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US9576636B1",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 16,
+        "source": {
+          "title": "US9576636B1 — Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/bb/71/19/fcba3e2d1a52f4/US9576636.pdf",
+          "date": "2017-02-21",
+          "dateKind": "published",
+          "page": 15,
+          "printedColumn": 14,
+          "pdfSHA256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch10-audit.json#US9576636B1",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "figures-1-to-3-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是磁阻記憶體的操作方法：先降低複數單元各自參考部的切換能障，再對第一組的每一單元施加足以使參考部到達第一狀態的第一電流。正常操作的自由部平行／反平行寫入是明文背景條件。外磁場、升溫、第二組寫入及特定 SAF 結構不自動成為 Claim 1 限制；本層是技術文字核對，不是法律權利範圍判定。",
+            "limitations": [
+              "這是磁阻記憶體的操作方法；記憶體包含複數非揮發性磁阻單元，每一單元有參考部與自由部。",
+              "正常操作時，藉使自由部磁矩相對參考部磁矩呈平行或反平行方向，將資料寫入各單元。",
+              "降低該複數單元中每一單元參考部的切換能障。",
+              "在降低切換能障之後，對該複數單元中的第一組單元之每一單元施加第一電流。",
+              "第一電流足以使所述各單元的參考部成為第一狀態；此段作用於第一組，不另推定第二組或完整資料圖樣。"
+            ],
+            "dependentClaimBoundary": "p15 欄14至 p16 欄15：Claim 2 加第二組、第二電流與第二狀態；Claim 3 加先將各參考部置於第二狀態，Claim 4 依 Claim 3 加定向磁場；Claim 5 依 Claim 3 加外磁場及其單獨不足以切換的條件，Claim 6 依 Claim 5 加升溫；Claim 7 才限定 unpinned synthetic antiferromagnetic structure (SAF)。Claim 8 是另立的讀取方法，Claim 12 是另立的記憶體裝置，不能倒灌 Claim 1。",
+            "specificationBoundary": "圖1/2（p2）與 p10 欄3–4 分別示面內／垂直自由部與 SAF 參考部；它們不是 Prior Art 標示圖，但圖中 SAF／層數不是 Claim 1 必要材料結構。圖3（p3；p11 欄5）顯示電流301配合外磁場302的寫入例。圖7（p5；p12 欄8至 p13 欄9）的420→430可對照降低能障後施電流；410初始定向及421磁場／422升溫是實施例，且圖中 first→second 的狀態命名不可改寫 Claim 1 的目標 first state。圖10（p8；p14 欄12至 p15 欄13）為磁場／磁矩示意，未提供本次獨立量測。耐熱、回焊保存、非破壞電流、製造時預寫及 ROM-like 的效益敘述不增列為 Claim 1 性能限制。",
+            "unknowns": "現權利人、法律狀態、有效性、Claim 優先權資格、審查歷程、完整全球同族、特定產品、自由實施與實測性能未核實。此原 PDF 全16頁均作來源結構視讀，末頁為Claims續文，未見附加更正證書；沒有檢索另外發布的更正或後續程序。保持 Tier 2 與原書目 notes，不宣稱全案技術／法律結案。"
+          },
+          "en": {
+            "summary": "Claim 1 is a method of operating magnetoresistive memory: lower the reference-portion switching barrier for the plurality of cells, then apply to each cell of a first set a first current sufficient to place its reference portion in a first state. Normal free-portion parallel/antiparallel writing is expressly described. External fields, elevated temperature, second-set writes and a particular SAF structure are not automatically Claim 1 limitations. This is a technical textual review, not legal claim construction.",
+            "limitations": [
+              "The claim is a method of operating a magnetoresistive memory comprising a plurality of nonvolatile magnetoresistive cells, each with reference and free portions.",
+              "During normal operation, data is written into each cell by forcing the free-portion magnetic moment parallel or antiparallel to the reference-portion magnetic moment.",
+              "Lower a switching barrier for the reference portion of each cell of the plurality.",
+              "After lowering that barrier, apply a first current through each cell in a first set of the plurality.",
+              "That first current is sufficient to force each such cell's reference portion to a first state. The current step addresses the first set; a second set or complete data pattern is not added."
+            ],
+            "dependentClaimBoundary": "Page 15 column 14 through page 16 column 15: Claim 2 adds a second set, second current and second state. Claim 3 adds initial reference-portion setting to a second state; Claim 4 depends on 3 and adds an orienting magnetic field. Claim 5 depends on 3 and adds an external field insufficient by itself to switch; Claim 6 depends on 5 and adds elevated temperature. Claim 7 specifies an unpinned synthetic antiferromagnetic structure (SAF). Claim 8 is a separate reading method and Claim 12 a separate memory apparatus, not extra limitations of Claim 1.",
+            "specificationBoundary": "Figures 1/2 (p2), discussed at p10 columns 3–4, show in-plane/perpendicular free portions and SAF reference portions. They are not labeled Prior Art, but their SAF/layer construction is not mandatory in Claim 1. Figure 3 (p3; p11 column 5) is a current 301 plus external-field 302 writing embodiment. Figure 7 (p5; p12 column 8 to p13 column 9) operations 420→430 align with barrier lowering followed by current. Its initial orientation 410 and field 421/temperature 422 are embodiment details; its first-to-second state labels must not rewrite Claim 1 target first state. Figure 10 (p8; p14 column 12 to p15 column 13) is an illustrative magnetic-field/moment diagram, not an independently measured result. Heat/reflow retention, nondestructive currents, factory programming and ROM-like benefits are not added performance requirements.",
+            "unknowns": "Current title, legal status, validity, claim-specific priority entitlement, prosecution history, complete global family, branded product, freedom to operate and measured performance remain unverified. All16 pages of this supplied original PDF were visually checked for document structure; the last page continues claims and no appended correction certificate was observed. Separately issued corrections/later proceedings were not searched. Retain Tier2 and original bibliography notes; this is not a full technical/legal dossier completion."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 10,
+            "discussionColumn": 3,
+            "note": {
+              "zh": "圖1示面內單元100/150，自由部110/160、參考部130/180及相反參考方向，對照Claim1兩部分與正常自由部寫入的背景。未單獨顯示降低能障及施電流順序；SAF層132/134/136不由圖形升為Claim1限制。",
+              "en": "Figure 1 shows in-plane cells 100/150, free portions110/160 and reference portions130/180 with opposite reference orientations. It aligns with the two portions and normal free-portion writing context, not the barrier/current sequence by itself. SAF layers 132/134/136 are not imposed as Claim 1 limitations."
+            }
+          },
+          {
+            "figure": 2,
+            "page": 2,
+            "discussionPage": 10,
+            "discussionColumn": 4,
+            "note": {
+              "zh": "圖2示垂直單元200/250，自由部210/260及參考部230/280，為另一磁化方向實施例。Claim1未限垂直異向性、特定層數或材料；要素的操作順序另見圖7。",
+              "en": "Figure 2 shows perpendicular cells 200/250 with free portions210/260 and reference portions230/280, an alternative orientation embodiment. Claim 1 does not specify perpendicular anisotropy, layer count or materials; the operative sequence is separately illustrated by Figure 7."
+            }
+          },
+          {
+            "figure": 3,
+            "page": 3,
+            "discussionPage": 11,
+            "discussionColumn": 5,
+            "note": {
+              "zh": "圖3以外磁場302穩定自由部210並配合電流301切換參考部230，是降低能障／電流步驟的一個正向實施例。該圖未獨立畫出全部單元／第一組，且外磁場及特定磁矩方向不變成Claim1額外限制。",
+              "en": "Figure 3 uses external field 302 with current 301 to switch reference portion230 while orienting free portion210, a positive embodiment of barrier assistance and current programming. It does not independently depict the entire plurality/first set; its field and exact moment directions are not extra Claim 1 requirements."
+            }
+          }
+        ]
+      },
+      "dependentClaimSources": [
+        {
+          "page": 15,
+          "printedColumn": 14,
+          "claims": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "page": 16,
+          "printedColumn": 15,
+          "claims": [
+            6,
+            7,
+            8,
+            12
+          ],
+          "note": "Claim6 continues from p15; Claim8 and12 are separate independentclaims."
+        }
+      ],
+      "correctionCertificateCheck": {
+        "textSearchPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "textSearchHits": [],
+        "all16PagesVisuallyInspected": true,
+        "lastPage": 16,
+        "observation": "No appended Certificate of Correction seen in this16-page copy. Page16 ends withClaims20 and end marks.",
+        "claim1Effect": "No supplied certificate amendment toClaim1 observed; separately published corrections not searched."
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "figures-1-to-3-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "integrationBoundary": "Only optionalclaimReview may be added; preserve all record/source/notes and legal/globalFamily fields. No productwrites or newrecords.",
+      "schemaCompatibility": "Existing figures-1-to-3-aligned branch; Figures7/9/10 remain separately documented positive supportingembodiments.",
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\builder-input.json",
+          "bytes": 4209,
+          "sha256": "aae5c27a977f1e4172ff97c60d37914404467d028940f4d925da57d2f60ad345",
+          "originalPath": "claim-review-batch10\\everspin\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\claim1-transcript.txt",
+          "bytes": 895,
+          "sha256": "86a7d430d6e585162a620bcd7901ee977810c6f0e11cd13731feb54ebd6c1bb2",
+          "originalPath": "claim-review-batch10\\everspin\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\claimReview-object.json",
+          "bytes": 9270,
+          "sha256": "c3f524fb40ac91c50edd52c09a91706bdf300549ec02674b0f8c75e1fe2b118a",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch10\\everspin\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-1-text.txt",
+          "bytes": 2891,
+          "sha256": "a06105b190e36249fcf31bcb5fbcfe16883a9a914f2c2ba199562b2a3f7c47e9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch10\\everspin\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-1.png",
+          "bytes": 253370,
+          "sha256": "dffb9993b2fcf3c3fc3352cb1275c2d8047f669b36ea6b2b43fd4ea78a6f0fa8",
+          "originalPath": "claim-review-batch10\\everspin\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-10-text.txt",
+          "bytes": 8062,
+          "sha256": "91c07a8d18a6a68fff4586d404d12e8c1478f85ef4a527c37f74bf98106c399d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch10\\everspin\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-10.png",
+          "bytes": 548687,
+          "sha256": "6a31ed09a2097e2422b97f4210ec7c62543fc4396434b27e4d094e0298e3fbef",
+          "originalPath": "claim-review-batch10\\everspin\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-11-text.txt",
+          "bytes": 8034,
+          "sha256": "e5a7bdf6c923fa9797be11a3917e888555f5253b44e7ebd35e1b00f52382b9dc",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 11,
+          "originalPath": "claim-review-batch10\\everspin\\page-11-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-11.png",
+          "bytes": 548157,
+          "sha256": "f53bb51f200a2fea083c53a76c0311f792680fb0455c0f9d897cddfc6ba9ea89",
+          "originalPath": "claim-review-batch10\\everspin\\page-11.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-12-text.txt",
+          "bytes": 7925,
+          "sha256": "8b890306d525e42606ce2c11edbf224bd607340c3f38a00427462ec5c43718ee",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 12,
+          "originalPath": "claim-review-batch10\\everspin\\page-12-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-12.png",
+          "bytes": 531216,
+          "sha256": "cf363cb18133908f80146cc168f560a69f6a3d8c7acae060ccdf0298d326cb5c",
+          "originalPath": "claim-review-batch10\\everspin\\page-12.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-13-text.txt",
+          "bytes": 7883,
+          "sha256": "2e8bf2b5b242634873ad3a9a893ed5a78f393e30eb593c6ec3b9a77b9be50417",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 13,
+          "originalPath": "claim-review-batch10\\everspin\\page-13-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-13.png",
+          "bytes": 531802,
+          "sha256": "254334e95a61d93df9a86e2cbc0b9c8b834288a2eb1912c97cf02b0188d6874c",
+          "originalPath": "claim-review-batch10\\everspin\\page-13.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-14-text.txt",
+          "bytes": 7965,
+          "sha256": "02e7cfc32a5ae0bb925e1717e466f755c6f909a3f73ae5d9e9135240e97e7295",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 14,
+          "originalPath": "claim-review-batch10\\everspin\\page-14-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-14.png",
+          "bytes": 532765,
+          "sha256": "218708ce0c65365f11a8482175b22a012bcd7e4649a5176f5b429ecfccd54336",
+          "originalPath": "claim-review-batch10\\everspin\\page-14.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-15-text.txt",
+          "bytes": 7805,
+          "sha256": "b3448c25479f026b5520c48bc0cf670a462b858dde07e593e331eb8e9396fb83",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 15,
+          "originalPath": "claim-review-batch10\\everspin\\page-15-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-15.png",
+          "bytes": 524118,
+          "sha256": "a51a34a04f7844bd801e5fde4452882c5264f8dca65182d6456a8e52de4a0b7a",
+          "originalPath": "claim-review-batch10\\everspin\\page-15.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-16-text.txt",
+          "bytes": 6207,
+          "sha256": "ba3db3666699a206215b436e1fffef0bdcd681f8ecfecf8af9b12255b2d318ec",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 16,
+          "originalPath": "claim-review-batch10\\everspin\\page-16-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-16.png",
+          "bytes": 443814,
+          "sha256": "d231d90e745dc104efad70f0c2c060c9b1952abddc7426d09b70e3878738c05c",
+          "originalPath": "claim-review-batch10\\everspin\\page-16.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-2-text.txt",
+          "bytes": 161,
+          "sha256": "b94440ee67ac990dfd34609e2ab62fbfac430b059db7e1261fbf1f8db53b13ac",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch10\\everspin\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-2.png",
+          "bytes": 77476,
+          "sha256": "751221207c6862cfeb05a31f6d32f40c9acd32b3f83048f1474325dacf87fe84",
+          "originalPath": "claim-review-batch10\\everspin\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-3-text.txt",
+          "bytes": 244,
+          "sha256": "75698060e6ebb922fc4d88e8529e89e3514064db2e08f06072bb536f6988381f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch10\\everspin\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-3.png",
+          "bytes": 75835,
+          "sha256": "9a55a20d015a28353668f70e5e23744793da0aa77060aef091cd4529ac57823d",
+          "originalPath": "claim-review-batch10\\everspin\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-4-text.txt",
+          "bytes": 239,
+          "sha256": "d41a1f463e008dc8dcf15dcb3e4f8b9c05dbbe4130631124538c51efdf2499c4",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch10\\everspin\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-4.png",
+          "bytes": 79366,
+          "sha256": "938515d6f7f66107335c8b86132dae7ee39b89519f0a03d3d008af43b4c959bc",
+          "originalPath": "claim-review-batch10\\everspin\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-5-text.txt",
+          "bytes": 591,
+          "sha256": "6b91ac2d54e140a2867490fa54e25fc4d84ee9c707650633305bab0240531988",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch10\\everspin\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-5.png",
+          "bytes": 119414,
+          "sha256": "1e2095c9ca7929ee6536baec8e7e7bd7b5cb41377ade08bc09fff12dcf9b262b",
+          "originalPath": "claim-review-batch10\\everspin\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-6-text.txt",
+          "bytes": 728,
+          "sha256": "94f536a544ef062b97fa053900c9d103d36632ea283db9fb46a50f61a8f5179f",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch10\\everspin\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-6.png",
+          "bytes": 151269,
+          "sha256": "2f693aa5453bb9fb07f6be144109a31d3c98b40d4da5b4ee49b4b8439f11fda2",
+          "originalPath": "claim-review-batch10\\everspin\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-7-text.txt",
+          "bytes": 190,
+          "sha256": "b107b5f85dcf88c7d5334ef246b736fc300005ca7d28d195de4855a778470ea4",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch10\\everspin\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-7.png",
+          "bytes": 55243,
+          "sha256": "e2cb5321280e629d47cc4437d8fe95b744f78ea9a27afc509930c98feae7850e",
+          "originalPath": "claim-review-batch10\\everspin\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-8-text.txt",
+          "bytes": 75,
+          "sha256": "08a0acaa0d17429b03af3b881ece2fb2e46ca3aced2e34892063132dab5e39c9",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch10\\everspin\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-8.png",
+          "bytes": 59016,
+          "sha256": "8ea57eae0536cea1d6a7388553f296713bace5a0b7b9c0e9e46e591da1d6c8c6",
+          "originalPath": "claim-review-batch10\\everspin\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-9-text.txt",
+          "bytes": 6752,
+          "sha256": "03b4a79f16c0fe9d2aa725157e0bc89510cf6ec73c7c4689019e80a09bccf44c",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch10\\everspin\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\page-9.png",
+          "bytes": 482815,
+          "sha256": "7e40c9f08ddaf7b583e1638762170d4b6df89c256c0862727ed11a49ac85210d",
+          "originalPath": "claim-review-batch10\\everspin\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\record-en-before.json",
+          "bytes": 4755,
+          "sha256": "9c46cefd2d14212d757a3bfc43c9502b4923e3a2f5f93f19d90187d6b0186a5f",
+          "originalPath": "claim-review-batch10\\everspin\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\record-zh-before.json",
+          "bytes": 4461,
+          "sha256": "1d000524f73b8942d8763bc0164b94f35135b23e275ff2faf5ec6b5e49992a94",
+          "originalPath": "claim-review-batch10\\everspin\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\source-bibliography-record.json",
+          "bytes": 20190,
+          "sha256": "e940b1435dace94b8a016de13160f0af2505d3bed55615080d01c1af76443754",
+          "originalPath": "claim-review-batch10\\everspin\\source-bibliography-record.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\US9576636B1.pdf",
+          "bytes": 1583153,
+          "sha256": "16e186c4b19944d9b918523d6023119f314f1feda81c7bee613a2a9869358598",
+          "originalPath": "claim-review-batch10\\everspin\\US9576636B1.pdf"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\everspin\\crossreview-receipt.json",
+          "bytes": 4212,
+          "sha256": "7e009905fd7372338119a9e60e00985d67ef8a3d4c31c8bae956072727903847",
+          "originalPath": "claim-review-batch10\\everspin\\crossreview-receipt.json"
+        }
+      ],
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "independentCrossReview": {
+        "path": "claim-review-batch10\\everspin\\crossreview-receipt.json",
+        "bytes": 4212,
+        "sha256": "7e009905fd7372338119a9e60e00985d67ef8a3d4c31c8bae956072727903847"
+      },
+      "independentAudit": {
+        "path": "claim-review-batch10\\everspin\\audit.json",
+        "bytes": 41087,
+        "sha256": "35e7ef9f967a25c5481f6ff5c78820a2c067d7de4d7930a4dc13b0b89c1f5557"
+      }
+    },
+    {
+      "schemaVersion": "1.0",
+      "publicationId": "US7245520B2",
+      "reviewedOn": "2026-11-07",
+      "reviewer": "Codex independent document review",
+      "recordedAtUtc": "2026-11-07T18:13:25.447570+00:00",
+      "reviewLevel": "Full Claim 1 visual transcription with bounded technical/figure/source alignment; not full-publication technical analysis or a legal opinion.",
+      "crossReviewStatus": "no-required-findings",
+      "frozenReview": true,
+      "source": {
+        "publicationId": "US7245520B2",
+        "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\US7245520B2.pdf",
+        "bytes": 995026,
+        "sha256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+        "pdfLocalPath": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\US7245520B2.pdf",
+        "pdfSHA256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+        "pdfByteLength": 995026,
+        "pdfPageCount": 10,
+        "url": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf",
+        "pdfUrl": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf",
+        "publicationDate": "2007-07-17",
+        "originalSavedSource": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\publication-evidence-index-batch08-nantero\\acquisition\\US7245520B2.pdf",
+          "bytes": 995026,
+          "sha256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d"
+        },
+        "origin": "Exact original saved PDF bytes; no network retrieval.",
+        "originalReviewPath": "claim-review-batch10\\nantero\\US7245520B2.pdf"
+      },
+      "selectionEvidence": {
+        "publicationId": "US7245520B2",
+        "selectedBeforeClaimExtraction": true,
+        "savedAtUtc": "2026-11-07T18:09:27.630412+00:00",
+        "selectionBasis": "Representative RAM nanotube switching device/array structure complements the already reviewed nanotube-cell and ring-oscillator/peripheral cases; not selected by claim length. Actual claim category and limits must be read from the original publication.",
+        "integrationScope": "Optional claimReview only; preserve actual Tier 2 metadata and historical source notes."
+      },
+      "claim1": {
+        "category": "apparatus (a memory cell)",
+        "pdfPage": 9,
+        "printedColumn": 9,
+        "printedColumns": [
+          9,
+          10
+        ],
+        "fullText": "1. A memory cell, comprising\na first and second nanotube switching elements, each nanotube switching element including\nan output node;\na nanotube channel element having at least one electrically conductive nanotube and a channel electrode;\na control structure having a set electrode and a release electrode disposed in relation to the nanotube channel element to controllably form and unform an electrically conductive channel between said channel electrode and said output node, wherein said channel at least includes said nanotube channel element; and\nan electronic memory having cross-coupled first and second inverters wherein an input node of the first inverter is coupled to an output node of the second inverter and an input node of the second inverter is coupled to an output node of the first inverter;\nwherein the input node of the first inverter is coupled to the set electrode of the first nanotube switching element and to the output node of the second nanotube switching element; and\nwherein the input node of the second inverter is coupled to the set electrode of the second nanotube switching element and to the output node of the first nanotube switching element; and\nwherein the channel electrodes are coupled to a channel voltage line.",
+        "transcriptionMethod": "Actual full page plus enlarged original-PDF clips visually read; text extraction used only as locator. Line-wrap hyphenation is joined; original wording and punctuation retained.",
+        "transcriptionObservations": [
+          "The printed opening is A memory cell, comprising without an added colon.",
+          "The printed phrase a first and second nanotube switching elements is preserved despite its grammar.",
+          "Claim 1 starts at the bottom of column 9 and continues at the top of column 10 on the same PDF page.",
+          "All semicolons and the three final wherein clauses are preserved; no printed line numbers are invented."
+        ],
+        "transcriptArtifact": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-transcript.txt",
+          "bytes": 1255,
+          "sha256": "ea25886e087433718ff6c91b3a505266094c3887c67da4aeae19487940e939ed",
+          "originalPath": "claim-review-batch10\\nantero\\claim1-transcript.txt"
+        },
+        "pageImage": {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-9.png",
+          "bytes": 402173,
+          "sha256": "93add33c7491236354301c3fabad85d4b87680df9b457fa3542a97d4f098688c",
+          "originalPath": "claim-review-batch10\\nantero\\page-9.png"
+        },
+        "cropImages": [
+          {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-left-start.png",
+            "bytes": 70331,
+            "sha256": "af4618d40dc2ce4918be767c0b33fda1e71989a9e967d481482705a5f235e811",
+            "originalPath": "claim-review-batch10\\nantero\\claim1-left-start.png"
+          },
+          {
+            "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-right-continuation.png",
+            "bytes": 83037,
+            "sha256": "140bd1e5149a0b7af0e6eda2e3b1b13b91b267bad78cbedabb58d0510c19334b",
+            "originalPath": "claim-review-batch10\\nantero\\claim1-right-continuation.png"
+          }
+        ]
+      },
+      "visualPagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visualReviewDepth": {
+        "readingSizePages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "structuralContactSheetPages": [],
+        "structuralOnlyPages": [],
+        "limitation": "Ten actual page images inspected; technical conclusions limited to Claim 1, dependent-claim boundaries, the drawing inventory and necessary specification passages. No complete legal or incorporated-reference analysis."
+      },
+      "textExtractionPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "figureAlignment": [
+        {
+          "figure": 1,
+          "page": 2,
+          "discussionPage": 6,
+          "discussionColumn": 4,
+          "note": {
+            "en": "Figures 1A/1B (p2) and 1C/1D (p3), discussed in p6 column 4 and p7 columns 5–6, support the individual-switch embodiment: channel nanotube 115, signal/channel contacts 114a/b, output 113, set/control 111 and release 112, with OFF/ON channel formation. They do not depict the two-switch cross-coupled cell or require all illustrated isolation/gap geometry in Claim 1; that cell connection is shown in Figure 2.",
+            "zh": "圖1A/1B位於p2，1C/1D位於p3；p6第4欄及p7第5–6欄說明個別開關實施例，包括通道奈米管115、訊號／通道接點114a/b、輸出113、設定／控制111、釋放112及OFF/ON通道形成。圖1未描繪兩開關的交叉耦合單元，也不使圖示隔離／間隙幾何全部成為Claim 1必要限制；單元連接另見圖2。"
+          }
+        },
+        {
+          "figure": 2,
+          "page": 4,
+          "discussionPage": 8,
+          "discussionColumn": 7,
+          "note": {
+            "en": "Figure 2 (p4), with p8 columns 7–8, positively maps memory cell 200, electronic memory 202 with cross-coupled inverters, two switches 204/206 and their N1/N2 set/output cross-connections, and the common VCNT connection to N terminals. The shared VRL, CMOS realization and STORE/RECALL operating sequence are illustrated additions, not all mandatory in Claim 1; shared release and specific mode voltages are added in Claims 2 and 6–8.",
+            "zh": "圖2（p4）及p8第7–8欄可對照記憶單元200、交叉耦合反相器的電子記憶體202、開關204/206、N1/N2與設定／輸出端的交叉連接，以及N端共同連接VCNT。共同VRL、CMOS實現與STORE/RECALL流程是圖示附加內容，不全屬Claim 1必要限制；共同釋放及特定模式電壓另由Claims 2與6–8加入。"
+          }
+        }
+      ],
+      "figureInventory": {
+        "schemaVersion": "1.0",
+        "status": "all-drawing-sheets-visually-reviewed",
+        "source": {
+          "url": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf",
+          "pdfSHA256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+          "date": "2007-07-17",
+          "dateKind": "published",
+          "page": 1
+        },
+        "frontPageImageSHA256": "938bacf2788787476e5edf8a79e7dc16b990979d5564263d6947ac5c4db2c387",
+        "printedDrawingSheetCount": 3,
+        "figureNumbers": [
+          1,
+          2
+        ],
+        "absentStandardFigures": [
+          3
+        ],
+        "drawingSheets": [
+          {
+            "sheetNumber": 1,
+            "page": 2,
+            "figureLabels": [
+              "1A",
+              "1B"
+            ],
+            "pageImageSHA256": "9bc9e0cb5df7272742c3af3b8560f9837f703eb98fb7be34d720e05f87652f36",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 2,
+            "page": 3,
+            "figureLabels": [
+              "1C",
+              "1D"
+            ],
+            "pageImageSHA256": "8134a8f352499d96d3a2e8275421fd0ac90fabb06f85ed3be2224066ba817448",
+            "visuallyReviewed": true
+          },
+          {
+            "sheetNumber": 3,
+            "page": 4,
+            "figureLabels": [
+              "2"
+            ],
+            "pageImageSHA256": "1819a2c168106a91f2b651b886ca22052498293f19b60fb9f46ef8527554b79f",
+            "visuallyReviewed": true
+          }
+        ],
+        "briefDescription": {
+          "page": 6,
+          "printedColumn": 4,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "text": "In the Drawing,\nFIGS. 1A–1D illustrate cross-sectional views and a plan view of a nanotube switching element of certain embodiments in two different states and include a plan view of such element;\nFIG. 2 is a schematic view of a non-volatile random access storage element in accordance with certain embodiments of the invention.",
+          "pageImageSHA256": "f4abd56763e8858c4ee251eb8be7a54d626a25843e7149686bc10111d4de683e",
+          "visuallyReviewed": true
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch10-audit.json#US7245520B2",
+        "note": {
+          "en": "The front page prints 3 Drawing Sheets. All three sheets were visually read: 1A/1B, 1C/1D, then 2, matching the brief description. The source contains no Figure 3; three sheets do not mean three numbered figures. Complete inventory does not make every embodiment detail a Claim 1 requirement.",
+          "zh": "首頁印載3 Drawing Sheets；已視讀三張圖紙，依序為1A/1B、1C/1D與2，與附圖簡述相符。原件沒有圖3；三張圖紙不等於三個主圖號。完整清單不代表所有實施例細節都是Claim 1必要限制。"
+        }
+      },
+      "supplementaryEvidence": [
+        {
+          "scope": "Corrected inventor name only",
+          "pdfPage": 10,
+          "date": "2007-12-04",
+          "image": {
+            "path": "claim-review-batch10\\nantero\\page-10.png",
+            "bytes": 101005,
+            "sha256": "ece94e40444e44640f830cf398cbddd2d9bae8c93cf3b3aa20d62c343734aba1"
+          }
+        },
+        {
+          "scope": "Readable rotated Figure 2; identical original drawing content",
+          "pdfPage": 4,
+          "image": {
+            "path": "claim-review-batch10\\nantero\\page-4-rotated.png",
+            "bytes": 69261,
+            "sha256": "58b9dd9b960bae27de9cc1738b7c50beee53c5d4c96d7af1e31d73eae4ea598f"
+          }
+        }
+      ],
+      "limitations": [
+        {
+          "feature": 1,
+          "zh": "記憶單元包含第一及第二奈米管開關元件；每個開關元件具有輸出節點。",
+          "en": "The memory cell comprises first and second nanotube switching elements, each including an output node.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 9
+          },
+          "figureSources": [
+            {
+              "figure": 1,
+              "pdfPages": [
+                2,
+                3
+              ]
+            },
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 6,
+              "printedColumn": 4
+            },
+            {
+              "pdfPage": 7,
+              "printedColumns": [
+                5,
+                6
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 2,
+          "zh": "每個開關元件具有奈米管通道元件，該元件包含至少一個導電奈米管及一個通道電極。",
+          "en": "Each switching element includes a nanotube channel element having at least one electrically conductive nanotube and a channel electrode.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 9
+          },
+          "figureSources": [
+            {
+              "figure": 1,
+              "pdfPages": [
+                2,
+                3
+              ]
+            },
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 6,
+              "printedColumn": 4
+            },
+            {
+              "pdfPage": 7,
+              "printedColumns": [
+                5,
+                6
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 3,
+          "zh": "每個開關元件的控制結構包含設定電極及釋放電極，相對於奈米管通道元件配置，以可控制地形成或解除通道電極與輸出節點之間的導電通道；該通道至少包含奈米管通道元件。",
+          "en": "Each has a control structure with a set electrode and a release electrode disposed relative to the nanotube channel element to controllably form and unform an electrically conductive channel between the channel electrode and output node; that channel at least includes the nanotube channel element.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 9
+          },
+          "figureSources": [
+            {
+              "figure": 1,
+              "pdfPages": [
+                2,
+                3
+              ]
+            },
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 6,
+              "printedColumn": 4
+            },
+            {
+              "pdfPage": 7,
+              "printedColumns": [
+                5,
+                6
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 4,
+          "zh": "電子記憶體具有交叉耦合的第一及第二反相器：第一反相器的輸入連接第二反相器的輸出，第二反相器的輸入連接第一反相器的輸出。",
+          "en": "The electronic memory has cross-coupled first and second inverters: the first inverter input is coupled to the second inverter output and the second inverter input to the first inverter output.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 10
+          },
+          "figureSources": [
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 8,
+              "printedColumns": [
+                7,
+                8
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 5,
+          "zh": "第一反相器的輸入連接第一奈米管開關的設定電極，以及第二奈米管開關的輸出節點。",
+          "en": "The first inverter input is coupled to the first nanotube switch's set electrode and the second nanotube switch's output node.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 10
+          },
+          "figureSources": [
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 8,
+              "printedColumns": [
+                7,
+                8
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 6,
+          "zh": "第二反相器的輸入連接第二奈米管開關的設定電極，以及第一奈米管開關的輸出節點。",
+          "en": "The second inverter input is coupled to the second nanotube switch's set electrode and the first nanotube switch's output node.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 10
+          },
+          "figureSources": [
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 8,
+              "printedColumns": [
+                7,
+                8
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        },
+        {
+          "feature": 7,
+          "zh": "通道電極連接一條通道電壓線。",
+          "en": "The channel electrodes are coupled to a channel voltage line.",
+          "claimSource": {
+            "pdfPage": 9,
+            "printedColumn": 10
+          },
+          "figureSources": [
+            {
+              "figure": 2,
+              "pdfPages": [
+                4
+              ]
+            }
+          ],
+          "specificationSource": [
+            {
+              "pdfPage": 8,
+              "printedColumns": [
+                7,
+                8
+              ]
+            }
+          ],
+          "boundary": "Figures/specification illustrate the claimed feature; particular device geometry and operating conditions do not become added Claim 1 limitations."
+        }
+      ],
+      "content": {
+        "zh": {
+          "summary": "Claim 1 是記憶單元裝置項，將兩個奈米管開關與由兩個交叉耦合反相器構成的電子記憶體連接。每個開關具有輸出節點、導電奈米管／通道電極及設定／釋放控制；反相器輸入節點分別連到本側設定電極與另一開關的輸出，通道電極連接通道電壓線。Claim 1 本身未限定非揮發操作、CMOS 或儲存／回復電壓。本次為有界的文字技術核對，不是法律上的權利範圍判定。",
+          "limitations": [
+            "記憶單元包含第一及第二奈米管開關元件；每個開關元件具有輸出節點。",
+            "每個開關元件具有奈米管通道元件，該元件包含至少一個導電奈米管及一個通道電極。",
+            "每個開關元件的控制結構包含設定電極及釋放電極，相對於奈米管通道元件配置，以可控制地形成或解除通道電極與輸出節點之間的導電通道；該通道至少包含奈米管通道元件。",
+            "電子記憶體具有交叉耦合的第一及第二反相器：第一反相器的輸入連接第二反相器的輸出，第二反相器的輸入連接第一反相器的輸出。",
+            "第一反相器的輸入連接第一奈米管開關的設定電極，以及第二奈米管開關的輸出節點。",
+            "第二反相器的輸入連接第二奈米管開關的設定電極，以及第一奈米管開關的輸出節點。",
+            "通道電極連接一條通道電壓線。"
+          ],
+          "dependentClaimBoundary": "附屬項均位於 p9 第10欄。Claim 2 才加入兩個釋放電極互連並接到釋放線；Claim 3 加入 CMOS 反相器；Claim 4 加入非揮發狀態奈米管開關；Claim 5 加入開關製作於電子記憶體電路層上方的電路層。Claim 6 加入電子記憶模式的半供應電壓、影子模式的奈米管切換電壓，以及電子記憶體向開關傳遞狀態。Claim 7 依附 Claim 6，加入回復模式的供應電壓及開關向電子記憶體傳回狀態。Claim 8 依附 Claim 7，加入共同釋放線及回復後啟動該線以重設開關。這些限制與依附關係不移入 Claim 1。",
+          "specificationBoundary": "原公報只有圖1（p2 的1A/1B及 p3 的1C/1D）與圖2（p4）；已核對全部三張圖紙及 p6 第4欄的附圖簡述，不創造圖3。圖1及 p6 第4欄至 p7 第5–6欄說明較佳開關：奈米管115、訊號／通道接點114a/b、輸出113、控制111與釋放112；OFF/ON偏轉、特定介電層及間隙配置屬實施例。圖2與 p8 第7–8欄直接示出單元200、交叉耦合電子記憶體202、開關204/206、節點N1/N2與VCNT。共同VRL、CMOS、影子／儲存／回復流程、非揮發保持及上層製造屬附屬項或說明書內容。相對輸出的隔離結構與等力說明、尺寸、長度／間隙比、電阻範圍及預期節點縮小，均不是額外的Claim 1限制，也未經獨立性能量測。本次不以未審閱的引用專利充當證據。",
+          "unknowns": "目前所有權、法律狀態、有效性、可執行性、個別請求項優先權、完整全球同族、審查歷程、產品對應及自由實施結論均未核實。保持性、耐久、速度、能量及數值切換裕量未獨立量測。已視讀所附全部10頁的結構及本次限定的請求項／附圖／必要說明。PDF第10頁為2007-12-04簽署的一頁更正證書，只修正首頁(75)的Thomas Ruckes為Thomas Rueckes，未更正Claim 1；未另查其後單獨發布的更正或程序。保留Tier 2、原書目資料及原先的書目核對註記。"
+        },
+        "en": {
+          "summary": "Claim 1 is a memory-cell apparatus claim combining two nanotube switching elements with an electronic memory of two cross-coupled inverters. Each switch includes an output, a conductive nanotube/channel electrode, and set/release control; the inverter input nodes connect to their respective set electrodes and the opposite switches' outputs, with channel electrodes coupled to a channel voltage line. Non-volatile operation, CMOS implementation and store/recall voltage settings are not specified by Claim 1 itself. This is a bounded textual technical review, not legal claim construction.",
+          "limitations": [
+            "The memory cell comprises first and second nanotube switching elements, each including an output node.",
+            "Each switching element includes a nanotube channel element having at least one electrically conductive nanotube and a channel electrode.",
+            "Each has a control structure with a set electrode and a release electrode disposed relative to the nanotube channel element to controllably form and unform an electrically conductive channel between the channel electrode and output node; that channel at least includes the nanotube channel element.",
+            "The electronic memory has cross-coupled first and second inverters: the first inverter input is coupled to the second inverter output and the second inverter input to the first inverter output.",
+            "The first inverter input is coupled to the first nanotube switch's set electrode and the second nanotube switch's output node.",
+            "The second inverter input is coupled to the second nanotube switch's set electrode and the first nanotube switch's output node.",
+            "The channel electrodes are coupled to a channel voltage line."
+          ],
+          "dependentClaimBoundary": "All dependent claims are printed on p9 column 10. Claim 2 adds both release electrodes coupled together and to a release line; Claim 3 adds CMOS inverters; Claim 4 adds non-volatile-state nanotube switches; Claim 5 adds their fabrication in circuit layers above the electronic-memory layers. Claim 6 adds half-supply channel-line voltage in electronic-memory mode and nanotube switching voltage in shadow mode, transferring the electronic-memory state to the switches. Claim 7 depends on Claim 6 and adds supply voltage in recall mode and transfer back to the electronic memory. Claim 8 depends on Claim 7 and adds the common release line and its activation after recall to reset the switches. These requirements and dependencies are not imported into Claim 1.",
+          "specificationBoundary": "The publication has only Figure 1 (1A/1B on p2 and 1C/1D on p3) and Figure 2 (p4), verified against all three drawing sheets and the p6 column 4 brief description; no Figure 3 is invented. Figure 1 with p6 column 4–p7 columns 5–6 describes a preferred switch: nanotube 115, signal/channel contacts 114a/b, output 113, control 111 and release 112; OFF/ON deflection and particular dielectric/gap arrangements are embodiment details. Figure 2 with p8 columns 7–8 directly illustrates cell 200, cross-coupled electronic memory 202, switches 204/206, nodes N1/N2 and VCNT. Shared VRL, CMOS, shadow/store/recall sequences, non-volatile retention and above-cell fabrication are dependent-claim or specification additions. The opposing-output isolation structure and equal-force explanation, dimensions, length/gap ratios, resistance ranges and anticipated technology scaling are not additional Claim 1 limitations or independently measured performance. No unreviewed incorporated patent is treated as evidence for this review.",
+          "unknowns": "Current ownership, present legal status, validity, enforceability, claim-specific priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. Retention, endurance, speed, energy and quantitative switching margins were not independently measured. All ten supplied pages were visually inspected for structure and the bounded claim/figure/specification review. PDF p10 is a one-page Certificate of Correction signed 2007-12-04 correcting title-page item (75), Thomas Ruckes to Thomas Rueckes; it does not correct Claim 1. Separately published later corrections/proceedings were not searched. Original Tier 2 metadata and historical bibliographic-review notes remain unchanged."
+        }
+      },
+      "claimReview": {
+        "schemaVersion": "1.0",
+        "status": "claim1-text-reviewed",
+        "claimNumber": 1,
+        "publicationId": "US7245520B2",
+        "reviewer": "Codex independent document review",
+        "reviewedOn": "2026-11-07",
+        "reviewTimeZone": "Etc/UTC",
+        "pdfPageCount": 10,
+        "source": {
+          "title": "US7245520B2 — Claim 1",
+          "url": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf",
+          "date": "2007-07-17",
+          "dateKind": "published",
+          "page": 9,
+          "printedColumn": 9,
+          "pdfSHA256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d"
+        },
+        "auditRef": "docs/research/patent-map/claim-review-batch10-audit.json#US7245520B2",
+        "evidenceScope": {
+          "claim1": "text-reviewed",
+          "dependentClaims": "boundary-notes-only",
+          "figures": "available-figures-aligned",
+          "specification": "disclosure-only",
+          "currentTitle": "unverified",
+          "legalStatus": "unverified",
+          "globalFamily": "unverified",
+          "measuredPerformance": "unverified"
+        },
+        "content": {
+          "zh": {
+            "summary": "Claim 1 是記憶單元裝置項，將兩個奈米管開關與由兩個交叉耦合反相器構成的電子記憶體連接。每個開關具有輸出節點、導電奈米管／通道電極及設定／釋放控制；反相器輸入節點分別連到本側設定電極與另一開關的輸出，通道電極連接通道電壓線。Claim 1 本身未限定非揮發操作、CMOS 或儲存／回復電壓。本次為有界的文字技術核對，不是法律上的權利範圍判定。",
+            "limitations": [
+              "記憶單元包含第一及第二奈米管開關元件；每個開關元件具有輸出節點。",
+              "每個開關元件具有奈米管通道元件，該元件包含至少一個導電奈米管及一個通道電極。",
+              "每個開關元件的控制結構包含設定電極及釋放電極，相對於奈米管通道元件配置，以可控制地形成或解除通道電極與輸出節點之間的導電通道；該通道至少包含奈米管通道元件。",
+              "電子記憶體具有交叉耦合的第一及第二反相器：第一反相器的輸入連接第二反相器的輸出，第二反相器的輸入連接第一反相器的輸出。",
+              "第一反相器的輸入連接第一奈米管開關的設定電極，以及第二奈米管開關的輸出節點。",
+              "第二反相器的輸入連接第二奈米管開關的設定電極，以及第一奈米管開關的輸出節點。",
+              "通道電極連接一條通道電壓線。"
+            ],
+            "dependentClaimBoundary": "附屬項均位於 p9 第10欄。Claim 2 才加入兩個釋放電極互連並接到釋放線；Claim 3 加入 CMOS 反相器；Claim 4 加入非揮發狀態奈米管開關；Claim 5 加入開關製作於電子記憶體電路層上方的電路層。Claim 6 加入電子記憶模式的半供應電壓、影子模式的奈米管切換電壓，以及電子記憶體向開關傳遞狀態。Claim 7 依附 Claim 6，加入回復模式的供應電壓及開關向電子記憶體傳回狀態。Claim 8 依附 Claim 7，加入共同釋放線及回復後啟動該線以重設開關。這些限制與依附關係不移入 Claim 1。",
+            "specificationBoundary": "原公報只有圖1（p2 的1A/1B及 p3 的1C/1D）與圖2（p4）；已核對全部三張圖紙及 p6 第4欄的附圖簡述，不創造圖3。圖1及 p6 第4欄至 p7 第5–6欄說明較佳開關：奈米管115、訊號／通道接點114a/b、輸出113、控制111與釋放112；OFF/ON偏轉、特定介電層及間隙配置屬實施例。圖2與 p8 第7–8欄直接示出單元200、交叉耦合電子記憶體202、開關204/206、節點N1/N2與VCNT。共同VRL、CMOS、影子／儲存／回復流程、非揮發保持及上層製造屬附屬項或說明書內容。相對輸出的隔離結構與等力說明、尺寸、長度／間隙比、電阻範圍及預期節點縮小，均不是額外的Claim 1限制，也未經獨立性能量測。本次不以未審閱的引用專利充當證據。",
+            "unknowns": "目前所有權、法律狀態、有效性、可執行性、個別請求項優先權、完整全球同族、審查歷程、產品對應及自由實施結論均未核實。保持性、耐久、速度、能量及數值切換裕量未獨立量測。已視讀所附全部10頁的結構及本次限定的請求項／附圖／必要說明。PDF第10頁為2007-12-04簽署的一頁更正證書，只修正首頁(75)的Thomas Ruckes為Thomas Rueckes，未更正Claim 1；未另查其後單獨發布的更正或程序。保留Tier 2、原書目資料及原先的書目核對註記。"
+          },
+          "en": {
+            "summary": "Claim 1 is a memory-cell apparatus claim combining two nanotube switching elements with an electronic memory of two cross-coupled inverters. Each switch includes an output, a conductive nanotube/channel electrode, and set/release control; the inverter input nodes connect to their respective set electrodes and the opposite switches' outputs, with channel electrodes coupled to a channel voltage line. Non-volatile operation, CMOS implementation and store/recall voltage settings are not specified by Claim 1 itself. This is a bounded textual technical review, not legal claim construction.",
+            "limitations": [
+              "The memory cell comprises first and second nanotube switching elements, each including an output node.",
+              "Each switching element includes a nanotube channel element having at least one electrically conductive nanotube and a channel electrode.",
+              "Each has a control structure with a set electrode and a release electrode disposed relative to the nanotube channel element to controllably form and unform an electrically conductive channel between the channel electrode and output node; that channel at least includes the nanotube channel element.",
+              "The electronic memory has cross-coupled first and second inverters: the first inverter input is coupled to the second inverter output and the second inverter input to the first inverter output.",
+              "The first inverter input is coupled to the first nanotube switch's set electrode and the second nanotube switch's output node.",
+              "The second inverter input is coupled to the second nanotube switch's set electrode and the first nanotube switch's output node.",
+              "The channel electrodes are coupled to a channel voltage line."
+            ],
+            "dependentClaimBoundary": "All dependent claims are printed on p9 column 10. Claim 2 adds both release electrodes coupled together and to a release line; Claim 3 adds CMOS inverters; Claim 4 adds non-volatile-state nanotube switches; Claim 5 adds their fabrication in circuit layers above the electronic-memory layers. Claim 6 adds half-supply channel-line voltage in electronic-memory mode and nanotube switching voltage in shadow mode, transferring the electronic-memory state to the switches. Claim 7 depends on Claim 6 and adds supply voltage in recall mode and transfer back to the electronic memory. Claim 8 depends on Claim 7 and adds the common release line and its activation after recall to reset the switches. These requirements and dependencies are not imported into Claim 1.",
+            "specificationBoundary": "The publication has only Figure 1 (1A/1B on p2 and 1C/1D on p3) and Figure 2 (p4), verified against all three drawing sheets and the p6 column 4 brief description; no Figure 3 is invented. Figure 1 with p6 column 4–p7 columns 5–6 describes a preferred switch: nanotube 115, signal/channel contacts 114a/b, output 113, control 111 and release 112; OFF/ON deflection and particular dielectric/gap arrangements are embodiment details. Figure 2 with p8 columns 7–8 directly illustrates cell 200, cross-coupled electronic memory 202, switches 204/206, nodes N1/N2 and VCNT. Shared VRL, CMOS, shadow/store/recall sequences, non-volatile retention and above-cell fabrication are dependent-claim or specification additions. The opposing-output isolation structure and equal-force explanation, dimensions, length/gap ratios, resistance ranges and anticipated technology scaling are not additional Claim 1 limitations or independently measured performance. No unreviewed incorporated patent is treated as evidence for this review.",
+            "unknowns": "Current ownership, present legal status, validity, enforceability, claim-specific priority entitlement, complete global family, prosecution history, product mapping and freedom to operate remain unverified. Retention, endurance, speed, energy and quantitative switching margins were not independently measured. All ten supplied pages were visually inspected for structure and the bounded claim/figure/specification review. PDF p10 is a one-page Certificate of Correction signed 2007-12-04 correcting title-page item (75), Thomas Ruckes to Thomas Rueckes; it does not correct Claim 1. Separately published later corrections/proceedings were not searched. Original Tier 2 metadata and historical bibliographic-review notes remain unchanged."
+          }
+        },
+        "figureAlignment": [
+          {
+            "figure": 1,
+            "page": 2,
+            "discussionPage": 6,
+            "discussionColumn": 4,
+            "note": {
+              "en": "Figures 1A/1B (p2) and 1C/1D (p3), discussed in p6 column 4 and p7 columns 5–6, support the individual-switch embodiment: channel nanotube 115, signal/channel contacts 114a/b, output 113, set/control 111 and release 112, with OFF/ON channel formation. They do not depict the two-switch cross-coupled cell or require all illustrated isolation/gap geometry in Claim 1; that cell connection is shown in Figure 2.",
+              "zh": "圖1A/1B位於p2，1C/1D位於p3；p6第4欄及p7第5–6欄說明個別開關實施例，包括通道奈米管115、訊號／通道接點114a/b、輸出113、設定／控制111、釋放112及OFF/ON通道形成。圖1未描繪兩開關的交叉耦合單元，也不使圖示隔離／間隙幾何全部成為Claim 1必要限制；單元連接另見圖2。"
+            }
+          },
+          {
+            "figure": 2,
+            "page": 4,
+            "discussionPage": 8,
+            "discussionColumn": 7,
+            "note": {
+              "en": "Figure 2 (p4), with p8 columns 7–8, positively maps memory cell 200, electronic memory 202 with cross-coupled inverters, two switches 204/206 and their N1/N2 set/output cross-connections, and the common VCNT connection to N terminals. The shared VRL, CMOS realization and STORE/RECALL operating sequence are illustrated additions, not all mandatory in Claim 1; shared release and specific mode voltages are added in Claims 2 and 6–8.",
+              "zh": "圖2（p4）及p8第7–8欄可對照記憶單元200、交叉耦合反相器的電子記憶體202、開關204/206、N1/N2與設定／輸出端的交叉連接，以及N端共同連接VCNT。共同VRL、CMOS實現與STORE/RECALL流程是圖示附加內容，不全屬Claim 1必要限制；共同釋放及特定模式電壓另由Claims 2與6–8加入。"
+            }
+          }
+        ],
+        "figureInventory": {
+          "schemaVersion": "1.0",
+          "status": "all-drawing-sheets-visually-reviewed",
+          "source": {
+            "url": "https://patentimages.storage.googleapis.com/85/bc/86/d5d687381b376a/US7245520.pdf",
+            "pdfSHA256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+            "date": "2007-07-17",
+            "dateKind": "published",
+            "page": 1
+          },
+          "frontPageImageSHA256": "938bacf2788787476e5edf8a79e7dc16b990979d5564263d6947ac5c4db2c387",
+          "printedDrawingSheetCount": 3,
+          "figureNumbers": [
+            1,
+            2
+          ],
+          "absentStandardFigures": [
+            3
+          ],
+          "drawingSheets": [
+            {
+              "sheetNumber": 1,
+              "page": 2,
+              "figureLabels": [
+                "1A",
+                "1B"
+              ],
+              "pageImageSHA256": "9bc9e0cb5df7272742c3af3b8560f9837f703eb98fb7be34d720e05f87652f36",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 2,
+              "page": 3,
+              "figureLabels": [
+                "1C",
+                "1D"
+              ],
+              "pageImageSHA256": "8134a8f352499d96d3a2e8275421fd0ac90fabb06f85ed3be2224066ba817448",
+              "visuallyReviewed": true
+            },
+            {
+              "sheetNumber": 3,
+              "page": 4,
+              "figureLabels": [
+                "2"
+              ],
+              "pageImageSHA256": "1819a2c168106a91f2b651b886ca22052498293f19b60fb9f46ef8527554b79f",
+              "visuallyReviewed": true
+            }
+          ],
+          "briefDescription": {
+            "page": 6,
+            "printedColumn": 4,
+            "figureNumbers": [
+              1,
+              2
+            ],
+            "text": "In the Drawing,\nFIGS. 1A–1D illustrate cross-sectional views and a plan view of a nanotube switching element of certain embodiments in two different states and include a plan view of such element;\nFIG. 2 is a schematic view of a non-volatile random access storage element in accordance with certain embodiments of the invention.",
+            "pageImageSHA256": "f4abd56763e8858c4ee251eb8be7a54d626a25843e7149686bc10111d4de683e",
+            "visuallyReviewed": true
+          },
+          "auditRef": "docs/research/patent-map/claim-review-batch10-audit.json#US7245520B2",
+          "note": {
+            "en": "The front page prints 3 Drawing Sheets. All three sheets were visually read: 1A/1B, 1C/1D, then 2, matching the brief description. The source contains no Figure 3; three sheets do not mean three numbered figures. Complete inventory does not make every embodiment detail a Claim 1 requirement.",
+            "zh": "首頁印載3 Drawing Sheets；已視讀三張圖紙，依序為1A/1B、1C/1D與2，與附圖簡述相符。原件沒有圖3；三張圖紙不等於三個主圖號。完整清單不代表所有實施例細節都是Claim 1必要限制。"
+          }
+        }
+      },
+      "dependentClaims": {
+        "pdfPage": 9,
+        "printedColumn": 10,
+        "reviewedNumbers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "boundaryEn": "All dependent claims are printed on p9 column 10. Claim 2 adds both release electrodes coupled together and to a release line; Claim 3 adds CMOS inverters; Claim 4 adds non-volatile-state nanotube switches; Claim 5 adds their fabrication in circuit layers above the electronic-memory layers. Claim 6 adds half-supply channel-line voltage in electronic-memory mode and nanotube switching voltage in shadow mode, transferring the electronic-memory state to the switches. Claim 7 depends on Claim 6 and adds supply voltage in recall mode and transfer back to the electronic memory. Claim 8 depends on Claim 7 and adds the common release line and its activation after recall to reset the switches. These requirements and dependencies are not imported into Claim 1.",
+        "boundaryZh": "附屬項均位於 p9 第10欄。Claim 2 才加入兩個釋放電極互連並接到釋放線；Claim 3 加入 CMOS 反相器；Claim 4 加入非揮發狀態奈米管開關；Claim 5 加入開關製作於電子記憶體電路層上方的電路層。Claim 6 加入電子記憶模式的半供應電壓、影子模式的奈米管切換電壓，以及電子記憶體向開關傳遞狀態。Claim 7 依附 Claim 6，加入回復模式的供應電壓及開關向電子記憶體傳回狀態。Claim 8 依附 Claim 7，加入共同釋放線及回復後啟動該線以重設開關。這些限制與依附關係不移入 Claim 1。"
+      },
+      "correctionCertificateCheck": {
+        "allPagesChecked": 10,
+        "blankPagesObserved": [],
+        "certificatePages": [
+          10
+        ],
+        "certificatePrintedPageCount": "1 of 1",
+        "signedDate": "2007-12-04",
+        "correctedField": "Title Page; item (75), inventor spelling",
+        "original": "Thomas Ruckes",
+        "corrected": "Thomas Rueckes",
+        "affectsClaim1": false,
+        "scope": "Only the supplied appended certificate was checked; no search for later corrections or legal events."
+      },
+      "observations": [
+        "The front page also prints a terminal-disclaimer notice; no term, expiry or present legal-status inference is drawn.",
+        "The brief description and drawing sheets contain only Figure 1A–1D and Figure 2; no missing Figure 3 is supplied or inferred.",
+        "None of the original drawings is labelled prior art. They are described as embodiments; completeness of the inventory does not make all drawn details mandatory."
+      ],
+      "integrationBoundary": {
+        "tier": 2,
+        "mutateOnly": [
+          "claimReview"
+        ],
+        "preserveMetadataAndSourceNotes": true,
+        "currentOwnershipVerified": false,
+        "legalStatusVerified": false,
+        "fullGlobalFamilyVerified": false,
+        "productMappingVerified": false
+      },
+      "scope": {
+        "claim1": "text-reviewed",
+        "dependentClaims": "boundary-notes-only",
+        "figures": "available-figures-aligned",
+        "specification": "disclosure-only",
+        "currentTitle": "unverified",
+        "legalStatus": "unverified",
+        "globalFamily": "unverified",
+        "measuredPerformance": "unverified"
+      },
+      "unicodeCheck": {
+        "replacementCharacterPresent": false
+      },
+      "artifacts": [
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\builder-input.json",
+          "bytes": 4057,
+          "sha256": "5d3d15712ef266b939904a2906e5318e53c6af9784a446279b6178a1ea92cbbf",
+          "originalPath": "claim-review-batch10\\nantero\\builder-input.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-left-start.png",
+          "bytes": 70331,
+          "sha256": "af4618d40dc2ce4918be767c0b33fda1e71989a9e967d481482705a5f235e811",
+          "originalPath": "claim-review-batch10\\nantero\\claim1-left-start.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-right-continuation.png",
+          "bytes": 83037,
+          "sha256": "140bd1e5149a0b7af0e6eda2e3b1b13b91b267bad78cbedabb58d0510c19334b",
+          "originalPath": "claim-review-batch10\\nantero\\claim1-right-continuation.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claim1-transcript.txt",
+          "bytes": 1255,
+          "sha256": "ea25886e087433718ff6c91b3a505266094c3887c67da4aeae19487940e939ed",
+          "originalPath": "claim-review-batch10\\nantero\\claim1-transcript.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\claimReview-object.json",
+          "bytes": 13768,
+          "sha256": "ecd1c03185dbf5888ada5ac7a248d92a4632e0453a1788cc7e038ff5e4c9e664",
+          "kind": "Strict-schema bilingual Claim 1 layer",
+          "originalPath": "claim-review-batch10\\nantero\\claimReview-object.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-1-text.txt",
+          "bytes": 3324,
+          "sha256": "fb22becde9c926e47c3e96e22fb6f347c694fe5180fdf54e3360183179bf7458",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 1,
+          "originalPath": "claim-review-batch10\\nantero\\page-1-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-1.png",
+          "bytes": 299570,
+          "sha256": "938bacf2788787476e5edf8a79e7dc16b990979d5564263d6947ac5c4db2c387",
+          "originalPath": "claim-review-batch10\\nantero\\page-1.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-10-text.txt",
+          "bytes": 591,
+          "sha256": "0e693c14e29adf38bbc04fafcf450552ee2c46cade35525c1e30d2cece11db4d",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 10,
+          "originalPath": "claim-review-batch10\\nantero\\page-10-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-10.png",
+          "bytes": 101005,
+          "sha256": "ece94e40444e44640f830cf398cbddd2d9bae8c93cf3b3aa20d62c343734aba1",
+          "originalPath": "claim-review-batch10\\nantero\\page-10.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-2-rotated.png",
+          "bytes": 306051,
+          "sha256": "6ad289a1b199d48c90084e66fbfbe25fbbd64ab78355466eb7023dc9ffb95918",
+          "originalPath": "claim-review-batch10\\nantero\\page-2-rotated.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-2-text.txt",
+          "bytes": 296,
+          "sha256": "b14f26e04481f608df3027aecbe639be6770ee2d3b6384b90b050f9e4054b5c3",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 2,
+          "originalPath": "claim-review-batch10\\nantero\\page-2-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-2.png",
+          "bytes": 325007,
+          "sha256": "9bc9e0cb5df7272742c3af3b8560f9837f703eb98fb7be34d720e05f87652f36",
+          "originalPath": "claim-review-batch10\\nantero\\page-2.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-3-rotated.png",
+          "bytes": 239479,
+          "sha256": "a6a321c980a25f12d6726635650e997a1b2a4d68ac7375867eac3ae69a0015fc",
+          "originalPath": "claim-review-batch10\\nantero\\page-3-rotated.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-3-text.txt",
+          "bytes": 67,
+          "sha256": "d3a5ccf4561de04720a6998119e14de75df9d742687d3017a0c52fccabe3a286",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 3,
+          "originalPath": "claim-review-batch10\\nantero\\page-3-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-3.png",
+          "bytes": 267967,
+          "sha256": "8134a8f352499d96d3a2e8275421fd0ac90fabb06f85ed3be2224066ba817448",
+          "originalPath": "claim-review-batch10\\nantero\\page-3.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-4-rotated.png",
+          "bytes": 69261,
+          "sha256": "58b9dd9b960bae27de9cc1738b7c50beee53c5d4c96d7af1e31d73eae4ea598f",
+          "originalPath": "claim-review-batch10\\nantero\\page-4-rotated.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-4-text.txt",
+          "bytes": 36,
+          "sha256": "97c1a3f71503bca07ee45b9dedc42bc2cc608e22290b6b35e1612533305d5c87",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 4,
+          "originalPath": "claim-review-batch10\\nantero\\page-4-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-4.png",
+          "bytes": 70699,
+          "sha256": "1819a2c168106a91f2b651b886ca22052498293f19b60fb9f46ef8527554b79f",
+          "originalPath": "claim-review-batch10\\nantero\\page-4.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-5-text.txt",
+          "bytes": 7405,
+          "sha256": "f8d4ab5dc2f143ee80fe293d5937805510161d055319732a55ca750c56a3104b",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 5,
+          "originalPath": "claim-review-batch10\\nantero\\page-5-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-5.png",
+          "bytes": 563074,
+          "sha256": "cf7d8f94c7fedc53de6abe7e19a4d943b4de78bda7644f4ad238364d7dfc5103",
+          "originalPath": "claim-review-batch10\\nantero\\page-5.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-6-text.txt",
+          "bytes": 6838,
+          "sha256": "f65f2ca6de37e30852fc107a2f01d422605f4af5059b849ce299a6962d02c1ac",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 6,
+          "originalPath": "claim-review-batch10\\nantero\\page-6-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-6.png",
+          "bytes": 525083,
+          "sha256": "f4abd56763e8858c4ee251eb8be7a54d626a25843e7149686bc10111d4de683e",
+          "originalPath": "claim-review-batch10\\nantero\\page-6.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-7-text.txt",
+          "bytes": 7976,
+          "sha256": "64abc28a33a2d5e9a30d673ae580c6adea32730cb732ce949575de391a3aee45",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 7,
+          "originalPath": "claim-review-batch10\\nantero\\page-7-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-7.png",
+          "bytes": 580124,
+          "sha256": "f1907010b0ff0417ddc41087df3ddc6f56e00c087ab2318b13e6ea056bbd780e",
+          "originalPath": "claim-review-batch10\\nantero\\page-7.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-8-text.txt",
+          "bytes": 6997,
+          "sha256": "93dae158bdf90e519302872b148202ef4009c5da6671ea176b8b8193eea5b399",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 8,
+          "originalPath": "claim-review-batch10\\nantero\\page-8-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-8.png",
+          "bytes": 545091,
+          "sha256": "420e2a31db16bde3d1debae5797808771892682c74485913143a12439033e44c",
+          "originalPath": "claim-review-batch10\\nantero\\page-8.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-9-text.txt",
+          "bytes": 5261,
+          "sha256": "ae461fa62c25c404e142442b326cdf3af2d76db7e31442378cba0db8ffe20820",
+          "kind": "PDF text extraction for locating, not visual-proof replacement",
+          "pdfPage": 9,
+          "originalPath": "claim-review-batch10\\nantero\\page-9-text.txt"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\page-9.png",
+          "bytes": 402173,
+          "sha256": "93add33c7491236354301c3fabad85d4b87680df9b457fa3542a97d4f098688c",
+          "originalPath": "claim-review-batch10\\nantero\\page-9.png"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\record-en-before.json",
+          "bytes": 4699,
+          "sha256": "c85c7765d0c75efcbfd1408f3d5bc727cb115c72adc0f304e59632a47cf5e311",
+          "originalPath": "claim-review-batch10\\nantero\\record-en-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\record-zh-before.json",
+          "bytes": 4306,
+          "sha256": "ce1e9cf2d324a656fe979133d2b57226dfcfc26b3e4d4673f62c0a41f5be68eb",
+          "originalPath": "claim-review-batch10\\nantero\\record-zh-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\selection.json",
+          "bytes": 526,
+          "sha256": "d0117730bff66e94f3c801d1ea2eca384c4014da4639d7399575977c74bf4e07",
+          "originalPath": "claim-review-batch10\\nantero\\selection.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\source.json",
+          "bytes": 1117,
+          "sha256": "4358a57f139041051b78968aa36b08423ad015bec1766ccba52dee5bc4a2fd77",
+          "originalPath": "claim-review-batch10\\nantero\\source.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\US7245520B2.pdf",
+          "bytes": 995026,
+          "sha256": "b5d2fafccfcf09fdc8f2989698b6b1d0b871a01b06fcd7144630e69fd585116d",
+          "originalPath": "claim-review-batch10\\nantero\\US7245520B2.pdf"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\verified-publication-before.json",
+          "bytes": 3030,
+          "sha256": "72a74dc4ecaa49529c0c47aec9760ca2c6137ba90587aa7c633923587382ee3d",
+          "originalPath": "claim-review-batch10\\nantero\\verified-publication-before.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\everspin-cross-review-final-binding.json",
+          "bytes": 1936,
+          "sha256": "8ba2b7925921e0f8a8909ac07b42b98126a9ad5f2fc51cd2d212ace0a5df2510",
+          "originalPath": "claim-review-batch10\\nantero\\everspin-cross-review-final-binding.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\everspin-cross-review.json",
+          "bytes": 4212,
+          "sha256": "7e009905fd7372338119a9e60e00985d67ef8a3d4c31c8bae956072727903847",
+          "originalPath": "claim-review-batch10\\nantero\\everspin-cross-review.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\nantero-cross-review.json",
+          "bytes": 9592,
+          "sha256": "de062805948ace243a2245807cbfac8f20fc1294536386cf6ea0d05b8c2cd6ab",
+          "originalPath": "claim-review-batch10\\nantero\\nantero-cross-review.json"
+        },
+        {
+          "path": "[workspace]\\worktrees\\nvm-hub\\patent-source-integrity\\.tmp\\claim-review-batch10\\nantero\\parent-nantero-cross-review.json",
+          "bytes": 4071,
+          "sha256": "3f66b4b3102325a27d5a627b801154a2400346e002b6297b9bca0e623ad47e49",
+          "originalPath": "claim-review-batch10\\nantero\\parent-nantero-cross-review.json"
+        }
+      ],
+      "frozenAtUtc": "2026-11-07T18:17:07.332680+00:00",
+      "crossReview": [
+        {
+          "path": "claim-review-batch10\\nantero\\parent-nantero-cross-review.json",
+          "bytes": 4071,
+          "sha256": "3f66b4b3102325a27d5a627b801154a2400346e002b6297b9bca0e623ad47e49"
+        },
+        {
+          "path": "claim-review-batch10\\nantero\\nantero-cross-review.json",
+          "bytes": 9592,
+          "sha256": "de062805948ace243a2245807cbfac8f20fc1294536386cf6ea0d05b8c2cd6ab"
+        }
+      ],
+      "independentAudit": {
+        "path": "claim-review-batch10\\nantero\\audit.json",
+        "bytes": 53575,
+        "sha256": "3209e74976aa2fcdb1936a8dbcac4b93a20b58eb8d1ba1f825b72a511335bd73"
+      }
+    }
+  ],
+  "limits": [
+    "No new publication; both remain Tier 2 source-verified metadata.",
+    "Only claimReview is added; original metadata, notes, source bindings, family review and all existing reviews remain untouched.",
+    "Figure alignments are bounded technical illustrations; embodiments, dependent claims and disclosed performance are not imported into Claim 1.",
+    "No whole-dossier, all-claims, product, current-title, enforceability, FTO or measured-performance finding."
+  ],
+  "evidencePreservation": {
+    "originalAudit": {
+      "path": ".tmp/claim-review-batch10/claim-review-batch10-audit.json",
+      "sha256": "a2d56c180b8245e92a5e8b84f0b01db1bce92ffa7c8f0407a27f12b1a14877b4"
+    },
+    "receipt": ".tmp/claim-review-batch10/preservation-receipt.json",
+    "sourceManifestSha256": "b2b0e885e6c32619c238d624662d45401431ea605fb7e668aff4408ca9df21f6",
+    "portableEvidenceIndex": ".tmp/claim-review-batch10/portable-evidence-index.json",
+    "frozenSourceFileCount": 116,
+    "scope": "All frozen source files are retained byte-for-byte. This derived audit rebinds artifact paths, canonical local PDF paths and direct transcript pointers only; the original audit remains unchanged."
+  }
+}

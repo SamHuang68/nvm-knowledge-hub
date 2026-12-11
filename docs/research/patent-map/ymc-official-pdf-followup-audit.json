@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "ymc-official-pdf-followup-audit",
+  "documentTitle": "YMC US12755787B2 官方實體 PDF 與書目核驗後續稽核報告",
+  "auditTimestamp": "2026-11-07T16:25:50.721+08:00",
+  "reviewer": "AGY (Gemini 3.8 Flash)",
+  "status": "audit-recorded/integration-not-yet-applied",
+  "baselineReferences": {
+    "formalCatalogRelPath": "data/nvm-vendor-patent-maps.json",
+    "formalCatalogSha256": "245c5e881d1fef06c9e76391287447cf344ac19eac9f4f0af43f5e955d34a2cf",
+    "verifiedPublicationsRelPath": "docs/research/patent-map/verified-publications.json",
+    "verifiedPublicationsSha256": "6338ac35da9b2b51e56f1266a1930970d0fe868294f70a39b0c6617dbb6a6d45",
+    "currentFormalPatentsCount": 518,
+    "currentLegacyUnverifiedCount": 477,
+    "currentVerifiedPublicationsCount": 41,
+    "priorAuditJsonRelPath": "docs/research/patent-map/special-and-cross-vendor-cases-audit.json",
+    "priorAuditJsonSha256": "c401c577bc6456a0622b4e902eb3023edf2bdf40e7c131656431bb85b80dbb8f",
+    "priorAuditMdRelPath": "docs/research/patent-map/special-and-cross-vendor-cases-audit.md",
+    "priorAuditMdSha256": "afedac0d9791f6c384ea82ca23de45ff4bfc6dbd02676d04cf906f749303fb58",
+    "probeResultsJsonRelPath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/probe-results.json",
+    "probeResultsJsonSha256": "2e1f33dea937b91a9292ddf9ec5a46c1c830a64eef0a5bbd33cd3950e380bb46",
+    "currentQuarantinedTotal": 11
+  },
+  "ymcTargetCase": {
+    "candidateId": "US12755787B2",
+    "cohort": "original-396",
+    "candidateRecordsIndex": 125,
+    "vendorId": "ymc",
+    "familyId": "ymc-mtp-family",
+    "previousStatus": "verified-identity/pdf-pending",
+    "proposedStatus": "source-verified",
+    "integrationStatus": "not-yet-applied",
+    "adjudicationBasis": "Retrieved complete 11-page physical publication PDF directly from USPTO Patent Public Search image store (969,881 bytes, SHA-256 fingerprinted). Visual inspection of Page 1 raster scan confirmed exact match with Official Gazette notice (dated 2026-10-06) for the explicitly listed shared bibliographic fields (publication number, kind code, title, assignee, applicant, application number, filing date, foreign priority, prior publication, inventors, claims count, and CPC classification).",
+    "taskExecutionHistory": {
+      "taskLogsBaseDirectory": "[home]/.gemini/antigravity-cli/brain/db2b2cdd-e765-4f38-be39-ac4c399d27a8",
+      "initialTimedOutProbe": {
+        "taskId": "task-1888",
+        "stepRange": "steps 1888-1889",
+        "status": "HTTP 200 header received, body read aborted at 20s timeout",
+        "savedBodyBytes": 0,
+        "reference": "probe-results.json item 1 (PATH-12755787-PPUBS)",
+        "taskLogRelativePath": ".system_generated/tasks/task-1888.log",
+        "taskLogSha256": "3ec15182753250e251b5fb275fb8b695c3cade36d0de48fd1438b0a700ebfd6c"
+      },
+      "preservedPartialDownload": {
+        "taskId": "task-1904",
+        "stepRange": "steps 1904-1905",
+        "taskLogRelativePath": ".system_generated/tasks/task-1904.log",
+        "taskLogSha256": "b32c2541d26a70f399f806cfc41d5d508184c7b6b6c3b9c25df1ad5b66abf2e9",
+        "actualPartialFileBytes": 955462,
+        "partialFileSha256": "04073fc49043ff19fcb3503fd5679516c2056a50d750b745510137948489bf2d",
+        "reportedSocketBytesRead": 955701,
+        "outcome": "Remote socket closed before stream end; partial 955,462-byte candidate PDF preserved on disk."
+      },
+      "pdfStreamingSuccess": {
+        "taskId": "task-1912",
+        "stepRange": "steps 1912-1913",
+        "taskLogRelativePath": ".system_generated/tasks/task-1912.log",
+        "taskLogSha256": "77ca1106c478779bf1c6efa599831190e36694311fa2c39a30f4a438c4b51a1d",
+        "outcome": "node:https stream pipeline with Connection: close completed; received exactly 969,881 bytes; %PDF-1.2% magic verified."
+      },
+      "pdfPageCountCheck": {
+        "stepRange": "steps 1915-1916",
+        "method": "pypdf.PdfReader",
+        "outcome": "Verified 11 pages via pypdf.PdfReader; Page 1 dimensions confirmed at 2560 x 3300 pixels."
+      },
+      "rawTiffExtraction": {
+        "stepRange": "steps 1930-1931",
+        "outcome": "Extracted Page 1 raw image stream as TIFF Group 4 Fax (2560 x 3300 pixels)."
+      },
+      "pngConversion": {
+        "stepRange": "steps 1939-1940",
+        "outcome": "Converted TIFF to standard viewable PNG (2560 x 3300 pixels)."
+      },
+      "imageVisualInspection": {
+        "stepRange": "steps 1941-1942",
+        "outcome": "ReadFile tool visual inspection of US12755787_page1_viewable.png executed; all front-page printed fields read."
+      }
+    },
+    "physicalArtifacts": {
+      "officialPdf": {
+        "relativePath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/US12755787_official_grant.candidate.pdf",
+        "byteLength": 969881,
+        "sha256": "3887c7d1d73319f45b60195a3e9652f0c875467b835eff7a3d5f1b2c64e1de6f",
+        "pageCount": 11,
+        "headerMagic": "%PDF-1.2\r%",
+        "sourceUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12755787"
+      },
+      "partialDownloadPreserved": {
+        "relativePath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/US12755787B2_PPUBS_download.candidate.pdf",
+        "byteLength": 955462,
+        "sha256": "04073fc49043ff19fcb3503fd5679516c2056a50d750b745510137948489bf2d",
+        "errorObserved": "SocketError: other side closed after 955701 bytes read (955462 bytes on disk)"
+      },
+      "page1Tiff": {
+        "relativePath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/US12755787_page1.png",
+        "byteLength": 54612,
+        "sha256": "6cf33f2cd67727def992a252371f8f3bb29038b15e0f94f74ab2745836566115",
+        "format": "TIFF Group 4 Fax",
+        "dimensions": [
+          2560,
+          3300
+        ]
+      },
+      "page1ViewablePng": {
+        "relativePath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/US12755787_page1_viewable.png",
+        "byteLength": 79086,
+        "sha256": "181a50cea96ad9fea1f937ec5d0a3ebd0b3c29594abecf41d469f5d7ed3c4dbe",
+        "format": "PNG",
+        "dimensions": [
+          2560,
+          3300
+        ]
+      },
+      "officialGazetteNoticeControl": {
+        "relativePath": ".tmp/publication-evidence-unresolved-probe/run-2026-11-07T07-50-09-899Z/US12755787B2_PATH-12755787-OG-NOTICE-CONTROL.html",
+        "byteLength": 6518,
+        "sha256": "53f4495806959477b5b03c2325c39cc010c13940cd75a555d4e3e75976e69355",
+        "sourceUrl": "https://patentsgazette.uspto.gov/week40/OG/html/1551-1/US12755787-20261006.html"
+      }
+    },
+    "observedBibliographicComparisons": [
+      {
+        "field": "Patent Number",
+        "gazetteValue": "US 12,755,787 B2",
+        "pdfFrontPageValue": "US 12,755,787 B2",
+        "match": true,
+        "provenanceNote": "Printed under Item (10) on Page 1; matches Gazette header table"
+      },
+      {
+        "field": "Date of Patent / Issue Date",
+        "gazetteValue": "Supported by Official Gazette issue date (2026-10-06) / URL filename (US12755787-20261006.html)",
+        "pdfFrontPageValue": "Oct. 6, 2026",
+        "match": true,
+        "provenanceNote": "Printed as 'Oct. 6, 2026' on PDF Page 1 Item (45); supported by dated Gazette issue (week 40, 2026-10-06) and filename US12755787-20261006.html, not a verbatim body field."
+      },
+      {
+        "field": "Title",
+        "gazetteValue": "Low-power programmable erasable nonvolatile memory",
+        "pdfFrontPageValue": "LOW-POWER PROGRAMMABLE ERASABLE NONVOLATILE MEMORY",
+        "match": true,
+        "provenanceNote": "Printed in all-caps under Item (54) on Page 1; matches Gazette title row"
+      },
+      {
+        "field": "Assignee",
+        "gazetteValue": "Yield Microelectronics Corp., Zhubei City (TW)",
+        "pdfFrontPageValue": "Yield Microelectronics Corp., Zhubei City (TW)",
+        "match": true,
+        "provenanceNote": "Printed under Item (73) on Page 1; matches Gazette assigned to row"
+      },
+      {
+        "field": "Applicant",
+        "gazetteValue": "YIELD MICROELECTRONICS CORP., Zhubei City (TW)",
+        "pdfFrontPageValue": "YIELD MICROELECTRONICS CORP., Zhubei City (TW)",
+        "match": true,
+        "provenanceNote": "Printed under Item (71) on Page 1; matches Gazette filed by row"
+      },
+      {
+        "field": "Application Number",
+        "gazetteValue": "19/015,293",
+        "pdfFrontPageValue": "19/015,293",
+        "match": true,
+        "provenanceNote": "Printed under Item (21) on Page 1; matches Gazette Appl. No."
+      },
+      {
+        "field": "Filing Date",
+        "gazetteValue": "Jan. 9, 2025",
+        "pdfFrontPageValue": "Jan. 9, 2025",
+        "match": true,
+        "provenanceNote": "Printed under Item (22) on Page 1; matches Gazette filed on date"
+      },
+      {
+        "field": "Foreign Priority",
+        "gazetteValue": "TW 113141266 (Oct. 29, 2024)",
+        "pdfFrontPageValue": "Oct. 29, 2024 (TW) 113141266",
+        "match": true,
+        "provenanceNote": "Printed under Item (30) on Page 1; matches Gazette priority row"
+      },
+      {
+        "field": "Prior Publication Data",
+        "gazetteValue": "US 2026/0120769 A1 (Apr. 30, 2026)",
+        "pdfFrontPageValue": "US 2026/0120769 A1 Apr. 30, 2026",
+        "match": true,
+        "provenanceNote": "Printed under Item (65) on Page 1; matches Gazette prior publication row"
+      },
+      {
+        "field": "Inventors",
+        "gazetteValue": "Yu-Ting Huang, Zhubei City (TW); Chi-Pei Wu, Zhubei City (TW); Ya-Ting Fan, Zhubei City (TW)",
+        "pdfFrontPageValue": "Yu-Ting Huang, Zhubei City (TW); Chi-Pei Wu, Zhubei City (TW); Ya-Ting Fan, Zhubei City (TW)",
+        "match": true,
+        "provenanceNote": "Printed under Item (72) on Page 1; matches Gazette inventors row"
+      },
+      {
+        "field": "Claims Count",
+        "gazetteValue": "20 Claims",
+        "pdfFrontPageValue": "20 Claims",
+        "match": true,
+        "provenanceNote": "Printed under Item (57) on Page 1; matches Gazette claim count table cell"
+      },
+      {
+        "field": "CPC Classification",
+        "gazetteValue": "G11C 16/0491, G11C 16/08, G11C 16/30",
+        "pdfFrontPageValue": "G11C 16/0491 (2013.01); G11C 16/08 (2013.01); G11C 16/30 (2013.01)",
+        "match": true,
+        "provenanceNote": "Printed under Item (52) CPC on Page 1; matches Gazette CPC classification"
+      }
+    ],
+    "pdfSpecificObservedFields": {
+      "statutoryTermAdjustment": "Subject to 100 days extension or adjustment under 35 U.S.C. 154(b)",
+      "uspcClassification": "365/185.16",
+      "referencesCited": [
+        "8,681,558 B2 * 3/2014 Nazarian G11C 5/06 365/195",
+        "2005/0270850 A1 * 12/2005 Wang G11C 16/3477 365/185.28"
+      ],
+      "primaryExaminer": "Muna A Techane",
+      "attorneyAgentOrFirm": "Rosenberg, Klein & Lee",
+      "drawingSheetsCount": 3,
+      "frontPageExemplaryDrawing": "Unlabeled front-page exemplary drawing; 3 Drawing Sheets indicated under Item (57)"
+    },
+    "evidenceLimitsAndExclusions": {
+      "frontPageBibliographyVerified": true,
+      "claimScopeVerified": false,
+      "claimScopeNote": "未判定逐權利項優先權效力或 Claim 1 之權利範圍解釋",
+      "drawingsVerified": false,
+      "drawingsNote": "未逐圖審查 3 頁電路附圖或元件參數",
+      "circuitMechanismVerified": false,
+      "circuitMechanismNote": "未驗證操作偏壓數值與微觀物理機制",
+      "currentOwnershipVerified": false,
+      "currentOwnershipNote": "僅確認核准公告首頁印載受讓人為 Yield Microelectronics Corp.，未查核核准後之轉讓契約登記",
+      "liveLegalStatusVerified": false,
+      "liveLegalStatusNote": "未查核維持費繳納狀態或專利期調整後續變更",
+      "globalFamilyVerified": false,
+      "globalFamilyNote": "未判定全球法定同族專利完整性"
+    }
+  },
+  "quarantinePreservation": {
+    "currentQuarantinedCount": 11,
+    "projectedRemainingCount": 10,
+    "retrievalUnresolvedCases": [
+      {
+        "candidateId": "US7936605B2",
+        "cohort": "original-396",
+        "vendorId": "ememory",
+        "familyId": "neoee-family",
+        "priorOutcome": "retrieval-unresolved",
+        "currentStatus": "retrieval-unresolved",
+        "remainsQuarantined": true,
+        "officialEvidenceFindings": "PPUBS direct and padded queries returned HTTP 404. Official Gazette 2011-05-03 Week 18 TOC Errata does not list 7936605. One TOC search is not an exhaustive search of all errata. Retained in quarantine."
+      },
+      {
+        "candidateId": "US11232837B2",
+        "cohort": "original-396",
+        "vendorId": "floadia",
+        "familyId": "floadia-g1g2-family",
+        "priorOutcome": "retrieval-unresolved",
+        "currentStatus": "retrieval-unresolved",
+        "remainsQuarantined": true,
+        "officialEvidenceFindings": "PPUBS direct query returned HTTP 404. Official Gazette Week 04 path returned 404. Retained in quarantine."
+      },
+      {
+        "candidateId": "US9666795B2",
+        "cohort": "supplemental-128",
+        "vendorId": "spinmem",
+        "familyId": "spinmem-mram-family",
+        "priorOutcome": "retrieval-unresolved",
+        "currentStatus": "retrieval-unresolved",
+        "remainsQuarantined": true,
+        "officialEvidenceFindings": "Official Gazette directory path query returned HTTP 403 Forbidden. HTTP 403 establishes only that direct directory listing was rejected by the server; it does not prove non-grant. Retained in quarantine."
+      },
+      {
+        "candidateId": "US7692965B2",
+        "cohort": "supplemental-128",
+        "vendorId": "macronix",
+        "familyId": "macronix-flash-family",
+        "priorOutcome": "retrieval-unresolved",
+        "currentStatus": "retrieval-unresolved",
+        "remainsQuarantined": true,
+        "officialEvidenceFindings": "Official Gazette directory path query returned HTTP 403 Forbidden. HTTP 403 establishes only that direct directory listing was rejected by the server; it does not prove non-grant. Retained in quarantine."
+      },
+      {
+        "candidateId": "US7706187B2",
+        "cohort": "supplemental-128",
+        "vendorId": "macronix",
+        "familyId": "macronix-flash-family",
+        "priorOutcome": "retrieval-unresolved",
+        "currentStatus": "retrieval-unresolved",
+        "remainsQuarantined": true,
+        "officialEvidenceFindings": "Official Gazette directory path query returned HTTP 403 Forbidden. HTTP 403 establishes only that direct directory listing was rejected by the server; it does not prove non-grant. Retained in quarantine."
+      }
+    ],
+    "attributionPendingCases": [
+      {
+        "candidateId": "US6747310B2",
+        "cohort": "original-396",
+        "vendorId": "sst",
+        "familyId": "sst-superflash-family",
+        "observedPage1Assignee": "Actrans System Inc.",
+        "currentStatus": "audited-attribution-pending",
+        "remainsQuarantined": true
+      },
+      {
+        "candidateId": "US6985378B2",
+        "cohort": "supplemental-128",
+        "vendorId": "adesto",
+        "familyId": "adesto-cbram-family",
+        "observedPage1Assignee": "Axon Technologies Corporation, Scottsdale, AZ (US)",
+        "currentStatus": "audited-attribution-pending",
+        "remainsQuarantined": true
+      },
+      {
+        "candidateId": "US7164603B2",
+        "cohort": "supplemental-128",
+        "vendorId": "macronix",
+        "familyId": "macronix-flash-family",
+        "observedPage1Assignee": "No corporate assignee listed on front page; inventors Yen-Hao Shih, Hang-Ting Lue listed",
+        "currentStatus": "audited-attribution-pending",
+        "remainsQuarantined": true
+      }
+    ],
+    "auditedMismatchCases": [
+      {
+        "candidateId": "US7974119B2",
+        "cohort": "supplemental-128",
+        "vendorId": "adesto",
+        "familyId": "adesto-cbram-family",
+        "observedPage1Assignee": "Seagate Technology LLC, Scotts Valley, CA (US)",
+        "currentStatus": "audited-mismatch/not-attributable",
+        "remainsQuarantined": true,
+        "quarantinePreservationRule": "Strictly quarantined; zero promotion into Everspin."
+      }
+    ],
+    "officialNoGrantCases": [
+      {
+        "candidateId": "US8174880B2",
+        "cohort": "original-396",
+        "vendorId": "nscore",
+        "familyId": "nscore-spacer-family",
+        "currentStatus": "official-no-grant",
+        "remainsQuarantined": true,
+        "officialNoticeUrl": "https://www.uspto.gov/web/offices/com/sol/og/2012/week23/TOC.htm",
+        "evidence": "USPTO Official Gazette 2012-06-05 Errata explicitly specifies that patent number 8,174,880 was not granted."
+      }
+    ]
+  },
+  "projectedCatalogStateIfApplied": {
+    "isProjectionOnly": true,
+    "formalCatalogPatentsTotal": 519,
+    "legacyUnverifiedPatentsCount": 477,
+    "sourceVerifiedPatentsCount": 42,
+    "verifiedPublicationsCount": 42,
+    "preservedOriginalCandidatesCount": 396,
+    "preservedSupplementalCandidatesCount": 128,
+    "explanation": "Current baseline has 518 formal patents (477 legacy unverified + 41 source-verified). US12755787B2 is currently in candidateRecords[125] as quarantined candidate, not in formal rows. Controlled integration will promote US12755787B2 as 1 new verified formal patent under ymc, advancing total formal patents from 518 to 519 and verified publications from 41 to 42, while strictly preserving 477 legacy unverified patents unchanged."
+  }
+}
