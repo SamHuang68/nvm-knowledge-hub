@@ -1,3 +1,9 @@
+舊紀錄首頁核對第十二批 L12（Weebit 10 筆）— 2026-12-12
+
+隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Weebit 名下 10 筆（含 Sharp Laboratories of America 1 筆、William Marsh Rice University 2 筆、申請公開案 1 筆），依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 442 筆增為 452 筆，尚餘 10 筆。題名：依首頁更正 US9129676B2（原少了「as a switching element and methods for production and use thereof」），中文依首頁重譯；US20220122660A1 題名中的縮寫改為首頁的 1T2R、ReRAM。 受讓人：US12170110B2、US12131777B2、US12040017B2 依首頁補上「Ltd.」句點。Sharp 與 Rice University 三筆首頁所印受讓人與紀錄相同，廠商歸屬不變。 申請公開案：US20220122660A1 為 A1，`publicationDate` 為首頁 (43) 日期，`grantDate` 維持「—」，不列入 `metadataReview.fields`；首頁發明人姓氏大寫，紀錄維持一般大小寫。 優先權日：首頁所載日期皆與現值相符；US6849891B1 首頁未印，比照 L1 裁決保留現值（等於申請日）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，10 筆接受、必改 0。
+
+---
+
 舊紀錄首頁核對第十一批 L11（Sidense 9 筆）— 2026-12-12
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata，其中 382 筆有 Claim 1 review。本批取 Legacy477 未核對 legacy 中 Sidense 名下 9 筆，依公報首頁加上核對紀錄；有首頁核對紀錄的 legacy 由 433 筆增為 442 筆，尚餘 20 筆。題名：依首頁更正 US7755162B2（Anti-fuse memory cell）、US7764532B2（High speed OTP sensing scheme）、US7944727B2（Mask programmable anti-fuse architecture）、US8283751B2（Split-channel antifuse array architecture）、US8933492B2（Low VT antifuse device），原題名與首頁完全不同，中文依首頁重譯；US7511982B2 改為首頁大小寫。 發明人：依首頁 (75) 更正 US7764532B2、US7755162B2（Wlodek Kurjanowicz; Steven Smith）、US7944727B2、US8933492B2（Wlodek Kurjanowicz）。舊註記未聲稱核對發明人，不改。上述 5 筆題名不符的紀錄技術摘要原樣保留並列入日後重讀。 優先權日：依首頁 (60)/(63) 更正 5 筆：US7755162B2、US7764532B2、US8283751B2（2004-05-06）、US7944727B2（2006-12-22）、US8933492B2（2008-04-04）。 首頁讀取＝Gemini 4 Neon (Medium)；非作者審查＝Gemini 4 Hydrogen (High)（同廠商），以全部最終值對照影像，9 筆接受、必改 0。
