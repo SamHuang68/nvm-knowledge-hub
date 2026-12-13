@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "9cda7163336c3ad2ad1898a85ddd273acf9fa031",
+  "baseCommit": "c14b3910c62e87d1319f9997290f2724a1bf2996",
   "documentation": [
-    "README.md",
     "docs/research/patent-map/overall-remaining-work-ledger.md",
     "docs/專利地圖修訂紀錄.md"
   ],
@@ -21,7 +20,14 @@
       ],
       "changes": [
         "data/nvm-search-index.js",
-        "data/offline-manifest.js"
+        "data/offline-manifest.js",
+        "nvm-patent-discovery.js",
+        "nvm-technology-atlas.js",
+        "scripts/nvm-patent-discovery-ui.mjs",
+        "scripts/nvm-patent-family-topology.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "search-controller.js"
       ],
       "inputs": [
         "data/nvm-search-index.js",
@@ -45,7 +51,9 @@
         "scripts/stage15-expansion.mjs",
         "scripts/stage16-expansion.mjs",
         "scripts/stage17-expansion.mjs",
-        "scripts/verify-patent-timeline.mjs"
+        "scripts/verify-patent-map-completion.mjs",
+        "scripts/verify-patent-timeline.mjs",
+        "search-controller.js"
       ],
       "reason": "本次修改與新增的公開腳本、產生器、一次性擴充腳本與前端程式都能被解析。",
       "prepare": [
@@ -65,15 +73,21 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
+        "data/nvm-knowledge-catalog.json",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
+        "data/nvm-patent-discovery-catalog.json",
         "data/nvm-search-index.js",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "index.html",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html"
+        "nvm-technology-atlas.html",
+        "scripts/nvm-patent-discovery-ui.mjs",
+        "scripts/nvm-patent-family-topology.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
         "data/media-manifest.json",
@@ -84,6 +98,7 @@
         "data/nvm-foundry-roadmap.json",
         "data/nvm-industry-research.json",
         "data/nvm-ip-cells-intro.json",
+        "data/nvm-knowledge-catalog.json",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-patent-discovery-catalog.json",
@@ -93,6 +108,7 @@
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "index.html",
         "llms-full.txt",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
@@ -150,8 +166,12 @@
       "changes": [
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-discovery.js",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html"
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
+        "search-controller.js"
       ],
       "inputs": [
         "ai-nvm-node.css",
@@ -310,6 +330,69 @@
         "browser"
       ],
       "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖補完與稽核",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-patent-discovery-catalog.json",
+        "data/nvm-patent-discovery-catalog.schema.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "docs/research/patent-map/crossbar-us10910561b1-claim1-review-audit.json",
+        "docs/research/patent-map/legacy-front-page-gap-d1-audit.json",
+        "scripts/verify-patent-map-completion.mjs",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-patent-discovery-catalog.json",
+        "data/nvm-patent-discovery-catalog.schema.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "docs/research/patent-map/crossbar-us10910561b1-claim1-review-audit.json",
+        "docs/research/patent-map/legacy-front-page-gap-d1-audit.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/verify-patent-map-completion.mjs",
+        "search-controller.js"
+      ],
+      "reason": "驗證 GAP-D1 至 GAP-D6、GAP-UI1 至 GAP-UI8 之資料完整度、稽核檔與雙語介面標記。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布譜系與閘門檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
     }
   ]
 }
