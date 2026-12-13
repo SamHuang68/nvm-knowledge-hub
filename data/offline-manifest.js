@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "454ba1b2e887b7e9311d",
+  "version": "24cd6e664c637cde3e07",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -257,7 +257,7 @@ self.NVMOfflineManifest = {
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
-    "index.html": "221a3e7e5cba4223f1e9e6dbf585f2f8793da6708be412d21e45e9fbb2ff4d24",
+    "index.html": "96dbb6517b572bc18f5c55b765332234e4f9a0ac69a74fae032cc2b6c65e989c",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "fdba4eb1a1c6a578c30bb72b9f79316a442557939c3b44ec62789b1ead374257",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
@@ -343,12 +343,12 @@ self.NVMOfflineManifest = {
     "whitepaper/assets/whitepaper.js": "cde154991dbdb6730c33a6da972d57818191cdcd668e0178dd9f07c61198515a",
     "whitepaper/assets/whitepaper_i18n.js": "1a80caf7221a052c98828693d10982531f3fcba482cc0c1db82dfdabf8d4c83e",
     "whitepaper/index.html": "d505ec1dee0426994d5d3c101a8a0846ebdf660a87ee77d359f6332ea8fd41f6",
-    "儲存狀態導讀.css": "dadb4255d41dcee23577603908c8941be0a3f6cb86aece7eb06887806e99b07d",
-    "儲存狀態導讀.js": "52339aadab8c56218823ef01a8858e51be6e6b0663ee07cd3f31b6446aa11f32",
+    "儲存狀態導讀.css": "229941dc80734179cbdfc11f2a25680b20e55d1451ac3e33e3421460e0a4c4d2",
+    "儲存狀態導讀.js": "539246e9f1472482fafe2d875b9cec98db1013d57bd34c95fb15ebb804289851",
     "操作圖步進演示.js": "93a65d2c56f4a065d401d0a5be68af414827df2fe7bbbd6e0f9b7d6d94a91188",
     "模型數值複製.js": "006ebdb7348aebac56908688e908fa3dc659c4f5d60d10c26f95b4d115840634",
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42555242
+  "totalBytes": 42567559
 };
