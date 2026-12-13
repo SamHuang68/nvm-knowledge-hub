@@ -2,11 +2,67 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "af872daa848ba284fd602bc6e7c42353a50c3e1f",
+  "baseCommit": "bfe7f8e604615ccd0d0c939a0e1f04d214f17ae4",
   "documentation": [],
   "cases": [
     {
-      "id": "JS 語法與離線清單",
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "scripts/儲存狀態圖解.mjs",
+        "scripts/驗證導讀分享與焦點.mjs",
+        "儲存狀態導讀.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/儲存狀態圖解.mjs",
+        "scripts/驗證導讀分享與焦點.mjs",
+        "儲存狀態導讀.js"
+      ],
+      "reason": "確認本次修改的圖解產生器、互動腳本與驗證腳本皆可正確解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "首頁圖解生成同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-knowledge-hub-home.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "scripts/儲存狀態圖解.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs",
+        "scripts/儲存狀態圖解.mjs"
+      ],
+      "reason": "確認首頁儲存狀態圖解與產生器輸出一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "離線清單一致性",
       "kind": "command",
       "command": [
         "node",
@@ -21,137 +77,51 @@
       ],
       "inputs": [
         "data/offline-manifest.js",
-        "scripts/build-offline-manifest.mjs"
-      ],
-      "reason": "確認離線清單與本次變更之公開資源雜湊一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "白皮書產物一致性",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-whitepaper-consistency.mjs"
-      ],
-      "targets": [
-        "scripts/verify-whitepaper-consistency.mjs"
-      ],
-      "changes": [
-        "tools/whitepaper-studio/public-entry-template.html.tpl",
-        "tools/whitepaper-studio/src/styles/main.css",
-        "tools/whitepaper-studio/src/styles/production.css",
-        "whitepaper/assets/whitepaper.css",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "inputs": [
-        "scripts/verify-whitepaper-consistency.mjs",
-        "tools/whitepaper-studio/public-entry-template.html.tpl",
-        "tools/whitepaper-studio/src/styles/main.css",
-        "tools/whitepaper-studio/src/styles/production.css",
-        "whitepaper/assets/whitepaper.css",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "reason": "確認白皮書工作台來源樣板／樣式與公開建置產物一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "站台資訊架構與無障礙檢查",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "targets": [
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "briefing/index.html",
-        "memory-evidence.html",
-        "specialty-nvm.html",
-        "whitepaper/index.html"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "briefing/index.html",
         "index.html",
-        "memory-evidence.html",
-        "scripts/quick-a11y-check.mjs",
-        "specialty-nvm.html",
-        "whitepaper/index.html"
+        "scripts/build-offline-manifest.mjs",
+        "儲存狀態導讀.css",
+        "儲存狀態導讀.js"
       ],
-      "reason": "確認修改後各頁面 HTML 結構與無障礙屬性無回歸。",
+      "reason": "確認離線資源清單雜湊與修改後首頁、樣式與腳本一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "修改頁面跨寬度與主題版面",
+      "id": "儲存狀態導讀互動與跨寬度驗證",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-theme-toggle.mjs",
-        "index.html,briefing/index.html,whitepaper/index.html,sram-repair.html,ai-nvm-opportunities.html,automotive-nvm.html,specialty-nvm.html,memory-evidence.html,memory-physics.html"
+        "scripts/驗證導讀分享與焦點.mjs"
       ],
       "targets": [
-        "scripts/verify-theme-toggle.mjs"
+        "scripts/驗證導讀分享與焦點.mjs"
       ],
       "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "briefing/index.html",
-        "editorial-reading-ui.css",
-        "global-reading-system.css",
-        "hub-auto-tune.css",
-        "hub-story-maps.css",
-        "knowledge-hub-home.css",
-        "memory-evidence.html",
-        "memory-physics-contrast.css",
-        "specialty-nvm.html",
-        "sram-repair.css",
-        "whitepaper/assets/whitepaper.css",
-        "whitepaper/index.html"
+        "index.html",
+        "scripts/儲存狀態圖解.mjs",
+        "scripts/驗證導讀分享與焦點.mjs",
+        "儲存狀態導讀.css",
+        "儲存狀態導讀.js"
       ],
       "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "briefing/index.html",
-        "editorial-reading-ui.css",
-        "global-reading-system.css",
-        "hub-auto-tune.css",
-        "hub-story-maps.css",
         "index.html",
-        "knowledge-hub-home.css",
-        "memory-evidence.html",
-        "memory-physics-contrast.css",
-        "memory-physics.html",
+        "nvm-technology-atlas.html",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/verify-theme-toggle.mjs",
-        "specialty-nvm.html",
-        "sram-repair.css",
-        "sram-repair.html",
-        "whitepaper/assets/whitepaper.css",
-        "whitepaper/index.html"
+        "scripts/儲存狀態圖解.mjs",
+        "scripts/驗證導讀分享與焦點.mjs",
+        "儲存狀態導讀.css",
+        "儲存狀態導讀.js"
       ],
-      "reason": "於實際瀏覽器驗證 9 個受影響頁面在 7 種寬度、雙語與日／夜模式下的頁首與版面無重疊或溢出。",
+      "reason": "驗證 01/02/03 階段按鈕點擊切換、對應 Cell State 狀態提示與 SVG 覆蓋層變化、雙語與 1440/390/320 零溢出。",
       "prepare": [
         "node",
         "browser"
       ],
-      "timeoutSeconds": 600
+      "timeoutSeconds": 300
     },
     {
       "id": "發布譜系與閘門檢查",

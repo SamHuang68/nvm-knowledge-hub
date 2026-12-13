@@ -5,6 +5,7 @@ document.querySelectorAll('.storage-explorer').forEach(root => {
  window.addEventListener('afterprint',()=>{if(disclosure&&printDisclosureOpen!==undefined){disclosure.open=printDisclosureOpen;printDisclosureOpen=undefined;}});
  if(new URLSearchParams(location.search).get('motion')==='static')return;
  const modes=[...root.querySelectorAll('[data-storage-mode]')], panels=[...root.querySelectorAll('[data-storage-panel]')];
+ const focusButtons=[...root.querySelectorAll('[data-storage-focus]')];
  const controls=root.querySelector('.storage-playback'), play=root.querySelector('[data-storage-play]'), status=root.querySelector('[data-storage-status]');
  const share=root.querySelector('[data-storage-share]'), shareStatus=root.querySelector('[data-storage-share-status]'), shareUrl=root.querySelector('[data-storage-share-url]');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,7 +31,7 @@ document.querySelectorAll('.storage-explorer').forEach(root => {
  function render(){
   root.dataset.frame=String(step);
   modes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.storageMode===mode)));
-  root.querySelectorAll('[data-storage-focus]').forEach(node=>node.dataset.current=String(Number(node.dataset.storageFocus)===step));
+  focusButtons.forEach(node=>{const active=Number(node.dataset.storageFocus)===step;node.dataset.current=String(active);node.setAttribute('aria-pressed',String(active));});
   panels.forEach(panel=>{panel.hidden=panel.dataset.storagePanel!==mode;panel.querySelectorAll('[data-storage-step]').forEach(item=>{item.dataset.current=String(Number(item.dataset.storageStep)===step);});});
   play.textContent=zh()?(timer?'暫停':'播放導讀'):(timer?'Pause':'Play the Guide');
   play.disabled=reduced.matches;play.setAttribute('aria-pressed',String(Boolean(timer)));
@@ -45,6 +46,13 @@ document.querySelectorAll('.storage-explorer').forEach(root => {
   button.addEventListener('click',()=>choose(button.dataset.storageMode,0));
   button.addEventListener('keydown',event=>{let next;if(['ArrowRight','ArrowDown'].includes(event.key))next=(i+1)%modes.length;else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(i+modes.length-1)%modes.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=modes.length-1;else return;event.preventDefault();modes[next].focus();modes[next].click();});
  });
+ focusButtons.forEach((button,i)=>{
+  button.addEventListener('click',()=>choose(mode,i));
+  button.addEventListener('keydown',event=>{let next;if(['ArrowRight','ArrowDown'].includes(event.key))next=(i+1)%focusButtons.length;else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(i+focusButtons.length-1)%focusButtons.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=focusButtons.length-1;else return;event.preventDefault();focusButtons[next].focus();focusButtons[next].click();});
+ });
+ panels.forEach(panel=>panel.querySelectorAll('[data-storage-step]').forEach(item=>{
+  item.addEventListener('click',event=>{if(event.target.closest('a'))return;choose(mode,Number(item.dataset.storageStep));});
+ }));
  play.addEventListener('click',()=>{if(timer){stop();return;}if(reduced.matches)return;if(step===2){step=0;writeState();}timer=setTimeout(advance,1200);render();});
  root.querySelector('[data-storage-prev]').addEventListener('click',()=>choose(mode,Math.max(0,step-1)));
  root.querySelector('[data-storage-next]').addEventListener('click',()=>choose(mode,Math.min(2,step+1)));
