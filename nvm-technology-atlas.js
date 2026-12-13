@@ -155,6 +155,7 @@ function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
   const next = panel || document.getElementById('panorama');
   panels.forEach(item => { item.hidden = item !== next; });
   void ensureDiagrams(next);
+  if (next?.id === 'patent-maps') patentMapController?.syncTimeline();
   const operation = anchor?.matches('[data-operation-detail]') ? anchor : anchor?.closest('[data-operation-detail]');
   if (operation) {
     const widget = operation.closest('[data-operation-widget]');
@@ -481,29 +482,144 @@ function initializePatentMap() {
   const root = document.getElementById('patent-maps');
   const form = root?.querySelector('[data-map-controls]');
   if (!form) return null;
-  const en = document.documentElement.lang === 'en';
+  const isEnglishMode = document.documentElement.lang === 'en';
+  const copy = isEnglishMode ? {
+    publicationsUnit: 'Publications',
+    recordsUnit: 'records',
+    countSummary: (vis, total, uniq, vCount) => `${vis} / ${total} records · ${uniq} distinct publications · ${vCount} companies`,
+    backToSearch: 'Back to map search',
+    backToResults: 'Back to matching publications',
+    clearedNote: ' · Filters cleared to show the linked record.',
+    resultsSummary: (shownCount, totalCount) => `Showing ${shownCount} of ${totalCount} matching publications`,
+    showMore: remaining => `Show ${remaining} more`,
+    timelineDotLabel: (id, priority) => `Inspect patent ${id}, priority date ${priority}`,
+    timelineFilterStatus: (matched, total) => `Timeline filter: ${matched} of ${total} plotted records match.`,
+    linkCopied: 'Link copied',
+    linkFallback: id => `Link ready: #${id}`
+  } : {
+    publicationsUnit: '份公報',
+    recordsUnit: '筆紀錄',
+    countSummary: (vis, total, uniq, vCount) => `${vis}／${total} 筆紀錄 · ${uniq} 個不同公報 · ${vCount} 家廠商`,
+    backToSearch: '返回地圖搜尋',
+    backToResults: '返回公報結果',
+    clearedNote: ' · 已清除篩選以顯示連結內容。',
+    resultsSummary: (shownCount, totalCount) => `已顯示 ${shownCount}／${totalCount} 筆符合公報`,
+    showMore: remaining => `再顯示 ${remaining} 筆`,
+    timelineDotLabel: (id, priority) => `查看專利 ${id}，優先權日 ${priority}`,
+    timelineFilterStatus: (matched, total) => `時間軸篩選：${matched}／${total} 筆已繪製紀錄符合目前條件。`,
+    linkCopied: '已複製連結',
+    linkFallback: id => `連結已備妥：#${id}`
+  };
+  const RESULT_BATCH_SIZE = 50;
   const query = root.querySelector('#nvm-map-query');
   const company = root.querySelector('#nvm-map-company');
   const technology = root.querySelector('#nvm-map-technology');
   const status = root.querySelector('#nvm-map-status');
+  const tier = root.querySelector('#nvm-map-tier');
+  const pubType = root.querySelector('#nvm-map-pubtype');
+  const sort = root.querySelector('#nvm-map-sort');
   const count = root.querySelector('#nvm-map-count');
   const results = root.querySelector('#nvm-map-results');
+  const resultsList = results?.querySelector('ul');
+  const resultsSummary = results?.querySelector('[data-map-results-summary]');
+  const resultsMore = results?.querySelector('[data-map-results-more]');
   const records = [...root.querySelectorAll('[data-map-record]')];
   const families = [...root.querySelectorAll('[data-map-family]')];
   const vendors = [...root.querySelectorAll('[data-map-vendor]')];
   const resultLinks = [...root.querySelectorAll('[data-map-result]')];
+  resultLinks.forEach((item, index) => { item.dataset.defaultOrder = String(index); });
+  let resultsLimit = RESULT_BATCH_SIZE;
+  let activeMatchingItems = [];
+  let activeNonMatchingItems = [];
   const normalized = value => value.normalize('NFKC').toLocaleLowerCase().trim();
-  const controls = [[query,'pm_q'],[company,'pm_company'],[technology,'pm_tech'],[status,'pm_status']];
+  const controls = [
+    [query, 'pm_q'],
+    [company, 'pm_company'],
+    [technology, 'pm_tech'],
+    [status, 'pm_status'],
+    [tier, 'pm_tier'],
+    [pubType, 'pm_pubtype'],
+    [sort, 'pm_sort']
+  ].filter(([control]) => Boolean(control));
+
+  const timelineSection = root.querySelector('#nvm-priority-timeline');
+  const timelineWrap = timelineSection?.querySelector('.nvm-timeline-wrap');
+  let timelineStatus = timelineSection?.querySelector('[data-timeline-filter-status]');
+  if (timelineSection && timelineWrap && !timelineStatus) {
+    timelineStatus = document.createElement('p');
+    timelineStatus.className = 'nvm-timeline-filter-status';
+    timelineStatus.dataset.timelineFilterStatus = '';
+    timelineStatus.setAttribute('role', 'status');
+    timelineStatus.setAttribute('aria-live', 'polite');
+    timelineWrap.insertAdjacentElement('beforebegin', timelineStatus);
+  }
+  const recordById = new Map();
+  for (const record of records) {
+    const id = record.dataset.mapId || record.id.split('-').at(-1);
+    if (!id) continue;
+    if (!recordById.has(id)) recordById.set(id, []);
+    recordById.get(id).push(record);
+  }
+  function activateTimelineDot(event) {
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    const id = event.currentTarget?.dataset.id || '';
+    const candidates = recordById.get(id) || [];
+    const target = candidates.find(el => !el.hidden) || candidates[0];
+    if (!target) return;
+    if (target.hidden) reveal(target);
+    navigateHash(`#${target.id}`);
+  }
+  function syncTimeline(visibleRecords = null) {
+    if (!timelineSection) return;
+    const timelineDots = [...timelineSection.querySelectorAll('.nvm-timeline-dot')];
+    const timelineLanes = [...timelineSection.querySelectorAll('g[data-timeline-vendor]')];
+    for (const dot of timelineDots) {
+      if (dot.dataset.timelineBound === '1') continue;
+      dot.dataset.timelineBound = '1';
+      const id = dot.dataset.id || '';
+      const priority = dot.dataset.priority || '';
+      dot.setAttribute('tabindex', '0');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('aria-label', copy.timelineDotLabel(id, priority));
+      dot.addEventListener('click', activateTimelineDot);
+      dot.addEventListener('keydown', activateTimelineDot);
+    }
+    if (!timelineDots.length) return;
+    const vis = visibleRecords || records.filter(record => !record.hidden);
+    const hasTimelineFilter = [query, company, technology, status, tier, pubType].some(c => c && c.value.trim());
+    const visibleIds = new Set(vis.map(r => r.dataset.mapId || r.id.split('-').at(-1)));
+    let matchedDots = 0;
+    for (const dot of timelineDots) {
+      const matched = visibleIds.has(dot.dataset.id);
+      if (matched) matchedDots++;
+      dot.classList.toggle('is-dimmed', Boolean(hasTimelineFilter && !matched));
+      dot.classList.toggle('is-highlighted', Boolean(hasTimelineFilter && matched));
+    }
+    for (const lane of timelineLanes) {
+      const laneVendor = lane.dataset.timelineVendor;
+      const laneActive = !hasTimelineFilter || ((!company.value || company.value === laneVendor) && [...lane.querySelectorAll('.nvm-timeline-dot')].some(d => !d.classList.contains('is-dimmed')));
+      lane.classList.toggle('is-dimmed', !laneActive);
+    }
+    if (timelineStatus) {
+      timelineStatus.textContent = hasTimelineFilter ? copy.timelineFilterStatus(matchedDots, timelineDots.length) : '';
+    }
+  }
+
   function readURL() {
     const params = new URL(location.href).searchParams;
-    for (const [control,key] of controls) control.value = params.get(key) || '';
-    if (!technology.value) technology.value = '';
-    if (!status.value) status.value = '';
+    for (const [control, key] of controls) {
+      control.value = params.get(key) || '';
+      if (control.tagName === 'SELECT' && control.value && ![...control.options].some(opt => opt.value === control.value)) {
+        control.value = '';
+      }
+    }
   }
   function writeURL(fromControls = false) {
     const url = new URL(location.href);
-    for (const [control,key] of controls) {
-      if (control.value) url.searchParams.set(key,control.value); else url.searchParams.delete(key);
+    for (const [control, key] of controls) {
+      if (control.value) url.searchParams.set(key, control.value);
+      else url.searchParams.delete(key);
     }
     // 使用者改篩選時只移除失效的案卷錨點；外部深層連結仍由 reveal 優先揭露。
     if (fromControls) {
@@ -511,20 +627,56 @@ function initializePatentMap() {
       try { anchor = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch { /* 無效錨點不影響篩選。 */ }
       if (anchor && root.contains(anchor) && anchor.closest('[hidden]')) url.hash = 'nvm-map-heading';
     }
-    history.replaceState(history.state,'',url);
+    history.replaceState(history.state, '', url);
+  }
+  function compareDatesDesc(a, b, idA, idB) {
+    if (a && b) return b.localeCompare(a) || idA.localeCompare(idB);
+    if (a) return -1;
+    if (b) return 1;
+    return idA.localeCompare(idB);
+  }
+  function compareDatesAsc(a, b, idA, idB) {
+    if (a && b) return a.localeCompare(b) || idA.localeCompare(idB);
+    if (a) return -1;
+    if (b) return 1;
+    return idA.localeCompare(idB);
+  }
+  function renderResultBatch(focusFirstNew = false) {
+    const prevShown = Math.max(0, resultsLimit - RESULT_BATCH_SIZE);
+    let firstNewLink = null;
+    activeMatchingItems.forEach((item, index) => {
+      const shouldHide = index >= resultsLimit;
+      item.hidden = shouldHide;
+      if (focusFirstNew && !shouldHide && index >= prevShown && !firstNewLink) {
+        firstNewLink = item.querySelector('a');
+      }
+    });
+    for (const item of activeNonMatchingItems) item.hidden = true;
+    const shownCount = Math.min(resultsLimit, activeMatchingItems.length);
+    if (resultsSummary) {
+      resultsSummary.textContent = activeMatchingItems.length ? copy.resultsSummary(shownCount, activeMatchingItems.length) : '';
+    }
+    if (resultsMore) {
+      const remaining = activeMatchingItems.length - shownCount;
+      resultsMore.hidden = remaining <= 0;
+      if (remaining > 0) resultsMore.textContent = copy.showMore(Math.min(RESULT_BATCH_SIZE, remaining));
+    }
+    if (focusFirstNew && firstNewLink) firstNewLink.focus();
   }
   function apply() {
     const words = normalized(query.value).split(/\s+/u).filter(Boolean);
     for (const record of records) {
       const family = record.closest('[data-map-family]');
-      record.hidden = !words.every(word=>record.dataset.mapSearch.includes(word))
+      record.hidden = !words.every(word => record.dataset.mapSearch.includes(word))
         || Boolean(company.value && company.value !== record.closest('[data-map-vendor]').dataset.mapVendor)
         || Boolean(technology.value && technology.value !== family.dataset.mapTechnology)
-        || Boolean(status.value && status.value !== record.dataset.mapStatus);
+        || Boolean(status.value && status.value !== record.dataset.mapStatus)
+        || Boolean(tier?.value && tier.value !== record.dataset.mapEvidenceTier)
+        || Boolean(pubType?.value && pubType.value !== record.dataset.mapPubtype);
     }
-    for (const family of families) family.hidden = ![...family.querySelectorAll('[data-map-record]')].some(record=>!record.hidden);
+    for (const family of families) family.hidden = ![...family.querySelectorAll('[data-map-record]')].some(record => !record.hidden);
     for (const vendor of vendors) {
-      const visible = [...vendor.querySelectorAll('[data-map-record]')].filter(record=>!record.hidden);
+      const visible = [...vendor.querySelectorAll('[data-map-record]')].filter(record => !record.hidden);
       vendor.hidden = visible.length === 0;
       const row = root.querySelector(`[data-map-vendor-row="${vendor.dataset.mapVendor}"]`);
       row.hidden = vendor.hidden;
@@ -533,65 +685,121 @@ function initializePatentMap() {
       if (summaryRow) {
         summaryRow.hidden = vendor.hidden;
         const countBadge = summaryRow.querySelector('[data-map-summary-count]');
-        if (countBadge) countBadge.textContent = `${visible.length} ${en ? 'Publications' : '份公報'}`;
+        if (countBadge) countBadge.textContent = `${visible.length} ${copy.publicationsUnit}`;
       }
       for (const cell of row.querySelectorAll('[data-map-cell]')) {
-        const hits = visible.filter(record=>record.closest('[data-map-family]').dataset.mapTechnology === cell.dataset.mapCell);
+        const hits = visible.filter(record => record.closest('[data-map-family]').dataset.mapTechnology === cell.dataset.mapCell);
         const link = cell.querySelector('a');
         if (link) {
           link.hidden = !hits.length;
           link.textContent = hits.length;
-          if (hits.length) link.setAttribute('href',`#${hits[0].closest('[data-map-family]').id}`);
-          link.setAttribute('aria-label',`${vendor.querySelector('h3').textContent.trim()} · ${cell.dataset.mapCell} · ${hits.length} ${en?'records':'筆紀錄'}`);
+          if (hits.length) link.setAttribute('href', `#${hits[0].closest('[data-map-family]').id}`);
+          link.setAttribute('aria-label', `${vendor.querySelector('h3').textContent.trim()} · ${cell.dataset.mapCell} · ${hits.length} ${copy.recordsUnit}`);
         }
       }
     }
-    const visible = records.filter(record=>!record.hidden);
-    const unique = new Set(visible.map(record=>record.id.split('-').at(-1))).size;
-    count.textContent = en
-      ? `${visible.length} / ${records.length} records · ${unique} distinct publications · ${vendors.filter(v=>!v.hidden).length} companies`
-      : `${visible.length}／${records.length} 筆紀錄 · ${unique} 個不同公報 · ${vendors.filter(v=>!v.hidden).length} 家廠商`;
+    const visible = records.filter(record => !record.hidden);
+    const unique = new Set(visible.map(record => record.dataset.mapId || record.id.split('-').at(-1))).size;
+    count.textContent = copy.countSummary(visible.length, records.length, unique, vendors.filter(v => !v.hidden).length);
     root.querySelector('#nvm-map-empty').hidden = visible.length > 0;
-    const filtered = controls.some(([control])=>control.value.trim());
+    const filtered = controls.some(([control]) => control.value.trim());
     results.hidden = !filtered || !visible.length;
-    for (const item of resultLinks) item.hidden = document.getElementById(item.dataset.mapResult).hidden;
-    for (const link of root.querySelectorAll('[data-map-return]')) {
-      link.setAttribute('href',results.hidden ? '#nvm-map-heading' : '#nvm-map-results');
-      link.textContent = results.hidden ? (en ? 'Back to map search' : '返回地圖搜尋') : (en ? 'Back to matching publications' : '返回公報結果');
+
+    resultsLimit = RESULT_BATCH_SIZE;
+    activeMatchingItems = [];
+    activeNonMatchingItems = [];
+    for (const item of resultLinks) {
+      if (document.getElementById(item.dataset.mapResult).hidden) activeNonMatchingItems.push(item);
+      else activeMatchingItems.push(item);
     }
+    const sortMode = sort?.value || '';
+    activeMatchingItems.sort((a, b) => {
+      const idA = a.dataset.mapId || '';
+      const idB = b.dataset.mapId || '';
+      if (sortMode === 'priority-desc') return compareDatesDesc(a.dataset.mapPriority || '', b.dataset.mapPriority || '', idA, idB);
+      if (sortMode === 'priority-asc') return compareDatesAsc(a.dataset.mapPriority || '', b.dataset.mapPriority || '', idA, idB);
+      if (sortMode === 'pubdate-desc') return compareDatesDesc(a.dataset.mapPubdate || '', b.dataset.mapPubdate || '', idA, idB);
+      if (sortMode === 'id-asc') return idA.localeCompare(idB) || Number(a.dataset.defaultOrder) - Number(b.dataset.defaultOrder);
+      return Number(a.dataset.defaultOrder) - Number(b.dataset.defaultOrder);
+    });
+    if (resultsList) {
+      const fragment = document.createDocumentFragment();
+      for (const item of activeMatchingItems) fragment.append(item);
+      for (const item of activeNonMatchingItems) fragment.append(item);
+      resultsList.append(fragment);
+    }
+    renderResultBatch(false);
+
+    for (const link of root.querySelectorAll('[data-map-return]')) {
+      link.setAttribute('href', results.hidden ? '#nvm-map-heading' : '#nvm-map-results');
+      link.textContent = results.hidden ? copy.backToSearch : copy.backToResults;
+    }
+
+    syncTimeline(visible);
   }
   function reset(fromControls = false) {
     for (const [control] of controls) control.value = '';
     apply(); writeURL(fromControls);
   }
-  form.hidden = false;
-  form.addEventListener('submit',event=>event.preventDefault());
-  form.addEventListener('reset',event=>{event.preventDefault();reset(true);query.focus();});
-  root.querySelector('[data-map-reset]')?.addEventListener('click',()=>{reset(true);query.focus();});
-  query.addEventListener('keydown',event=>{if(event.key==='Escape'&&query.value){event.preventDefault();query.value='';apply();writeURL(true);}});
-  query.addEventListener('input',()=>{apply();writeURL(true);});
-  for (const select of [company,technology,status]) select.addEventListener('change',()=>{apply();writeURL(true);});
-  root.querySelector('.nvm-entity-pills')?.addEventListener('click',event=>{
-    const pill=event.target.closest('a[href^="#vendor-"]');
-    if(!pill)return;
-    const target=document.getElementById(pill.getAttribute('href').slice(1));
-    if(target)setTimeout(()=>{try{target.focus({preventScroll:true});}catch{target.focus();}},100);
-  });
-  window.addEventListener('popstate',()=>{readURL();apply();});
-  readURL(); apply();
-  return {reveal(anchor) {
+  function reveal(anchor) {
     if (!anchor || !root.contains(anchor) || anchor === root) return;
     if (anchor === results) {
-      if (!records.some(record=>!record.hidden)) reset();
+      if (!records.some(record => !record.hidden)) reset();
       results.hidden = false;
       return;
     }
     for (let element = anchor; element && element !== root; element = element.parentElement) {
       if (element.hidden) {
         reset();
-        count.textContent += en ? ' · Filters cleared to show the linked record.' : ' · 已清除篩選以顯示連結內容。';
+        count.textContent += copy.clearedNote;
         break;
       }
     }
-  }};
+  }
+  syncTimeline();
+  form.hidden = false;
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', event => { event.preventDefault(); reset(true); query.focus(); });
+  root.querySelector('[data-map-reset]')?.addEventListener('click', () => { reset(true); query.focus(); });
+  resultsMore?.addEventListener('click', () => {
+    resultsLimit += RESULT_BATCH_SIZE;
+    renderResultBatch(true);
+  });
+  query.addEventListener('keydown', event => { if (event.key === 'Escape' && query.value) { event.preventDefault(); query.value = ''; apply(); writeURL(true); } });
+  query.addEventListener('input', () => { apply(); writeURL(true); });
+  for (const select of [company, technology, status, tier, pubType, sort].filter(Boolean)) {
+    select.addEventListener('change', () => { apply(); writeURL(true); });
+  }
+  root.querySelector('.nvm-entity-pills')?.addEventListener('click', event => {
+    const pill = event.target.closest('a[href^="#vendor-"]');
+    if (!pill) return;
+    const target = document.getElementById(pill.getAttribute('href').slice(1));
+    if (target) setTimeout(() => { try { target.focus({ preventScroll: true }); } catch { target.focus(); } }, 100);
+  });
+  root.addEventListener('click', async event => {
+    const button = event.target.closest('[data-map-copy-link]');
+    if (!button) return;
+    const targetId = button.dataset.mapCopyLink;
+    const url = new URL(location.href);
+    url.hash = targetId;
+    const statusEl = button.parentElement?.querySelector('.nvm-map-copy-status');
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url.href);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+    if (statusEl) {
+      statusEl.textContent = copied ? copy.linkCopied : copy.linkFallback(targetId);
+      clearTimeout(Number(statusEl.dataset.timerId || 0));
+      const timerId = setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      statusEl.dataset.timerId = String(timerId);
+    }
+  });
+  window.addEventListener('popstate', () => { readURL(); apply(); });
+  readURL(); apply();
+  return { reveal, syncTimeline };
 }

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "d693772c5522699da70b",
+  "version": "11e855eb8d3f3428b85f",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -230,7 +230,7 @@ self.NVMOfflineManifest = {
     "cxl-memory-pooling-simulator.js": "b184d73477e868fea03f20fbf798753f76917cd41aaec329b91631b3036e33f0",
     "data/ai-nvm-opportunities-knowledge.json": "59d32fe8e88e96654440951b1ec176161e28855a21019162d3c58cd17d4108a1",
     "data/named-nvm-comparison.json": "69f18cd39e195164c8139e9079d4c8df2647a8c74b3ff826c667304f12330de1",
-    "data/nvm-search-index.js": "5a942f9209221a6310a7115bb3c52d97d647d0ed6e83827684eba0769fff3629",
+    "data/nvm-search-index.js": "356335a268992189ba3c8d7cc49392368cc401e73aa47d63394d597c82229737",
     "deep-space-sel-retention-simulator.js": "985d2a85214e0971b7bab09c5cd087489487559217980bba4be9769c4336897f",
     "deferred-backgrounds.js": "a74dc489a74403e27ade20c4d0d16306d4d2f00c0f697cbff9662908ce0371a4",
     "demura-lut-calculator.js": "db3216b95b1e03e0f559d94139e72ca03aa11a00b8f2dc7ce098ba24fd185084",
@@ -257,7 +257,7 @@ self.NVMOfflineManifest = {
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
-    "index.html": "e900c843c176f50de2bce8266b32895f1fe92b66cc9b916caeb9a73a8ad71735",
+    "index.html": "221a3e7e5cba4223f1e9e6dbf585f2f8793da6708be412d21e45e9fbb2ff4d24",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "fdba4eb1a1c6a578c30bb72b9f79316a442557939c3b44ec62789b1ead374257",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
@@ -286,13 +286,13 @@ self.NVMOfflineManifest = {
     "nvm-engineering-diagrams.js": "9ed012d9b96353e1547fe46192e3b35e1a260950cff33783f937f7aa48cbbddf",
     "nvm-industry-research.css": "94169f1d221d75104a7319834d7775159e2b956862f2cba4acfff40c0380051a",
     "nvm-ip-cells.css": "30752fed351f32bd9b7a685050b503dc9ecaa799a259c248ccfd1c131a89074a",
-    "nvm-patent-discovery.js": "fae7d9ff4bdec525437bc9bb60f68cde7593759b3009e1ff4fb7617cbde5234d",
+    "nvm-patent-discovery.js": "a072345c5e210c6e4710a6a55fe42850c2dd35c31ed682726fb3a9c1a2ac60d6",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "3d579377094d266c3ba1d4b5f0d80f4ccc9cee2316aa27f93621db9cc0753a68",
+    "nvm-technology-atlas-zh.html": "2e6b65e8bf48482a62ce67dfd3cc0550851fd0469f0e63662a1c5d9e4fc05044",
     "nvm-technology-atlas.css": "7f3b3809ea7001c2f545ee57582d88c058acd3c6279e8373691e87d7936b69d8",
-    "nvm-technology-atlas.html": "9a3220ecaa32c5ae919d213155315aefb2d1228c42b7dc5b39b2f8d4667c1075",
-    "nvm-technology-atlas.js": "b6e34facbea516ca04103ef7745be7e9d64263fb67962284f086f48e2d1e1965",
-    "nvm-vendor-patent-maps.css": "bc697389ddd0409ef87caa0adf9855009265bd2951e0f0910ba29b9f3b8bb51b",
+    "nvm-technology-atlas.html": "a9c5c7f13a1fab27ba5e87faaefe2ed83a76ae12f64689b30cf1e9ab15ce7d6a",
+    "nvm-technology-atlas.js": "0c241f7c1733eb0c202da38f2bfc69fbf5173cfa58c6fa21d0750f0a1e305036",
+    "nvm-vendor-patent-maps.css": "8610666bd664d034c046bc47201177aa7e1ef0f535ef1cccbc6c73e5198bd28c",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
     "oip-secure-storage.html": "eac3966f627f8b54791d9b1871238e207436e7b680606212cfaacc18c6e2861c",
     "pqc-hardware-rot-ledger-simulator.js": "c8f8cac4efa34774688d6ee46fe19eafdda578097ce6bd607d4950eaec1a50a3",
@@ -308,7 +308,7 @@ self.NVMOfflineManifest = {
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
     "research.js": "7d9f0103a110ecb4bdcbfaa9ab0d51b64beffb2e22a6d1c1683c3e1bce4f1d61",
-    "search-controller.js": "d19fc579fcea090b2e7cb8743b48dc639f7b29235efaa3a97c728161b269eac0",
+    "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
     "secure-storage.html": "c64b6abed4380db1eb2a5c461da8b9dae0657c0547cf5b9bb890ccc13df67c38",
     "security-assurance.html": "ae21651147b4fe0c0b5c84a0fc08e35e1c6811c227e78580acb544e17c596230",
     "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
@@ -350,5 +350,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 38951268
+  "totalBytes": 42547302
 };
