@@ -863,11 +863,101 @@
   overflow-wrap: break-word;
 }
 
+.nvm-vendor-landscape-table td p {
+  padding-right: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .nvm-landscape-patents {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.nvm-landscape-badge-strip {
+  display: flex;
   flex-wrap: wrap;
-  gap: 3px 5px;
+  gap: 4px 6px;
   align-items: center;
+}
+
+.nvm-landscape-badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.nvm-landscape-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 11px;
+  color: #087f86;
+  background: #f5fafb;
+  border: 1px solid #c8dbe6;
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+.nvm-landscape-ext-link:hover {
+  background: #087f86;
+  color: #ffffff;
+  border-color: #087f86;
+}
+
+.nvm-landscape-source-list {
+  list-style: none;
+  padding: 8px 0 0;
+  margin: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  border-top: 1px solid #dce8ef;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nvm-landscape-source-item {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #e3edf3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nvm-landscape-source-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.nvm-landscape-source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 3px;
+}
+
+.nvm-landscape-source-state {
+  font-size: 11px;
+  color: #456171;
+  font-weight: 600;
+}
+
+.nvm-landscape-source-title {
+  margin: 2px 0 4px;
+  font-size: 12px;
+  color: #1b3d52;
 }
 
 .nvm-landscape-vendor-no {
@@ -1079,8 +1169,24 @@
 .nvm-map-controls label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; font-weight: 650; min-width: 0; }
 .nvm-map-controls input, .nvm-map-controls select, .nvm-map-controls button { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid #91adb8; border-radius: 3px; background: white; color: #163f53; font: inherit; padding: 9px 10px; }
 .nvm-map-controls button { cursor: pointer; font-size: .85rem; }
-.nvm-map-record-actions { display: flex; justify-content: flex-end; margin: 8px 0 12px; }
+.nvm-map-record-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 16px; margin: 8px 0 12px; }
 .nvm-map-record-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; color: #00696d; text-underline-offset: 4px; }
+.nvm-map-copy-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; background: #ffffff; color: #123e59; border: 1px solid #b8cee0; border-radius: 3px; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; max-width: 100%; box-sizing: border-box; }
+.nvm-map-copy-link:hover { background: #edf6f5; border-color: #087f86; color: #087f86; }
+.nvm-map-copy-status { font-size: .82rem; color: #00696d; font-weight: 600; }
+.nvm-map-source-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 10px; }
+.nvm-evidence-tier-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 3px; line-height: 1.4; max-width: 100%; overflow-wrap: anywhere; }
+.nvm-tier-claim-reviewed { background: #e6f6f7; color: #075f64; border: 1px solid #9bd1d4; }
+.nvm-tier-metadata-verified { background: #edf4fb; color: #1a4b73; border: 1px solid #b6cde2; }
+.nvm-tier-legacy-front-verified { background: #f3f7f2; color: #26532c; border: 1px solid #bed6bd; }
+.nvm-tier-legacy-unverified { background: #fbf4e7; color: #765218; border: 1px solid #e4cca0; }
+.nvm-reread-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 3px; line-height: 1.4; background: #fff8eb; color: #7a5315; border: 1px solid #e0be83; max-width: 100%; overflow-wrap: anywhere; }
+[data-map-source-counts] dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 16px; margin: 12px 0; }
+[data-map-source-counts] dt { font-size: .8rem; color: #456171; }
+[data-map-source-counts] dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 700; color: #0f4c5c; }
+.nvm-map-results-summary { font-size: .88rem; font-weight: 600; color: #315a69; margin: 6px 0 10px; }
+.nvm-map-control-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.nvm-map-control-actions button { width: auto; min-width: 8rem; }
 #nvm-map-heading, #nvm-map-results { scroll-margin-top: var(--nvm-anchor-top,150px); }
 #nvm-map-count { min-height: 1.5em; margin: 14px 0; font-size: .88rem; font-weight: 650; color: #315a69; }
 .nvm-map-matrix-wrap { overflow-x: auto; border: 1px solid #c8d8df; border-radius: 4px; }
@@ -1142,7 +1248,7 @@
 .nvm-map-evidence h3 { font-size: 1.05rem; margin: 0 0 8px; }
 .nvm-map-evidence p { margin: 8px 0 0; }
 #patent-maps :is(input,select,button,a,[tabindex]):focus-visible { outline: 3px solid #a15d17; outline-offset: 3px; }
-#patent-maps :is(.nvm-vendor-study,.nvm-patent-portfolio-group,.nvm-vendor-patent-card,.nvm-map-evidence,#nvm-map-dossiers) { scroll-margin-top: var(--nvm-anchor-top,150px); }
+#patent-maps :is(.nvm-vendor-study,.nvm-patent-portfolio-group,.nvm-vendor-patent-card,.nvm-map-evidence,#nvm-map-dossiers,#nvm-entity-nav,#nvm-priority-timeline,#nvm-discovery-search) { scroll-margin-top: var(--nvm-anchor-top,150px); }
 #patent-maps :is(p,dd,h3,h4,h5,h6,.nvm-patent-card-badges) { overflow-wrap: anywhere; }
 #patent-maps .nvm-patent-card-body { margin: 0; }
 @media (max-width: 1100px) {
@@ -1157,8 +1263,14 @@
   .nvm-map-stats dt { font-size: .65rem; min-height: 2.8em; }
   .nvm-map-stats dd { font-size: 1.6rem; }
   .nvm-map-controls { padding: 14px; gap: 12px; }
+  #patent-maps .nvm-map-controls { grid-template-columns: minmax(0, 1fr); }
   .nvm-map-controls label { font-size: .8rem; }
   .nvm-map-controls select { padding-inline: 5px; }
+  .nvm-map-controls button { max-width: 100%; width: 100%; }
+  .nvm-map-control-actions { flex-direction: column; align-items: stretch; }
+  .nvm-map-control-actions button { width: 100%; max-width: none; }
+  .nvm-map-record-actions { flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; }
+  [data-map-source-counts] dl { grid-template-columns: minmax(0, 1fr); }
   .nvm-map-evidence { padding: 16px; }
 
   /* 矩陣表格卡片化：確保在窄螢幕下無任何單元格超出視窗邊界 */
@@ -1289,6 +1401,7 @@
 /* 申請公開案與其他未核定狀態保留獨立呈現。 */
 .nvm-status-unverified, .nvm-patent-tag-unverified { color: #735318; background: #fff4d5; }
 .nvm-card-unverified { border-left-color: #a77c2b; }
+.nvm-card-tier-claim-reviewed.nvm-card-unverified { border-left-color: #087f86; }
 
 /* 全球 14 家廠商專利全景矩陣樣式 */
 .nvm-map-summary-matrix-wrap {
@@ -1410,6 +1523,11 @@
 .nvm-timeline-wrap text { font: 500 13px/1 system-ui, "Microsoft JhengHei", sans-serif; fill: #334155; }
 .nvm-timeline-grid { stroke: #e2e8f0; stroke-width: 1; }
 .nvm-timeline-lane { stroke: #eef2f5; stroke-width: 1; }
+.nvm-timeline-dot { cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+.nvm-timeline-dot:hover, .nvm-timeline-dot:focus-visible { outline: none; stroke: #0f3047; stroke-width: 2px; }
+.nvm-timeline-dot.is-dimmed, g[data-timeline-vendor].is-dimmed { opacity: 0.16; }
+.nvm-timeline-dot.is-highlighted { stroke: #0f3047; stroke-width: 1.4px; }
+.nvm-timeline-filter-status { font-size: .88rem; font-weight: 600; color: #315a69; margin: 8px 0; min-height: 1.4em; }
 .nvm-timeline-dot[data-status="active"] { fill: #199451; }
 .nvm-timeline-dot[data-status="expired"] { fill: #bf7e24; }
 .nvm-timeline-dot[data-status="unverified"] { fill: #ffffff; stroke: #735318; stroke-width: 1.4; }
@@ -1430,7 +1548,9 @@
 .nvm-discovery-search-result h5 { margin: 0 0 8px; font-size: 1rem; }
 .nvm-discovery-search-result p { margin: 4px 0; line-height: 1.6; }
 .nvm-discovery-search-boundary, .nvm-discovery-search [data-discovery-scope] { color: #456171; font-size: .88rem; }
-.nvm-discovery-search [data-discovery-company] { max-width: 100%; }
+.nvm-discovery-formal-link { font-size: .88rem; font-weight: 600; color: #163f53; }
+.nvm-discovery-formal-link a { color: #00696d; text-underline-offset: 4px; }
+.nvm-discovery-search [data-discovery-company], .nvm-discovery-search [data-discovery-kind] { max-width: 100%; }
 .nvm-discovery-search [hidden] { display: none !important; }
 @media (max-width: 700px) {
   .nvm-discovery-search .nvm-map-controls { grid-template-columns: minmax(0,1fr); }
