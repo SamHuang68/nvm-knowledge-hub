@@ -117,6 +117,33 @@
       background: rgba(196, 165, 116, 0.1); border: 1px solid rgba(196, 165, 116, 0.25);
       font: 700 10px/1 'IBM Plex Mono', monospace; color: #785021; letter-spacing: 0.06em;
     }
+    @media (max-width: 640px) {
+      html body .site-header a.brand { gap: 8px !important; min-width: 0; }
+      html body .site-header .brand-copy small { display: none !important; }
+    }
+    @media (max-width: 500px) {
+      html body .site-header .search-trigger > span { display: none; }
+    }
+    @media (max-width: 480px) {
+      html body header.site-header .header-actions { gap: 6px !important; }
+    }
+    @media (max-width: 1320px) {
+      html body .site-header .menu-button span {
+        width: 18px !important;
+        height: 2px !important;
+        transform: none !important;
+        display: block !important;
+        background: currentColor !important;
+        border-radius: 1px !important;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      html body .site-header .menu-button[aria-expanded="true"] span:first-child {
+        transform: translateY(3.5px) rotate(45deg) !important;
+      }
+      html body .site-header .menu-button[aria-expanded="true"] span:last-child {
+        transform: translateY(-3.5px) rotate(-45deg) !important;
+      }
+    }
     .primary-nav {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
@@ -148,8 +175,8 @@
       font-weight: 400 !important;
     }
     .hero-title-phrase {
-      display: inline-block !important;
-      white-space: nowrap !important;
+      display: inline;
+      white-space: normal !important;
     }
     @media (max-width: 620px) {
       .studio-hero h1 {

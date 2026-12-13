@@ -89,6 +89,7 @@
     .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
     .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; z-index: 9999; background: #f8fafc; color: #b45309; padding: 10px 18px; border: 1px solid #f59e0b; border-radius: 4px; }
     .brand-mark svg { width: 32px; height: 32px; max-width: 32px; max-height: 32px; display: block; }
+    .site-breadcrumb { padding-block: 10px; }
 
     /* =========================================================================
        HERO COMPACT ARCHITECTURE (高度緊湊、留白極致收斂、防孤字均衡)
@@ -226,7 +227,7 @@
        ========================================================================= */
     .m3-stat-bridge {
       max-width: min(1780px, 97vw);
-      margin: -20px auto 14px;
+      margin: 16px auto 20px;
       padding: 0 var(--hub-keepout, 24px);
       position: relative;
       z-index: 10;
@@ -728,6 +729,31 @@
       50% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.1); }
     }
     .ecc-bit-node:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .decision-matrix-card [role="group"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        max-width: 100%;
+        width: 100%;
+      }
+      .decision-matrix-card [role="group"] button,
+      #hbm4-scrub-export-csv-btn {
+        max-width: 100%;
+        white-space: normal;
+        box-sizing: border-box;
+      }
+    }
+    @media (max-width: 480px) {
+      .decision-matrix-card button,
+      #hbm4-scrub-export-csv-btn {
+        max-width: 100%;
+        white-space: normal;
+        box-sizing: border-box;
+      }
+      #hbm4-scrub-export-csv-btn {
+        margin-left: 0 !important;
+      }
+    }
   </style>
   <link rel="stylesheet" href="model-boundaries.css">
 <!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="hub-auto-tune.css?v=20260929-v5" data-hub-shared-style="hub-auto-tune.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
@@ -815,8 +841,8 @@
       <div class="stat-strip-grid">
         <div class="stat-strip-card border-l-cyan">
           <div class="stat-top-meta">
-            <span class="pulse-chip-mini"></span>
             <span class="meta-code"><span data-lang="en">RULE #01 · AEC-Q100</span><span data-lang="zh">原則 #01 · AEC-Q100</span></span>
+            <span class="pulse-chip-mini"></span>
           </div>
           <div class="stat-val"><span data-lang="en">GRADE 0 CLASS</span><span data-lang="zh">Grade 0 等級</span></div>
           <div class="stat-label">

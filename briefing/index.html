@@ -65,6 +65,7 @@
   <!-- PWA Manifest -->
   <link rel="manifest" href="../site.webmanifest">
 
+  <link rel="stylesheet" href="../site-shell.css?v=20261102">
   <link rel="stylesheet" href="../hub.css?v=20260916-keepout">
   <style>
     body.briefing-page { margin: 0; }
@@ -85,6 +86,55 @@
       border-radius: 4px;
     }
     .briefing-page .menu-button i { display: block; flex-shrink: 0; width: 18px; height: 2px; background: currentColor; }
+    @media (min-width: 1321px) {
+      .briefing-page .site-header .menu-button { display: none !important; }
+    }
+    .briefing-page footer.hub-footer {
+      display: grid !important;
+      grid-template-columns: minmax(220px, 1.1fr) minmax(260px, 1.2fr) minmax(180px, 0.9fr);
+      align-items: center;
+      gap: 20px 32px;
+      padding: 32px var(--hub-keepout, 24px) !important;
+    }
+    .briefing-page footer.hub-footer > p:first-child {
+      margin: 0;
+      text-align: left;
+    }
+    .briefing-page footer.hub-footer > div {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    .briefing-page footer.hub-footer > div a {
+      color: #334155;
+      text-decoration: none;
+      font: 600 10px/1.4 "IBM Plex Mono", monospace;
+      letter-spacing: 0.08em;
+    }
+    .briefing-page footer.hub-footer > p:nth-of-type(2) {
+      margin: 0;
+      text-align: right;
+    }
+    .briefing-page footer.hub-footer .ai-media-note {
+      grid-column: 1 / -1;
+      margin: 0 !important;
+      padding-top: 12px;
+      border-top: 1px solid rgba(196, 165, 116, 0.18);
+      text-align: left;
+    }
+    @media (max-width: 1080px) {
+      .briefing-page footer.hub-footer {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .briefing-page footer.hub-footer > div {
+        justify-content: flex-start;
+      }
+      .briefing-page footer.hub-footer > p:nth-of-type(2) {
+        text-align: left;
+      }
+    }
     @media (max-width: 600px) {
       html body.briefing-page .site-header {
         grid-template-columns: minmax(0, 1fr) auto !important;
@@ -114,9 +164,9 @@
     
     /* 簡報專屬樣式 */
     .briefing-hero {
-      padding: 60px 24px 36px;
+      padding: clamp(36px, 4.5vw, 56px) var(--hub-keepout, 24px) 28px;
       text-align: center;
-      max-width: 1080px;
+      max-width: 1240px;
       margin: 0 auto;
     }
     .briefing-badge {
@@ -188,12 +238,13 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto 40px;
       padding: 0 16px;
     }
     .filter-btn {
-      padding: 8px 14px;
+      padding: 8px 12px;
+      white-space: nowrap;
       font-family: var(--font-mono, monospace);
       font-size: 11px;
       letter-spacing: 0.05em;
@@ -203,6 +254,29 @@
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.2s ease;
+    }
+    @media (max-width: 960px) {
+      .briefing-filter-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .filter-btn {
+        width: 100%;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.35;
+        padding: 8px 10px;
+      }
+    }
+    @media (max-width: 540px) {
+      .briefing-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .filter-btn:hover {
       border-color: #785021;
@@ -219,7 +293,7 @@
     .briefing-grid {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 0 20px 80px;
+      padding: 0 var(--hub-keepout, 24px) 72px;
       display: grid;
       gap: 32px;
     }
