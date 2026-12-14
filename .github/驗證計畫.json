@@ -2,8 +2,10 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "bfe7f8e604615ccd0d0c939a0e1f04d214f17ae4",
-  "documentation": [],
+  "baseCommit": "e790901567341a22fe4d8f613fbbefd0934f0f03",
+  "documentation": [
+    "docs/網站分階段優化紀錄-20261008.md"
+  ],
   "cases": [
     {
       "id": "JS 語法",
@@ -17,45 +19,16 @@
       ],
       "changes": [
         "data/offline-manifest.js",
-        "scripts/儲存狀態圖解.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.js"
+        "hub-pick.js",
+        "scripts/verify-hub-pick.mjs"
       ],
       "inputs": [
         "data/offline-manifest.js",
+        "hub-pick.js",
         "scripts/check-js-syntax.mjs",
-        "scripts/儲存狀態圖解.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.js"
+        "scripts/verify-hub-pick.mjs"
       ],
-      "reason": "確認本次修改的圖解產生器、互動腳本與驗證腳本皆可正確解析。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "首頁圖解生成同步",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-knowledge-hub-home.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-knowledge-hub-home.mjs"
-      ],
-      "changes": [
-        "index.html",
-        "scripts/儲存狀態圖解.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-catalog.json",
-        "index.html",
-        "scripts/build-knowledge-hub-home.mjs",
-        "scripts/儲存狀態圖解.mjs"
-      ],
-      "reason": "確認首頁儲存狀態圖解與產生器輸出一致。",
+      "reason": "確認新增的選單腳本與驗證腳本可正確解析。",
       "prepare": [
         "node"
       ],
@@ -76,55 +49,185 @@
         "data/offline-manifest.js"
       ],
       "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "index.html",
+        "hub-pick.css",
+        "hub-pick.js",
+        "memory-physics.html",
         "scripts/build-offline-manifest.mjs",
-        "儲存狀態導讀.css",
-        "儲存狀態導讀.js"
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
-      "reason": "確認離線資源清單雜湊與修改後首頁、樣式與腳本一致。",
+      "reason": "確認離線資源清單納入 hub-pick 兩個檔案，雜湊與修改後頁面一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "儲存狀態導讀互動與跨寬度驗證",
+      "id": "共用樣式區塊同步",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證導讀分享與焦點.mjs"
+        "scripts/build-shared-styles.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/驗證導讀分享與焦點.mjs"
+        "scripts/build-shared-styles.mjs"
       ],
       "changes": [
-        "index.html",
-        "scripts/儲存狀態圖解.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.css",
-        "儲存狀態導讀.js"
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "memory-physics.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
-        "index.html",
-        "nvm-technology-atlas.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "memory-physics.html",
+        "scripts/build-shared-styles.mjs",
+        "scripts/hub-shared-styles.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "hub-pick 標籤插在共用樣式尾段之前，確認尾段區塊仍與產生器一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "雙語靜態投影",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "memory-physics.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "memory-physics.html",
+        "scripts/check-bilingual-purity.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "確認新增的 data-pick-* 屬性不造成英文頁殘留中文。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "選項比較選單互動與跨寬度驗證",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-hub-pick.mjs"
+      ],
+      "targets": [
+        "scripts/verify-hub-pick.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "hub-pick.css",
+        "hub-pick.js",
+        "memory-physics.html",
+        "scripts/verify-hub-pick.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "hub-pick.css",
+        "hub-pick.js",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/儲存狀態圖解.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.css",
-        "儲存狀態導讀.js"
+        "scripts/verify-hub-pick.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
-      "reason": "驗證 01/02/03 階段按鈕點擊切換、對應 Cell State 狀態提示與 SVG 覆蓋層變化、雙語與 1440/390/320 零溢出。",
+      "reason": "7 頁 12 組：只顯示一項、逐項切換、全部展開、圖與畫布有寬度、圖解文字無描邊、1440／390 與中英文零溢出零錯誤，深層連結會切換並對齊。",
       "prepare": [
         "node",
         "browser"
       ],
-      "timeoutSeconds": 300
+      "timeoutSeconds": 420
     },
     {
-      "id": "發布譜系與閘門檢查",
+      "id": "首次繪製版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-first-paint.mjs"
+      ],
+      "targets": [
+        "scripts/verify-first-paint.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "hub-pick.css",
+        "hub-pick.js",
+        "memory-physics.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "hub-pick.css",
+        "hub-pick.js",
+        "memory-physics.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-first-paint.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "確認加入選單後各頁首次繪製檢查仍通過。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 420
+    },
+    {
+      "id": "發布閘門檢查",
       "kind": "command",
       "command": [
         "node",
@@ -134,13 +237,27 @@
         "scripts/check-release-gates.mjs"
       ],
       "changes": [
-        "data/release-lineage.json"
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "data/release-lineage.json",
+        "memory-physics.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
         "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "memory-physics.html",
+        "scripts/check-release-gates.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
-      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
+      "reason": "確認修改後頁面仍符合公開內容與標題閘門。",
       "prepare": [
         "node"
       ],
