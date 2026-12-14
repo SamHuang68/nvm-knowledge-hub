@@ -59,6 +59,29 @@
         "browser"
       ],
       "timeoutSeconds": 600
+    },
+    {
+      "id": "發布閘門檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "合併 main 後重新產生發布譜系；確認仍符合閘門。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
     }
   ]
 }
