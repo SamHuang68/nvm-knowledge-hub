@@ -41,11 +41,11 @@ test('用戶端原始碼不使用任何持久化 API', () => {
 });
 
 // ---------- service worker ----------
-function loadServiceWorker() {
+function loadServiceWorker(swPath = '/sw.js') {
   const listeners = {};
   const manifest = fs.readFileSync(path.join(root, 'data/offline-manifest.js'), 'utf8');
   const self = {
-    location: { href: `${ORIGIN}/sw.js` },
+    location: { href: `${ORIGIN}${swPath}` },
     addEventListener: (type, fn) => { listeners[type] = fn; },
   };
   const context = vm.createContext({ self, URL, Headers, Response, TextEncoder, Map, Set, Promise, Error,
@@ -69,6 +69,21 @@ test('service worker 對 /api/ 端點直通，不回應也不快取；一般資�
   assert.equal(dispatch('GET', `${ORIGIN}/api/reading-events?x=1`), null);
   const control = dispatch('GET', `${ORIGIN}/reading-depth.js`);
   assert.ok(control, '一般 GET 仍交由 service worker');
+  await control;
+});
+
+test('子路徑部署：/nvm-knowledge-hub/sw.js 對同一子路徑的 api/ 直通', async () => {
+  const { fetch: onFetch } = loadServiceWorker('/nvm-knowledge-hub/sw.js');
+  const dispatch = (method, url) => {
+    let responded = null;
+    onFetch({ request: { method, url, mode: 'cors', cache: 'default', headers: new Headers() },
+      respondWith: value => { responded = Promise.resolve(value).catch(() => null); } });
+    return responded;
+  };
+  assert.equal(dispatch('POST', `${ORIGIN}/nvm-knowledge-hub/api/reading-events`), null);
+  assert.equal(dispatch('GET', `${ORIGIN}/nvm-knowledge-hub/api/reading-events`), null);
+  const control = dispatch('GET', `${ORIGIN}/nvm-knowledge-hub/reading-depth.js`);
+  assert.ok(control, '子路徑內的一般 GET 仍交由 service worker');
   await control;
 });
 
@@ -139,7 +154,9 @@ test('Pages Function 拒絕不合格的批次且不寫入任何資料', async ()
     ['深度門檻', mutate(p => { p.events[0].depth = 30; }), 400],
     ['深度字串', mutate(p => { p.events[0].depth = '50'; }), 400],
     ['章節含文字', mutate(p => { p.events[1].section = 'Read this heading'; }), 400],
-    ['章節過長', mutate(p => { p.events[1].section = 'a'.repeat(97); }), 400],
+    ['章節過長', mutate(p => { p.events[1].section = 'a'.repeat(65); }), 400],
+    ['章節含非 ASCII', mutate(p => { p.events[1].section = '章節-1'; }), 400],
+    ['章節含重音字母', mutate(p => { p.events[1].section = 'r\u00e9sum\u00e9'; }), 400],
     ['負的時間', mutate(p => { p.events[2].activeMs = -1; }), 400],
     ['小數時間', mutate(p => { p.events[2].activeMs = 1.5; }), 400],
     ['超過一天', mutate(p => { p.events[2].activeMs = 86400001; }), 400],
@@ -156,7 +173,36 @@ test('Pages Function 拒絕不合格的批次且不寫入任何資料', async ()
   const { points, env } = recorder();
   assert.equal((await onRequest({ request: post(valid(), { 'Content-Type': 'application/x-www-form-urlencoded' }), env })).status, 415);
   assert.equal((await onRequest({ request: post(valid(), { Origin: 'https://evil.test' }), env })).status, 403);
+  assert.equal((await onRequest({ request: post(valid(), { Origin: 'null' }), env })).status, 403);
+  const noOrigin = new Request(`${ORIGIN}/api/reading-events`, { method: 'POST', body: JSON.stringify(valid()),
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' } });
+  assert.equal((await onRequest({ request: noOrigin, env })).status, 403, '缺少 Origin');
   assert.equal(points.length, 0);
+});
+
+test('Pages Function 在同一批內去除重複：每個門檻與章節一筆，閱讀時間只留序號最大者', async () => {
+  const { points, env } = recorder();
+  const event = (name, extra) => ({ name, path: '/memory-physics.html', lang: 'en', ...extra });
+  const body = { pageview: PAGEVIEW, events: [
+    event('scroll_depth', { depth: 25 }),
+    event('reading_time', { activeMs: 30000, seq: 1 }),
+    event('scroll_depth', { depth: 25 }),
+    event('section_visible', { section: 'h2-1' }),
+    event('reading_time', { activeMs: 90000, seq: 3 }),
+    event('scroll_depth', { depth: 50, lang: 'zh' }),
+    event('section_visible', { section: 'h2-1', lang: 'zh' }),
+    event('section_visible', { section: 'h2-2' }),
+    event('reading_time', { activeMs: 60000, seq: 2 }),
+    event('scroll_depth', { depth: 50 }),
+  ] };
+  assert.equal((await onRequest({ request: post(body), env })).status, 204);
+  assert.deepEqual(points.map(point => [point.blobs[0], point.blobs[2], point.blobs[4], ...point.doubles]), [
+    ['scroll_depth', 'en', '', 25, 0, 0],
+    ['section_visible', 'en', 'h2-1', 0, 0, 0],
+    ['scroll_depth', 'zh', '', 50, 0, 0],
+    ['section_visible', 'en', 'h2-2', 0, 0, 0],
+    ['reading_time', 'en', '', 0, 90000, 3],
+  ]);
 });
 
 test('Pages Function 對 POST 以外的方法回 405', async () => {
@@ -328,6 +374,87 @@ test('頁面隱藏時暫停計時，並在隱藏時送出最終累計', async ()
   await context.close();
 });
 
+test('背景分頁或預先轉譯時不量測；第一次可見後才開始，且只開始一次', async () => {
+  const hidden = "Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });";
+  const never = await open({ '/memory-physics.html': fixture() }, '/memory-physics.html', { init: hidden });
+  await never.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frames(never.page);
+  await never.page.setViewportSize({ width: 900, height: 700 });
+  await frames(never.page);
+  await setVisibility(never.page, 'hidden');
+  await pagehide(never.page);
+  await never.page.waitForTimeout(100);
+  assert.equal((await beacons(never.page)).length + never.posted.length, 0, '從未被看見的背景分頁不送任何事件');
+  await never.context.close();
+
+  const later = await open({ '/memory-physics.html': fixture() }, '/memory-physics.html', { init: hidden });
+  await frames(later.page);
+  await setVisibility(later.page, 'visible');
+  await frames(later.page);
+  await setVisibility(later.page, 'hidden');
+  await setVisibility(later.page, 'visible');
+  await later.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frames(later.page);
+  await pagehide(later.page);
+  const sent = await beacons(later.page);
+  assert.deepEqual(ofType(sent, 'scroll_depth').map(event => event.depth), [25, 50, 75, 100], '可見後開始量測');
+  const sections = ofType(sent, 'section_visible').map(event => event.section);
+  assert.ok(sections.length > 0 && new Set(sections).size === sections.length, '重複可見不會重複啟動');
+  await later.context.close();
+
+  const prerender = "Object.defineProperty(document, 'prerendering', { configurable: true, get: () => window.__prerendering !== false });";
+  const pre = await open({ '/memory-physics.html': fixture() }, '/memory-physics.html', { init: prerender });
+  await frames(pre.page);
+  await pre.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frames(pre.page);
+  await pre.page.evaluate(() => window.scrollTo(0, 0));
+  await frames(pre.page);
+  await pagehide(pre.page);
+  await pre.page.waitForTimeout(100);
+  assert.equal((await beacons(pre.page)).length, 0, '預先轉譯中不送事件');
+  await pre.page.evaluate(() => { window.__prerendering = false; document.dispatchEvent(new Event('prerenderingchange')); });
+  await frames(pre.page);
+  await pagehide(pre.page);
+  const activated = await beacons(pre.page);
+  assert.deepEqual(ofType(activated, 'scroll_depth'), [], '預先轉譯期間的捲動不補記');
+  assert.deepEqual(ofType(activated, 'section_visible').map(event => event.section), ['sec-1'], '啟用後才開始量測');
+  await pre.context.close();
+});
+
+test('對話框與 sr-only 的 H2 不追蹤，序號只在其餘 H2 之間計算；非 ASCII id 改用序號', async () => {
+  const extra = '<h2 class="sr-only">Screen reader only</h2><dialog open><h2 id="bc-zoom-title">Zoom</h2></dialog>'
+    + '<dialog><h2 id="nvm-engineering-zoom-title">Zoom</h2></dialog><section><h2 id="章節">Unicode id</h2></section>';
+  const html = fixture({ sections: 3 }).replace('<body>', '<body>' + extra);
+  const { page, context, errors } = await open({ '/nvm-technology-atlas.html': html }, '/nvm-technology-atlas.html');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y <= height; y += 400) {
+    await page.evaluate(top => window.scrollTo(0, top), y);
+    await frames(page);
+  }
+  await pagehide(page);
+  const sent = await beacons(page);
+  assert.deepEqual(ofType(sent, 'section_visible').map(event => event.section), ['h2-1', 'sec-1', 'h2-3', 'sec-3']);
+  assert.ok(!JSON.stringify(sent).includes('zoom-title') && !JSON.stringify(sent).includes('章節'));
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('閱讀時間超過一天時以一天上限送出，整批不會被端點拒絕', async () => {
+  const { page, context } = await open({ '/': fixture({ sections: 1, sectionHeight: 100 }) }, '/', { clock: true });
+  // 每 20 秒一次互動，讓閒置上限不介入；每步快轉 29 秒（每個計時器觸發一次），共約 25 小時。
+  await page.evaluate(() => setInterval(() => window.dispatchEvent(new Event('pointermove')), 20_000));
+  for (let step = 0; step < 3_100; step += 1) await page.clock.fastForward(29_000);
+  await pagehide(page);
+  const sent = await beacons(page);
+  assert.equal(maxActive(sent), 86_400_000);
+  for (const beacon of sent) {
+    const { points, env } = recorder();
+    assert.equal((await onRequest({ request: post(beacon.body), env })).status, 204);
+    assert.ok(points.length > 0);
+  }
+  await context.close();
+});
+
 test('每個 H2 只送一次，含 id 或序號、後補 H2 與 until-found 隱藏區塊', async () => {
   const body = '<div id="later"></div><div id="found" hidden="until-found"><h2 id="hidden-sec">Hidden heading</h2><div style="height:300px"></div></div>';
   const { page, context, errors } = await open({ '/technology-comparison.html': fixture({ sections: 5, body }) }, '/technology-comparison.html');
@@ -415,12 +542,15 @@ test('事件先排隊：10 秒或 pagehide 才送出，每批最多 50 筆', asy
 });
 
 test('sendBeacon 失敗時改用 keepalive fetch 送到同一端點', async () => {
-  const { page, context, posted } = await open({ '/': fixture({ sections: 1, sectionHeight: 100 }) }, '/', { init: 'window.__beaconResult = false;' });
+  const init = 'window.__beaconResult = false; const nativeFetch = window.fetch;'
+    + ' window.fetch = function (url, options) { window.__fetchCredentials = options && options.credentials; return nativeFetch.apply(this, arguments); };';
+  const { page, context, posted } = await open({ '/': fixture({ sections: 1, sectionHeight: 100 }) }, '/', { init });
   await pagehide(page);
   await page.waitForTimeout(300);
   assert.equal(posted.length, 1);
   assert.equal(posted[0].method, 'POST');
   assert.equal(posted[0].url, `${ORIGIN}/api/reading-events`);
+  assert.equal(await page.evaluate(() => window.__fetchCredentials), 'omit');
   assert.deepEqual(JSON.parse(posted[0].body).events.filter(e => e.name === 'scroll_depth').map(e => e.depth), [25, 50, 75, 100]);
   await context.close();
 });

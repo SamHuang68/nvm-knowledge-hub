@@ -15,7 +15,8 @@ const ROUTES = new Set(['/', '/404.html', '/ai-nvm-opportunities.html', '/automo
 const LANGUAGES = new Set(['en', 'zh']);
 const DEPTHS = new Set([25, 50, 75, 100]);
 const PAGEVIEW_ID = /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i;
-const SECTION_ID = /^[\p{L}\p{N}_:.-]{1,96}$/u;
+// 只收 ASCII 的 H2 id 或 h2-N 序號；與 reading-depth.js 同步。
+const SECTION_ID = /^[A-Za-z0-9_:.-]{1,64}$/;
 
 function empty(status, extra = {}) {
   return new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...extra } });
@@ -76,8 +77,9 @@ function dataPoint(pageview, event) {
 }
 
 export async function onRequestPost({ request, env }) {
+  // 瀏覽器的 POST 一律帶 Origin；缺少或不同源都拒絕。非瀏覽器用戶端可偽造，見 docs/reading-depth-tracking.md。
   const origin = request.headers.get('Origin');
-  if (origin !== null && origin !== new URL(request.url).origin) return empty(403);
+  if (origin === null || origin !== new URL(request.url).origin) return empty(403);
   const type = (request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
   if (type !== 'application/json' && type !== 'text/plain') return empty(415);
   let text;
@@ -89,12 +91,24 @@ export async function onRequestPost({ request, env }) {
   const { pageview, events } = payload;
   if (typeof pageview !== 'string' || !PAGEVIEW_ID.test(pageview)) return empty(400);
   if (!Array.isArray(events) || events.length === 0 || events.length > MAX_EVENTS) return empty(400);
-  const points = [];
+  // 同一批內每個深度門檻、每個章節只留一筆；閱讀時間只留序號最大的一筆。
+  const kept = [];
+  const seen = new Set();
+  let reading = null;
   for (const raw of events) {
     const event = normalizeEvent(raw);
     if (!event) return empty(400);
-    points.push(dataPoint(pageview.toLowerCase(), event));
+    if (event.name === 'reading_time') {
+      if (!reading || event.seq > reading.seq) reading = event;
+      continue;
+    }
+    const key = event.name === 'scroll_depth' ? 'depth:' + event.depth : 'section:' + event.section;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(event);
   }
+  if (reading) kept.push(reading);
+  const points = kept.map(event => dataPoint(pageview.toLowerCase(), event));
   const dataset = env && env.READING_EVENTS;
   // 預覽環境未設綁定時照常回 204，不讓頁面看到錯誤。
   if (dataset && typeof dataset.writeDataPoint === 'function') {

@@ -1,9 +1,11 @@
 // 閱讀深度基準實頁驗收：18 個公開頁面各載入 reading-depth.js 一次、捲動後送出正確路徑與語言的事件、
 // 不產生與本腳本相關的錯誤，且與擋下本腳本的同頁比較版面不變。另驗語言轉址、頁內切換語言與 service worker 控制下的送出。
+// 攔下的請求以瀏覽器實際帶的 Origin 與 Content-Type 交給 functions/api/reading-events.js，確認 sendBeacon 與 keepalive fetch 都得到 204。
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { startTestServer } from './test-server.mjs';
+import { onRequest } from '../functions/api/reading-events.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const { pages } = JSON.parse(fs.readFileSync(path.join(root, 'data/public-routes.json'), 'utf8'));
@@ -14,7 +16,7 @@ const note = (passed, label, detail = {}) => results.push({ passed: Boolean(pass
 const server = await startTestServer(root);
 const browser = await chromium.launch({ headless: true });
 
-async function load(url, { block = false, serviceWorkers = 'block' } = {}) {
+async function load(url, { block = false, serviceWorkers = 'block', init = '' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers });
   const page = await context.newPage();
   const posted = [];
@@ -23,9 +25,15 @@ async function load(url, { block = false, serviceWorkers = 'block' } = {}) {
   page.on('pageerror', error => errors.push(String(error.stack || error.message)));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text() + ' @ ' + (message.location()?.url || '')); });
   page.on('request', request => { if (/\/reading-depth\.js(?:\?|$)/.test(request.url())) scripts.push(request.url()); });
-  await context.route('**/api/reading-events', route => {
-    posted.push({ method: route.request().method(), url: route.request().url(), body: route.request().postData() });
-    return route.fulfill({ status: 204 });
+  if (init) await context.addInitScript(init);
+  await context.route('**/api/reading-events', async route => {
+    const request = route.request();
+    const headers = request.headers();
+    const forwarded = { 'Content-Type': headers['content-type'] || '' };
+    if (headers.origin) forwarded.Origin = headers.origin;
+    const response = await onRequest({ request: new Request(request.url(), { method: request.method(), body: request.postData(), headers: forwarded }), env: {} });
+    posted.push({ method: request.method(), url: request.url(), body: request.postData(), origin: headers.origin || null, status: response.status });
+    return route.fulfill({ status: response.status });
   });
   if (block) await context.route('**/reading-depth.js*', route => route.abort());
   await page.goto(server.base + url, { waitUntil: 'load' });
@@ -75,9 +83,10 @@ try {
     await run.page.waitForTimeout(400);
     const sent = events(run.posted);
     const sections = sent.filter(e => e.name === 'section_visible').length;
-    const h2 = await run.page.evaluate(() => document.getElementsByTagName('h2').length);
+    const h2 = await run.page.evaluate(() => [...document.getElementsByTagName('h2')].filter(h => !h.closest('dialog') && !h.classList.contains('sr-only')).length);
     note(loaded.tags === 1 && loaded.flag && run.scripts.length === (redirected ? 2 : 1), `${file}：reading-depth.js 每份文件載入一次`, { ...loaded, requests: run.scripts.length, final });
     note(run.posted.length > 0 && run.posted.every(p => p.method === 'POST' && new URL(p.url).pathname === '/api/reading-events'), `${file}：POST 到 /api/reading-events`, { requests: run.posted.length });
+    note(run.posted.every(p => p.origin === new URL(server.base).origin && p.status === 204), `${file}：帶同源 Origin，端點回 204`, { origins: [...new Set(run.posted.map(p => p.origin))], statuses: [...new Set(run.posted.map(p => p.status))] });
     note(sent.length > 0 && sent.every(e => e.path === expected && e.lang === language), `${file}：路徑 ${expected}、語言 ${language}`, { paths: [...new Set(sent.map(e => e.path + ':' + e.lang))] });
     note(sent.filter(e => e.name === 'scroll_depth').map(e => e.depth).join() === '25,50,75,100', `${file}：四個深度門檻各一次`, { depths: sent.filter(e => e.name === 'scroll_depth').map(e => e.depth) });
     note(h2 === 0 || sections > 0, `${file}：章節事件`, { h2, sections });
@@ -86,6 +95,13 @@ try {
     note(sameLayout(before, after), `${file}：版面與擋下本腳本時相同（容差 2px）`, { before: before.height, after: after.height });
     await run.context.close();
   }
+
+  // sendBeacon 不可用時改走 keepalive fetch（credentials: 'omit'）：同樣帶 Origin 且端點回 204。
+  const fallback = await load('memory-physics.html', { init: "Object.defineProperty(Navigator.prototype, 'sendBeacon', { configurable: true, value: () => false });" });
+  await pagehide(fallback.page);
+  await fallback.page.waitForTimeout(400);
+  note(fallback.posted.length > 0 && fallback.posted.every(p => p.origin === new URL(server.base).origin && p.status === 204), 'keepalive fetch 後備：帶 Origin，端點回 204', { requests: fallback.posted.length, statuses: fallback.posted.map(p => p.status) });
+  await fallback.context.close();
 
   // 中文全景頁在偏好為英文時轉址：只在最終頁追蹤。
   const routed = await load('nvm-technology-atlas-zh.html');
@@ -115,7 +131,8 @@ try {
   controlled.posted.length = 0;
   await pagehide(controlled.page);
   await controlled.page.waitForTimeout(400);
-  note(hasController && controlled.posted.length > 0 && events(controlled.posted).every(e => e.path === '/briefing/'), 'service worker 控制下仍送出 /briefing/ 事件', { hasController, requests: controlled.posted.length });
+  note(hasController && controlled.posted.length > 0 && events(controlled.posted).every(e => e.path === '/briefing/')
+    && controlled.posted.every(p => p.status === 204), 'service worker 控制下仍送出 /briefing/ 事件，端點回 204', { hasController, requests: controlled.posted.length });
   await controlled.context.close();
 } finally {
   await browser.close();

@@ -24,7 +24,9 @@
   const FLUSH_MS = 10000;
   const HEARTBEAT_MS = 30000;
   const MAX_BATCH = 50;
-  const SECTION_ID = /^[\p{L}\p{N}_:.-]{1,96}$/u;
+  const MAX_ACTIVE_MS = 24 * 60 * 60 * 1000;
+  // 與 functions/api/reading-events.js 同步；非 ASCII 的 id 改用序號。
+  const SECTION_ID = /^[A-Za-z0-9_:.-]{1,64}$/;
 
   // 依站根取相對路徑；/x、/x.html、/dir、/dir/、/dir/index.html 收斂成 public-routes 的正式形式。
   function canonical(file) {
@@ -76,16 +78,21 @@
       if (nav.sendBeacon && nav.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return;
     } catch {}
     try {
-      fetch(endpoint, { method: 'POST', body, keepalive: true, credentials: 'same-origin',
+      fetch(endpoint, { method: 'POST', body, keepalive: true, credentials: 'omit',
         headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
     } catch {}
+  }
+
+  // 背景分頁與預先轉譯中的頁面不算被看見。
+  function viewable() {
+    return document.visibilityState === 'visible' && document.prerendering !== true;
   }
 
   // ---- 實際閱讀時間 ----
   let activeMs = 0;
   let sentMs = 0;
   let seq = 0;
-  let visible = document.visibilityState === 'visible';
+  let visible = viewable();
   let lastTick = performance.now();
   let lastActivity = lastTick;
   // 只累計可見且未閒置的時間；閒置超過 30 秒時只算到最後活動 + 30 秒。
@@ -103,7 +110,8 @@
   }
   function snapshotReadingTime() {
     accumulate(performance.now());
-    const total = Math.floor(activeMs);
+    // 上限與端點一致，避免整批被拒。
+    const total = Math.min(MAX_ACTIVE_MS, Math.floor(activeMs));
     if (total <= sentMs) return;
     sentMs = total;
     seq += 1;
@@ -121,17 +129,22 @@
   for (const type of ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel']) {
     window.addEventListener(type, activity, { passive: true, capture: true });
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      visible = true;
-      lastTick = performance.now();
-      lastActivity = lastTick;
-    } else {
+  function onViewChange() {
+    if (viewable()) {
+      if (!visible) {
+        visible = true;
+        lastTick = performance.now();
+        lastActivity = lastTick;
+      }
+      maybeStart();
+    } else if (visible) {
       accumulate(performance.now());
       visible = false;
       flush(true);
     }
-  });
+  }
+  document.addEventListener('visibilitychange', onViewChange);
+  document.addEventListener('prerenderingchange', onViewChange);
   window.addEventListener('pagehide', () => {
     accumulate(performance.now());
     flush(true);
@@ -139,14 +152,17 @@
   // 從往返快取恢復時延續同一次瀏覽，計時從恢復時刻重新起算。
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    visible = document.visibilityState === 'visible';
+    visible = viewable();
     lastTick = performance.now();
     lastActivity = lastTick;
+    maybeStart();
   });
 
   // ---- 捲動深度 ----
   const reached = new Set();
+  let started = false;
   function measureDepth() {
+    if (!started) return;
     const doc = document.documentElement;
     const height = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
     const viewport = window.innerHeight || doc.clientHeight;
@@ -176,10 +192,14 @@
   // ---- H2 章節可見 ----
   const seenSections = new Set();
   const observed = new WeakSet();
+  // 放大圖對話框與 sr-only 的 H2 不是內文章節；序號只在其餘 H2 之間計算。
+  function trackedHeadings() {
+    return Array.prototype.filter.call(document.getElementsByTagName('h2'),
+      heading => !heading.closest('dialog') && !heading.classList.contains('sr-only'));
+  }
   function sectionKey(heading) {
     if (heading.id && SECTION_ID.test(heading.id)) return heading.id;
-    const index = Array.prototype.indexOf.call(document.getElementsByTagName('h2'), heading);
-    return 'h2-' + (index + 1);
+    return 'h2-' + (trackedHeadings().indexOf(heading) + 1);
   }
   const sectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -193,7 +213,7 @@
   }) : null;
   function observeHeadings() {
     if (!sectionObserver) return;
-    for (const heading of document.getElementsByTagName('h2')) {
+    for (const heading of trackedHeadings()) {
       if (observed.has(heading)) continue;
       observed.add(heading);
       sectionObserver.observe(heading);
@@ -210,7 +230,10 @@
     }, 250);
   }
 
-  function start() {
+  // 頁面第一次可見且不在預先轉譯中才開始量測；從未被看過的背景分頁不送任何事件。
+  function maybeStart() {
+    if (started || document.readyState === 'loading' || !viewable()) return;
+    started = true;
     observeHeadings();
     measureDepth();
     if ('MutationObserver' in window && document.body) {
@@ -218,6 +241,6 @@
     }
     if ('ResizeObserver' in window && document.body) new ResizeObserver(scheduleDepth).observe(document.body);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maybeStart, { once: true });
+  else maybeStart();
 })();
