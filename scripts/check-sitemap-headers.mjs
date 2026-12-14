@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = 'https://hub.samhuang68.org/';
 const failures = [];
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+// Windows 工作副本可能是 CRLF；JS 的 . 不吃 \r，先統一成 LF 再比對。
+const read = file => fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
 
 const sitemap = read('sitemap.xml');
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => ({

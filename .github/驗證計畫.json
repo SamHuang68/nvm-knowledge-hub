@@ -74,6 +74,30 @@
         "node"
       ],
       "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "本 PR 內容提交後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
     }
   ]
 }
