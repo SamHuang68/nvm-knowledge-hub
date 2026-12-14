@@ -38,7 +38,7 @@ NeoBit — 單元結構
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat：串聯 PMOS 嵌入式 EPROM 寫入偏壓專利](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat：與 I/O 裝置同結構的單層多晶矽 NVM 專利](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003：EE Times：0.35 µm NeoBit 編程 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -94,7 +94,7 @@ NeoBit — 單元結構
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat：串聯 PMOS 嵌入式 EPROM 寫入偏壓專利](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat：與 I/O 裝置同結構的單層多晶矽 NVM 專利](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003：EE Times：0.35 µm NeoBit 編程 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -142,7 +142,7 @@ NeoBit — 單元結構
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat：串聯 PMOS 嵌入式 EPROM 寫入偏壓專利](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat：與 I/O 裝置同結構的單層多晶矽 NVM 專利](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003：EE Times：0.35 µm NeoBit 編程 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -198,7 +198,7 @@ NeoBit — 單元結構
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat：串聯 PMOS 嵌入式 EPROM 寫入偏壓專利](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat：與 I/O 裝置同結構的單層多晶矽 NVM 專利](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003：EE Times：0.35 µm NeoBit 編程 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -753,7 +753,7 @@ Sidense 1T-Fuse — 單元結構
 
 - [ip-cfx-otpip：創飛芯 OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### 創飛芯 OTP（閘極氧化層擊穿教學例） — 寫入
 
@@ -794,7 +794,7 @@ OTP 沒有電性抹除回到絕緣態。
 
 - [ip-cfx-otpip：創飛芯 OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### 創飛芯 OTP（閘極氧化層擊穿教學例） — 抹除／還原限制
 
@@ -835,7 +835,7 @@ OTP 單元沒有回到完整氧化層的電性循環。
 
 - [ip-cfx-otpip：創飛芯 OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### 創飛芯 OTP（閘極氧化層擊穿教學例） — 讀取
 
@@ -876,7 +876,7 @@ OTP 單元沒有回到完整氧化層的電性循環。
 
 - [ip-cfx-otpip：創飛芯 OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### IP 單元取捨
 
@@ -898,7 +898,7 @@ Poly／金屬閘／金屬熔絲。熱輔助電遷移改變電阻，故意低於�
 - Fuse · 橘色路徑表示電遷移後的高阻熔絲，不是爆炸缺口。
 
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)
-- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — 寫入
 
@@ -938,7 +938,7 @@ poly／金屬閘／金屬熔絲都屬此家族，本圖不指定哪一種截面�
 I-fuse 不是 AntiFuse，也不是傳統爆炸式 eFuse。
 
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)
-- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — 抹除／還原限制
 
@@ -978,7 +978,7 @@ OTP 熔絲沒有回到低阻的電性循環。
 I-fuse 不是 AntiFuse，也不是傳統爆炸式 eFuse。
 
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)
-- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — 讀取
 
@@ -1018,7 +1018,7 @@ I-fuse 不是 AntiFuse，也不是傳統爆炸式 eFuse。
 I-fuse 不是 AntiFuse，也不是傳統爆炸式 eFuse。
 
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)
-- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/technology/i-fuse/)
 
 #### IP 單元取捨
 
@@ -1583,7 +1583,7 @@ FG 保有寫入後的淨負電荷。
 
 - [ymc-product：YMC：ymtp 邏輯製程 MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c：YMC：1T1C 核心技術](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://doi.org/10.1109/IEDM.2007.4418870)
 - [physics-btbt-carriers：Chu、Wu：BTBT 熱載子路徑](https://doi.org/10.1109/55.823576)
 - [physics-fg-hole-erase：IEEE：浮動閘極熱電洞抹除觀察](https://ieeexplore.ieee.org/document/748914/)
 
@@ -1601,7 +1601,7 @@ FG 保有寫入後的淨負電荷。
 
 - [ymc-product：YMC：ymtp 邏輯製程 MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c：YMC：1T1C 核心技術](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://doi.org/10.1109/IEDM.2007.4418870)
 
 #### CHI 寫入：電子進入浮動閘極
 
@@ -1706,7 +1706,7 @@ CG 與 FG 隔著電容介電層；模型的源／汲極間形成電子通道。
 
 - [ymc-product：YMC：ymtp 邏輯製程 MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c：YMC：1T1C 核心技術](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://doi.org/10.1109/IEDM.2007.4418870)
 - [physics-btbt-carriers：Chu、Wu：BTBT 熱載子路徑](https://doi.org/10.1109/55.823576)
 - [physics-fg-hole-erase：IEEE：浮動閘極熱電洞抹除觀察](https://ieeexplore.ieee.org/document/748914/)
 
@@ -1761,7 +1761,7 @@ Iref 與兩種狀態需有可辨識間距；圖中對照與前格固定相同。
 - [ymc-product：YMC：ymtp 邏輯製程 MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c：YMC：1T1C 核心技術](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
 - [ymc-pat-dahhi：YMC：DAHCI 寫入與 DAHHI 抹除變體](https://patents.google.com/patent/US20070158733A1/en)
-- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://doi.org/10.1109/IEDM.2007.4418870)
 
 #### IP 單元取捨
 
@@ -1987,7 +1987,7 @@ CMT 譜系只說明來歷，不新增物理。
 最高 10k 次是產品頁敘述，不是本圖保證。儲存節點材料未公開，不能拼接其他 MTP 的偏壓或光罩假設。
 
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 Actt LogicFlash MTP（CMT 譜系）
 
@@ -1999,7 +1999,7 @@ Actt LogicFlash MTP（CMT 譜系）
 - e− · 藍色圓點表示電子，數量只作電荷狀態示意。
 
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP（CMT 譜系） — 寫入
 
@@ -2039,7 +2039,7 @@ Actt LogicFlash MTP（CMT 譜系）
 SuperMTP 在原廠頁標為開發中，不納入本單元操作圖。
 
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP（CMT 譜系） — 抹除／還原限制
 
@@ -2079,7 +2079,7 @@ CMT 譜系只說明來歷，不新增物理。
 SuperMTP 在原廠頁標為開發中，不納入本單元操作圖。
 
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP（CMT 譜系） — 讀取
 
@@ -2119,7 +2119,7 @@ SuperMTP 在原廠頁標為開發中，不納入本單元操作圖。
 SuperMTP 在原廠頁標為開發中，不納入本單元操作圖。
 
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### IP 單元取捨
 
@@ -7240,7 +7240,7 @@ SET → RESET → SET
 
 這個循環說明狀態可再利用，不代表無限耐久。循環壽命、保持性、擾動與更新中斷行為都須核對目標產品，不能拼接不同實作的最高數字或偏壓配方。
 
-- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [EMG-P-PCM：相變記憶體多階程式化專利](https://patents.google.com/patent/US5912839A/en)
 - [EMG-PCMDRIFT：IBM：投影式 PCM 電阻的時間演變](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory)
 - [EMG-PCMEND：IBM PCM 循環耐久度與原子遷移](https://research.ibm.com/publications/phase-change-memory-cycling-endurance)
@@ -7328,7 +7328,7 @@ RESET 需要控制峰值、時間與冷卻速度。它是相變元件的狀態�
 
 ### 來源
 
-- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [EMG-P-PCM：相變記憶體多階程式化專利](https://patents.google.com/patent/US5912839A/en)
 - [EMG-PCMDRIFT：IBM：投影式 PCM 電阻的時間演變](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory)
 - [EMG-PCMEND：IBM PCM 循環耐久度與原子遷移](https://research.ibm.com/publications/phase-change-memory-cycling-endurance)
@@ -8103,10 +8103,10 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [CMP-SAMSUNG-CMM：Samsung CXL 記憶體與 CMM-D](https://semiconductor.samsung.com/cxl-memory/)
 - [CMP-CXL2026：CXL 持久性記憶體中的 DRAM、NAND 與備援能源](https://computeexpresslink.org/blog/from-nvdimm-n-to-cxl-persistent-memory-bringing-persistence-to-the-memory-fabric-4635/)
 - [CMP-MICRON2021：Micron 3D XPoint 與資料中心產品策略更新](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)
-- [CMP-MICRON-CALL2021：Micron 3D XPoint 策略更新法說稿](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)
+- [CMP-MICRON-CALL2021：Micron 3D XPoint 投資人更新電話會議逐字稿（第三方轉錄）](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/)
 - [CMP-MICRON-LEHI2021：Micron 完成 Lehi 晶圓廠出售](https://www.micron.com/about/blog/company/partners/sale-of-lehi-fab)
 - [CMP-INTEL2023：Intel Optane 客戶信](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)
-- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [CMP-PMDK：PMDK libpmem 的持久化操作說明](https://pmem.io/pmdk/libpmem/)
 - [CMP-SNIA-NPM：SNIA NVM 程式設計模型](https://www.snia.org/sites/default/files/technical-work/npm/release/SNIA-NVM-Programming-Model-v1.pdf)
 - [CMP-SNIA-ATOMICS2017：SNIA：持久性記憶體的原子性與交易](https://www.snia.org/sites/default/files/technical-work/whitepapers/SNIA-Persistent-Memory-Atomics-Transactions-WP.pdf)
@@ -8145,7 +8145,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 ## 來源紀錄
 
 - [INTRO-COURSE：Shimeng Yu：第六講，新興 NVM 第一部分](https://www.youtube.com/watch?v=_Ov2KUZTIv8)。大學課程；2021；查閱 2026-09-10；查閱 2026-12-15；定位：2021 課程；比較表約 36:05–43:49，SCM 約 50:08，陣列約 1:00:04；限制：本頁獨立整理與重畫原理，未整套重製講義；自動字幕不能代替技術原文。
-- [INTRO-2016：Yu 與 Chen：新興記憶體技術的近期趨勢與展望](https://asu.elsevierpure.com/en/publications/emerging-memory-technologies-recent-trends-and-prospects)。同儕審查綜述；2016；定位：IEEE 固態電路雜誌 8(2)，43–56；DOI 10.1109/MSSC.2016.2546199；限制：歷史比較基線；2021 課程增補內容與 2026 商用現況另行辨識。
+- [INTRO-2016：Yu 與 Chen：新興記憶體技術的近期趨勢與展望](https://doi.org/10.1109/MSSC.2016.2546199)。同儕審查綜述；2016；查閱 2026-12-15；定位：IEEE 固態電路雜誌 8(2)，43–56；DOI 10.1109/MSSC.2016.2546199；限制：歷史比較基線；2021 課程增補內容與 2026 商用現況另行辨識。
 - [INTRO-IRDS：IEEE 2024 IRDS：超越 CMOS 與新興研究材料](https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf)。技術路線評估；2024；查閱 2026-12-15；定位：第 2 節與第 2.5 節；限制：技術評估與目標不是具名產品量產或共同量測條件下的排名。
 - [ch-pat-efuse-poly：IBM：局部窄化電熔絲專利 US7417300B2](https://patents.google.com/patent/US7417300B2/en)。專利；2008-08-26 公告；2026-09-10 查核；查閱 2026-12-15；定位：圖 3、4A；實施例的電遷移與材料回流說明；權利項 1；限制：支持特定多晶矽／矽化物熔絲結構與技術問題；專利實施例不等於商用產品可靠度保證，亦不代表所有 eFuse 的材料與狀態轉換都相同。
 - [ch-pat-efuse-via：台積電：金屬導孔熔絲專利 US8847350B2](https://patents.google.com/patent/US8847350B2/en)。專利；2014-09-30 公告；2026-09-10 查核；查閱 2026-12-15；定位：圖 1、5A；電流聚集與導孔接觸位置段落；權利項 1；限制：支持特定互連層幾何及程式化方法；不提供跨製程的通用寫入電流、面積或量產良率。
@@ -8196,7 +8196,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [EMG-RA8：Renesas RA8M2／RA8D2 嵌入式 MRAM MCU](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram)。原廠產品公告；2025-10-22；查閱 2026-09-10；定位：1MB MRAM、22nm ULL 與供貨段落；限制：1GHz 是 CPU 時脈，不是 MTJ 寫入頻率；外部 Flash 選項不計入 MRAM 容量。
 - [EMG-DBH：Weebit／DB HiTek 技術資格與產品導入](https://www.weebit-nano.com/news/press-releases/weebit-nano-signs-largest-customer-to-date-technology-qualified-at-db-hitek/)。原廠季報；2026-01-30；查閱 2026-09-10；定位：DB HiTek 130nm BCD 資格與客戶投片進度；限制：技術資格、授權收入與客戶產品大量出貨不同。
 - [EMG-S130：Weebit SkyWater S130 可靠性驗證](https://www.weebit-nano.com/wp-content/uploads/2025/11/251124.-2025-Annual-General-Meeting-%E2%80%93-Chair-Address-and-CEO-Presentation.pdf)。原廠技術簡報；2025-11-24；查閱 2026-09-10；定位：第 18 頁；S130／1T1R 載具與可靠性條件；限制：150°C 與循環資料屬此載具，不轉移至其他晶圓廠、節點或容量。
-- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)。原廠產品頁；2026-09-10；查閱 2026-09-10；定位：產品量產標籤、PCM 描述及訂購碼品質表；限制：日期為查核日；同系列其他型號可仍處於設計或工程樣品階段。
+- [EMG-STPCM：ST Stellar SR6P6C8 相變記憶體 MCU](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)。原廠產品頁；2026-09-10；查閱 2026-12-15；定位：產品量產標籤、PCM 描述及訂購碼品質表；限制：日期為查核日；同系列其他型號可仍處於設計或工程樣品階段。
 - [EMG-FRAM：Infineon 16Mb EXCELON F-RAM 資料表](https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b116qi-cy15v116qi-16mb-excelon-tm-lp-ferroelectric-ram-f-ram-datasheet-en.pdf)。原廠資料表；2022-05-25；查閱 2026-09-10；定位：Rev. C；第 1、7、27、30–31 頁；限制：商規工作溫度、保存溫度與 SPI 時脈須分開；不能把商用 F-RAM 耐久度套到 FeFET／FTJ。
 - [EMG-ADESTO：Adesto 2019 年度 CBRAM 商用出貨申報](https://www.sec.gov/Archives/edgar/data/1395848/000155837020002795/iots-20191231x10k.htm)。公司監管申報；2020；查閱 2026-09-10；定位：CBRAM 產品與商業出貨段落；限制：歷史出貨證據；尚未核實 2026 年原型號持續供貨。
 - [EMG-SOT23：imec 極縮 SOT-MRAM 元件展示](https://www.imec-int.com/en/press/imecs-extremely-scaled-sot-mram-devices-show-record-low-switching-energy-and-virtually)。研究機構公告；2023-12-13；查閱 2026-09-10；定位：300mm 晶圓與約 50nm 元件實驗；限制：摘要未列完整脈衝、溫度、樣本及錯誤率矩陣；元件能量不等於巨集能量。
@@ -8241,12 +8241,12 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [CMP-EVERSPIN2026：Everspin 高可靠性 xSPI MRAM 量產認證進展](https://investor.everspin.com/news-releases/news-release-details/everspin-advances-high-reliability-xspi-mram-portfolio-256mb)。供應商公告；2026-03-05；查閱 2026-12-15；定位：64 Mb 完成認證及可訂購；128 Mb／256 Mb 的預期時程；限制：只有已完成的里程碑可當完成證據；預計日期已過，不會自動證明計畫落實。
 - [CMP-RERAM-PRODUCT：RAMXEED ReRAM 產品系列](https://www.ramxeed.com/zh-tw/products/reram-products/)。供應商產品頁；2026-09-10 查核；查閱 2026-12-15；定位：MB85AS8MT 與 MB85AS12MT 量產狀態欄；限制：8 Mb 列為量產中；12 Mb 要求洽詢，不能把規格書或送樣當作量產證據。
 - [CMP-RERAM-DS：RAMXEED MB85AS8MT 規格書](https://www.ramxeed.com/assets/images/products/datasheet/ReRAM/MB85AS8MT-DS2v2-E.pdf)。產品規格書；2024；查閱 2026-12-15；定位：DS501-00060-2v2-E；p8、p12–13、p17、p20；限制：產品 tWC 包含內部非揮發性寫入流程，與研究單元切換脈衝不同；耐久性以每 4 位元組計。
-- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)。供應商產品頁；2026-09-10 查核；定位：頁首量產狀態、記憶體特徵、品質與可靠性料號表；限制：支持 SR6P6C8 及其列示料號已量產；不能延伸為全部 Stellar 或所有 PCM 實作的狀態。
+- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)。供應商產品頁；2026-09-10 查核；查閱 2026-12-15；定位：頁首量產狀態、記憶體特徵、品質與可靠性料號表；限制：支持 SR6P6C8 及其列示料號已量產；不能延伸為全部 Stellar 或所有 PCM 實作的狀態。
 - [CMP-TSMC-STT2019：TSMC 22 nm STT-MRAM 的回焊、汽車可靠性與效能選項](https://research.tsmc.com/page/mram/1.html)。原始研究的作者摘要；2019；查閱 2026-12-15；定位：Gallagher 等，2019；20 Mb 設計與不同 MTJ 選項；限制：6 ns 感測與稍高於 30 ns 寫入來自放棄回焊能力的效能選項，不能與另一高保持力選項合併。
 - [CMP-KIOXIA2026：Kioxia／Sandisk 第 10 代 2 Tb QLC NAND 研究](https://www.kioxia.com/en-jp/rd/technology/topics/topics-92.html)。作者機構研究說明；2026-07-15；查閱 2026-12-15；定位：ISSCC 2026；DOI 10.1109/ISSCC49663.2026.11409136；332 層與晶粒密度；限制：晶粒的 Gb/mm² 與寫入吞吐量不能直接代換成單元 F² 或 SSD 主機效能；研究發表本身不證明全面量產。
 - [CMP-OPTANE-PERF：Intel Optane P5800X 效能與測試條件](https://edc.intel.com/content/www/us/en/products/performance/benchmarks/intel-optane-ssd-p5800x-series/)。供應商系統量測；2021-03-18 測試；查閱 2026-12-15；定位：第 11、12 項；Xeon 8380、Ubuntu 20.04.2、FIO 3.16；限制：512 B 與 4 KB 隨機讀取的平均延遲；不是尾端延遲、單元切換時間或 2026 年新產品供貨證據。
 - [CMP-MICRON2021：Micron 3D XPoint 與資料中心產品策略更新](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)。供應商公告；2021-03-16；查閱 2026-12-15；定位：即刻停止 3D XPoint 開發與轉向 CXL 相關投資；限制：支持開發停止，不等同所有既有產品同日停止製造或出貨。
-- [CMP-MICRON-CALL2021：Micron 3D XPoint 策略更新法說稿](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)。公司法說文件；2021-03-16；定位：p4：履行產業承諾後停止製造；限制：製造退出依既有承諾安排；不能由此推算每一料號的最後出貨日。
+- [CMP-MICRON-CALL2021：Micron 3D XPoint 投資人更新電話會議逐字稿（第三方轉錄）](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/)。法說會逐字稿（第三方轉錄）；2021-03-16；查閱 2026-12-15；定位：逐字稿：履行產業承諾後停止製造 3D XPoint 產品；限制：製造退出依既有承諾安排；不能由此推算每一料號的最後出貨日。
 - [CMP-MICRON-LEHI2021：Micron 完成 Lehi 晶圓廠出售](https://www.micron.com/about/blog/company/partners/sale-of-lehi-fab)。供應商公告；2021-10-22 交易完成；查閱 2026-12-15；定位：交易完成日及 3D XPoint 生產背景；限制：工廠交易是獨立事件，不代表所有系統或售後支援同步結束。
 - [CMP-INTEL2023：Intel Optane 客戶信](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)。供應商生命週期公告；2023-03-21；查閱 2026-12-15；定位：2022 年 7 月停止後續開發；庫存與售後支援說明；限制：可供應至 2025 年是當時依需求而定的庫存預估；支援資源至 2030 年不是持續製造承諾。
 - [CMP-SNIA-PM：SNIA 持久性記憶體定義](https://www.snia.org/education/what-is-persistent-memory)。產業組織技術說明；2026-09-10 查核；定位：非揮發性、位元組定址、低延遲與 CXL 接入；限制：持久性記憶體的定義與用途有其語境；SCM 在不同年代的用法不完全一致。
@@ -8294,7 +8294,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)。原始技術來源；未標示；2026-09-10 查核；查閱 2026-12-15；定位：Technical Principles；限制：現行產品原理；未公開全部偏壓及佈局。
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)。公開專利；2005-07-05；查閱 2026-12-15；定位：Figures 2(a), 2(b), 6; claims 1, 4；限制：p+ 浮動閘極模型；由 2005 年官方新聞連結，不能推定所有現行製程。
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)。原始技術來源；2005-10-04；查閱 2026-12-15；定位：Second body paragraph: patent title and inventors；限制：同名專利與 NeoBit 的直接歷史關聯。
-- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)。原始技術來源；2021；檔名版本 2021-03-30；定位：第 1 頁：功能優點的其他效益段落；UV erase；限制：曾公開支援紫外光抹除；不代表任意現行封裝可照光抹除。
+- [ip-neobit-uv：NeoBit 紫外光抹除的公開界線](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)。原始技術來源；2010-10-19；查閱 2026-12-15；定位：NeoBit 段落：low gate channel hot carrier programming and UV erase；限制：曾公開支援紫外光抹除；不代表任意現行封裝可照光抹除。
 - [ip-neobit-pgm-pat：串聯 PMOS 嵌入式 EPROM 寫入偏壓專利](https://patents.google.com/patent/US6678190B2/en)。公開專利；2004-01-13；查閱 2026-12-15；定位：圖 5、9、10；寫入「1」：VSL／VNW 3–8 V；Ig 峰值約在 Vd −5 至 −6 V；限制：實施例偏壓屬此無控制閘 PMOS 結構；不得改寫成 3.3 V／5 V 對 6.5 V／7.5 V 通則。
 - [ip-neobit-io-pat：與 I/O 裝置同結構的單層多晶矽 NVM 專利](https://patents.google.com/patent/US6920067B2/en)。公開專利；2005-07-19；查閱 2026-12-15；定位：I/O 如 3.3 V；單元與 I/O 電晶體同一電性行為；寫入較佳約 5 V；限制：支持 I/O 裝置規則；未給出 5 V I/O cell 必須 7.5 V PGM。
 - [ip-neobit-eetimes-2003：EE Times：0.35 µm NeoBit 編程 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)。當代產業報導；2003-11-05；查閱 2026-12-15；定位：Hsu：0.35 micron programming voltage 6 to 6.5 volts versus about 10 volts for EEPROM；限制：0.35 µm 世代公開對照；不是 180 nm core GOX 擊穿電壓。
@@ -8315,9 +8315,9 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ip-lineage-sidense-2017：Synopsys 收購 Sidense 官方公告](https://news.synopsys.com/2017-10-17-Synopsys-Expands-DesignWare-IP-Portfolio-with-Acquisition-of-Sidense-Corporation)。官方收購公告；2017-10-17；查閱 2026-09-10；定位：公告日期；single-transistor、split-channel 1T-Fuse 段落；限制：直接連結 Sidense 1T-Fuse 與收購；不證明收購後所有 OTP 使用同一剖面。
 - [ip-cfx-otpip：創飛芯 OTP IP](https://www.chuangfeixin.com/otpip)。v；2026-09-16；定位：CMOS 相容 OTP IP 產品線。；限制：該頁未固定單一物理機制。
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)。v；2026-04-09；定位：公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。；限制：不可把三條路線壓成同一個位元單元。
-- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/vendor/cfx-semiconductor/)。c；2026-09-16；定位：部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。；限制：目錄敘述不能覆蓋全部 CFX OTP SKU。
+- [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)。c；2026-09-16；查閱 2026-12-15；定位：部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。；限制：目錄敘述不能覆蓋全部 CFX OTP SKU。
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)。v；2026-09-16；查閱 2026-12-15；定位：I-fuse 定位為 OTP；明確不是 AntiFuse，也不是爆炸式 eFuse。；限制：首頁不把 I-fuse 畫成 MOS 閘極氧化層擊穿。
-- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/ifuse-technology/)。v；2026-09-16；定位：熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。；限制：未公開熔絲截面尺寸或程式電流表。
+- [ip-attop-ifuse：Attopsemi I-fuse 技術](https://www.attopsemi.com/technology/i-fuse/)。v；2026-09-16；查閱 2026-12-15；定位：熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。；限制：未公開熔絲截面尺寸或程式電流表。
 - [ip-floadia-za：Floadia LEE Fuse ZA](https://floadia.com/product/lee-fuse-za/)。v；2026-09-16；查閱 2026-12-15；定位：Anti-fuse OTP、零額外光罩、180 nm 至 sub-10 nm；DRAM 1xnm 量產軌跡。；限制：頁面一度寫成 LEE Flash ZA；產品名以 LEE Fuse ZA 為準。未公開擊穿位置剖面。
 - [ip-neoee：NeoEE 官方技術原理](https://www.ememory.com.tw/en-US/Products/MTP/NeoEE)。原始技術來源；未標示；2026-09-10 查核；查閱 2026-12-15；定位：Technical Principles; capacitive-coupling MOS devices and selectors；限制：現行 FN/FN；未公開確切元件數、p/n 配置及節點偏壓。
 - [ip-neoee-history：NeoEE 概念單元的歷史原圖](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)。原始技術來源；2010-10-19；查閱 2026-12-15；定位：NeoEE Technology; Figure 1(b), Tej tunneling junction；限制：歷史家族同時談 CHE/FN 與 FN/FN；不能覆蓋現行主線。
@@ -8327,13 +8327,13 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ymc-1t1c：YMC：1T1C 核心技術](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)。原廠公開資料；2024；2026-09-10 查核；查閱 2026-12-15；定位：上市前業績發表會第 25 頁；限制：確認 1T1C 技術家族及多代演進；未支撐本圖是現行產品剖面。
 - [ymc-pat-7423903：YMC：單一浮動閘極歷史實施例](https://patents.google.com/patent/US7423903B2/en)。公開專利；2008-09-09；2026-09-10 查核；查閱 2026-12-15；定位：圖 1、2A、2B；第一實施例；Summary 的 FN 抹除段；限制：四端 nMOS／N 型電容結構；正文使用 FN 抹除，不作 BBHH 來源。
 - [ymc-pat-dahhi：YMC：DAHCI 寫入與 DAHHI 抹除變體](https://patents.google.com/patent/US20070158733A1/en)。公開專利；2007-07-12；2026-09-10 查核；查閱 2026-12-15；定位：圖 3B、5A、6B、8A 及相鄰說明；限制：支持熱載子與閾值方向；雪崩熱電洞 DAHHI 不等於 BBHH。
-- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)。原始研究；2007；2026-09-10 查核；定位：IEDM 2007，頁 87–90；作者機構摘要；DOI 10.1109/IEDM.2007.4418870；限制：原文使用 BBHH 並提及浮動閘極展示；其 NAND、IIHE 寫入與數值不移入 YMC 模型。
+- [physics-bbhh-fg：Wu 等：BBHH 與浮動閘極展示](https://doi.org/10.1109/IEDM.2007.4418870)。原始研究；2007；2026-09-10 查核；查閱 2026-12-15；定位：IEDM 2007，頁 87–90；IEEE Xplore 摘要；DOI 10.1109/IEDM.2007.4418870；限制：原文使用 BBHH 並提及浮動閘極展示；其 NAND、IIHE 寫入與數值不移入 YMC 模型。
 - [physics-btbt-carriers：Chu、Wu：BTBT 熱載子路徑](https://doi.org/10.1109/55.823576)。原始研究；2000-03；2026-09-10 查核；查閱 2026-12-15；定位：IEEE EDL 21(3)，頁 123 Introduction；頁 125 圖 4；DOI 10.1109/55.823576；限制：支撐矽內 BBT 載子產生與場輔助注入物理；圖 3 是 pMOS，不照搬至 nMOS。
 - [physics-fg-hole-erase：IEEE：浮動閘極熱電洞抹除觀察](https://ieeexplore.ieee.org/document/748914/)。原始研究；1999-03；2026-09-10 查核；查閱 2026-12-15；定位：IEEE EDL 20(3)，頁 140–142；摘要；DOI 10.1109/55.748914；限制：觀察 FN 抹除中的 BBT／可能雪崩增強；只支持 FG 熱電洞物理，不當作純 BBHH 配方。
 - [aeon-impinj-2007：Impinj：AEON/MTP 浮動閘極產品公告](https://www.impinj.com/about-us/news-room/2007/impinj-delivers-reprogrammable-nonvolatile-memory-ip-breakthrough---aeonmtp-worlds-first-25v-floatin)。原廠產品公告；2007-09-26；查閱 2026-12-15；定位：開頭 AEON/MTP 及 floating-gate transistor 段落；限制：支持 AEON/MTP 浮動閘極家族；公告中的製程與電壓限定於該次產品，不提供完整單元剖面。
 - [aeon-virage-fn-2009：Virage Logic：AEON MTP 寫抹與製造監測](https://www.chipestimate.com/Auto-Industry-Replaces-Fuse-Technology-with-Standard-CMOS-Based-MTP---Adds-Functionality-Testability-and-Reliability/Synopsys-formerly-Virage-Logic-products/Technical-Article/2009/06/30)。原廠主管署名技術文章；2009-06-30；查閱 2026-12-15；定位：Craig Zajac；Architectural decisions、Manufacturing 及作者簡介；限制：原廠署名文章明確說明寫入與抹除使用 FN；差動位元與錯誤修正限定於文中車用產品選項。未公開端點電壓、p/n 極性或實體區域配置。
 - [ip-actt-envm：Actt eNVM 產品頁](https://www.analogcircuit.cn/product/envm.html)。v；2026-09-16；查閱 2026-12-15；定位：LogicFlash MTP：邏輯相容、0–1 道光罩、Flash-like byte PGM／sector 或 chip ERS、最高 10k 次；SuperMTP 標為開發中；未公開位元單元剖面。；限制：「類似 Flash」只證明介面與更新粒度，不證明 FN、HCI 或電荷捕捉層。
-- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)。n；2016-08-30；定位：2016 年 Actt 併購 Chip Memory Technology (CMT)。；限制：CMT 是譜系名稱，不是現行公開 SKU。
+- [ip-actt-andes-cmt：Andes：Actt 併購 CMT](https://www.andestech.com/en/partners/ip_platform/)。n；2016-08-30；查閱 2026-12-15；定位：2016 年 Actt 併購 Chip Memory Technology (CMT)。；限制：CMT 是譜系名稱，不是現行公開 SKU。
 - [ip-nscore-products：NSCore 產品頁](https://www.nscore.com/products/)。v；2026-09-16；查閱 2026-12-15；定位：TwinBit MTP 與 PermSRAM OTP 並列；TwinBit 以 CMOS 製程、零額外光罩為賣點。；限制：產品頁不把 TwinBit 寫成 PermSRAM 的熱載子氮化側牆。
 - [ip-nscore-twinbit-g2：NSCore TwinBit Gen-2](https://www.nscore.com/products/twinbit-gen2/)。v；2026-09-16；查閱 2026-12-15；定位：Gen-2 Pch Schottky；寫入熱電洞、抹除熱電子；40–22 nm、零額外光罩。；限制：未公開偏壓表或接面尺寸。
 - [ip-floadia-zt：Floadia LEE Flash ZT](https://floadia.com/product/lee-flash-zt/)。v；2026-09-16；查閱 2026-12-15；定位：零額外光罩 MTP；FN 寫入與抹除；180BCD 樣品；車規敘述。；限制：頁面本文 10K 與表格 >100k 不一致；不取循環次數當共通保證。
@@ -8397,7 +8397,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [gf-22fdx：GlobalFoundries · STT-MRAM / 22FDX](https://investors.gf.com/news-releases/news-release-details/globalfoundries-delivers-industrys-first-production-ready-emram)。官方一手資料；2020-02-27；查閱 2026-09-10；定位：產品、技術或公告正文；限制：當時Grade 1為未來目標，不能由2020公告宣稱完成；GF現行FDX頁仍列MRAM，節點與客戶資格須另查。
 - [renesas-ra8-2025：Renesas RA8M2 / RA8D2 · Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram)。官方一手資料；2025-10-22；查閱 2026-09-10；定位：產品、技術或公告正文；限制：CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不能直接轉寫成RA8商品規格。
 - [st-pcm-boundary：STMicroelectronics · PCM, not established MRAM offering](https://newsroom.st.com/media-center/press-item.html/p4733.html)。官方一手資料；2025-11-18；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不能因Samsung合作或先進eNVM而標為MRAM；若要列ST的MRAM研發，需另外取得直接來源。
-- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)。官方一手資料；2025-10-30；查閱 2026-09-10；定位：產品、技術或公告正文；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
+- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5)。官方一手資料；2025-10-30；查閱 2026-12-15；定位：產品、技術或公告正文；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
 - [netsol-stt：NETSOL · STT-MRAM](https://netsol.co.kr/wp-content/uploads/2024/03/S3RxxxxR1M_rev1.1.pdf)。官方一手資料；2024-03；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不將其他系列或媒體報導的更大密度、製程節點套入此資料表；大量出貨數未公開。
 - [tdk-headway：TDK / Headway · STT-MRAM](https://www.tdk.com/system/files/tdk_investor_day_20250901_en.pdf)。官方一手資料；2025-09-01；查閱 2026-09-10；定位：產品、技術或公告正文；限制：磁頭量產與MTJ能力不等同獨立式MRAM量產；本輪未核得可購MRAM料號、PDK或指定代工供應承諾。
 - [numem-aime：Numem · Foundry-based STT-MRAM](https://numem.com/news)。官方一手資料；2025-06-10；查閱 2026-09-10；定位：產品、技術或公告正文；限制：節能與SRAM級效能是廠商主張，缺少統一條件的獨立對測；不等於自有新磁性材料或具名客戶大量出貨。
@@ -8416,7 +8416,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [RRAM-CROSSBAR-DARIC：CrossBar · ReRAM](https://crossbar-inc.com/blogs/all/overview-of-crossbar-hardware-reram-and-chip)。官方一手資料；2026-05-06；查閱 2026-09-10；定位：產品、技術或公告正文；限制：文章不能代替完整供貨資格或獨立安全認證；避免採用普遍免疫攻擊、免疫輻射等絕對宣稱。
 - [XPOINT-MICRON-EXIT：Micron · 3D XPoint](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)。官方一手資料；2021-03-16；查閱 2026-09-10；定位：產品、技術或公告正文；限制：停止該產品路線不表示所有 PCM 研究終止；CXL 是互連介面，不是新的記憶單元機制。
 - [XPOINT-INTEL-EXIT：Intel · 3D XPoint](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-23-000006/intc-20221231.htm)。官方一手資料；2022；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不能將歷史產品頁或存貨銷售視為持續開發；也不能據此推論其他廠商 PCM 退出。
-- [PCM-ST-P3E：STMicroelectronics · PCM](https://www.st.com/content/st_com/en/campaigns/stellar-p3e-automotive-mcu-with-npu-accelerator-and-xmemory.html)。官方一手資料；2026；查閱 2026-09-10；定位：產品、技術或公告正文；限制：已到排定季度不等於已完成資格；P3E 時程不能套用到所有 Stellar 型號。
+- [PCM-ST-P3E：STMicroelectronics · PCM](https://www.st.com/content/st_com/en/campaigns/stellar-p3e-automotive-mcu-with-npu-accelerator-and-xmemory.html)。官方一手資料；2026；查閱 2026-12-15；定位：產品、技術或公告正文；限制：已到排定季度不等於已完成資格；P3E 時程不能套用到所有 Stellar 型號。
 - [PCM-IBM-AIMC：IBM Research · PCM](https://research.ibm.com/publications/deep-neural-network-inference-with-a-64-core-in-memory-compute-chip-based-on-phase-change-memory)。官方一手資料；2023-09-17；查閱 2026-09-10；定位：產品、技術或公告正文；限制：類比權重運算結果不等於可採購通用 PCM 記憶體或完整 AI 系統效能保證。
 - [FERAM-TI-MSP430：Texas Instruments · FeRAM](https://www.ti.com/tool/TIDM-FRAM-EEPROM)。官方一手資料；2016-12-20；查閱 2026-09-10；定位：產品、技術或公告正文；限制：FRAM 是儲存技術；EEPROM 模擬是介面功能，不代表浮動閘或 FeFET 結構。
 - [FERAM-RAMXEED：RAMXEED · FeRAM](https://www.ramxeed.com/faq/)。官方一手資料；未標示發布日期；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不同型號的循環數、介面、溫度不可混用；FeRAM 不是所有鐵電 FeFET／FTJ 的同義詞。
@@ -8532,7 +8532,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [CMP-MRAM-PRODUCT：Everspin MR25H40 產品及料號清單](https://www.everspin.com/products/series/mr25h40)
 - [CMP-EVERSPIN2024：Everspin 2024 年年度申報文件](https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm)
 - [CMP-RERAM-PRODUCT：RAMXEED ReRAM 產品系列](https://www.ramxeed.com/zh-tw/products/reram-products/)
-- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [CMP-PCM-PRODUCT：ST SR6P6C8 嵌入式 PCM 微控制器](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 
 ### 某個單元有奈秒級脈衝，就把整顆產品寫入也標成奈秒。
 
@@ -8606,7 +8606,7 @@ Micron 於 2021-03-16 停止 3D XPoint 開發；Intel 於 2022 年 7 月停止 O
 開發、製造、庫存出貨、保固和售後支援是不同的生命週期事件。
 
 - [CMP-MICRON2021：Micron 3D XPoint 與資料中心產品策略更新](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)
-- [CMP-MICRON-CALL2021：Micron 3D XPoint 策略更新法說稿](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)
+- [CMP-MICRON-CALL2021：Micron 3D XPoint 投資人更新電話會議逐字稿（第三方轉錄）](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/)
 - [CMP-INTEL2023：Intel Optane 客戶信](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)
 
 ## 十三款具名 IP 對應選型矩陣葉，不進入 2016／2021 歷史表
@@ -10538,7 +10538,7 @@ CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不�
 
 來源日期／事件期間: 2025-10-30 · 查核 2026-09-10
 
-- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)
+- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5)
 - [nxp-launch：S32K5發表與比較主張。](https://www.nxp.com)
 
 ### NETSOL · STT-MRAM

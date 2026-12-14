@@ -38,7 +38,7 @@ Series pMOS selector and pMOS floating-gate cell. Historical section: n-well in 
 - [ip-neobit: NeoBit Technical Principles](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat: Historical NeoBit Charge-Retention Patent](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link: Official NeoBit-to-Patent Link](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat: Series-PMOS Embedded EPROM Write-Bias Patent](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat: I/O-Device Single-Poly NVM Patent](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003: EE Times: 0.35 µm NeoBit Programs at 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -94,7 +94,7 @@ Do not draw oxide rupture, a permanent filament or nMOS CHE; do not invent volta
 - [ip-neobit: NeoBit Technical Principles](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat: Historical NeoBit Charge-Retention Patent](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link: Official NeoBit-to-Patent Link](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat: Series-PMOS Embedded EPROM Write-Bias Patent](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat: I/O-Device Single-Poly NVM Patent](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003: EE Times: 0.35 µm NeoBit Programs at 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -142,7 +142,7 @@ Do not draw oxide rupture, a permanent filament or nMOS CHE; do not invent volta
 - [ip-neobit: NeoBit Technical Principles](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat: Historical NeoBit Charge-Retention Patent](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link: Official NeoBit-to-Patent Link](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat: Series-PMOS Embedded EPROM Write-Bias Patent](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat: I/O-Device Single-Poly NVM Patent](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003: EE Times: 0.35 µm NeoBit Programs at 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -198,7 +198,7 @@ Do not draw oxide rupture, a permanent filament or nMOS CHE; do not invent volta
 - [ip-neobit: NeoBit Technical Principles](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)
 - [ip-neobit-pat: Historical NeoBit Charge-Retention Patent](https://patents.google.com/patent/US6914825B2/en)
 - [ip-neobit-link: Official NeoBit-to-Patent Link](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)
-- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf)
+- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19)
 - [ip-neobit-pgm-pat: Series-PMOS Embedded EPROM Write-Bias Patent](https://patents.google.com/patent/US6678190B2/en)
 - [ip-neobit-io-pat: I/O-Device Single-Poly NVM Patent](https://patents.google.com/patent/US6920067B2/en)
 - [ip-neobit-eetimes-2003: EE Times: 0.35 µm NeoBit Programs at 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/)
@@ -753,7 +753,7 @@ CFX publicly lists Anti-fuse, eFuse, and floating-gate OTP. This drawing teaches
 
 - [ip-cfx-otpip: Chuangfeixin OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes: CFX: Three OTP Routes](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### CFX OTP (Gate-Oxide Breakdown Teaching Case) — Write
 
@@ -794,7 +794,7 @@ If the target macro is eFuse or floating-gate OTP, open a separate unit; do not 
 
 - [ip-cfx-otpip: Chuangfeixin OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes: CFX: Three OTP Routes](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### CFX OTP (Gate-Oxide Breakdown Teaching Case) — Erase / Restore Limit
 
@@ -835,7 +835,7 @@ If the target macro is eFuse or floating-gate OTP, open a separate unit; do not 
 
 - [ip-cfx-otpip: Chuangfeixin OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes: CFX: Three OTP Routes](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### CFX OTP (Gate-Oxide Breakdown Teaching Case) — Read
 
@@ -876,7 +876,7 @@ If the target macro is eFuse or floating-gate OTP, open a separate unit; do not 
 
 - [ip-cfx-otpip: Chuangfeixin OTP IP](https://www.chuangfeixin.com/otpip)
 - [ip-cfx-news-routes: CFX: Three OTP Routes](https://www.chuangfeixin.com/newsinfo/8119214.html)
-- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/vendor/cfx-semiconductor/)
+- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
 #### IP Cell Tradeoffs
 
@@ -898,7 +898,7 @@ A poly / metal-gate / metal fuse. Heat-assisted electromigration changes resista
 - Fuse · The orange path marks a high-R fuse after electromigration, not an explosive gap.
 
 - [ip-attop-home: Attopsemi Home](https://www.attopsemi.com/)
-- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — Write
 
@@ -938,7 +938,7 @@ Poly, metal-gate, and metal fuses belong to this family; this drawing does not p
 I-fuse is neither AntiFuse nor conventional explosive eFuse.
 
 - [ip-attop-home: Attopsemi Home](https://www.attopsemi.com/)
-- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — Erase / Restore Limit
 
@@ -978,7 +978,7 @@ The physics boundary versus conventional explosive eFuse must be kept.
 I-fuse is neither AntiFuse nor conventional explosive eFuse.
 
 - [ip-attop-home: Attopsemi Home](https://www.attopsemi.com/)
-- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/technology/i-fuse/)
 
 #### Attopsemi I-fuse OTP — Read
 
@@ -1018,7 +1018,7 @@ Read must not drive the fuse near thermal runaway.
 I-fuse is neither AntiFuse nor conventional explosive eFuse.
 
 - [ip-attop-home: Attopsemi Home](https://www.attopsemi.com/)
-- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/ifuse-technology/)
+- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/technology/i-fuse/)
 
 #### IP Cell Tradeoffs
 
@@ -1583,7 +1583,7 @@ The cited public product sources do not establish BBHH for a current ymtp versio
 
 - [ymc-product: YMC: Logic-Process ymtp MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c: YMC: 1T1C Core Technology](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://doi.org/10.1109/IEDM.2007.4418870)
 - [physics-btbt-carriers: Chu and Wu: BTBT Hot-Carrier Paths](https://doi.org/10.1109/55.823576)
 - [physics-fg-hole-erase: IEEE: Hot-Hole Injection into a Floating Gate](https://ieeexplore.ieee.org/document/748914/)
 
@@ -1601,7 +1601,7 @@ One nMOS and one functional coupling capacitor share FG. Official information su
 
 - [ymc-product: YMC: Logic-Process ymtp MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c: YMC: 1T1C Core Technology](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://doi.org/10.1109/IEDM.2007.4418870)
 
 #### CHI Program: Electrons Enter the Floating Gate
 
@@ -1706,7 +1706,7 @@ An independent CHI / BBHH teaching model; cited sources do not establish BBHH in
 
 - [ymc-product: YMC: Logic-Process ymtp MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c: YMC: 1T1C Core Technology](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
-- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://doi.org/10.1109/IEDM.2007.4418870)
 - [physics-btbt-carriers: Chu and Wu: BTBT Hot-Carrier Paths](https://doi.org/10.1109/55.823576)
 - [physics-fg-hole-erase: IEEE: Hot-Hole Injection into a Floating Gate](https://ieeexplore.ieee.org/document/748914/)
 
@@ -1761,7 +1761,7 @@ An independent CHI / BBHH teaching model; cited sources do not establish BBHH in
 - [ymc-product: YMC: Logic-Process ymtp MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ymc-1t1c: YMC: 1T1C Core Technology](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25)
 - [ymc-pat-dahhi: YMC: DAHCI Program and DAHHI Erase Variant](https://patents.google.com/patent/US20070158733A1/en)
-- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/)
+- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://doi.org/10.1109/IEDM.2007.4418870)
 
 #### IP Cell Tradeoffs
 
@@ -1987,7 +1987,7 @@ The public page lists byte PGM and sector/chip ERS. Confirm actual granularity o
 Up to 10k cycles is product-page narrative, not a guarantee in this drawing. The storage-node material is unpublished; do not splice bias or mask assumptions from other MTP cells.
 
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 Actt LogicFlash MTP (CMT Lineage)
 
@@ -1999,7 +1999,7 @@ A logic-process MTP macro. The public page guarantees Flash-like byte program an
 - e− · Blue dots denote electrons; the count is qualitative.
 
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP (CMT Lineage) — Write
 
@@ -2039,7 +2039,7 @@ Stimulus: Command removed
 SuperMTP is marked under development on the vendor page and is not used in this unit’s operation drawings.
 
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP (CMT Lineage) — Erase / Restore Limit
 
@@ -2079,7 +2079,7 @@ CMT lineage explains origin and adds no physics.
 SuperMTP is marked under development on the vendor page and is not used in this unit’s operation drawings.
 
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### Actt LogicFlash MTP (CMT Lineage) — Read
 
@@ -2119,7 +2119,7 @@ Read-disturb limits must be checked on the target macro.
 SuperMTP is marked under development on the vendor page and is not used in this unit’s operation drawings.
 
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html)
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/)
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/)
 
 #### IP Cell Tradeoffs
 
@@ -7240,7 +7240,7 @@ Selection and update granularity follow the named array and interface. Cell-leve
 
 This sequence explains state reuse, not unlimited endurance. Qualify cycling, retention, disturb and interrupted-update behavior for the target product; do not merge maxima or bias recipes from different implementations.
 
-- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [EMG-P-PCM: Multilevel Phase-Change Memory Programming Patent](https://patents.google.com/patent/US5912839A/en)
 - [EMG-PCMDRIFT: IBM: Temporal Resistance Evolution in Projected PCM](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory)
 - [EMG-PCMEND: IBM Research on PCM Cycling Endurance and Atomic Migration](https://research.ibm.com/publications/phase-change-memory-cycling-endurance)
@@ -7328,7 +7328,7 @@ A higher peak may melt the material. Rapid cooling afterward can then form an am
 
 ### Sources
 
-- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [EMG-P-PCM: Multilevel Phase-Change Memory Programming Patent](https://patents.google.com/patent/US5912839A/en)
 - [EMG-PCMDRIFT: IBM: Temporal Resistance Evolution in Projected PCM](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory)
 - [EMG-PCMEND: IBM Research on PCM Cycling Endurance and Atomic Migration](https://research.ibm.com/publications/phase-change-memory-cycling-endurance)
@@ -8103,10 +8103,10 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [CMP-SAMSUNG-CMM: Samsung CXL Memory and CMM-D](https://semiconductor.samsung.com/cxl-memory/)
 - [CMP-CXL2026: DRAM, NAND, and Backup Energy in CXL Persistent Memory](https://computeexpresslink.org/blog/from-nvdimm-n-to-cxl-persistent-memory-bringing-persistence-to-the-memory-fabric-4635/)
 - [CMP-MICRON2021: Micron 3D XPoint and Data-Center Portfolio Strategy Update](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)
-- [CMP-MICRON-CALL2021: Micron 3D XPoint Strategy-Update Prepared Remarks](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)
+- [CMP-MICRON-CALL2021: Micron 3D XPoint Investor Update Call Transcript (Third-Party Transcript)](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/)
 - [CMP-MICRON-LEHI2021: Micron Completes the Sale of the Lehi Fab](https://www.micron.com/about/blog/company/partners/sale-of-lehi-fab)
 - [CMP-INTEL2023: Intel Optane Customer Letter](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)
-- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 - [CMP-PMDK: PMDK libpmem Persistence Operations](https://pmem.io/pmdk/libpmem/)
 - [CMP-SNIA-NPM: SNIA NVM Programming Model](https://www.snia.org/sites/default/files/technical-work/npm/release/SNIA-NVM-Programming-Model-v1.pdf)
 - [CMP-SNIA-ATOMICS2017: SNIA: Persistent Memory Atomics and Transactions](https://www.snia.org/sites/default/files/technical-work/whitepapers/SNIA-Persistent-Memory-Atomics-Transactions-WP.pdf)
@@ -8145,7 +8145,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 ## Source Records
 
 - [INTRO-COURSE: Shimeng Yu: Lecture Six, Emerging NVM, Part One](https://www.youtube.com/watch?v=_Ov2KUZTIv8). University Course; 2021; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: 2021 course; comparison table at approximately 36:05–43:49, SCM at approximately 50:08, and arrays at approximately 1:00:04; Limitations: This page independently organizes the material and redraws the operating principles; it does not reproduce the complete lecture deck. Automatic captions cannot replace the original technical material.
-- [INTRO-2016: Yu and Chen: Emerging Memory Technologies—Recent Trends and Prospects](https://asu.elsevierpure.com/en/publications/emerging-memory-technologies-recent-trends-and-prospects). Peer-Reviewed Review; 2016; Location in the Source: IEEE Solid-State Circuits Magazine 8(2), 43–56; DOI 10.1109/MSSC.2016.2546199; Limitations: A historical comparison baseline. Additions to the 2021 course and commercial status in 2026 are identified separately.
+- [INTRO-2016: Yu and Chen: Emerging Memory Technologies—Recent Trends and Prospects](https://doi.org/10.1109/MSSC.2016.2546199). Peer-Reviewed Review; 2016; Accessed 2026-12-15; Location in the Source: IEEE Solid-State Circuits Magazine 8(2), 43–56; DOI 10.1109/MSSC.2016.2546199; Limitations: A historical comparison baseline. Additions to the 2021 course and commercial status in 2026 are identified separately.
 - [INTRO-IRDS: IEEE 2024 IRDS: Beyond CMOS and Emerging Research Materials](https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf). Technology Roadmap Assessment; 2024; Accessed 2026-12-15; Location in the Source: Sections 2 and 2.5; Limitations: Technology assessments and targets do not establish volume production of named products or a ranking under common measurement conditions.
 - [ch-pat-efuse-poly: IBM: Locally Narrowed Electrical Fuse Patent US7417300B2](https://patents.google.com/patent/US7417300B2/en). Patent; Granted 2008-08-26; reviewed 2026-09-10; Accessed 2026-12-15; Location in the Source: Figures 3 and 4A; embodiment descriptions of electromigration and material backflow; claim 1; Limitations: Supports a specific polysilicon/silicide fuse structure and its engineering problems. A patent embodiment is not a commercial product reliability guarantee, nor does it establish that all eFuses use the same materials or state transition.
 - [ch-pat-efuse-via: TSMC: Metal Via Fuse Patent US8847350B2](https://patents.google.com/patent/US8847350B2/en). Patent; Granted 2014-09-30; reviewed 2026-09-10; Accessed 2026-12-15; Location in the Source: Figures 1 and 5A; sections on current crowding and via contact placement; claim 1; Limitations: Supports a specific interconnect geometry and programming method. It does not provide process-independent programming current, area, or production yield figures.
@@ -8196,7 +8196,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [EMG-RA8: Renesas RA8M2/RA8D2 MCUs with Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram). Manufacturer Product Announcement; 2025-10-22; Accessed 2026-09-10; Location in the Source: Sections on 1MB MRAM, 22nm ULL, and availability; Limitations: 1GHz is the CPU clock frequency, not the MTJ write frequency. External Flash options are excluded from MRAM capacity.
 - [EMG-DBH: Weebit/DB HiTek Technology Qualification and Product Adoption](https://www.weebit-nano.com/news/press-releases/weebit-nano-signs-largest-customer-to-date-technology-qualified-at-db-hitek/). Manufacturer Quarterly Update; 2026-01-30; Accessed 2026-09-10; Location in the Source: DB HiTek 130nm BCD qualification and customer tape-out progress; Limitations: Technology qualification, licensing revenue, and volume shipments of customer products are distinct milestones.
 - [EMG-S130: Weebit SkyWater S130 Reliability Validation](https://www.weebit-nano.com/wp-content/uploads/2025/11/251124.-2025-Annual-General-Meeting-%E2%80%93-Chair-Address-and-CEO-Presentation.pdf). Manufacturer Technical Presentation; 2025-11-24; Accessed 2026-09-10; Location in the Source: Page 18; S130/1T1R test vehicle and reliability conditions; Limitations: The 150°C and cycling data apply to this test vehicle and must not be transferred to other foundries, nodes, or capacities.
-- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html). Manufacturer Product Page; 2026-09-10; Accessed 2026-09-10; Location in the Source: Production status label, PCM description, and ordering-code quality table; Limitations: The date is the verification date. Other devices in the same family may still be in design or engineering-sample stages.
+- [EMG-STPCM: ST Stellar SR6P6C8 MCU with Phase-Change Memory](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html). Manufacturer Product Page; 2026-09-10; Accessed 2026-12-15; Location in the Source: Production status label, PCM description, and ordering-code quality table; Limitations: The date is the verification date. Other devices in the same family may still be in design or engineering-sample stages.
 - [EMG-FRAM: Infineon 16Mb EXCELON F-RAM Datasheet](https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b116qi-cy15v116qi-16mb-excelon-tm-lp-ferroelectric-ram-f-ram-datasheet-en.pdf). Manufacturer Datasheet; 2022-05-25; Accessed 2026-09-10; Location in the Source: Rev. C; pages 1, 7, 27, and 30–31; Limitations: Commercial operating temperature, retention temperature, and SPI clock frequency must be distinguished. Commercial F-RAM endurance must not be attributed to FeFET/FTJ.
 - [EMG-ADESTO: Adesto 2019 CBRAM Commercial Shipment Filing](https://www.sec.gov/Archives/edgar/data/1395848/000155837020002795/iots-20191231x10k.htm). Company Regulatory Filing; 2020; Accessed 2026-09-10; Location in the Source: CBRAM product and commercial shipment sections; Limitations: Evidence of historical shipments; continued availability of the original part numbers in 2026 has not been verified.
 - [EMG-SOT23: imec Extremely Scaled SOT-MRAM Device Demonstration](https://www.imec-int.com/en/press/imecs-extremely-scaled-sot-mram-devices-show-record-low-switching-energy-and-virtually). Research Institution Announcement; 2023-12-13; Accessed 2026-09-10; Location in the Source: Experiments on 300mm wafers and approximately 50nm devices; Limitations: The summary does not provide the complete pulse, temperature, sample, and error-rate matrix. Device energy is not memory-macro energy.
@@ -8241,12 +8241,12 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [CMP-EVERSPIN2026: Everspin High-Reliability xSPI MRAM Production Qualification Progress](https://investor.everspin.com/news-releases/news-release-details/everspin-advances-high-reliability-xspi-mram-portfolio-256mb). Supplier Announcement; 2026-03-05; Accessed 2026-12-15; Location in the Source: Completed qualification and orderability of 64 Mb; expected schedules for 128 Mb/256 Mb; Limitations: Only completed milestones establish completion. Passing a forecast date does not automatically demonstrate that the plan was fulfilled.
 - [CMP-RERAM-PRODUCT: RAMXEED ReRAM Product Family](https://www.ramxeed.com/zh-tw/products/reram-products/). Supplier Product Page; Verified 2026-09-10; Accessed 2026-12-15; Location in the Source: Production-status fields for MB85AS8MT and MB85AS12MT; Limitations: The 8 Mb device is listed as in mass production; the 12 Mb device requires an inquiry. A datasheet or sampling announcement is not evidence of volume production.
 - [CMP-RERAM-DS: RAMXEED MB85AS8MT Datasheet](https://www.ramxeed.com/assets/images/products/datasheet/ReRAM/MB85AS8MT-DS2v2-E.pdf). Product Datasheet; 2024; Accessed 2026-12-15; Location in the Source: DS501-00060-2v2-E; p8, p12–13, p17, and p20; Limitations: Product tWC includes the internal nonvolatile-write sequence and differs from a switching pulse measured on a research cell. Endurance is specified per 4 bytes.
-- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html). Supplier Product Page; Verified 2026-09-10; Location in the Source: Production status at the top of the page, memory features, and the quality-and-reliability part-number table; Limitations: Supports volume production of SR6P6C8 and its listed part numbers. It does not establish the status of every Stellar device or PCM implementation.
+- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html). Supplier Product Page; Verified 2026-09-10; Accessed 2026-12-15; Location in the Source: Production status at the top of the page, memory features, and the quality-and-reliability part-number table; Limitations: Supports volume production of SR6P6C8 and its listed part numbers. It does not establish the status of every Stellar device or PCM implementation.
 - [CMP-TSMC-STT2019: TSMC 22 nm STT-MRAM: Reflow, Automotive Reliability, and Performance Options](https://research.tsmc.com/page/mram/1.html). Authors' Research Abstract; 2019; Accessed 2026-12-15; Location in the Source: Gallagher et al., 2019; 20 Mb design and alternative MTJ options; Limitations: The 6 ns sensing result and write time slightly above 30 ns belong to a performance option that gives up reflow retention. They cannot be combined with the separate high-retention option.
 - [CMP-KIOXIA2026: Kioxia/Sandisk Research on 10th-Generation 2 Tb QLC NAND](https://www.kioxia.com/en-jp/rd/technology/topics/topics-92.html). Author-Institution Research Article; 2026-07-15; Accessed 2026-12-15; Location in the Source: ISSCC 2026; DOI 10.1109/ISSCC49663.2026.11409136; 332 layers and die-level density; Limitations: Die-level Gb/mm² and write throughput cannot be substituted directly for cell F² or host-visible SSD performance. Publication of research does not by itself establish volume production across the product range.
 - [CMP-OPTANE-PERF: Intel Optane P5800X Performance and Test Conditions](https://edc.intel.com/content/www/us/en/products/performance/benchmarks/intel-optane-ssd-p5800x-series/). Supplier System Measurement; Tested 2021-03-18; Accessed 2026-12-15; Location in the Source: Items 11 and 12; Xeon 8380, Ubuntu 20.04.2, and FIO 3.16; Limitations: Average latency for 512 B and 4 KB random reads. These values are not tail latency, cell switching time, or evidence of new-product availability in 2026.
 - [CMP-MICRON2021: Micron 3D XPoint and Data-Center Portfolio Strategy Update](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx). Supplier Announcement; 2021-03-16; Accessed 2026-12-15; Location in the Source: Immediate discontinuation of 3D XPoint development and a shift toward CXL-related investment; Limitations: Establishes the end of development; it does not mean that manufacturing or shipments of all existing products stopped on the same date.
-- [CMP-MICRON-CALL2021: Micron 3D XPoint Strategy-Update Prepared Remarks](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf). Company Investor-Call Document; 2021-03-16; Location in the Source: p4: manufacturing to end after industry commitments are fulfilled; Limitations: Manufacturing withdrawal follows existing commitments. The document does not determine the last shipment date for every part number.
+- [CMP-MICRON-CALL2021: Micron 3D XPoint Investor Update Call Transcript (Third-Party Transcript)](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/). Investor-Call Transcript (Third-Party); 2021-03-16; Accessed 2026-12-15; Location in the Source: Transcript: cease manufacturing 3D XPoint products upon completing industry commitments; Limitations: Manufacturing withdrawal follows existing commitments. The document does not determine the last shipment date for every part number.
 - [CMP-MICRON-LEHI2021: Micron Completes the Sale of the Lehi Fab](https://www.micron.com/about/blog/company/partners/sale-of-lehi-fab). Supplier Announcement; Transaction closed 2021-10-22; Accessed 2026-12-15; Location in the Source: Transaction closing date and background on 3D XPoint production; Limitations: The fab sale is a separate event; it does not mean that all systems or support services ended at the same time.
 - [CMP-INTEL2023: Intel Optane Customer Letter](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf). Supplier Lifecycle Announcement; 2023-03-21; Accessed 2026-12-15; Location in the Source: Discontinuation of further development in July 2022; inventory and support statements; Limitations: Availability through 2025 was a demand-dependent inventory forecast made at the time. Support resources through 2030 are not a commitment to continued manufacturing.
 - [CMP-SNIA-PM: SNIA Definition of Persistent Memory](https://www.snia.org/education/what-is-persistent-memory). Industry-Organization Technical Explanation; Verified 2026-09-10; Location in the Source: Nonvolatility, byte addressability, low latency, and CXL attachment; Limitations: The definition and use of persistent memory depend on context; the term SCM has not been used identically across different periods.
@@ -8294,7 +8294,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [ip-neobit: NeoBit Technical Principles](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit). Primary Technical Source; Undated; checked 2026-09-10; Accessed 2026-12-15; Location in the Source: Technical Principles; Limitations: Current product principle; full biases and layout are not disclosed.
 - [ip-neobit-pat: Historical NeoBit Charge-Retention Patent](https://patents.google.com/patent/US6914825B2/en). Public Patent; 2005-07-05; Accessed 2026-12-15; Location in the Source: Figures 2(a), 2(b), 6; claims 1, 4; Limitations: Historical p+ floating-gate model linked by 2005 company news; not every current process.
 - [ip-neobit-link: Official NeoBit-to-Patent Link](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414). Primary Technical Source; 2005-10-04; Accessed 2026-12-15; Location in the Source: Second body paragraph: patent title and inventors; Limitations: Direct historical association between NeoBit and the named patent.
-- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf). Primary Technical Source; 2021; filename version 2021-03-30; Location in the Source: Page 1: Feature/Advantage, Other benefits; UV erase; Limitations: UV erase was published; this does not make every current package UV erasable.
+- [ip-neobit-uv: Published NeoBit UV-Erase Boundary](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19). Primary Technical Source; 2010-10-19; Accessed 2026-12-15; Location in the Source: NeoBit paragraph: low gate channel hot carrier programming and UV erase; Limitations: UV erase was published; this does not make every current package UV erasable.
 - [ip-neobit-pgm-pat: Series-PMOS Embedded EPROM Write-Bias Patent](https://patents.google.com/patent/US6678190B2/en). Public Patent; 2004-01-13; Accessed 2026-12-15; Location in the Source: Figures 5, 9 and 10; write-“1”: VSL/VNW 3–8 V; Ig peak near Vd −5 to −6 V; Limitations: Embodiment biases belong to this no-control-gate PMOS cell; not a 3.3 V/5 V to 6.5 V/7.5 V rule.
 - [ip-neobit-io-pat: I/O-Device Single-Poly NVM Patent](https://patents.google.com/patent/US6920067B2/en). Public Patent; 2005-07-19; Accessed 2026-12-15; Location in the Source: I/O such as 3.3 V; cell transistors share I/O electrical behavior; preferred write about 5 V; Limitations: Supports I/O-device rules; does not require 7.5 V PGM for a 5 V I/O cell.
 - [ip-neobit-eetimes-2003: EE Times: 0.35 µm NeoBit Programs at 6–6.5 V](https://www.eetimes.com/flash-maker-ememory-gaining-foundry-converts-2/). Primary Technical Source; 2003-11-05; Accessed 2026-12-15; Location in the Source: Hsu: 0.35 micron programming voltage 6 to 6.5 volts versus about 10 volts for EEPROM; Limitations: A 0.35 µm-generation public comparison; not 180 nm core-GOX breakdown.
@@ -8315,9 +8315,9 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [ip-lineage-sidense-2017: Synopsys Acquisition of Sidense](https://news.synopsys.com/2017-10-17-Synopsys-Expands-DesignWare-IP-Portfolio-with-Acquisition-of-Sidense-Corporation). Official Acquisition Announcement; 2017-10-17; Accessed 2026-09-10; Location in the Source: Announcement date; single-transistor and split-channel 1T-Fuse paragraphs; Limitations: Directly links Sidense 1T-Fuse to the acquisition; does not establish one unchanged cross-section for all later OTP.
 - [ip-cfx-otpip: Chuangfeixin OTP IP](https://www.chuangfeixin.com/otpip). e; 2026-09-16; Location in the Source: CMOS-compatible OTP IP product line.; Limitations: The page does not lock a single physics mechanism.
 - [ip-cfx-news-routes: CFX: Three OTP Routes](https://www.chuangfeixin.com/newsinfo/8119214.html). e; 2026-04-09; Location in the Source: Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.; Limitations: Do not collapse the three routes into one bit cell.
-- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/vendor/cfx-semiconductor/). a; 2026-09-16; Location in the Source: Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.; Limitations: The catalog description does not cover every CFX OTP SKU.
+- [ip-cfx-semiiphub: Semi IP Hub: CFX Gate-Oxide Breakdown](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717). a; 2026-09-16; Accessed 2026-12-15; Location in the Source: Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.; Limitations: The catalog description does not cover every CFX OTP SKU.
 - [ip-attop-home: Attopsemi Home](https://www.attopsemi.com/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: I-fuse is positioned as OTP; explicitly not AntiFuse and not explosive eFuse.; Limitations: The home page does not draw I-fuse as MOS gate-oxide breakdown.
-- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/ifuse-technology/). e; 2026-09-16; Location in the Source: Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.; Limitations: No public fuse cross-section dimensions or program current table.
+- [ip-attop-ifuse: Attopsemi I-fuse Technology](https://www.attopsemi.com/technology/i-fuse/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.; Limitations: No public fuse cross-section dimensions or program current table.
 - [ip-floadia-za: Floadia LEE Fuse ZA](https://floadia.com/product/lee-fuse-za/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: Anti-fuse OTP, zero extra mask, 180 nm to sub-10 nm; DRAM 1xnm production track.; Limitations: The page once writes LEE Flash ZA; the product name is LEE Fuse ZA. No public breakdown-site cross-section.
 - [ip-neoee: NeoEE Technical Principles](https://www.ememory.com.tw/en-US/Products/MTP/NeoEE). Primary Technical Source; Undated; checked 2026-09-10; Accessed 2026-12-15; Location in the Source: Technical Principles; capacitive-coupling MOS devices and selectors; Limitations: Current FN/FN; exact device count, p/n arrangement and biases are undisclosed.
 - [ip-neoee-history: Historical NeoEE Conceptual Cell](https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19). Primary Technical Source; 2010-10-19; Accessed 2026-12-15; Location in the Source: NeoEE Technology; Figure 1(b), Tej tunneling junction; Limitations: Historical family includes CHE/FN and FN/FN; it does not override the current route.
@@ -8327,13 +8327,13 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [ymc-1t1c: YMC: 1T1C Core Technology](https://www.ymc.com.tw/upload/files/6423%E5%84%84%E8%80%8C%E5%BE%97%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%83_%E7%B0%A1%E5%A0%B10416(%E4%B8%8A).pdf#page=25). Manufacturer Information; 2024; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: Pre-listing business presentation, page 25; Limitations: Confirms a 1T1C family and multiple generations; does not establish this model as a current product cross-section.
 - [ymc-pat-7423903: YMC: Historical Single-Floating-Gate Example](https://patents.google.com/patent/US7423903B2/en). Public Patent; 2008-09-09; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: Figures 1, 2A and 2B; first embodiment; FN erase in Summary; Limitations: Four-terminal nMOS/N-type capacitor example; its stated FN erase is not evidence for BBHH.
 - [ymc-pat-dahhi: YMC: DAHCI Program and DAHHI Erase Variant](https://patents.google.com/patent/US20070158733A1/en). Public Patent; 2007-07-12; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: Figures 3B, 5A, 6B and 8A with adjacent description; Limitations: Supports hot-carrier and threshold directions; avalanche-based DAHHI is distinct from BBHH.
-- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/). Original Research; 2007; accessed 2026-09-10; Location in the Source: IEDM 2007, pages 87–90; author-institution abstract; DOI 10.1109/IEDM.2007.4418870; Limitations: Uses BBHH and reports a floating-gate demonstration; its NAND structure, IIHE programming and values are not transferred to the YMC model.
+- [physics-bbhh-fg: Wu et al.: BBHH and Floating-Gate Demonstration](https://doi.org/10.1109/IEDM.2007.4418870). Original Research; 2007; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: IEDM 2007, pages 87–90; IEEE Xplore abstract; DOI 10.1109/IEDM.2007.4418870; Limitations: Uses BBHH and reports a floating-gate demonstration; its NAND structure, IIHE programming and values are not transferred to the YMC model.
 - [physics-btbt-carriers: Chu and Wu: BTBT Hot-Carrier Paths](https://doi.org/10.1109/55.823576). Original Research; 2000-03; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: IEEE EDL 21(3), page 123 Introduction; page 125 Figure 4; DOI 10.1109/55.823576; Limitations: Supports silicon BBT carrier generation and field-assisted injection; Figure 3 is pMOS and is not copied into the nMOS model.
 - [physics-fg-hole-erase: IEEE: Hot-Hole Injection into a Floating Gate](https://ieeexplore.ieee.org/document/748914/). Original Research; 1999-03; accessed 2026-09-10; Accessed 2026-12-15; Location in the Source: IEEE EDL 20(3), pages 140–142; abstract; DOI 10.1109/55.748914; Limitations: Observes BBT/possible avalanche enhancement during FN erase; used only for floating-gate hot-hole physics, not a pure-BBHH recipe.
 - [aeon-impinj-2007: Impinj AEON/MTP Floating-Gate Announcement](https://www.impinj.com/about-us/news-room/2007/impinj-delivers-reprogrammable-nonvolatile-memory-ip-breakthrough---aeonmtp-worlds-first-25v-floatin). Company product announcement; 2007-09-26; Accessed 2026-12-15; Location in the Source: Opening AEON/MTP and floating-gate transistor paragraphs; Limitations: Supports the floating-gate family. Process and voltage claims apply to that announcement; no complete cell section is disclosed.
 - [aeon-virage-fn-2009: Virage Logic AEON MTP Program/Erase and Monitoring](https://www.chipestimate.com/Auto-Industry-Replaces-Fuse-Technology-with-Standard-CMOS-Based-MTP---Adds-Functionality-Testability-and-Reliability/Synopsys-formerly-Virage-Logic-products/Technical-Article/2009/06/30). Company-authored technical article; 2009-06-30; Accessed 2026-12-15; Location in the Source: Craig Zajac; Architectural decisions, Manufacturing and author biography; Limitations: Explicitly identifies FN for program and erase. Differential cells and ECC concern the described automotive options. No terminal voltages, p/n polarity or physical geometry are disclosed.
 - [ip-actt-envm: Actt eNVM Product Page](https://www.analogcircuit.cn/product/envm.html). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: LogicFlash MTP: logic-compatible, 0–1 extra mask, Flash-like byte PGM / sector or chip ERS, up to 10k cycles; SuperMTP marked under development; no public bit-cell cross-section.; Limitations: "Flash-like" proves interface and update granularity, not FN, HCI, or a trap layer.
-- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/). e; 2016-08-30; Location in the Source: Actt acquired Chip Memory Technology (CMT) in 2016.; Limitations: CMT is a lineage name, not a current public SKU.
+- [ip-actt-andes-cmt: Andes: Actt Acquired CMT](https://www.andestech.com/en/partners/ip_platform/). e; 2016-08-30; Accessed 2026-12-15; Location in the Source: Actt acquired Chip Memory Technology (CMT) in 2016.; Limitations: CMT is a lineage name, not a current public SKU.
 - [ip-nscore-products: NSCore Products](https://www.nscore.com/products/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: TwinBit MTP is listed beside PermSRAM OTP; TwinBit is sold as CMOS, zero extra mask.; Limitations: The products page does not describe TwinBit as PermSRAM hotspot-into-SiN.
 - [ip-nscore-twinbit-g2: NSCore TwinBit Gen-2](https://www.nscore.com/products/twinbit-gen2/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: Gen-2 Pch Schottky; program by hot hole, erase by hot electron; 40–22 nm, zero extra mask.; Limitations: No public bias table or junction dimensions.
 - [ip-floadia-zt: Floadia LEE Flash ZT](https://floadia.com/product/lee-flash-zt/). e; 2026-09-16; Accessed 2026-12-15; Location in the Source: Zero extra-mask MTP; FN program and erase; 180BCD sample; automotive narrative.; Limitations: Body 10K vs table >100k is inconsistent; do not take cycle counts as a common guarantee.
@@ -8397,7 +8397,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [gf-22fdx: GlobalFoundries · STT-MRAM / 22FDX](https://investors.gf.com/news-releases/news-release-details/globalfoundries-delivers-industrys-first-production-ready-emram). Official primary source; 2020-02-27; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Grade 1 was a future target in that release. The current FDX page still lists MRAM, but customer-specific qualification requires separate evidence.
 - [renesas-ra8-2025: Renesas RA8M2 / RA8D2 · Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram). Official primary source; 2025-10-22; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: CPU clock is not native MRAM read speed. Do not transfer 2024 research-macro measurements directly to the RA8 products.
 - [st-pcm-boundary: STMicroelectronics · PCM, not established MRAM offering](https://newsroom.st.com/media-center/press-item.html/p4733.html). Official primary source; 2025-11-18; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Samsung cooperation or advanced eNVM does not make this MRAM. Any ST MRAM research requires its own direct source.
-- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371). Official primary source; 2025-10-30; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: The claimed 15x write advantage is a supplier comparison against embedded flash, not an absolute latency. Announcement is not volume-production evidence.
+- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5). Official primary source; 2025-10-30; Accessed 2026-12-15; Location in the Source: Product, technology or announcement text; Limitations: The claimed 15x write advantage is a supplier comparison against embedded flash, not an absolute latency. Announcement is not volume-production evidence.
 - [netsol-stt: NETSOL · STT-MRAM](https://netsol.co.kr/wp-content/uploads/2024/03/S3RxxxxR1M_rev1.1.pdf). Official primary source; 2024-03; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Do not transfer larger densities or process nodes from other series or media reports into this datasheet. Shipment volume is not disclosed.
 - [tdk-headway: TDK / Headway · STT-MRAM](https://www.tdk.com/system/files/tdk_investor_day_20250901_en.pdf). Official primary source; 2025-09-01; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: HDD-head production and MTJ expertise do not establish commercial discrete MRAM. No orderable MRAM SKU, PDK or specific foundry commitment was verified.
 - [numem-aime: Numem · Foundry-based STT-MRAM](https://numem.com/news). Official primary source; 2025-06-10; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Power and SRAM-class performance are supplier claims without uniform independent benchmarking. This is not evidence of a new magnetic material or named volume shipments.
@@ -8416,7 +8416,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [RRAM-CROSSBAR-DARIC: CrossBar · ReRAM](https://crossbar-inc.com/blogs/all/overview-of-crossbar-hardware-reram-and-chip). Official primary source; 2026-05-06; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: The article does not establish production qualification or independent security certification; avoid blanket immunity claims.
 - [XPOINT-MICRON-EXIT: Micron · 3D XPoint](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx). Official primary source; 2021-03-16; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Ending this route does not end all PCM research; CXL is an interconnect, not a memory-cell mechanism.
 - [XPOINT-INTEL-EXIT: Intel · 3D XPoint](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-23-000006/intc-20221231.htm). Official primary source; 2022; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Historical product pages or inventory sales do not establish continuing development or other vendors' PCM exits.
-- [PCM-ST-P3E: STMicroelectronics · PCM](https://www.st.com/content/st_com/en/campaigns/stellar-p3e-automotive-mcu-with-npu-accelerator-and-xmemory.html). Official primary source; 2026; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Reaching the planned quarter does not prove completion; P3E timing does not apply to every Stellar part.
+- [PCM-ST-P3E: STMicroelectronics · PCM](https://www.st.com/content/st_com/en/campaigns/stellar-p3e-automotive-mcu-with-npu-accelerator-and-xmemory.html). Official primary source; 2026; Accessed 2026-12-15; Location in the Source: Product, technology or announcement text; Limitations: Reaching the planned quarter does not prove completion; P3E timing does not apply to every Stellar part.
 - [PCM-IBM-AIMC: IBM Research · PCM](https://research.ibm.com/publications/deep-neural-network-inference-with-a-64-core-in-memory-compute-chip-based-on-phase-change-memory). Official primary source; 2023-09-17; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Analog weight-compute results do not establish a purchasable general-purpose PCM memory or complete-system performance.
 - [FERAM-TI-MSP430: Texas Instruments · FeRAM](https://www.ti.com/tool/TIDM-FRAM-EEPROM). Official primary source; 2016-12-20; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: FRAM is the storage technology; EEPROM emulation is interface behavior, not floating-gate or FeFET construction.
 - [FERAM-RAMXEED: RAMXEED · FeRAM](https://www.ramxeed.com/faq/). Official primary source; Publication Date Not Stated; Accessed 2026-09-10; Location in the Source: Product, technology or announcement text; Limitations: Cycle ratings, interfaces and temperatures are part-specific; FeRAM is not synonymous with all FeFET or FTJ devices.
@@ -8532,7 +8532,7 @@ Maturity must be tied to the subtechnology, materials, process, and specific par
 - [CMP-MRAM-PRODUCT: Everspin MR25H40 Products and Part Numbers](https://www.everspin.com/products/series/mr25h40)
 - [CMP-EVERSPIN2024: Everspin 2024 Annual Filing](https://www.sec.gov/Archives/edgar/data/1438423/000155837025001827/mram-20241231x10k.htm)
 - [CMP-RERAM-PRODUCT: RAMXEED ReRAM Product Family](https://www.ramxeed.com/zh-tw/products/reram-products/)
-- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/automotive-microcontrollers/sr6p6c8.html)
+- [CMP-PCM-PRODUCT: ST SR6P6C8 Microcontroller with Embedded PCM](https://www.st.com/en/microcontrollers-microprocessors/sr6p6c8.html)
 
 ### Using a Nanosecond Cell Pulse to Label the Entire Product's Write Latency as Nanoseconds
 
@@ -8606,7 +8606,7 @@ Micron discontinued 3D XPoint development on 2021-03-16; Intel discontinued furt
 Development, manufacturing, inventory shipments, warranties, and support are different lifecycle events.
 
 - [CMP-MICRON2021: Micron 3D XPoint and Data-Center Portfolio Strategy Update](https://investors.micron.com/news/press-release/2021/Micron-Updates-Data-Center-Portfolio-Strategy-to-Address-Growing-Opportunity-for-Memory-and-Storage-Hierarchy-Innovation-03-16-2021/default.aspx)
-- [CMP-MICRON-CALL2021: Micron 3D XPoint Strategy-Update Prepared Remarks](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)
+- [CMP-MICRON-CALL2021: Micron 3D XPoint Investor Update Call Transcript (Third-Party Transcript)](https://stockanalysis.com/stocks/mu/transcripts/147000-investor-update/)
 - [CMP-INTEL2023: Intel Optane Customer Letter](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)
 
 ## Thirteen Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table
@@ -10538,7 +10538,7 @@ The claimed 15x write advantage is a supplier comparison against embedded flash,
 
 Source date / event period: 2025-10-30 · Checked 2026-09-10
 
-- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371)
+- [nxp-s32k5: NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5)
 - [nxp-launch: S32K5 launch and supplier comparison claims.](https://www.nxp.com)
 
 ### NETSOL · STT-MRAM

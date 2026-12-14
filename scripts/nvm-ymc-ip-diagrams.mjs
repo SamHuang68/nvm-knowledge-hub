@@ -51,11 +51,12 @@ const sourceRegistry = {
     {
       "id": "physics-bbhh-fg",
       "label": "Wu 等：BBHH 與浮動閘極展示",
-      "url": "https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/",
+      "url": "https://doi.org/10.1109/IEDM.2007.4418870",
       "kind": "原始研究",
       "date": "2007；2026-09-10 查核",
-      "locator": "IEDM 2007，頁 87–90；作者機構摘要；DOI 10.1109/IEDM.2007.4418870",
-      "limit": "原文使用 BBHH 並提及浮動閘極展示；其 NAND、IIHE 寫入與數值不移入 YMC 模型。"
+      "locator": "IEDM 2007，頁 87–90；IEEE Xplore 摘要；DOI 10.1109/IEDM.2007.4418870",
+      "limit": "原文使用 BBHH 並提及浮動閘極展示；其 NAND、IIHE 寫入與數值不移入 YMC 模型。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-btbt-carriers",
@@ -140,11 +141,12 @@ const sourceRegistry = {
     {
       "id": "physics-bbhh-fg",
       "label": "Wu et al.: BBHH and Floating-Gate Demonstration",
-      "url": "https://pure.lib.cgu.edu.tw/en/publications/a-nand-type-flash-memory-using-impact-ionization-generated-substr/",
+      "url": "https://doi.org/10.1109/IEDM.2007.4418870",
       "kind": "Original Research",
       "date": "2007; accessed 2026-09-10",
-      "locator": "IEDM 2007, pages 87–90; author-institution abstract; DOI 10.1109/IEDM.2007.4418870",
-      "limit": "Uses BBHH and reports a floating-gate demonstration; its NAND structure, IIHE programming and values are not transferred to the YMC model."
+      "locator": "IEDM 2007, pages 87–90; IEEE Xplore abstract; DOI 10.1109/IEDM.2007.4418870",
+      "limit": "Uses BBHH and reports a floating-gate demonstration; its NAND structure, IIHE programming and values are not transferred to the YMC model.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-btbt-carriers",

@@ -226,20 +226,21 @@ const DATA={
     },
     {
       "id": "ip-neobit-uv",
-      "url": "https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/07_NeoBit%C2%AE%E2%80%93%20Most%20Widely%20Used%20OTP%20Solution_20210330.pdf",
+      "url": "https://www.chipestimate.com/Value-Propositions-that-NeoEETM-Technology-can-Delivery/eMemory/Technical-Article/2010/10/19",
       "kind": "原始技術來源",
       "zh": {
         "label": "NeoBit 紫外光抹除的公開界線",
-        "date": "2021；檔名版本 2021-03-30",
-        "locator": "第 1 頁：功能優點的其他效益段落；UV erase",
+        "date": "2010-10-19",
+        "locator": "NeoBit 段落：low gate channel hot carrier programming and UV erase",
         "limit": "曾公開支援紫外光抹除；不代表任意現行封裝可照光抹除。"
       },
       "en": {
         "label": "Published NeoBit UV-Erase Boundary",
-        "date": "2021; filename version 2021-03-30",
-        "locator": "Page 1: Feature/Advantage, Other benefits; UV erase",
+        "date": "2010-10-19",
+        "locator": "NeoBit paragraph: low gate channel hot carrier programming and UV erase",
         "limit": "UV erase was published; this does not make every current package UV erasable."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-pgm-pat",
