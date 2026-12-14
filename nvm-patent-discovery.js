@@ -93,11 +93,23 @@
     return node;
   }
 
+  function buildFormalMap() {
+    const map = new Map();
+    for (const card of document.querySelectorAll('#patent-maps [data-map-record]')) {
+      const id = card.dataset.mapId || card.id.split('-').at(-1);
+      if (!id || !card.id) continue;
+      if (!map.has(id)) map.set(id, []);
+      map.get(id).push(`#${card.id}`);
+    }
+    return map;
+  }
+
   function initialize(root) {
     if (root.dataset.discoveryReady === 'true') return;
     root.dataset.discoveryReady = 'true';
-    const en = root.dataset.language === 'en';
-    const text = en ? {
+    const isEnglish = root.dataset.language === 'en';
+    const formalMap = buildFormalMap();
+    const text = isEnglish ? {
       loading: 'Loading the captured source-index catalog…',
       error: 'The source-index catalog could not be loaded. Retry below; the static company previews remain available.',
       empty: 'No captured source-index IDs match these filters. Try another ID, title or visible name, or choose all companies.',
@@ -107,7 +119,8 @@
       limited: 'Some source queries reached a visible pagination boundary; the captured IDs are not the full results.',
       subset: 'These queries include technology-filtered subsets; their counts are not a company portfolio total.',
       scope: 'Search covers only captured IDs, titles and visible names. A company filter selects source queries, not current ownership. Missing fields cannot be searched.',
-      all: 'All source query companies', kind: 'Kind', more: count => `Load ${count} more`,
+      all: 'All source query companies', allKinds: 'All kind codes', kind: 'Kind', more: count => `Load ${count} more`,
+      formalLabel: 'Formal inventory', inFormalMap: 'In Patent Map →',
       count: (shown, total, catalogSize, date) => `${total.toLocaleString('en')} matching unique IDs; showing ${shown.toLocaleString('en')} of ${total.toLocaleString('en')}. Captured catalog: ${catalogSize.toLocaleString('en')} IDs (${date}).`,
     } : {
       loading: '正在載入已擷取的來源索引清單…',
@@ -119,12 +132,15 @@
       limited: '部分來源查詢已達可見分頁邊界；目前擷取的 ID 並非完整查詢結果。',
       subset: '這些查詢包含技術篩選子集；數量不代表公司的完整專利資產。',
       scope: '只搜尋已擷取的 ID、題名與可見名稱。公司篩選代表來源查詢，不代表現有權利人；未擷取欄位無法用來搜尋。',
-      all: '全部來源查詢公司', kind: '種類碼', more: count => `再載入 ${count} 筆`,
+      all: '全部來源查詢公司', allKinds: '全部種類碼', kind: '種類碼', more: count => `再載入 ${count} 筆`,
+      formalLabel: '正式庫對照', inFormalMap: '正式地圖案卷 →',
       count: (shown, total, catalogSize, date) => `共 ${total.toLocaleString('zh-TW')} 個符合條件的唯一 ID，已顯示 ${shown.toLocaleString('zh-TW')}／${total.toLocaleString('zh-TW')} 筆。已擷取清單：${catalogSize.toLocaleString('zh-TW')} 個 ID（${date}）。`,
     };
     const form = root.querySelector('[data-discovery-form]');
     const input = root.querySelector('[data-discovery-input]');
     const companySelect = root.querySelector('[data-discovery-company]');
+    const kindSelect = root.querySelector('[data-discovery-kind]');
+    const resetButton = root.querySelector('[data-discovery-reset]');
     const status = root.querySelector('[data-discovery-status]');
     const scope = root.querySelector('[data-discovery-scope]');
     const list = root.querySelector('[data-discovery-results]');
@@ -154,6 +170,23 @@
       if (catalog.companies.has(selected)) companySelect.value = selected;
     }
 
+    function syncKinds() {
+      if (!kindSelect) return;
+      const selected = kindSelect.value;
+      const kinds = [...new Set(catalog.publications.map(item => item.kind))].sort((a, b) => a.localeCompare(b));
+      const expected = [{ value: '', label: text.allKinds }, ...kinds.map(kind => ({ value: kind, label: kind }))];
+      if (kindSelect.options.length === expected.length &&
+          expected.every((item, index) => kindSelect.options[index].value === item.value && kindSelect.options[index].textContent === item.label)) return;
+      kindSelect.replaceChildren(element('option', text.allKinds));
+      kindSelect.firstElementChild.value = '';
+      for (const kind of kinds) {
+        const option = element('option', kind);
+        option.value = kind;
+        kindSelect.append(option);
+      }
+      if (kinds.includes(selected)) kindSelect.value = selected;
+    }
+
     function resultNode(result) {
       const item = element('li', undefined, 'nvm-discovery-search-result');
       const heading = element('h5');
@@ -169,8 +202,19 @@
       item.append(heading,
         element('p', `${text.title}: ${titles.join(' / ') || text.titleMissing}`),
         element('p', `${text.name}: ${names.join(' / ') || text.nameMissing}`),
-        element('p', `${text.company}: ${companies.join(' / ')}`),
-        element('p', text.boundary, 'nvm-discovery-search-boundary'));
+        element('p', `${text.company}: ${companies.join(' / ')}`));
+      const formalTargets = formalMap.get(result.id);
+      if (formalTargets?.length) {
+        const formalLine = element('p', `${text.formalLabel}: `, 'nvm-discovery-formal-link');
+        formalTargets.forEach((href, index) => {
+          if (index > 0) formalLine.append(document.createTextNode(' · '));
+          const anchor = element('a', text.inFormalMap);
+          anchor.href = href;
+          formalLine.append(anchor);
+        });
+        item.append(formalLine);
+      }
+      item.append(element('p', text.boundary, 'nvm-discovery-search-boundary'));
       if (result.observations.some(observation => observation.subset)) item.append(element('p', text.subset, 'nvm-discovery-search-boundary'));
       return item;
     }
@@ -208,6 +252,7 @@
           if (version !== request) return;
           catalog = loaded;
           syncCompanies();
+          syncKinds();
         } catch {
           if (version !== request) return;
           list.setAttribute('aria-busy', 'false');
@@ -222,11 +267,13 @@
       if (version !== request) return;
       list.setAttribute('aria-busy', 'false');
       const companyId = companySelect.value;
+      const kindCode = kindSelect?.value || '';
       const query = fold(input.value);
       const terms = query.split(/\s+/u).filter(Boolean);
       const compactQuery = compactIdQuery(query);
       matches = [];
       for (const publication of catalog.publications) {
+        if (kindCode && publication.kind !== kindCode) continue;
         const observations = companyId
           ? publication.observations.filter(observation => observation.companyId === companyId)
           : publication.observations;
@@ -248,8 +295,18 @@
     }
 
     // The first keyboard focus, edit, select or submit initiates the one shared request.
+    const resetFilters = event => {
+      event.preventDefault();
+      input.value = '';
+      companySelect.value = '';
+      if (kindSelect) kindSelect.value = '';
+      void search();
+      input.focus();
+    };
     form.addEventListener('focusin', () => { void search(); }, { once: true });
     form.addEventListener('submit', event => { event.preventDefault(); void search(); });
+    form.addEventListener('reset', resetFilters);
+    resetButton?.addEventListener('click', resetFilters);
     input.addEventListener('compositionstart', () => { composing = true; });
     input.addEventListener('compositionend', () => { composing = false; void search(); });
     input.addEventListener('input', () => {
@@ -258,6 +315,7 @@
       timer = setTimeout(() => { void search(); }, 120);
     });
     companySelect.addEventListener('change', () => { void search(); });
+    kindSelect?.addEventListener('change', () => { void search(); });
     retry.addEventListener('click', async () => {
       const restoreFocus = document.activeElement === retry;
       await search();

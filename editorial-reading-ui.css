@@ -34,7 +34,7 @@ body.hub-reading-home, body.nvm-atlas-page { -webkit-font-smoothing: antialiased
 
 /* 首頁：一個主要敘事，配合可閱讀、可點選的物理索引。 */
 .knowledge-editorial-hero { background: linear-gradient(180deg, #f5f8f5 0%, #eaf1ed 100%); color: var(--editorial-ink); border-bottom: 1px solid var(--editorial-line); }
-.knowledge-editorial-inner { max-width: 1420px; margin: auto; padding: 54px 48px 42px; display: grid; grid-template-columns: 1.14fr 1fr; gap: 64px; align-items: center; }
+.knowledge-editorial-inner { max-width: 1420px; margin: auto; padding: 40px var(--hub-keepout) 36px; display: grid; grid-template-columns: 1.14fr 1fr; gap: clamp(32px, 4vw, 56px); align-items: start; }
 .knowledge-editorial-hero .knowledge-intro-header { padding: 0; margin: 0; }
 .knowledge-editorial-hero .eyebrow { color: var(--editorial-copper); font-size: 12px; margin-bottom: 23px; letter-spacing: .08em; }
 .knowledge-editorial-hero h1 { font-size: clamp(42px, 4.5vw, 64px); line-height: 1.16; letter-spacing: -.03em; max-width: 11em; font-weight: 600; color: var(--editorial-ink); }
@@ -56,10 +56,10 @@ body.hub-reading-home, body.nvm-atlas-page { -webkit-font-smoothing: antialiased
 .knowledge-physics-index [data-lang] { font-size: inherit; color: inherit; margin: 0; }
 .knowledge-physics-index small { color: #455e66; font-size: 11px; text-align: right; max-width: 11.5rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
 .knowledge-physics>p { margin: 13px 0 0; font-size: 12px; line-height: 1.7; color: #455e66; }
-.knowledge-coverage { max-width: 1324px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr) 1.25fr; border-top: 1px solid #bdd0cb; }
+.knowledge-coverage { max-width: 1324px; margin: 8px auto 0; display: grid; grid-template-columns: repeat(3,1fr) 1.25fr; border-top: 1px solid #bdd0cb; }
 .knowledge-coverage>div { padding: 24px 25px 25px; border-left: 1px solid #bdd0cb; display: flex; align-items: baseline; gap: 18px; }
 .knowledge-coverage>div:first-child { padding-left: 0; border-left: 0; }
-.knowledge-coverage dt { order: 2; font-size: 13px; line-height: 1.5; color: #35525c; }
+.knowledge-coverage dt { order: 2; font-size: 13px; line-height: 1.5; color: #284853; font-weight: 500; }
 .knowledge-coverage dd { order: 1; font-size: 38px; line-height: 1; font-weight: 600; margin: 0; color: var(--editorial-teal); font-variant-numeric: tabular-nums; }
 .knowledge-coverage .knowledge-coverage-note { flex-direction: column; justify-content: center; gap: 8px; padding-right: 0; }
 .knowledge-coverage-note dd { font-size: 17px; color: var(--editorial-ink); }

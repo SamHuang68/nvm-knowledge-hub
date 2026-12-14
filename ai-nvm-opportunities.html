@@ -112,10 +112,20 @@
       isolation: isolate !important;
       background: #f8fafc !important;
       min-height: clamp(600px, 80vh, 760px) !important;
-      padding: clamp(92px, 10vh, 124px) var(--ai-side) clamp(44px, 5.5vh, 68px) !important;
+      padding: clamp(44px, 5.5vh, 68px) var(--ai-side) clamp(44px, 5.5vh, 68px) !important;
       display: flex !important;
-      align-items: center !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 24px !important;
       overflow: hidden !important;
+    }
+    @media (min-width: 1100px) {
+      .ai-nvm-page .ai-research-hero {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.2fr) minmax(420px, 0.95fr);
+        gap: clamp(24px, 3.5vw, 48px);
+        align-items: start;
+      }
     }
     .ai-nvm-page .ai-hero-media {
       position: absolute !important;
@@ -163,9 +173,8 @@
 
     /* 3. 概念系統圖標籤 */
     .ai-nvm-page .ai-hero-illustrative {
-      position: absolute !important;
-      top: 18px !important;
-      right: var(--ai-side) !important;
+      position: static !important;
+      align-self: flex-start;
       z-index: 3 !important;
       margin: 0 !important;
       padding: 4px 10px !important;
@@ -178,6 +187,12 @@
       letter-spacing: 0.1em !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
+    }
+    @media (min-width: 1100px) {
+      .ai-nvm-page .ai-hero-illustrative {
+        grid-column: 1 / -1;
+        justify-self: end;
+      }
     }
 
     /* 4. 排版與資訊層級 (Typography & Hierarchy) */
@@ -324,10 +339,6 @@
       .ai-nvm-page .ai-research-hero {
         flex-direction: column !important;
         align-items: stretch !important;
-      }
-      /* AI 生成標籤在窄螢幕會換成兩行，主文下移避免與研究標籤重疊 */
-      .ai-nvm-page .ai-research-hero .research-hero-inner {
-        padding-top: 28px !important;
       }
       .ai-nvm-page .research-hero-meta {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -684,7 +695,10 @@
       line-height: 1.25 !important;
     }
   </style>
-<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+<link rel="stylesheet" href="hub-pick.css?v=20261215"><script>document.documentElement.classList.add('hub-pick-js')</script><script defer src="hub-pick.js?v=20261215" onerror="document.documentElement.classList.remove('hub-pick-js')"></script><style data-hub-pick-page>
+[data-hub-pick].hub-pick-ready:not(.is-all) > .hbm4-pillar-card.is-picked > :is(h4, p) { max-width: 78ch; }
+[data-hub-pick].hub-pick-ready:not(.is-all) > .hbm4-pillar-card.is-picked .hbm4-pillar-bullets li { max-width: 78ch; }
+</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
 <body class="research-page ai-nvm-page hub-apps-page hub-literature-paper"  data-opportunity-view="source-grounded" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
   <a class="skip-link" href="#main-content"><span data-lang="zh">跳至主要內容</span><span data-lang="en">Skip to main content</span></a>
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
@@ -1192,9 +1206,9 @@
             </p>
           </header>
 
-          <div class="hbm4-pillars-grid">
+          <div class="hbm4-pillars-grid" data-hub-pick data-pick-kicker=".hbm4-pillar-tag" data-pick-label-zh="四大支柱並排比較，選一項展開細節" data-pick-label-en="Four pillars side by side — pick one to open its details">
             <!-- PILLAR 1: LOGIC FOUNDRY SHIFT -->
-            <article class="hbm4-pillar-card">
+            <article class="hbm4-pillar-card" data-pick-item>
               <div class="hbm4-pillar-meta">
                 <span class="hbm4-pillar-tag"><span data-lang="zh">01 · 製程典範轉移</span><span data-lang="en">01 · FOUNDRY LOGIC SHIFT</span></span>
               </div>
@@ -1226,7 +1240,7 @@
             </article>
 
             <!-- PILLAR 2: LOGIC ENVM REPAIR -->
-            <article class="hbm4-pillar-card">
+            <article class="hbm4-pillar-card" data-pick-item>
               <div class="hbm4-pillar-meta">
                 <span class="hbm4-pillar-tag"><span data-lang="zh">02 · NVM 修復架構</span><span data-lang="en">02 · eNVM REPAIR ARCHITECTURE</span></span>
               </div>
@@ -1258,7 +1272,7 @@
             </article>
 
             <!-- PILLAR 3: PROBE CARD SHIFT -->
-            <article class="hbm4-pillar-card">
+            <article class="hbm4-pillar-card" data-pick-item>
               <div class="hbm4-pillar-meta">
                 <span class="hbm4-pillar-tag"><span data-lang="zh">03 · 探針卡生態大遷徙</span><span data-lang="en">03 · PROBE CARD VALUE SHIFT</span></span>
               </div>
@@ -1290,7 +1304,7 @@
             </article>
 
             <!-- 專題 4：區分封裝產品事實與供電架構探索 -->
-            <article id="hbm4-bonding-power-evidence" class="hbm4-pillar-card">
+            <article id="hbm4-bonding-power-evidence" class="hbm4-pillar-card" data-pick-item>
               <div class="hbm4-pillar-meta">
                 <span class="hbm4-pillar-tag"><span data-lang="zh">04 · 3D 鍵合與背面供電協同</span><span data-lang="en">04 · 3D BONDING &amp; BSPDN</span></span>
               </div>
