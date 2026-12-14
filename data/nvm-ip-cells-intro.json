@@ -3,6 +3,11 @@
   "revision": "2026-09-10",
   "groups": [
     {
+      "id": "foundry",
+      "label": "代工製程方案",
+      "description": "eFuse、Mask ROM 與雙層多晶矽 EEPROM 選配歸入代工製程方案；I-fuse 以熔絲型結構一次寫入，不是 AntiFuse，也不是浮閘 OTP。"
+    },
+    {
       "id": "otp",
       "label": "OTP IP",
       "description": "同樣是一次寫入，儲存電荷與改變介電層是不同的單元路徑。"
@@ -99,7 +104,7 @@
       "title": "Attopsemi I-fuse：熱輔助電遷移 OTP",
       "shortTitle": "Attopsemi · I-fuse",
       "vendor": "上峰科技 Attopsemi",
-      "group": "otp",
+      "group": "foundry",
       "hostTopic": "efuse",
       "summary": "I-fuse 是 poly／金屬閘／金屬熔絲。程式化以熱輔助電遷移提高電阻，並刻意低於熱失控與爆炸式熔斷。",
       "program": "熱輔助電遷移提高熔絲電阻",

@@ -341,7 +341,7 @@
       "family": "電荷儲存／獨立式元件／電抹除",
       "storage": "浮動閘極是被絕緣層包圍的導電小島，沒有直流金屬接點直接連到它。留存電荷改變控制閘極對通道的作用，使 MOS 臨界電壓位移；對典型 n 通道例，增加電子使導通較困難。讀取量測通道，正常操作不必把儲存電子倒出來。",
       "structure": "教學剖面包含源極、汲極、通道、局部薄穿隧窗口、浮動閘極、層間介電層與控制閘極；另以選擇功能隔離未受選路徑。US4115914A 用來追蹤局部窗口與電容耦合，並非任何現行序列 EEPROM 的實際拆解圖。",
-      "summary": "本頁聚焦 conventional standalone EEPROM：記憶體陣列、升壓、控制與介面包在獨立元件內，系統透過序列或平行介面存取。Microchip 24LC256 是具名 I²C 序列元件範例；嵌入晶片內部的 foundry EEPROM 巨集與第三方 MTP IP，另在嵌入式 MTP IP 主題比較。",
+      "summary": "本頁聚焦 conventional standalone EEPROM：記憶體陣列、升壓、控制與介面包在獨立元件內，系統透過序列或平行介面存取。Microchip 24LC256 是具名 I²C 序列元件範例；嵌入晶片內部的代工雙層多晶矽 EEPROM 選配屬代工製程方案，列於本頁；第三方 MTP IP 另在嵌入式 MTP IP 主題比較。",
       "maturity": {
         "stage": "量產元件",
         "claim": "Microchip 公開提供 24LC256 序列 EEPROM 與完整資料表，包含封裝、I²C 介面、位元組寫入、頁面緩衝與內部高壓產生器。這是獨立式元件的產品證據；本頁的局部窗口圖另由公開專利支持。",
@@ -412,7 +412,8 @@
       ],
       "sourceIds": [
         "ch-pat-eeprom-window",
-        "ch-mtp-standalone-microchip"
+        "ch-mtp-standalone-microchip",
+        "ch-mtp-xfab-xc06"
       ],
       "quiz": {
         "question": "24LC256 支援頁面寫入，是否代表資料表已證明它的多晶矽層數與局部窗口剖面？",
@@ -433,28 +434,41 @@
         "before": "浮動閘極保有較多電子，n 通道教學例的臨界電壓偏高。",
         "mechanism": "在同一具名局部窗口結構中改變端點電位，使窗口電場支持電子離開浮動閘極。",
         "after": "浮動閘極電子減少，臨界電壓回到抹除區間，可重新寫入。"
-      }
+      },
+      "integrationRoutes": [
+        {
+          "id": "foundry-double-poly",
+          "title": "代工廠雙層多晶矽 EEPROM 選配",
+          "provider": "X-FAB XC06（2003 年歷史範例）",
+          "polyLayers": "2：NVM 雙層多晶矽堆疊",
+          "controlTopology": "雙層堆疊可分開形成浮動閘極與控制閘極；XC06 簡介未完整公開 EEPROM 剖面。",
+          "processContract": "採目標代工製程的 EEPROM／NVM 選配；應核對實際光罩組合與記憶體規格。",
+          "operationContract": "完整寫抹機制、偏壓與粒度依該 EEPROM 巨集；不能由層數或簡介直接推定。",
+          "sourceIds": [
+            "ch-mtp-xfab-xc06"
+          ]
+        }
+      ]
     },
     {
       "id": "mtp",
-      "title": "嵌入式 MTP IP：代工雙層與第三方單層多晶矽",
+      "title": "嵌入式 MTP IP：第三方單層多晶矽",
       "family": "電荷儲存／嵌入式 IP／製程整合",
       "storage": "本頁聚焦浮動閘極型嵌入式 MTP／EEPROM IP。電荷留在絕緣包圍的導電浮動節點，透過電容耦合改變通道導通條件。n 型與 p 型儲存電晶體的讀取狀態不同；例如 US5844271A 的 n 通道例加電子後較難導通，力旺 NeoMTP 的 p 型例則由原廠說明加電子後導通。",
-      "structure": "先比較兩條整合分支：代工廠的雙層多晶矽 EEPROM 選配，以及第三方的單層多晶矽 MTP IP。雙層堆疊可把控制閘極與浮動閘極分成不同多晶矽層；單層方案則用電容耦合端與浮動節點達成控制。US5844271A 的埋入式 n 型控制電極只是一種具名教學實作，不能代表全部第三方單元。",
-      "summary": "MTP IP 在主晶片內提供可重寫非揮發性儲存，選型重點是製程與巨集整合。代工廠雙層多晶矽 EEPROM 可依專用 NVM 選配供應；第三方單層多晶矽方案則有 Synopsys MTP EEPROM、eMemory NeoEE／NeoMTP 等具名公開證據。此分類與獨立封裝 EEPROM 分開，也不把 SONOS Flash 或 Antifuse OTP 混入浮動閘極 MTP。",
+      "structure": "本專題的整合分支是第三方單層多晶矽 MTP IP；代工廠的雙層多晶矽 EEPROM 選配屬代工製程方案，另列於 EEPROM 專題。雙層堆疊可把控制閘極與浮動閘極分成不同多晶矽層；單層方案則用電容耦合端與浮動節點達成控制。US5844271A 的埋入式 n 型控制電極只是一種具名教學實作，不能代表全部第三方單元。",
+      "summary": "MTP IP 在主晶片內提供可重寫非揮發性儲存，選型重點是製程與巨集整合。代工廠雙層多晶矽 EEPROM 選配屬代工製程方案，改在 EEPROM 專題說明；第三方單層多晶矽方案有 Synopsys MTP EEPROM、eMemory NeoEE／NeoMTP 等具名公開證據。此分類與獨立封裝 EEPROM 分開，也不把 SONOS Flash 或 Antifuse OTP 混入浮動閘極 MTP。",
       "maturity": {
         "stage": "商品 IP",
-        "claim": "Synopsys 與 eMemory 的現行官方產品頁直接確認單層多晶矽 MTP／EEPROM IP。X-FAB 2003 年 XC06 文件提供代工雙層多晶矽 NVM 的歷史範例。YMC 有邏輯製程 MTP 商品定位及獨立單層多晶矽專利；Floadia ZT 有浮動閘極與 FN 寫抹公開實例。",
+        "claim": "Synopsys 與 eMemory 的現行官方產品頁直接確認單層多晶矽 MTP／EEPROM IP。YMC 有邏輯製程 MTP 商品定位及獨立單層多晶矽專利；Floadia ZT 有浮動閘極與 FN 寫抹公開實例。",
         "sourceIds": [
           "ch-mtp-synopsys",
           "ch-mtp-ememory-neoee",
           "ch-mtp-ememory-neomtp",
-          "ch-mtp-xfab-xc06",
           "ch-mtp-ymc-product",
           "ch-mtp-ymc-singlepoly",
           "ch-mtp-floadia-zt-fg"
         ],
-        "limit": "每一產品族需對應目標製程、巨集版本與資格條件。YMC 專利不直接辨識所有現行 ymtp；本次 Floadia 公開文件未直接確認多晶矽層數。X-FAB 歷史文件不等於現行供應確認。",
+        "limit": "每一產品族需對應目標製程、巨集版本與資格條件。YMC 專利不直接辨識所有現行 ymtp；本次 Floadia 公開文件未直接確認多晶矽層數。",
         "implementationStage": "具名嵌入式 MTP／EEPROM IP 公開提供"
       },
       "operations": [
@@ -522,7 +536,6 @@
         "ch-mtp-synopsys",
         "ch-mtp-ememory-neoee",
         "ch-mtp-ememory-neomtp",
-        "ch-mtp-xfab-xc06",
         "ch-mtp-ymc-product",
         "ch-mtp-ymc-singlepoly",
         "ch-mtp-floadia-zt",
@@ -533,18 +546,6 @@
         "answer": "不能。NeoEE 公開的是 FN 雙向電荷傳輸；NeoMTP 公開的是 p 型浮動閘極、熱電洞誘發熱電子注入與抹除閘極出口。單層多晶矽只確認層數，完整圖還必須對應具名單元、端點與操作條件。"
       },
       "integrationRoutes": [
-        {
-          "id": "foundry-double-poly",
-          "title": "代工廠雙層多晶矽 EEPROM 選配",
-          "provider": "X-FAB XC06（2003 年歷史範例）",
-          "polyLayers": "2：NVM 雙層多晶矽堆疊",
-          "controlTopology": "雙層堆疊可分開形成浮動閘極與控制閘極；XC06 簡介未完整公開 EEPROM 剖面。",
-          "processContract": "採目標代工製程的 EEPROM／NVM 選配；應核對實際光罩組合與記憶體規格。",
-          "operationContract": "完整寫抹機制、偏壓與粒度依該 EEPROM 巨集；不能由層數或簡介直接推定。",
-          "sourceIds": [
-            "ch-mtp-xfab-xc06"
-          ]
-        },
         {
           "id": "third-party-single-poly",
           "title": "第三方單層多晶矽 MTP IP",
@@ -2741,7 +2742,7 @@
     },
     "logicIpMap": {
       "kicker": "具名邏輯製程 IP",
-      "title": "十一款具名 IP 對應選型矩陣葉，不進入 2016／2021 歷史表",
+      "title": "十三款具名 IP 對應選型矩陣葉，不進入 2016／2021 歷史表",
       "intro": "Yu 2016 與 2021 課程表比較 SRAM、DRAM、NOR、NAND、PCM、RRAM、STT-MRAM、SOT-MRAM、FeRAM 與 FeFET。下列邏輯製程 OTP／MTP／eFlash IP 不是該表欄位，也沒有可併入歷史表的統一電壓或循環次數。此處只對照選型矩陣的家族葉，並連到單元導讀。",
       "matrixUrl": "technology-comparison.html#sec-matrix",
       "matrixLabel": "開啟架構選型矩陣（11 葉）",
@@ -2792,8 +2793,24 @@
           ]
         },
         {
+          "leaf": "HD-MTP（CHI／FN 浮閘族）",
+          "leafNote": "族群葉以 NeoMTP 為 CHI／FN 參照。YMC 依比較矩陣列入 HD-MTP，但抹除機制未公開，不繼承 NeoMTP 的物理；AEON 為 FN／FN，不列此葉。",
+          "items": [
+            {
+              "id": "neomtp",
+              "name": "eMemory · NeoMTP",
+              "map": "p 型浮動閘極；通道熱電洞誘發熱電子注入寫入（原廠標示 CHEI），電子經 FN 移向專用抹除閘極。比較矩陣光罩列為 baseline +0、gen2 +2；偏壓與循環次數依目標巨集核對。"
+            },
+            {
+              "id": "ymc-mtp",
+              "name": "億而得 YMC · MTP",
+              "map": "比較矩陣把 YMC 列入 HD-MTP，光罩 +0–2。公開產品資料未揭露 PGM／ERS 載子機制；單元導讀的 CHI／BBHH 是獨立機制示意，不能當作 FN 抹除或現行 ymtp 剖面的證據。"
+            }
+          ]
+        },
+        {
           "leaf": "不掛 LD／HD 葉的 MTP",
-          "leafNote": "HD-MTP 葉是 CHI／FN 浮閘。Schottky TwinBit 兩邊都不掛。",
+          "leafNote": "Schottky TwinBit 不掛 LD-MTP，也不掛 HD-MTP 葉。",
           "items": [
             {
               "id": "nscore-twinbit",
@@ -160752,7 +160769,8 @@
       "kind": "待核實原廠入口",
       "date": "未標發布日期；查核 2026-10-09",
       "locator": "本次原廠入口未提供可核對的技術本文。",
-      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。"
+      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-chingis-pm25",
@@ -160761,7 +160779,8 @@
       "kind": "待核實原廠入口",
       "date": "未標發布日期；查核 2026-10-09",
       "locator": "未取得可核對的現行產品文件；不作 pFusion 機制證據。",
-      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。"
+      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-iotmemory-silvoflash",
@@ -160770,7 +160789,8 @@
       "kind": "原廠技術頁",
       "date": "未標發布日期；查核 2026-10-09",
       "locator": "Technology Overview 與 Advantages；浮閘、單低供電及僅 Vdd 讀取。",
-      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。"
+      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-iotmemory-silvofe",
@@ -160779,7 +160799,8 @@
       "kind": "原廠技術頁",
       "date": "未標發布日期；查核 2026-10-09",
       "locator": "此頁提供 SilvoFE 導覽；本次未據此核實雙模共存或位元組更新。",
-      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。"
+      "limit": "偏壓、循環次數、保持性、更新粒度及量產資格依具名產品與版本核對；本教案不補造未公開規格。",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "EMG-SEC",
@@ -160879,7 +160900,8 @@
       "kind": "研究機構技術文章",
       "date": "2024-12-16",
       "locator": "三端 SOT 結構、獨立讀寫路徑與磁場需求",
-      "limit": "研究機制，不代表 SOT 已量產；此圖明示輔助場，未宣稱無外加磁場切換。"
+      "limit": "研究機制，不代表 SOT 已量產；此圖明示輔助場，未宣稱無外加磁場切換。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-KIOXIA",
@@ -160888,7 +160910,8 @@
       "kind": "原廠原始研究說明",
       "date": "2024-04-09",
       "locator": "圖 1–3；IEDM 2023 參考文獻；極化、陷阱電荷與記憶視窗",
-      "limit": "本文使用簡化 n 通道 MFIS 電靜力示意，並未複製金屬摻雜 TCIL 製程。"
+      "limit": "本文使用簡化 n 通道 MFIS 電靜力示意，並未複製金屬摻雜 TCIL 製程。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-FTJ24",
@@ -160897,7 +160920,8 @@
       "kind": "原始研究論文",
       "date": "2024",
       "locator": "圖 3a/3b：Cr/Au–BSO–NSTO 的極化、累積／耗盡與能障",
-      "limit": "P 指向 NSTO 的低阻關係只用於這個具名結構；HRS 可能包含熱輔助穿隧。"
+      "limit": "P 指向 NSTO 的低阻關係只用於這個具名結構；HRS 可能包含熱輔助穿隧。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-VCM08",
@@ -160916,7 +160940,8 @@
       "kind": "作者機構原始論文紀錄",
       "date": "2020-05-19",
       "locator": "摘要：狀態相依電阻與時間漂移",
-      "limit": "僅支持讀取漂移提醒；此處沒有把投影支路畫成一般 PCM 的必要構件。"
+      "limit": "僅支持讀取漂移提醒；此處沒有把投影支路畫成一般 PCM 的必要構件。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-PCMEND",
@@ -160965,7 +160990,8 @@
       "kind": "公開專利",
       "date": "1997-12-09",
       "locator": "摘要及請求項 1：固定與可變磁矩、穿越堆疊的電流",
-      "limit": "早期磁性結構，不是現代 MgO 垂直 MTJ 製程的完整揭露。"
+      "limit": "早期磁性結構，不是現代 MgO 垂直 MTJ 製程的完整揭露。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-TOGGLE",
@@ -160974,7 +161000,8 @@
       "kind": "公開專利",
       "date": "2003-04-08",
       "locator": "圖 4–6；PDF 第 12 頁權利項 1 的 SAF／時序；權利項 5、8 的讀取比較及第 13 頁權利項 21 的條件寫入",
-      "limit": "僅表示此近似平衡 SAF 的 Toggle 實施例；旋轉角度為教材示意。"
+      "limit": "僅表示此近似平衡 SAF 的 Toggle 實施例；旋轉角度為教材示意。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-SOT",
@@ -160993,7 +161020,8 @@
       "kind": "公開專利",
       "date": "2012-12-11",
       "locator": "圖 3、5；離子／缺陷調整與脈衝條件",
-      "limit": "專利的多層與兩階段脈衝不是所有 VCM 必備條件。"
+      "limit": "專利的多層與兩階段脈衝不是所有 VCM 必備條件。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-ECM",
@@ -161002,7 +161030,8 @@
       "kind": "公開專利",
       "date": "1998-06-02",
       "locator": "垂直實施例圖 4A/4B；金屬源、陰極成核與反向偏壓回縮",
-      "limit": "此圖選擇活性 Ag 上電極與惰性下電極；其他動力學可能改變成核位置。"
+      "limit": "此圖選擇活性 Ag 上電極與惰性下電極；其他動力學可能改變成核位置。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-PCM",
@@ -161021,7 +161050,8 @@
       "kind": "公開專利",
       "date": "1989-10-10",
       "locator": "圖 3：1T1C 與參考支路；圖 1、3 及說明中的讀取、鎖存、PL 先下降、資料還原",
-      "limit": "兩個並列圖是同一單元的兩種可能初態，並非把圖 3 與圖 4 合成未揭露的電路。"
+      "limit": "兩個並列圖是同一單元的兩種可能初態，並非把圖 3 與圖 4 合成未揭露的電路。",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-HFO",
@@ -164909,6 +164939,15 @@
             "date": "2022 年版本；2026-09-10 查核",
             "locator": "DS20001203Y 第 1–2 頁產品與封裝、方塊圖；第 6 節位元組／頁面寫入；第 8 節讀取",
             "limit": "證明獨立式元件、I²C 介面、64 位元組頁面緩衝與內部抹寫控制；資料表未揭露實際位元單元剖面或多晶矽層數，不能把教學專利直接當作此產品實施。"
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "原廠署名製程文件",
+            "date": "Rev 09/2003；2026-09-10 查核",
+            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
+            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
           }
         ],
         "variants": [
@@ -165023,6 +165062,15 @@
             "date": "2022 年版本；2026-09-10 查核",
             "locator": "DS20001203Y 第 1–2 頁產品與封裝、方塊圖；第 6 節位元組／頁面寫入；第 8 節讀取",
             "limit": "證明獨立式元件、I²C 介面、64 位元組頁面緩衝與內部抹寫控制；資料表未揭露實際位元單元剖面或多晶矽層數，不能把教學專利直接當作此產品實施。"
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "原廠署名製程文件",
+            "date": "Rev 09/2003；2026-09-10 查核",
+            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
+            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
           }
         ],
         "variants": [
@@ -165137,6 +165185,15 @@
             "date": "2022 年版本；2026-09-10 查核",
             "locator": "DS20001203Y 第 1–2 頁產品與封裝、方塊圖；第 6 節位元組／頁面寫入；第 8 節讀取",
             "limit": "證明獨立式元件、I²C 介面、64 位元組頁面緩衝與內部抹寫控制；資料表未揭露實際位元單元剖面或多晶矽層數，不能把教學專利直接當作此產品實施。"
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "原廠署名製程文件",
+            "date": "Rev 09/2003；2026-09-10 查核",
+            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
+            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
           }
         ],
         "variants": [
@@ -165278,15 +165335,6 @@
             "date": "頁面未標出版日；2026-09-10 查核",
             "locator": "頁首 single-poly 與額外 erase gate；Technical Principles 的 p 型 FG-MOSFET、CHEI 及 FN 抹除出口",
             "limit": "原廠說明通道熱電洞誘發熱電子注入，並由浮動閘極向抹除閘極 FN 轉移電子。不得套用 n 通道／源極抹除剖面，也不據此推定其他 NeoEE 或第三方 MTP。"
-          },
-          {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "原廠署名製程文件",
-            "date": "Rev 09/2003；2026-09-10 查核",
-            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
-            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
           },
           {
             "id": "ch-mtp-ymc-product",
@@ -165561,15 +165609,6 @@
             "limit": "原廠說明通道熱電洞誘發熱電子注入，並由浮動閘極向抹除閘極 FN 轉移電子。不得套用 n 通道／源極抹除剖面，也不據此推定其他 NeoEE 或第三方 MTP。"
           },
           {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "原廠署名製程文件",
-            "date": "Rev 09/2003；2026-09-10 查核",
-            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
-            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
-          },
-          {
             "id": "ch-mtp-ymc-product",
             "label": "億而得微電子：邏輯製程嵌入式 MTP IP",
             "url": "https://www.ymc.com.tw/index_en.php",
@@ -165840,15 +165879,6 @@
             "date": "頁面未標出版日；2026-09-10 查核",
             "locator": "頁首 single-poly 與額外 erase gate；Technical Principles 的 p 型 FG-MOSFET、CHEI 及 FN 抹除出口",
             "limit": "原廠說明通道熱電洞誘發熱電子注入，並由浮動閘極向抹除閘極 FN 轉移電子。不得套用 n 通道／源極抹除剖面，也不據此推定其他 NeoEE 或第三方 MTP。"
-          },
-          {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB：XC06 雙層多晶矽嵌入式 EEPROM 製程歷史簡介",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "原廠署名製程文件",
-            "date": "Rev 09/2003；2026-09-10 查核",
-            "locator": "第 1 頁 Main Process Features 的 Flash／EEPROM 穿隧氧化層與雙層多晶矽堆疊；第 2 頁 EEPROM 巨集；頁尾版本",
-            "limit": "X-FAB 署名的 2003 年文件由 FBE ASIC 公開存放。僅作歷史代工製程範例，未確認現行供應、完整 EEPROM 剖面與載子路徑；不能把基礎 CMOS 的單層多晶矽規格代替 NVM 選配規格。"
           },
           {
             "id": "ch-mtp-ymc-product",
@@ -171927,6 +171957,11 @@
     "language": "zh",
     "groups": [
       {
+        "id": "foundry",
+        "label": "代工製程方案",
+        "description": "eFuse、Mask ROM 與雙層多晶矽 EEPROM 選配歸入代工製程方案；I-fuse 以熔絲型結構一次寫入，不是 AntiFuse，也不是浮閘 OTP。"
+      },
+      {
         "id": "otp",
         "label": "OTP IP",
         "description": "同樣是一次寫入，儲存電荷與改變介電層是不同的單元路徑。"
@@ -175155,7 +175190,7 @@
         "title": "Attopsemi I-fuse：熱輔助電遷移 OTP",
         "shortTitle": "Attopsemi · I-fuse",
         "vendor": "上峰科技 Attopsemi",
-        "group": "otp",
+        "group": "foundry",
         "hostTopic": "efuse",
         "summary": "I-fuse 是 poly／金屬閘／金屬熔絲。程式化以熱輔助電遷移提高電阻，並刻意低於熱失控與爆炸式熔斷。",
         "program": "熱輔助電遷移提高熔絲電阻",

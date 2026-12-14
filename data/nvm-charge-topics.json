@@ -599,7 +599,7 @@
       "family": "電荷儲存／獨立式元件／電抹除",
       "storage": "浮動閘極是被絕緣層包圍的導電小島，沒有直流金屬接點直接連到它。留存電荷改變控制閘極對通道的作用，使 MOS 臨界電壓位移；對典型 n 通道例，增加電子使導通較困難。讀取量測通道，正常操作不必把儲存電子倒出來。",
       "structure": "教學剖面包含源極、汲極、通道、局部薄穿隧窗口、浮動閘極、層間介電層與控制閘極；另以選擇功能隔離未受選路徑。US4115914A 用來追蹤局部窗口與電容耦合，並非任何現行序列 EEPROM 的實際拆解圖。",
-      "summary": "本頁聚焦 conventional standalone EEPROM：記憶體陣列、升壓、控制與介面包在獨立元件內，系統透過序列或平行介面存取。Microchip 24LC256 是具名 I²C 序列元件範例；嵌入晶片內部的 foundry EEPROM 巨集與第三方 MTP IP，另在嵌入式 MTP IP 主題比較。",
+      "summary": "本頁聚焦 conventional standalone EEPROM：記憶體陣列、升壓、控制與介面包在獨立元件內，系統透過序列或平行介面存取。Microchip 24LC256 是具名 I²C 序列元件範例；嵌入晶片內部的代工雙層多晶矽 EEPROM 選配屬代工製程方案，列於本頁；第三方 MTP IP 另在嵌入式 MTP IP 主題比較。",
       "maturity": {
         "stage": "量產元件",
         "claim": "Microchip 公開提供 24LC256 序列 EEPROM 與完整資料表，包含封裝、I²C 介面、位元組寫入、頁面緩衝與內部高壓產生器。這是獨立式元件的產品證據；本頁的局部窗口圖另由公開專利支持。",
@@ -670,7 +670,8 @@
       ],
       "sourceIds": [
         "ch-pat-eeprom-window",
-        "ch-mtp-standalone-microchip"
+        "ch-mtp-standalone-microchip",
+        "ch-mtp-xfab-xc06"
       ],
       "quiz": {
         "question": "24LC256 支援頁面寫入，是否代表資料表已證明它的多晶矽層數與局部窗口剖面？",
@@ -688,28 +689,41 @@
           "ch-pat-eeprom-window",
           "ch-mtp-standalone-microchip"
         ]
-      }
+      },
+      "integrationRoutes": [
+        {
+          "id": "foundry-double-poly",
+          "title": "代工廠雙層多晶矽 EEPROM 選配",
+          "provider": "X-FAB XC06（2003 年歷史範例）",
+          "polyLayers": "2：NVM 雙層多晶矽堆疊",
+          "controlTopology": "雙層堆疊可分開形成浮動閘極與控制閘極；XC06 簡介未完整公開 EEPROM 剖面。",
+          "processContract": "採目標代工製程的 EEPROM／NVM 選配；應核對實際光罩組合與記憶體規格。",
+          "operationContract": "完整寫抹機制、偏壓與粒度依該 EEPROM 巨集；不能由層數或簡介直接推定。",
+          "sourceIds": [
+            "ch-mtp-xfab-xc06"
+          ]
+        }
+      ]
     },
     {
       "id": "mtp",
-      "title": "嵌入式 MTP IP：代工雙層與第三方單層多晶矽",
+      "title": "嵌入式 MTP IP：第三方單層多晶矽",
       "family": "電荷儲存／嵌入式 IP／製程整合",
       "storage": "本頁聚焦浮動閘極型嵌入式 MTP／EEPROM IP。電荷留在絕緣包圍的導電浮動節點，透過電容耦合改變通道導通條件。n 型與 p 型儲存電晶體的讀取狀態不同；例如 US5844271A 的 n 通道例加電子後較難導通，力旺 NeoMTP 的 p 型例則由原廠說明加電子後導通。",
-      "structure": "先比較兩條整合分支：代工廠的雙層多晶矽 EEPROM 選配，以及第三方的單層多晶矽 MTP IP。雙層堆疊可把控制閘極與浮動閘極分成不同多晶矽層；單層方案則用電容耦合端與浮動節點達成控制。US5844271A 的埋入式 n 型控制電極只是一種具名教學實作，不能代表全部第三方單元。",
-      "summary": "MTP IP 在主晶片內提供可重寫非揮發性儲存，選型重點是製程與巨集整合。代工廠雙層多晶矽 EEPROM 可依專用 NVM 選配供應；第三方單層多晶矽方案則有 Synopsys MTP EEPROM、eMemory NeoEE／NeoMTP 等具名公開證據。此分類與獨立封裝 EEPROM 分開，也不把 SONOS Flash 或 Antifuse OTP 混入浮動閘極 MTP。",
+      "structure": "本專題的整合分支是第三方單層多晶矽 MTP IP；代工廠的雙層多晶矽 EEPROM 選配屬代工製程方案，另列於 EEPROM 專題。雙層堆疊可把控制閘極與浮動閘極分成不同多晶矽層；單層方案則用電容耦合端與浮動節點達成控制。US5844271A 的埋入式 n 型控制電極只是一種具名教學實作，不能代表全部第三方單元。",
+      "summary": "MTP IP 在主晶片內提供可重寫非揮發性儲存，選型重點是製程與巨集整合。代工廠雙層多晶矽 EEPROM 選配屬代工製程方案，改在 EEPROM 專題說明；第三方單層多晶矽方案有 Synopsys MTP EEPROM、eMemory NeoEE／NeoMTP 等具名公開證據。此分類與獨立封裝 EEPROM 分開，也不把 SONOS Flash 或 Antifuse OTP 混入浮動閘極 MTP。",
       "maturity": {
         "stage": "商品 IP",
-        "claim": "Synopsys 與 eMemory 的現行官方產品頁直接確認單層多晶矽 MTP／EEPROM IP。X-FAB 2003 年 XC06 文件提供代工雙層多晶矽 NVM 的歷史範例。YMC 有邏輯製程 MTP 商品定位及獨立單層多晶矽專利；Floadia ZT 有浮動閘極與 FN 寫抹公開實例。",
+        "claim": "Synopsys 與 eMemory 的現行官方產品頁直接確認單層多晶矽 MTP／EEPROM IP。YMC 有邏輯製程 MTP 商品定位及獨立單層多晶矽專利；Floadia ZT 有浮動閘極與 FN 寫抹公開實例。",
         "sourceIds": [
           "ch-mtp-synopsys",
           "ch-mtp-ememory-neoee",
           "ch-mtp-ememory-neomtp",
-          "ch-mtp-xfab-xc06",
           "ch-mtp-ymc-product",
           "ch-mtp-ymc-singlepoly",
           "ch-mtp-floadia-zt-fg"
         ],
-        "limit": "每一產品族需對應目標製程、巨集版本與資格條件。YMC 專利不直接辨識所有現行 ymtp；本次 Floadia 公開文件未直接確認多晶矽層數。X-FAB 歷史文件不等於現行供應確認。",
+        "limit": "每一產品族需對應目標製程、巨集版本與資格條件。YMC 專利不直接辨識所有現行 ymtp；本次 Floadia 公開文件未直接確認多晶矽層數。",
         "implementationStage": "具名嵌入式 MTP／EEPROM IP 公開提供"
       },
       "operations": [
@@ -777,7 +791,6 @@
         "ch-mtp-synopsys",
         "ch-mtp-ememory-neoee",
         "ch-mtp-ememory-neomtp",
-        "ch-mtp-xfab-xc06",
         "ch-mtp-ymc-product",
         "ch-mtp-ymc-singlepoly",
         "ch-mtp-floadia-zt",
@@ -788,18 +801,6 @@
         "answer": "不能。NeoEE 公開的是 FN 雙向電荷傳輸；NeoMTP 公開的是 p 型浮動閘極、熱電洞誘發熱電子注入與抹除閘極出口。單層多晶矽只確認層數，完整圖還必須對應具名單元、端點與操作條件。"
       },
       "integrationRoutes": [
-        {
-          "id": "foundry-double-poly",
-          "title": "代工廠雙層多晶矽 EEPROM 選配",
-          "provider": "X-FAB XC06（2003 年歷史範例）",
-          "polyLayers": "2：NVM 雙層多晶矽堆疊",
-          "controlTopology": "雙層堆疊可分開形成浮動閘極與控制閘極；XC06 簡介未完整公開 EEPROM 剖面。",
-          "processContract": "採目標代工製程的 EEPROM／NVM 選配；應核對實際光罩組合與記憶體規格。",
-          "operationContract": "完整寫抹機制、偏壓與粒度依該 EEPROM 巨集；不能由層數或簡介直接推定。",
-          "sourceIds": [
-            "ch-mtp-xfab-xc06"
-          ]
-        },
         {
           "id": "third-party-single-poly",
           "title": "第三方單層多晶矽 MTP IP",

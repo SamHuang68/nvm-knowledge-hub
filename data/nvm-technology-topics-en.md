@@ -5715,7 +5715,7 @@ Cells sharing a column or row, and internal floating nodes, can develop differen
 
 ## Conventional Standalone EEPROM: Local Windows and Fine Updates
 
-This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. Foundry EEPROM macros and third-party MTP IP integrated within a chip are compared in the separate Embedded MTP IP topic.
+This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. The foundry double-poly EEPROM option integrated within a chip is a foundry process solution listed on this page; third-party MTP IP is compared in the separate Embedded MTP IP topic.
 
 #### Electrical Erase: The Complete PGM / ERS Cycle
 
@@ -5741,6 +5741,22 @@ This sequence explains state reuse, not unlimited endurance. Qualify cycling, re
 Maturity: Production Device. Microchip publicly offers the 24LC256 serial EEPROM and its full datasheet, covering packages, I2C, byte writes, a page buffer, and an internal high-voltage generator. This establishes a standalone product; the local-window teaching diagram is supported separately by a public patent.
 
 The datasheet does not disclose the bitcell cross-section, polysilicon count, or precise tunneling terminals. US4115914A cannot be treated as the 24LC256 implementation. Capacity, endurance, and retention must follow the specified part and conditions.
+
+### Foundry Process Solution: Double-Poly EEPROM Option
+
+#### Foundry Double-Poly EEPROM Option
+
+X-FAB XC06 (historical 2003 example)
+
+2: double-poly NVM stack
+
+Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.
+
+Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.
+
+The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.
+
+- [ch-mtp-xfab-xc06: X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief](https://www.fbe-asic.com/documents/is-xc06.pdf)
 
 ### Storage and Structure
 
@@ -5822,10 +5838,11 @@ No. The datasheet establishes device interface behavior, update rules, and ratin
 
 - [ch-pat-eeprom-window: Hughes Aircraft Company: Local Tunnel-Window EEPROM Patent US4115914A](https://patents.google.com/patent/US4115914A/en)
 - [ch-mtp-standalone-microchip: Microchip: 24AA256/24LC256/24FC256 Standalone Serial EEPROM Datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf)
+- [ch-mtp-xfab-xc06: X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief](https://www.fbe-asic.com/documents/is-xc06.pdf)
 
-## Embedded MTP IP: Foundry Double-Poly and Third-Party Single-Poly
+## Embedded MTP IP: Third-Party Single-Poly
 
-MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. Foundry double-poly EEPROM can be supplied through a dedicated NVM option; identified public evidence for third-party single-poly alternatives includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.
+MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. The foundry double-poly EEPROM option is a foundry process solution and is covered in the EEPROM topic; identified public evidence for third-party single-poly MTP IP includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.
 
 #### Floating-Gate MTP in This Chapter: PGM / ERS Cycle
 
@@ -5856,25 +5873,11 @@ This sequence explains state reuse, not unlimited endurance. Qualify cycling, re
 - [ch-mtp-floadia-zt: Floadia: LEE Flash ZT Zero-Added-Mask MTP](https://floadia.com/product/lee-flash-zt/)
 - [ch-mtp-floadia-zt-fg: Floadia and Maxchip: Public Floating-Gate LEE Flash ZT MTP Integration](https://floadia.com/news/422/)
 
-Maturity: Commercial IP. Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. The 2003 X-FAB XC06 brief provides a historical foundry double-poly NVM example. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.
+Maturity: Commercial IP. Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.
 
-Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count. The historical X-FAB document does not establish current availability.
+Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count.
 
-### Embedded MTP IP Integration Routes
-
-#### Foundry Double-Poly EEPROM Option
-
-X-FAB XC06 (historical 2003 example)
-
-2: double-poly NVM stack
-
-Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.
-
-Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.
-
-The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.
-
-- [ch-mtp-xfab-xc06: X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief](https://www.fbe-asic.com/documents/is-xc06.pdf)
+### Process Route for Embedded MTP IP
 
 #### Third-Party Single-Poly MTP IP
 
@@ -5946,7 +5949,7 @@ Do not substitute an n-type storage transistor or source-erase diagram; use the 
 
 This topic focuses on floating-gate embedded MTP/EEPROM IP. Charge remains on an insulated conductive floating node and alters channel conduction through capacitive coupling. n-type and p-type storage transistors have different read-state behavior: adding electrons makes the n-channel US5844271A example harder to turn on, while eMemory describes its p-type NeoMTP device as turning on after electron injection.
 
-Compare two integration routes: foundry double-poly EEPROM options and third-party single-poly MTP IP. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.
+This topic covers the third-party single-poly MTP IP route; the foundry double-poly EEPROM option is a foundry process solution covered in the EEPROM topic. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.
 
 ### Operation
 
@@ -6025,7 +6028,6 @@ No. NeoEE publicly describes FN charge transfer in both directions. NeoMTP descr
 - [ch-mtp-synopsys: Synopsys: Single-Poly Floating-Gate MTP EEPROM IP](https://www.synopsys.com/designware-ip/memories-logic-libraries/non-volatile-memory/mtp-eeprom.html)
 - [ch-mtp-ememory-neoee: eMemory: NeoEE Single-Poly Embedded EEPROM](https://www.ememory.com.tw/en-US/Products/MTP/NeoEE)
 - [ch-mtp-ememory-neomtp: eMemory: NeoMTP Single-Poly p-Type Floating-Gate Principles](https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP)
-- [ch-mtp-xfab-xc06: X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief](https://www.fbe-asic.com/documents/is-xc06.pdf)
 - [ch-mtp-ymc-product: Yield Microelectronics: Logic-Process Embedded MTP IP](https://www.ymc.com.tw/index_en.php)
 - [ch-mtp-ymc-singlepoly: Yield Microelectronics: Single-Floating-Gate NVM Patent US7423903B2](https://patents.google.com/patent/US7423903B2/en)
 - [ch-mtp-floadia-zt: Floadia: LEE Flash ZT Zero-Added-Mask MTP](https://floadia.com/product/lee-flash-zt/)
@@ -8185,10 +8187,10 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [ch-mtp-ememory-neomtp: eMemory: NeoMTP Single-Poly p-Type Floating-Gate Principles](https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP). Manufacturer Technical Product Page; No publication date stated; reviewed 2026-09-10; Location in the Source: Opening single-poly and additional-erase-gate descriptions; Technical Principles: p-type FG-MOSFET, CHEI, and FN erase destination; Limitations: The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP.
 - [ch-mtp-floadia-zt: Floadia: LEE Flash ZT Zero-Added-Mask MTP](https://floadia.com/product/lee-flash-zt/). Manufacturer Product Page; No publication date stated; reviewed 2026-09-10; Location in the Source: Product Info; Major Features items 4–5; FN program/erase paragraph; Limitations: Confirms MTP, standard CMOS, zero added masks, and FN programming/erase. This page does not explicitly state the polysilicon count. Cycle figures differ across page sections and are not adopted as a common guarantee.
 - [ch-mtp-floadia-zt-fg: Floadia and Maxchip: Public Floating-Gate LEE Flash ZT MTP Integration](https://floadia.com/news/422/). Manufacturer Announcement; 2016-05-20; reviewed 2026-09-10; Location in the Source: 2016-05-20 title and announcement; paragraph identifying floating-gate storage and FN program/erase; Limitations: An identified historical integration on Maxchip 0.18 um BCD supports floating-gate storage and FN program/erase. The polysilicon count is not stated and cannot be inferred from zero added masks. These generation-specific ratings do not apply to all current ZT products.
-- [ip-chingis-pfusion: Chingis pFusion: Vendor Documentation Unverified](https://www.chingistek.com/). Unverified vendor entry point; Publication date not stated; checked 2026-10-09; Location in the Source: The vendor entry point did not provide verifiable technical text in this review.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
-- [ip-chingis-pm25: Chingis Pm25: Product Documentation Unverified](https://www.chingistek.com/). Unverified vendor entry point; Publication date not stated; checked 2026-10-09; Location in the Source: No verifiable current product document was obtained; not evidence for pFusion physics.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
-- [ip-iotmemory-silvoflash: IOTMemory: SilvoFlash Technology Overview](https://www.iotmemory.com/en/technology/4). Vendor technology page; Publication date not stated; checked 2026-10-09; Location in the Source: Technology Overview and Advantages: floating gates, single low supply and Vdd-only reading.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
-- [ip-iotmemory-silvofe: IOTMemory: SilvoFlash and SilvoFE Technology Navigation](https://www.iotmemory.com/en/technology/4). Vendor technology page; Publication date not stated; checked 2026-10-09; Location in the Source: This page links to SilvoFE; it does not verify dual-mode coexistence or byte updates in this review.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
+- [ip-chingis-pfusion: Chingis pFusion: Vendor Documentation Unverified](https://www.chingistek.com/). Unverified vendor entry point; Publication date not stated; checked 2026-10-09; Accessed 2026-10-09; Location in the Source: The vendor entry point did not provide verifiable technical text in this review.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
+- [ip-chingis-pm25: Chingis Pm25: Product Documentation Unverified](https://www.chingistek.com/). Unverified vendor entry point; Publication date not stated; checked 2026-10-09; Accessed 2026-10-09; Location in the Source: No verifiable current product document was obtained; not evidence for pFusion physics.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
+- [ip-iotmemory-silvoflash: IOTMemory: SilvoFlash Technology Overview](https://www.iotmemory.com/en/technology/4). Vendor technology page; Publication date not stated; checked 2026-10-09; Accessed 2026-10-09; Location in the Source: Technology Overview and Advantages: floating gates, single low supply and Vdd-only reading.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
+- [ip-iotmemory-silvofe: IOTMemory: SilvoFlash and SilvoFE Technology Navigation](https://www.iotmemory.com/en/technology/4). Vendor technology page; Publication date not stated; checked 2026-10-09; Accessed 2026-10-09; Location in the Source: This page links to SilvoFE; it does not verify dual-mode coexistence or byte updates in this review.; Limitations: Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.
 - [EMG-SEC: Everspin 2025 Product and Manufacturing Filing](https://www.sec.gov/Archives/edgar/data/1438423/000162828026014733/mram-20251231.htm). Company Regulatory Filing; 2026-03-04; Accessed 2026-09-10; Location in the Source: 2025 product overview and manufacturing sections; the SEC index confirms a filing date of 2026-03-04 and an acceptance time of 17:20:43; Limitations: Production and shipment claims apply to named products; specifications for one product must not be applied to the entire MRAM family.
 - [EMG-XSPI: Everspin 64Mb High-Reliability xSPI Production Qualification](https://investor.everspin.com/news-releases/news-release-details/everspin-advances-high-reliability-xspi-mram-portfolio-256mb). Manufacturer Announcement; 2026-03-05; Accessed 2026-09-10; Location in the Source: 64Mb qualification, ordering availability, and distributor inventory; schedules for other densities; Limitations: The announcement describes 128Mb/256Mb qualification as planned. A passed target date does not establish completion.
 - [EMG-RA8: Renesas RA8M2/RA8D2 MCUs with Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram). Manufacturer Product Announcement; 2025-10-22; Accessed 2026-09-10; Location in the Source: Sections on 1MB MRAM, 22nm ULL, and availability; Limitations: 1GHz is the CPU clock frequency, not the MTJ write frequency. External Flash options are excluded from MRAM capacity.
@@ -8198,22 +8200,22 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [EMG-FRAM: Infineon 16Mb EXCELON F-RAM Datasheet](https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy15b116qi-cy15v116qi-16mb-excelon-tm-lp-ferroelectric-ram-f-ram-datasheet-en.pdf). Manufacturer Datasheet; 2022-05-25; Accessed 2026-09-10; Location in the Source: Rev. C; pages 1, 7, 27, and 30–31; Limitations: Commercial operating temperature, retention temperature, and SPI clock frequency must be distinguished. Commercial F-RAM endurance must not be attributed to FeFET/FTJ.
 - [EMG-ADESTO: Adesto 2019 CBRAM Commercial Shipment Filing](https://www.sec.gov/Archives/edgar/data/1395848/000155837020002795/iots-20191231x10k.htm). Company Regulatory Filing; 2020; Accessed 2026-09-10; Location in the Source: CBRAM product and commercial shipment sections; Limitations: Evidence of historical shipments; continued availability of the original part numbers in 2026 has not been verified.
 - [EMG-SOT23: imec Extremely Scaled SOT-MRAM Device Demonstration](https://www.imec-int.com/en/press/imecs-extremely-scaled-sot-mram-devices-show-record-low-switching-energy-and-virtually). Research Institution Announcement; 2023-12-13; Accessed 2026-09-10; Location in the Source: Experiments on 300mm wafers and approximately 50nm devices; Limitations: The summary does not provide the complete pulse, temperature, sample, and error-rate matrix. Device energy is not memory-macro energy.
-- [EMG-SOT24: imec: Functional SOT-MRAM Arrays and Cache Research](https://www.imec-int.com/en/articles/bringing-sot-mram-technology-closer-last-level-cache-memory-specifications). Research institute technical article; 2024-12-16; Location in the Source: Three-terminal SOT structure, separate read/write paths, and magnetic-field requirements; Limitations: A research mechanism, not SOT volume production; the diagram explicitly includes an assist field and makes no field-free claim.
-- [EMG-KIOXIA: KIOXIA: FeFET Trapping and Polarization Stability](https://www.kioxia.com/en-jp/rd/technology/topics/topics-67.html). Manufacturer original research description; 2024-04-09; Location in the Source: Figures 1–3, IEDM 2023 reference; polarization, trapped charge, and memory window; Limitations: Uses a simplified n-channel MFIS electrostatic model, not a reproduction of the metal-doped TCIL process.
-- [EMG-FTJ24: Original Research: Atomic-Scale BSO Ferroelectric Tunnel Junctions](https://www.nature.com/articles/s41467-024-44927-7). Original research paper; 2024; Location in the Source: Figures 3a/3b: polarization, accumulation/depletion, and barriers in Cr/Au–BSO–NSTO; Limitations: The low-resistance mapping for P toward NSTO is limited to this named stack; HRS can include thermally assisted tunneling.
+- [EMG-SOT24: imec: Functional SOT-MRAM Arrays and Cache Research](https://www.imec-int.com/en/articles/bringing-sot-mram-technology-closer-last-level-cache-memory-specifications). Research institute technical article; 2024-12-16; Accessed 2026-09-10; Location in the Source: Three-terminal SOT structure, separate read/write paths, and magnetic-field requirements; Limitations: A research mechanism, not SOT volume production; the diagram explicitly includes an assist field and makes no field-free claim.
+- [EMG-KIOXIA: KIOXIA: FeFET Trapping and Polarization Stability](https://www.kioxia.com/en-jp/rd/technology/topics/topics-67.html). Manufacturer original research description; 2024-04-09; Accessed 2026-09-10; Location in the Source: Figures 1–3, IEDM 2023 reference; polarization, trapped charge, and memory window; Limitations: Uses a simplified n-channel MFIS electrostatic model, not a reproduction of the metal-doped TCIL process.
+- [EMG-FTJ24: Original Research: Atomic-Scale BSO Ferroelectric Tunnel Junctions](https://www.nature.com/articles/s41467-024-44927-7). Original research paper; 2024; Accessed 2026-09-10; Location in the Source: Figures 3a/3b: polarization, accumulation/depletion, and barriers in Cr/Au–BSO–NSTO; Limitations: The low-resistance mapping for P toward NSTO is limited to this named stack; HRS can include thermally assisted tunneling.
 - [EMG-VCM08: Resistive Switching Mechanisms in Metal/Oxide/Metal Devices](https://www.nature.com/articles/nnano.2008.160). Original Research Paper; 2008-06-15; Accessed 2026-09-10; Location in the Source: Abstract and accessible figure captions; Limitations: The main text is subscription-restricted. This review does not claim access to all experimental details.
-- [EMG-PCMDRIFT: IBM: Temporal Resistance Evolution in Projected PCM](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory). Author-institution original paper record; 2020-05-19; Location in the Source: Abstract: state-dependent resistance and temporal drift; Limitations: Supports the read-drift caveat only; a projection branch is not drawn as mandatory for general PCM.
+- [EMG-PCMDRIFT: IBM: Temporal Resistance Evolution in Projected PCM](https://research.ibm.com/publications/state-dependence-and-temporal-evolution-of-resistance-in-projected-phase-change-memory). Author-institution original paper record; 2020-05-19; Accessed 2026-09-10; Location in the Source: Abstract: state-dependent resistance and temporal drift; Limitations: Supports the read-drift caveat only; a projection branch is not drawn as mandatory for general PCM.
 - [EMG-PCMEND: IBM Research on PCM Cycling Endurance and Atomic Migration](https://research.ibm.com/publications/phase-change-memory-cycling-endurance). Author Institution Paper Record and Abstract; 2019-09-05; Accessed 2026-09-10; Location in the Source: MRS Bulletin; cycling failure mechanisms; Limitations: Mechanisms depend on the material. General discussion cannot support a lifetime commitment for an arbitrary product.
 - [EMG-PCMPROJ: IBM Low-Drift Projected PCM Devices](https://research.ibm.com/publications/design-of-projected-phase-change-memory-mushroom-cells-for-low-resistance-drift). Author Institution Paper Record and Abstract; 2022-09-18; Accessed 2026-09-10; Location in the Source: Projection branch and mushroom-shaped phase-change devices; Limitations: The research structure is not an established cross section of ST ePCM or another commercial product.
 - [EMG-FEPUF: Original Research on FeFET Cycle Variation and Charge-Domain PUFs](https://www.nature.com/articles/s41467-024-55380-x). Original Research Paper; 2024; Accessed 2026-09-10; Location in the Source: Reconfigurable PUF structure, cycle variation, and validation; Limitations: PUF reconfigurability does not establish reproducibility in arbitrary environments, nor does it independently demonstrate resistance to attacks.
 - [EMG-FMC: FMC Industry News and Ferroelectric Memory Classification](https://www.ferroelectric-memory.com/industry-news/). Manufacturer News Collection; 2026-09-10; Accessed 2026-09-10; Location in the Source: Links to 2025 ferroelectric capacitor-based nonvolatile DRAM news and a 2026 interview; Limitations: The date is the verification date. News headlines alone cannot establish the respective production status of FeFET and capacitor-based memory.
-- [EMG-P-STT: IBM: Spin-Torque Structure Patent US5695864A](https://patents.google.com/patent/US5695864A/en). Published patent; 1997-12-09; Location in the Source: Abstract and claim 1: fixed and variable moments and current through the stack; Limitations: An early magnetic structure, not a complete disclosure of modern perpendicular MgO MTJ processing.
-- [EMG-P-TOGGLE: Motorola: Toggle Writing Patent US6545906B1](https://patents.google.com/patent/US6545906B1/en). Published patent; 2003-04-08; Location in the Source: Figures 4–6; PDF p. 12 claim 1 for SAF/timing, claims 5/8 for read-and-compare, and p. 13 claim 21 for conditional writing; Limitations: Applies to the nearly balanced SAF toggle embodiment; drawn intermediate angles are illustrative.
+- [EMG-P-STT: IBM: Spin-Torque Structure Patent US5695864A](https://patents.google.com/patent/US5695864A/en). Published patent; 1997-12-09; Accessed 2026-09-10; Location in the Source: Abstract and claim 1: fixed and variable moments and current through the stack; Limitations: An early magnetic structure, not a complete disclosure of modern perpendicular MgO MTJ processing.
+- [EMG-P-TOGGLE: Motorola: Toggle Writing Patent US6545906B1](https://patents.google.com/patent/US6545906B1/en). Published patent; 2003-04-08; Accessed 2026-09-10; Location in the Source: Figures 4–6; PDF p. 12 claim 1 for SAF/timing, claims 5/8 for read-and-compare, and p. 13 claim 21 for conditional writing; Limitations: Applies to the nearly balanced SAF toggle embodiment; drawn intermediate angles are illustrative.
 - [EMG-P-SOT: Spin Memory Scalable SOT Device Process Patent](https://patents.google.com/patent/US10930843B2/en). Published Patent; 2021-02-23; Accessed 2026-09-10; Location in the Source: Figures 3–6 and 7A–7F; claims 1–13; Limitations: The original assignee and subsequent assignment history are distinguished. Area effects are not treated as production measurements.
-- [EMG-P-VCM: HP: Multilayer Oxide Switching Patent US8331131B2](https://patents.google.com/patent/US8331131B2/en). Published patent; 2012-12-11; Location in the Source: Figures 3 and 5; ionic/defect redistribution and pulse conditions; Limitations: The patent-specific multilayer and two-stage pulse are not mandatory for every VCM.
-- [EMG-P-ECM: Axon: Programmable Metallization Cell Patent US5761115A](https://patents.google.com/patent/US5761115A/en). Published patent; 1998-06-02; Location in the Source: Vertical embodiment, Figures 4A/4B; metal source, cathode nucleation, and reverse-bias retraction; Limitations: The diagram selects an active Ag upper electrode and inert lower electrode; different kinetics can alter nucleation sites.
+- [EMG-P-VCM: HP: Multilayer Oxide Switching Patent US8331131B2](https://patents.google.com/patent/US8331131B2/en). Published patent; 2012-12-11; Accessed 2026-09-10; Location in the Source: Figures 3 and 5; ionic/defect redistribution and pulse conditions; Limitations: The patent-specific multilayer and two-stage pulse are not mandatory for every VCM.
+- [EMG-P-ECM: Axon: Programmable Metallization Cell Patent US5761115A](https://patents.google.com/patent/US5761115A/en). Published patent; 1998-06-02; Accessed 2026-09-10; Location in the Source: Vertical embodiment, Figures 4A/4B; metal source, cathode nucleation, and reverse-bias retraction; Limitations: The diagram selects an active Ag upper electrode and inert lower electrode; different kinetics can alter nucleation sites.
 - [EMG-P-PCM: Multilevel Phase-Change Memory Programming Patent](https://patents.google.com/patent/US5912839A/en). Published Patent; 1999-06-15; Accessed 2026-09-10; Location in the Source: Figure 1; claims 1, 18, and 23; Limitations: Its specific cumulative read method does not mean that ordinary PCM resistance reads are all destructive.
-- [EMG-P-FERAM: Ramtron: Self-Restoring Ferroelectric Memory Patent US4873664A](https://patents.google.com/patent/US4873664A/en). Published patent; 1989-10-10; Location in the Source: Figure 3: 1T1C and reference branch; Figures 1/3 and read, latch, plate-line fall, and restore description; Limitations: The two drawn branches are alternative initial states of one cell, not a merged circuit from Figures 3 and 4.
+- [EMG-P-FERAM: Ramtron: Self-Restoring Ferroelectric Memory Patent US4873664A](https://patents.google.com/patent/US4873664A/en). Published patent; 1989-10-10; Accessed 2026-09-10; Location in the Source: Figure 3: 1T1C and reference branch; Figures 1/3 and read, latch, plate-line fall, and restore description; Limitations: The two drawn branches are alternative initial states of one cell, not a merged circuit from Figures 3 and 4.
 - [EMG-P-HFO: Layered Doping of HfO₂ Ferroelectric Films Patent](https://patents.google.com/patent/US10153155B2/en). Published Patent; 2018-12-11; Accessed 2026-09-10; Location in the Source: Figures 1/2 and 4; claim 1; Limitations: A material-formation method; this patent does not provide a complete FeFET array and system design.
 - [EMG-P-FEFET: FeFET Gate Stack and Device Integration Patent](https://patents.google.com/patent/US11502083B2/en). Published Patent; 2022-11-15; Accessed 2026-09-10; Location in the Source: Figures 2 and 3A–3F; claim 1; Limitations: Improvements in a specific stack do not establish production qualification or universally applicable endurance values.
 - [EMG-P-FTJ: TSMC FTJ Structure and Low-Temperature Formation Application](https://patents.google.com/patent/US20240057343A1/en). Published Patent Application; 2024-02-15; Accessed 2026-09-10; Location in the Source: Figure 17; claims 1 and 17; Limitations: The reviewed document is the A1 publication. The granted scope of a B2 family member requires a separate comparison.
@@ -8607,7 +8609,7 @@ Development, manufacturing, inventory shipments, warranties, and support are dif
 - [CMP-MICRON-CALL2021: Micron 3D XPoint Strategy-Update Prepared Remarks](https://investors.micron.com/static-files/c858cbb2-bfd2-4f84-ba10-f69b385cf4bf)
 - [CMP-INTEL2023: Intel Optane Customer Letter](https://cdrdv2-public.intel.com/774331/IOG-DCL-March%202023.pdf)
 
-## Eleven Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table
+## Thirteen Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table
 
 The Yu 2016 paper and the 2021 course table compare SRAM, DRAM, NOR, NAND, PCM, RRAM, STT-MRAM, SOT-MRAM, FeRAM and FeFET. The logic-process OTP / MTP / eFlash IPs below are not columns of that table, and they do not share a unified voltage or cycle number that could be pasted into it. This section only maps each named IP onto a selection-matrix family leaf and links to its cell study.
 
@@ -8631,9 +8633,16 @@ The family leaf uses NeoEE / LEE Flash ZT as the FN/FN reference. Actt and TwinB
 - Floadia · LEE Flash ZT(#ip-floadia-zt): Zero-mask floating-gate MTP; FN program and erase. Public page body and table disagree on cycle count; neither figure is a common guarantee.
 - Actt · LogicFlash MTP(#ip-actt-cmt): CMT is 2016 acquisition lineage, not a current SKU. Public at 180–55 nm, +0–1, Flash-like interface; product-page up to ~10k cycles, not a table guarantee. Cell physics unpublished — do not invent FN, HCI, or channel-current readout.
 
+### HD-MTP (CHI/FN floating-gate class)
+
+The family leaf uses NeoMTP as the CHI/FN reference. YMC is listed under HD-MTP by the comparison matrix, but its erase mechanism is undisclosed and it does not inherit NeoMTP physics; AEON is FN/FN and is not on this leaf.
+
+- eMemory · NeoMTP(#ip-neomtp): p-type floating gate; programmed by channel-hot-hole-induced hot-electron injection (vendor label CHEI) and erased by FN electron removal to a dedicated erase gate. The comparison matrix lists baseline +0 and gen2 +2 masks; check biases and endurance against the target macro.
+- YMC · MTP(#ip-ymc-mtp): The comparison matrix lists YMC under HD-MTP with +0–2 masks. Public product data do not disclose the PGM/ERS carrier mechanism; the CHI/BBHH in the cell study is an independent mechanism illustration, not evidence of FN erase or of a current ymtp cross-section.
+
 ### MTP that sits on neither LD nor HD
 
-The HD-MTP leaf is CHI/FN floating gate. Schottky TwinBit belongs to neither leaf.
+Schottky TwinBit belongs to neither the LD-MTP nor the HD-MTP leaf.
 
 - NSCore · TwinBit MTP(#ip-nscore-twinbit): P-channel Schottky; hot-hole program and hot-electron erase; 40–22 nm, zero extra masks. PermSRAM is an OTP sibling and must not merge with TwinBit.
 

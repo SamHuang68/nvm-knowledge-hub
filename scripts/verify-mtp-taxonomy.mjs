@@ -14,7 +14,13 @@ const note=(passed,label,details={})=>{const item={passed:Boolean(passed),label,
 const eeprom=data.topics.find(topic=>topic.id==='eeprom'),mtp=data.topics.find(topic=>topic.id==='mtp');
 note(data.topics.length===16&&eeprom&&mtp,'獨立式 EEPROM 與 MTP IP 分成兩個正式專題');
 note(/standalone/i.test(eeprom.title)&&!eeprom.patents.some(patent=>patent.id==='US5844271A'),'EEPROM 主題保留成品邊界，單層多晶矽專利移至 MTP');
-note(mtp.integrationRoutes.length===2&&mtp.integrationRoutes.map(route=>route.id).sort().join(',')==='foundry-double-poly,third-party-single-poly','MTP 具備 foundry 雙層與第三方單層兩條整合路徑');
+note(mtp.integrationRoutes.map(route=>route.id).join(',')==='third-party-single-poly'&&!/double-poly/i.test(mtp.title),'MTP 只列第三方單層多晶矽路徑');
+note(eeprom.integrationRoutes?.map(route=>route.id).join(',')==='foundry-double-poly'&&eeprom.integrationRoutes[0].sourceIds.includes('ch-mtp-xfab-xc06'),'代工雙層多晶矽 EEPROM 移至代工製程方案（EEPROM 專題）並保留來源');
+note(!mtp.maturity.sourceIds.includes('ch-mtp-xfab-xc06')&&!mtp.sourceIds.includes('ch-mtp-xfab-xc06')&&eeprom.sourceIds.includes('ch-mtp-xfab-xc06'),'X-FAB 雙層多晶矽來源隨分類移動');
+const groups=data.ipCurriculum.groups.map(group=>group.id),unitGroup=id=>data.ipCurriculum.units.find(unit=>unit.id===id)?.group;
+note(groups.join(',')==='foundry,otp,mtp,eflash,mram,reram'&&unitGroup('attopsemi-ifuse')==='foundry'&&['neobit','neofuse','cfx-otp','floadia-za'].every(id=>unitGroup(id)==='otp'),'IP 名錄依確認分類：代工製程方案收 I-fuse，浮閘與 AntiFuse 留在 OTP');
+const hdLeaf=data.comparison.logicIpMap.groups.find(group=>/^HD-MTP/.test(group.leaf));
+note(hdLeaf&&hdLeaf.items.map(item=>item.id).join(',')==='neomtp,ymc-mtp'&&data.comparison.logicIpMap.groups.find(group=>group.items.some(item=>item.id==='nscore-twinbit'))!==hdLeaf,'比較矩陣具備獨立 HD-MTP（CHI／FN）葉，TwinBit 不掛此葉');
 note(mtp.patents.some(patent=>patent.id==='US5844271A')&&!mtp.patents.some(patent=>patent.id==='US4115914A'),'專利單一歸屬保留穩定深層連結');
 note(mtp.implementations.length>=3,'MTP 以具名 IP 比較層數、儲存與寫抹機制');
 note(data.engineering.operations.filter(study=>study.topicId==='mtp').length===3,'MTP 三種操作都有圖解');
@@ -39,7 +45,13 @@ try{
    note(state.active&&state.variants===(topic==='mtp'?2:1)&&state.frames>=3&&!state.duplicates.length&&state.overflow<=1,'舊 EEPROM 與新 MTP 操作連結均可直接載入',{language,width,topic,operation,...state});
   }
   await page.goto(base+file+`?lang=${language}#topic-mtp`,{waitUntil:'networkidle'});
-  note(await page.locator('#mtp-integration-routes tbody tr').count()===2&&await page.locator('#mtp-implementations tbody tr').count()>=3,'兩語皆顯示製程路徑及具名 IP 比較表',{language,width});
+  note(await page.locator('#mtp-integration-routes tbody tr').count()===1&&await page.locator('#mtp-implementations tbody tr').count()>=3,'兩語皆顯示製程路徑及具名 IP 比較表',{language,width});
+  await page.goto(base+file+`?lang=${language}#mtp-foundry-double-poly`,{waitUntil:'networkidle'});
+  await page.waitForFunction(()=>document.querySelector('#topic-mtp')&&!document.querySelector('#topic-mtp').hidden);
+  note(await page.locator('#mtp-foundry-double-poly a[href="#eeprom-foundry-double-poly"]').isVisible(),'舊的 MTP 雙層多晶矽錨點仍可載入並指向新位置',{language,width});
+  await page.goto(base+file+`?lang=${language}#eeprom-foundry-double-poly`,{waitUntil:'networkidle'});
+  await page.waitForFunction(()=>document.querySelector('#topic-eeprom')&&!document.querySelector('#topic-eeprom').hidden);
+  note(await page.locator('#eeprom-foundry-double-poly').isVisible(),'代工製程方案列在 EEPROM 專題且直接可見',{language,width});
   if(width===1440){
    await page.locator('#mtp-integration-routes').screenshot({path:path.join(output,`MTP整合路徑-${language}.png`)});
    await page.locator('#mtp-implementations').screenshot({path:path.join(output,`MTP具名方案-${language}.png`)});

@@ -11,6 +11,9 @@ const server = await startTestServer(root);
 const base = `${server.base}nvm-technology-atlas-zh.html?lang=zh`;
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'nvm-knowledge-data.json'), 'utf8'));
 const failures = [];
+// 專題「來源最後查證」須等於專題資料內所有引用來源中最新的 accessedAt。
+const sourceIdsIn = value => Array.isArray(value) ? value.flatMap(sourceIdsIn) : value && typeof value === 'object' ? Object.entries(value).flatMap(([key, child]) => key === 'sourceIds' ? child : sourceIdsIn(child)) : [];
+const expectedLastVerified = topic => sourceIdsIn(topic).map(id => data.sources.find(source => source.id === id)?.accessedAt).filter(Boolean).sort().at(-1);
 const audits = [];
 const browser = await chromium.launch({ headless: true });
 const routes = ['panorama','ip-directory','ip-lineage','patent-maps','physics-library','comparison','foundry','ecosystem','research',...data.topics.map(topic=>'topic-'+topic.id),...data.comparison.systems.map(system=>'system-'+system.id),'patents','glossary','sources'];
@@ -55,6 +58,11 @@ try {
         return { active: active.map(item=>item.id), overflow, clipped, svgTextOutside, svgTextOverlap };
       });
       audits.push({width,route,...audit});
+      if (width === 1440 && route.startsWith('topic-')) {
+        const topic = data.topics.find(item => 'topic-'+item.id === route), line = page.locator('#'+route+' .nvm-last-verified');
+        const shown = await line.count() === 1 && await line.isVisible() ? await line.getAttribute('data-last-verified') : null;
+        if (!expectedLastVerified(topic) || shown !== expectedLastVerified(topic)) failures.push({width,route,lastVerified:shown,expected:expectedLastVerified(topic)});
+      }
       if (audit.active.length!==1 || audit.active[0]!==route || audit.overflow>1 || audit.clipped.length || audit.svgTextOutside.length || audit.svgTextOverlap.length) failures.push({width,route,...audit});
       if ([1440,390].includes(width) && ['panorama','topic-stt','topic-nand','foundry','comparison'].includes(route)) await page.screenshot({path:path.join(output,`${width}-${route}.png`),fullPage:route==='topic-stt'});
     }

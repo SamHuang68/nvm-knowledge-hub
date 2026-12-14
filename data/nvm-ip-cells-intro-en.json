@@ -3,6 +3,11 @@
   "revision": "2026-09-10",
   "groups": [
     {
+      "id": "foundry",
+      "label": "Foundry Process Solutions",
+      "description": "eFuse, Mask ROM and the double-poly EEPROM option are filed as foundry process solutions; I-fuse programs a fuse-type structure once and is neither AntiFuse nor floating-gate OTP."
+    },
+    {
       "id": "otp",
       "label": "OTP IP",
       "description": "One-time programming can store charge or alter a dielectric; these are different cell mechanisms."
@@ -99,7 +104,7 @@
       "title": "Attopsemi I-fuse: Heat-Assisted Electromigration OTP",
       "shortTitle": "Attopsemi · I-fuse",
       "vendor": "Attopsemi",
-      "group": "otp",
+      "group": "foundry",
       "hostTopic": "efuse",
       "summary": "I-fuse is a poly / metal-gate / metal fuse. Programming uses heat-assisted electromigration to raise resistance while staying below thermal runaway and explosive rupture.",
       "program": "Heat-assisted electromigration raises fuse resistance",

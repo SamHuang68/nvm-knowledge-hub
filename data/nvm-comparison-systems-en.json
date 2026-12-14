@@ -534,7 +534,7 @@
   },
   "logicIpMap": {
     "kicker": "NAMED LOGIC-PROCESS IPs",
-    "title": "Eleven Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table",
+    "title": "Thirteen Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table",
     "intro": "The Yu 2016 paper and the 2021 course table compare SRAM, DRAM, NOR, NAND, PCM, RRAM, STT-MRAM, SOT-MRAM, FeRAM and FeFET. The logic-process OTP / MTP / eFlash IPs below are not columns of that table, and they do not share a unified voltage or cycle number that could be pasted into it. This section only maps each named IP onto a selection-matrix family leaf and links to its cell study.",
     "matrixUrl": "technology-comparison.html#sec-matrix",
     "matrixLabel": "Open the 11-leaf selection matrix",
@@ -585,8 +585,24 @@
         ]
       },
       {
+        "leaf": "HD-MTP (CHI/FN floating-gate class)",
+        "leafNote": "The family leaf uses NeoMTP as the CHI/FN reference. YMC is listed under HD-MTP by the comparison matrix, but its erase mechanism is undisclosed and it does not inherit NeoMTP physics; AEON is FN/FN and is not on this leaf.",
+        "items": [
+          {
+            "id": "neomtp",
+            "name": "eMemory · NeoMTP",
+            "map": "p-type floating gate; programmed by channel-hot-hole-induced hot-electron injection (vendor label CHEI) and erased by FN electron removal to a dedicated erase gate. The comparison matrix lists baseline +0 and gen2 +2 masks; check biases and endurance against the target macro."
+          },
+          {
+            "id": "ymc-mtp",
+            "name": "YMC · MTP",
+            "map": "The comparison matrix lists YMC under HD-MTP with +0–2 masks. Public product data do not disclose the PGM/ERS carrier mechanism; the CHI/BBHH in the cell study is an independent mechanism illustration, not evidence of FN erase or of a current ymtp cross-section."
+          }
+        ]
+      },
+      {
         "leaf": "MTP that sits on neither LD nor HD",
-        "leafNote": "The HD-MTP leaf is CHI/FN floating gate. Schottky TwinBit belongs to neither leaf.",
+        "leafNote": "Schottky TwinBit belongs to neither the LD-MTP nor the HD-MTP leaf.",
         "items": [
           {
             "id": "nscore-twinbit",

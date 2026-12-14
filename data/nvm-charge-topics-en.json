@@ -599,7 +599,7 @@
       "family": "Charge Storage / Standalone Device / Electrical Erase",
       "storage": "A floating gate is a conductive island surrounded by insulating layers, with no direct DC metal connection to it. Retained charge changes how the control gate acts on the channel, shifting the MOS threshold voltage. In a typical n-channel example, adding electrons makes conduction more difficult. Reading measures the channel; normal read operation does not require draining the stored electrons.",
       "structure": "The teaching cross-section contains source, drain, channel, a localized thin tunneling window, floating gate, inter-gate dielectric, and control gate, with a selection function isolating unselected paths. US4115914A explains the local window and capacitive coupling; it is not a teardown of a current serial EEPROM.",
-      "summary": "This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. Foundry EEPROM macros and third-party MTP IP integrated within a chip are compared in the separate Embedded MTP IP topic.",
+      "summary": "This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. The foundry double-poly EEPROM option integrated within a chip is a foundry process solution listed on this page; third-party MTP IP is compared in the separate Embedded MTP IP topic.",
       "maturity": {
         "stage": "Production Device",
         "claim": "Microchip publicly offers the 24LC256 serial EEPROM and its full datasheet, covering packages, I2C, byte writes, a page buffer, and an internal high-voltage generator. This establishes a standalone product; the local-window teaching diagram is supported separately by a public patent.",
@@ -670,7 +670,8 @@
       ],
       "sourceIds": [
         "ch-pat-eeprom-window",
-        "ch-mtp-standalone-microchip"
+        "ch-mtp-standalone-microchip",
+        "ch-mtp-xfab-xc06"
       ],
       "quiz": {
         "question": "Does 24LC256 page-write support prove its polysilicon count and local-window cross-section?",
@@ -688,28 +689,41 @@
           "ch-pat-eeprom-window",
           "ch-mtp-standalone-microchip"
         ]
-      }
+      },
+      "integrationRoutes": [
+        {
+          "id": "foundry-double-poly",
+          "title": "Foundry Double-Poly EEPROM Option",
+          "provider": "X-FAB XC06 (historical 2003 example)",
+          "polyLayers": "2: double-poly NVM stack",
+          "controlTopology": "Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.",
+          "processContract": "Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.",
+          "operationContract": "The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.",
+          "sourceIds": [
+            "ch-mtp-xfab-xc06"
+          ]
+        }
+      ]
     },
     {
       "id": "mtp",
-      "title": "Embedded MTP IP: Foundry Double-Poly and Third-Party Single-Poly",
+      "title": "Embedded MTP IP: Third-Party Single-Poly",
       "family": "Charge Storage / Embedded IP / Process Integration",
       "storage": "This topic focuses on floating-gate embedded MTP/EEPROM IP. Charge remains on an insulated conductive floating node and alters channel conduction through capacitive coupling. n-type and p-type storage transistors have different read-state behavior: adding electrons makes the n-channel US5844271A example harder to turn on, while eMemory describes its p-type NeoMTP device as turning on after electron injection.",
-      "structure": "Compare two integration routes: foundry double-poly EEPROM options and third-party single-poly MTP IP. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.",
-      "summary": "MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. Foundry double-poly EEPROM can be supplied through a dedicated NVM option; identified public evidence for third-party single-poly alternatives includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.",
+      "structure": "This topic covers the third-party single-poly MTP IP route; the foundry double-poly EEPROM option is a foundry process solution covered in the EEPROM topic. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.",
+      "summary": "MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. The foundry double-poly EEPROM option is a foundry process solution and is covered in the EEPROM topic; identified public evidence for third-party single-poly MTP IP includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.",
       "maturity": {
         "stage": "Commercial IP",
-        "claim": "Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. The 2003 X-FAB XC06 brief provides a historical foundry double-poly NVM example. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.",
+        "claim": "Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.",
         "sourceIds": [
           "ch-mtp-synopsys",
           "ch-mtp-ememory-neoee",
           "ch-mtp-ememory-neomtp",
-          "ch-mtp-xfab-xc06",
           "ch-mtp-ymc-product",
           "ch-mtp-ymc-singlepoly",
           "ch-mtp-floadia-zt-fg"
         ],
-        "limit": "Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count. The historical X-FAB document does not establish current availability.",
+        "limit": "Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count.",
         "implementationStage": "Publicly Offered Embedded MTP/EEPROM IP"
       },
       "operations": [
@@ -777,7 +791,6 @@
         "ch-mtp-synopsys",
         "ch-mtp-ememory-neoee",
         "ch-mtp-ememory-neomtp",
-        "ch-mtp-xfab-xc06",
         "ch-mtp-ymc-product",
         "ch-mtp-ymc-singlepoly",
         "ch-mtp-floadia-zt",
@@ -788,18 +801,6 @@
         "answer": "No. NeoEE publicly describes FN charge transfer in both directions. NeoMTP describes a p-type floating-gate device, channel-hot-hole-induced hot-electron injection, and an erase-gate exit. Single-poly establishes layer count; a complete diagram must still match the identified cell, terminals, and operating conditions."
       },
       "integrationRoutes": [
-        {
-          "id": "foundry-double-poly",
-          "title": "Foundry Double-Poly EEPROM Option",
-          "provider": "X-FAB XC06 (historical 2003 example)",
-          "polyLayers": "2: double-poly NVM stack",
-          "controlTopology": "Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.",
-          "processContract": "Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.",
-          "operationContract": "The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.",
-          "sourceIds": [
-            "ch-mtp-xfab-xc06"
-          ]
-        },
         {
           "id": "third-party-single-poly",
           "title": "Third-Party Single-Poly MTP IP",

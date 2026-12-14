@@ -534,7 +534,7 @@
   },
   "logicIpMap": {
     "kicker": "具名邏輯製程 IP",
-    "title": "十一款具名 IP 對應選型矩陣葉，不進入 2016／2021 歷史表",
+    "title": "十三款具名 IP 對應選型矩陣葉，不進入 2016／2021 歷史表",
     "intro": "Yu 2016 與 2021 課程表比較 SRAM、DRAM、NOR、NAND、PCM、RRAM、STT-MRAM、SOT-MRAM、FeRAM 與 FeFET。下列邏輯製程 OTP／MTP／eFlash IP 不是該表欄位，也沒有可併入歷史表的統一電壓或循環次數。此處只對照選型矩陣的家族葉，並連到單元導讀。",
     "matrixUrl": "technology-comparison.html#sec-matrix",
     "matrixLabel": "開啟架構選型矩陣（11 葉）",
@@ -585,8 +585,24 @@
         ]
       },
       {
+        "leaf": "HD-MTP（CHI／FN 浮閘族）",
+        "leafNote": "族群葉以 NeoMTP 為 CHI／FN 參照。YMC 依比較矩陣列入 HD-MTP，但抹除機制未公開，不繼承 NeoMTP 的物理；AEON 為 FN／FN，不列此葉。",
+        "items": [
+          {
+            "id": "neomtp",
+            "name": "eMemory · NeoMTP",
+            "map": "p 型浮動閘極；通道熱電洞誘發熱電子注入寫入（原廠標示 CHEI），電子經 FN 移向專用抹除閘極。比較矩陣光罩列為 baseline +0、gen2 +2；偏壓與循環次數依目標巨集核對。"
+          },
+          {
+            "id": "ymc-mtp",
+            "name": "億而得 YMC · MTP",
+            "map": "比較矩陣把 YMC 列入 HD-MTP，光罩 +0–2。公開產品資料未揭露 PGM／ERS 載子機制；單元導讀的 CHI／BBHH 是獨立機制示意，不能當作 FN 抹除或現行 ymtp 剖面的證據。"
+          }
+        ]
+      },
+      {
         "leaf": "不掛 LD／HD 葉的 MTP",
-        "leafNote": "HD-MTP 葉是 CHI／FN 浮閘。Schottky TwinBit 兩邊都不掛。",
+        "leafNote": "Schottky TwinBit 不掛 LD-MTP，也不掛 HD-MTP 葉。",
         "items": [
           {
             "id": "nscore-twinbit",

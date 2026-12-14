@@ -341,7 +341,7 @@
       "family": "Charge Storage / Standalone Device / Electrical Erase",
       "storage": "A floating gate is a conductive island surrounded by insulating layers, with no direct DC metal connection to it. Retained charge changes how the control gate acts on the channel, shifting the MOS threshold voltage. In a typical n-channel example, adding electrons makes conduction more difficult. Reading measures the channel; normal read operation does not require draining the stored electrons.",
       "structure": "The teaching cross-section contains source, drain, channel, a localized thin tunneling window, floating gate, inter-gate dielectric, and control gate, with a selection function isolating unselected paths. US4115914A explains the local window and capacitive coupling; it is not a teardown of a current serial EEPROM.",
-      "summary": "This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. Foundry EEPROM macros and third-party MTP IP integrated within a chip are compared in the separate Embedded MTP IP topic.",
+      "summary": "This topic covers conventional standalone EEPROM: the array, voltage boosting, controller, and interface are packaged as a separate device accessed through a serial or parallel interface. Microchip 24LC256 is an identified I2C serial example. The foundry double-poly EEPROM option integrated within a chip is a foundry process solution listed on this page; third-party MTP IP is compared in the separate Embedded MTP IP topic.",
       "maturity": {
         "stage": "Production Device",
         "claim": "Microchip publicly offers the 24LC256 serial EEPROM and its full datasheet, covering packages, I2C, byte writes, a page buffer, and an internal high-voltage generator. This establishes a standalone product; the local-window teaching diagram is supported separately by a public patent.",
@@ -412,7 +412,8 @@
       ],
       "sourceIds": [
         "ch-pat-eeprom-window",
-        "ch-mtp-standalone-microchip"
+        "ch-mtp-standalone-microchip",
+        "ch-mtp-xfab-xc06"
       ],
       "quiz": {
         "question": "Does 24LC256 page-write support prove its polysilicon count and local-window cross-section?",
@@ -433,28 +434,41 @@
         "before": "The floating gate holds more electrons and the n-channel teaching example has an elevated threshold.",
         "mechanism": "Change terminal potentials within the same identified local-window structure so that its field supports electron transfer out of the floating gate.",
         "after": "Fewer electrons remain and threshold voltage returns toward the erased range for reprogramming."
-      }
+      },
+      "integrationRoutes": [
+        {
+          "id": "foundry-double-poly",
+          "title": "Foundry Double-Poly EEPROM Option",
+          "provider": "X-FAB XC06 (historical 2003 example)",
+          "polyLayers": "2: double-poly NVM stack",
+          "controlTopology": "Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.",
+          "processContract": "Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.",
+          "operationContract": "The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.",
+          "sourceIds": [
+            "ch-mtp-xfab-xc06"
+          ]
+        }
+      ]
     },
     {
       "id": "mtp",
-      "title": "Embedded MTP IP: Foundry Double-Poly and Third-Party Single-Poly",
+      "title": "Embedded MTP IP: Third-Party Single-Poly",
       "family": "Charge Storage / Embedded IP / Process Integration",
       "storage": "This topic focuses on floating-gate embedded MTP/EEPROM IP. Charge remains on an insulated conductive floating node and alters channel conduction through capacitive coupling. n-type and p-type storage transistors have different read-state behavior: adding electrons makes the n-channel US5844271A example harder to turn on, while eMemory describes its p-type NeoMTP device as turning on after electron injection.",
-      "structure": "Compare two integration routes: foundry double-poly EEPROM options and third-party single-poly MTP IP. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.",
-      "summary": "MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. Foundry double-poly EEPROM can be supplied through a dedicated NVM option; identified public evidence for third-party single-poly alternatives includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.",
+      "structure": "This topic covers the third-party single-poly MTP IP route; the foundry double-poly EEPROM option is a foundry process solution covered in the EEPROM topic. A double-poly stack can place control and floating gates in separate polysilicon layers; a single-poly solution uses capacitive-control regions and a floating node. The buried n-type control electrode in US5844271A is one identified teaching implementation, not the cell of every third-party product.",
+      "summary": "MTP IP provides rewritable nonvolatile storage inside the host chip, so selection centers on process and macro integration. The foundry double-poly EEPROM option is a foundry process solution and is covered in the EEPROM topic; identified public evidence for third-party single-poly MTP IP includes Synopsys MTP EEPROM and eMemory NeoEE/NeoMTP. This category is separate from packaged standalone EEPROM and does not merge SONOS Flash or antifuse OTP into floating-gate MTP.",
       "maturity": {
         "stage": "Commercial IP",
-        "claim": "Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. The 2003 X-FAB XC06 brief provides a historical foundry double-poly NVM example. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.",
+        "claim": "Current Synopsys and eMemory product pages directly identify single-poly MTP/EEPROM IP. YMC has a logic-process MTP offering and a separate single-poly patent; Floadia ZT has a public floating-gate/FN program-and-erase example.",
         "sourceIds": [
           "ch-mtp-synopsys",
           "ch-mtp-ememory-neoee",
           "ch-mtp-ememory-neomtp",
-          "ch-mtp-xfab-xc06",
           "ch-mtp-ymc-product",
           "ch-mtp-ymc-singlepoly",
           "ch-mtp-floadia-zt-fg"
         ],
-        "limit": "Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count. The historical X-FAB document does not establish current availability.",
+        "limit": "Each product family requires its target process, macro revision, and qualification conditions. A YMC patent does not identify all current ymtp cells; the reviewed Floadia documents do not explicitly state polysilicon count.",
         "implementationStage": "Publicly Offered Embedded MTP/EEPROM IP"
       },
       "operations": [
@@ -522,7 +536,6 @@
         "ch-mtp-synopsys",
         "ch-mtp-ememory-neoee",
         "ch-mtp-ememory-neomtp",
-        "ch-mtp-xfab-xc06",
         "ch-mtp-ymc-product",
         "ch-mtp-ymc-singlepoly",
         "ch-mtp-floadia-zt",
@@ -533,18 +546,6 @@
         "answer": "No. NeoEE publicly describes FN charge transfer in both directions. NeoMTP describes a p-type floating-gate device, channel-hot-hole-induced hot-electron injection, and an erase-gate exit. Single-poly establishes layer count; a complete diagram must still match the identified cell, terminals, and operating conditions."
       },
       "integrationRoutes": [
-        {
-          "id": "foundry-double-poly",
-          "title": "Foundry Double-Poly EEPROM Option",
-          "provider": "X-FAB XC06 (historical 2003 example)",
-          "polyLayers": "2: double-poly NVM stack",
-          "controlTopology": "Separate polysilicon layers can form floating and control gates; the XC06 brief does not disclose the complete EEPROM cross-section.",
-          "processContract": "Use the target foundry's EEPROM/NVM option and check the actual mask combination and memory specification.",
-          "operationContract": "The EEPROM macro defines program/erase mechanism, biases, and granularity; neither layer count nor a process brief is sufficient.",
-          "sourceIds": [
-            "ch-mtp-xfab-xc06"
-          ]
-        },
         {
           "id": "third-party-single-poly",
           "title": "Third-Party Single-Poly MTP IP",
@@ -2741,7 +2742,7 @@
     },
     "logicIpMap": {
       "kicker": "NAMED LOGIC-PROCESS IPs",
-      "title": "Eleven Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table",
+      "title": "Thirteen Named IPs Map onto Selection-Matrix Leaves; They Do Not Enter the 2016/2021 Course Table",
       "intro": "The Yu 2016 paper and the 2021 course table compare SRAM, DRAM, NOR, NAND, PCM, RRAM, STT-MRAM, SOT-MRAM, FeRAM and FeFET. The logic-process OTP / MTP / eFlash IPs below are not columns of that table, and they do not share a unified voltage or cycle number that could be pasted into it. This section only maps each named IP onto a selection-matrix family leaf and links to its cell study.",
       "matrixUrl": "technology-comparison.html#sec-matrix",
       "matrixLabel": "Open the 11-leaf selection matrix",
@@ -2792,8 +2793,24 @@
           ]
         },
         {
+          "leaf": "HD-MTP (CHI/FN floating-gate class)",
+          "leafNote": "The family leaf uses NeoMTP as the CHI/FN reference. YMC is listed under HD-MTP by the comparison matrix, but its erase mechanism is undisclosed and it does not inherit NeoMTP physics; AEON is FN/FN and is not on this leaf.",
+          "items": [
+            {
+              "id": "neomtp",
+              "name": "eMemory · NeoMTP",
+              "map": "p-type floating gate; programmed by channel-hot-hole-induced hot-electron injection (vendor label CHEI) and erased by FN electron removal to a dedicated erase gate. The comparison matrix lists baseline +0 and gen2 +2 masks; check biases and endurance against the target macro."
+            },
+            {
+              "id": "ymc-mtp",
+              "name": "YMC · MTP",
+              "map": "The comparison matrix lists YMC under HD-MTP with +0–2 masks. Public product data do not disclose the PGM/ERS carrier mechanism; the CHI/BBHH in the cell study is an independent mechanism illustration, not evidence of FN erase or of a current ymtp cross-section."
+            }
+          ]
+        },
+        {
           "leaf": "MTP that sits on neither LD nor HD",
-          "leafNote": "The HD-MTP leaf is CHI/FN floating gate. Schottky TwinBit belongs to neither leaf.",
+          "leafNote": "Schottky TwinBit belongs to neither the LD-MTP nor the HD-MTP leaf.",
           "items": [
             {
               "id": "nscore-twinbit",
@@ -160752,7 +160769,8 @@
       "kind": "Unverified vendor entry point",
       "date": "Publication date not stated; checked 2026-10-09",
       "locator": "The vendor entry point did not provide verifiable technical text in this review.",
-      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications."
+      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-chingis-pm25",
@@ -160761,7 +160779,8 @@
       "kind": "Unverified vendor entry point",
       "date": "Publication date not stated; checked 2026-10-09",
       "locator": "No verifiable current product document was obtained; not evidence for pFusion physics.",
-      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications."
+      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-iotmemory-silvoflash",
@@ -160770,7 +160789,8 @@
       "kind": "Vendor technology page",
       "date": "Publication date not stated; checked 2026-10-09",
       "locator": "Technology Overview and Advantages: floating gates, single low supply and Vdd-only reading.",
-      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications."
+      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "ip-iotmemory-silvofe",
@@ -160779,7 +160799,8 @@
       "kind": "Vendor technology page",
       "date": "Publication date not stated; checked 2026-10-09",
       "locator": "This page links to SilvoFE; it does not verify dual-mode coexistence or byte updates in this review.",
-      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications."
+      "limit": "Bias, endurance, retention, update granularity and production qualification require a named product and version; this lesson does not invent undisclosed specifications.",
+      "accessedAt": "2026-10-09"
     },
     {
       "id": "EMG-SEC",
@@ -160879,7 +160900,8 @@
       "kind": "Research institute technical article",
       "date": "2024-12-16",
       "locator": "Three-terminal SOT structure, separate read/write paths, and magnetic-field requirements",
-      "limit": "A research mechanism, not SOT volume production; the diagram explicitly includes an assist field and makes no field-free claim."
+      "limit": "A research mechanism, not SOT volume production; the diagram explicitly includes an assist field and makes no field-free claim.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-KIOXIA",
@@ -160888,7 +160910,8 @@
       "kind": "Manufacturer original research description",
       "date": "2024-04-09",
       "locator": "Figures 1–3, IEDM 2023 reference; polarization, trapped charge, and memory window",
-      "limit": "Uses a simplified n-channel MFIS electrostatic model, not a reproduction of the metal-doped TCIL process."
+      "limit": "Uses a simplified n-channel MFIS electrostatic model, not a reproduction of the metal-doped TCIL process.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-FTJ24",
@@ -160897,7 +160920,8 @@
       "kind": "Original research paper",
       "date": "2024",
       "locator": "Figures 3a/3b: polarization, accumulation/depletion, and barriers in Cr/Au–BSO–NSTO",
-      "limit": "The low-resistance mapping for P toward NSTO is limited to this named stack; HRS can include thermally assisted tunneling."
+      "limit": "The low-resistance mapping for P toward NSTO is limited to this named stack; HRS can include thermally assisted tunneling.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-VCM08",
@@ -160916,7 +160940,8 @@
       "kind": "Author-institution original paper record",
       "date": "2020-05-19",
       "locator": "Abstract: state-dependent resistance and temporal drift",
-      "limit": "Supports the read-drift caveat only; a projection branch is not drawn as mandatory for general PCM."
+      "limit": "Supports the read-drift caveat only; a projection branch is not drawn as mandatory for general PCM.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-PCMEND",
@@ -160965,7 +160990,8 @@
       "kind": "Published patent",
       "date": "1997-12-09",
       "locator": "Abstract and claim 1: fixed and variable moments and current through the stack",
-      "limit": "An early magnetic structure, not a complete disclosure of modern perpendicular MgO MTJ processing."
+      "limit": "An early magnetic structure, not a complete disclosure of modern perpendicular MgO MTJ processing.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-TOGGLE",
@@ -160974,7 +161000,8 @@
       "kind": "Published patent",
       "date": "2003-04-08",
       "locator": "Figures 4–6; PDF p. 12 claim 1 for SAF/timing, claims 5/8 for read-and-compare, and p. 13 claim 21 for conditional writing",
-      "limit": "Applies to the nearly balanced SAF toggle embodiment; drawn intermediate angles are illustrative."
+      "limit": "Applies to the nearly balanced SAF toggle embodiment; drawn intermediate angles are illustrative.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-SOT",
@@ -160993,7 +161020,8 @@
       "kind": "Published patent",
       "date": "2012-12-11",
       "locator": "Figures 3 and 5; ionic/defect redistribution and pulse conditions",
-      "limit": "The patent-specific multilayer and two-stage pulse are not mandatory for every VCM."
+      "limit": "The patent-specific multilayer and two-stage pulse are not mandatory for every VCM.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-ECM",
@@ -161002,7 +161030,8 @@
       "kind": "Published patent",
       "date": "1998-06-02",
       "locator": "Vertical embodiment, Figures 4A/4B; metal source, cathode nucleation, and reverse-bias retraction",
-      "limit": "The diagram selects an active Ag upper electrode and inert lower electrode; different kinetics can alter nucleation sites."
+      "limit": "The diagram selects an active Ag upper electrode and inert lower electrode; different kinetics can alter nucleation sites.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-PCM",
@@ -161021,7 +161050,8 @@
       "kind": "Published patent",
       "date": "1989-10-10",
       "locator": "Figure 3: 1T1C and reference branch; Figures 1/3 and read, latch, plate-line fall, and restore description",
-      "limit": "The two drawn branches are alternative initial states of one cell, not a merged circuit from Figures 3 and 4."
+      "limit": "The two drawn branches are alternative initial states of one cell, not a merged circuit from Figures 3 and 4.",
+      "accessedAt": "2026-09-10"
     },
     {
       "id": "EMG-P-HFO",
@@ -164909,6 +164939,15 @@
             "date": "2022 revision; reviewed 2026-09-10",
             "locator": "DS20001203Y pages 1–2: product, packages, and block diagram; Section 6: byte/page writes; Section 8: reads",
             "limit": "Establishes a standalone device, I2C interface, 64-byte page buffer, and internal erase/write control. The datasheet does not disclose the bitcell cross-section or polysilicon layer count; a teaching patent is not evidence of this product's implementation."
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "Manufacturer-Authored Process Document",
+            "date": "Rev 09/2003; reviewed 2026-09-10",
+            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
+            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
           }
         ],
         "variants": [
@@ -165023,6 +165062,15 @@
             "date": "2022 revision; reviewed 2026-09-10",
             "locator": "DS20001203Y pages 1–2: product, packages, and block diagram; Section 6: byte/page writes; Section 8: reads",
             "limit": "Establishes a standalone device, I2C interface, 64-byte page buffer, and internal erase/write control. The datasheet does not disclose the bitcell cross-section or polysilicon layer count; a teaching patent is not evidence of this product's implementation."
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "Manufacturer-Authored Process Document",
+            "date": "Rev 09/2003; reviewed 2026-09-10",
+            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
+            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
           }
         ],
         "variants": [
@@ -165137,6 +165185,15 @@
             "date": "2022 revision; reviewed 2026-09-10",
             "locator": "DS20001203Y pages 1–2: product, packages, and block diagram; Section 6: byte/page writes; Section 8: reads",
             "limit": "Establishes a standalone device, I2C interface, 64-byte page buffer, and internal erase/write control. The datasheet does not disclose the bitcell cross-section or polysilicon layer count; a teaching patent is not evidence of this product's implementation."
+          },
+          {
+            "id": "ch-mtp-xfab-xc06",
+            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
+            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
+            "kind": "Manufacturer-Authored Process Document",
+            "date": "Rev 09/2003; reviewed 2026-09-10",
+            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
+            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
           }
         ],
         "variants": [
@@ -165278,15 +165335,6 @@
             "date": "No publication date stated; reviewed 2026-09-10",
             "locator": "Opening single-poly and additional-erase-gate descriptions; Technical Principles: p-type FG-MOSFET, CHEI, and FN erase destination",
             "limit": "The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP."
-          },
-          {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "Manufacturer-Authored Process Document",
-            "date": "Rev 09/2003; reviewed 2026-09-10",
-            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
-            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
           },
           {
             "id": "ch-mtp-ymc-product",
@@ -165561,15 +165609,6 @@
             "limit": "The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP."
           },
           {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "Manufacturer-Authored Process Document",
-            "date": "Rev 09/2003; reviewed 2026-09-10",
-            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
-            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
-          },
-          {
             "id": "ch-mtp-ymc-product",
             "label": "Yield Microelectronics: Logic-Process Embedded MTP IP",
             "url": "https://www.ymc.com.tw/index_en.php",
@@ -165840,15 +165879,6 @@
             "date": "No publication date stated; reviewed 2026-09-10",
             "locator": "Opening single-poly and additional-erase-gate descriptions; Technical Principles: p-type FG-MOSFET, CHEI, and FN erase destination",
             "limit": "The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP."
-          },
-          {
-            "id": "ch-mtp-xfab-xc06",
-            "label": "X-FAB: Historical XC06 Double-Poly Embedded EEPROM Process Brief",
-            "url": "https://www.fbe-asic.com/documents/is-xc06.pdf",
-            "kind": "Manufacturer-Authored Process Document",
-            "date": "Rev 09/2003; reviewed 2026-09-10",
-            "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
-            "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
           },
           {
             "id": "ch-mtp-ymc-product",
@@ -171927,6 +171957,11 @@
     "language": "en",
     "groups": [
       {
+        "id": "foundry",
+        "label": "Foundry Process Solutions",
+        "description": "eFuse, Mask ROM and the double-poly EEPROM option are filed as foundry process solutions; I-fuse programs a fuse-type structure once and is neither AntiFuse nor floating-gate OTP."
+      },
+      {
         "id": "otp",
         "label": "OTP IP",
         "description": "One-time programming can store charge or alter a dielectric; these are different cell mechanisms."
@@ -175155,7 +175190,7 @@
         "title": "Attopsemi I-fuse: Heat-Assisted Electromigration OTP",
         "shortTitle": "Attopsemi · I-fuse",
         "vendor": "Attopsemi",
-        "group": "otp",
+        "group": "foundry",
         "hostTopic": "efuse",
         "summary": "I-fuse is a poly / metal-gate / metal fuse. Programming uses heat-assisted electromigration to raise resistance while staying below thermal runaway and explosive rupture.",
         "program": "Heat-assisted electromigration raises fuse resistance",

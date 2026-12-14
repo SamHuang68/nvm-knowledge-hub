@@ -2,6 +2,8 @@ import {validateRewriteCycle, renderRewriteCycle, rewriteCycleMarkdown} from './
 import {renderOperationStudy} from './nvm-engineering-diagrams-ui.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+// 代工製程方案群組目前只收一次寫入的 I-fuse，與 OTP 一樣不套用可重寫循環。
+export const oneTimeGroups = new Set(['otp', 'foundry']);
 const choose = (language, zh, en) => language === 'en' ? en : zh;
 const paragraphs = value => (Array.isArray(value) ? value : [value]).filter(Boolean).map(text => `<p>${esc(text)}</p>`).join('');
 
@@ -28,7 +30,7 @@ export function collectIPCurriculum(index, language, rendererFor) {
       }
     }
     const unit = {...record, ...study};
-    if (unit.group !== 'otp') validateRewriteCycle(unit);
+    if (!oneTimeGroups.has(unit.group)) validateRewriteCycle(unit);
     return unit;
   });
   const sources = [...new Map([...units.flatMap(unit => unit.operations.flatMap(operation => [...operation.sources,...operation.variants.flatMap(variant => variant.sources || [])])),...(index.lineage?.sources||[])].map(source => [source.id, source])).values()];
@@ -81,7 +83,7 @@ export function renderIPPanels(curriculum, language, cite) {
   const t = (zh, en) => choose(language, zh, en);
   return curriculum.units.map((unit, index) => `<article class="nvm-panel nvm-ip-panel" id="ip-${esc(unit.id)}" data-nvm-panel data-ip-study="${esc(unit.id)}"><header><p class="nvm-kicker">${esc(unit.vendor)} · ${esc(curriculum.groups.find(group => group.id === unit.group).label)}</p><h2 tabindex="-1">${esc(unit.title)}</h2><div class="nvm-lede">${paragraphs(unit.summary)}</div></header>${renderRewriteCycle(unit,language,cite)}
 <section class="nvm-ip-structure-section"><h3>${t('先看單元：儲存區、控制端與讀取路徑','The Cell: Storage, Control and Read Path')}</h3><figure class="nvm-ip-structure-figure" data-engineering-figure data-figure-name="ip-${esc(unit.id)}-structure"><figcaption class="nvm-ip-structure-heading"><h4>${esc(unit.structure.title)}</h4><span>${t('原理示意 · 可編輯 SVG','Principle Diagram · Editable SVG')}</span></figcaption><div class="nvm-ip-structure-drawing">${unit.structure.svg}</div><div class="nvm-ip-structure-notes" data-figure-notes><dl class="nvm-op-legend">${unit.structure.legend.map(item => `<div><dt>${esc(item.symbol)}</dt><dd>${esc(item.meaning)}</dd></div>`).join('')}</dl><p>${esc(unit.structure.caption)}</p></div><div class="nvm-figure-actions"><button type="button" data-engineering-zoom>${t('放大單元圖','Enlarge Cell')}</button><button type="button" data-engineering-download>${t('下載 SVG','Download SVG')}</button></div></figure>${cite(unit.structure.sourceIds)}</section>
-<section><h3>${t('沿同一單元追蹤完整操作','Follow the Complete Operation on the Same Cell')}</h3><div class="nvm-operation" data-operation-widget${unit.group !== 'otp' ? ' data-complete-cycle' : ''}><div class="nvm-operation-buttons" role="group" aria-label="${esc(unit.shortTitle)} ${t('操作選擇','Operation Selection')}">${unit.operations.map((operation, operationIndex) => `<button type="button" data-operation-select="${esc(operation.operationId)}" aria-controls="ip-op-${esc(unit.id)}-${esc(operation.operationId)}" aria-pressed="${operationIndex === 0}">${esc(operation.title)}</button>`).join('')}</div>${unit.operations.map(operation => `<div id="ip-op-${esc(unit.id)}-${esc(operation.operationId)}" data-operation-detail="${esc(operation.operationId)}"><h4>${esc(operation.title)}</h4>${renderOperationStudy(operation,language)}</div>`).join('')}</div></section>
+<section><h3>${t('沿同一單元追蹤完整操作','Follow the Complete Operation on the Same Cell')}</h3><div class="nvm-operation" data-operation-widget${!oneTimeGroups.has(unit.group) ? ' data-complete-cycle' : ''}><div class="nvm-operation-buttons" role="group" aria-label="${esc(unit.shortTitle)} ${t('操作選擇','Operation Selection')}">${unit.operations.map((operation, operationIndex) => `<button type="button" data-operation-select="${esc(operation.operationId)}" aria-controls="ip-op-${esc(unit.id)}-${esc(operation.operationId)}" aria-pressed="${operationIndex === 0}">${esc(operation.title)}</button>`).join('')}</div>${unit.operations.map(operation => `<div id="ip-op-${esc(unit.id)}-${esc(operation.operationId)}" data-operation-detail="${esc(operation.operationId)}"><h4>${esc(operation.title)}</h4>${renderOperationStudy(operation,language)}</div>`).join('')}</div></section>
 <section class="nvm-ip-takeaway"><h3>${t('用這個單元理解 IP 取捨','What This Cell Explains About the IP')}</h3>${paragraphs(unit.lesson)}<p><a href="#topic-${esc(unit.hostTopic)}">${t('延伸閱讀相關儲存物理','Continue with the Related Device Physics')} →</a></p></section>
 <nav class="nvm-bottom-nav" aria-label="${t(esc(unit.shortTitle)+' IP 單元接續','Continue Through IP Cells: '+esc(unit.shortTitle))}"><a href="${index ? '#ip-'+esc(curriculum.units[index-1].id) : '#ip-directory'}">${index ? t('上一款：','Previous: ')+esc(curriculum.units[index-1].shortTitle) : t('回到 IP 目錄','Back to the IP Directory')}</a><a href="${index < curriculum.units.length-1 ? '#ip-'+esc(curriculum.units[index+1].id) : '#ip-directory'}">${index < curriculum.units.length-1 ? t('下一款：','Next: ')+esc(curriculum.units[index+1].shortTitle) : t('回到 IP 目錄','Back to the IP Directory')}</a></nav></article>`).join('');
 }
