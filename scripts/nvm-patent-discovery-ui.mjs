@@ -219,13 +219,15 @@ function queryHtml(query,state,en) {
 }
 function discoverySearchHtml(summary, en) {
   const options = summary.companies.map(company => `<option value="${esc(company.id)}">${esc(company.name)}</option>`).join('');
+  const kindOptions = Object.keys(summary.kindCounts || {}).sort().map(kind => `<option value="${esc(kind)}">${esc(kind)}</option>`).join('');
   return `<section id="nvm-discovery-search" class="nvm-discovery-search" data-nvm-discovery-search data-language="${en?'en':'zh'}" aria-labelledby="nvm-discovery-search-heading">
 <h4 id="nvm-discovery-search-heading">${en?'Search Source-Index Candidates':'搜尋來源索引候選'}</h4>
 <p id="nvm-discovery-search-scope" data-discovery-scope>${en?'Search all captured IDs and the titles or visible names that were captured. Company filters refer to source queries, not current ownership. Results remain source-index candidates, separate from formal dossiers.':'可搜尋全部已擷取 ID，以及有擷取的題名或可見名稱。公司篩選代表來源查詢，不代表現有權利人。結果仍是來源索引候選，與正式案卷分開呈現。'}</p>
 <form class="nvm-map-controls" data-discovery-form role="search" aria-label="${en?'Search captured source-index candidates':'搜尋已擷取來源索引候選'}" action="#nvm-discovery-search">
 <label for="nvm-discovery-search-input">${en?'Publication ID, title or visible name':'公報案號、題名或可見名稱'}<input id="nvm-discovery-search-input" data-discovery-input type="search" maxlength="200" autocomplete="off" aria-describedby="nvm-discovery-search-scope" aria-controls="nvm-discovery-search-results"></label>
-<label for="nvm-discovery-search-company">${en?'Source query company':'來源查詢公司'}<select id="nvm-discovery-search-company" data-discovery-company aria-controls="nvm-discovery-search-results"><option value="">${en?'All source query companies':'全部來源查詢公司'}</option>${options}</select></label>
-<button type="submit">${en?'Load and search':'載入並搜尋'}</button>
+<label for="nvm-discovery-search-company">${en?'Source query company':'來源查詢公司'}<select id="nvm-discovery-search-company" data-discovery-company aria-label="${en?'Filter by source query company':'依來源查詢公司篩選'}" aria-controls="nvm-discovery-search-results"><option value="">${en?'All source query companies':'全部來源查詢公司'}</option>${options}</select></label>
+<label for="nvm-discovery-search-kind">${en?'Kind code':'公報種類碼'}<select id="nvm-discovery-search-kind" data-discovery-kind aria-label="${en?'Filter by kind code':'依公報種類碼篩選'}" aria-controls="nvm-discovery-search-results"><option value="">${en?'All kind codes':'全部種類碼'}</option>${kindOptions}</select></label>
+<div class="nvm-map-control-actions"><button type="submit">${en?'Load and search':'載入並搜尋'}</button><button type="button" data-discovery-reset>${en?'Clear filters':'清除篩選'}</button></div>
 </form>
 <p id="nvm-discovery-search-status" data-discovery-status role="status" aria-live="polite" aria-atomic="true">${en?`The ${summary.uniquePublications} captured IDs load when you first use these controls. Results appear 25 at a time.`:`首次操作上方控制項時，才載入 ${summary.uniquePublications} 個已擷取 ID；每批顯示 25 筆。`}</p>
 <button type="button" class="nvm-map-reset-btn" data-discovery-retry hidden>${en?'Retry loading source index':'重試載入來源索引'}</button>

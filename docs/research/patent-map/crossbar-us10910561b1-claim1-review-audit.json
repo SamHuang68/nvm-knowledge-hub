@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "publicationId": "US10910561B1",
+  "reviewedOn": "2026-12-13",
+  "reviewer": "Antigravity first-hand PDF image & Google Patents XML/HTML verification",
+  "officialPdf": {
+    "url": "https://patentimages.storage.googleapis.com/29/04/9d/8e93d20dbba532/US10910561.pdf",
+    "sha256": "177332efb2f00c04ac301389c3d137c8c18031479d03675c15e1a1d83263dc6e",
+    "bytes": 3982660,
+    "pages": 32
+  },
+  "googlePatentsVerificationUrl": "https://patents.google.com/patent/US10910561B1/en",
+  "glyphResolutionFinding": {
+    "claim1Location": "PDF page 30, column 20, lines 64–65 (Claim 1 spans PDF page 30 col. 20 line 45 to PDF page 31 col. 21 line 22)",
+    "legacyOcrArtifact": "Extracted PDF text layer produced corrupted glyphs (\"Niox WO , and A10x\" / \"AlO,,,\"), causing exclusion during Claim31–Claim89.",
+    "visualAndXmlVerification": "Both 300-dpi/600-dpi renders of PDF page 30 col. 20 lines 64–65 and Google Patents official XML/HTML unambiguously read: \"selected from a group consisting of: NiO_x, WO_x and AlO_x, where 0<x<2;\" (and Claim 3 col. 21 line 33 reads \"Ti, TiN, W, and TaN.\")."
+  },
+  "claimReview": {
+    "schemaVersion": "1.0",
+    "status": "claim1-text-reviewed",
+    "claimNumber": 1,
+    "reviewedOn": "2026-12-13",
+    "reviewer": "Antigravity first-hand PDF image & Google Patents XML/HTML verification",
+    "reviewTimeZone": "Etc/UTC",
+    "publicationId": "US10910561B1",
+    "pdfPageCount": 32,
+    "source": {
+      "url": "https://patentimages.storage.googleapis.com/29/04/9d/8e93d20dbba532/US10910561.pdf",
+      "date": "2021-02-02",
+      "dateKind": "published",
+      "page": 30,
+      "printedColumn": 20,
+      "pdfSHA256": "177332efb2f00c04ac301389c3d137c8c18031479d03675c15e1a1d83263dc6e"
+    },
+    "auditRef": "docs/research/patent-map/crossbar-us10910561b1-claim1-review-audit.json#US10910561B1",
+    "evidenceScope": {
+      "claim1": "text-reviewed",
+      "dependentClaims": "boundary-notes-only",
+      "figures": "figures-1-to-3-aligned",
+      "specification": "disclosure-only",
+      "currentTitle": "unverified",
+      "legalStatus": "unverified",
+      "globalFamily": "unverified",
+      "measuredPerformance": "unverified"
+    },
+    "figureAlignment": [
+      {
+        "figure": 1,
+        "page": 13,
+        "discussionPage": 23,
+        "discussionColumn": 6,
+        "note": {
+          "zh": "雙端記憶單元 100 方塊圖：包含第一電極層 102、切換介質 104、介面 101、第二電極層 106 與鈍化層 108；圖 1 未單獨繪出 Claim 1 所限定之阻障層。",
+          "en": "Block diagram of two-terminal memory cell 100: first electrode layer 102, switching medium 104, boundary 101, second electrode layer 106, and passivation layer 108; Fig. 1 omits the separate barrier layer recited in Claim 1."
+        }
+      },
+      {
+        "figure": 2,
+        "page": 14,
+        "discussionPage": 24,
+        "discussionColumn": 7,
+        "note": {
+          "zh": "CMOS 基板 202 上之單體堆疊記憶單元 200：依序包含第一導線 204、底電極 206、電阻切換介質 208、阻障層 210、頂電極 212、鈍化層 214 與第二導線 216。",
+          "en": "Monolithic stack memory cell 200 on CMOS substrate 202: first conductor 204, bottom electrode 206, resistive switching medium 208, barrier layer 210, top electrode 212, passivation layer 214, and second conductor 216."
+        }
+      },
+      {
+        "figure": 3,
+        "page": 15,
+        "discussionPage": 25,
+        "discussionColumn": 9,
+        "note": {
+          "zh": "單體堆疊記憶單元 300（底電極 302、電阻切換介質 304、阻障層 306、頂電極 308、鈍化層 310）與旁註示例材料群組（如圖中 304 標示 {a-Si, a-SiGe, SiO_{0.1-2}, etc.}，與 Claim 1 明定之 {NiO_x, WO_x, AlO_x} 須區分）。",
+          "en": "Monolithic stack memory cell 300 (bottom electrode 302, resistive switching medium 304, barrier layer 306, top electrode 308, passivation layer 310) with illustrative side material sets (Fig. 3 lists {a-Si, a-SiGe, SiO_{0.1-2}, etc.} at 304, distinct from Claim 1’s {NiO_x, WO_x, AlO_x})."
+        }
+      }
+    ],
+    "content": {
+      "zh": {
+        "summary": "Claim 1（PDF 第 30 頁第 20 欄第 45 行至第 31 頁第 21 欄第 22 行）界定一種雙極性電阻式記憶體半導體裝置：在具 CMOS 元件與第一導體的基板上配置單體堆疊記憶單元，依序包含第一電極層、選自 NiO_x、WO_x 及 AlO_x（0 < x < 2）之電阻切換介質層（第 20 欄第 64–65 行之第三材料字形經 600 dpi 頁面影像與官方 XML 對照確認為 AlO_x）、非貴金屬阻障層、產生鋁／鉑／鈀金屬離子形成導電細絲之第二電極層，以及減少大氣氣體向內擴散之鈍化層。以下為原文技術導讀，非法律權利範圍判定。",
+        "limitations": [
+          "基板包含複數個 CMOS 元件與第一導體；記憶單元配置於基板上並耦合至第一導體，為雙極性電阻式切換裝置，對第一極性電訊號呈第一電阻態、對相反第二極性電訊號呈第二電阻態。",
+          "第一電極層電性耦合至第一導體，並包含第一導電材料。",
+          "電阻切換介質層電性耦合至第一電極層，包含對金屬離子具滲透性且選自 NiO_x、WO_x 及 AlO_x（其中 0 < x < 2）所組成群組之電阻切換材料。",
+          "阻障層與電阻切換介質層直接接觸，且由選自 Ti、TiO、TiN 及 W 所組成群組之非貴金屬形成。",
+          "第二電極層電性耦合並覆蓋且直接接觸該阻障層，包含第二導電材料，在施加電場下於第二電極層與阻障層交界處產生金屬離子；該等金屬離子選自鋁、鉑及鈀，並在電場下於電阻切換介質層中形成導電細絲。",
+          "鈍化層鄰接並電性耦合至第二電極層，包含選自 W、Ti、TiN 及 TiW 所組成群組之鈍化材料，用以減少鈍化層上方之一或多種大氣氣體擴散進入第二電極層與電阻切換介質層。",
+          "第一電極層、電阻切換介質層、阻障層、第二電極層與鈍化層形成具有實質相近寬度或直徑之單體堆疊結構。"
+        ],
+        "dependentClaimBoundary": "附屬項 Claims 2–5 分別追加鋁／鉑／鈀含材料（Claim 2）、第一電極選自 Ti/TiN/W/TaN（Claim 3）、第一導體選自字線／位元線／資料線／源極線（Claim 4）及位元線／字線配置（Claim 5）。獨立方法項 Claims 6–9 限定形成緩減層與約 24 小時內製程間隔（Claim 9）；獨立陣列項 Claims 10–18 追加列／行控制器與狀態機，且 Claims 12–13 另納入 SiO_x、Claims 16–18 限定阻障層厚度約 3 nm 至約 10 nm，不可混入 Claim 1。",
+        "specificationBoundary": "說明書與附圖 1–3 另列舉 a-Si、a-SiGe、SiO_x、HfO_x、CuO_x、Ag/Au 電極、3–10 nm 阻障層與 10–50 nm 鈍化層等實施例，並描述抗氧擴散與耐久／資料保存改善機制；該等實施例數值與效用敘述不構成 Claim 1 之額外限制或實測效能證據。",
+        "unknowns": "Claim 1 限定電極金屬離子為鋁／鉑／鈀且切換介質為 NiO_x/WO_x/AlO_x，與說明書圖 3 所列 SiO_{0.1-2}、Ag/Au 等多數實施例有所差異；現權利人、即時法律狀態、跨案優先權效力、完整全球同族、商用產品映射及實測可靠度數據均未核實。"
+      },
+      "en": {
+        "summary": "Claim 1 (PDF page 30, col. 20, line 45 through page 31, col. 21, line 22) defines a semiconductor device with a bipolar resistive switching memory cell on a CMOS substrate. The cell forms a monolithic stack of a first electrode layer, a resistive switching medium layer selected from NiO_x, WO_x, and AlO_x where 0 < x < 2 (verified as AlO_x across both 600-dpi page image and Google Patents XML), a non-noble metal barrier layer, a second electrode layer generating Al/Pt/Pd metallic ions to form a conductive filament, and a passivation layer reducing inward diffusion of atmospheric gases. This is a technical reading of the printed claim, not a legal construction.",
+        "limitations": [
+          "A substrate comprising a plurality of CMOS devices and a first conductor; a memory cell disposed upon and coupled to the first conductor as a bipolar resistive switching device having a first resistance state for a first polarity signal and a second resistance state for an opposite second polarity signal.",
+          "A first electrode layer electrically coupled to the first conductor, comprising a first electrically conductive material.",
+          "A resistive switching medium layer electrically coupled to the first electrode layer, comprising a resistive switching material permeable to metallic ions and selected from the group consisting of NiO_x, WO_x, and AlO_x, where 0 < x < 2.",
+          "A barrier layer in direct contact with the resistive switching medium layer and formed of a non-noble metal selected from Ti, TiO, TiN, and W.",
+          "A second electrode layer electrically coupled to, overlying, and in direct contact with the barrier layer, comprising a second electrically conductive material that produces metallic ions at the boundary between the second electrode layer and barrier layer in response to an applied electric field, wherein the metallic ions are selected from aluminum, platinum, and palladium and form an electrically conductive filament in the resistive switching medium layer.",
+          "A passivation layer disposed adjacent to and electrically coupled to the second electrode layer, comprising a passivation material selected from W, Ti, TiN, and TiW to reduce diffusion of one or more atmospheric gases above the passivation layer into the second electrode layer and resistive switching medium layer.",
+          "The first electrode layer, resistive switching medium layer, barrier layer, second electrode layer, and passivation layer are formed as a monolithic stack having substantially similar width or diameter."
+        ],
+        "dependentClaimBoundary": "Dependent Claims 2–5 add aluminum-/platinum-/palladium-containing material (Claim 2), Ti/TiN/W/TaN for the first electrode (Claim 3), wordline/bitline/data line/source line options (Claim 4), and bit-line/word-line coupling (Claim 5). Separate independent Claims 6–9 cover fabrication methods including < about 24-hour interval (Claim 9), while Claims 10–18 cover memory arrays with row/column controllers and state machines (Claims 12–13 add SiO_x; Claims 16–18 recite 3 nm to 10 nm barrier thickness); none of these narrow Claim 1.",
+        "specificationBoundary": "Figures 1–3 and the specification disclose broader example materials (e.g., a-Si, a-SiGe, SiO_x, HfO_x, Ag/Au electrodes), thickness ranges (3–10 nm barrier, 10–50 nm passivation), and oxidation-mitigation/longevity rationale, which are disclosure context rather than Claim 1 limitations or measured performance evidence.",
+        "unknowns": "Claim 1 specifies Al/Pt/Pd ions and NiO_x/WO_x/AlO_x switching media rather than several Fig. 3/specification examples (e.g., a-Si, SiO_{0.1-2}, Ag). Current ownership, legal status, per-claim priority entitlement, complete global family, commercial product mapping, and measured reliability remain unverified."
+      }
+    }
+  }
+}

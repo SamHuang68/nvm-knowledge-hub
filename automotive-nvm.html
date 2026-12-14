@@ -89,6 +89,7 @@
     .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
     .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; z-index: 9999; background: #f8fafc; color: #b45309; padding: 10px 18px; border: 1px solid #f59e0b; border-radius: 4px; }
     .brand-mark svg { width: 32px; height: 32px; max-width: 32px; max-height: 32px; display: block; }
+    .site-breadcrumb { padding-block: 10px; }
 
     /* =========================================================================
        HERO COMPACT ARCHITECTURE (高度緊湊、留白極致收斂、防孤字均衡)
@@ -226,7 +227,7 @@
        ========================================================================= */
     .m3-stat-bridge {
       max-width: min(1780px, 97vw);
-      margin: -20px auto 14px;
+      margin: 16px auto 20px;
       padding: 0 var(--hub-keepout, 24px);
       position: relative;
       z-index: 10;
@@ -728,9 +729,34 @@
       50% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.1); }
     }
     .ecc-bit-node:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .decision-matrix-card [role="group"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        max-width: 100%;
+        width: 100%;
+      }
+      .decision-matrix-card [role="group"] button,
+      #hbm4-scrub-export-csv-btn {
+        max-width: 100%;
+        white-space: normal;
+        box-sizing: border-box;
+      }
+    }
+    @media (max-width: 480px) {
+      .decision-matrix-card button,
+      #hbm4-scrub-export-csv-btn {
+        max-width: 100%;
+        white-space: normal;
+        box-sizing: border-box;
+      }
+      #hbm4-scrub-export-csv-btn {
+        margin-left: 0 !important;
+      }
+    }
   </style>
   <link rel="stylesheet" href="model-boundaries.css">
-<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="hub-auto-tune.css?v=20260929-v5" data-hub-shared-style="hub-auto-tune.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+<link rel="stylesheet" href="hub-pick.css?v=20261215"><script>document.documentElement.classList.add('hub-pick-js')</script><script defer src="hub-pick.js?v=20261215" onerror="document.documentElement.classList.remove('hub-pick-js')"></script><style data-hub-pick-page>[data-hub-pick].hub-pick-ready:not(.is-all) > [data-pick-item].is-picked > * { max-width: 78ch; }</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="hub-auto-tune.css?v=20260929-v5" data-hub-shared-style="hub-auto-tune.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
 <body class="specialty-page hub-apps-page hub-literature-paper" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
   <a class="skip-link" href="#main-content">
     <span data-lang="zh">跳至主要內容</span>
@@ -815,8 +841,8 @@
       <div class="stat-strip-grid">
         <div class="stat-strip-card border-l-cyan">
           <div class="stat-top-meta">
-            <span class="pulse-chip-mini"></span>
             <span class="meta-code"><span data-lang="en">RULE #01 · AEC-Q100</span><span data-lang="zh">原則 #01 · AEC-Q100</span></span>
+            <span class="pulse-chip-mini"></span>
           </div>
           <div class="stat-val"><span data-lang="en">GRADE 0 CLASS</span><span data-lang="zh">Grade 0 等級</span></div>
           <div class="stat-label">
@@ -2300,9 +2326,9 @@
               </p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin-top: 20px;">
+            <div data-hub-pick data-pick-kicker="div span[style]" data-pick-preview="div span[style] ~ span[style]" data-pick-label-zh="六個價值鏈專題並排比較，選一項展開上下游細節" data-pick-label-en="Six value-chain pillars side by side — pick one to open its foundry-to-system detail" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin-top: 20px;">
               <!-- Pillar 1: Tower Y-Flash -->
-              <div style="background: #f8fafc; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #047857; letter-spacing: 0.1em;"><span data-lang="en">01 · BCD HIGH-VOLTAGE &amp; BMS</span><span data-lang="zh">01 · BCD 高壓與 BMS</span></span>
                   <span style="font-size: 10px; background: rgba(16, 185, 129, 0.15); color: #047857; padding: 2px 6px; border-radius: 3px;"><span data-lang="zh">Grade 0（Ta −40~+150°C）· Tj 175°C 依特定規格書</span><span data-lang="en">Grade 0 (Ta −40~+150°C) · Tj 175°C per named datasheet</span></span>
@@ -2328,7 +2354,7 @@
               </div>
 
               <!-- Pillar 2: PUFsecurity HRoT -->
-              <div style="background: #f8fafc; border: 1px solid rgba(196, 165, 116, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(196, 165, 116, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #785021; letter-spacing: 0.1em;"><span data-lang="en">02 · VEHICLE ID &amp; SECURE BOOT</span><span data-lang="zh">02 · 車輛識別碼與安全開機</span></span>
                   <span style="font-size: 10px; background: rgba(196, 165, 116, 0.15); color: #785021; padding: 2px 6px; border-radius: 3px;">ISO 26262 ASIL-D</span>
@@ -2363,7 +2389,7 @@
               </div>
 
               <!-- Pillar 3: Winbond & Macronix Heterogeneous -->
-              <div style="background: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #0369a1; letter-spacing: 0.1em;"><span data-lang="en">03 · ADVANCED-NODE CHIPLET / SIP</span><span data-lang="zh">03 · 先進節點 Chiplet／SiP</span></span>
                   <span style="font-size: 10px; background: rgba(56, 189, 248, 0.15); color: #0369a1; padding: 2px 6px; border-radius: 3px;">AEC-Q100 G0 · XiP</span>
@@ -2392,7 +2418,7 @@
               </div>
 
               <!-- Pillar 4: Infineon TC4x & TSMC eRRAM -->
-              <div style="background: #f8fafc; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #b45309; letter-spacing: 0.1em;"><span data-lang="en">04 · TSMC 28NM ERRAM BREAKTHROUGH</span><span data-lang="zh">04 · TSMC 28nm eRRAM 進展</span></span>
                   <span style="font-size: 10px; background: rgba(245, 158, 11, 0.15); color: #b45309; padding: 2px 6px; border-radius: 3px;">AEC-Q100 G1 · TC4x</span>
@@ -2424,7 +2450,7 @@
               </div>
 
               <!-- Pillar 5: STMicroelectronics 28nm FD-SOI ePCM -->
-              <div style="background: #f8fafc; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #6b21a8; letter-spacing: 0.1em;"><span data-lang="en">05 · 28NM FD-SOI PHASE-CHANGE MEMORY</span><span data-lang="zh">05 · 28nm FD-SOI 相變記憶體</span></span>
                   <span style="font-size: 10px; background: rgba(168, 85, 247, 0.15); color: #6b21a8; padding: 2px 6px; border-radius: 3px;"><span data-lang="en">Vendor PCM / OTA Disclosure</span><span data-lang="zh">PCM／OTA 供應商揭露</span></span>
@@ -2456,7 +2482,7 @@
               </div>
 
               <!-- 專題 6：區分 S32Z/E 產品規格與 eMRAM 製程公告 -->
-              <div id="automotive-s32-memory-evidence" style="background: #f8fafc; border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+              <div id="automotive-s32-memory-evidence" data-pick-item style="background: #f8fafc; border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                   <span style="font: 800 10px 'IBM Plex Mono'; color: #0369a1; letter-spacing: 0.1em;"><span data-lang="en">06 · S32Z/E &amp; 16NM EMRAM PRODUCT SCOPE</span><span data-lang="zh">06 · S32Z/E 與 16nm eMRAM 產品邊界</span></span>
                   <span style="font-size: 10px; background: rgba(14, 165, 233, 0.15); color: #0369a1; padding: 2px 6px; border-radius: 3px;">AEC-Q100 G1 · S32Z2</span>

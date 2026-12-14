@@ -125,6 +125,15 @@
     body.specialty-page .hero-eyebrow-flex .pulse-dot {
       background: #c4a574 !important;
       box-shadow: 0 0 10px #c4a574 !important;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      body.specialty-page .hero-eyebrow-flex {
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 6px 14px;
+      }
     }
     body.specialty-page .hero-kicker {
       background: rgba(255, 157, 92, 0.12) !important;
@@ -142,6 +151,11 @@
     }
     body.specialty-page .compact-ate-strip .stat-val {
       color: #0f172a !important;
+      text-transform: uppercase;
+      font-weight: 700 !important;
+    }
+    body.specialty-page .compact-ate-strip .stat-val .si-unit {
+      text-transform: none;
     }
     body.specialty-page .compact-ate-strip .stat-label {
       color: #334155 !important;
@@ -408,7 +422,10 @@
   }
 </style>
   <link rel="stylesheet" href="model-boundaries.css">
-<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+<link rel="stylesheet" href="hub-pick.css?v=20261215"><script>document.documentElement.classList.add('hub-pick-js')</script><script defer src="hub-pick.js?v=20261215" onerror="document.documentElement.classList.remove('hub-pick-js')"></script><style data-hub-pick-page>
+[data-hub-pick].hub-pick-ready:not(.is-all) > .physics-formula-card.is-picked :is(.formula-equation small, .governing-physics-desc) { max-width: 78ch; }
+[data-hub-pick].hub-pick-ready:not(.is-all) > .physics-formula-card.is-picked .governing-physics-formula { font-size: 1.3rem; }
+</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
 <body class="specialty-page hub-apps-page hub-literature-paper" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
 <a class="skip-link" href="#main-content">
 <span data-lang="zh">跳至主要內容</span>
@@ -463,8 +480,8 @@
 <div class="stat-strip-grid compact-ate-strip">
 <div class="stat-strip-card border-l-cyan">
 <div class="stat-top-meta">
-<span class="pulse-chip-mini"></span>
 <span class="meta-code"><span data-lang="zh">原則 #01 · 邏輯 IP</span><span data-lang="en">RULE #01 · LOGIC IP</span></span>
+<span class="pulse-chip-mini"></span>
 </div>
 <div class="stat-val"><span data-lang="zh">零額外光罩</span><span data-lang="en">0 EXTRA MASKS</span></div>
 <div class="stat-label">
@@ -514,7 +531,7 @@
 <div class="stat-top-meta">
 <span class="meta-code"><span data-lang="zh">原則 #04 · DDIC 尺寸</span><span data-lang="en">RULE #04 · DDIC PROFILE</span></span>
 </div>
-<div class="stat-val"><span data-lang="zh">外形尺寸 &lt; 250 µm</span><span data-lang="en">&lt; 250 µm PROFILE</span></div>
+<div class="stat-val"><span data-lang="zh">外形尺寸 &lt; 250 <span class="si-unit">µm</span></span><span data-lang="en">&lt; 250 <span class="si-unit">µm</span> PROFILE</span></div>
 <div class="stat-label">
 <span data-lang="zh">極窄邊框封裝約束</span>
 <span data-lang="en">SLIM MACRO FORM FACTOR</span>
@@ -547,10 +564,10 @@
     </h2>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+  <div data-hub-pick data-pick-kicker=".formula-badge" data-pick-preview=".governing-physics-formula" data-pick-label-zh="四條支配公式並排比較，選一條展開條件式與製程約束" data-pick-label-en="Four governing equations side by side — pick one to open its conditions and foundry boundary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
     
     <!-- 01 · BANDGAP 帶隙基準溫漂模型 -->
-    <div class="physics-formula-card" id="formula-bandgap" style="margin: 0;">
+    <div class="physics-formula-card" data-pick-item id="formula-bandgap" style="margin: 0;">
       <div class="formula-header">
         <span class="formula-badge"><span data-lang="zh">公式 01</span><span data-lang="en">EQUATION 01</span></span>
         <h3>
@@ -579,7 +596,7 @@
     </div>
 
     <!-- 02 · POISSON 泊松介電擊穿統計 -->
-    <div class="physics-formula-card" id="formula-poisson" style="margin: 0;">
+    <div class="physics-formula-card" data-pick-item id="formula-poisson" style="margin: 0;">
       <div class="formula-header">
         <span class="formula-badge"><span data-lang="zh">公式 02</span><span data-lang="en">EQUATION 02</span></span>
         <h3>
@@ -608,7 +625,7 @@
     </div>
 
     <!-- 03 · GAMMA 2.2 亮度轉換 -->
-    <div class="physics-formula-card" id="formula-gamma" style="margin: 0;">
+    <div class="physics-formula-card" data-pick-item id="formula-gamma" style="margin: 0;">
       <div class="formula-header">
         <span class="formula-badge"><span data-lang="zh">公式 03</span><span data-lang="en">EQUATION 03</span></span>
         <h3>
@@ -637,7 +654,7 @@
     </div>
 
     <!-- 04 · STOKES 斯托克斯電泳微粒流動 -->
-    <div class="physics-formula-card" id="formula-stokes" style="margin: 0;">
+    <div class="physics-formula-card" data-pick-item id="formula-stokes" style="margin: 0;">
       <div class="formula-header">
         <span class="formula-badge"><span data-lang="zh">公式 04</span><span data-lang="en">EQUATION 04</span></span>
         <h3>

@@ -20,6 +20,15 @@ const preciseApplicationRelationships = {
   'continuation-in-part-of':'Continuation-In-Part'
 };
 const optionalNotes = ['dateNote','identifierNote','jurisdictionNote','basis','limitation','sourceRelationshipLabel','sourceExcerpt'];
+const optionalNoteLabels = {
+  dateNote: ['日期備註', 'Date note'],
+  identifierNote: ['識別碼備註', 'Identifier note'],
+  jurisdictionNote: ['法域備註', 'Jurisdiction note'],
+  basis: ['判斷依據', 'Basis'],
+  limitation: ['判讀限制', 'Limitation'],
+  sourceRelationshipLabel: ['來源記載關係', 'Source relationship label'],
+  sourceExcerpt: ['來源摘錄', 'Source excerpt']
+};
 const array = (value, field, nonempty = false) => {
   if (!Array.isArray(value) || (nonempty && !value.length)) throw new Error(`Family topology array invalid: ${field}`);
 };
@@ -185,7 +194,7 @@ const sourceHtml = (item,en) => `<a href="${esc(href(item.sourceUrl))}" target="
 const sourceMarkdown = (item,en) => `[${en ? 'Source index page' : '來源索引頁'}](${href(item.sourceUrl)})<br>${md(sourceDates(item,en))}${item.evidenceSection ? '<br>'+md(item.evidenceSection) : ''}`;
 function notesFor(item,en) {
   return [
-    ...optionalNotes.filter(key=>item[key]).map(key=>`${key}: ${item[key]}`),
+    ...optionalNotes.filter(key=>item[key]).map(key=>`${optionalNoteLabels[key][en ? 1 : 0]}: ${item[key]}`),
     ...(item.aliases?.length ? [`${en ? 'Normalized aliases, not publication kinds' : '正規化別名，非公報種類碼'}: ${item.aliases.join(', ')}`] : []),
     ...(item.existingPdfEvidenceRef ? [`${en ? 'Existing PDF audit reference' : '既有 PDF audit 參照'}: ${item.existingPdfEvidenceRef}`] : []),
     ...(item.evidenceLevel === 'index-link-only' ? [en ? 'SOURCE LINK ONLY: target page was not successfully reviewed; no date or priority is inferred.' : '僅來源連結：目標頁未成功查閱；不推定日期或優先權。'] : [])
