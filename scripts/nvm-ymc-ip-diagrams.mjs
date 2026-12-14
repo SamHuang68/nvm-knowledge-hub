@@ -15,7 +15,8 @@ const sourceRegistry = {
       "kind": "原廠公開資料",
       "date": "未標示；2026-09-10 查核",
       "locator": "About YMC 段落",
-      "limit": "確認產品定位；未公開特定版本單元與寫抹偏壓。"
+      "limit": "確認產品定位；未公開特定版本單元與寫抹偏壓。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-1t1c",
@@ -24,7 +25,8 @@ const sourceRegistry = {
       "kind": "原廠公開資料",
       "date": "2024；2026-09-10 查核",
       "locator": "上市前業績發表會第 25 頁",
-      "limit": "確認 1T1C 技術家族及多代演進；未支撐本圖是現行產品剖面。"
+      "limit": "確認 1T1C 技術家族及多代演進；未支撐本圖是現行產品剖面。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-7423903",
@@ -33,7 +35,8 @@ const sourceRegistry = {
       "kind": "公開專利",
       "date": "2008-09-09；2026-09-10 查核",
       "locator": "圖 1、2A、2B；第一實施例；Summary 的 FN 抹除段",
-      "limit": "四端 nMOS／N 型電容結構；正文使用 FN 抹除，不作 BBHH 來源。"
+      "limit": "四端 nMOS／N 型電容結構；正文使用 FN 抹除，不作 BBHH 來源。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-dahhi",
@@ -42,7 +45,8 @@ const sourceRegistry = {
       "kind": "公開專利",
       "date": "2007-07-12；2026-09-10 查核",
       "locator": "圖 3B、5A、6B、8A 及相鄰說明",
-      "limit": "支持熱載子與閾值方向；雪崩熱電洞 DAHHI 不等於 BBHH。"
+      "limit": "支持熱載子與閾值方向；雪崩熱電洞 DAHHI 不等於 BBHH。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-bbhh-fg",
@@ -60,7 +64,8 @@ const sourceRegistry = {
       "kind": "原始研究",
       "date": "2000-03；2026-09-10 查核",
       "locator": "IEEE EDL 21(3)，頁 123 Introduction；頁 125 圖 4；DOI 10.1109/55.823576",
-      "limit": "支撐矽內 BBT 載子產生與場輔助注入物理；圖 3 是 pMOS，不照搬至 nMOS。"
+      "limit": "支撐矽內 BBT 載子產生與場輔助注入物理；圖 3 是 pMOS，不照搬至 nMOS。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-fg-hole-erase",
@@ -69,7 +74,8 @@ const sourceRegistry = {
       "kind": "原始研究",
       "date": "1999-03；2026-09-10 查核",
       "locator": "IEEE EDL 20(3)，頁 140–142；摘要；DOI 10.1109/55.748914",
-      "limit": "觀察 FN 抹除中的 BBT／可能雪崩增強；只支持 FG 熱電洞物理，不當作純 BBHH 配方。"
+      "limit": "觀察 FN 抹除中的 BBT／可能雪崩增強；只支持 FG 熱電洞物理，不當作純 BBHH 配方。",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-8218369",
@@ -98,7 +104,8 @@ const sourceRegistry = {
       "kind": "Manufacturer Information",
       "date": "Undated; accessed 2026-09-10",
       "locator": "About YMC paragraph",
-      "limit": "Confirms product positioning; no cell or operating-bias disclosure for a specific version."
+      "limit": "Confirms product positioning; no cell or operating-bias disclosure for a specific version.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-1t1c",
@@ -107,7 +114,8 @@ const sourceRegistry = {
       "kind": "Manufacturer Information",
       "date": "2024; accessed 2026-09-10",
       "locator": "Pre-listing business presentation, page 25",
-      "limit": "Confirms a 1T1C family and multiple generations; does not establish this model as a current product cross-section."
+      "limit": "Confirms a 1T1C family and multiple generations; does not establish this model as a current product cross-section.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-7423903",
@@ -116,7 +124,8 @@ const sourceRegistry = {
       "kind": "Public Patent",
       "date": "2008-09-09; accessed 2026-09-10",
       "locator": "Figures 1, 2A and 2B; first embodiment; FN erase in Summary",
-      "limit": "Four-terminal nMOS/N-type capacitor example; its stated FN erase is not evidence for BBHH."
+      "limit": "Four-terminal nMOS/N-type capacitor example; its stated FN erase is not evidence for BBHH.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-dahhi",
@@ -125,7 +134,8 @@ const sourceRegistry = {
       "kind": "Public Patent",
       "date": "2007-07-12; accessed 2026-09-10",
       "locator": "Figures 3B, 5A, 6B and 8A with adjacent description",
-      "limit": "Supports hot-carrier and threshold directions; avalanche-based DAHHI is distinct from BBHH."
+      "limit": "Supports hot-carrier and threshold directions; avalanche-based DAHHI is distinct from BBHH.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-bbhh-fg",
@@ -143,7 +153,8 @@ const sourceRegistry = {
       "kind": "Original Research",
       "date": "2000-03; accessed 2026-09-10",
       "locator": "IEEE EDL 21(3), page 123 Introduction; page 125 Figure 4; DOI 10.1109/55.823576",
-      "limit": "Supports silicon BBT carrier generation and field-assisted injection; Figure 3 is pMOS and is not copied into the nMOS model."
+      "limit": "Supports silicon BBT carrier generation and field-assisted injection; Figure 3 is pMOS and is not copied into the nMOS model.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "physics-fg-hole-erase",
@@ -152,7 +163,8 @@ const sourceRegistry = {
       "kind": "Original Research",
       "date": "1999-03; accessed 2026-09-10",
       "locator": "IEEE EDL 20(3), pages 140–142; abstract; DOI 10.1109/55.748914",
-      "limit": "Observes BBT/possible avalanche enhancement during FN erase; used only for floating-gate hot-hole physics, not a pure-BBHH recipe."
+      "limit": "Observes BBT/possible avalanche enhancement during FN erase; used only for floating-gate hot-hole physics, not a pure-BBHH recipe.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ymc-pat-8218369",

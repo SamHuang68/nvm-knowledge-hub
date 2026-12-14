@@ -7,7 +7,8 @@
       "kind": "Patent",
       "locator": "Figures 3 and 4A; embodiment descriptions of electromigration and material backflow; claim 1",
       "date": "Granted 2008-08-26; reviewed 2026-09-10",
-      "limit": "Supports a specific polysilicon/silicide fuse structure and its engineering problems. A patent embodiment is not a commercial product reliability guarantee, nor does it establish that all eFuses use the same materials or state transition."
+      "limit": "Supports a specific polysilicon/silicide fuse structure and its engineering problems. A patent embodiment is not a commercial product reliability guarantee, nor does it establish that all eFuses use the same materials or state transition.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-efuse-via",
@@ -16,7 +17,8 @@
       "kind": "Patent",
       "locator": "Figures 1 and 5A; sections on current crowding and via contact placement; claim 1",
       "date": "Granted 2014-09-30; reviewed 2026-09-10",
-      "limit": "Supports a specific interconnect geometry and programming method. It does not provide process-independent programming current, area, or production yield figures."
+      "limit": "Supports a specific interconnect geometry and programming method. It does not provide process-independent programming current, area, or production yield figures.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-antifuse",
@@ -25,7 +27,8 @@
       "kind": "Patent",
       "locator": "Descriptions of Figures 1, 3 and 8; selected/half-selected bias and read current; Figures 12–15 cover stress time, breakdown evolution, I–V and breakdown-time curves",
       "date": "Granted 2003-12-23; reviewed 2026-09-10",
-      "limit": "The 2.5 V, 7 V, and 1.5 V values in this material belong only to this early embodiment. They must not be reused as operating recommendations for current OTP IP, and this patent does not establish the topology of every commercial cell."
+      "limit": "The 2.5 V, 7 V, and 1.5 V values in this material belong only to this early embodiment. They must not be reused as operating recommendations for current OTP IP, and this patent does not establish the topology of every commercial cell.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-kilopass-vpp-tox",
@@ -34,7 +37,8 @@
       "kind": "Patent",
       "locator": "Specification: VPP approximately 8–9 V for a 32 Å gate oxide, 5–6 V for 20 Å; voltages vary by process and application.",
       "date": "Granted 2005-09-06; reviewed 2026-09-13",
-      "limit": "The thickness–voltage pairing is a teaching example in this patent, not a current XPM macro datasheet and not a fixed specification for one lithography node."
+      "limit": "The thickness–voltage pairing is a teaching example in this patent, not a current XPM macro datasheet and not a fixed specification for one lithography node.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-ememory-neofuse-9v-2016",
@@ -43,7 +47,8 @@
       "kind": "Vendor news",
       "locator": "0.18um 1.8V/13.5V example: core device can sustain 9V high-voltage stress during programming; 1.0 V read",
       "date": "2016-01-14; reviewed 2026-09-11",
-      "limit": "Supports 9 V program stress in that named 0.18 µm 1.8 V/13.5 V source-driver example. It is not a node-independent breakdown voltage and not floating-gate HCI."
+      "limit": "Supports 9 V program stress in that named 0.18 µm 1.8 V/13.5 V source-driver example. It is not a node-independent breakdown voltage and not floating-gate HCI.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-pmos-otp-6678190",
@@ -52,7 +57,8 @@
       "kind": "Patent",
       "locator": "Figures 5, 9 and 10 and the write-“1” bias text: VSL/VNW 3–8 V; gate-current peak near drain −5 to −6 V and gate about −1 V",
       "date": "Granted 2004-01-13; reviewed 2026-09-11",
-      "limit": "Embodiment biases belong to this PMOS, no-control-gate cell. They must not be rewritten as a 3.3 V/5 V to 6.5 V/7.5 V rule, nor moved onto gate-oxide-breakdown AntiFuse."
+      "limit": "Embodiment biases belong to this PMOS, no-control-gate cell. They must not be rewritten as a 3.3 V/5 V to 6.5 V/7.5 V rule, nor moved onto gate-oxide-breakdown AntiFuse.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-io-nvm-6920067",
@@ -61,7 +67,8 @@
       "kind": "Patent",
       "locator": "Specification: I/O devices such as 3.3 V; cell transistors share I/O electrical behavior; preferred write about 5 V, with another mode preferably 6 V",
       "date": "Granted 2005-07-19; reviewed 2026-09-11",
-      "limit": "Supports p-type cells (and an NMOS claim variant) built to I/O device rules. It does not state that a 5 V I/O cell must program at 7.5 V."
+      "limit": "Supports p-type cells (and an NMOS claim variant) built to I/O device rules. It does not state that a 5 V I/O cell must program at 7.5 V.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-eetimes-neobit-2003",
@@ -70,7 +77,8 @@
       "kind": "Contemporary industry report",
       "locator": "Charles Hsu quoted: 0.35 micron programming voltage 6 to 6.5 volts versus about 10 volts for EEPROM",
       "date": "2003-11-05; reviewed 2026-09-11",
-      "limit": "Supports a 0.35 µm-generation public voltage comparison. It is not 180 nm core-GOX breakdown."
+      "limit": "Supports a 0.35 µm-generation public voltage comparison. It is not 180 nm core-GOX breakdown.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-author-pmos-io-pgm",
@@ -79,7 +87,8 @@
       "kind": "Author-defined teaching reference",
       "locator": "This page assumes about 6.5 V PGM for a 3.3 V I/O PMOS cell and about 7.5 V for a 5 V cell, with a higher NMOS Vpgm in the same-node comparison. The linked patent supports I/O-device embodiments, not this exact pairing.",
       "date": "reviewed 2026-09-11",
-      "limit": "The voltage pairing is an author-defined architecture teaching assumption. US6920067B2 supports PMOS/I/O-device embodiments; it is not the source of the exact 6.5 V/7.5 V pairing. Do not treat these assumptions as current NeoBit macro specifications or transfer them to gate-oxide-breakdown AntiFuse."
+      "limit": "The voltage pairing is an author-defined architecture teaching assumption. US6920067B2 supports PMOS/I/O-device embodiments; it is not the source of the exact 6.5 V/7.5 V pairing. Do not treat these assumptions as current NeoBit macro specifications or transfer them to gate-oxide-breakdown AntiFuse.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-pmos-vs-nmos-5761121",
@@ -88,7 +97,8 @@
       "kind": "Patent",
       "locator": "Background: conventional n-channel single-poly program/erase may be as high as about 20 V; this p-channel example about 8.5 V, with about 7.5 V coupled onto the floating gate",
       "date": "Granted 1998-06-02; reviewed 2026-09-11",
-      "limit": "This cell has control-gate coupling and is not NeoBit. The 8.5 V / 7.5 V / 20 V figures must not be rewritten as a NeoBit 3.3 V / 5 V I/O table."
+      "limit": "This cell has control-gate coupling and is not NeoBit. The 8.5 V / 7.5 V / 20 V figures must not be rewritten as a NeoBit 3.3 V / 5 V I/O table.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-eeprom-window",
@@ -97,7 +107,8 @@
       "kind": "Patent",
       "locator": "Front page of the original publication; Figures 3i and 6; claims 2 and 9; parent application in the priority chain",
       "date": "Granted 1978-09-26; reviewed 2026-09-10",
-      "limit": "1976-03-26 is the parent-application date found in the records; this application was filed in 1977. The earliest date in a priority chain is not a legal determination of the effective priority of every claim."
+      "limit": "1976-03-26 is the parent-application date found in the records; this application was filed in 1977. The earliest date in a priority chain is not a legal determination of the effective priority of every claim.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-eeprom-singlepoly",
@@ -106,7 +117,8 @@
       "kind": "Patent",
       "locator": "Figures 3–6; buried control electrode, thick/thin oxide regions, and operating descriptions; claim 1",
       "date": "Granted 1998-12-01; reviewed 2026-09-10",
-      "limit": "Demonstrates one single-poly EEPROM implementation. It does not establish that current Synopsys MTP uses this structure or the same hot-electron injection and tunneling paths."
+      "limit": "Demonstrates one single-poly EEPROM implementation. It does not establish that current Synopsys MTP uses this structure or the same hot-electron injection and tunneling paths.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-nor-splitgate",
@@ -115,7 +127,8 @@
       "kind": "Patent",
       "locator": "Assignment records from 1999 and 2000; Figure 6 and its operating table; claims 4 and 6",
       "date": "Granted 2001-05-15; reviewed 2026-09-10",
-      "limit": "This embodiment uses source-side injection and channel erase. Its operating table must not be combined with SuperFlash inter-gate FN erase in the same cross-section. Aggregated assignee metadata must be checked against the assignment timeline."
+      "limit": "This embodiment uses source-side injection and channel erase. Its operating table must not be combined with SuperFlash inter-gate FN erase in the same cross-section. Aggregated assignee metadata must be checked against the assignment timeline.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-sonos",
@@ -124,7 +137,8 @@
       "kind": "Patent",
       "locator": "Figure 1; descriptions of silicon nitride and the upper/lower oxides; claim 1; PCT priority information",
       "date": "Published 1981-03-19; reviewed 2026-09-10",
-      "limit": "Provides an early SONOS stack and retention/program-erase tradeoffs. Its film thicknesses, biases, and cycling results must not be extrapolated to modern SONOS, MONOS, or 3D NAND."
+      "limit": "Provides an early SONOS stack and retention/program-erase tradeoffs. Its film thicknesses, biases, and cycling results must not be extrapolated to modern SONOS, MONOS, or 3D NAND.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-nrom",
@@ -133,7 +147,8 @@
       "kind": "Patent",
       "locator": "Front page of the original publication; localized hot-electron programming and reverse-read sections; claims 1 and 23",
       "date": "Granted 1998-06-16; reviewed 2026-09-10",
-      "limit": "The original publication names Saifun; Spansion Israel in aggregated metadata reflects later corporate history. This patent alone does not establish the erase mechanisms or commercial specifications of every two-bit NROM implementation."
+      "limit": "The original publication names Saifun; Spansion Israel in aggregated metadata reflects later corporate history. This patent alone does not establish the erase mechanisms or commercial specifications of every two-bit NROM implementation.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-pat-nand-vertical",
@@ -142,7 +157,8 @@
       "kind": "Patent",
       "locator": "Figures 2 and 5–9; programming, erase, and bitline-discharge descriptions; claim 1",
       "date": "Granted 2010-04-13; reviewed 2026-09-10",
-      "limit": "A specific early columnar-sidewall embodiment. It is not a substitute for every modern gate-all-around cross-section and is not a complete patent history of planar NAND."
+      "limit": "A specific early columnar-sidewall embodiment. It is not a substitute for every modern gate-all-around cross-section and is not a complete patent history of planar NAND.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-product-mtp",
@@ -151,7 +167,8 @@
       "kind": "Manufacturer Product Introduction",
       "locator": "Public introduction and learning points: floating gate, logic process, electrical erase, and hard macro",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Only the public introduction was reviewed; the detailed datasheet behind the registration form was not obtained. The product positioning and broad physical mechanism are confirmed. Undisclosed capacities, paired endurance/retention conditions, film stacks, and carrier paths are not inferred."
+      "limit": "Only the public introduction was reviewed; the detailed datasheet behind the registration form was not obtained. The product positioning and broad physical mechanism are confirmed. Undisclosed capacities, paired endurance/retention conditions, film stacks, and carrier paths are not inferred.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-product-sonos",
@@ -160,7 +177,8 @@
       "kind": "Manufacturer Technology and Volume-Production Statement",
       "locator": "SONOS technology section; production nodes; 2T cell and FN program/erase; macro-family specification list",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "The 25 ns, 100,000-cycle, and ten-year retention figures are listed at family level without fully pairing each node, capacity, temperature, and post-cycling retention condition. They are not combined into one guaranteed specification. This evidence does not cover all NROM or 3D NAND implementations."
+      "limit": "The 25 ns, 100,000-cycle, and ten-year retention figures are listed at family level without fully pairing each node, capacity, temperature, and post-cycling retention condition. They are not combined into one guaranteed specification. This evidence does not cover all NROM or 3D NAND implementations.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-superflash",
@@ -169,7 +187,8 @@
       "kind": "Manufacturer Technical Brochure",
       "locator": "Pages 2–3; stacked-gate/split-gate comparison; source-side injection, inter-gate FN erase, and three structural generations",
       "date": "2018-03; reviewed 2026-09-10",
-      "limit": "Structures and mechanisms are read in the context of the identified SuperFlash generation. The 2018 shipment figures, node table, and typical reliability data are not guarantees for every product in 2026."
+      "limit": "Structures and mechanisms are read in the context of the identified SuperFlash generation. The 2018 shipment figures, node table, and typical reliability data are not guarantees for every product in 2026.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-nand",
@@ -178,7 +197,8 @@
       "kind": "Manufacturer Fundamentals Explanation",
       "locator": "Figures 2–5; floating-gate and charge-trap storage; threshold voltage and series-string reading",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "An introductory teaching source, not a complete operating specification for a particular chip. Generic illustrations do not establish the materials and biases of all planar or 3D NAND."
+      "limit": "An introductory teaching source, not a complete operating specification for a particular chip. Generic illustrations do not establish the materials and biases of all planar or 3D NAND.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-multilevel",
@@ -187,7 +207,8 @@
       "kind": "Manufacturer Fundamentals Explanation",
       "locator": "Figure 5 and adjacent text; bits per cell, threshold-voltage states, and speed/lifetime tradeoffs",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Supports the requirement for 2 to the Nth power distinguishable states to store N bits and the qualitative tradeoffs. It does not provide universal endurance or speed ratios between TLC/QLC generations."
+      "limit": "Supports the requirement for 2 to the Nth power distinguishable states to store N bits and the qualitative tradeoffs. It does not provide universal endurance or speed ratios between TLC/QLC generations.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-retention",
@@ -196,7 +217,8 @@
       "kind": "Manufacturer Technical Brief",
       "locator": "Pages 1–2; P/E cycling, temperature, and data retention",
       "date": "2024-03; reviewed 2026-09-10",
-      "limit": "Supports evaluating NAND reliability under combined conditions. NAND values must not be transferred directly to EEPROM, SONOS, or OTP specifications."
+      "limit": "Supports evaluating NAND reliability under combined conditions. NAND values must not be transferred directly to EEPROM, SONOS, or OTP specifications.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-ecc",
@@ -205,7 +227,8 @@
       "kind": "Manufacturer Technical Brief",
       "locator": "Page 1; raw NAND, managed NAND, and the role of ECC",
       "date": "2022-05; reviewed 2026-09-10",
-      "limit": "Supports including error management in system comparisons. It does not supply a universal ECC strength, decoding latency, or spare-capacity ratio that can be applied directly throughout this material."
+      "limit": "Supports including error management in system comparisons. It does not supply a universal ECC strength, decoding latency, or spare-capacity ratio that can be applied directly throughout this material.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-tech-deepetch",
@@ -214,7 +237,8 @@
       "kind": "Manufacturer Process Research",
       "locator": "Sections on memory-hole profile, etch rate, and high-aspect-ratio processing",
       "date": "2024-02-22; reviewed 2026-09-10",
-      "limit": "Describes a specific deep-hole etching study and process bottlenecks. Its improvement figures are not extrapolated to all equipment, stack heights, or production costs."
+      "limit": "Describes a specific deep-hole etching study and process bottlenecks. Its improvement figures are not extrapolated to all equipment, stack heights, or production costs.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-paper-3dvariation",
@@ -223,7 +247,8 @@
       "kind": "Abstract of Original Chip-Measurement Research",
       "locator": "Abstract: layer-to-layer process variation, early retention loss, and retention interference",
       "date": "2018; reviewed 2026-09-10",
-      "limit": "Only the abstract was reviewed to identify research questions. Unreviewed methods, sample counts, and quantitative improvements are not reused, and the distributions are not assumed to apply to all modern 3D NAND."
+      "limit": "Only the abstract was reviewed to identify research questions. Unreviewed methods, sample counts, and quantitative improvements are not reused, and the distributions are not assumed to apply to all modern 3D NAND.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-paper-readdisturb",
@@ -232,7 +257,8 @@
       "kind": "Abstract of Original Chip-Measurement Research",
       "locator": "Abstract: relationships among pass bias, accumulated cycling, and read disturb",
       "date": "Research account published 2018-05-08; corresponding DSN 2015 work; reviewed 2026-09-10",
-      "limit": "Only qualitative relationships are supported by the reviewed abstract. Unreviewed quantitative results are not reused, and 2Y nm MLC samples are not treated as equivalent to modern 3D QLC."
+      "limit": "Only qualitative relationships are supported by the reviewed abstract. Unreviewed quantitative results are not reused, and 2Y nm MLC samples are not treated as equivalent to modern 3D QLC.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-maturity-ibm-efuse",
@@ -241,7 +267,8 @@
       "kind": "Manufacturer Research Abstract",
       "locator": "CICC 2007 abstract; IBM implementations and applications from 180 nm to 45 nm",
       "date": "2007-09-16; reviewed 2026-09-10",
-      "limit": "Establishes historical implementations at an identified company across an identified process range. The abstract does not enumerate product models, shipment volumes, or current platform qualifications; 32 nm and beyond were prospective at the time."
+      "limit": "Establishes historical implementations at an identified company across an identified process range. The abstract does not enumerate product models, shipment volumes, or current platform qualifications; 32 nm and beyond were prospective at the time.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-maturity-kilopass",
@@ -250,7 +277,8 @@
       "kind": "Manufacturer Historical Product and Shipment Statement",
       "locator": "Highlights and product sections; antifuse 1T/2T, XPM, Gusto, SecretCode, and cumulative shipments",
       "date": "2018-01-10; reviewed 2026-09-10",
-      "limit": "More than 170 customers, 400 SoC designs, and 10 billion units were manufacturer statements in 2018, not an independent shipment audit conducted for this material. Portfolio-wide figures are not assigned to an individual model or node."
+      "limit": "More than 170 customers, 400 SoC designs, and 10 billion units were manufacturer statements in 2018, not an independent shipment audit conducted for this material. Portfolio-wide figures are not assigned to an individual model or node.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-maturity-otp-current",
@@ -259,7 +287,8 @@
       "kind": "Manufacturer Product and Validation Statement",
       "locator": "Overview; process availability; TSMC advanced-node silicon validation and N5A/N7A automotive qualification",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Availability, silicon validation, automotive qualification, and volume-production shipments are different evidence levels. N5A/N7A AEC-Q100 Grade 1 qualifications are not extended to every node, nor are the claims restated as an unbreakable security guarantee."
+      "limit": "Availability, silicon validation, automotive qualification, and volume-production shipments are different evidence levels. N5A/N7A AEC-Q100 Grade 1 qualifications are not extended to every node, nor are the claims restated as an unbreakable security guarantee.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-maturity-nor-product",
@@ -268,7 +297,8 @@
       "kind": "Manufacturer Status for an Identified Product",
       "locator": "Model, product status, and 2 Mb / 4.5–5.5 V parallel flash summary",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Listed as in production when reviewed. The 4.5–5.5 V range is this product's supply range, not an interface voltage for all NOR and certainly not the cell's tunneling bias."
+      "limit": "Listed as in production when reviewed. The 4.5–5.5 V range is this product's supply range, not an interface voltage for all NOR and certainly not the cell's tunneling bias.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-maturity-bics",
@@ -277,7 +307,8 @@
       "kind": "Manufacturer Fundamentals and Commercial History",
       "locator": "Commercial-generation section; stacked electrodes, memory holes, and charge-storage film in Figures 4–5",
       "date": "Page includes technical descriptions through 2023; reviewed 2026-09-10",
-      "limit": "48 layers / 2015, 96 layers / 2018, 112 layers / 2020, and 162 layers / 2022 are the manufacturer's listed commercial history. This page is not treated as the latest 2026 layer-count ranking or a complete specification for each generation."
+      "limit": "48 layers / 2015, 96 layers / 2018, 112 layers / 2020, and 162 layers / 2022 are the manufacturer's listed commercial history. This page is not treated as the latest 2026 layer-count ranking or a complete specification for each generation.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-standalone-microchip",
@@ -286,7 +317,8 @@
       "kind": "Manufacturer Datasheet",
       "locator": "DS20001203Y pages 1–2: product, packages, and block diagram; Section 6: byte/page writes; Section 8: reads",
       "date": "2022 revision; reviewed 2026-09-10",
-      "limit": "Establishes a standalone device, I2C interface, 64-byte page buffer, and internal erase/write control. The datasheet does not disclose the bitcell cross-section or polysilicon layer count; a teaching patent is not evidence of this product's implementation."
+      "limit": "Establishes a standalone device, I2C interface, 64-byte page buffer, and internal erase/write control. The datasheet does not disclose the bitcell cross-section or polysilicon layer count; a teaching patent is not evidence of this product's implementation.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-synopsys",
@@ -295,7 +327,8 @@
       "kind": "Manufacturer Product Page",
       "locator": "Product overview paragraphs 1–2; first Highlights item; integrated high-voltage circuitry description",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Confirms single-poly floating-gate storage and zero added masks for this product family. Control-terminal cross-sections and carrier paths are not disclosed. Family maxima and qualifications for selected nodes cannot be combined into a guarantee for every macro."
+      "limit": "Confirms single-poly floating-gate storage and zero added masks for this product family. Control-terminal cross-sections and carrier paths are not disclosed. Family maxima and qualifications for selected nodes cannot be combined into a guarantee for every macro.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-xfab-xc06",
@@ -304,7 +337,8 @@
       "kind": "Manufacturer-Authored Process Document",
       "locator": "Page 1 Main Process Features: Flash/EEPROM tunnel oxide and double-poly stack; page 2 EEPROM macros; revision footer",
       "date": "Rev 09/2003; reviewed 2026-09-10",
-      "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack."
+      "limit": "A 2003 X-FAB-authored document publicly hosted by FBE ASIC. Used only as a historical foundry example. Current availability, the complete EEPROM cross-section, and carrier paths are not established. Base-CMOS single-poly specifications cannot substitute for the NVM-option stack.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-ymc-product",
@@ -313,7 +347,8 @@
       "kind": "Manufacturer Company and Product Introduction",
       "locator": "About YMC paragraph: ymtp core technology, logic-process-based MTP eNVM, and licensing customers",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Confirms YMC's MTP IP business and customer types. This paragraph does not disclose the polysilicon count, bitcell, or program/erase mechanism of every product."
+      "limit": "Confirms YMC's MTP IP business and customer types. This paragraph does not disclose the polysilicon count, bitcell, or program/erase mechanism of every product.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-ymc-singlepoly",
@@ -322,7 +357,8 @@
       "kind": "Patent",
       "locator": "Figures 1, 2A, and 2B; fabrication paragraphs describing one polysilicon deposition and patterning; original-assignee field",
       "date": "Granted 2008-09-09; reviewed 2026-09-10",
-      "limit": "Establishes a disclosed YMC single-poly implementation connecting transistor and capacitor gates into one floating node. It does not identify the cell of every current ymtp product; bias conditions and transfer directions must be read separately for each embodiment."
+      "limit": "Establishes a disclosed YMC single-poly implementation connecting transistor and capacitor gates into one floating node. It does not identify the cell of every current ymtp product; bias conditions and transfer directions must be read separately for each embodiment.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-ememory-neoee",
@@ -331,7 +367,8 @@
       "kind": "Manufacturer Technical Product Page",
       "locator": "Opening single-poly description; Technical Principles: capacitive-coupling MOS devices, selectors, and FN charge transfer in both directions",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Confirms the identified single-poly floating-gate technology and FN program/erase principles. Complete terminal biases, cross-section dimensions, and paired reliability ratings for a target macro were not obtained."
+      "limit": "Confirms the identified single-poly floating-gate technology and FN program/erase principles. Complete terminal biases, cross-section dimensions, and paired reliability ratings for a target macro were not obtained.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-ememory-neomtp",
@@ -340,7 +377,8 @@
       "kind": "Manufacturer Technical Product Page",
       "locator": "Opening single-poly and additional-erase-gate descriptions; Technical Principles: p-type FG-MOSFET, CHEI, and FN erase destination",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP."
+      "limit": "The manufacturer describes channel-hot-hole-induced hot-electron injection and FN electron transfer from floating gate to erase gate. Do not substitute an n-channel/source-erase cross-section or extend this mechanism to NeoEE or other vendors' MTP.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-floadia-zt",
@@ -349,7 +387,8 @@
       "kind": "Manufacturer Product Page",
       "locator": "Product Info; Major Features items 4–5; FN program/erase paragraph",
       "date": "No publication date stated; reviewed 2026-09-10",
-      "limit": "Confirms MTP, standard CMOS, zero added masks, and FN programming/erase. This page does not explicitly state the polysilicon count. Cycle figures differ across page sections and are not adopted as a common guarantee."
+      "limit": "Confirms MTP, standard CMOS, zero added masks, and FN programming/erase. This page does not explicitly state the polysilicon count. Cycle figures differ across page sections and are not adopted as a common guarantee.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ch-mtp-floadia-zt-fg",
@@ -358,7 +397,8 @@
       "kind": "Manufacturer Announcement",
       "locator": "2016-05-20 title and announcement; paragraph identifying floating-gate storage and FN program/erase",
       "date": "2016-05-20; reviewed 2026-09-10",
-      "limit": "An identified historical integration on Maxchip 0.18 um BCD supports floating-gate storage and FN program/erase. The polysilicon count is not stated and cannot be inferred from zero added masks. These generation-specific ratings do not apply to all current ZT products."
+      "limit": "An identified historical integration on Maxchip 0.18 um BCD supports floating-gate storage and FN program/erase. The polysilicon count is not stated and cannot be inferred from zero added masks. These generation-specific ratings do not apply to all current ZT products.",
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-chingis-pfusion",

@@ -124,7 +124,7 @@ function sourceList(ids,language){
   const source=DATA.sources.find(s=>s.id===id);
   if(!source)throw new Error('來源不存在：'+id);
   const fields=source[language];
-  return{id,label:fields.label,url:source.url,kind:local(language,source.kind,source.kind==='申請公開案（A1）'?'Application Publication (A1)':source.kind==='公開專利'?'Public Patent':source.kind==='官方轉載主管訪談'?'Officially Reposted Executive Interview':source.kind==='作者指定教學參考'?'Author-defined Teaching Reference':'Primary Technical Source'),date:fields.date,locator:fields.locator,limit:fields.limit};
+  return{id,label:fields.label,url:source.url,kind:local(language,source.kind,source.kind==='申請公開案（A1）'?'Application Publication (A1)':source.kind==='公開專利'?'Public Patent':source.kind==='官方轉載主管訪談'?'Officially Reposted Executive Interview':source.kind==='作者指定教學參考'?'Author-defined Teaching Reference':'Primary Technical Source'),date:fields.date,locator:fields.locator,limit:fields.limit,...(source.accessedAt?{accessedAt:source.accessedAt}:{})};
  });
 }
 function legend(id,language){
@@ -185,7 +185,8 @@ const DATA={
         "date": "Undated; checked 2026-09-10",
         "locator": "Technical Principles",
         "limit": "Current product principle; full biases and layout are not disclosed."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-pat",
@@ -202,7 +203,8 @@ const DATA={
         "date": "2005-07-05",
         "locator": "Figures 2(a), 2(b), 6; claims 1, 4",
         "limit": "Historical p+ floating-gate model linked by 2005 company news; not every current process."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-link",
@@ -219,7 +221,8 @@ const DATA={
         "date": "2005-10-04",
         "locator": "Second body paragraph: patent title and inventors",
         "limit": "Direct historical association between NeoBit and the named patent."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-uv",
@@ -253,7 +256,8 @@ const DATA={
         "date": "2004-01-13",
         "locator": "Figures 5, 9 and 10; write-“1”: VSL/VNW 3–8 V; Ig peak near Vd −5 to −6 V",
         "limit": "Embodiment biases belong to this no-control-gate PMOS cell; not a 3.3 V/5 V to 6.5 V/7.5 V rule."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-io-pat",
@@ -270,7 +274,8 @@ const DATA={
         "date": "2005-07-19",
         "locator": "I/O such as 3.3 V; cell transistors share I/O electrical behavior; preferred write about 5 V",
         "limit": "Supports I/O-device rules; does not require 7.5 V PGM for a 5 V I/O cell."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-eetimes-2003",
@@ -287,7 +292,8 @@ const DATA={
         "date": "2003-11-05",
         "locator": "Hsu: 0.35 micron programming voltage 6 to 6.5 volts versus about 10 volts for EEPROM",
         "limit": "A 0.35 µm-generation public comparison; not 180 nm core-GOX breakdown."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neobit-io-pgm-author",
@@ -304,7 +310,8 @@ const DATA={
         "date": "reviewed 2026-09-11",
         "locator": "This page assumes about 6.5 V PGM for a 3.3 V I/O PMOS cell and about 7.5 V for a 5 V cell, with a higher NMOS Vpgm in the same-node comparison. The linked patent supports I/O-device embodiments, not this exact pairing.",
         "limit": "The voltage pairing is an author-defined architecture teaching assumption. US6920067B2 supports PMOS/I/O-device embodiments; it is not the source of the exact 6.5 V/7.5 V pairing. Do not treat these assumptions as current NeoBit macro specifications or transfer them to gate-oxide-breakdown AntiFuse."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neofuse",
@@ -321,7 +328,8 @@ const DATA={
         "date": "Undated; checked 2026-09-10",
         "locator": "Technical Principles",
         "limit": "Impedance-based OTP and GIDL suppression; full dielectric materials are undisclosed."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neofuse-dt",
@@ -338,7 +346,8 @@ const DATA={
         "date": "2021-01-19",
         "locator": "Figures 1–3; core nFET, gate oxide, dangling bonds, direct tunneling",
         "limit": "eMemory-authored article; an ultrathin-oxide DT model, not a metallic filament for all generations."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neofuse-3t",
@@ -355,7 +364,8 @@ const DATA={
         "date": "2024-12-09",
         "locator": "NeoFuse: patented 3T design and regulating transistor",
         "limit": "Confirms 3T and a regulating function, not every current netlist or cross-section."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neofuse-pat",
@@ -372,7 +382,8 @@ const DATA={
         "date": "2025-01-16",
         "locator": "PDF pp. 7–9, Figures 2, 3A/3B; p. 21, claim 1; gate dielectric 262/264/266/268",
         "limit": "A1 is an application publication, not evidence of grant. Claim 1 includes select, following and antifuse transistors, dielectric over the fin top and both sides, terminal connections and program biases. This 3T teaching diagram does not reproduce all fin geometry or establish a NeoFuse product mapping."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neofuse-9v-2016",
@@ -389,7 +400,8 @@ const DATA={
         "date": "2016-01-14",
         "locator": "0.18um 1.8V/13.5V example: core device can sustain 9V high-voltage stress during programming",
         "limit": "Named source-driver program stress; not a node-independent breakdown voltage and not FG HCI."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neoee",
@@ -406,7 +418,8 @@ const DATA={
         "date": "Undated; checked 2026-09-10",
         "locator": "Technical Principles; capacitive-coupling MOS devices and selectors",
         "limit": "Current FN/FN; exact device count, p/n arrangement and biases are undisclosed."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neoee-history",
@@ -423,7 +436,8 @@ const DATA={
         "date": "2010-10-19",
         "locator": "NeoEE Technology; Figure 1(b), Tej tunneling junction",
         "limit": "Historical family includes CHE/FN and FN/FN; it does not override the current route."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neomtp",
@@ -440,7 +454,8 @@ const DATA={
         "date": "Undated; checked 2026-09-10",
         "locator": "Technical Principles; p-type FG-MOSFET; extra erase gate",
         "limit": "Hot-hole-induced electron injection and FN from FG to erase gate; full cross-section is undisclosed."
-      }
+      },
+      "accessedAt": "2026-12-15"
     },
     {
       "id": "ip-neomtp-pat",
@@ -457,7 +472,8 @@ const DATA={
         "date": "2003-12-25",
         "locator": "Figures 2, 3A–3C, 4, 5; paragraphs 0019–0035",
         "limit": "Historical same-company patent; lateral n+ EG is not established as current NeoMTP."
-      }
+      },
+      "accessedAt": "2026-12-15"
     }
   ],
   "cells": [
