@@ -1197,6 +1197,10 @@
       width: 100% !important;
       height: auto !important;
     }
+    /* styles.css 的圖示預設（svg 描邊 1.8）不套用到圖解文字，否則小字會糊成一團。 */
+    .physics-svg text {
+      stroke: none !important;
+    }
     .physics-svg line,
     .physics-svg path,
     .physics-svg rect,
@@ -2032,7 +2036,13 @@
       outline-offset: -2px;
     }
 </style>
-<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+<link rel="stylesheet" href="hub-pick.css?v=20261215"><script>document.documentElement.classList.add('hub-pick-js')</script><script defer src="hub-pick.js?v=20261215" onerror="document.documentElement.classList.remove('hub-pick-js')"></script><style data-hub-pick-page>
+/* 選單展開單一項目時：文字限制行長；晶圓廠節點改兩欄；未選的讀取模式卡不留上框線。 */
+[data-hub-pick].hub-pick-ready:not(.is-all) > .matrix-note-card.is-picked:not(.named-ip-card) > .note-card-list,
+[data-hub-pick].hub-pick-ready:not(.is-all) > .rm-card.is-picked :is(.rm-principle, .rm-details-list) { max-width: 88ch; }
+[data-hub-pick].hub-pick-ready:not(.is-all) > .foundry-card.is-picked > .foundry-node-tiles { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important; align-items: start; }
+[data-hub-pick].hub-pick-ready:not(.is-all) > :is(#rm-single, #rm-redundant, #rm-differential, #rm-diff-red)[hidden] { border-top: 0 !important; }
+</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
 <body class="specialty-page hub-literature-paper" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
   <a class="skip-link" href="#main-content">
     <span data-lang="zh">跳至主要內容</span>
@@ -2534,9 +2544,9 @@
           </div>
         </div>
 
-        <div class="matrix-notes-grid">
+        <div class="matrix-notes-grid" data-hub-pick data-pick-kicker=".note-card-badge" data-pick-label-zh="五張工程註解並排，選一張展開條文" data-pick-label-en="Five engineering notes side by side — pick one to open its details">
           <!-- Card 1: 0-Mask 成本與加價階梯 -->
-          <div class="matrix-note-card">
+          <div class="matrix-note-card" data-pick-item>
             <div class="note-card-badge" style="color: #805828;"><span data-lang="zh">01 · 光罩加價與晶圓經濟學</span><span data-lang="en">01 · MASK ADDERS &amp; WAFER ECONOMICS</span></div>
             <h3 class="note-card-title">
               <span data-lang="zh">光罩加價道數與供應商分流</span>
@@ -2562,7 +2572,7 @@
           </div>
 
           <!-- Card 2: 單元拓撲與微縮斷崖 -->
-          <div class="matrix-note-card">
+          <div class="matrix-note-card" data-pick-item>
             <div class="note-card-badge" style="color: #b45309;"><span data-lang="zh">02 · 單元拓撲與製程整合</span><span data-lang="en">02 · CELL TOPOLOGY &amp; PROCESS INTEGRATION</span></div>
             <h3 class="note-card-title">
               <span data-lang="zh">位元胞幾何與 3D 微縮邊界</span>
@@ -2593,7 +2603,7 @@
           </div>
 
           <!-- Card 3: 寫入機制與可靠度邊界 -->
-          <div class="matrix-note-card">
+          <div class="matrix-note-card" data-pick-item>
             <div class="note-card-badge" style="color: #805828;"><span data-lang="zh">03 · 寫入機制與可靠度邊界</span><span data-lang="en">03 · PROGRAMMING &amp; RELIABILITY</span></div>
             <h3 class="note-card-title">
               <span data-lang="zh">載子傳輸機制與耐久度極限</span>
@@ -2619,7 +2629,7 @@
           </div>
 
           <!-- Card 4: 編程電壓與實體安全屏障 -->
-          <div class="matrix-note-card">
+          <div class="matrix-note-card" data-pick-item>
             <div class="note-card-badge" style="color: #1d4ed8;"><span data-lang="zh">04 · 電壓視窗與實體安全</span><span data-lang="en">04 · VOLTAGE WINDOWS &amp; SECURITY</span></div>
             <h3 class="note-card-title">
               <span data-lang="zh">電壓視窗與實體安全責任鏈</span>
@@ -2645,7 +2655,7 @@
           </div>
 
           <!-- Card 5: Named IP coverage under family leaves -->
-          <div class="matrix-note-card named-ip-card" id="named-ip-leaves">
+          <div class="matrix-note-card named-ip-card" id="named-ip-leaves" data-pick-item>
             <div class="note-card-badge" style="color: #0369a1;"><span data-lang="zh">05 · 具名 IP 歸屬與查核</span><span data-lang="en">05 · NAMED IP UNDER FAMILY LEAVES</span></div>
             <h3 class="note-card-title">
               <span data-lang="zh">具名 IP 對應既有 11 葉（機制不同者不併欄）</span>
@@ -4122,9 +4132,9 @@
         </p>
       </div>
 
-      <div class="formula-card-grid">
+      <div class="formula-card-grid" data-hub-pick data-pick-kicker=".hub-sec-badge" data-pick-preview=".formula-box-math" data-pick-label-zh="三條公式並排比較，選一條展開推導與圖解" data-pick-label-en="Three equations side by side — pick one to open its derivation and diagram">
         <!-- Formula 1: Fowler-Nordheim Tunneling & Dielectric Breakdown -->
-        <div class="formula-card">
+        <div class="formula-card" data-pick-item>
           <div class="hub-sec-badge" style="color:#805828;"><span data-lang="zh">公式 01 · 反熔絲穿隧與擊穿</span><span data-lang="en">EQUATION 01 · ANTIFUSE BREAKDOWN</span></div>
           <h3>
             <span data-lang="zh">Fowler–Nordheim 穿隧與局域矽微絲擊穿</span>
@@ -4234,7 +4244,7 @@
         </div>
 
         <!-- Formula 2: Wafer Cost Economics & Yield -->
-        <div class="formula-card">
+        <div class="formula-card" data-pick-item>
           <div class="hub-sec-badge" style="color:#b45309;"><span data-lang="zh">公式 02 · 晶圓成本與良率</span><span data-lang="en">EQUATION 02 · WAFER COST &amp; YIELD</span></div>
           <h3>
             <span data-lang="zh">額外光罩晶圓成本與良率恆等式</span>
@@ -4321,7 +4331,7 @@
         </div>
 
         <!-- Formula 3: Subthreshold Leakage -->
-        <div class="formula-card">
+        <div class="formula-card" data-pick-item>
           <div class="hub-sec-badge" style="color:#805828;"><span data-lang="zh">公式 03 · 次閾值擴散漏電</span><span data-lang="en">EQUATION 03 · SUBTHRESHOLD DIFFUSION</span></div>
           <h3>
             <span data-lang="zh">次閾值擴散漏電與玻爾茲曼極限</span>
@@ -4730,9 +4740,9 @@
         </nav>
       </div>
 
-      <div class="foundry-grid">
+      <div class="foundry-grid" data-hub-pick data-pick-kicker=".foundry-brand-pill" data-pick-label-zh="五組晶圓廠並排，選一組展開製程節點" data-pick-label-en="Five foundry groups side by side — pick one to open its process nodes">
         <!-- TSMC -->
-        <div class="foundry-card tsmc" id="foundry-tsmc">
+        <div class="foundry-card tsmc" id="foundry-tsmc" data-pick-item>
           <div class="foundry-card-top">
             <div class="foundry-brand-pill" style="color: #805828;"><span data-lang="zh">晶圓廠 01 · 台灣積體電路 (TSMC)</span><span data-lang="en">FOUNDRY 01 · TAIWAN SEMICONDUCTOR</span></div>
             <h3>TSMC</h3>
@@ -4808,7 +4818,7 @@
         </div>
 
         <!-- UMC -->
-        <div class="foundry-card umc" id="foundry-umc">
+        <div class="foundry-card umc" id="foundry-umc" data-pick-item>
           <div class="foundry-card-top">
             <div class="foundry-brand-pill" style="color: #b45309;"><span data-lang="zh">晶圓廠 02 · 聯華電子 (UMC)</span><span data-lang="en">FOUNDRY 02 · UNITED MICROELECTRONICS</span></div>
             <h3>UMC</h3>
@@ -4864,7 +4874,7 @@
         </div>
 
         <!-- GlobalFoundries -->
-        <div class="foundry-card gf" id="foundry-gf">
+        <div class="foundry-card gf" id="foundry-gf" data-pick-item>
           <div class="foundry-card-top">
             <div class="foundry-brand-pill" style="color: #805828;"><span data-lang="zh">晶圓廠 03 · 格羅方德 (GLOBALFOUNDRIES)</span><span data-lang="en">FOUNDRY 03 · GLOBALFOUNDRIES</span></div>
             <h3>GlobalFoundries</h3>
@@ -4895,7 +4905,7 @@
         </div>
 
         <!-- Samsung -->
-        <div class="foundry-card sec" id="foundry-samsung">
+        <div class="foundry-card sec" id="foundry-samsung" data-pick-item>
           <div class="foundry-card-top">
             <div class="foundry-brand-pill" style="color: #1d4ed8;"><span data-lang="zh">晶圓廠 04 · 三星代工 (SAMSUNG FOUNDRY)</span><span data-lang="en">FOUNDRY 04 · SAMSUNG FOUNDRY</span></div>
             <h3>Samsung Foundry</h3>
@@ -4941,7 +4951,7 @@
         </div>
 
         <!-- Specialty Analog & Power Foundries -->
-        <div class="foundry-card specialty">
+        <div class="foundry-card specialty" data-pick-item>
           <div class="foundry-card-top">
             <div class="foundry-brand-pill" style="color: #0f172a;"><span data-lang="zh">晶圓廠 05 · 特種類比與 BCD</span><span data-lang="en">FOUNDRY 05 · SPECIALTY ANALOG &amp; BCD</span></div>
             <h3>Tower &amp; VIS / PSMC</h3>
@@ -5746,9 +5756,9 @@
       </style>
 
       <!-- 4-CARD READ MODE ARCHITECTURAL GRID -->
-      <div class="rm-grid">
+      <div class="rm-grid" data-hub-pick data-pick-kicker=".rm-tag" data-pick-label-zh="四種讀取模式並排比較，選一種展開架構圖與特性" data-pick-label-en="Four read modes side by side — pick one to open its diagram and properties">
         <!-- MODE 01: SINGLE-ENDED READ -->
-        <article class="rm-card" id="rm-single">
+        <article class="rm-card" id="rm-single" data-pick-item>
           <div class="rm-card-head">
             <h3>
               <span data-lang="zh">01 · 單端讀取 (Single-Ended)</span>
@@ -5840,7 +5850,7 @@
         </article>
 
         <!-- MODE 02: REDUNDANT SINGLE-ENDED READ -->
-        <article class="rm-card" id="rm-redundant">
+        <article class="rm-card" id="rm-redundant" data-pick-item>
           <div class="rm-card-head">
             <h3>
               <span data-lang="zh">02 · 單端並聯冗餘 (Redundant Read)</span>
@@ -5935,7 +5945,7 @@
         </article>
 
         <!-- MODE 03: COMPLEMENTARY DIFFERENTIAL READ -->
-        <article class="rm-card" id="rm-differential">
+        <article class="rm-card" id="rm-differential" data-pick-item>
           <div class="rm-card-head">
             <h3>
               <span data-lang="zh">03 · 互補差動讀取 (Differential Read)</span>
@@ -6036,7 +6046,7 @@
         </article>
 
         <!-- MODE 04: DIFFERENTIAL + REDUNDANT READ -->
-        <article class="rm-card" id="rm-diff-red">
+        <article class="rm-card" id="rm-diff-red" data-pick-item>
           <div class="rm-card-head">
             <h3>
               <span data-lang="zh">04 · 互補差動並聯冗餘 (Diff + Redundant)</span>

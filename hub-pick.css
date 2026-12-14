@@ -1,0 +1,63 @@
+/* 選項比較選單（hub-pick.js）：並列的長卡片改為先並排比較、再選一項展開。 */
+
+/* 腳本接手前先只留第一項，避免先全部排出再收起造成版面跳動。 */
+html.hub-pick-js [data-hub-pick]:not(.hub-pick-ready) > [data-pick-item] ~ [data-pick-item] { display: none !important; }
+
+.hub-pick-head { grid-column: 1 / -1; flex: 0 0 100%; width: 100%; min-width: 0; }
+.hub-pick-bar {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  margin: 0 0 0.6rem;
+}
+.hub-pick-prompt { margin: 0 !important; font: 600 0.82rem/1.5 'IBM Plex Mono', 'Noto Sans TC', monospace; letter-spacing: 0.02em; color: #587084; }
+.hub-pick-all {
+  appearance: none; cursor: pointer; min-height: 32px; padding: 4px 12px; border-radius: 5px;
+  border: 1px solid #c9d5de; background: transparent; color: #275f82;
+  font: 600 0.8rem/1.4 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+}
+.hub-pick-all:hover, .hub-pick-all[aria-pressed="true"] { background: #eaf1f6; border-color: #275f82; }
+
+.hub-pick-menu {
+  display: grid; gap: 10px; margin: 0 0 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.hub-pick-tab {
+  appearance: none; cursor: pointer; text-align: left; min-width: 0;
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 13px;
+  border: 1px solid #d5dfe7; border-left: 4px solid #c9d5de; border-radius: 6px;
+  background: #fbfcfd; color: #18354a;
+  font: inherit; transition: border-color 0.15s, background-color 0.15s;
+}
+.hub-pick-tab:hover { border-color: #275f82; background: #f3f7fa; }
+.hub-pick-tab[aria-selected="true"] { border-color: #275f82; border-left-color: #9d6d3b; background: #ffffff; box-shadow: 0 2px 10px rgba(24, 53, 74, 0.1); }
+.hub-pick-tab:focus-visible, .hub-pick-all:focus-visible { outline: 2px solid #275f82; outline-offset: 2px; }
+.hub-pick-num, .hub-pick-kicker { font: 700 0.7rem/1.4 'IBM Plex Mono', 'Noto Sans TC', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #9d6d3b; }
+.hub-pick-title { font: 700 0.98rem/1.35 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; color: #18354a; overflow-wrap: anywhere; }
+.hub-pick-note { font: 500 0.84rem/1.5 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; color: #587084; overflow-wrap: anywhere; }
+.hub-pick-preview {
+  display: block; margin-top: 2px; padding: 8px 10px; border-radius: 4px; background: #f1f5f8;
+  font: 500 0.8rem/1.6 'IBM Plex Mono', monospace; color: #18354a; overflow-wrap: anywhere;
+}
+.hub-pick-tab[aria-selected="true"]::after {
+  content: "▾"; align-self: flex-end; margin-top: auto; font-size: 0.8rem; line-height: 1; color: #9d6d3b;
+}
+
+/* 只看一項時：容器改為單欄，選到的項目用滿寬度，圖才夠大。 */
+html.hub-pick-js [data-hub-pick].hub-pick-ready:not(.is-all) { display: block !important; }
+html.hub-pick-js [data-hub-pick].hub-pick-ready:not(.is-all) > [data-pick-item] { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+/* 未選項目：支援 hidden=until-found 的瀏覽器保留可搜尋，其餘視同 hidden。 */
+[data-hub-pick].hub-pick-ready > [data-pick-item][hidden] { margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; box-shadow: none !important; }
+[data-hub-pick].hub-pick-ready > [data-pick-item][hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* 公式卡：展開後文字限制行長，圖解與公式用滿卡片寬度。 */
+[data-hub-pick].hub-pick-ready:not(.is-all) > .formula-card.is-picked > :is(p, h3, h4, .formula-notes) { max-width: 78ch; }
+[data-hub-pick].hub-pick-ready:not(.is-all) > .formula-card.is-picked .formula-box-math { font-size: 1.15rem !important; }
+
+@media (max-width: 640px) {
+  .hub-pick-menu { grid-template-columns: 1fr; gap: 8px; }
+  .hub-pick-tab { padding: 10px 12px; }
+  .hub-pick-preview { display: none; }
+}
+@media print {
+  .hub-pick-head { display: none !important; }
+  [data-hub-pick] > [data-pick-item][hidden] { display: block !important; content-visibility: visible !important; }
+}
