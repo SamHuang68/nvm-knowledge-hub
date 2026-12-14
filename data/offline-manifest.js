@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "f7863ee5169463c8adde",
+  "version": "b6307e2a69b03d78b018",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -133,6 +133,7 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js",
     "reading-controls.css",
     "reading-controls.js",
+    "reading-depth.js",
     "research.css",
     "research.js",
     "search-controller.js",
@@ -310,12 +311,13 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js": "39b50505e1ea63e40713ed07115c51e492a8c03e7db99d00cb0f5b6563ac01d6",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
+    "reading-depth.js": "f2abe69b529ebc342ebfe4e25c74aff2c83d28753c46b8fdcb39a99cb6cbc752",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
     "research.js": "7d9f0103a110ecb4bdcbfaa9ab0d51b64beffb2e22a6d1c1683c3e1bce4f1d61",
     "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
     "secure-storage.html": "e68667f70a7625cc6393358c8352afddb0eb2c02a7200681aa4bf6fa5d5079b4",
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
-    "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
+    "site-language.js": "47c400b30476c4c82a3a46eb8854594042c6611856614c3576183dce1b79e640",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "a469287d56da0d0b78c479aa44896b98fb482112e968d812731121fbe6c5d103",
@@ -354,5 +356,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42588135
+  "totalBytes": 42597819
 };

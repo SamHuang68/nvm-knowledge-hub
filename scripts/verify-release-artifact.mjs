@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 // 沿用既有 .nojekyll 的公開檔案集合，保留附件與所有非隱藏的已追蹤檔案。
 // Git archive 僅包含提交內容；上傳 Action 預設排除隱藏檔案與目錄。
 export const isPublicPath = file => !file.split('/').some(part => part.startsWith('.'));
-const publicDirectories = new Set(['assets', 'briefing', 'data', 'docs', 'scripts', 'tests', 'tools', 'whitepaper']);
+const publicDirectories = new Set(['assets', 'briefing', 'data', 'docs', 'functions', 'scripts', 'tests', 'tools', 'whitepaper']);
 function assertPublicScope(file) {
   const parts = file.split('/');
   assert.ok(!parts.some(part => /^(?:qa|node_modules|cache|__pycache__|\.env(?:\..*)?)$/iu.test(part)) && !/\.local$/iu.test(file), `禁止發布執行期或本機檔案：${file}`);
