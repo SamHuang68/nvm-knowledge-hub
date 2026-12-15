@@ -196,7 +196,11 @@ function lastVerified(topic) {
   const ids = [...new Set(topicSourceIds(topic))];
   const dates = ids.map(id => sourceMap.get(id)?.accessedAt).filter(Boolean).sort();
   if (!dates.length) return `<p class="nvm-small nvm-last-verified">${isEnglish ? 'No access date is recorded for this topic\'s sources.' : '本專題來源尚無查閱日期紀錄。'}</p>`;
-  const date = dates.at(-1);
+  const date = dates.at(-1), time = `<time datetime="${esc(date)}">${esc(date)}</time>`;
+  // 只有一個查閱日時直接寫明；部分來源缺日期時不能說「全部」。
+  if (dates[0] === date) return `<p class="nvm-small nvm-last-verified" data-last-verified="${esc(date)}">${dates.length === ids.length
+    ? (isEnglish ? `All ${ids.length} cited sources accessed ${time}` : `${ids.length} 筆引用來源皆於 ${time} 查閱`)
+    : (isEnglish ? `${dates.length} of ${ids.length} cited sources have an access date, all ${time}` : `引用 ${ids.length} 筆來源，${dates.length} 筆有查閱日期，皆為 ${time}`)}</p>`;
   return `<p class="nvm-small nvm-last-verified" data-last-verified="${esc(date)}">${isEnglish ? `Most recent recorded source access <time datetime="${esc(date)}">${esc(date)}</time> · access dates vary by source · ${dates.length} of ${ids.length} cited sources have an access date` : `來源最近一次查閱紀錄 <time datetime="${esc(date)}">${esc(date)}</time> · 各來源查閱日期不一 · 引用 ${ids.length} 筆來源，${dates.length} 筆有查閱日期`}</p>`;
 }
 

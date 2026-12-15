@@ -14,6 +14,9 @@ const failures = [];
 // 專題「來源最後查證」須等於專題資料內所有引用來源中最新的 accessedAt。
 const sourceIdsIn = value => Array.isArray(value) ? value.flatMap(sourceIdsIn) : value && typeof value === 'object' ? Object.entries(value).flatMap(([key, child]) => key === 'sourceIds' ? child : sourceIdsIn(child)) : [];
 const expectedLastVerified = topic => sourceIdsIn(topic).map(id => data.sources.find(source => source.id === id)?.accessedAt).filter(Boolean).sort().at(-1);
+// 文字須反映查閱日是否只有一個：單一日期寫「皆於」，多個日期才寫「各來源查閱日期不一」。
+const distinctAccessDates = (topic, sources) => new Set([...new Set(sourceIdsIn(topic))].map(id => sources.find(source => source.id === id)?.accessedAt).filter(Boolean)).size;
+const wordingFailure = (text, distinct, single, varied) => distinct === 1 ? (!single.test(text) || varied.test(text)) : distinct > 1 ? (single.test(text) || !varied.test(text)) : false;
 const audits = [];
 const browser = await chromium.launch({ headless: true });
 const routes = ['panorama','ip-directory','ip-lineage','patent-maps','physics-library','comparison','foundry','ecosystem','research',...data.topics.map(topic=>'topic-'+topic.id),...data.comparison.systems.map(system=>'system-'+system.id),'patents','glossary','sources'];
@@ -62,12 +65,23 @@ try {
         const topic = data.topics.find(item => 'topic-'+item.id === route), line = page.locator('#'+route+' .nvm-last-verified');
         const shown = await line.count() === 1 && await line.isVisible() ? await line.getAttribute('data-last-verified') : null;
         if (!expectedLastVerified(topic) || shown !== expectedLastVerified(topic)) failures.push({width,route,lastVerified:shown,expected:expectedLastVerified(topic)});
+        const text = shown ? await line.innerText() : '', distinct = distinctAccessDates(topic, data.sources);
+        if (wordingFailure(text, distinct, /皆(於|為)/, /各來源查閱日期不一/)) failures.push({width,route,lastVerifiedText:text,distinctAccessDates:distinct});
       }
       if (audit.active.length!==1 || audit.active[0]!==route || audit.overflow>1 || audit.clipped.length || audit.svgTextOutside.length || audit.svgTextOverlap.length) failures.push({width,route,...audit});
       if ([1440,390].includes(width) && ['panorama','topic-stt','topic-nand','foundry','comparison'].includes(route)) await page.screenshot({path:path.join(output,`${width}-${route}.png`),fullPage:route==='topic-stt'});
     }
     if (errors.length) failures.push({width,errors});
     await page.close();
+  }
+
+  // 英文頁同一規則：逐專題檢查產出 HTML 中的查閱日文字。
+  const dataEn = JSON.parse(fs.readFileSync(path.join(root, 'data', 'nvm-knowledge-data-en.json'), 'utf8'));
+  const htmlEn = fs.readFileSync(path.join(root, 'nvm-technology-atlas.html'), 'utf8');
+  for (const topic of dataEn.topics) {
+    const article = htmlEn.slice(htmlEn.indexOf(`<article id="topic-${topic.id}"`));
+    const text = (article.match(/<p class="nvm-small nvm-last-verified"[^>]*>([\s\S]*?)<\/p>/)?.[1] || '').replace(/<[^>]+>/g, ''), distinct = distinctAccessDates(topic, dataEn.sources);
+    if (wordingFailure(text, distinct, /^All \d+ cited sources accessed |, all \d/, /access dates vary by source/)) failures.push({locale:'en',route:'topic-'+topic.id,lastVerifiedText:text,distinctAccessDates:distinct});
   }
 
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

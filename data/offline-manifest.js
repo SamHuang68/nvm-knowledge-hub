@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "415595d3b9fc7e0afc8e",
+  "version": "b6399db51fd722e27918",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -292,9 +292,9 @@ self.NVMOfflineManifest = {
     "nvm-ip-cells.css": "30752fed351f32bd9b7a685050b503dc9ecaa799a259c248ccfd1c131a89074a",
     "nvm-patent-discovery.js": "a072345c5e210c6e4710a6a55fe42850c2dd35c31ed682726fb3a9c1a2ac60d6",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "b17a8972211bfb98d729111ba978e74da80b910fd37b621ce2d5b55e67b7b33a",
+    "nvm-technology-atlas-zh.html": "f849d8344ddcb266c2abb3b8e86d3d08be854f67cc9c1386af3b0b2a596d4b2e",
     "nvm-technology-atlas.css": "7f3b3809ea7001c2f545ee57582d88c058acd3c6279e8373691e87d7936b69d8",
-    "nvm-technology-atlas.html": "addab1c7b775ba53c4661c7090e7717e77bdc971f5461565b53795b75002b78b",
+    "nvm-technology-atlas.html": "d84531d594c641d6ab57c97c98a4ff33ccc9a73440c6f0f347c48020056e9f64",
     "nvm-technology-atlas.js": "0c241f7c1733eb0c202da38f2bfc69fbf5173cfa58c6fa21d0750f0a1e305036",
     "nvm-vendor-patent-maps.css": "8610666bd664d034c046bc47201177aa7e1ef0f535ef1cccbc6c73e5198bd28c",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
@@ -354,5 +354,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42609743
+  "totalBytes": 42608797
 };
