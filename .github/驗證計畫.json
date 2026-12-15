@@ -5,7 +5,8 @@
   "baseCommit": "dd8255efb2ae3cc96fa92a40a43c6588c213b5bf",
   "documentation": [
     "data/nvm-technology-topics.md",
-    "data/nvm-technology-topics-en.md"
+    "data/nvm-technology-topics-en.md",
+    "docs/MASK_ADDER_EVIDENCE_V0.md"
   ],
   "cases": [
     {
@@ -162,6 +163,33 @@
         "nvm-technology-atlas-zh.html"
       ],
       "reason": "foundry 雙層多晶矽 EEPROM 移到 EEPROM 專題、IP 單元新增 Foundry 群組、比較對照新增 HD-MTP 葉；確認分類在中英文頁面成立。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "比較矩陣 LD／HD-MTP 欄位",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-matrix-candidates.mjs"
+      ],
+      "targets": [
+        "scripts/verify-matrix-candidates.mjs"
+      ],
+      "changes": [
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "scripts/verify-matrix-candidates.mjs",
+        "scripts/test-server.mjs",
+        "package.json",
+        "package-lock.json",
+        "technology-comparison.html"
+      ],
+      "reason": "AEON（FN／FN）由 HD-MTP 改列 LD-MTP；確認比較矩陣的 LD-MTP、HD-MTP 欄位在中英文與寬窄版面仍完整可篩選。",
       "prepare": [
         "node",
         "browser"
