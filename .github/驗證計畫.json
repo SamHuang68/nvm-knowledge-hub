@@ -56,6 +56,7 @@
         "scripts/verify-reading-depth-pages.mjs"
       ],
       "changes": [
+        "functions/api/reading-events.js",
         "reading-depth.js",
         "scripts/verify-reading-depth-pages.mjs",
         "site-language.js",
@@ -64,6 +65,7 @@
       "inputs": [
         "data/offline-manifest.js",
         "data/public-routes.json",
+        "functions/api/reading-events.js",
         "package-lock.json",
         "package.json",
         "reading-depth.js",
@@ -84,10 +86,19 @@
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-js-syntax.mjs"
+        "scripts/check-js-syntax.mjs",
+        "data/offline-manifest.js",
+        "functions/api/reading-events.js",
+        "reading-depth.js",
+        "scripts/verify-reading-depth-pages.mjs",
+        "scripts/verify-release-artifact.mjs",
+        "site-language.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
       ],
       "targets": [
-        "scripts/check-js-syntax.mjs"
+        "scripts/check-js-syntax.mjs",
+        "tests/reading-depth.test.mjs"
       ],
       "changes": [
         "data/offline-manifest.js",
@@ -110,7 +121,7 @@
         "sw.js",
         "tests/reading-depth.test.mjs"
       ],
-      "reason": "確認新增與修改的腳本可正確解析。",
+      "reason": "確認新增與修改的腳本可正確解析；明列本次變更的 JS 檔案，只檢查這些檔案。",
       "prepare": [
         "node"
       ],

@@ -421,6 +421,53 @@ test('背景分頁或預先轉譯時不量測；第一次可見後才開始，�
   await pre.context.close();
 });
 
+test('已啟動後轉入背景：背景期間的捲動、版面變動與後補章節不記錄，回到前景才重新量測', async () => {
+  const body = '<div id="later"></div>';
+  const { page, context, errors } = await open({ '/memory-physics.html': fixture({ sections: 6, body }) }, '/memory-physics.html');
+  await frames(page);
+  await pagehide(page);
+  const initial = ofType(await beacons(page), 'section_visible').map(event => event.section);
+  assert.deepEqual(initial, ['sec-1'], '前景時只看到第一個章節');
+  const initialDepths = ofType(await beacons(page), 'scroll_depth').map(event => event.depth);
+
+  await setVisibility(page, 'hidden');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frames(page);
+  await page.evaluate(() => {
+    document.getElementById('later').innerHTML = '<h2 id="added-bg">Added in background</h2><div style="height:300px"></div>';
+  });
+  await page.waitForTimeout(500);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frames(page);
+  await pagehide(page);
+  const hidden = await beacons(page);
+  assert.deepEqual(ofType(hidden, 'scroll_depth').map(event => event.depth), initialDepths, '背景期間的捲動不記錄深度');
+  assert.deepEqual(ofType(hidden, 'section_visible').map(event => event.section), initial, '背景期間不記錄章節');
+
+  // 回到前景時停在頁尾，沒有新的捲動或版面變化，也要補記當時真正可見的深度與章節。
+  await setVisibility(page, 'visible');
+  await page.waitForTimeout(300);
+  await frames(page);
+  await pagehide(page);
+  const resumed = await beacons(page);
+  assert.deepEqual(ofType(resumed, 'scroll_depth').map(event => event.depth), [25, 50, 75, 100], '回到前景後補記深度');
+  // 回到前景時在頁尾：只補記當時在視窗內的章節，背景期間捲過但現在不在視窗內的章節不算看見。
+  const sections = ofType(resumed, 'section_visible').map(event => event.section);
+  assert.ok(sections.includes('added-bg'), '回到前景後記錄 added-bg，實得 ' + sections.join(','));
+  assert.ok(!sections.includes('h2-2'), '頁尾看不到的 h2-2 不記錄');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = height; y >= 0; y -= 400) {
+    await page.evaluate(top => window.scrollTo(0, top), y);
+    await frames(page);
+  }
+  await pagehide(page);
+  const after = ofType(await beacons(page), 'section_visible').map(event => event.section);
+  for (const key of ['sec-1', 'h2-2', 'sec-3', 'h2-4', 'sec-5', 'h2-6', 'added-bg']) assert.ok(after.includes(key), '回到前景後捲動記錄 ' + key + '，實得 ' + after.join(','));
+  assert.equal(new Set(after).size, after.length, '章節不重複');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('對話框與 sr-only 的 H2 不追蹤，序號只在其餘 H2 之間計算；非 ASCII id 改用序號', async () => {
   const extra = '<h2 class="sr-only">Screen reader only</h2><dialog open><h2 id="bc-zoom-title">Zoom</h2></dialog>'
     + '<dialog><h2 id="nvm-engineering-zoom-title">Zoom</h2></dialog><section><h2 id="章節">Unicode id</h2></section>';

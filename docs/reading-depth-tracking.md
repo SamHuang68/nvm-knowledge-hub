@@ -28,7 +28,7 @@ v2.10.0 起，18 個公開頁面（`data/public-routes.json` 的完整頁面，�
 - Do Not Track（`navigator.doNotTrack === '1'` 或 `window.doNotTrack === '1'`）或 Global Privacy Control（`navigator.globalPrivacyControl === true`）開啟時，腳本直接結束：不掛監聽器、不送任何資料。選擇完全不追蹤，而不是只送匿名資料，因為這兩個訊號就是要求不被追蹤。
 - 不使用 cookie、localStorage、sessionStorage、IndexedDB。瀏覽識別碼（`pageview`）每次載入以 `crypto.randomUUID()` 在記憶體產生，重新載入即換新，無法跨頁或跨次串接。
 - 不送標題文字：章節只用 ASCII 的 `id`（`[A-Za-z0-9_:.-]`，1～64 字元）；`id` 不合格（含中文或其他非 ASCII）時用序號 `h2-N`。
-- 背景分頁與預先轉譯（prerender）的頁面不量測：`visibilityState === 'visible'` 且 `document.prerendering !== true` 時才開始；否則等第一次 `visibilitychange` 轉為可見或 `prerenderingchange` 後開始一次。開啟後從未被看見的分頁不送任何事件。
+- 背景分頁與預先轉譯（prerender）的頁面不量測：`visibilityState === 'visible'` 且 `document.prerendering !== true` 時才開始；否則等第一次 `visibilitychange` 轉為可見或 `prerenderingchange` 後開始一次。開啟後從未被看見的分頁不送任何事件。已開始量測的頁面轉入背景後，背景期間的捲動、版面變動與章節交集不記錄深度與章節；回到前景時重新量測深度，並重新觀察尚未記錄的 H2，只記錄當時真正在視窗內的內容。
 - Pages Function 只讀 `Origin`、`Content-Type`、`Content-Length` 三個標頭；不讀 IP、User-Agent、`request.cf` 地理資訊，程式不記 log（平台層記錄見下方部署步驟 6），不設 cookie，回應一律無內容。
 
 ## 事件

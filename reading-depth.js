@@ -136,7 +136,12 @@
         lastTick = performance.now();
         lastActivity = lastTick;
       }
+      const wasStarted = started;
       maybeStart();
+      if (wasStarted) {
+        reobserveUnseen();
+        scheduleDepth();
+      }
     } else if (visible) {
       accumulate(performance.now());
       visible = false;
@@ -155,14 +160,20 @@
     visible = viewable();
     lastTick = performance.now();
     lastActivity = lastTick;
+    const wasStarted = started;
     maybeStart();
+    if (wasStarted && viewable()) {
+      reobserveUnseen();
+      scheduleDepth();
+    }
   });
 
   // ---- 捲動深度 ----
   const reached = new Set();
   let started = false;
   function measureDepth() {
-    if (!started) return;
+    // 啟動後轉入背景或預先轉譯期間不記錄深度；回到前景時重新量測。
+    if (!started || !viewable()) return;
     const doc = document.documentElement;
     const height = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
     const viewport = window.innerHeight || doc.clientHeight;
@@ -202,6 +213,8 @@
     return 'h2-' + (trackedHeadings().indexOf(heading) + 1);
   }
   const sectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    // 背景期間的交集回呼不記錄，也不取消觀察，回到前景時再判斷。
+    if (!viewable()) return;
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       sectionObserver.unobserve(entry.target);
@@ -216,6 +229,15 @@
     for (const heading of trackedHeadings()) {
       if (observed.has(heading)) continue;
       observed.add(heading);
+      sectionObserver.observe(heading);
+    }
+  }
+  // 回到前景時重新觀察尚未記錄的 H2：背景期間被略過的回呼不會自動再送一次。
+  function reobserveUnseen() {
+    if (!sectionObserver) return;
+    for (const heading of trackedHeadings()) {
+      if (!observed.has(heading) || seenSections.has(sectionKey(heading))) continue;
+      sectionObserver.unobserve(heading);
       sectionObserver.observe(heading);
     }
   }
