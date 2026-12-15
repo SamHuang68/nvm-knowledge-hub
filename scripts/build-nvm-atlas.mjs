@@ -197,7 +197,7 @@ function lastVerified(topic) {
   const dates = ids.map(id => sourceMap.get(id)?.accessedAt).filter(Boolean).sort();
   if (!dates.length) return `<p class="nvm-small nvm-last-verified">${isEnglish ? 'No access date is recorded for this topic\'s sources.' : '本專題來源尚無查閱日期紀錄。'}</p>`;
   const date = dates.at(-1);
-  return `<p class="nvm-small nvm-last-verified" data-last-verified="${esc(date)}">${isEnglish ? `Sources last verified <time datetime="${esc(date)}">${esc(date)}</time> · ${dates.length} of ${ids.length} cited sources have an access date` : `來源最後查證 <time datetime="${esc(date)}">${esc(date)}</time> · 引用 ${ids.length} 筆來源，${dates.length} 筆有查閱日期`}</p>`;
+  return `<p class="nvm-small nvm-last-verified" data-last-verified="${esc(date)}">${isEnglish ? `Most recent recorded source access <time datetime="${esc(date)}">${esc(date)}</time> · access dates vary by source · ${dates.length} of ${ids.length} cited sources have an access date` : `來源最近一次查閱紀錄 <time datetime="${esc(date)}">${esc(date)}</time> · 各來源查閱日期不一 · 引用 ${ids.length} 筆來源，${dates.length} 筆有查閱日期`}</p>`;
 }
 
 function topicPanel(topic, index) {

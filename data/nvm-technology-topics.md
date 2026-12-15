@@ -8397,7 +8397,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [gf-22fdx：GlobalFoundries · STT-MRAM / 22FDX](https://investors.gf.com/news-releases/news-release-details/globalfoundries-delivers-industrys-first-production-ready-emram)。官方一手資料；2020-02-27；查閱 2026-09-10；定位：產品、技術或公告正文；限制：當時Grade 1為未來目標，不能由2020公告宣稱完成；GF現行FDX頁仍列MRAM，節點與客戶資格須另查。
 - [renesas-ra8-2025：Renesas RA8M2 / RA8D2 · Embedded MRAM](https://www.renesas.com/en/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram)。官方一手資料；2025-10-22；查閱 2026-09-10；定位：產品、技術或公告正文；限制：CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不能直接轉寫成RA8商品規格。
 - [st-pcm-boundary：STMicroelectronics · PCM, not established MRAM offering](https://newsroom.st.com/media-center/press-item.html/p4733.html)。官方一手資料；2025-11-18；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不能因Samsung合作或先進eNVM而標為MRAM；若要列ST的MRAM研發，需另外取得直接來源。
-- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5)。官方一手資料；2025-10-30；查閱 2026-12-15；定位：產品、技術或公告正文；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
+- [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/products/S32K5)。官方一手資料；2025-10-30；查閱 2026-12-15；定位：S32K5 產品頁：最高 41 MB MRAM；PREPRODUCTION 量產前標示；限制：15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
 - [netsol-stt：NETSOL · STT-MRAM](https://netsol.co.kr/wp-content/uploads/2024/03/S3RxxxxR1M_rev1.1.pdf)。官方一手資料；2024-03；查閱 2026-09-10；定位：產品、技術或公告正文；限制：不將其他系列或媒體報導的更大密度、製程節點套入此資料表；大量出貨數未公開。
 - [tdk-headway：TDK / Headway · STT-MRAM](https://www.tdk.com/system/files/tdk_investor_day_20250901_en.pdf)。官方一手資料；2025-09-01；查閱 2026-09-10；定位：產品、技術或公告正文；限制：磁頭量產與MTJ能力不等同獨立式MRAM量產；本輪未核得可購MRAM料號、PDK或指定代工供應承諾。
 - [numem-aime：Numem · Foundry-based STT-MRAM](https://numem.com/news)。官方一手資料；2025-06-10；查閱 2026-09-10；定位：產品、技術或公告正文；限制：節能與SRAM級效能是廠商主張，缺少統一條件的獨立對測；不等於自有新磁性材料或具名客戶大量出貨。
@@ -10532,7 +10532,7 @@ CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不�
 
 車用MCU產品商 · 產品發表；官方資料仍標量產前
 
-2025-03-11宣布16nm FinFET S32K5內建MRAM；2025-10-30官方產品摘要仍標示量產前產品。
+NXP S32K5 產品頁列出最高 41 MB MRAM，並標示為量產前產品（PREPRODUCTION）。
 
 15倍快寫為廠商與嵌入式Flash比較，不能當絕對延遲；不得以產品發表直接標量產。
 

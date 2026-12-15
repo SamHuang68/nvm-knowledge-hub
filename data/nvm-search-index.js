@@ -717,7 +717,7 @@ window.NVMTopicIndex = [
     "title_zh": "NXP S32K5 · Embedded MRAM",
     "title_en": "NXP S32K5 · Embedded MRAM",
     "url": "nvm-technology-atlas.html#company-nxp-s32k5",
-    "tags": "NXP S32K5 Embedded MRAM NXP announced the 16nm FinFET S32K5 with embedded MRAM on March 11, 2025. Its October 30, 2025 product brief still labels the family preproduction. NXP S32K5 2025-03-11宣布16nm FinFET S32K5內建MRAM；2025-10-30官方產品摘要仍標示量產前產品。 NXP announced the 16nm FinFET S32K5 with embedded MRAM on March 11, 2025. Its October 30, 2025 product brief still labels the family preproduction. 2025-03-11宣布16nm FinFET S32K5內建MRAM；2025-10-30官方產品摘要仍標示量產前產品。"
+    "tags": "NXP S32K5 Embedded MRAM The NXP S32K5 product page lists up to 41 MB MRAM and labels the product preproduction. NXP S32K5 產品頁列出最高 41 MB MRAM，並標示為量產前產品（PREPRODUCTION）。 The NXP S32K5 product page lists up to 41 MB MRAM and labels the product preproduction. NXP S32K5 產品頁列出最高 41 MB MRAM，並標示為量產前產品（PREPRODUCTION）。"
   },
   {
     "title_zh": "NETSOL · STT-MRAM",
