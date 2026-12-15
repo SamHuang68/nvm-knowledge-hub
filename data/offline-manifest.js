@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "d5899ec4e299e61ab0f9",
+  "version": "8cc8f2fa5b251b9860f8",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -292,9 +292,9 @@ self.NVMOfflineManifest = {
     "nvm-ip-cells.css": "30752fed351f32bd9b7a685050b503dc9ecaa799a259c248ccfd1c131a89074a",
     "nvm-patent-discovery.js": "a072345c5e210c6e4710a6a55fe42850c2dd35c31ed682726fb3a9c1a2ac60d6",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "df8802e7601367add4599f8c58505c9681f4da9048f4ab1ee0552d7c0ae8ed9e",
+    "nvm-technology-atlas-zh.html": "d534fe7bc55d35a883163741a934f8d9f3b7ee90a412be49870b3d72892b6bbb",
     "nvm-technology-atlas.css": "7f3b3809ea7001c2f545ee57582d88c058acd3c6279e8373691e87d7936b69d8",
-    "nvm-technology-atlas.html": "028f59a1968c19135b850565f26d6599518fb5b4699a9ec0bfea552cfc56e749",
+    "nvm-technology-atlas.html": "5cedaaf745c3a43c04ae596c48be4abb259e2f7c822351f096a0c4257dc9b32f",
     "nvm-technology-atlas.js": "0c241f7c1733eb0c202da38f2bfc69fbf5173cfa58c6fa21d0750f0a1e305036",
     "nvm-vendor-patent-maps.css": "8610666bd664d034c046bc47201177aa7e1ef0f535ef1cccbc6c73e5198bd28c",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",

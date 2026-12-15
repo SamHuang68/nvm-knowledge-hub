@@ -45,6 +45,11 @@ try{
    note(state.active&&state.variants===(topic==='mtp'?2:1)&&state.frames>=3&&!state.duplicates.length&&state.overflow<=1,'舊 EEPROM 與新 MTP 操作連結均可直接載入',{language,width,topic,operation,...state});
   }
   await page.goto(base+file+`?lang=${language}#topic-mtp`,{waitUntil:'networkidle'});
+  if(width===1440){
+   await page.locator('#mtp-integration-routes').screenshot({path:path.join(output,`MTP整合路徑-${language}.png`)});
+   await page.locator('#mtp-implementations').screenshot({path:path.join(output,`MTP具名方案-${language}.png`)});
+   await page.locator('#topic-mtp .nvm-cell').screenshot({path:path.join(output,`MTP正式元件圖-${language}.png`)});
+  }
   note(await page.locator('#mtp-integration-routes tbody tr').count()===1&&await page.locator('#mtp-implementations tbody tr').count()>=3,'兩語皆顯示製程路徑及具名 IP 比較表',{language,width});
   await page.goto(base+file+`?lang=${language}#mtp-foundry-double-poly`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.querySelector('#topic-mtp')&&!document.querySelector('#topic-mtp').hidden);
@@ -52,11 +57,6 @@ try{
   await page.goto(base+file+`?lang=${language}#eeprom-foundry-double-poly`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.querySelector('#topic-eeprom')&&!document.querySelector('#topic-eeprom').hidden);
   note(await page.locator('#eeprom-foundry-double-poly').isVisible(),'代工製程方案列在 EEPROM 專題且直接可見',{language,width});
-  if(width===1440){
-   await page.locator('#mtp-integration-routes').screenshot({path:path.join(output,`MTP整合路徑-${language}.png`)});
-   await page.locator('#mtp-implementations').screenshot({path:path.join(output,`MTP具名方案-${language}.png`)});
-   await page.locator('#topic-mtp .nvm-cell').screenshot({path:path.join(output,`MTP正式元件圖-${language}.png`)});
-  }
   await page.goto(base+file+`?lang=${language}#patent-US5844271A`,{waitUntil:'networkidle'});
   note(await page.locator('#patent-US5844271A').getAttribute('open')!==null&&await page.locator('#patent-US5844271A a[href="#topic-mtp"]').count()>0,'單層多晶矽專利原連結仍有效並歸屬 MTP',{language,width});
   await page.goto(base+'index.html?lang='+language,{waitUntil:'networkidle'});
