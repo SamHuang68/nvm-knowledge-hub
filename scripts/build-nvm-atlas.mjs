@@ -60,7 +60,12 @@ const supplementIds = ['actt-cmt','nscore-twinbit','floadia-zt','cfx-otp','attop
 const ipCurriculum = collectIPCurriculum(ipIndex, language, id => ['neobit','neofuse','neoee','neomtp'].includes(id) ? ememoryIPStudy : id === 'ymc-mtp' ? ymcIPStudy : ['kilopass-xpm','sidense-1t-fuse'].includes(id) ? synopsysOTPStudy : id === 'impinj-aeon' ? impinjIPStudy : supplementIds.includes(id) ? supplementIPStudy : emergingIPStudy);
 const originalSources = [...intro.sources, ...charge.sources, ...emerging.sources, ...comparison.sources, ...foundry.sources, ...ipCurriculum.sources, ...research.sources];
 const operationSources = engineering.operations.flatMap(study=>[...study.sources,...study.variants.flatMap(variant=>variant.sources||[])]);
-const sources = [...new Map([...originalSources,...operationSources].map(source=>[source.id,source])).values()];
+// 同一來源可能在資料檔與操作圖模組重複定義；後者覆蓋其餘欄位，但同網址的查閱日不能因此遺失。
+const sources = [...[...originalSources,...operationSources].reduce((map,source)=>{
+  const previous = map.get(source.id);
+  const accessedAt = [previous?.url === source.url ? previous.accessedAt : null, source.accessedAt].filter(Boolean).sort().at(-1);
+  return map.set(source.id, accessedAt && accessedAt !== source.accessedAt ? {...source, accessedAt} : source);
+}, new Map()).values()];
 const engineeringOperations = new Map(engineering.operations.map(study=>[study.topicId+'-'+study.operationId,study]));
 const engineeringPatents = new Map(engineering.patents.map(study=>[study.id,study]));
 const sourceMap = new Map(sources.map(item => [item.id, item]));
@@ -92,9 +97,9 @@ const validateRefs = (value, location) => {
   }
 };
 validateRefs({ topics, comparison, foundry, ipCurriculum, research }, '內容');
-const namedLogicIds = ['cfx-otp','attopsemi-ifuse','floadia-za','actt-cmt','nscore-twinbit','floadia-zt','floadia-g1','floadia-g2','sst-superflash','chingis-pfusion','iotmemory-silvoflash'];
+const namedLogicIds = ['cfx-otp','attopsemi-ifuse','floadia-za','actt-cmt','nscore-twinbit','floadia-zt','neomtp','ymc-mtp','floadia-g1','floadia-g2','sst-superflash','chingis-pfusion','iotmemory-silvoflash'];
 const mappedLogicIds = (comparison.logicIpMap?.groups || []).flatMap(group => (group.items || []).map(item => item.id));
-if (!comparison.logicIpMap?.title || namedLogicIds.some(id => !mappedLogicIds.includes(id)) || mappedLogicIds.length !== namedLogicIds.length) failures.push('比較專題缺少十一款具名邏輯製程 IP 對照');
+if (!comparison.logicIpMap?.title || namedLogicIds.some(id => !mappedLogicIds.includes(id)) || mappedLogicIds.length !== namedLogicIds.length) failures.push(`比較專題缺少 ${namedLogicIds.length} 款具名邏輯製程 IP 對照`);
 for (const unit of ipCurriculum.units) if (!topics.some(topic => topic.id === unit.hostTopic)) failures.push(`${unit.id} 的物理背景不存在`);
 for (const topic of topics) {
   if (!['efuse','antifuse'].includes(topic.id)) validateRewriteCycle(topic);
@@ -114,16 +119,22 @@ function patentDetail(patent, topic) {
   return `<details class="nvm-disclosure nvm-patent-record" id="patent-${esc(patent.id)}" data-patent-record data-patent-topic="${esc(topic.id)}" data-reference-search="${esc(JSON.stringify([topic.title,patent]))}"><summary><span class="nvm-patent-id">${esc(patent.id)}</span><strong>${esc(patent.problem)}</strong><span class="nvm-patent-meta">${esc(patent.priority)} · ${esc(patent.assignee)}</span></summary><div>${guide}<dl><dt>專題</dt><dd><a href="#topic-${esc(topic.id)}">${esc(topic.title)}</a></dd><dt>優先權日</dt><dd>${esc(patent.priority)}</dd><dt>受讓紀錄</dt><dd>${esc(patent.assignee)}</dd><dt>代表圖／段落</dt><dd>${esc(patent.figures)}</dd><dt>解法與物理</dt><dd>${esc(patent.mechanism)}</dd><dt>權利項導讀</dt><dd>${esc(patent.claimReading)}</dd><dt>可支持的範圍</dt><dd>${esc(patent.limit)}</dd><dt>原始文件</dt><dd><a href="${esc(patent.url)}" target="_blank" rel="noopener noreferrer">開啟 ${esc(patent.id)} 專利全文</a></dd></dl></div></details>`;
 }
 
+// 代工雙層多晶矽 EEPROM 選配屬代工製程方案，放在 EEPROM 專題；MTP 專題只列第三方單層多晶矽路徑，並保留舊錨點指向新位置。
+const routeCopy = topic => topic.id === 'eeprom'
+  ? {heading: isEnglish ? 'Foundry Process Solution: Double-Poly EEPROM Option' : '代工製程方案：雙層多晶矽 EEPROM 選配', lede: isEnglish ? 'A foundry double-poly EEPROM option is filed with foundry process solutions, not with third-party MTP IP. Check the NVM stack and its integration contract against the target foundry process.' : '代工雙層多晶矽 EEPROM 選配歸入代工製程方案，不列為第三方 MTP IP；依目標代工製程核對 NVM 堆疊與整合條件。', link: ['#topic-mtp', isEnglish ? 'Compare with Third-Party Single-Poly MTP IP' : '對照第三方單層多晶矽 MTP IP']}
+  : {heading: isEnglish ? 'Process Route for Embedded MTP IP' : '嵌入式 MTP IP 的製程路徑', lede: isEnglish ? 'Separate the embedded macro from a packaged EEPROM component, then identify the NVM stack and its integration contract.' : '先區分晶片內的記憶體巨集與獨立封裝 EEPROM，再核對 NVM 堆疊與製程整合條件。', link: ['#topic-eeprom', isEnglish ? 'Compare with Conventional Standalone EEPROM' : '對照傳統獨立式 EEPROM'], moved: `<p id="${esc(topic.id)}-foundry-double-poly" class="nvm-small">${isEnglish ? 'The foundry double-poly EEPROM option is a foundry process solution: ' : '代工雙層多晶矽 EEPROM 選配屬代工製程方案：'}<a href="#eeprom-foundry-double-poly">${isEnglish ? 'see the EEPROM topic' : '見 EEPROM 專題'}</a></p>`};
+
 function integrationRoutes(topic) {
   if (!topic.integrationRoutes?.length) return '';
   const labels = isEnglish ? ['IP and Provider', 'Poly Layers and Control', 'Process and Operation Contract'] : ['IP 與提供者', '多晶矽層數與控制方式', '製程與操作條件'];
-  return `<section id="${esc(topic.id)}-integration-routes"><h3>${isEnglish ? 'Two Process Routes for Embedded MTP IP' : '嵌入式 MTP IP 的兩條製程路徑'}</h3><p>${isEnglish ? 'Separate the embedded macro from a packaged EEPROM component, then identify the NVM stack and its integration contract.' : '先區分晶片內的記憶體巨集與獨立封裝 EEPROM，再核對 NVM 堆疊與製程整合條件。'}</p><table class="nvm-table nvm-tech-table"><caption class="nvm-small">${isEnglish ? 'Two process routes for embedded MTP IP' : '嵌入式 MTP IP 的兩條製程路徑'}</caption><thead><tr>${labels.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${topic.integrationRoutes.map(route=>`<tr id="${esc(topic.id)}-${esc(route.id)}"><td data-label="${labels[0]}"><strong>${esc(route.title)}</strong>${paras(route.provider)}</td><td data-label="${labels[1]}"><strong>${esc(route.polyLayers)}</strong>${paras(route.controlTopology)}</td><td data-label="${labels[2]}">${paras(route.processContract)}${paras(route.operationContract)}${cite(route.sourceIds)}</td></tr>`).join('')}</tbody></table><p><a href="#topic-eeprom">${isEnglish ? 'Compare with Conventional Standalone EEPROM' : '對照傳統獨立式 EEPROM'}</a></p></section>`;
+  const copy = routeCopy(topic);
+  return `<section id="${esc(topic.id)}-integration-routes"><h3>${copy.heading}</h3><p>${copy.lede}</p><table class="nvm-table nvm-tech-table"><caption class="nvm-small">${copy.heading}</caption><thead><tr>${labels.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${topic.integrationRoutes.map(route=>`<tr id="${esc(topic.id)}-${esc(route.id)}"><td data-label="${labels[0]}"><strong>${esc(route.title)}</strong>${paras(route.provider)}</td><td data-label="${labels[1]}"><strong>${esc(route.polyLayers)}</strong>${paras(route.controlTopology)}</td><td data-label="${labels[2]}">${paras(route.processContract)}${paras(route.operationContract)}${cite(route.sourceIds)}</td></tr>`).join('')}</tbody></table>${copy.moved || ''}<p><a href="${copy.link[0]}">${copy.link[1]}</a></p></section>`;
 }
 
 function integrationRoutesMarkdown(topic) {
   let out = '';
   if (topic.integrationRoutes?.length) {
-    out += '\n\n### ' + (isEnglish ? 'Embedded MTP IP Integration Routes' : '嵌入式 MTP IP 整合路徑') + '\n\n' + topic.integrationRoutes.map(route=>`#### ${route.title}\n\n${route.provider}\n\n${route.polyLayers}\n\n${route.controlTopology}\n\n${route.processContract}\n\n${route.operationContract}\n\n${sourceMarkdown(route.sourceIds)}`).join('\n\n');
+    out += '\n\n### ' + routeCopy(topic).heading + '\n\n' + topic.integrationRoutes.map(route=>`#### ${route.title}\n\n${route.provider}\n\n${route.polyLayers}\n\n${route.controlTopology}\n\n${route.processContract}\n\n${route.operationContract}\n\n${sourceMarkdown(route.sourceIds)}`).join('\n\n');
   }
   if (topic.implementations?.length) {
     const isNor = topic.id === 'nor';
@@ -179,6 +190,16 @@ function implementationTable(topic) {
   return `<section id="${esc(topic.id)}-implementations"><h3>${heading}</h3><table class="nvm-table nvm-tech-table"><caption class="nvm-small">${caption}</caption><thead><tr>${labels.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${topic.implementations.map(item=>`<tr><td data-label="${labels[0]}"><strong>${esc(item.vendor)} · ${esc(item.title)}</strong></td><td data-label="${labels[1]}">${paras(item.polyLayers)}${paras(item.storage)}</td><td data-label="${labels[2]}"><p><b>${programLabel}${colon}</b>${esc(item.program)}</p><p><b>${eraseLabel}${colon}</b>${esc(item.erase)}</p>${paras(item.integration)}<p class="nvm-maturity-limit">${esc(item.limit)}</p>${cite(item.sourceIds)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
+// 專題「來源最後查證」：專題資料內（含成熟度、整合路徑、具名實作）引用的所有來源中，最新的 accessedAt；同時列出有查閱日的來源數。
+const topicSourceIds = value => Array.isArray(value) ? value.flatMap(topicSourceIds) : value && typeof value === 'object' ? Object.entries(value).flatMap(([key, child]) => key === 'sourceIds' ? child : topicSourceIds(child)) : [];
+function lastVerified(topic) {
+  const ids = [...new Set(topicSourceIds(topic))];
+  const dates = ids.map(id => sourceMap.get(id)?.accessedAt).filter(Boolean).sort();
+  if (!dates.length) return `<p class="nvm-small nvm-last-verified">${isEnglish ? 'No access date is recorded for this topic\'s sources.' : '本專題來源尚無查閱日期紀錄。'}</p>`;
+  const date = dates.at(-1);
+  return `<p class="nvm-small nvm-last-verified" data-last-verified="${esc(date)}">${isEnglish ? `Most recent recorded source access <time datetime="${esc(date)}">${esc(date)}</time> · access dates vary by source · ${dates.length} of ${ids.length} cited sources have an access date` : `來源最近一次查閱紀錄 <time datetime="${esc(date)}">${esc(date)}</time> · 各來源查閱日期不一 · 引用 ${ids.length} 筆來源，${dates.length} 筆有查閱日期`}</p>`;
+}
+
 function topicPanel(topic, index) {
   const family = familyFor(topic.id);
   const readingSections = [["storage","狀態存在哪裡","Stored State"],["operations","寫入、反向操作與讀取","Write, Reverse and Read"],["selection","選中、半選與變異","Selection and Variation"],["tradeoffs","優勢所交換的代價","Advantages and Tradeoffs"],["ceilings","四層天花板","Four Layers of Limits"],["fit","適合承擔的資料","Application Fit"],["patents","從專利讀回設計問題","Patent Reading"],["sources","來源與解讀範圍","Sources and Scope"],["quiz","檢查理解","Check Your Understanding"]];
@@ -187,11 +208,11 @@ function topicPanel(topic, index) {
   ${panelHeader(`${isEnglish?'Physics Background':'物理背景'} ${String(index+1).padStart(2,'0')} · ${family.title}`, topic.title, topic.summary)}
 
   <nav class="nvm-topic-index" aria-label="${isEnglish?'On This Page: '+esc(topic.title):esc(topic.title)+' 閱讀索引'}">${readingSections.map(([id,zh,en],i)=>`<a href="#topic-${esc(topic.id)}-${id}"><span>${String(i+1).padStart(2,'0')}</span><strong>${isEnglish?en:zh}</strong></a>`).join('')}</nav>
-${referenceOnly ? `<aside class="nvm-reference-intro"><p>${isEnglish ? 'A standalone EEPROM is a packaged component with a controller and external interface. Use it here to understand the component boundary; the main learning path follows embedded IP cells and their operating mechanisms.' : '獨立式 EEPROM 是帶控制器與外部介面的封裝元件。此處只用它理解元件邊界；主要閱讀路徑放在嵌入式 IP 單元與各自操作機制。'}</p><a href="#ip-neoee">${isEnglish ? 'Continue with NeoEE FN/FN MTP' : '接著看 NeoEE FN／FN MTP'}</a> · <a href="#ip-neomtp">${isEnglish ? 'Compare NeoMTP CHI/FN' : '比較 NeoMTP CHI／FN'}</a></aside><details class="nvm-reference-body" id="eeprom-reference"><summary>${isEnglish ? 'Optional Reference: Standalone EEPROM Details' : '背景補充：獨立式 EEPROM 詳細資料'}</summary>` : ''}
-  <aside class="nvm-topic-evidence"><div>${tag(topic.maturity.stage)}<span class="nvm-meta">${esc(topic.maturity.claim)}</span></div>${cite(topic.maturity.sourceIds)}
+${referenceOnly ? `<aside class="nvm-reference-intro"><p>${isEnglish ? 'A standalone EEPROM is a packaged component with a controller and external interface. Use it here to understand the component boundary; the main learning path follows embedded IP cells and their operating mechanisms.' : '獨立式 EEPROM 是帶控制器與外部介面的封裝元件。此處只用它理解元件邊界；主要閱讀路徑放在嵌入式 IP 單元與各自操作機制。'}</p><a href="#ip-neoee">${isEnglish ? 'Continue with NeoEE FN/FN MTP' : '接著看 NeoEE FN／FN MTP'}</a> · <a href="#ip-neomtp">${isEnglish ? 'Compare NeoMTP CHI/FN' : '比較 NeoMTP CHI／FN'}</a></aside>${integrationRoutes(topic)}${lastVerified(topic)}<details class="nvm-reference-body" id="eeprom-reference"><summary>${isEnglish ? 'Optional Reference: Standalone EEPROM Details' : '背景補充：獨立式 EEPROM 詳細資料'}</summary>` : ''}
+  <aside class="nvm-topic-evidence"><div>${tag(topic.maturity.stage)}<span class="nvm-meta">${esc(topic.maturity.claim)}</span></div>${cite(topic.maturity.sourceIds)}${referenceOnly ? '' : lastVerified(topic)}
   <p class="nvm-maturity-limit">${esc(topic.maturity.limit)}</p></aside>
 ${renderRewriteCycle(topic,language,cite)}
-${integrationRoutes(topic)}
+${referenceOnly ? '' : integrationRoutes(topic)}
 ${implementationTable(topic)}
   <section class="nvm-topic-section" id="topic-${esc(topic.id)}-storage"><h3>狀態存在哪裡</h3><div class="nvm-prose">${paras(topic.storage)}</div><figure class="nvm-cell">${bitcellFigure(topic.id,topic.title,language)}<figcaption>原理重畫，非比例剖面或特定產品版圖。${esc(topic.structure)}</figcaption></figure>${isometricFigure(topic.id,language)}</section>
   <section class="nvm-topic-section" id="topic-${esc(topic.id)}-operations"><h3>寫入、反向操作與讀取</h3><div class="nvm-operation" data-operation-widget${topic.eraseCycle ? ' data-complete-cycle' : ''}><div class="nvm-operation-buttons" role="group" aria-label="${esc(topic.title)} 操作選擇">${topic.operations.map((operation,i) => `<button type="button" data-operation-select="${esc(operation.id)}" aria-controls="op-${esc(topic.id)}-${esc(operation.id)}" aria-pressed="${i===0}">${esc(operation.title)}</button>`).join('')}</div>

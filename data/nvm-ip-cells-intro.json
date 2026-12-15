@@ -3,6 +3,11 @@
   "revision": "2026-09-10",
   "groups": [
     {
+      "id": "foundry",
+      "label": "代工製程方案",
+      "description": "eFuse、Mask ROM 與雙層多晶矽 EEPROM 選配歸入代工製程方案；I-fuse 以熔絲型結構一次寫入，不是 AntiFuse，也不是浮閘 OTP。"
+    },
+    {
       "id": "otp",
       "label": "OTP IP",
       "description": "同樣是一次寫入，儲存電荷與改變介電層是不同的單元路徑。"
@@ -99,7 +104,7 @@
       "title": "Attopsemi I-fuse：熱輔助電遷移 OTP",
       "shortTitle": "Attopsemi · I-fuse",
       "vendor": "上峰科技 Attopsemi",
-      "group": "otp",
+      "group": "foundry",
       "hostTopic": "efuse",
       "summary": "I-fuse 是 poly／金屬閘／金屬熔絲。程式化以熱輔助電遷移提高電阻，並刻意低於熱失控與爆炸式熔斷。",
       "program": "熱輔助電遷移提高熔絲電阻",
@@ -849,7 +854,8 @@
         "label": "Impinj：AEON/MTP 浮動閘極產品公告",
         "kind": "原廠產品公告",
         "locator": "開頭 AEON/MTP 及 floating-gate transistor 段落",
-        "limit": "支持 AEON/MTP 浮動閘極家族；公告中的製程與電壓限定於該次產品，不提供完整單元剖面。"
+        "limit": "支持 AEON/MTP 浮動閘極家族；公告中的製程與電壓限定於該次產品，不提供完整單元剖面。",
+        "accessedAt": "2026-12-15"
       },
       {
         "id": "aeon-virage-fn-2009",
@@ -858,7 +864,8 @@
         "label": "Virage Logic：AEON MTP 寫抹與製造監測",
         "kind": "原廠主管署名技術文章",
         "locator": "Craig Zajac；Architectural decisions、Manufacturing 及作者簡介",
-        "limit": "原廠署名文章明確說明寫入與抹除使用 FN；差動位元與錯誤修正限定於文中車用產品選項。未公開端點電壓、p/n 極性或實體區域配置。"
+        "limit": "原廠署名文章明確說明寫入與抹除使用 FN；差動位元與錯誤修正限定於文中車用產品選項。未公開端點電壓、p/n 極性或實體區域配置。",
+        "accessedAt": "2026-12-15"
       },
       {
         "id": "aeon-transfer-2008",
@@ -867,7 +874,8 @@
         "label": "Virage Logic：Impinj NVM IP 業務收購申報",
         "kind": "SEC 原始申報",
         "locator": "Item 2.01；2008-07-02 簽署；交易日 2008-06-26",
-        "limit": "支持邏輯 NVM IP 業務資產收購；交易對方為 Virage Logic，並非 Synopsys 直接收購 Impinj。"
+        "limit": "支持邏輯 NVM IP 業務資產收購；交易對方為 Virage Logic，並非 Synopsys 直接收購 Impinj。",
+        "accessedAt": "2026-12-15"
       },
       {
         "id": "aeon-transfer-2010",
@@ -876,7 +884,8 @@
         "label": "Synopsys：完成收購 Virage Logic",
         "kind": "原廠交易完成公告",
         "locator": "開頭完成收購段；NVM 加入產品組合",
-        "limit": "支持公司收購與 NVM 產品組合承接；不證明 AEON 各代內部單元相同。"
+        "limit": "支持公司收購與 NVM 產品組合承接；不證明 AEON 各代內部單元相同。",
+        "accessedAt": "2026-12-15"
       },
       {
         "id": "aeon-synopsys-2013",
@@ -885,7 +894,8 @@
         "label": "Synopsys：DesignWare AEON MTP ULP 公告",
         "kind": "原廠產品公告",
         "locator": "Highlights、首段與 Availability",
-        "limit": "明確延續 AEON 品牌並推出 MTP ULP；本課程不引用效能比較數字，也不以品牌推定單元接線。"
+        "limit": "明確延續 AEON 品牌並推出 MTP ULP；本課程不引用效能比較數字，也不以品牌推定單元接線。",
+        "accessedAt": "2026-12-15"
       },
       {
         "id": "aeon-synopsys-current",

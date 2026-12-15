@@ -12,7 +12,7 @@ const results=[],failures=[],errors=[];
 const note=(passed,label,details={})=>{const row={passed:Boolean(passed),label,...details};results.push(row);if(!passed)failures.push(row);};
 const datasets=['','英文'].map(suffix=>JSON.parse(fs.readFileSync(path.join(root,`data/NVM知識資料${suffix}.json`),'utf8')));
 for(const [index,data] of datasets.entries()){
- const records=[...data.topics.filter(topic=>!['efuse','antifuse'].includes(topic.id)),...data.ipCurriculum.units.filter(unit=>unit.group!=='otp')];
+ const records=[...data.topics.filter(topic=>!['efuse','antifuse'].includes(topic.id)),...data.ipCurriculum.units.filter(unit=>!['otp','foundry'].includes(unit.group))];
  note(records.length===22,'14 個技術章節與 8 個 IP 具備完整可重寫循環',{language:index?'en':'zh'});
  for(const record of records){
   validateRewriteCycle(record);
@@ -27,7 +27,7 @@ for(const [index,data] of datasets.entries()){
  note(data.topics.find(topic=>topic.id==='pcm').eraseCycle.kind==='thermal','PCM 使用熱歷程，不套用反向偏壓模板');
  const sonos=data.topics.find(topic=>topic.id==='sonos');
  note(sonos.eraseCycle.sourceIds.includes('op-pat-nrom-hhi')&&/US6664588B2/.test(sonos.operations.find(operation=>operation.id==='erase').stimulus),'NROM 抹除有獨立具名專利，正文與圖解一致');
- note(data.ipCurriculum.units.filter(unit=>unit.group==='otp').every(unit=>!unit.eraseCycle),'OTP 不被誤加可循環抹除能力');
+ note(data.ipCurriculum.units.filter(unit=>['otp','foundry'].includes(unit.group)).every(unit=>!unit.eraseCycle),'OTP 不被誤加可循環抹除能力');
  const mtpRecords=[data.topics.find(topic=>topic.id==='mtp'),...data.ipCurriculum.units.filter(unit=>unit.group==='mtp')];
  note(mtpRecords.every(record=>/浮動閘極|Floating-Gate/u.test(record.eraseCycle.title)),'PGM／ERS 標題限定浮動閘極教材，不泛化所有可重寫 NVM');
  const ymc=data.ipCurriculum.units.find(unit=>unit.id==='ymc-mtp');
