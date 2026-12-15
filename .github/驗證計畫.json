@@ -2,64 +2,12 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "cc24d783928b4261da516e28c06e444144bc12bc",
+  "baseCommit": "1a166690b1ca29b6c5e9c9ca1ca4c739d0c1a840",
   "documentation": [
     "README.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
-    {
-      "id": "JS 語法",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-js-syntax.mjs"
-      ],
-      "targets": [
-        "scripts/check-js-syntax.mjs"
-      ],
-      "changes": [
-        "scripts/check-site-ia.mjs"
-      ],
-      "inputs": [
-        "scripts/check-js-syntax.mjs",
-        "scripts/check-site-ia.mjs"
-      ],
-      "reason": "修改後的資訊架構檢查可解析。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "資訊架構",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-site-ia.mjs"
-      ],
-      "targets": [
-        "scripts/check-site-ia.mjs"
-      ],
-      "changes": [
-        "scripts/check-site-ia.mjs"
-      ],
-      "inputs": [
-        "hub-story-maps.js",
-        "index.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/check-site-ia.mjs",
-        "site-language.js",
-        "technology-comparison.html"
-      ],
-      "reason": "動態錨點改為 load 後再等網路靜止才讀 DOM，不再於 DOMContentLoaded 前誤報缺漏；全站參照與錨點仍有效。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
     {
       "id": "發布來源紀錄",
       "kind": "command",
@@ -78,7 +26,7 @@
         "data/release-lineage.json",
         "scripts/build-release-lineage.mjs"
       ],
-      "reason": "合併 main（cc24d78）後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
+      "reason": "狀態行更正後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
       "prepare": [
         "node"
       ],
