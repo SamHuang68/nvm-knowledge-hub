@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "dd8255efb2ae3cc96fa92a40a43c6588c213b5bf",
+  "baseCommit": "cc24d783928b4261da516e28c06e444144bc12bc",
   "documentation": [
     "README.md",
     "docs/網站分階段優化紀錄-20261008.md"
@@ -61,27 +61,28 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "發布閘門檢查",
+      "id": "發布來源紀錄",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs"
       ],
       "changes": [
         "data/release-lineage.json"
       ],
       "inputs": [
         "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs"
       ],
-      "reason": "合併 main 後重新產生發布譜系；確認仍符合閘門。",
+      "reason": "合併 main（cc24d78）後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 120
     }
   ]
 }
