@@ -2,33 +2,255 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "a5a9dd28510d975e21fb50607686dbda60c2dac8",
+  "baseCommit": "dd8255efb2ae3cc96fa92a40a43c6588c213b5bf",
   "documentation": [
-    "docs/網站分階段優化紀錄-20261008.md"
+    "data/nvm-technology-topics.md",
+    "data/nvm-technology-topics-en.md"
   ],
   "cases": [
     {
-      "id": "發布閘門檢查",
+      "id": "NVM 圖譜產生一致性",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/check-release-gates.mjs"
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-atlas-intro.json",
+        "data/nvm-atlas-intro-en.json",
+        "data/nvm-charge-topics.json",
+        "data/nvm-charge-topics-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-emerging-topics.json",
+        "data/nvm-emerging-topics-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-charge-operation-diagrams.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-search-index.js",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html",
+        "llms-full.txt"
+      ],
+      "inputs": [
+        "data/nvm-atlas-intro.json",
+        "data/nvm-atlas-intro-en.json",
+        "data/nvm-charge-topics.json",
+        "data/nvm-charge-topics-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-emerging-topics.json",
+        "data/nvm-emerging-topics-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-charge-operation-diagrams.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-search-index.js",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html",
+        "llms-full.txt",
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "reason": "Spec C 更新來源查閱日期、替換連結與分類；確認產生的圖譜資料與頁面和來源一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-charge-operation-diagrams.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "scripts/verify-mtp-taxonomy.mjs",
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/verify-rewrite-operations.mjs",
+        "data/nvm-search-index.js"
+      ],
+      "inputs": [
+        "scripts/check-js-syntax.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-charge-operation-diagrams.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "scripts/verify-mtp-taxonomy.mjs",
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/verify-rewrite-operations.mjs",
+        "data/nvm-search-index.js"
+      ],
+      "reason": "本 PR 修改的產生器與驗證腳本可以被解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "MTP 分類與分類搬移",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-mtp-taxonomy.mjs"
+      ],
+      "targets": [
+        "scripts/verify-mtp-taxonomy.mjs"
+      ],
+      "changes": [
+        "scripts/verify-mtp-taxonomy.mjs",
+        "data/nvm-charge-topics.json",
+        "data/nvm-charge-topics-en.json",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-comparison-systems-en.json",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html"
+      ],
+      "inputs": [
+        "scripts/verify-mtp-taxonomy.mjs",
+        "package.json",
+        "package-lock.json",
+        "data/nvm-charge-topics.json",
+        "data/nvm-charge-topics-en.json",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-comparison-systems-en.json",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html"
+      ],
+      "reason": "foundry 雙層多晶矽 EEPROM 移到 EEPROM 專題、IP 單元新增 Foundry 群組、比較對照新增 HD-MTP 葉；確認分類在中英文頁面成立。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "IP 單元與最後查核日期",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-ip-cells.mjs"
+      ],
+      "targets": [
+        "scripts/verify-ip-cells.mjs"
+      ],
+      "changes": [
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json"
+      ],
+      "inputs": [
+        "scripts/verify-ip-cells.mjs",
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "package.json",
+        "package-lock.json",
+        "data/nvm-ip-cells-intro.json",
+        "data/nvm-ip-cells-intro-en.json",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html"
+      ],
+      "reason": "IP 單元的 Foundry 群組與各專題最後查核日期在中英文頁面可見。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js"
+      ],
+      "inputs": [
+        "scripts/build-offline-manifest.mjs",
+        "data/offline-manifest.js",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html"
+      ],
+      "reason": "圖譜內容變更後重新產生離線清單；確認清單與目前內容版本一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
       ],
       "changes": [
         "data/release-lineage.json"
       ],
       "inputs": [
         "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs"
       ],
-      "reason": "只更正修訂紀錄的發布狀態；確認重新產生的發布譜系仍符合閘門。",
+      "reason": "內容提交後重新產生本機來源紀錄；確認紀錄與目前提交一致。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 120
     }
   ]
 }
