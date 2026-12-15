@@ -2,33 +2,102 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "a5a9dd28510d975e21fb50607686dbda60c2dac8",
+  "baseCommit": "dd8255efb2ae3cc96fa92a40a43c6588c213b5bf",
   "documentation": [
-    "docs/網站分階段優化紀錄-20261008.md"
+    "README.md"
   ],
   "cases": [
     {
-      "id": "發布閘門檢查",
+      "id": "sitemap 與安全標頭",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-release-gates.mjs"
+        "scripts/check-sitemap-headers.mjs"
       ],
       "targets": [
-        "scripts/check-release-gates.mjs"
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "_headers",
+        "sitemap.xml",
+        "scripts/check-sitemap-headers.mjs",
+        "package.json"
+      ],
+      "inputs": [
+        "_headers",
+        "sitemap.xml",
+        "scripts/check-sitemap-headers.mjs",
+        "package.json",
+        "index.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas-zh.html",
+        "technology-comparison.html",
+        "iot-mcu-envm.html",
+        "automotive-nvm.html",
+        "specialty-nvm.html",
+        "whitepaper/index.html",
+        "tools/whitepaper-studio/index.html",
+        "briefing/index.html",
+        "secure-storage.html",
+        "ai-nvm-opportunities.html",
+        "sram-repair.html",
+        "memory-physics.html",
+        "security-assurance.html",
+        "memory-evidence.html",
+        "oip-secure-storage.html"
+      ],
+      "reason": "sitemap 每個網址都對應到該頁的 canonical、lastmod 格式正確且不在未來，_headers 的全站安全標頭齊全；新檢查已接進 check:content。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "inputs": [
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "reason": "新增的檢查腳本能被解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
       ],
       "changes": [
         "data/release-lineage.json"
       ],
       "inputs": [
         "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs"
       ],
-      "reason": "只更正修訂紀錄的發布狀態；確認重新產生的發布譜系仍符合閘門。",
+      "reason": "本 PR 內容提交後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 120
     }
   ]
 }
