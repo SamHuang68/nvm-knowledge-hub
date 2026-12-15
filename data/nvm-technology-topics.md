@@ -6,7 +6,7 @@
 
 ## 儲存物理
 
-電荷、導電結構、磁化、離子分布、晶相與極化決定物理機制。OTP 不是單一物理：浮動閘 OTP 屬電荷儲存，AntiFuse OTP 屬介電路徑。傳統獨立式 EEPROM 與嵌入式 MTP IP 分題閱讀；MTP IP 再區分 foundry 雙層多晶矽 EEPROM 與第三方單層多晶矽路徑。NOR／NAND 則描述陣列組織。
+電荷、導電結構、磁化、離子分布、晶相與極化決定物理機制。OTP 不是單一物理：浮動閘 OTP 屬電荷儲存，AntiFuse OTP 屬介電路徑。傳統獨立式 EEPROM 與嵌入式 MTP IP 分題閱讀；foundry 雙層多晶矽 EEPROM 屬代工製程方案，列於 EEPROM 專題；MTP IP 說明第三方單層多晶矽路徑。NOR／NAND 則描述陣列組織。
 
 ## 商用成熟度
 
@@ -751,7 +751,7 @@ Sidense 1T-Fuse — 單元結構
 - Bias / I · 綠色箭頭表示偏壓或傳統電流方向。
 - BD · 橘色折線表示介電層擊穿後的導通路徑。
 
-- [ip-cfx-otpip：創飛芯 OTP IP](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
+- [ip-cfx-otpip：Semi IP Hub：創飛芯廠商列表](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
 - [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
@@ -792,7 +792,7 @@ OTP 沒有電性抹除回到絕緣態。
 
 若目標巨集是 eFuse 或浮動閘極 OTP，必須另開單元，不可沿用本圖。
 
-- [ip-cfx-otpip：創飛芯 OTP IP](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
+- [ip-cfx-otpip：Semi IP Hub：創飛芯廠商列表](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
 - [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
@@ -833,7 +833,7 @@ OTP 單元沒有回到完整氧化層的電性循環。
 
 若目標巨集是 eFuse 或浮動閘極 OTP，必須另開單元，不可沿用本圖。
 
-- [ip-cfx-otpip：創飛芯 OTP IP](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
+- [ip-cfx-otpip：Semi IP Hub：創飛芯廠商列表](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
 - [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
@@ -874,7 +874,7 @@ OTP 單元沒有回到完整氧化層的電性循環。
 
 若目標巨集是 eFuse 或浮動閘極 OTP，必須另開單元，不可沿用本圖。
 
-- [ip-cfx-otpip：創飛芯 OTP IP](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
+- [ip-cfx-otpip：Semi IP Hub：創飛芯廠商列表](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)
 - [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)
 
@@ -8313,7 +8313,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ip-sidense-irreversible-2017：Sidense 1T-Fuse 不可逆狀態與 eMTP 界線](https://www.chipestimate.com/Enabling-Secure-Semiconductor-Supply-Chain-Management/Sidense-a-part-of-Synopsys/Technical-Article/2017/09/05)。原作者技術文章；2017-09-05；查閱 2026-09-10；定位：Where NVM Fits In；Sidense Antifuse-based Split-channel 1T-Fuse Bit Cell；圖 5；限制：支持薄閘氧永久導通及系統模擬更新；不採用文中的絕對安全或競品比較說法。
 - [ip-sidense-patent-2006：Sidense 分裂通道反熔絲歷史專利](https://patents.google.com/patent/US20060244099A1/en)。公開專利；2006-11-02；查閱 2026-09-10；定位：圖 4、5、11、12；段落 [0062]–[0067]、[0087]–[0091]；請求項 1–3、12–13；限制：厚／薄氧化層與可省略第二擴散的旁證；詳細 p 型偏壓不搬入 2007 年 n 型產品圖。
 - [ip-lineage-sidense-2017：Synopsys 收購 Sidense 官方公告](https://news.synopsys.com/2017-10-17-Synopsys-Expands-DesignWare-IP-Portfolio-with-Acquisition-of-Sidense-Corporation)。官方收購公告；2017-10-17；查閱 2026-09-10；定位：公告日期；single-transistor、split-channel 1T-Fuse 段落；限制：直接連結 Sidense 1T-Fuse 與收購；不證明收購後所有 OTP 使用同一剖面。
-- [ip-cfx-otpip：創飛芯 OTP IP](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)。v；2026-09-16；查閱 2026-12-15；定位：CMOS 相容 OTP IP 產品線。；限制：該頁未固定單一物理機制。
+- [ip-cfx-otpip：Semi IP Hub：創飛芯廠商列表](https://semiiphub.com/ip/vendors/chuangfeixin-technologies)。v；2026-09-16；查閱 2026-12-15；定位：CMOS 相容 OTP IP 產品線。；限制：該頁未固定單一物理機制。
 - [ip-cfx-news-routes：創飛芯：三種 OTP 路線](https://www.chuangfeixin.com/newsinfo/8119214.html)。v；2026-04-09；定位：公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。；限制：不可把三條路線壓成同一個位元單元。
 - [ip-cfx-semiiphub：Semi IP Hub：創飛芯閘極氧化層擊穿](https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717)。c；2026-09-16；查閱 2026-12-15；定位：部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。；限制：目錄敘述不能覆蓋全部 CFX OTP SKU。
 - [ip-attop-home：Attopsemi 首頁](https://www.attopsemi.com/)。v；2026-09-16；查閱 2026-12-15；定位：I-fuse 定位為 OTP；明確不是 AntiFuse，也不是爆炸式 eFuse。；限制：首頁不把 I-fuse 畫成 MOS 閘極氧化層擊穿。
