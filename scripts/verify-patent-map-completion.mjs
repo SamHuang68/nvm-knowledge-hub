@@ -228,7 +228,9 @@ try {
       const entry = list.find(x => x.patent.id === id)?.patent;
       assert.ok(entry, `${label}:${id} missing`);
       assert.equal(entry.identityRole, 'inventor', `${label}:${id} identityRole must be inventor`);
-      assert.equal(entry.assignee, null, `${label}:${id} assignee must be null`);
+      assert.equal(entry.assignee, 'Attopsemi Technology Co., Ltd.(Shine C. Chung)', `${label}:${id} assignee must be the owner-decided recorded-assignment value`);
+      assert.ok(!entry.metadataReview?.fields?.includes('assignee'), `${label}:${id} assignee must not be claimed as front-page reviewed`);
+      assert.ok(entry.attributionNote?.includes('039919/0229'), `${label}:${id} attributionNote must cite recorded assignment 039919/0229`);
       assert.equal(entry.printedAssigneeStatus, 'not-listed', `${label}:${id} printedAssigneeStatus must be not-listed`);
       assert.ok(entry.metadataReview?.fields?.includes('inventors'), `${label}:${id} metadataReview.fields must include inventors`);
       assert.ok(entry.metadataReview?.fields?.includes('printedAssigneeStatus'), `${label}:${id} metadataReview.fields must include printedAssigneeStatus`);
