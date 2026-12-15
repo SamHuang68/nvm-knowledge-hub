@@ -13,8 +13,8 @@ Figures in the matrix **Mask Adders** row are **architecture-class** ranges with
 | EEPROM-DP | VERIFY | Extra double-poly / module layers — count per PDK; **do not hard-code +4–8** |
 | FG-OTP | +0 | Logic-IP class; VERIFY per PDK |
 | AntiFuse | +0 | Logic-IP class; VERIFY per PDK |
-| LD-MTP | Typically +0 | e.g. NeoEE-class; **not universally always +0** — VERIFY |
-| HD-MTP | +0 ~ +2 (vendor-split) | Impinj/AEON-class +0; YMC +0–2; eMemory NeoMTP baseline +0 / **gen2 +2** |
+| LD-MTP | Typically +0 | e.g. NeoEE-class, Impinj/AEON-class +0 (FN/FN); **not universally always +0** — VERIFY |
+| HD-MTP | +0 ~ +2 (vendor-split) | YMC +0–2; eMemory NeoMTP baseline +0 / **gen2 +2** |
 | SST | +4 / VERIFY / +10 | **Generation split** — do not lump: ESF1 ex. +4 (GF 130BCDLite); ESF2 VERIFY; ESF3 ex. +10 (GF 28SLPe incl. 5V I/O) |
 | SONOS | +2–3 | Floadia G1 class; reject +6–10; original PDK/SPICE preserved (Floadia public) |
 | ReRAM | +2–4 | BEOL resistive stack; VERIFY |
