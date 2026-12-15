@@ -2,11 +2,185 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "a5a9dd28510d975e21fb50607686dbda60c2dac8",
+  "baseCommit": "dd8255efb2ae3cc96fa92a40a43c6588c213b5bf",
   "documentation": [
+    "docs/reading-depth-tracking.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
+    {
+      "id": "閱讀深度事件與端點",
+      "kind": "command",
+      "command": [
+        "node",
+        "--test",
+        "tests/reading-depth.test.mjs"
+      ],
+      "targets": [
+        "tests/reading-depth.test.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "functions/api/reading-events.js",
+        "package-lock.json",
+        "package.json",
+        "reading-depth.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "data/public-routes.json",
+        "functions/api/reading-events.js",
+        "package-lock.json",
+        "package.json",
+        "reading-depth.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
+      ],
+      "reason": "門檻各一次、短頁 100%、閒置與隱藏不計時、H2 各一次、欄位白名單與不持久化、批次與 pagehide 送出、DNT／GPC、路徑正規化；Pages Function 驗證、欄位對照、無綁定 204、405；路由白名單與 public-routes 一致；service worker 對 api/ 直通。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "閱讀深度實頁載入與版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-reading-depth-pages.mjs"
+      ],
+      "targets": [
+        "scripts/verify-reading-depth-pages.mjs"
+      ],
+      "changes": [
+        "functions/api/reading-events.js",
+        "reading-depth.js",
+        "scripts/verify-reading-depth-pages.mjs",
+        "site-language.js",
+        "sw.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "data/public-routes.json",
+        "functions/api/reading-events.js",
+        "package-lock.json",
+        "package.json",
+        "reading-depth.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-reading-depth-pages.mjs",
+        "site-language.js",
+        "sw.js"
+      ],
+      "reason": "18 個公開頁面各載入 reading-depth.js 一次、POST 到 /api/reading-events 且路徑與語言正確、無本腳本錯誤、版面與擋下本腳本時相同；語言轉址、頁內切換語言、service worker 控制下送出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs",
+        "data/offline-manifest.js",
+        "functions/api/reading-events.js",
+        "reading-depth.js",
+        "scripts/verify-reading-depth-pages.mjs",
+        "scripts/verify-release-artifact.mjs",
+        "site-language.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs",
+        "tests/reading-depth.test.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "functions/api/reading-events.js",
+        "reading-depth.js",
+        "scripts/verify-reading-depth-pages.mjs",
+        "scripts/verify-release-artifact.mjs",
+        "site-language.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "functions/api/reading-events.js",
+        "reading-depth.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/verify-reading-depth-pages.mjs",
+        "scripts/verify-release-artifact.mjs",
+        "site-language.js",
+        "sw.js",
+        "tests/reading-depth.test.mjs"
+      ],
+      "reason": "確認新增與修改的腳本可正確解析；明列本次變更的 JS 檔案，只檢查這些檔案。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "reading-depth.js",
+        "site-language.js",
+        "sw.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "reading-depth.js",
+        "scripts/build-offline-manifest.mjs",
+        "site-language.js",
+        "sw.js"
+      ],
+      "reason": "確認離線清單納入 reading-depth.js、不含 functions/，雜湊與 site-language.js、sw.js 一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布產物範圍契約",
+      "kind": "command",
+      "command": [
+        "node",
+        "--test",
+        "scripts/release-artifact-regression.test.mjs"
+      ],
+      "targets": [
+        "scripts/release-artifact-regression.test.mjs"
+      ],
+      "changes": [
+        "scripts/verify-release-artifact.mjs"
+      ],
+      "inputs": [
+        "scripts/release-artifact-regression.test.mjs",
+        "scripts/verify-release-artifact.mjs"
+      ],
+      "reason": "公開目錄範圍加入 functions 後，原有遺漏、修改、未追蹤與換行屬性檢查不變；functions/ 實際封裝由工作流程的 archive 核對步驟驗證。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
     {
       "id": "發布閘門檢查",
       "kind": "command",
@@ -18,13 +192,17 @@
         "scripts/check-release-gates.mjs"
       ],
       "changes": [
-        "data/release-lineage.json"
+        "data/release-lineage.json",
+        "functions/api/reading-events.js",
+        "reading-depth.js"
       ],
       "inputs": [
         "data/release-lineage.json",
+        "functions/api/reading-events.js",
+        "reading-depth.js",
         "scripts/check-release-gates.mjs"
       ],
-      "reason": "只更正修訂紀錄的發布狀態；確認重新產生的發布譜系仍符合閘門。",
+      "reason": "確認新增檔案符合 ASCII 檔名、附件與公開內容閘門。",
       "prepare": [
         "node"
       ],

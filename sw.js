@@ -159,8 +159,11 @@ self.addEventListener('activate', event => {
     .filter(key => key !== CACHE_NAME && (key.startsWith(CACHE_PREFIX) || LEGACY_CACHES.has(key)))
     .map(key => caches.delete(key)))));
 });
+// 閱讀深度端點（Pages Function）一律直通網路，不經快取也不寫入快取。
+const API_PREFIX = new URL('api/', ROOT).pathname;
 self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
+  if (url.origin === ROOT.origin && url.pathname.startsWith(API_PREFIX)) return;
   if (request.method !== 'GET' || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
   const key = keyFor(request);
   const network = async cache => {
