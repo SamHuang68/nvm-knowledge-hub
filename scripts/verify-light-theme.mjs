@@ -16,47 +16,87 @@ const MIN_AREA = 10000;
 // 單頁上限：瀏覽器停止回應時，直接報出卡住的頁面與寬度，不默默等到外層案例逾時。
 // 正常每頁只需數秒；atlas 等大頁也遠低於此值。
 const PAGE_LIMIT_MS = 120000;
+// 逾時後的診斷也有上限：診斷用的 CDP 呼叫同樣可能等不到回應，時間到仍以失敗結束，不拖到外層案例逾時。
+const DIAGNOSE_LIMIT_MS = 15000;
 const failures = [];
 const server = process.env.NVM_QA_BASE ? null : await startTestServer(root);
 const base = process.env.NVM_QA_BASE || server.base;
 const browser = await chromium.launch({ headless: true });
+// 瀏覽器層級的工作階段不經過頁面主執行緒，頁面卡住時仍可查各程序的 CPU 時間。
+const browserCdp = await browser.newBrowserCDPSession();
+const within = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(`no answer within ${ms / 1000} s`)), ms))]);
+
+// 單頁逾時的診斷，每個呼叫各自限時：先取樣兩次各程序 CPU 時間（renderer 持續增加表示仍在計算，
+// 幾乎不變表示停住等待），再暫停頁面主執行緒取得呼叫堆疊。CallFrame.url 已不再填值，檔名改由 scriptId 對回。
+async function diagnose(cdp, scriptUrls) {
+  try {
+    const before = await within(browserCdp.send("SystemInfo.getProcessInfo"), 3000);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    const after = await within(browserCdp.send("SystemInfo.getProcessInfo"), 3000);
+    for (const { type, id, cpuTime } of after.processInfo) {
+      const earlier = before.processInfo.find(item => item.id === id);
+      console.error(`  process ${type} ${id}: cpu time ${earlier ? `${earlier.cpuTime.toFixed(2)} s, 1 s later ` : ""}${cpuTime.toFixed(2)} s`);
+    }
+  } catch (error) {
+    console.error(`  process info failed: ${error.message}`);
+  }
+  if (!cdp) return;
+  try {
+    const paused = new Promise(resolve => cdp.once("Debugger.paused", resolve));
+    await within(cdp.send("Debugger.pause"), 5000);
+    const event = await within(paused, 5000);
+    for (const frame of event.callFrames.slice(0, 15)) {
+      const url = frame.url || scriptUrls.get(frame.location.scriptId) || "";
+      console.error(`  at ${frame.functionName || "(anonymous)"} ${url.split("/").pop()}:${frame.location.lineNumber + 1}:${frame.location.columnNumber + 1}`);
+    }
+  } catch (error) {
+    console.error(`  page main thread did not pause (${error.message}): not running JavaScript, or the renderer is unresponsive`);
+  }
+}
 
 for (const pageName of pages) {
   for (const width of widths) {
     console.log(`checking ${pageName}@${width}`);
-    // 逾時時記下卡在哪一步，並暫停頁面主執行緒取得當下呼叫堆疊，供找根因（2026-12-09 CI 偶發卡住，本機無法穩定重現）。
+    // 逾時時記下卡在哪一步並診斷，供找根因（2026-12-09 起 CI 偶發卡住，本機無法穩定重現）。
     let phase = "newPage";
     let cdp = null;
+    const scriptUrls = new Map();
     const watchdog = setTimeout(async () => {
       console.error(`${pageName}@${width}: no result within ${PAGE_LIMIT_MS / 1000} s at step "${phase}"; the page or browser stopped responding`);
-      try {
-        if (cdp) {
-          await cdp.send("Debugger.enable");
-          const paused = new Promise(resolve => cdp.once("Debugger.paused", resolve));
-          await cdp.send("Debugger.pause");
-          const event = await Promise.race([paused, new Promise(resolve => setTimeout(() => resolve(null), 10000))]);
-          if (!event) console.error("  page main thread did not pause within 10 s (not running JavaScript, or the renderer is unresponsive)");
-          else for (const frame of event.callFrames.slice(0, 15)) console.error(`  at ${frame.functionName || "(anonymous)"} ${frame.url.split("/").pop()}:${frame.location.lineNumber + 1}:${frame.location.columnNumber + 1}`);
-        }
-      } catch (error) {
-        console.error(`  stack capture failed: ${error.message}`);
-      }
+      setTimeout(() => {
+        console.error(`  diagnostics did not finish within ${DIAGNOSE_LIMIT_MS / 1000} s`);
+        process.exit(1);
+      }, DIAGNOSE_LIMIT_MS);
+      await diagnose(cdp, scriptUrls);
       process.exit(1);
     }, PAGE_LIMIT_MS);
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1, colorScheme: "light" });
-    cdp = await page.context().newCDPSession(page).catch(() => null);
+    cdp = await page.context().newCDPSession(page);
+    cdp.on("Debugger.scriptParsed", ({ scriptId, url }) => scriptUrls.set(scriptId, url));
+    // Debugger 必須在卡住前啟用：主執行緒卡在 JavaScript 時，Debugger.pause 以中斷送達仍能暫停；
+    // 卡住後才送的 Debugger.enable 排在卡住的主執行緒後面，永遠等不到回應（2026-12-16 PR #204 CI）。
+    await cdp.send("Debugger.enable");
     phase = "emulateMedia";
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
     if (sourceOnly) await page.route("**/literature-paper.js*", route => route.abort());
+    // 先等 load 再等網路靜止，才量頁高：networkidle 可能在文件還在解析時就成立。全景頁解析期間各章節
+    // 全部展開（約 290 萬／670 萬 px），到 DOMContentLoaded 前 module 腳本才收合，只讀一次會排出數千步捲動。
     phase = "goto";
-    await page.goto(new URL(pageName, base).href, { waitUntil: "networkidle" });
-    // 模擬器在進入視窗時才繪製 canvas，逐段捲動後再量測。
+    await page.goto(new URL(pageName, base).href, { waitUntil: "load" });
+    phase = "networkidle";
+    await page.waitForLoadState("networkidle");
+    // 模擬器在進入視窗時才繪製 canvas，逐段捲動後再量測。每步重新量頁高，迴圈長度以當下版面為準。
     phase = "scroll";
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    let height = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < height; y += 800) {
-      await page.evaluate(top => window.scrollTo(0, top), y);
+      phase = `scroll to ${y} of ${height} px`;
+      height = await page.evaluate(top => {
+        window.scrollTo(0, top);
+        return document.documentElement.scrollHeight;
+      }, y);
       await page.waitForTimeout(40);
     }
+    phase = "scroll back";
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(100);
 

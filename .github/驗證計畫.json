@@ -3,7 +3,9 @@
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
   "baseCommit": "1a166690b1ca29b6c5e9c9ca1ca4c739d0c1a840",
-  "documentation": [],
+  "documentation": [
+    "docs/網站分階段優化紀錄-20261008.md"
+  ],
   "cases": [
     {
       "id": "JS 語法",
@@ -330,6 +332,60 @@
         "scripts/verify-light-theme.mjs"
       ],
       "reason": "reliability-nvm.html 在 1440 與 390 寬度實際渲染為淡色底，語言切換鈕對比足夠。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "淡色門禁全頁（看門狗與捲動高度修正）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/public-routes.json",
+        "global-reading-system.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "literature-editorial.css",
+        "literature-paper.js",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "site-language.js",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tools/whitepaper-studio/index.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "淡色門禁改為先等 load 與網路靜止再量頁高、捲動時每步重量頁高，並在卡住前啟用 Debugger、診斷限時；全部公開頁 1440 與 390 寬度判定照舊且無頁面逾時。",
       "prepare": [
         "node",
         "browser"
