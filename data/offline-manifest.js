@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "6b8f8ad556bf1ef01f41",
+  "version": "c4abd064a7e5427be8c4",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -321,12 +321,12 @@ self.NVMOfflineManifest = {
     "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
-    "research.js": "7d9f0103a110ecb4bdcbfaa9ab0d51b64beffb2e22a6d1c1683c3e1bce4f1d61",
+    "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
     "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
     "secure-storage.html": "e68667f70a7625cc6393358c8352afddb0eb2c02a7200681aa4bf6fa5d5079b4",
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
     "security-rot-caliptra-opentitan.css": "2b8dcc853227ad405fcc778050e8c59106a98a79c755e47669f23e7a0d843b3e",
-    "security-rot-caliptra-opentitan.html": "8cb3cc202c73da5e4df7103cb99b9db7a1a23d92343ddbfcb6293cac99dae34d",
+    "security-rot-caliptra-opentitan.html": "7e68616ef208ee88a3de6d5583c43e9e666e16f1d51a3fd24d88f4085ccd831c",
     "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42911404
+  "totalBytes": 42911689
 };
