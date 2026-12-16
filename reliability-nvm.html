@@ -1,0 +1,581 @@
+<!doctype html>
+<html data-hub-static-styles lang="en" data-title-en="NVM Reliability: Bit-Cell Redundancy and ECC · NVM Knowledge Hub" data-title-zh="NVM 可靠度：位元胞冗餘與 ECC · NVM 知識中心" data-description-en="Five NVM bit-cell schemes crossed with no ECC, SECDED (72,64) and DEC-TED (79,64): formulas, computed bit and word failure tables, and a calculator." data-description-zh="五種 NVM 位元胞方案搭配無 ECC、SECDED (72,64) 與 DEC-TED (79,64)：公式、位元與字組失效機率計算表，以及互動式計算器。">
+<head>
+  <meta charset="utf-8">
+  <script src="site-language.js?v=20261209-theme"></script><!-- hub-shared-styles:head:start --><link rel="stylesheet" href="surface-radius.css?v=20260929-v5" data-hub-shared-style="surface-radius.css"><!-- hub-shared-styles:head:end -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-title" content="NVM Hub"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Five NVM bit-cell schemes crossed with no ECC, SECDED (72,64) and DEC-TED (79,64): formulas, computed bit and word failure tables, and a calculator.">
+  <meta name="author" content="NVM Knowledge Hub Editorial Board">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>NVM Reliability: Bit-Cell Redundancy and ECC · NVM Knowledge Hub</title>
+  <link rel="canonical" href="https://hub.samhuang68.org/reliability-nvm.html">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly text version">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NVM Knowledge Hub">
+  <meta property="og:url" content="https://hub.samhuang68.org/reliability-nvm.html">
+  <meta property="og:title" content="NVM Reliability: Bit-Cell Redundancy and ECC · NVM Knowledge Hub">
+  <meta property="og:description" content="Five NVM bit-cell schemes crossed with no ECC, SECDED (72,64) and DEC-TED (79,64): formulas, computed bit and word failure tables, and a calculator.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:image" content="https://hub.samhuang68.org/assets/silicon-ip-panorama-v2.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="NVM Knowledge Hub Silicon IP Panorama Overview">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="article:published_time" content="2026-12-16T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00+08:00">
+  <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NVM Reliability: Bit-Cell Redundancy and ECC · NVM Knowledge Hub">
+  <meta name="twitter:description" content="Five NVM bit-cell schemes crossed with no ECC, SECDED (72,64) and DEC-TED (79,64): formulas, computed bit and word failure tables, and a calculator.">
+  <meta name="twitter:image" content="https://hub.samhuang68.org/assets/silicon-ip-panorama-v2.webp">
+  <meta name="twitter:image:alt" content="NVM Knowledge Hub Silicon IP Panorama Overview">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NVM Reliability: Bit-Cell Redundancy and ECC · NVM Knowledge Hub","description":"Five NVM bit-cell schemes crossed with no ECC, SECDED (72,64) and DEC-TED (79,64): formulas, computed bit and word failure tables, and a calculator.","url":"https://hub.samhuang68.org/reliability-nvm.html","inLanguage":["en","zh-TW"],"isAccessibleForFree":true,"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Technology Foundations","item":"https://hub.samhuang68.org/#layer-foundations"},{"@type":"ListItem","position":3,"name":"NVM Reliability: Bit-Cell Redundancy and ECC","item":"https://hub.samhuang68.org/reliability-nvm.html"}]}</script>
+  <link rel="stylesheet" href="styles.css?v=20261103-p7">
+  <link rel="stylesheet" href="research.css?v=20261102">
+  <link rel="stylesheet" href="site-shell.css?v=20261102">
+  <style>
+    /* 全站語系切換最上層治理規範：英文為第一預設 (English as Default) */
+    [data-lang="zh"] { display: none !important; }
+    [data-lang="en"] { display: revert; }
+
+    html[data-language="zh"] [data-lang="zh"],
+    body[data-language="zh"] [data-lang="zh"] {
+      display: revert !important;
+    }
+    html[data-language="zh"] [data-lang="en"],
+    body[data-language="zh"] [data-lang="en"] {
+      display: none !important;
+    }
+
+    /* Critical defensive inline styles: prevent SVG explosion & skip-link flash */
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; z-index: 9999; background: #f8fafc; color: #785021; padding: 10px 18px; border: 1px solid #c4a574; border-radius: 4px; }
+    .brand-mark svg { width: 32px; height: 32px; max-width: 32px; max-height: 32px; display: block; }
+    .source-card,
+    .source-content {
+      min-width: 0;
+    }
+    .source-card a,
+    .source-content a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    
+    
+  </style>
+<link rel="stylesheet" href="reading-controls.css">
+<!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end -->  <link rel="stylesheet" href="reliability-nvm.css">
+  <script type="module" src="reliability-nvm.js"></script>
+</head>
+<body class="research-page reliability-page hub-literature-paper"  data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
+  <a class="skip-link" href="#main-content"><span data-lang="zh">跳至主要內容</span><span data-lang="en">Skip to main content</span></a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NVM Knowledge Hub home" data-aria-en="NVM Knowledge Hub home" data-aria-zh="NVM 知識中心首頁">
+      <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 48 48" width="32" height="32"><rect x="11" y="11" width="26" height="26" rx="3"/><path d="M17 18h14M17 24h14M17 30h8M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6"/></svg></span>
+      <span class="brand-copy"><strong>NVM</strong><small><span data-lang="en">KNOWLEDGE HUB</span><span data-lang="zh">知識中心</span></small></span><span class="brand-section"><span data-lang="en">RELIABILITY</span><span data-lang="zh">可靠度</span></span>
+    </a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-zh="主要導覽"><a href="index.html#layer-foundations" data-hub-category="foundations" aria-current="location"><span data-lang="en">Technology Foundations</span><span data-lang="zh">技術基礎</span></a><a href="index.html#layer-ip-process" data-hub-category="ip-process"><span data-lang="en">IP and Processes</span><span data-lang="zh">IP 與製程</span></a><a href="index.html#layer-applications" data-hub-category="applications"><span data-lang="en">Applications and Systems</span><span data-lang="zh">應用與系統</span></a><a href="index.html#layer-resources" data-hub-category="resources"><span data-lang="en">Literature and Tools</span><span data-lang="zh">文獻與工具</span></a></nav>
+    <div class="header-actions">
+      <a class="home-pill" href="index.html#topics"><span data-lang="zh">全部主題</span><span data-lang="en">ALL TOPICS</span></a>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Traditional Chinese" data-aria-en="Switch to Traditional Chinese" data-aria-zh="切換為英文"><b data-lang-option="en" lang="en">EN</b><i>/</i><b data-lang-option="zh" lang="zh-Hant">中文</b></button><button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Night reading mode" data-aria-en="Night reading mode" data-aria-zh="夜間護眼模式"><svg class="theme-icon-night" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-icon-day" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" data-aria-en="Open menu" data-aria-zh="開啟選單" aria-expanded="false" aria-controls="primaryNav"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <nav class="site-breadcrumb" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-zh="麵包屑導覽">
+    <i></i><a href="index.html"><span data-lang="zh">知識中心</span><span data-lang="en">Knowledge Hub</span></a><i></i><a href="index.html#layer-foundations"><span data-lang="zh">技術基礎</span><span data-lang="en">Technology Foundations</span></a><i></i><strong><span data-lang="zh">NVM 可靠度：位元胞冗餘與 ECC</span><span data-lang="en">NVM Reliability: Bit-Cell Redundancy and ECC</span></strong>
+    <span class="topic-switch"><a href="memory-physics.html"><span data-lang="en">Bitcell Physics</span><span data-lang="zh">位元單元物理</span></a><a href="technology-comparison.html#sec-read-modes"><span data-lang="en">Read Modes</span><span data-lang="zh">讀取模式</span></a></span>
+  </nav>
+
+  <main id="main-content">
+    <section class="research-hero">
+      <div class="research-hero-inner">
+        <p class="research-label"><span data-lang="en">RELIABILITY · BIT-CELL REDUNDANCY AND ECC</span><span data-lang="zh">可靠度 · 位元胞冗餘與 ECC</span></p>
+        <h1><span data-lang="zh">NVM 可靠度：位元胞冗餘與 ECC</span><span data-lang="en">NVM Reliability: Bit-Cell Redundancy and ECC</span></h1>
+        <p class="research-hero-lede"><span data-lang="zh">一個儲存位元可以用一、二、三或四個位元胞，一個 64 位元字組可以不帶檢查位元，也可以加上 SECDED 或 DEC-TED 碼。本頁把五種位元胞方案與三種 ECC 選項放進同一個機率模型，列出由此得到的位元與字組失效機率。所有數值都由明列的假設計算而得，不是任何製程或產品的量測結果。</span><span data-lang="en">One stored bit can use one, two, three or four cells, and one 64-bit word can carry no check bits, a SECDED code or a DEC-TED code. This page puts five bit-cell schemes and three ECC options into one probability model and reports the bit and word failure probabilities that follow. Every value is computed from stated assumptions; none is a measurement of a process or a product.</span></p>
+        <div class="research-hero-meta">
+          <div><b>5</b><span><span data-lang="en">BIT-CELL SCHEMES</span><span data-lang="zh">位元胞方案</span></span></div>
+          <div><b>3</b><span><span data-lang="en">ECC OPTIONS</span><span data-lang="zh">ECC 選項</span></span></div>
+          <div><b>64</b><span><span data-lang="en">DATA BITS PER WORD</span><span data-lang="zh">每字組資料位元</span></span></div>
+          <div><b>2</b><span><span data-lang="en">COMPUTED CASES</span><span data-lang="zh">計算情境</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="paper-shell">
+      <section id="model" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">01 · MODEL</span><span data-lang="zh">01 · 模型</span></p><h2><span data-lang="zh">模型假設與公式</span><span data-lang="en">Model assumptions and formulas</span></h2></div>
+          <p><span data-lang="zh">本頁所有數值都由兩個位元胞層級的機率推得。以下假設偏向保守，表格與計算器共用同一組假設。</span><span data-lang="en">Two cell-level probabilities drive every number on this page. The assumptions below lean conservative, and the tables and the calculator share them.</span></p>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">The comparison has two layers. The bit-cell scheme sets the per-bit failure probability P<sub>bit</sub> from the cell failure probabilities p and q. The word-level ECC then sets the word failure probability P<sub>word</sub> from P<sub>bit</sub>. How these read modes are built at the architecture level is covered in the <a href="technology-comparison.html#sec-read-modes">four architecture-class read modes</a>; this page isolates the probability arithmetic behind them.</span><span data-lang="zh">比較分成兩層。位元胞方案由位元胞失效機率 p 與 q 決定每位元失效機率 P<sub>bit</sub>；字組層級的 ECC 再由 P<sub>bit</sub> 決定字組失效機率 P<sub>word</sub>。這些讀取模式在架構層級如何實現，請見<a href="technology-comparison.html#sec-read-modes">四種架構層級讀取模式</a>；本頁只處理其背後的機率運算。</span></p>
+        </div>
+        <div class="rel-formula-row">
+          <div class="formula-block"><strong>p</strong><small><span data-lang="en">PROGRAMMED CELL READ AS UNPROGRAMMED</span><span data-lang="zh">已燒錄胞被讀成未燒錄</span></small></div>
+          <div class="formula-block"><strong>q = ρ · p</strong><small><span data-lang="en">UNPROGRAMMED CELL READ AS PROGRAMMED</span><span data-lang="zh">未燒錄胞被讀成已燒錄</span></small></div>
+          <div class="formula-block"><strong>P<sub>bit</sub> = max(P<sub>1</sub>, P<sub>0</sub>)</strong><small><span data-lang="en">WORST STORED STATE</span><span data-lang="zh">取較差的儲存狀態</span></small></div>
+          <div class="formula-block rel-formula-wide"><strong>P<sub>word</sub> = Σ<sub>i = t+1 … n</sub> C(n, i) · P<sub>bit</sub><sup>i</sup> · (1 − P<sub>bit</sub>)<sup>n − i</sup></strong><small><span data-lang="en">MORE THAN t BIT ERRORS IN AN n-BIT WORD</span><span data-lang="zh">n 位元字組中超過 t 個位元錯誤</span></small></div>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Six assumptions</span><span data-lang="zh">六項假設</span></h3>
+        <div class="correction-grid">
+          <article class="correction-card"><span>01</span><h3><span data-lang="en">Two failure directions</span><span data-lang="zh">兩個失效方向</span></h3><p><span data-lang="en">p is the probability that a programmed cell is read as unprogrammed. q = ρ · p is the probability that an unprogrammed cell is read as programmed. ρ = 0 leaves only programmed-state loss; ρ = 1 makes both directions equally likely.</span><span data-lang="zh">p 是已燒錄胞被讀成未燒錄的機率；q = ρ · p 是未燒錄胞被讀成已燒錄的機率。ρ = 0 表示只有已燒錄態流失，ρ = 1 表示兩個方向機率相同。</span></p></article>
+          <article class="correction-card"><span>02</span><h3><span data-lang="en">Independent hard failures</span><span data-lang="zh">獨立的硬失效</span></h3><p><span data-lang="en">Every cell fails independently of the others, and each failure is a hard failure. Correlated failures, such as a shared reference or clustered defects, are outside the model.</span><span data-lang="zh">每個位元胞獨立失效，且失效為硬失效。相關性失效（例如共用參考準位或群聚缺陷）不在模型範圍內。</span></p></article>
+          <article class="correction-card"><span>03</span><h3><span data-lang="en">Programmed means conducting</span><span data-lang="zh">已燒錄態即導通態</span></h3><p><span data-lang="en">The programmed state is the conducting state. If a technology programs to the low-current state, p and q swap roles in the redundant OR formulas.</span><span data-lang="zh">已燒錄態是導通態。若某項技術的已燒錄態是低電流態，冗餘 OR 公式中的 p 與 q 角色互換。</span></p></article>
+          <article class="correction-card"><span>04</span><h3><span data-lang="en">Ties count as failures</span><span data-lang="zh">平手視為失效</span></h3><p><span data-lang="en">A comparison with equal currents on both sense inputs is indeterminate. The model counts it as a failure, which is the worst-case convention.</span><span data-lang="zh">感測兩端電流相等時，比較結果無法判定。模型將其計為失效，屬最差情況的慣例。</span></p></article>
+          <article class="correction-card"><span>05</span><h3><span data-lang="en">Worst stored state</span><span data-lang="zh">取較差的儲存狀態</span></h3><p><span data-lang="en">The tables report P<sub>bit</sub> = max(P<sub>1</sub>, P<sub>0</sub>), the larger of the stored-1 and stored-0 failure probabilities. Word values are therefore an upper bound over data patterns.</span><span data-lang="zh">表格採用 P<sub>bit</sub> = max(P<sub>1</sub>, P<sub>0</sub>)，即儲存 1 與儲存 0 兩者中較大的失效機率，因此字組數值是所有資料樣式的上界。</span></p></article>
+          <article class="correction-card"><span>06</span><h3><span data-lang="en">One word, one cell scheme</span><span data-lang="zh">同一字組使用同一種方案</span></h3><p><span data-lang="en">A word has 64 data bits. Check bits use the same cell scheme as the data bits, so they fail with the same P<sub>bit</sub>.</span><span data-lang="zh">每個字組有 64 個資料位元。檢查位元使用與資料位元相同的位元胞方案，因此具有相同的 P<sub>bit</sub>。</span></p></article>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Five bit-cell schemes</span><span data-lang="zh">五種位元胞方案</span></h3>
+        <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-schemes">
+          <table class="rel-table rel-table-static rel-table-schemes">
+            <caption id="rel-caption-schemes"><span data-lang="en">Per-bit failure probability by scheme: P<sub>1</sub> for a stored 1 and P<sub>0</sub> for a stored 0</span><span data-lang="zh">各方案的每位元失效機率：P<sub>1</sub> 為儲存 1，P<sub>0</sub> 為儲存 0</span></caption>
+            <thead><tr><th scope="col"><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></th><th scope="col" class="num"><span data-lang="en">Cells per bit</span><span data-lang="zh">每位元胞數</span></th><th scope="col"><span data-lang="en">Read rule</span><span data-lang="zh">讀取規則</span></th><th scope="col">P<sub>1</sub> · <span data-lang="en">stored 1</span><span data-lang="zh">儲存 1</span></th><th scope="col">P<sub>0</sub> · <span data-lang="en">stored 0</span><span data-lang="zh">儲存 0</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></th><td class="num">1</td><td><span data-lang="en">One cell compared with a reference</span><span data-lang="zh">單一位元胞與參考準位比較</span></td><td class="rel-math">p</td><td class="rel-math">q</td></tr>
+              <tr><th scope="row"><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></th><td class="num">2</td><td><span data-lang="en">Two cells read in parallel; either conducting cell reads as programmed (OR)</span><span data-lang="zh">兩胞並聯讀取；任一胞導通即讀成已燒錄（OR）</span></td><td class="rel-math">p<sup>2</sup></td><td class="rel-math">1 − (1 − q)<sup>2</sup> = 2q − q<sup>2</sup></td></tr>
+              <tr><th scope="row"><span data-lang="en">Differential</span><span data-lang="zh">差動</span></th><td class="num">2</td><td><span data-lang="en">True cell compared with its complement cell</span><span data-lang="zh">真值胞與其互補胞比較</span></td><td class="rel-math" colspan="2">P<sub>1</sub> = P<sub>0</sub> = 1 − (1 − p)(1 − q) = p + q − pq</td></tr>
+              <tr><th scope="row"><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></th><td class="num">4</td><td><span data-lang="en">Two true cells compared with two complement cells; the read is wrong or indeterminate when the side that should conduct has no more conducting cells than the other side</span><span data-lang="zh">兩個真值胞與兩個互補胞比較；應導通的一側導通胞數不多於另一側時，讀取結果錯誤或無法判定</span></td><td class="rel-math" colspan="2">P<sub>1</sub> = P<sub>0</sub> = p<sup>2</sup> + 2p(1 − p)(2q − q<sup>2</sup>) + (1 − p)<sup>2</sup>q<sup>2</sup><small><span data-lang="en">at q = p:</span><span data-lang="zh">q = p 時：</span> 6p<sup>2</sup> − 8p<sup>3</sup> + 3p<sup>4</sup></small></td></tr>
+              <tr><th scope="row">MAP</th><td class="num">3</td><td><span data-lang="en">Threshold vote: decide 1 when at least m of the 3 cells read programmed</span><span data-lang="zh">門檻表決：三胞中至少 m 胞讀成已燒錄即判定為 1</span></td><td class="rel-math">Σ<sub>j &lt; m</sub> C(3, j) (1 − p)<sup>j</sup> p<sup>3 − j</sup></td><td class="rel-math">Σ<sub>j ≥ m</sub> C(3, j) q<sup>j</sup> (1 − q)<sup>3 − j</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">The differential formulas also accept a margin share: the fraction of raw single-ended failures that are reference-margin failures and disappear when a cell is compared with its complement instead of a reference. The tables set the margin share to 0, so every failure is a hard cell failure. Under that setting and with q = 0, the differential scheme has the same P<sub>bit</sub> as the single-ended scheme. The calculator exposes the margin share as an input.</span><span data-lang="zh">差動公式另可代入「裕度占比」：原始單端失效中屬於參考裕度不足、改以互補胞比較後即消失的比例。表格將裕度占比設為 0，也就是所有失效都是位元胞硬失效；在此設定下，q = 0 時差動方案的 P<sub>bit</sub> 與單端方案相同。計算器把裕度占比列為可調整的輸入。</span></p>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Three ECC options</span><span data-lang="zh">三種 ECC 選項</span></h3>
+        <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-codes">
+          <table class="rel-table rel-table-static rel-table-codes">
+            <caption id="rel-caption-codes"><span data-lang="en">Word-level codes for a 64-bit data word</span><span data-lang="zh">64 位元資料字組的字組層級編碼</span></caption>
+            <thead><tr><th scope="col"><span data-lang="en">ECC option</span><span data-lang="zh">ECC 選項</span></th><th scope="col" class="num"><span data-lang="en">Code (n, k)</span><span data-lang="zh">編碼 (n, k)</span></th><th scope="col" class="num"><span data-lang="en">Check bits</span><span data-lang="zh">檢查位元數</span></th><th scope="col" class="num">d<sub>min</sub></th><th scope="col" class="num"><span data-lang="en">Corrected errors t</span><span data-lang="zh">可更正錯誤數 t</span></th><th scope="col" class="num"><span data-lang="en">Guaranteed detection</span><span data-lang="zh">保證偵測</span></th><th scope="col"><span data-lang="en">Construction</span><span data-lang="zh">構成方式</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span></th><td class="num">(64,64)</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><span data-lang="en">none</span><span data-lang="zh">無</span></td><td><span data-lang="en">Data bits only</span><span data-lang="zh">只有資料位元</span></td></tr>
+              <tr><th scope="row">SECDED</th><td class="num">(72,64)</td><td class="num">8</td><td class="num">4</td><td class="num">1</td><td class="num"><span data-lang="en">2 errors</span><span data-lang="zh">2 個錯誤</span></td><td><span data-lang="en">Extended Hamming code: r = 7 check bits from 2<sup>r</sup> ≥ k + r + 1, plus one overall parity bit</span><span data-lang="zh">擴充漢明碼：由 2<sup>r</sup> ≥ k + r + 1 得 r = 7 個檢查位元，再加一個整體同位位元</span> <a class="rel-cite" href="#source-s1">S1</a></td></tr>
+              <tr><th scope="row">DEC-TED</th><td class="num">(79,64)</td><td class="num">15</td><td class="num">≥ 6</td><td class="num">2</td><td class="num"><span data-lang="en">3 errors</span><span data-lang="zh">3 個錯誤</span></td><td><span data-lang="en">Shortened BCH (78,64) code plus one overall parity bit</span><span data-lang="zh">截短 BCH (78,64) 碼，再加一個整體同位位元</span> <a class="rel-cite" href="#source-s2">S2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Cells per data bit</span><span data-lang="zh">每資料位元胞數</span></h3>
+        <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-cells">
+          <table class="rel-table rel-table-static rel-table-cells">
+            <caption id="rel-caption-cells"><span data-lang="en">Cells per data bit = cells per bit × n / k; the second figure is the number of cells in one word</span><span data-lang="zh">每資料位元胞數 = 每位元胞數 × n / k；第二個數字是一個字組的胞數</span></caption>
+            <thead><tr><th scope="col"><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></th><th scope="col" class="num"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span> <small>(64,64)</small></th><th scope="col" class="num">SECDED <small>(72,64)</small></th><th scope="col" class="num">DEC-TED <small>(79,64)</small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></th><td class="num">1.000 <small>· 64</small></td><td class="num">1.125 <small>· 72</small></td><td class="num">1.234 <small>· 79</small></td></tr>
+              <tr><th scope="row"><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></th><td class="num">2.000 <small>· 128</small></td><td class="num">2.250 <small>· 144</small></td><td class="num">2.469 <small>· 158</small></td></tr>
+              <tr><th scope="row"><span data-lang="en">Differential</span><span data-lang="zh">差動</span></th><td class="num">2.000 <small>· 128</small></td><td class="num">2.250 <small>· 144</small></td><td class="num">2.469 <small>· 158</small></td></tr>
+              <tr><th scope="row"><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></th><td class="num">4.000 <small>· 256</small></td><td class="num">4.500 <small>· 288</small></td><td class="num">4.938 <small>· 316</small></td></tr>
+              <tr><th scope="row">MAP</th><td class="num">3.000 <small>· 192</small></td><td class="num">3.375 <small>· 216</small></td><td class="num">3.703 <small>· 237</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="map" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">02 · MAP VOTE</span><span data-lang="zh">02 · MAP 表決</span></p><h2><span data-lang="zh">MAP：三個位元胞的概似加權表決</span><span data-lang="en">MAP: a likelihood-weighted vote over three cells</span></h2></div>
+          <p><span data-lang="zh">三個位元胞儲存同一個位元，讀取時以表決判定。當兩個失效方向的機率不同時，表決可以對「讀成已燒錄」與「讀成未燒錄」給予不同權重。</span><span data-lang="en">Three cells store the same bit and the read decides by a vote. When the two failure directions are not equally likely, the vote can weigh a programmed reading and an unprogrammed reading differently.</span></p>
+        </div>
+        <p class="paper-note rel-verify"><strong>VERIFY</strong> <span data-lang="en">The name “MAP” for this three-cell weighted-vote read mode could not be confirmed from public sources. This page assumes it stands for a maximum a posteriori decision, implemented as a log-likelihood weighted majority of three cells. If the intended scheme is different, the MAP formulas and table rows on this page need to be revised.</span><span data-lang="zh">「MAP」作為這種三胞加權表決讀取模式的名稱，目前無法由公開來源確認。本頁假設它代表最大後驗機率（maximum a posteriori）判定，以三個位元胞的對數概似加權多數決實現。若原意不同，本頁的 MAP 公式與表格列需要修訂。</span></p>
+        <div class="rel-prose">
+          <p><span data-lang="en">With equal prior probability for a stored 1 and a stored 0, a maximum a posteriori decision picks the stored value that makes the three observed readings most likely. Each reading contributes a log-likelihood weight, and the read decides 1 when the programmed readings outweigh the unprogrammed ones.</span><span data-lang="zh">在儲存 1 與儲存 0 的事前機率相同時，最大後驗機率判定會選擇讓三個觀測讀值最有可能出現的儲存值。每個讀值貢獻一個對數概似權重；當「讀成已燒錄」的總權重大於「讀成未燒錄」的總權重時，判定為 1。</span></p>
+        </div>
+        <div class="rel-formula-row">
+          <div class="formula-block"><strong>w<sub>1</sub> = ln((1 − p) / q)</strong><small><span data-lang="en">WEIGHT OF A PROGRAMMED READING</span><span data-lang="zh">讀成已燒錄的權重</span></small></div>
+          <div class="formula-block"><strong>w<sub>0</sub> = ln((1 − q) / p)</strong><small><span data-lang="en">WEIGHT OF AN UNPROGRAMMED READING</span><span data-lang="zh">讀成未燒錄的權重</span></small></div>
+          <div class="formula-block"><strong>j · w<sub>1</sub> &gt; (3 − j) · w<sub>0</sub></strong><small><span data-lang="en">DECIDE 1 · j OF 3 CELLS READ PROGRAMMED</span><span data-lang="zh">判定為 1 · 三胞中有 j 胞讀成已燒錄</span></small></div>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">Because j is a whole number from 0 to 3, the weighted rule always reduces to a threshold m: decide 1 when at least m of the three cells read programmed. Equal weights give m = 2, the majority vote used in triple modular redundancy (<a class="rel-cite" href="#source-s3">S3</a>). Likelihood-matched weights move the threshold to 1 or 3 when one failure direction is much rarer than the other.</span><span data-lang="zh">由於 j 是 0 到 3 的整數，加權規則必然等效於一個門檻 m：三胞中至少 m 胞讀成已燒錄即判定為 1。等權重時 m = 2，即三模冗餘使用的多數決（<a class="rel-cite" href="#source-s3">S3</a>）。當某一方向的失效遠比另一方向罕見時，依概似比設定的權重會把門檻移到 1 或 3。</span></p>
+        </div>
+        <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-thresholds">
+          <table class="rel-table rel-table-static rel-table-thresholds">
+            <caption id="rel-caption-thresholds"><span data-lang="en">The three possible vote thresholds and their per-bit failure probabilities</span><span data-lang="zh">三種可能的表決門檻與對應的每位元失效機率</span></caption>
+            <thead><tr><th scope="col" class="num"><span data-lang="en">Threshold m</span><span data-lang="zh">門檻 m</span></th><th scope="col"><span data-lang="en">Equivalent rule</span><span data-lang="zh">等效規則</span></th><th scope="col"><span data-lang="en">Selected by likelihood-matched weights when</span><span data-lang="zh">依概似比的權重在下列條件下選用</span></th><th scope="col">P<sub>1</sub> · <span data-lang="en">stored 1</span><span data-lang="zh">儲存 1</span></th><th scope="col">P<sub>0</sub> · <span data-lang="en">stored 0</span><span data-lang="zh">儲存 0</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num">1</th><td><span data-lang="en">1-of-3 · OR</span><span data-lang="zh">三取一 · OR</span></td><td><span data-lang="en">w<sub>1</sub> &gt; 2 · w<sub>0</sub>, that is q(1 − q)<sup>2</sup> &lt; p<sup>2</sup>(1 − p); for small p and q, about q &lt; p<sup>2</sup></span><span data-lang="zh">w<sub>1</sub> &gt; 2 · w<sub>0</sub>，即 q(1 − q)<sup>2</sup> &lt; p<sup>2</sup>(1 − p)；p、q 很小時約為 q &lt; p<sup>2</sup></span></td><td class="rel-math">p<sup>3</sup></td><td class="rel-math">3q − 3q<sup>2</sup> + q<sup>3</sup></td></tr>
+              <tr><th scope="row" class="num">2</th><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td><span data-lang="en">Neither condition holds; always with equal weights</span><span data-lang="zh">兩個條件都不成立；等權重時恆為此規則</span></td><td class="rel-math">3p<sup>2</sup> − 2p<sup>3</sup></td><td class="rel-math">3q<sup>2</sup> − 2q<sup>3</sup></td></tr>
+              <tr><th scope="row" class="num">3</th><td><span data-lang="en">3-of-3 · AND</span><span data-lang="zh">三取三 · AND</span></td><td><span data-lang="en">w<sub>0</sub> &gt; 2 · w<sub>1</sub>, that is p(1 − p)<sup>2</sup> &lt; q<sup>2</sup>(1 − q); for small p and q, about p &lt; q<sup>2</sup></span><span data-lang="zh">w<sub>0</sub> &gt; 2 · w<sub>1</sub>，即 p(1 − p)<sup>2</sup> &lt; q<sup>2</sup>(1 − q)；p、q 很小時約為 p &lt; q<sup>2</sup></span></td><td class="rel-math">3p − 3p<sup>2</sup> + p<sup>3</sup></td><td class="rel-math">q<sup>3</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">The next table fixes p at 10<sup>−4</sup> and sweeps q from 0 to 10<sup>−4</sup>. For each q it lists the likelihood-matched weights next to equal weights.</span><span data-lang="zh">下表固定 p = 10<sup>−4</sup>，並讓 q 由 0 變化到 10<sup>−4</sup>；每個 q 值並列「依概似比」與「等權重」兩種權重。</span></p>
+        </div>
+<!-- RELIABILITY-TABLE:MAP-WEIGHTING:START -->
+      <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-map-weighting">
+        <table class="rel-table rel-table-map">
+          <caption id="rel-caption-map-weighting"><span data-lang="en">MAP vote weights and the resulting per-bit failure probability at p = 10<sup>−4</sup>, three cells per bit</span><span data-lang="zh">p = 10<sup>−4</sup>、每位元三胞時，MAP 表決權重與對應的每位元失效機率</span></caption>
+          <thead><tr><th scope="col"><span data-lang="en">Unprogrammed-cell failure</span><span data-lang="zh">未燒錄胞失效機率</span></th><th scope="col"><span data-lang="en">Weights</span><span data-lang="zh">權重</span></th><th scope="col" class="num">w<sub>1</sub> / w<sub>0</sub></th><th scope="col"><span data-lang="en">Resulting rule</span><span data-lang="zh">等效判讀規則</span></th><th scope="col" class="num">P<sub>1</sub></th><th scope="col" class="num">P<sub>0</sub></th><th scope="col" class="num"><span data-lang="en">Average</span><span data-lang="zh">平均</span></th></tr></thead>
+          <tbody data-q="0">
+            <tr data-weighting="llr"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>q = 0</strong></th><th scope="row"><span data-lang="en">Likelihood-matched</span><span data-lang="zh">依概似比</span></th><td class="num">∞ / 9.21</td><td><span data-lang="en">1-of-3 · one programmed reading decides</span><span data-lang="zh">三取一 · 任一胞讀成已燒錄即判 1</span></td><td class="num" data-value="1.00e-12">1.00 × 10<sup>−12</sup></td><td class="num" data-value="0">0</td><td class="num" data-value="5.00e-13">5.00 × 10<sup>−13</sup></td></tr>
+            <tr data-weighting="equal"><th scope="row"><span data-lang="en">Equal</span><span data-lang="zh">等權重</span></th><td class="num">1.00 / 1.00</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="0">0</td><td class="num" data-value="1.50e-8">1.50 × 10<sup>−8</sup></td></tr>
+          </tbody>
+          <tbody data-q="1e-9">
+            <tr data-weighting="llr"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>q = 10<sup>−9</sup></strong></th><th scope="row"><span data-lang="en">Likelihood-matched</span><span data-lang="zh">依概似比</span></th><td class="num">20.72 / 9.21</td><td><span data-lang="en">1-of-3 · one programmed reading decides</span><span data-lang="zh">三取一 · 任一胞讀成已燒錄即判 1</span></td><td class="num" data-value="1.00e-12">1.00 × 10<sup>−12</sup></td><td class="num" data-value="3.00e-9">3.00 × 10<sup>−9</sup></td><td class="num" data-value="1.50e-9">1.50 × 10<sup>−9</sup></td></tr>
+            <tr data-weighting="equal"><th scope="row"><span data-lang="en">Equal</span><span data-lang="zh">等權重</span></th><td class="num">1.00 / 1.00</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-18">3.00 × 10<sup>−18</sup></td><td class="num" data-value="1.50e-8">1.50 × 10<sup>−8</sup></td></tr>
+          </tbody>
+          <tbody data-q="1e-6">
+            <tr data-weighting="llr"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>q = 10<sup>−6</sup></strong></th><th scope="row"><span data-lang="en">Likelihood-matched</span><span data-lang="zh">依概似比</span></th><td class="num">13.82 / 9.21</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-12">3.00 × 10<sup>−12</sup></td><td class="num" data-value="1.50e-8">1.50 × 10<sup>−8</sup></td></tr>
+            <tr data-weighting="equal"><th scope="row"><span data-lang="en">Equal</span><span data-lang="zh">等權重</span></th><td class="num">1.00 / 1.00</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-12">3.00 × 10<sup>−12</sup></td><td class="num" data-value="1.50e-8">1.50 × 10<sup>−8</sup></td></tr>
+          </tbody>
+          <tbody data-q="1e-4">
+            <tr data-weighting="llr"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>q = 10<sup>−4</sup></strong></th><th scope="row"><span data-lang="en">Likelihood-matched</span><span data-lang="zh">依概似比</span></th><td class="num">9.21 / 9.21</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td></tr>
+            <tr data-weighting="equal"><th scope="row"><span data-lang="en">Equal</span><span data-lang="zh">等權重</span></th><td class="num">1.00 / 1.00</td><td><span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- RELIABILITY-TABLE:MAP-WEIGHTING:END -->
+        <ul class="rel-reading">
+          <li><span data-lang="en">At q = 0 and q = 10<sup>−9</sup> the likelihood-matched weights turn the vote into 1-of-3. A stored 1 then fails only when all three cells fail (10<sup>−12</sup>), while a stored 0 fails with about 3q.</span><span data-lang="zh">q = 0 與 q = 10<sup>−9</sup> 時，依概似比的權重讓表決變成三取一。此時儲存 1 只有在三胞全部失效時才出錯（10<sup>−12</sup>），儲存 0 的失效機率則約為 3q。</span></li>
+          <li><span data-lang="en">From q = 10<sup>−6</sup> upward, which is above p<sup>2</sup> = 10<sup>−8</sup>, both weightings give the 2-of-3 majority and identical values.</span><span data-lang="zh">q 自 10<sup>−6</sup> 起（高於 p<sup>2</sup> = 10<sup>−8</sup>），兩種權重都得到三取二多數決，數值完全相同。</span></li>
+          <li><span data-lang="en">Under equal priors, likelihood-matched weights minimize the average of P<sub>1</sub> and P<sub>0</sub>, which is what the Average column shows: 1.50 × 10<sup>−9</sup> against 1.50 × 10<sup>−8</sup> at q = 10<sup>−9</sup>. The case tables below use equal weights and the worst stored state.</span><span data-lang="zh">在事前機率相同的前提下，依概似比的權重使 P<sub>1</sub> 與 P<sub>0</sub> 的平均值最小，這就是「平均」欄呈現的差異：q = 10<sup>−9</sup> 時為 1.50 × 10<sup>−9</sup> 對 1.50 × 10<sup>−8</sup>。後面的情境表採用等權重與較差的儲存狀態。</span></li>
+        </ul>
+      </section>
+
+      <section id="ecc" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">03 · WORD ECC</span><span data-lang="zh">03 · 字組 ECC</span></p><h2><span data-lang="zh">SECDED 與 DEC-TED 在字組層級改變了什麼</span><span data-lang="en">What SECDED and DEC-TED change at the word level</span></h2></div>
+          <p><span data-lang="zh">ECC 作用於整個字組，此時位元胞方案已決定 P<sub>bit</sub>。ECC 改變字組能容忍的位元錯誤數，也把「保證會被標記」與「不保證被標記」的失效分開。</span><span data-lang="en">ECC acts on the whole word, after the bit-cell scheme has set P<sub>bit</sub>. It changes how many bit errors a word tolerates, and it separates the failures that are guaranteed to be flagged from those that are not.</span></p>
+        </div>
+        <div class="claim-ladder">
+          <article class="claim-rung"><span><span data-lang="en">NO ECC · (64,64)</span><span data-lang="zh">無 ECC · (64,64)</span></span><h3><span data-lang="en">Any bit error fails the word</span><span data-lang="zh">任何位元錯誤都使字組失效</span></h3><p><span data-lang="en">P<sub>word</sub> = 1 − (1 − P<sub>bit</sub>)<sup>64</sup>, about 64 · P<sub>bit</sub> when P<sub>bit</sub> is small. Nothing is corrected and nothing is flagged.</span><span data-lang="zh">P<sub>word</sub> = 1 − (1 − P<sub>bit</sub>)<sup>64</sup>，P<sub>bit</sub> 很小時約為 64 · P<sub>bit</sub>。沒有任何錯誤被更正或標記。</span></p></article>
+          <article class="claim-rung"><span>SECDED · (72,64)</span><h3><span data-lang="en">One error corrected, two detected</span><span data-lang="zh">更正 1 個錯誤，偵測 2 個錯誤</span></h3><p><span data-lang="en">The word fails when two or more of its 72 bits are wrong: about 2,556 · P<sub>bit</sub><sup>2</sup> when P<sub>bit</sub> is small. The code is an extended Hamming code with minimum distance 4 (<a class="rel-cite" href="#source-s1">S1</a>).</span><span data-lang="zh">72 個位元中有 2 個以上錯誤時字組失效：P<sub>bit</sub> 很小時約為 2,556 · P<sub>bit</sub><sup>2</sup>。此碼為最小距離 4 的擴充漢明碼（<a class="rel-cite" href="#source-s1">S1</a>）。</span></p></article>
+          <article class="claim-rung"><span>DEC-TED · (79,64)</span><h3><span data-lang="en">Two errors corrected, three detected</span><span data-lang="zh">更正 2 個錯誤，偵測 3 個錯誤</span></h3><p><span data-lang="en">The word fails when three or more of its 79 bits are wrong: about 79,079 · P<sub>bit</sub><sup>3</sup> when P<sub>bit</sub> is small. The code is a shortened BCH code with an overall parity bit (<a class="rel-cite" href="#source-s2">S2</a>).</span><span data-lang="zh">79 個位元中有 3 個以上錯誤時字組失效：P<sub>bit</sub> 很小時約為 79,079 · P<sub>bit</sub><sup>3</sup>。此碼為截短 BCH 碼加上一個整體同位位元（<a class="rel-cite" href="#source-s2">S2</a>）。</span></p></article>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">An error-correcting code adds check bits so that a bounded number of bit errors in a word can be corrected or detected (<a class="rel-cite" href="#source-s4">S4</a>). A word failure on this page means that the decoder does not deliver the correct data word: the word holds more bit errors than the code corrects. That failure has two parts. With exactly one error more than the code corrects, the code is guaranteed to flag the word as uncorrectable, so the system can react. With still more errors the outcome is beyond the guarantee: the decoder may flag the word, miss the errors or correct to a wrong word. The second part is therefore an upper bound on wrong data that goes unnoticed.</span><span data-lang="zh">錯誤更正碼加入檢查位元，使字組內有限數量的位元錯誤可以被更正或偵測（<a class="rel-cite" href="#source-s4">S4</a>）。本頁所稱的字組失效，是指解碼器無法交付正確的資料字組，也就是字組內的位元錯誤數超過編碼可更正的數量。這類失效分成兩部分：錯誤數恰好比可更正數多 1 時，編碼保證把字組標記為無法更正，系統因此可以應對；錯誤數更多時則超出保證範圍，解碼器可能標記該字組、漏掉錯誤，或更正成錯誤的字組。因此第二部分是「錯誤資料未被察覺」機率的上界。</span></p>
+        </div>
+<!-- RELIABILITY-TABLE:ECC-SPLIT:START -->
+      <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-ecc-split">
+        <table class="rel-table rel-table-split">
+          <caption id="rel-caption-ecc-split"><span data-lang="en">How an uncorrectable word splits into a guaranteed flag and a beyond-guarantee remainder, as a function of the per-bit failure probability</span><span data-lang="zh">無法更正的字組如何分成「保證標記」與「超出保證範圍」兩部分，以每位元失效機率為變數</span></caption>
+          <thead><tr><th scope="col"><span data-lang="en">Word ECC</span><span data-lang="zh">字組 ECC</span></th><th scope="col"><span data-lang="en">Decoder outcome</span><span data-lang="zh">解碼結果</span></th><th scope="col" class="num">P<sub>bit</sub> = 10<sup>−3</sup></th><th scope="col" class="num">P<sub>bit</sub> = 10<sup>−4</sup></th><th scope="col" class="num">P<sub>bit</sub> = 10<sup>−5</sup></th><th scope="col" class="num">P<sub>bit</sub> = 10<sup>−6</sup></th></tr></thead>
+          <tbody data-ecc="secded">
+            <tr data-outcome="flagged"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>SECDED</strong><small>(72,64)</small></th><th scope="row"><span data-lang="en">Exactly 2 bit errors · flagged as uncorrectable, guaranteed</span><span data-lang="zh">恰好 2 個位元錯誤 · 保證標記為無法更正</span></th><td class="num" data-value="2.38e-3">2.38 × 10<sup>−3</sup></td><td class="num" data-value="2.54e-5">2.54 × 10<sup>−5</sup></td><td class="num" data-value="2.55e-7">2.55 × 10<sup>−7</sup></td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td></tr>
+            <tr data-outcome="beyond"><th scope="row"><span data-lang="en">3 or more bit errors · beyond the guarantee</span><span data-lang="zh">3 個以上位元錯誤 · 超出保證範圍</span></th><td class="num" data-value="5.66e-5">5.66 × 10<sup>−5</sup></td><td class="num" data-value="5.93e-8">5.93 × 10<sup>−8</sup></td><td class="num" data-value="5.96e-11">5.96 × 10<sup>−11</sup></td><td class="num" data-value="5.96e-14">5.96 × 10<sup>−14</sup></td></tr>
+          </tbody>
+          <tbody data-ecc="dected">
+            <tr data-outcome="flagged"><th scope="rowgroup" rowspan="2" class="rel-group"><strong>DEC-TED</strong><small>(79,64)</small></th><th scope="row"><span data-lang="en">Exactly 3 bit errors · flagged as uncorrectable, guaranteed</span><span data-lang="zh">恰好 3 個位元錯誤 · 保證標記為無法更正</span></th><td class="num" data-value="7.33e-5">7.33 × 10<sup>−5</sup></td><td class="num" data-value="7.85e-8">7.85 × 10<sup>−8</sup></td><td class="num" data-value="7.90e-11">7.90 × 10<sup>−11</sup></td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td></tr>
+            <tr data-outcome="beyond"><th scope="row"><span data-lang="en">4 or more bit errors · beyond the guarantee</span><span data-lang="zh">4 個以上位元錯誤 · 超出保證範圍</span></th><td class="num" data-value="1.42e-6">1.42 × 10<sup>−6</sup></td><td class="num" data-value="1.49e-10">1.49 × 10<sup>−10</sup></td><td class="num" data-value="1.50e-14">1.50 × 10<sup>−14</sup></td><td class="num" data-value="1.50e-18">1.50 × 10<sup>−18</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- RELIABILITY-TABLE:ECC-SPLIT:END -->
+        <div class="rel-prose">
+          <p><span data-lang="en">At P<sub>bit</sub> = 10<sup>−4</sup> a SECDED word is flagged with probability 2.54 × 10<sup>−5</sup> and falls beyond the guarantee with probability 5.93 × 10<sup>−8</sup>. For DEC-TED the two values are 7.85 × 10<sup>−8</sup> and 1.49 × 10<sup>−10</sup>. In both codes the beyond-guarantee part is several hundred times smaller than the flagged part at this P<sub>bit</sub>, and the gap widens as P<sub>bit</sub> falls.</span><span data-lang="zh">P<sub>bit</sub> = 10<sup>−4</sup> 時，SECDED 字組被標記的機率為 2.54 × 10<sup>−5</sup>，超出保證範圍的機率為 5.93 × 10<sup>−8</sup>；DEC-TED 的兩個數值分別為 7.85 × 10<sup>−8</sup> 與 1.49 × 10<sup>−10</sup>。在此 P<sub>bit</sub> 下，兩種編碼超出保證範圍的部分都比被標記的部分小數百倍，且 P<sub>bit</sub> 越低差距越大。</span></p>
+          <p><span data-lang="en">For small P<sub>bit</sub>, P<sub>word</sub> follows a power of P<sub>bit</sub>, so the code amplifies any reduction of P<sub>bit</sub> by the bit-cell scheme: a tenfold lower P<sub>bit</sub> gives a P<sub>word</sub> about a hundred times lower under SECDED and about a thousand times lower under DEC-TED.</span><span data-lang="zh">P<sub>bit</sub> 很小時，P<sub>word</sub> 與 P<sub>bit</sub> 的次方成比例，因此位元胞方案對 P<sub>bit</sub> 的任何改善都會被編碼放大：P<sub>bit</sub> 降為十分之一時，SECDED 下的 P<sub>word</sub> 約降為百分之一，DEC-TED 下約降為千分之一。</span></p>
+        </div>
+      </section>
+
+      <section id="cases" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">04 · COMPUTED CASES</span><span data-lang="zh">04 · 計算情境</span></p><h2><span data-lang="zh">兩個情境，各十五種組合</span><span data-lang="en">Two cases, fifteen combinations each</span></h2></div>
+          <p><span data-lang="zh">每張表把五種位元胞方案與三種 ECC 選項交叉，並列出四個 p 值。情境 A 只有已燒錄態流失；情境 B 兩個方向的失效機率相同。</span><span data-lang="en">Each table crosses the five bit-cell schemes with the three ECC options at four values of p. Case A has only programmed-state loss; Case B has the same failure probability in both directions.</span></p>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">Each scheme occupies four rows: the per-bit failure probability first, then the word failure probability with no ECC, with SECDED and with DEC-TED. Cells per data bit includes the check bits.</span><span data-lang="zh">每種方案占四列：第一列是每位元失效機率，其後依序是無 ECC、SECDED 與 DEC-TED 的字組失效機率。每資料位元胞數已包含檢查位元。</span></p>
+        </div>
+
+        <h3 class="rel-subhead" id="case-a"><span data-lang="en">Case A · q = 0, programmed-state loss only</span><span data-lang="zh">情境 A · q = 0，只有已燒錄態流失</span></h3>
+<!-- RELIABILITY-TABLE:CASE-PROGRAMMED-LOSS:START -->
+      <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-programmed-loss">
+        <table class="rel-table rel-table-word" data-case="programmed-loss">
+          <caption id="rel-caption-programmed-loss"><span data-lang="en">Case A · programmed-state loss only (q = 0): bit and word failure probability, 64 data bits per word</span><span data-lang="zh">情境 A · 只有已燒錄態流失（q = 0）：位元與字組失效機率，每字組 64 個資料位元</span></caption>
+          <thead><tr><th scope="col"><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></th><th scope="col"><span data-lang="en">Level</span><span data-lang="zh">層級</span></th><th scope="col" class="num"><span data-lang="en">Cells per data bit</span><span data-lang="zh">每資料位元胞數</span></th><th scope="col" class="num"><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></th><th scope="col" class="num">p = 10<sup>−3</sup></th><th scope="col" class="num">p = 10<sup>−4</sup></th><th scope="col" class="num">p = 10<sup>−5</sup></th><th scope="col" class="num">p = 10<sup>−6</sup></th></tr></thead>
+          <tbody data-scheme="single">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></strong><small><span data-lang="en">1 cell per bit</span><span data-lang="zh">每位元 1 胞</span></small><span class="rel-formula">P<sub>bit</sub> = p</span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">1</td><td class="num">—</td><td class="num" data-value="1.00e-3">1.00 × 10<sup>−3</sup></td><td class="num" data-value="1.00e-4">1.00 × 10<sup>−4</sup></td><td class="num" data-value="1.00e-5">1.00 × 10<sup>−5</sup></td><td class="num" data-value="1.00e-6">1.00 × 10<sup>−6</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">1.000</td><td class="num">64</td><td class="num" data-value="6.20e-2">6.20 × 10<sup>−2</sup></td><td class="num" data-value="6.38e-3">6.38 × 10<sup>−3</sup></td><td class="num" data-value="6.40e-4">6.40 × 10<sup>−4</sup></td><td class="num" data-value="6.40e-5">6.40 × 10<sup>−5</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">1.125</td><td class="num">72</td><td class="num" data-value="2.44e-3">2.44 × 10<sup>−3</sup></td><td class="num" data-value="2.54e-5">2.54 × 10<sup>−5</sup></td><td class="num" data-value="2.55e-7">2.55 × 10<sup>−7</sup></td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">1.234</td><td class="num">79</td><td class="num" data-value="7.47e-5">7.47 × 10<sup>−5</sup></td><td class="num" data-value="7.86e-8">7.86 × 10<sup>−8</sup></td><td class="num" data-value="7.90e-11">7.90 × 10<sup>−11</sup></td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="redundant">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></strong><small><span data-lang="en">2 cells per bit · OR read</span><span data-lang="zh">每位元 2 胞 · OR 讀取</span></small><span class="rel-formula">P<sub>bit</sub> = p<sup>2</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">2</td><td class="num">—</td><td class="num" data-value="1.00e-6">1.00 × 10<sup>−6</sup></td><td class="num" data-value="1.00e-8">1.00 × 10<sup>−8</sup></td><td class="num" data-value="1.00e-10">1.00 × 10<sup>−10</sup></td><td class="num" data-value="1.00e-12">1.00 × 10<sup>−12</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">2.000</td><td class="num">128</td><td class="num" data-value="6.40e-5">6.40 × 10<sup>−5</sup></td><td class="num" data-value="6.40e-7">6.40 × 10<sup>−7</sup></td><td class="num" data-value="6.40e-9">6.40 × 10<sup>−9</sup></td><td class="num" data-value="6.40e-11">6.40 × 10<sup>−11</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">2.250</td><td class="num">144</td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td><td class="num" data-value="2.56e-13">2.56 × 10<sup>−13</sup></td><td class="num" data-value="2.56e-17">2.56 × 10<sup>−17</sup></td><td class="num" data-value="2.56e-21">2.56 × 10<sup>−21</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">2.469</td><td class="num">158</td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td><td class="num" data-value="7.91e-20">7.91 × 10<sup>−20</sup></td><td class="num" data-value="7.91e-26">7.91 × 10<sup>−26</sup></td><td class="num" data-value="7.91e-32">7.91 × 10<sup>−32</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="differential">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Differential</span><span data-lang="zh">差動</span></strong><small><span data-lang="en">2 cells per bit · true vs complement</span><span data-lang="zh">每位元 2 胞 · 真值胞對互補胞</span></small><span class="rel-formula">P<sub>bit</sub> = p</span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">2</td><td class="num">—</td><td class="num" data-value="1.00e-3">1.00 × 10<sup>−3</sup></td><td class="num" data-value="1.00e-4">1.00 × 10<sup>−4</sup></td><td class="num" data-value="1.00e-5">1.00 × 10<sup>−5</sup></td><td class="num" data-value="1.00e-6">1.00 × 10<sup>−6</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">2.000</td><td class="num">128</td><td class="num" data-value="6.20e-2">6.20 × 10<sup>−2</sup></td><td class="num" data-value="6.38e-3">6.38 × 10<sup>−3</sup></td><td class="num" data-value="6.40e-4">6.40 × 10<sup>−4</sup></td><td class="num" data-value="6.40e-5">6.40 × 10<sup>−5</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">2.250</td><td class="num">144</td><td class="num" data-value="2.44e-3">2.44 × 10<sup>−3</sup></td><td class="num" data-value="2.54e-5">2.54 × 10<sup>−5</sup></td><td class="num" data-value="2.55e-7">2.55 × 10<sup>−7</sup></td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">2.469</td><td class="num">158</td><td class="num" data-value="7.47e-5">7.47 × 10<sup>−5</sup></td><td class="num" data-value="7.86e-8">7.86 × 10<sup>−8</sup></td><td class="num" data-value="7.90e-11">7.90 × 10<sup>−11</sup></td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="differential-redundant">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></strong><small><span data-lang="en">4 cells per bit · 2 true vs 2 complement</span><span data-lang="zh">每位元 4 胞 · 2 真值胞對 2 互補胞</span></small><span class="rel-formula">P<sub>bit</sub> = p<sup>2</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">4</td><td class="num">—</td><td class="num" data-value="1.00e-6">1.00 × 10<sup>−6</sup></td><td class="num" data-value="1.00e-8">1.00 × 10<sup>−8</sup></td><td class="num" data-value="1.00e-10">1.00 × 10<sup>−10</sup></td><td class="num" data-value="1.00e-12">1.00 × 10<sup>−12</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">4.000</td><td class="num">256</td><td class="num" data-value="6.40e-5">6.40 × 10<sup>−5</sup></td><td class="num" data-value="6.40e-7">6.40 × 10<sup>−7</sup></td><td class="num" data-value="6.40e-9">6.40 × 10<sup>−9</sup></td><td class="num" data-value="6.40e-11">6.40 × 10<sup>−11</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">4.500</td><td class="num">288</td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td><td class="num" data-value="2.56e-13">2.56 × 10<sup>−13</sup></td><td class="num" data-value="2.56e-17">2.56 × 10<sup>−17</sup></td><td class="num" data-value="2.56e-21">2.56 × 10<sup>−21</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">4.938</td><td class="num">316</td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td><td class="num" data-value="7.91e-20">7.91 × 10<sup>−20</sup></td><td class="num" data-value="7.91e-26">7.91 × 10<sup>−26</sup></td><td class="num" data-value="7.91e-32">7.91 × 10<sup>−32</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="map">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">MAP · equal weights</span><span data-lang="zh">MAP · 等權重</span></strong><small><span data-lang="en">3 cells per bit · 2-of-3 vote</span><span data-lang="zh">每位元 3 胞 · 三取二表決</span></small><span class="rel-formula">P<sub>bit</sub> = 3p<sup>2</sup> − 2p<sup>3</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">3</td><td class="num">—</td><td class="num" data-value="3.00e-6">3.00 × 10<sup>−6</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-10">3.00 × 10<sup>−10</sup></td><td class="num" data-value="3.00e-12">3.00 × 10<sup>−12</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">3.000</td><td class="num">192</td><td class="num" data-value="1.92e-4">1.92 × 10<sup>−4</sup></td><td class="num" data-value="1.92e-6">1.92 × 10<sup>−6</sup></td><td class="num" data-value="1.92e-8">1.92 × 10<sup>−8</sup></td><td class="num" data-value="1.92e-10">1.92 × 10<sup>−10</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">3.375</td><td class="num">216</td><td class="num" data-value="2.30e-8">2.30 × 10<sup>−8</sup></td><td class="num" data-value="2.30e-12">2.30 × 10<sup>−12</sup></td><td class="num" data-value="2.30e-16">2.30 × 10<sup>−16</sup></td><td class="num" data-value="2.30e-20">2.30 × 10<sup>−20</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">3.703</td><td class="num">237</td><td class="num" data-value="2.13e-12">2.13 × 10<sup>−12</sup></td><td class="num" data-value="2.13e-18">2.13 × 10<sup>−18</sup></td><td class="num" data-value="2.14e-24">2.14 × 10<sup>−24</sup></td><td class="num" data-value="2.14e-30">2.14 × 10<sup>−30</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- RELIABILITY-TABLE:CASE-PROGRAMMED-LOSS:END -->
+        <ul class="rel-reading">
+          <li><span data-lang="en">Redundancy lowers bit failure quadratically here. The redundant pair and the differential redundant scheme both reach P<sub>bit</sub> = p<sup>2</sup>: 10<sup>−8</sup> at p = 10<sup>−4</sup>, against 10<sup>−4</sup> for single-ended.</span><span data-lang="zh">在此情境下，冗餘讓位元失效機率呈平方下降。冗餘（2 胞）與差動冗餘（4 胞）的 P<sub>bit</sub> 都是 p<sup>2</sup>：p = 10<sup>−4</sup> 時為 10<sup>−8</sup>，單端則為 10<sup>−4</sup>。</span></li>
+          <li><span data-lang="en">With q = 0 and a margin share of 0, the differential pair has the same P<sub>bit</sub> as single-ended, and the two extra cells of the differential redundant scheme add nothing over the redundant pair.</span><span data-lang="zh">q = 0 且裕度占比為 0 時，差動方案的 P<sub>bit</sub> 與單端相同；差動冗餘多出的兩個位元胞，相對於冗餘方案也沒有額外效益。</span></li>
+          <li><span data-lang="en">MAP with equal weights gives 3p<sup>2</sup> − 2p<sup>3</sup>, about three times the redundant value with one more cell. With likelihood-matched weights the vote becomes 1-of-3 at q = 0 and a stored 1 fails with p<sup>3</sup>, as the MAP section shows.</span><span data-lang="zh">等權重的 MAP 為 3p<sup>2</sup> − 2p<sup>3</sup>，約為冗餘方案的三倍，且多用一個位元胞。若採依概似比的權重，q = 0 時表決變成三取一，儲存 1 的失效機率為 p<sup>3</sup>，如 MAP 一節所示。</span></li>
+          <li><span data-lang="en">ECC lowers word failure by orders of magnitude at small p for a small increase in cell count. At p = 10<sup>−4</sup>, single-ended with DEC-TED uses 1.234 cells per data bit for a word failure of 7.86 × 10<sup>−8</sup>, while redundant without ECC uses 2 cells per data bit for 6.40 × 10<sup>−7</sup>. At p = 10<sup>−3</sup> the two are close: 7.47 × 10<sup>−5</sup> against 6.40 × 10<sup>−5</sup>.</span><span data-lang="zh">p 很小時，ECC 讓字組失效機率下降數個數量級，增加的位元胞數卻很少。p = 10<sup>−4</sup> 時，單端搭配 DEC-TED 每資料位元用 1.234 胞，字組失效機率為 7.86 × 10<sup>−8</sup>；冗餘不加 ECC 每資料位元用 2 胞，為 6.40 × 10<sup>−7</sup>。p = 10<sup>−3</sup> 時兩者接近：7.47 × 10<sup>−5</sup> 對 6.40 × 10<sup>−5</sup>。</span></li>
+          <li><span data-lang="en">The two levers combine. Redundant with SECDED reaches 2.56 × 10<sup>−13</sup> at p = 10<sup>−4</sup> with 2.25 cells per data bit.</span><span data-lang="zh">兩種手段可以併用。冗餘搭配 SECDED 在 p = 10<sup>−4</sup> 時達到 2.56 × 10<sup>−13</sup>，每資料位元 2.25 胞。</span></li>
+        </ul>
+
+        <h3 class="rel-subhead" id="case-b"><span data-lang="en">Case B · q = p, symmetric flips</span><span data-lang="zh">情境 B · q = p，兩個方向對稱翻轉</span></h3>
+<!-- RELIABILITY-TABLE:CASE-SYMMETRIC:START -->
+      <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-symmetric">
+        <table class="rel-table rel-table-word" data-case="symmetric">
+          <caption id="rel-caption-symmetric"><span data-lang="en">Case B · symmetric flips (q = p): bit and word failure probability, 64 data bits per word</span><span data-lang="zh">情境 B · 兩個方向對稱翻轉（q = p）：位元與字組失效機率，每字組 64 個資料位元</span></caption>
+          <thead><tr><th scope="col"><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></th><th scope="col"><span data-lang="en">Level</span><span data-lang="zh">層級</span></th><th scope="col" class="num"><span data-lang="en">Cells per data bit</span><span data-lang="zh">每資料位元胞數</span></th><th scope="col" class="num"><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></th><th scope="col" class="num">p = 10<sup>−3</sup></th><th scope="col" class="num">p = 10<sup>−4</sup></th><th scope="col" class="num">p = 10<sup>−5</sup></th><th scope="col" class="num">p = 10<sup>−6</sup></th></tr></thead>
+          <tbody data-scheme="single">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></strong><small><span data-lang="en">1 cell per bit</span><span data-lang="zh">每位元 1 胞</span></small><span class="rel-formula">P<sub>bit</sub> = p</span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">1</td><td class="num">—</td><td class="num" data-value="1.00e-3">1.00 × 10<sup>−3</sup></td><td class="num" data-value="1.00e-4">1.00 × 10<sup>−4</sup></td><td class="num" data-value="1.00e-5">1.00 × 10<sup>−5</sup></td><td class="num" data-value="1.00e-6">1.00 × 10<sup>−6</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">1.000</td><td class="num">64</td><td class="num" data-value="6.20e-2">6.20 × 10<sup>−2</sup></td><td class="num" data-value="6.38e-3">6.38 × 10<sup>−3</sup></td><td class="num" data-value="6.40e-4">6.40 × 10<sup>−4</sup></td><td class="num" data-value="6.40e-5">6.40 × 10<sup>−5</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">1.125</td><td class="num">72</td><td class="num" data-value="2.44e-3">2.44 × 10<sup>−3</sup></td><td class="num" data-value="2.54e-5">2.54 × 10<sup>−5</sup></td><td class="num" data-value="2.55e-7">2.55 × 10<sup>−7</sup></td><td class="num" data-value="2.56e-9">2.56 × 10<sup>−9</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">1.234</td><td class="num">79</td><td class="num" data-value="7.47e-5">7.47 × 10<sup>−5</sup></td><td class="num" data-value="7.86e-8">7.86 × 10<sup>−8</sup></td><td class="num" data-value="7.90e-11">7.90 × 10<sup>−11</sup></td><td class="num" data-value="7.91e-14">7.91 × 10<sup>−14</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="redundant">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></strong><small><span data-lang="en">2 cells per bit · OR read</span><span data-lang="zh">每位元 2 胞 · OR 讀取</span></small><span class="rel-formula">P<sub>bit</sub> = 2p − p<sup>2</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">2</td><td class="num">—</td><td class="num" data-value="2.00e-3">2.00 × 10<sup>−3</sup></td><td class="num" data-value="2.00e-4">2.00 × 10<sup>−4</sup></td><td class="num" data-value="2.00e-5">2.00 × 10<sup>−5</sup></td><td class="num" data-value="2.00e-6">2.00 × 10<sup>−6</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">2.000</td><td class="num">128</td><td class="num" data-value="1.20e-1">1.20 × 10<sup>−1</sup></td><td class="num" data-value="1.27e-2">1.27 × 10<sup>−2</sup></td><td class="num" data-value="1.28e-3">1.28 × 10<sup>−3</sup></td><td class="num" data-value="1.28e-4">1.28 × 10<sup>−4</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">2.250</td><td class="num">144</td><td class="num" data-value="9.31e-3">9.31 × 10<sup>−3</sup></td><td class="num" data-value="1.01e-4">1.01 × 10<sup>−4</sup></td><td class="num" data-value="1.02e-6">1.02 × 10<sup>−6</sup></td><td class="num" data-value="1.02e-8">1.02 × 10<sup>−8</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">2.469</td><td class="num">158</td><td class="num" data-value="5.64e-4">5.64 × 10<sup>−4</sup></td><td class="num" data-value="6.25e-7">6.25 × 10<sup>−7</sup></td><td class="num" data-value="6.32e-10">6.32 × 10<sup>−10</sup></td><td class="num" data-value="6.33e-13">6.33 × 10<sup>−13</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="differential">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Differential</span><span data-lang="zh">差動</span></strong><small><span data-lang="en">2 cells per bit · true vs complement</span><span data-lang="zh">每位元 2 胞 · 真值胞對互補胞</span></small><span class="rel-formula">P<sub>bit</sub> = 2p − p<sup>2</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">2</td><td class="num">—</td><td class="num" data-value="2.00e-3">2.00 × 10<sup>−3</sup></td><td class="num" data-value="2.00e-4">2.00 × 10<sup>−4</sup></td><td class="num" data-value="2.00e-5">2.00 × 10<sup>−5</sup></td><td class="num" data-value="2.00e-6">2.00 × 10<sup>−6</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">2.000</td><td class="num">128</td><td class="num" data-value="1.20e-1">1.20 × 10<sup>−1</sup></td><td class="num" data-value="1.27e-2">1.27 × 10<sup>−2</sup></td><td class="num" data-value="1.28e-3">1.28 × 10<sup>−3</sup></td><td class="num" data-value="1.28e-4">1.28 × 10<sup>−4</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">2.250</td><td class="num">144</td><td class="num" data-value="9.31e-3">9.31 × 10<sup>−3</sup></td><td class="num" data-value="1.01e-4">1.01 × 10<sup>−4</sup></td><td class="num" data-value="1.02e-6">1.02 × 10<sup>−6</sup></td><td class="num" data-value="1.02e-8">1.02 × 10<sup>−8</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">2.469</td><td class="num">158</td><td class="num" data-value="5.64e-4">5.64 × 10<sup>−4</sup></td><td class="num" data-value="6.25e-7">6.25 × 10<sup>−7</sup></td><td class="num" data-value="6.32e-10">6.32 × 10<sup>−10</sup></td><td class="num" data-value="6.33e-13">6.33 × 10<sup>−13</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="differential-redundant">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></strong><small><span data-lang="en">4 cells per bit · 2 true vs 2 complement</span><span data-lang="zh">每位元 4 胞 · 2 真值胞對 2 互補胞</span></small><span class="rel-formula">P<sub>bit</sub> = 6p<sup>2</sup> − 8p<sup>3</sup> + 3p<sup>4</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">4</td><td class="num">—</td><td class="num" data-value="5.99e-6">5.99 × 10<sup>−6</sup></td><td class="num" data-value="6.00e-8">6.00 × 10<sup>−8</sup></td><td class="num" data-value="6.00e-10">6.00 × 10<sup>−10</sup></td><td class="num" data-value="6.00e-12">6.00 × 10<sup>−12</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">4.000</td><td class="num">256</td><td class="num" data-value="3.83e-4">3.83 × 10<sup>−4</sup></td><td class="num" data-value="3.84e-6">3.84 × 10<sup>−6</sup></td><td class="num" data-value="3.84e-8">3.84 × 10<sup>−8</sup></td><td class="num" data-value="3.84e-10">3.84 × 10<sup>−10</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">4.500</td><td class="num">288</td><td class="num" data-value="9.17e-8">9.17 × 10<sup>−8</sup></td><td class="num" data-value="9.20e-12">9.20 × 10<sup>−12</sup></td><td class="num" data-value="9.20e-16">9.20 × 10<sup>−16</sup></td><td class="num" data-value="9.20e-20">9.20 × 10<sup>−20</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">4.938</td><td class="num">316</td><td class="num" data-value="1.70e-11">1.70 × 10<sup>−11</sup></td><td class="num" data-value="1.71e-17">1.71 × 10<sup>−17</sup></td><td class="num" data-value="1.71e-23">1.71 × 10<sup>−23</sup></td><td class="num" data-value="1.71e-29">1.71 × 10<sup>−29</sup></td></tr>
+          </tbody>
+          <tbody data-scheme="map">
+            <tr class="rel-bit-row" data-level="bit"><th scope="rowgroup" rowspan="4" class="rel-group"><strong><span data-lang="en">MAP · equal weights</span><span data-lang="zh">MAP · 等權重</span></strong><small><span data-lang="en">3 cells per bit · 2-of-3 vote</span><span data-lang="zh">每位元 3 胞 · 三取二表決</span></small><span class="rel-formula">P<sub>bit</sub> = 3p<sup>2</sup> − 2p<sup>3</sup></span></th><th scope="row"><span data-lang="en">Per bit</span><span data-lang="zh">每位元</span> · P<sub>bit</sub></th><td class="num">3</td><td class="num">—</td><td class="num" data-value="3.00e-6">3.00 × 10<sup>−6</sup></td><td class="num" data-value="3.00e-8">3.00 × 10<sup>−8</sup></td><td class="num" data-value="3.00e-10">3.00 × 10<sup>−10</sup></td><td class="num" data-value="3.00e-12">3.00 × 10<sup>−12</sup></td></tr>
+            <tr data-ecc="none"><th scope="row"><span data-lang="en">Word · no ECC</span><span data-lang="zh">字組 · 無 ECC</span> <small>(64,64)</small></th><td class="num">3.000</td><td class="num">192</td><td class="num" data-value="1.92e-4">1.92 × 10<sup>−4</sup></td><td class="num" data-value="1.92e-6">1.92 × 10<sup>−6</sup></td><td class="num" data-value="1.92e-8">1.92 × 10<sup>−8</sup></td><td class="num" data-value="1.92e-10">1.92 × 10<sup>−10</sup></td></tr>
+            <tr data-ecc="secded"><th scope="row"><span data-lang="en">Word · SECDED</span><span data-lang="zh">字組 · SECDED</span> <small>(72,64)</small></th><td class="num">3.375</td><td class="num">216</td><td class="num" data-value="2.30e-8">2.30 × 10<sup>−8</sup></td><td class="num" data-value="2.30e-12">2.30 × 10<sup>−12</sup></td><td class="num" data-value="2.30e-16">2.30 × 10<sup>−16</sup></td><td class="num" data-value="2.30e-20">2.30 × 10<sup>−20</sup></td></tr>
+            <tr data-ecc="dected"><th scope="row"><span data-lang="en">Word · DEC-TED</span><span data-lang="zh">字組 · DEC-TED</span> <small>(79,64)</small></th><td class="num">3.703</td><td class="num">237</td><td class="num" data-value="2.13e-12">2.13 × 10<sup>−12</sup></td><td class="num" data-value="2.13e-18">2.13 × 10<sup>−18</sup></td><td class="num" data-value="2.14e-24">2.14 × 10<sup>−24</sup></td><td class="num" data-value="2.14e-30">2.14 × 10<sup>−30</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- RELIABILITY-TABLE:CASE-SYMMETRIC:END -->
+        <ul class="rel-reading">
+          <li><span data-lang="en">Single-ended is unchanged: its worst stored state still fails with p.</span><span data-lang="zh">單端不變：較差的儲存狀態失效機率仍為 p。</span></li>
+          <li><span data-lang="en">Both two-cell schemes give 2p − p<sup>2</sup> in the worst stored state, about twice the single-ended value. The OR read protects a stored 1 (p<sup>2</sup>) but exposes a stored 0 to either cell (2q − q<sup>2</sup>), and the differential pair fails when either of its cells fails.</span><span data-lang="zh">兩種 2 胞方案在較差的儲存狀態下都是 2p − p<sup>2</sup>，約為單端的兩倍。OR 讀取保護了儲存 1（p<sup>2</sup>），卻讓儲存 0 暴露於任一胞的失效（2q − q<sup>2</sup>）；差動方案則是兩胞中任一胞失效即出錯。</span></li>
+          <li><span data-lang="en">Among the five schemes, only the three-cell and four-cell ones keep a second-order P<sub>bit</sub> in this case. MAP gives 3p<sup>2</sup> − 2p<sup>3</sup> and differential redundant gives 6p<sup>2</sup> − 8p<sup>3</sup> + 3p<sup>4</sup>: 3.00 × 10<sup>−8</sup> and 6.00 × 10<sup>−8</sup> at p = 10<sup>−4</sup>. MAP has half the bit failure probability with three cells instead of four.</span><span data-lang="zh">五種方案中，只有 3 胞與 4 胞方案在此情境下仍維持二階的 P<sub>bit</sub>。MAP 為 3p<sup>2</sup> − 2p<sup>3</sup>，差動冗餘為 6p<sup>2</sup> − 8p<sup>3</sup> + 3p<sup>4</sup>：p = 10<sup>−4</sup> 時分別是 3.00 × 10<sup>−8</sup> 與 6.00 × 10<sup>−8</sup>。MAP 以 3 胞（而非 4 胞）得到一半的位元失效機率。</span></li>
+          <li><span data-lang="en">With ECC at p = 10<sup>−4</sup>, MAP with SECDED reaches 2.30 × 10<sup>−12</sup> at 3.375 cells per data bit, and single-ended with DEC-TED reaches 7.86 × 10<sup>−8</sup> at 1.234.</span><span data-lang="zh">p = 10<sup>−4</sup> 並加上 ECC 時，MAP 搭配 SECDED 為 2.30 × 10<sup>−12</sup>，每資料位元 3.375 胞；單端搭配 DEC-TED 為 7.86 × 10<sup>−8</sup>，每資料位元 1.234 胞。</span></li>
+        </ul>
+        <div class="rel-prose">
+          <p><span data-lang="en">Taken together, the two cases show that the ranking of the two-cell schemes depends on the failure direction. The OR-read redundant pair is the strongest two-cell choice in Case A and, in the worst stored state, no better than the differential pair in Case B. The model counts cells only: decoder logic, sense amplifiers, read time and test cost are outside it.</span><span data-lang="zh">兩個情境合起來看，2 胞方案的優劣取決於失效方向：OR 讀取的冗餘方案在情境 A 是最強的 2 胞選擇，在情境 B 的較差儲存狀態下則不比差動方案好。本模型只計算位元胞數量；解碼邏輯、感測放大器、讀取時間與測試成本都不在模型內。</span></p>
+        </div>
+      </section>
+
+      <section id="calculator" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">05 · CALCULATOR</span><span data-lang="zh">05 · 計算器</span></p><h2><span data-lang="zh">計算器：自訂 p、ρ、方案與編碼</span><span data-lang="en">Calculator for any p, ρ, scheme and code</span></h2></div>
+          <p><span data-lang="zh">計算器使用與表格相同的模型，可代入模型範圍內的任意 p 與 ρ。結果與表格一樣顯示三位有效數字。</span><span data-lang="en">The calculator runs the same model as the tables, for any p and ρ inside the model range. Results show three significant digits, as the tables do.</span></p>
+        </div>
+        <div class="rel-calc" id="relCalc">
+          <div class="rel-calc-grid">
+            <div class="rel-calc-inputs">
+              <h3 class="rel-calc-title"><span data-lang="en">Inputs</span><span data-lang="zh">輸入</span></h3>
+              <fieldset class="rel-calc-group">
+                <legend><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></legend>
+                <div class="rel-calc-options">
+                  <label class="rel-calc-option"><input type="radio" name="relScheme" value="single"><span><span data-lang="en">Single-ended · 1 cell</span><span data-lang="zh">單端 · 1 胞</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relScheme" value="redundant"><span><span data-lang="en">Redundant · 2 cells</span><span data-lang="zh">冗餘 · 2 胞</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relScheme" value="differential"><span><span data-lang="en">Differential · 2 cells</span><span data-lang="zh">差動 · 2 胞</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relScheme" value="differential-redundant"><span><span data-lang="en">Differential redundant · 4 cells</span><span data-lang="zh">差動冗餘 · 4 胞</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relScheme" value="map" checked><span><span data-lang="en">MAP · 3 cells</span><span data-lang="zh">MAP · 3 胞</span></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="rel-calc-group">
+                <legend><span data-lang="en">Word ECC</span><span data-lang="zh">字組 ECC</span></legend>
+                <div class="rel-calc-options">
+                  <label class="rel-calc-option"><input type="radio" name="relEcc" value="none"><span><span data-lang="en">No ECC · (64,64)</span><span data-lang="zh">無 ECC · (64,64)</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relEcc" value="secded" checked><span>SECDED · (72,64)</span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relEcc" value="dected"><span>DEC-TED · (79,64)</span></label>
+                </div>
+              </fieldset>
+              <div class="rel-calc-field">
+                <label for="relP"><span data-lang="en">Programmed-cell failure probability p</span><span data-lang="zh">已燒錄胞失效機率 p</span></label>
+                <input type="text" id="relP" name="relP" value="1e-4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="relPHint">
+                <div class="rel-calc-presets">
+                  <button type="button" class="rel-calc-preset" data-rel-set="relP" data-rel-value="1e-3">p = 10<sup>−3</sup></button>
+                  <button type="button" class="rel-calc-preset" data-rel-set="relP" data-rel-value="1e-4">p = 10<sup>−4</sup></button>
+                  <button type="button" class="rel-calc-preset" data-rel-set="relP" data-rel-value="1e-5">p = 10<sup>−5</sup></button>
+                  <button type="button" class="rel-calc-preset" data-rel-set="relP" data-rel-value="1e-6">p = 10<sup>−6</sup></button>
+                </div>
+                <p class="rel-calc-hint" id="relPHint"><span data-lang="en">Probability that a programmed cell is read as unprogrammed. Enter a decimal or scientific notation such as 1e-4. Range: 10<sup>−12</sup> to 0.5.</span><span data-lang="zh">已燒錄胞被讀成未燒錄的機率。可輸入小數或科學記號，例如 1e-4。範圍：10<sup>−12</sup> 到 0.5。</span></p>
+                <p class="rel-calc-error" id="relPError" hidden><span data-lang="en">p must be a number from 10<sup>−12</sup> to 0.5.</span><span data-lang="zh">p 必須是 10<sup>−12</sup> 到 0.5 之間的數值。</span></p>
+              </div>
+              <div class="rel-calc-field">
+                <label for="relRho"><span data-lang="en">Failure ratio ρ = q / p</span><span data-lang="zh">失效機率比 ρ = q / p</span></label>
+                <input type="text" id="relRho" name="relRho" value="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="relRhoHint">
+                <div class="rel-calc-presets">
+                  <button type="button" class="rel-calc-preset" data-rel-set="relRho" data-rel-value="0">ρ = 0 · <span data-lang="en">Case A</span><span data-lang="zh">情境 A</span></button>
+                  <button type="button" class="rel-calc-preset" data-rel-set="relRho" data-rel-value="1">ρ = 1 · <span data-lang="en">Case B</span><span data-lang="zh">情境 B</span></button>
+                </div>
+                <p class="rel-calc-hint" id="relRhoHint"><span data-lang="en">q = ρ · p is the probability that an unprogrammed cell is read as programmed. Range: 0 to 10<sup>6</sup>, with q no larger than 0.5.</span><span data-lang="zh">q = ρ · p 是未燒錄胞被讀成已燒錄的機率。範圍：0 到 10<sup>6</sup>，且 q 不得超過 0.5。</span></p>
+                <p class="rel-calc-error" id="relRhoError" hidden><span data-lang="en">ρ must be a number from 0 to 10<sup>6</sup>, and q = ρ · p must not exceed 0.5.</span><span data-lang="zh">ρ 必須是 0 到 10<sup>6</sup> 之間的數值，且 q = ρ · p 不得超過 0.5。</span></p>
+              </div>
+              <fieldset class="rel-calc-group">
+                <legend><span data-lang="en">MAP vote weights</span><span data-lang="zh">MAP 表決權重</span> <small><span data-lang="en">MAP scheme only</span><span data-lang="zh">僅適用於 MAP 方案</span></small></legend>
+                <div class="rel-calc-options">
+                  <label class="rel-calc-option"><input type="radio" name="relMapWeighting" value="equal" checked><span><span data-lang="en">Equal · 2-of-3 majority</span><span data-lang="zh">等權重 · 三取二多數決</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relMapWeighting" value="llr"><span><span data-lang="en">Likelihood-matched</span><span data-lang="zh">依概似比</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relMapWeighting" value="or"><span><span data-lang="en">Fixed 1-of-3 · OR</span><span data-lang="zh">固定三取一 · OR</span></span></label>
+                  <label class="rel-calc-option"><input type="radio" name="relMapWeighting" value="and"><span><span data-lang="en">Fixed 3-of-3 · AND</span><span data-lang="zh">固定三取三 · AND</span></span></label>
+                </div>
+              </fieldset>
+              <div class="rel-calc-field">
+                <label for="relMargin"><span data-lang="en">Margin share</span><span data-lang="zh">裕度占比</span> <small><span data-lang="en">differential schemes only</span><span data-lang="zh">僅適用於差動方案</span></small></label>
+                <input type="text" id="relMargin" name="relMargin" value="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="relMarginHint">
+                <p class="rel-calc-hint" id="relMarginHint"><span data-lang="en">Fraction of raw single-ended failures that are reference-margin failures and disappear in a differential read. The tables use 0. Range: 0 to 0.999.</span><span data-lang="zh">原始單端失效中屬於參考裕度不足、改用差動讀取後即消失的比例。表格採用 0。範圍：0 到 0.999。</span></p>
+                <p class="rel-calc-error" id="relMarginError" hidden><span data-lang="en">Margin share must be a number from 0 to 0.999.</span><span data-lang="zh">裕度占比必須是 0 到 0.999 之間的數值。</span></p>
+              </div>
+              <p class="rel-calc-error" id="relGenericError" hidden><span data-lang="en">The inputs could not be evaluated.</span><span data-lang="zh">無法依目前的輸入計算。</span></p>
+            </div>
+            <div class="rel-calc-output">
+              <h3 class="rel-calc-title"><span data-lang="en">Selected combination</span><span data-lang="zh">所選組合</span></h3>
+              <p class="rel-calc-headline" role="status"><span class="rel-calc-headline-label"><span data-lang="en">WORD FAILURE PROBABILITY</span><span data-lang="zh">字組失效機率</span> · P<sub>word</sub></span><strong class="rel-calc-value" id="relOutWord">—</strong></p>
+              <h4 class="rel-calc-subtitle"><span data-lang="en">WORD LEVEL</span><span data-lang="zh">字組層級</span></h4>
+              <dl class="rel-calc-list">
+                <div><dt><span data-lang="en">Flagged as uncorrectable, guaranteed</span><span data-lang="zh">保證標記為無法更正</span></dt><dd id="relOutFlagged">—</dd></div>
+                <div><dt><span data-lang="en">Beyond the guarantee</span><span data-lang="zh">超出保證範圍</span></dt><dd id="relOutBeyond">—</dd></div>
+              </dl>
+              <h4 class="rel-calc-subtitle"><span data-lang="en">BIT LEVEL</span><span data-lang="zh">位元層級</span></h4>
+              <dl class="rel-calc-list">
+                <div><dt>q = ρ · p</dt><dd id="relOutQ">—</dd></div>
+                <div><dt>P<sub>1</sub> · <span data-lang="en">stored 1</span><span data-lang="zh">儲存 1</span></dt><dd id="relOutP1">—</dd></div>
+                <div><dt>P<sub>0</sub> · <span data-lang="en">stored 0</span><span data-lang="zh">儲存 0</span></dt><dd id="relOutP0">—</dd></div>
+                <div><dt>P<sub>bit</sub> · <span data-lang="en">worst stored state</span><span data-lang="zh">較差的儲存狀態</span></dt><dd id="relOutPbit">—</dd></div>
+                <div id="relRowThreshold" hidden><dt><span data-lang="en">MAP vote threshold m</span><span data-lang="zh">MAP 表決門檻 m</span></dt><dd><span data-rel-threshold="1" hidden>1 · <span data-lang="en">1-of-3 · OR</span><span data-lang="zh">三取一 · OR</span></span><span data-rel-threshold="2" hidden>2 · <span data-lang="en">2-of-3 · majority</span><span data-lang="zh">三取二 · 多數決</span></span><span data-rel-threshold="3" hidden>3 · <span data-lang="en">3-of-3 · AND</span><span data-lang="zh">三取三 · AND</span></span></dd></div>
+              </dl>
+              <h4 class="rel-calc-subtitle"><span data-lang="en">CODE AND CELLS</span><span data-lang="zh">編碼與位元胞數</span></h4>
+              <dl class="rel-calc-list">
+                <div><dt><span data-lang="en">Code (n, k)</span><span data-lang="zh">編碼 (n, k)</span></dt><dd id="relOutCode">—</dd></div>
+                <div><dt><span data-lang="en">Check bits</span><span data-lang="zh">檢查位元數</span></dt><dd id="relOutParity">—</dd></div>
+                <div><dt><span data-lang="en">Corrected errors t</span><span data-lang="zh">可更正錯誤數 t</span></dt><dd id="relOutCorrect">—</dd></div>
+                <div><dt><span data-lang="en">Errors detected, guaranteed up to</span><span data-lang="zh">保證可偵測的錯誤數上限</span></dt><dd id="relOutDetect">—</dd></div>
+                <div><dt><span data-lang="en">Cells per stored bit</span><span data-lang="zh">每位元胞數</span></dt><dd id="relOutCellsBit">—</dd></div>
+                <div><dt><span data-lang="en">Cells per data bit</span><span data-lang="zh">每資料位元胞數</span></dt><dd id="relOutCellsData">—</dd></div>
+                <div><dt><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></dt><dd id="relOutCellsWord">—</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <h3 class="rel-subhead"><span data-lang="en">All fifteen combinations at these inputs</span><span data-lang="zh">相同輸入下的十五種組合</span></h3>
+          <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-compare">
+            <table class="rel-table rel-table-static rel-table-compare">
+              <caption id="rel-caption-compare"><span data-lang="en">Worst-state bit failure probability and word failure probability for every scheme and code at the current inputs</span><span data-lang="zh">目前輸入下，各方案與編碼在較差儲存狀態的位元失效機率與字組失效機率</span></caption>
+              <thead><tr><th scope="col"><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></th><th scope="col" class="num">P<sub>bit</sub></th><th scope="col" class="num">P<sub>word</sub> · <span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span></th><th scope="col" class="num">P<sub>word</sub> · SECDED</th><th scope="col" class="num">P<sub>word</sub> · DEC-TED</th></tr></thead>
+              <tbody>
+                <tr data-scheme="single"><th scope="row"><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></th><td class="num" data-cell="bit">—</td><td class="num" data-cell="none">—</td><td class="num" data-cell="secded">—</td><td class="num" data-cell="dected">—</td></tr>
+                <tr data-scheme="redundant"><th scope="row"><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></th><td class="num" data-cell="bit">—</td><td class="num" data-cell="none">—</td><td class="num" data-cell="secded">—</td><td class="num" data-cell="dected">—</td></tr>
+                <tr data-scheme="differential"><th scope="row"><span data-lang="en">Differential</span><span data-lang="zh">差動</span></th><td class="num" data-cell="bit">—</td><td class="num" data-cell="none">—</td><td class="num" data-cell="secded">—</td><td class="num" data-cell="dected">—</td></tr>
+                <tr data-scheme="differential-redundant"><th scope="row"><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></th><td class="num" data-cell="bit">—</td><td class="num" data-cell="none">—</td><td class="num" data-cell="secded">—</td><td class="num" data-cell="dected">—</td></tr>
+                <tr data-scheme="map"><th scope="row">MAP</th><td class="num" data-cell="bit">—</td><td class="num" data-cell="none">—</td><td class="num" data-cell="secded">—</td><td class="num" data-cell="dected">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rel-prose">
+            <p><span data-lang="en">The selected combination is outlined. The MAP row follows the chosen vote weights, and the two differential rows follow the margin share. With the starting inputs (p = 10<sup>−4</sup>, ρ = 1, equal weights, margin share 0) the table reproduces the p = 10<sup>−4</sup> column of Case B. The calculator needs JavaScript; the tables above do not.</span><span data-lang="zh">所選組合以外框標示。MAP 列依所選的表決權重計算，兩個差動列依裕度占比計算。在初始輸入（p = 10<sup>−4</sup>、ρ = 1、等權重、裕度占比 0）下，此表與情境 B 的 p = 10<sup>−4</sup> 欄相同。計算器需要 JavaScript，前面的表格則不需要。</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="otp-applications" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">06 · OTP APPLICATIONS</span><span data-lang="zh">06 · OTP 應用</span></p><h2><span data-lang="zh">這些選擇對一次性可程式化（OTP）儲存的影響</span><span data-lang="en">Where these choices matter for one-time-programmable storage</span></h2></div>
+          <p><span data-lang="zh">OTP 欄位只寫入一次，之後在產品壽命期間反覆讀取。為它選定的位元胞方案與編碼事後無法更改，因此本節把模型對應到常見的 OTP 內容。</span><span data-lang="en">An OTP field is written once and then read for the life of the part. The scheme and the code chosen for it cannot be revised afterwards, so this section relates the model to typical OTP contents.</span></p>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">One-time-programmable memory is non-volatile and is written once (<a class="rel-cite" href="#source-s5">S5</a>). A field that has been programmed cannot be rewritten, so its read reliability is governed by choices fixed at design time: the bit-cell scheme, the word-level code and the read margin. In the terms of this page, the combination of scheme and code is chosen before any device is programmed, and the p and q of the technology then set the outcome.</span><span data-lang="zh">一次性可程式化（OTP）記憶體屬於非揮發性記憶體，且只寫入一次（<a class="rel-cite" href="#source-s5">S5</a>）。已燒錄的欄位無法重寫，因此讀取可靠度取決於設計階段就固定下來的選擇：位元胞方案、字組層級編碼與讀取裕度。以本頁的用語來說，方案與編碼的組合在任何元件燒錄之前就已選定，之後的結果由該技術的 p 與 q 決定。</span></p>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Where OTP sits among NVM categories</span><span data-lang="zh">OTP 在 NVM 分類中的位置</span></h3>
+        <div class="rel-table-scroll" role="region" tabindex="0" aria-labelledby="rel-caption-classes">
+          <table class="rel-table rel-table-static rel-table-classes">
+            <caption id="rel-caption-classes"><span data-lang="en">NVM classification used in this section</span><span data-lang="zh">本節採用的 NVM 分類</span></caption>
+            <thead><tr><th scope="col"><span data-lang="en">Category</span><span data-lang="zh">類別</span></th><th scope="col"><span data-lang="en">Technologies in the category</span><span data-lang="zh">類別內的技術</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span data-lang="en">Foundry process solutions</span><span data-lang="zh">晶圓代工製程方案</span></th><td><span data-lang="en">eFuse, Mask ROM, double-poly EEPROM</span><span data-lang="zh">eFuse、Mask ROM、雙層多晶矽 EEPROM</span></td></tr>
+              <tr><th scope="row">OTP</th><td><span data-lang="en">Floating-gate OTP</span><span data-lang="zh">浮閘 OTP</span></td></tr>
+              <tr><th scope="row">MTP</th><td><span data-lang="en">LD MTP (FN/FN) and HD MTP (CHI/FN)</span><span data-lang="zh">LD MTP (FN/FN) 與 HD MTP (CHI/FN)</span></td></tr>
+              <tr><th scope="row">eFlash</th><td><span data-lang="en">SST, SONOS and other mask-added bit cells</span><span data-lang="zh">SST、SONOS 及其他需增加光罩的位元胞</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Emerging</span><span data-lang="zh">新興記憶體</span></th><td><span data-lang="en">ReRAM, MRAM and others</span><span data-lang="zh">ReRAM、MRAM 等</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rel-prose">
+          <p><span data-lang="en">Floating-gate OTP is not an antifuse. Antifuse-based OTP is a different type of OTP (<a class="rel-cite" href="#source-s5">S5</a>), and the two names are not interchangeable. The probability model itself is technology-neutral: under the stated assumptions it needs only p and q. The rest of this section applies it to the OTP row.</span><span data-lang="zh">浮閘 OTP 不是反熔絲（AntiFuse）。以反熔絲為基礎的 OTP 是另一種 OTP 類型（<a class="rel-cite" href="#source-s5">S5</a>），兩個名稱不可混用。機率模型本身與技術無關：在前述假設下，只需要 p 與 q。本節其餘內容把模型套用到 OTP 這一列。</span></p>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">What OTP fields hold</span><span data-lang="zh">OTP 欄位存放的內容</span></h3>
+        <div class="correction-grid">
+          <article class="correction-card"><span>01</span><h3><span data-lang="en">Trim and calibration codes</span><span data-lang="zh">修調與校正碼</span></h3><p><span data-lang="en">Trim and calibration values are typically written at production test and loaded at power-up. A misread bit can shift an analog parameter without an obvious functional failure, which makes the unflagged, beyond-guarantee part of the word failure the figure to watch.</span><span data-lang="zh">修調與校正值通常在量產測試時寫入，並於上電時載入。讀錯一個位元可能讓類比參數偏移，卻沒有明顯的功能失效，因此應留意字組失效中未被標記、超出保證範圍的部分。</span></p></article>
+          <article class="correction-card"><span>02</span><h3><span data-lang="en">Chip ID and keys</span><span data-lang="zh">晶片識別碼與金鑰</span></h3><p><span data-lang="en">Identifiers and key values are written once and have to read back identical bit for bit every time. One wrong bit makes the whole value unusable, so the word failure probability is the relevant figure. A value that spans several words is wrong if any one of them is wrong; a 256-bit value occupies four 64-bit data words.</span><span data-lang="zh">識別碼與金鑰數值只寫入一次，每次讀回都必須逐位元相同。只要錯一個位元，整個數值就無法使用，因此應看字組失效機率。跨越多個字組的數值，只要其中一個字組出錯就是錯的；256 位元的數值占用四個 64 位元資料字組。</span></p></article>
+          <article class="correction-card"><span>03</span><h3><span data-lang="en">Boot configuration</span><span data-lang="zh">開機組態</span></h3><p><span data-lang="en">Configuration bits select the boot source, operating modes or feature options before any software runs. Software cannot check them first, so the hardware read path has to supply the protection: redundancy, ECC or a defined response to a flagged word.</span><span data-lang="zh">組態位元在任何軟體執行之前，就決定開機來源、操作模式或功能選項。軟體無法事先檢查這些位元，因此保護必須由硬體讀取路徑提供：冗餘、ECC，或針對被標記字組的既定處置。</span></p></article>
+          <article class="correction-card"><span>04</span><h3><span data-lang="en">Repair addresses</span><span data-lang="zh">修復位址</span></h3><p><span data-lang="en">Memory repair information, such as the addresses of rows or columns replaced by spares, is often stored in one-time-programmable memory and loaded at power-up. A misread address can redirect the wrong location, so a read error here affects the memory that depends on it. The <a href="sram-repair.html">SRAM redundancy repair simulator</a> covers the repair side.</span><span data-lang="zh">記憶體修復資訊（例如以備用列或備用行取代的位址）常存放在一次性可程式化記憶體，並於上電時載入。位址讀錯會把錯誤的位置重新導向，因此這裡的讀取錯誤會影響依賴它的記憶體。修復本身請見 <a href="sram-repair.html">SRAM 冗餘修復模擬器</a>。</span></p></article>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">Applications that weigh read reliability more heavily</span><span data-lang="zh">較重視讀取可靠度的應用</span></h3>
+        <div class="rel-prose">
+          <p><span data-lang="en">Automotive, industrial and security-key applications are generally considered to need high read reliability or functional safety. AEC-Q100 is the Automotive Electronics Council qualification for integrated circuits (<a class="rel-cite" href="#source-s6">S6</a>), and ISO 26262 is the functional-safety standard for road vehicles, which defines Automotive Safety Integrity Levels (<a class="rel-cite" href="#source-s7">S7</a>). For such applications the split in the ECC section becomes practical: a word flagged as uncorrectable gives the system a chance to react, while a beyond-guarantee failure may deliver wrong data without notice.</span><span data-lang="zh">車用、工業與安全金鑰等應用，一般認為需要較高的讀取可靠度或功能安全。AEC-Q100 是車用電子協會（Automotive Electronics Council）針對積體電路的驗證規範（<a class="rel-cite" href="#source-s6">S6</a>）；ISO 26262 是道路車輛的功能安全標準，定義了車輛安全完整性等級 ASIL（<a class="rel-cite" href="#source-s7">S7</a>）。對這類應用而言，ECC 一節的區分具有實際意義：被標記為無法更正的字組讓系統有機會應對，超出保證範圍的失效則可能在未被察覺的情況下交付錯誤資料。</span></p>
+          <p><span data-lang="en">These are general considerations. This page derives no failure rate, diagnostic coverage or other safety metric, and it makes no statement about any product.</span><span data-lang="zh">以上皆為一般性考量。本頁不推導失效率、診斷覆蓋率或其他安全指標，也不對任何產品作出陳述。</span></p>
+        </div>
+
+        <h3 class="rel-subhead"><span data-lang="en">What the model leaves to the technology data</span><span data-lang="zh">模型之外、須由技術資料補足的部分</span></h3>
+        <ul class="rel-reading">
+          <li><span data-lang="en">p and q have to come from characterization and qualification data for the specific technology, temperature range and lifetime. This page supplies none.</span><span data-lang="zh">p 與 q 必須來自特定技術、溫度範圍與使用壽命下的特性量測與驗證資料；本頁不提供這類數據。</span></li>
+          <li><span data-lang="en">Failures are assumed independent. A mechanism that affects many cells at once, such as a shared reference or a supply disturbance, is not reduced by redundancy inside the bit or by a word code in the way the tables show.</span><span data-lang="zh">模型假設失效彼此獨立。同時影響多個位元胞的機制（例如共用參考準位或電源擾動），不會如表格所示被位元內冗餘或字組編碼降低。</span></li>
+          <li><span data-lang="en">The word values assume 64 data bits per word. Another word length changes n and therefore every word-level value.</span><span data-lang="zh">字組數值以每字組 64 個資料位元為前提。字組長度不同時，n 隨之改變，所有字組層級的數值也會不同。</span></li>
+          <li><span data-lang="en">Check bits depend on the data bits of the whole word. An ECC-protected OTP word therefore generally has to be programmed in one pass, because programming more data bits later would change check bits that are already written.</span><span data-lang="zh">檢查位元取決於整個字組的資料位元，因此受 ECC 保護的 OTP 字組通常必須一次燒錄完成；事後再燒錄其他資料位元，會改變已經寫入的檢查位元。</span></li>
+        </ul>
+      </section>
+
+      <section id="sources" class="paper-section reveal">
+        <div class="paper-heading">
+          <div><p class="paper-kicker"><span data-lang="en">07 · SOURCES</span><span data-lang="zh">07 · 參考資料</span></p><h2><span data-lang="zh">參考資料與各自支持的內容</span><span data-lang="en">Sources and what each one supports</span></h2></div>
+          <p><span data-lang="zh">本頁的公式與所有計算數值都來自本頁的模型。以下來源提供編碼、表決與應用情境的背景；沒有任何一項來源提供本頁使用的數值。</span><span data-lang="en">The formulas and every computed value come from the model on this page. The sources below give background on the codes, the vote and the application context; none of them supplies a number used here.</span></p>
+        </div>
+        <div class="source-grid">
+          <article class="source-card" id="source-s1"><div class="source-index"><b>S1</b><span><span data-lang="en">CODE</span><span data-lang="zh">編碼</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/Hamming_code" target="_blank" rel="noopener noreferrer"><span data-lang="en">Hamming code</span><span data-lang="zh">漢明碼（Hamming code）</span></a></h3><p><span data-lang="en">Background for the extended Hamming code: an added overall parity bit gives minimum distance 4, which is used as SECDED.</span><span data-lang="zh">擴充漢明碼的背景：加入一個整體同位位元後最小距離為 4，作為 SECDED 使用。</span></p></div></article>
+          <article class="source-card" id="source-s2"><div class="source-index"><b>S2</b><span><span data-lang="en">CODE</span><span data-lang="zh">編碼</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/BCH_code" target="_blank" rel="noopener noreferrer"><span data-lang="en">BCH code</span><span data-lang="zh">BCH 碼（BCH code）</span></a></h3><p><span data-lang="en">Background for binary BCH codes, which correct multiple bit errors. The shortening to (78,64) and the added overall parity bit are the construction this page assumes for DEC-TED.</span><span data-lang="zh">二元 BCH 碼的背景：此類編碼可更正多個位元錯誤。截短為 (78,64) 並加上整體同位位元，是本頁為 DEC-TED 假設的構成方式。</span></p></div></article>
+          <article class="source-card" id="source-s3"><div class="source-index"><b>S3</b><span><span data-lang="en">VOTE</span><span data-lang="zh">表決</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/Triple_modular_redundancy" target="_blank" rel="noopener noreferrer"><span data-lang="en">Triple modular redundancy</span><span data-lang="zh">三模冗餘（Triple modular redundancy）</span></a></h3><p><span data-lang="en">Background for the majority vote over three copies. This page applies the same vote to three cells that store one bit.</span><span data-lang="zh">三份副本多數決的背景。本頁把同樣的表決用在儲存同一位元的三個位元胞上。</span></p></div></article>
+          <article class="source-card" id="source-s4"><div class="source-index"><b>S4</b><span><span data-lang="en">CODE</span><span data-lang="zh">編碼</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/Error_correction_code" target="_blank" rel="noopener noreferrer"><span data-lang="en">Error correction code</span><span data-lang="zh">錯誤更正碼（Error correction code）</span></a></h3><p><span data-lang="en">Overview of error-correcting codes: check bits added to data so that errors can be corrected or detected.</span><span data-lang="zh">錯誤更正碼概觀：在資料之外加入檢查位元，使錯誤可以被更正或偵測。</span></p></div></article>
+          <article class="source-card" id="source-s5"><div class="source-index"><b>S5</b><span>OTP</span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/One-time_programmable" target="_blank" rel="noopener noreferrer"><span data-lang="en">Programmable ROM and one-time programmable memory</span><span data-lang="zh">可程式化唯讀記憶體與一次性可程式化記憶體（Programmable ROM / OTP）</span></a></h3><p><span data-lang="en">Background for one-time-programmable memory: non-volatile and written once, with antifuse-based OTP described as one OTP type.</span><span data-lang="zh">一次性可程式化記憶體的背景：非揮發性、只寫入一次；以反熔絲為基礎的 OTP 是其中一種 OTP 類型。</span></p></div></article>
+          <article class="source-card" id="source-s6"><div class="source-index"><b>S6</b><span><span data-lang="en">APPLICATION</span><span data-lang="zh">應用</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/AEC-Q100" target="_blank" rel="noopener noreferrer">AEC-Q100</a></h3><p><span data-lang="en">Background for the Automotive Electronics Council qualification of integrated circuits.</span><span data-lang="zh">車用電子協會（Automotive Electronics Council）積體電路驗證規範的背景。</span></p></div></article>
+          <article class="source-card" id="source-s7"><div class="source-index"><b>S7</b><span><span data-lang="en">APPLICATION</span><span data-lang="zh">應用</span></span></div><div class="source-content"><p class="source-meta"><span data-lang="en">Wikipedia · accessed 2026-12-16</span><span data-lang="zh">維基百科 · 查閱日期 2026-12-16</span></p><h3><a href="https://en.wikipedia.org/wiki/ISO_26262" target="_blank" rel="noopener noreferrer">ISO 26262</a></h3><p><span data-lang="en">Background for the road-vehicle functional-safety standard and its Automotive Safety Integrity Levels (ASIL).</span><span data-lang="zh">道路車輛功能安全標準及其車輛安全完整性等級（ASIL）的背景。</span></p></div></article>
+        </div>
+      </section>
+
+      <section class="paper-conclusion reveal">
+        <small><span data-lang="en">CONCLUSION</span><span data-lang="zh">結論</span></small>
+        <h2><span data-lang="zh">先確認失效方向，再決定把成本花在位元胞還是檢查位元</span><span data-lang="en">Settle the failure direction first, then spend on cells or check bits</span></h2>
+        <p><span data-lang="zh">位元內的冗餘降低 P<sub>bit</sub>，字組層級的 ECC 再把每一分改善放大成平方或立方的效益。哪一種位元胞方案有效，取決於會失效的是已燒錄胞、未燒錄胞，還是兩者皆有，因此要先掌握 p 與 q，再選方案。對 OTP 而言，這個選擇只做一次，因為欄位無法重寫。</span><span data-lang="en">Redundancy inside the bit lowers P<sub>bit</sub>, and ECC across the word turns each reduction into a squared or cubed gain. Which bit-cell scheme helps depends on whether programmed cells, unprogrammed cells or both can fail, so p and q come before the choice of scheme. For OTP that choice is made once, because the field cannot be rewritten.</span></p>
+        <a class="button primary" href="technology-comparison.html#sec-read-modes"><span data-lang="zh">讀取模式比較</span><span data-lang="en">Compare read modes</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer><a class="brand footer-brand" href="index.html" aria-label="NVM Knowledge Hub home" data-aria-en="NVM Knowledge Hub home" data-aria-zh="NVM 知識中心首頁"><span class="brand-copy"><strong>NVM</strong><small><span data-lang="en">KNOWLEDGE HUB</span><span data-lang="zh">知識中心</span></small></span></a><p><span data-lang="zh">NVM 可靠度 · 位元胞冗餘與 ECC · 2026-12-16</span><span data-lang="en">NVM reliability · bit-cell redundancy and ECC · 2026-12-16</span></p><!-- ai-media-note:start --><p class="ai-media-note" data-ai-media-note style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#4b5f6b"><span data-lang="zh">本頁分享預覽圖為 AI 生成示意圖（OpenAI gpt-image 2.0・2026-08-13），不是照片或量測。</span><span data-lang="en">This page's share-preview image is AI-generated (OpenAI gpt-image 2.0, 2026-08-13); not a photograph or measurement.</span></p><!-- ai-media-note:end --></footer>
+  <script src="research.js?v=20260929-v5"></script>
+<script src="reading-controls.js"></script>
+</body>
+</html>

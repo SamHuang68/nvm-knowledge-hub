@@ -1,0 +1,1400 @@
+{
+  "schemaVersion": 1,
+  "model": "reliability-nvm-v1",
+  "generatedBy": "scripts/compute-reliability-ecc.mjs",
+  "page": "reliability-nvm.html",
+  "dataBitsPerWord": 64,
+  "cellFailureProbabilities": [
+    0.001,
+    0.0001,
+    0.00001,
+    0.000001
+  ],
+  "definitions": {
+    "p": "Probability that a programmed cell is read as unprogrammed.",
+    "q": "Probability that an unprogrammed cell is read as programmed; q = rho * p.",
+    "bitFailure": "Probability that one stored bit is read wrong or indeterminate. worst = max(stored1, stored0).",
+    "wordFailure": "Probability that a word holds more bit errors than the code corrects, computed with the worst-case bit failure.",
+    "guaranteedFlagged": "Probability of exactly `detects` bit errors: uncorrectable, and guaranteed to be flagged.",
+    "beyondGuarantee": "Probability of more than `detects` bit errors: may be flagged, miscorrected, or missed.",
+    "cellsPerDataBit": "Cells per stored bit times n / k, so ECC parity is included.",
+    "display": "The value as printed on the page, rounded to 3 significant digits."
+  },
+  "assumptions": [
+    "Cell failures are independent hard failures: a failed cell reads exactly like a cell in the other state.",
+    "The programmed state is the conducting (high read current) state.",
+    "An indeterminate sense comparison (equal currents on both inputs) counts as a bit failure.",
+    "Data bits and parity bits use the same bit-cell scheme and fail independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.",
+    "Differential schemes are tabulated with margin-recoverable share m = 0: every raw failure is treated as a hard failure.",
+    "The MAP rows use equal vote weights (2-of-3 majority); mapWeightingExamples shows log-likelihood-ratio weights.",
+    "Probabilities are exact rational results rounded half-up to 12 significant digits."
+  ],
+  "eccOptions": [
+    {
+      "id": "none",
+      "n": 64,
+      "k": 64,
+      "parityBits": 0,
+      "corrects": 0,
+      "detects": 0,
+      "wordFailsAtErrors": 1
+    },
+    {
+      "id": "secded",
+      "n": 72,
+      "k": 64,
+      "parityBits": 8,
+      "corrects": 1,
+      "detects": 2,
+      "wordFailsAtErrors": 2
+    },
+    {
+      "id": "dected",
+      "n": 79,
+      "k": 64,
+      "parityBits": 15,
+      "corrects": 2,
+      "detects": 3,
+      "wordFailsAtErrors": 3
+    }
+  ],
+  "schemes": [
+    {
+      "id": "single",
+      "cellsPerBit": 1
+    },
+    {
+      "id": "redundant",
+      "cellsPerBit": 2
+    },
+    {
+      "id": "differential",
+      "cellsPerBit": 2
+    },
+    {
+      "id": "differential-redundant",
+      "cellsPerBit": 4
+    },
+    {
+      "id": "map",
+      "cellsPerBit": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "programmed-loss",
+      "rho": 0,
+      "rows": [
+        {
+          "scheme": "single",
+          "cellsPerBit": 1,
+          "worstCaseBitFormula": "p",
+          "bitFailure": {
+            "stored1": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "stored0": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worst": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "display": [
+              "1.00e-3",
+              "1.00e-4",
+              "1.00e-5",
+              "1.00e-6"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 1,
+              "cellsPerWord": 64,
+              "wordFailure": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "display": [
+                "6.20e-2",
+                "6.38e-3",
+                "6.40e-4",
+                "6.40e-5"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 1.125,
+              "cellsPerWord": 72,
+              "wordFailure": [
+                0.00243975117626,
+                0.0000254410280781,
+                2.55480750858e-7,
+                2.55588072309e-9
+              ],
+              "guaranteedFlagged": [
+                0.00238311513754,
+                0.0000253816958772,
+                2.55421141713e-7,
+                2.55582108617e-9
+              ],
+              "beyondGuarantee": [
+                0.0000566360387226,
+                5.93322009325e-8,
+                5.96091446934e-11,
+                5.96369137139e-14
+              ],
+              "display": [
+                "2.44e-3",
+                "2.54e-5",
+                "2.55e-7",
+                "2.56e-9"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 1.234375,
+              "cellsPerWord": 79,
+              "wordFailure": [
+                0.0000747039854023,
+                7.86295991756e-8,
+                7.90339384897e-11,
+                7.90744926322e-14
+              ],
+              "guaranteedFlagged": [
+                0.0000732889119088,
+                7.84802478024e-8,
+                7.9018922492e-11,
+                7.90729902214e-14
+              ],
+              "beyondGuarantee": [
+                0.00000141507349348,
+                1.49351373238e-10,
+                1.5015997773e-14,
+                1.50241085272e-18
+              ],
+              "display": [
+                "7.47e-5",
+                "7.86e-8",
+                "7.90e-11",
+                "7.91e-14"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "redundant",
+          "cellsPerBit": 2,
+          "worstCaseBitFormula": "p^2",
+          "bitFailure": {
+            "stored1": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "stored0": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worst": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "display": [
+              "1.00e-6",
+              "1.00e-8",
+              "1.00e-10",
+              "1.00e-12"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 2,
+              "cellsPerWord": 128,
+              "wordFailure": [
+                0.0000639979840417,
+                6.399997984e-7,
+                6.39999997984e-9,
+                6.3999999998e-11
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.0000639979840417,
+                6.399997984e-7,
+                6.39999997984e-9,
+                6.3999999998e-11
+              ],
+              "display": [
+                "6.40e-5",
+                "6.40e-7",
+                "6.40e-9",
+                "6.40e-11"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 2.25,
+              "cellsPerWord": 144,
+              "wordFailure": [
+                2.55588072309e-9,
+                2.5559988072e-13,
+                2.55599998807e-17,
+                2.55599999988e-21
+              ],
+              "guaranteedFlagged": [
+                2.55582108617e-9,
+                2.5559982108e-13,
+                2.55599998211e-17,
+                2.55599999982e-21
+              ],
+              "beyondGuarantee": [
+                5.96369137139e-14,
+                5.96399691363e-20,
+                5.96399996914e-26,
+                5.96399999969e-32
+              ],
+              "display": [
+                "2.56e-9",
+                "2.56e-13",
+                "2.56e-17",
+                "2.56e-21"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 2.46875,
+              "cellsPerWord": 158,
+              "wordFailure": [
+                7.90744926322e-14,
+                7.9078954925e-20,
+                7.90789995492e-26,
+                7.90789999955e-32
+              ],
+              "guaranteedFlagged": [
+                7.90729902214e-14,
+                7.90789399e-20,
+                7.9078999399e-26,
+                7.9078999994e-32
+              ],
+              "beyondGuarantee": [
+                1.50241085272e-18,
+                1.5025000985e-26,
+                1.50250099098e-34,
+                1.50250099991e-42
+              ],
+              "display": [
+                "7.91e-14",
+                "7.91e-20",
+                "7.91e-26",
+                "7.91e-32"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "differential",
+          "cellsPerBit": 2,
+          "worstCaseBitFormula": "p",
+          "bitFailure": {
+            "stored1": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "stored0": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "worst": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "display": [
+              "1.00e-3",
+              "1.00e-4",
+              "1.00e-5",
+              "1.00e-6"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 2,
+              "cellsPerWord": 128,
+              "wordFailure": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "display": [
+                "6.20e-2",
+                "6.38e-3",
+                "6.40e-4",
+                "6.40e-5"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 2.25,
+              "cellsPerWord": 144,
+              "wordFailure": [
+                0.00243975117626,
+                0.0000254410280781,
+                2.55480750858e-7,
+                2.55588072309e-9
+              ],
+              "guaranteedFlagged": [
+                0.00238311513754,
+                0.0000253816958772,
+                2.55421141713e-7,
+                2.55582108617e-9
+              ],
+              "beyondGuarantee": [
+                0.0000566360387226,
+                5.93322009325e-8,
+                5.96091446934e-11,
+                5.96369137139e-14
+              ],
+              "display": [
+                "2.44e-3",
+                "2.54e-5",
+                "2.55e-7",
+                "2.56e-9"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 2.46875,
+              "cellsPerWord": 158,
+              "wordFailure": [
+                0.0000747039854023,
+                7.86295991756e-8,
+                7.90339384897e-11,
+                7.90744926322e-14
+              ],
+              "guaranteedFlagged": [
+                0.0000732889119088,
+                7.84802478024e-8,
+                7.9018922492e-11,
+                7.90729902214e-14
+              ],
+              "beyondGuarantee": [
+                0.00000141507349348,
+                1.49351373238e-10,
+                1.5015997773e-14,
+                1.50241085272e-18
+              ],
+              "display": [
+                "7.47e-5",
+                "7.86e-8",
+                "7.90e-11",
+                "7.91e-14"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "differential-redundant",
+          "cellsPerBit": 4,
+          "worstCaseBitFormula": "p^2",
+          "bitFailure": {
+            "stored1": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "stored0": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "worst": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "display": [
+              "1.00e-6",
+              "1.00e-8",
+              "1.00e-10",
+              "1.00e-12"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 4,
+              "cellsPerWord": 256,
+              "wordFailure": [
+                0.0000639979840417,
+                6.399997984e-7,
+                6.39999997984e-9,
+                6.3999999998e-11
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.0000639979840417,
+                6.399997984e-7,
+                6.39999997984e-9,
+                6.3999999998e-11
+              ],
+              "display": [
+                "6.40e-5",
+                "6.40e-7",
+                "6.40e-9",
+                "6.40e-11"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 4.5,
+              "cellsPerWord": 288,
+              "wordFailure": [
+                2.55588072309e-9,
+                2.5559988072e-13,
+                2.55599998807e-17,
+                2.55599999988e-21
+              ],
+              "guaranteedFlagged": [
+                2.55582108617e-9,
+                2.5559982108e-13,
+                2.55599998211e-17,
+                2.55599999982e-21
+              ],
+              "beyondGuarantee": [
+                5.96369137139e-14,
+                5.96399691363e-20,
+                5.96399996914e-26,
+                5.96399999969e-32
+              ],
+              "display": [
+                "2.56e-9",
+                "2.56e-13",
+                "2.56e-17",
+                "2.56e-21"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 4.9375,
+              "cellsPerWord": 316,
+              "wordFailure": [
+                7.90744926322e-14,
+                7.9078954925e-20,
+                7.90789995492e-26,
+                7.90789999955e-32
+              ],
+              "guaranteedFlagged": [
+                7.90729902214e-14,
+                7.90789399e-20,
+                7.9078999399e-26,
+                7.9078999994e-32
+              ],
+              "beyondGuarantee": [
+                1.50241085272e-18,
+                1.5025000985e-26,
+                1.50250099098e-34,
+                1.50250099991e-42
+              ],
+              "display": [
+                "7.91e-14",
+                "7.91e-20",
+                "7.91e-26",
+                "7.91e-32"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "map",
+          "cellsPerBit": 3,
+          "worstCaseBitFormula": "3p^2 - 2p^3",
+          "bitFailure": {
+            "stored1": [
+              0.000002998,
+              2.9998e-8,
+              2.99998e-10,
+              2.999998e-12
+            ],
+            "stored0": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worst": [
+              0.000002998,
+              2.9998e-8,
+              2.99998e-10,
+              2.999998e-12
+            ],
+            "display": [
+              "3.00e-6",
+              "3.00e-8",
+              "3.00e-10",
+              "3.00e-12"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 3,
+              "cellsPerWord": 192,
+              "wordFailure": [
+                0.000191853881307,
+                0.00000191987018584,
+                1.91998718186e-8,
+                1.91999871982e-10
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.000191853881307,
+                0.00000191987018584,
+                1.91998718186e-8,
+                1.91999871982e-10
+              ],
+              "display": [
+                "1.92e-4",
+                "1.92e-6",
+                "1.92e-8",
+                "1.92e-10"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 3.375,
+              "cellsPerWord": 216,
+              "wordFailure": [
+                2.29701243501e-8,
+                2.30009007031e-12,
+                2.3003692959e-16,
+                2.30039693248e-20
+              ],
+              "guaranteedFlagged": [
+                2.29685175379e-8,
+                2.30008846036e-12,
+                2.30036927979e-16,
+                2.30039693232e-20
+              ],
+              "beyondGuarantee": [
+                1.60681227691e-12,
+                1.60995546618e-18,
+                1.61024776962e-24,
+                1.61027677919e-30
+              ],
+              "display": [
+                "2.30e-8",
+                "2.30e-12",
+                "2.30e-16",
+                "2.30e-20"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 3.703125,
+              "cellsPerWord": 237,
+              "wordFailure": [
+                2.13050147786e-12,
+                2.13470235177e-18,
+                2.13509026111e-24,
+                2.13512872937e-30
+              ],
+              "guaranteedFlagged": [
+                2.13038012133e-12,
+                2.13470113507e-18,
+                2.13509024894e-24,
+                2.13512872925e-30
+              ],
+              "beyondGuarantee": [
+                1.21356533658e-16,
+                1.21669911232e-24,
+                1.2169933344e-32,
+                1.21702256438e-40
+              ],
+              "display": [
+                "2.13e-12",
+                "2.13e-18",
+                "2.14e-24",
+                "2.14e-30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symmetric",
+      "rho": 1,
+      "rows": [
+        {
+          "scheme": "single",
+          "cellsPerBit": 1,
+          "worstCaseBitFormula": "p",
+          "bitFailure": {
+            "stored1": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "stored0": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "worst": [
+              0.001,
+              0.0001,
+              0.00001,
+              0.000001
+            ],
+            "display": [
+              "1.00e-3",
+              "1.00e-4",
+              "1.00e-5",
+              "1.00e-6"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 1,
+              "cellsPerWord": 64,
+              "wordFailure": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
+              ],
+              "display": [
+                "6.20e-2",
+                "6.38e-3",
+                "6.40e-4",
+                "6.40e-5"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 1.125,
+              "cellsPerWord": 72,
+              "wordFailure": [
+                0.00243975117626,
+                0.0000254410280781,
+                2.55480750858e-7,
+                2.55588072309e-9
+              ],
+              "guaranteedFlagged": [
+                0.00238311513754,
+                0.0000253816958772,
+                2.55421141713e-7,
+                2.55582108617e-9
+              ],
+              "beyondGuarantee": [
+                0.0000566360387226,
+                5.93322009325e-8,
+                5.96091446934e-11,
+                5.96369137139e-14
+              ],
+              "display": [
+                "2.44e-3",
+                "2.54e-5",
+                "2.55e-7",
+                "2.56e-9"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 1.234375,
+              "cellsPerWord": 79,
+              "wordFailure": [
+                0.0000747039854023,
+                7.86295991756e-8,
+                7.90339384897e-11,
+                7.90744926322e-14
+              ],
+              "guaranteedFlagged": [
+                0.0000732889119088,
+                7.84802478024e-8,
+                7.9018922492e-11,
+                7.90729902214e-14
+              ],
+              "beyondGuarantee": [
+                0.00000141507349348,
+                1.49351373238e-10,
+                1.5015997773e-14,
+                1.50241085272e-18
+              ],
+              "display": [
+                "7.47e-5",
+                "7.86e-8",
+                "7.90e-11",
+                "7.91e-14"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "redundant",
+          "cellsPerBit": 2,
+          "worstCaseBitFormula": "2p - p^2",
+          "bitFailure": {
+            "stored1": [
+              0.000001,
+              1e-8,
+              1e-10,
+              1e-12
+            ],
+            "stored0": [
+              0.001999,
+              0.00019999,
+              0.0000199999,
+              0.000001999999
+            ],
+            "worst": [
+              0.001999,
+              0.00019999,
+              0.0000199999,
+              0.000001999999
+            ],
+            "display": [
+              "2.00e-3",
+              "2.00e-4",
+              "2.00e-5",
+              "2.00e-6"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 2,
+              "cellsPerWord": 128,
+              "wordFailure": [
+                0.120202967236,
+                0.0127190603118,
+                0.00127918754127,
+                0.000127991872341
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.120202967236,
+                0.0127190603118,
+                0.00127918754127,
+                0.000127991872341
+              ],
+              "display": [
+                "1.20e-1",
+                "1.27e-2",
+                "1.28e-3",
+                "1.28e-4"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 2.25,
+              "cellsPerWord": 144,
+              "wordFailure": [
+                0.00930851472611,
+                0.000101280598734,
+                0.00000102143604397,
+                1.02230355868e-8
+              ],
+              "guaranteedFlagged": [
+                0.00887881054902,
+                0.000100808460746,
+                0.00000102095942467,
+                1.02225585169e-8
+              ],
+              "beyondGuarantee": [
+                0.000429704177087,
+                4.72137988511e-7,
+                4.76619302443e-10,
+                4.77069905185e-13
+              ],
+              "display": [
+                "9.31e-3",
+                "1.01e-4",
+                "1.02e-6",
+                "1.02e-8"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 2.46875,
+              "cellsPerWord": 158,
+              "wordFailure": [
+                0.000563852052284,
+                6.25369631362e-7,
+                6.31901757043e-10,
+                6.32558935476e-13
+              ],
+              "guaranteedFlagged": [
+                0.000542567482102,
+                6.2299477423e-7,
+                6.31661649986e-10,
+                6.32534898392e-13
+              ],
+              "beyondGuarantee": [
+                0.0000212845701822,
+                2.37485713109e-9,
+                2.40107056869e-13,
+                2.40370833032e-17
+              ],
+              "display": [
+                "5.64e-4",
+                "6.25e-7",
+                "6.32e-10",
+                "6.33e-13"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "differential",
+          "cellsPerBit": 2,
+          "worstCaseBitFormula": "2p - p^2",
+          "bitFailure": {
+            "stored1": [
+              0.001999,
+              0.00019999,
+              0.0000199999,
+              0.000001999999
+            ],
+            "stored0": [
+              0.001999,
+              0.00019999,
+              0.0000199999,
+              0.000001999999
+            ],
+            "worst": [
+              0.001999,
+              0.00019999,
+              0.0000199999,
+              0.000001999999
+            ],
+            "display": [
+              "2.00e-3",
+              "2.00e-4",
+              "2.00e-5",
+              "2.00e-6"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 2,
+              "cellsPerWord": 128,
+              "wordFailure": [
+                0.120202967236,
+                0.0127190603118,
+                0.00127918754127,
+                0.000127991872341
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.120202967236,
+                0.0127190603118,
+                0.00127918754127,
+                0.000127991872341
+              ],
+              "display": [
+                "1.20e-1",
+                "1.27e-2",
+                "1.28e-3",
+                "1.28e-4"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 2.25,
+              "cellsPerWord": 144,
+              "wordFailure": [
+                0.00930851472611,
+                0.000101280598734,
+                0.00000102143604397,
+                1.02230355868e-8
+              ],
+              "guaranteedFlagged": [
+                0.00887881054902,
+                0.000100808460746,
+                0.00000102095942467,
+                1.02225585169e-8
+              ],
+              "beyondGuarantee": [
+                0.000429704177087,
+                4.72137988511e-7,
+                4.76619302443e-10,
+                4.77069905185e-13
+              ],
+              "display": [
+                "9.31e-3",
+                "1.01e-4",
+                "1.02e-6",
+                "1.02e-8"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 2.46875,
+              "cellsPerWord": 158,
+              "wordFailure": [
+                0.000563852052284,
+                6.25369631362e-7,
+                6.31901757043e-10,
+                6.32558935476e-13
+              ],
+              "guaranteedFlagged": [
+                0.000542567482102,
+                6.2299477423e-7,
+                6.31661649986e-10,
+                6.32534898392e-13
+              ],
+              "beyondGuarantee": [
+                0.0000212845701822,
+                2.37485713109e-9,
+                2.40107056869e-13,
+                2.40370833032e-17
+              ],
+              "display": [
+                "5.64e-4",
+                "6.25e-7",
+                "6.32e-10",
+                "6.33e-13"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "differential-redundant",
+          "cellsPerBit": 4,
+          "worstCaseBitFormula": "6p^2 - 8p^3 + 3p^4",
+          "bitFailure": {
+            "stored1": [
+              0.000005992003,
+              5.99920003e-8,
+              5.9999200003e-10,
+              5.999992e-12
+            ],
+            "stored0": [
+              0.000005992003,
+              5.99920003e-8,
+              5.9999200003e-10,
+              5.999992e-12
+            ],
+            "worst": [
+              0.000005992003,
+              5.99920003e-8,
+              5.9999200003e-10,
+              5.999992e-12
+            ],
+            "display": [
+              "5.99e-6",
+              "6.00e-8",
+              "6.00e-10",
+              "6.00e-12"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 4,
+              "cellsPerWord": 256,
+              "wordFailure": [
+                0.000383415818297,
+                0.00000383948076354,
+                3.83994872762e-8,
+                3.83999487928e-10
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.000383415818297,
+                0.00000383948076354,
+                3.83994872762e-8,
+                3.83999487928e-10
+              ],
+              "display": [
+                "3.83e-4",
+                "3.84e-6",
+                "3.84e-8",
+                "3.84e-10"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 4.5,
+              "cellsPerWord": 288,
+              "wordFailure": [
+                9.17452218576e-8,
+                9.19912074145e-12,
+                9.20135436892e-16,
+                9.20157545985e-20
+              ],
+              "guaranteedFlagged": [
+                9.17323950366e-8,
+                9.1991078644e-12,
+                9.2013542401e-16,
+                9.20157545856e-20
+              ],
+              "beyondGuarantee": [
+                1.28268209819e-11,
+                1.28770480062e-17,
+                1.28817243192e-23,
+                1.28821884671e-29
+              ],
+              "display": [
+                "9.17e-8",
+                "9.20e-12",
+                "9.20e-16",
+                "9.20e-20"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 4.9375,
+              "cellsPerWord": 316,
+              "wordFailure": [
+                1.70070467583e-11,
+                1.70741743555e-17,
+                1.7080380185e-23,
+                1.708099567e-29
+              ],
+              "guaranteedFlagged": [
+                1.70051105739e-11,
+                1.70741548936e-17,
+                1.70803799903e-23,
+                1.70809956681e-29
+              ],
+              "beyondGuarantee": [
+                1.93618442109e-15,
+                1.94619600854e-23,
+                1.9471373755e-31,
+                1.94723091004e-39
+              ],
+              "display": [
+                "1.70e-11",
+                "1.71e-17",
+                "1.71e-23",
+                "1.71e-29"
+              ]
+            }
+          ]
+        },
+        {
+          "scheme": "map",
+          "cellsPerBit": 3,
+          "worstCaseBitFormula": "3p^2 - 2p^3",
+          "bitFailure": {
+            "stored1": [
+              0.000002998,
+              2.9998e-8,
+              2.99998e-10,
+              2.999998e-12
+            ],
+            "stored0": [
+              0.000002998,
+              2.9998e-8,
+              2.99998e-10,
+              2.999998e-12
+            ],
+            "worst": [
+              0.000002998,
+              2.9998e-8,
+              2.99998e-10,
+              2.999998e-12
+            ],
+            "display": [
+              "3.00e-6",
+              "3.00e-8",
+              "3.00e-10",
+              "3.00e-12"
+            ]
+          },
+          "ecc": [
+            {
+              "id": "none",
+              "cellsPerDataBit": 3,
+              "cellsPerWord": 192,
+              "wordFailure": [
+                0.000191853881307,
+                0.00000191987018584,
+                1.91998718186e-8,
+                1.91999871982e-10
+              ],
+              "guaranteedFlagged": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "beyondGuarantee": [
+                0.000191853881307,
+                0.00000191987018584,
+                1.91998718186e-8,
+                1.91999871982e-10
+              ],
+              "display": [
+                "1.92e-4",
+                "1.92e-6",
+                "1.92e-8",
+                "1.92e-10"
+              ]
+            },
+            {
+              "id": "secded",
+              "cellsPerDataBit": 3.375,
+              "cellsPerWord": 216,
+              "wordFailure": [
+                2.29701243501e-8,
+                2.30009007031e-12,
+                2.3003692959e-16,
+                2.30039693248e-20
+              ],
+              "guaranteedFlagged": [
+                2.29685175379e-8,
+                2.30008846036e-12,
+                2.30036927979e-16,
+                2.30039693232e-20
+              ],
+              "beyondGuarantee": [
+                1.60681227691e-12,
+                1.60995546618e-18,
+                1.61024776962e-24,
+                1.61027677919e-30
+              ],
+              "display": [
+                "2.30e-8",
+                "2.30e-12",
+                "2.30e-16",
+                "2.30e-20"
+              ]
+            },
+            {
+              "id": "dected",
+              "cellsPerDataBit": 3.703125,
+              "cellsPerWord": 237,
+              "wordFailure": [
+                2.13050147786e-12,
+                2.13470235177e-18,
+                2.13509026111e-24,
+                2.13512872937e-30
+              ],
+              "guaranteedFlagged": [
+                2.13038012133e-12,
+                2.13470113507e-18,
+                2.13509024894e-24,
+                2.13512872925e-30
+              ],
+              "beyondGuarantee": [
+                1.21356533658e-16,
+                1.21669911232e-24,
+                1.2169933344e-32,
+                1.21702256438e-40
+              ],
+              "display": [
+                "2.13e-12",
+                "2.13e-18",
+                "2.14e-24",
+                "2.14e-30"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mapWeightingExamples": {
+    "note": "Three cells per bit. A weight of null is infinite (q = 0). average assumes equal priors for a stored 1 and a stored 0.",
+    "p": 0.0001,
+    "rows": [
+      {
+        "q": 0,
+        "rules": [
+          {
+            "weighting": "llr",
+            "weightProgrammedReading": null,
+            "weightUnprogrammedReading": 9.21034,
+            "decideProgrammedAtCount": 1,
+            "stored1": 1e-12,
+            "stored0": 0,
+            "average": 5e-13
+          },
+          {
+            "weighting": "equal",
+            "weightProgrammedReading": 1,
+            "weightUnprogrammedReading": 1,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 0,
+            "average": 1.4999e-8
+          }
+        ]
+      },
+      {
+        "q": 1e-9,
+        "rules": [
+          {
+            "weighting": "llr",
+            "weightProgrammedReading": 20.723166,
+            "weightUnprogrammedReading": 9.21034,
+            "decideProgrammedAtCount": 1,
+            "stored1": 1e-12,
+            "stored0": 2.999999997e-9,
+            "average": 1.5004999985e-9
+          },
+          {
+            "weighting": "equal",
+            "weightProgrammedReading": 1,
+            "weightUnprogrammedReading": 1,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 2.999999998e-18,
+            "average": 1.49990000015e-8
+          }
+        ]
+      },
+      {
+        "q": 0.000001,
+        "rules": [
+          {
+            "weighting": "llr",
+            "weightProgrammedReading": 13.815411,
+            "weightUnprogrammedReading": 9.210339,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 2.999998e-12,
+            "average": 1.5000499999e-8
+          },
+          {
+            "weighting": "equal",
+            "weightProgrammedReading": 1,
+            "weightUnprogrammedReading": 1,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 2.999998e-12,
+            "average": 1.5000499999e-8
+          }
+        ]
+      },
+      {
+        "q": 0.0001,
+        "rules": [
+          {
+            "weighting": "llr",
+            "weightProgrammedReading": 9.21024,
+            "weightUnprogrammedReading": 9.21024,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 2.9998e-8,
+            "average": 2.9998e-8
+          },
+          {
+            "weighting": "equal",
+            "weightProgrammedReading": 1,
+            "weightUnprogrammedReading": 1,
+            "decideProgrammedAtCount": 2,
+            "stored1": 2.9998e-8,
+            "stored0": 2.9998e-8,
+            "average": 2.9998e-8
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "method": "Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.",
+    "relativeTolerance": 1e-10,
+    "valuesChecked": 496
+  }
+}
