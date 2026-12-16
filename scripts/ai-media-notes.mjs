@@ -19,6 +19,7 @@ export const AI_MEDIA_NOTE_PAGES = {
   'oip-secure-storage.html': {share: ['oip-secure-storage-cover-v1-1440.webp']},
   'reliability-nvm.html': {share: ['silicon-ip-panorama-v2.webp']},
   'security-assurance.html': {share: ['assurance-evidence-v1.webp']},
+  'security-rot-caliptra-opentitan.html': {share: ['architecture-subsystem-v1.webp']},
   'specialty-nvm.html': {share: ['specialty-foundry-v1.webp']},
   'sram-repair.html': {share: ['silicon-ip-panorama-v2.webp']},
   'whitepaper/index.html': {share: ['nvm-state-atlas-hero-r17.webp']},

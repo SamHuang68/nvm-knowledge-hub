@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "70533e9da031f9169e8e",
+  "version": "c4abd064a7e5427be8c4",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -142,6 +142,8 @@ self.NVMOfflineManifest = {
     "search-controller.js",
     "secure-storage.html",
     "security-assurance.html",
+    "security-rot-caliptra-opentitan.css",
+    "security-rot-caliptra-opentitan.html",
     "site-language.js",
     "site-shell.css",
     "site.webmanifest",
@@ -265,7 +267,7 @@ self.NVMOfflineManifest = {
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
-    "index.html": "3614f7108a68ff35d714a064b9a463b28a9bc422794a26b7f9b477c732b42f29",
+    "index.html": "216d80e9a4596f1c109ee963dbf98f33ace834a9555f719dd128aaf079771399",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "fdba4eb1a1c6a578c30bb72b9f79316a442557939c3b44ec62789b1ead374257",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
@@ -319,10 +321,12 @@ self.NVMOfflineManifest = {
     "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
-    "research.js": "7d9f0103a110ecb4bdcbfaa9ab0d51b64beffb2e22a6d1c1683c3e1bce4f1d61",
+    "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
     "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
     "secure-storage.html": "e68667f70a7625cc6393358c8352afddb0eb2c02a7200681aa4bf6fa5d5079b4",
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
+    "security-rot-caliptra-opentitan.css": "2b8dcc853227ad405fcc778050e8c59106a98a79c755e47669f23e7a0d843b3e",
+    "security-rot-caliptra-opentitan.html": "7e68616ef208ee88a3de6d5583c43e9e666e16f1d51a3fd24d88f4085ccd831c",
     "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
@@ -362,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42739821
+  "totalBytes": 42911689
 };
