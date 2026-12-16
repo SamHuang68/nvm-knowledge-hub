@@ -20,14 +20,16 @@
       ],
       "changes": [
         "data/offline-manifest.js",
+        "research.js",
         "scripts/ai-media-notes.mjs"
       ],
       "inputs": [
         "data/offline-manifest.js",
+        "research.js",
         "scripts/ai-media-notes.mjs",
         "scripts/check-js-syntax.mjs"
       ],
-      "reason": "重新產生的離線清單與新增 Security 頁分享圖對照的 AI 媒體說明清單可解析。",
+      "reason": "重新產生的離線清單、新增 Security 頁分享圖對照的 AI 媒體說明清單，以及改為採用頁面英文標題的 research.js 可解析。",
       "prepare": [
         "node"
       ],
@@ -277,18 +279,20 @@
       ],
       "changes": [
         "data/offline-manifest.js",
+        "research.js",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
         "data/offline-manifest.js",
         "index.html",
+        "research.js",
         "scripts/build-offline-manifest.mjs",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html",
         "sw.js"
       ],
-      "reason": "離線清單包含新增的 Security 頁面與樣式，雜湊與內容一致。",
+      "reason": "離線清單包含新增的 Security 頁面與樣式，以及修改後的 research.js，雜湊與內容一致。",
       "prepare": [
         "node"
       ],
@@ -336,6 +340,7 @@
         "scripts/verify-light-theme.mjs"
       ],
       "changes": [
+        "research.js",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -343,13 +348,14 @@
         "data/public-routes.json",
         "package-lock.json",
         "package.json",
+        "research.js",
         "scripts/public-routes.mjs",
         "scripts/test-server.mjs",
         "scripts/verify-light-theme.mjs",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
       ],
-      "reason": "security-rot-caliptra-opentitan.html 在 1440 與 390 寬度實際渲染為淡色底，語言切換鈕對比足夠。",
+      "reason": "security-rot-caliptra-opentitan.html（載入修改後的 research.js）在 1440 與 390 寬度實際渲染為淡色底，語言切換鈕對比足夠。",
       "prepare": [
         "node",
         "browser"
@@ -368,18 +374,52 @@
         "scripts/verify-theme-toggle.mjs"
       ],
       "changes": [
+        "research.js",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
         "package-lock.json",
         "package.json",
+        "research.js",
         "scripts/test-server.mjs",
         "scripts/verify-theme-toggle.mjs",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
       ],
-      "reason": "security-rot-caliptra-opentitan.html 在多種寬度、雙語與日／夜模式下頁首與版面無重疊或溢出。",
+      "reason": "security-rot-caliptra-opentitan.html（載入修改後的 research.js）在多種寬度、雙語與日／夜模式下頁首與版面無重疊或溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁標題修正回歸",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-theme-toggle.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "changes": [
+        "research.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "reason": "research.js 改為採用頁面宣告的英文標題後，同樣載入 research.js 的 reliability-nvm.html 在多種寬度、雙語與日／夜模式下版面仍無重疊或溢出。",
       "prepare": [
         "node",
         "browser"
