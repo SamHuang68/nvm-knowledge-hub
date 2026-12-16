@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "f7863ee5169463c8adde",
+  "version": "70533e9da031f9169e8e",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -133,6 +133,10 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js",
     "reading-controls.css",
     "reading-controls.js",
+    "reliability-nvm-model.js",
+    "reliability-nvm.css",
+    "reliability-nvm.html",
+    "reliability-nvm.js",
     "research.css",
     "research.js",
     "search-controller.js",
@@ -261,7 +265,7 @@ self.NVMOfflineManifest = {
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
-    "index.html": "96dbb6517b572bc18f5c55b765332234e4f9a0ac69a74fae032cc2b6c65e989c",
+    "index.html": "3614f7108a68ff35d714a064b9a463b28a9bc422794a26b7f9b477c732b42f29",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "fdba4eb1a1c6a578c30bb72b9f79316a442557939c3b44ec62789b1ead374257",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
@@ -310,6 +314,10 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js": "39b50505e1ea63e40713ed07115c51e492a8c03e7db99d00cb0f5b6563ac01d6",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
+    "reliability-nvm-model.js": "fd037e30d964023b1f5f8c62a5e39f683db6e230a0e06eca2761014b28ef1b2b",
+    "reliability-nvm.css": "fc85b61bb7bb68afec0fe98cbfcf7f6015375afc035129003baeaa67d7e2db43",
+    "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
+    "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
     "research.js": "7d9f0103a110ecb4bdcbfaa9ab0d51b64beffb2e22a6d1c1683c3e1bce4f1d61",
     "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
@@ -354,5 +362,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42588135
+  "totalBytes": 42739821
 };
