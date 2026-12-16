@@ -2,11 +2,8 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "cc24d783928b4261da516e28c06e444144bc12bc",
-  "documentation": [
-    "README.md",
-    "docs/網站分階段優化紀錄-20261008.md"
-  ],
+  "baseCommit": "1a166690b1ca29b6c5e9c9ca1ca4c739d0c1a840",
+  "documentation": [],
   "cases": [
     {
       "id": "JS 語法",
@@ -19,20 +16,57 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "scripts/check-site-ia.mjs"
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/ai-media-notes.mjs",
+        "scripts/compute-reliability-ecc.mjs"
       ],
       "inputs": [
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/ai-media-notes.mjs",
         "scripts/check-js-syntax.mjs",
-        "scripts/check-site-ia.mjs"
+        "scripts/compute-reliability-ecc.mjs"
       ],
-      "reason": "修改後的資訊架構檢查可解析。",
+      "reason": "新增的 Reliability 計算器、模型、表格產生腳本與修改的 AI 媒體說明對照及離線清單可解析。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 300
     },
     {
-      "id": "資訊架構",
+      "id": "Reliability 表格與模型一致",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/compute-reliability-ecc.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "changes": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "inputs": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "reason": "reliability-nvm.html 四個表格區塊與 data/reliability-ecc-table.json 等於模型重算結果，且與精確枚舉一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "資訊架構與動態錨點",
       "kind": "command",
       "command": [
         "node",
@@ -42,18 +76,24 @@
         "scripts/check-site-ia.mjs"
       ],
       "changes": [
-        "scripts/check-site-ia.mjs"
+        "data/nvm-knowledge-catalog.json",
+        "data/public-routes.json",
+        "index.html",
+        "llms.txt",
+        "reliability-nvm.html"
       ],
       "inputs": [
-        "hub-story-maps.js",
+        "data/nvm-knowledge-catalog.json",
+        "data/public-routes.json",
         "index.html",
+        "llms.txt",
         "package-lock.json",
         "package.json",
+        "reliability-nvm.html",
         "scripts/check-site-ia.mjs",
-        "site-language.js",
-        "technology-comparison.html"
+        "scripts/public-routes.mjs"
       ],
-      "reason": "動態錨點改為 load 後再等網路靜止才讀 DOM，不再於 DOMContentLoaded 前誤報缺漏；全站參照與錨點仍有效。",
+      "reason": "reliability-nvm.html 已宣告為公開頁面，品牌首頁連結、站內參照與錨點有效，首頁技術基礎層有 F6 入口。",
       "prepare": [
         "node",
         "browser"
@@ -61,28 +101,273 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "發布來源紀錄",
+      "id": "雙語靜態投影",
       "kind": "command",
       "command": [
         "node",
-        "scripts/build-release-lineage.mjs",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "index.html",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "新頁面英文投影不含中文，雙語屬性成對，計算器不在無語言條件下寫入中文。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "首頁目錄生成同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-knowledge-hub-home.mjs",
         "--check"
       ],
       "targets": [
-        "scripts/build-release-lineage.mjs"
+        "scripts/build-knowledge-hub-home.mjs"
       ],
       "changes": [
-        "data/release-lineage.json"
+        "data/nvm-knowledge-catalog.json",
+        "index.html"
       ],
       "inputs": [
-        "data/release-lineage.json",
-        "scripts/build-release-lineage.mjs"
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs"
       ],
-      "reason": "合併 main（cc24d78）後重新產生本機來源紀錄；確認紀錄綁定的來源集合雜湊與目前提交一致。",
+      "reason": "首頁由目錄生成的 F6 Reliability 入口與目錄資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "sitemap 與安全標頭",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "targets": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html",
+        "sitemap.xml"
+      ],
+      "inputs": [
+        "404.html",
+        "_headers",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-sitemap-headers.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "sitemap.xml",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tools/whitepaper-studio/index.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "sitemap 新增的 reliability-nvm.html 網址與該頁 canonical 一致，lastmod 格式正確且不在未來。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 120
+    },
+    {
+      "id": "AI 媒體說明同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-ai-media-notes.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-ai-media-notes.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html",
+        "scripts/ai-media-notes.mjs"
+      ],
+      "inputs": [
+        "reliability-nvm.html",
+        "scripts/ai-media-notes.mjs",
+        "scripts/build-ai-media-notes.mjs"
+      ],
+      "reason": "reliability-nvm.html 已登記分享圖，頁尾 AI 媒體說明標記區段與媒體清單同步。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "共用樣式區塊同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-shared-styles.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-shared-styles.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "reliability-nvm.html",
+        "scripts/build-shared-styles.mjs",
+        "scripts/hub-shared-styles.mjs"
+      ],
+      "reason": "新頁面的共用樣式標記區塊與 site-language.js 的規則一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "index.html",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/build-offline-manifest.mjs",
+        "sw.js"
+      ],
+      "reason": "離線清單包含新增的 reliability-nvm 頁面、樣式、計算器與模型，雜湊與內容一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布閘門檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "index.html",
+        "reliability-nvm.html",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "新頁面的 POV 綁定、淡色宣告、canonical 與標題標點符合發布閘門。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "新頁面淡色主題與跨寬度渲染",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.css",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "reason": "reliability-nvm.html 在 1440 與 390 寬度實際渲染為淡色底，語言切換鈕對比足夠。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "新頁面跨寬度與日夜模式版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-theme-toggle.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "reason": "reliability-nvm.html 在多種寬度、雙語與日／夜模式下頁首與版面無重疊或溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
     }
   ]
 }
