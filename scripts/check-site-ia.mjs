@@ -230,8 +230,14 @@ export async function inspectSite(siteRoot = root) {
         page.on("pageerror", error => errors.push(error.message));
         try {
           const url = `${origin}${publicBase.pathname}${reference.target.split("/").map(encodeURIComponent).join("/")}${reference.search}#${encodeURIComponent(reference.fragment)}`;
-          const response = await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
+          // 只等 networkidle 不夠：大頁面解析較久時，網路可能在 DOMContentLoaded 之前就靜止 500 ms，
+          // 而 site-language.js 在 DOMContentLoaded 才插入建立動態錨點的腳本（例如 hub-story-maps.js）。
+          // 先等 load（DOMContentLoaded 前插入的腳本都已執行），再等其後的請求靜止，才讀一次 DOM。
+          const response = await page.goto(url, { waitUntil: "load", timeout: 30000 });
           if (!response?.ok()) throw new Error(`HTTP ${response?.status() ?? "無回應"}`);
+          await page.waitForLoadState("networkidle", { timeout: 15000 });
+          const readyState = await page.evaluate(() => document.readyState);
+          if (readyState !== "complete") throw new Error(`頁面尚未載入完成（readyState=${readyState}），不可據此判定錨點缺漏`);
           const rendered = parseHtml(await page.content());
           renderedRoutes += 1;
           if (!rendered.ids.has(reference.fragment)) fail(`${reference.from}：${reference.value} → ${reference.target} 缺少錨點 #${reference.fragment}（執行後 DOM 亦不存在）`);
