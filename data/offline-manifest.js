@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "c4abd064a7e5427be8c4",
+  "version": "240f16de40ae11a39e11",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -322,7 +322,7 @@ self.NVMOfflineManifest = {
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
-    "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
+    "search-controller.js": "328661f623685611b7beb2829a406da98892b3820f1fdc2157e884ec3fee6604",
     "secure-storage.html": "e68667f70a7625cc6393358c8352afddb0eb2c02a7200681aa4bf6fa5d5079b4",
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
     "security-rot-caliptra-opentitan.css": "2b8dcc853227ad405fcc778050e8c59106a98a79c755e47669f23e7a0d843b3e",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42911689
+  "totalBytes": 42912889
 };
