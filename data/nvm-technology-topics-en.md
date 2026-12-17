@@ -22295,7 +22295,7 @@ Legacy dossier · front-page verified
 - **Recorded Status**: Recorded active (Recorded term date: Not determined in this review)
 - **Category & Generation**: Memory Device and Diode Selector · I-fuse® 1R1D Diode Selector Architecture · 2016 Grant
 - **Priority / Grant**: 2011-02-14 / 2016-08-30
-- **Assignee**: Not printed on the front page
+- **Assignee**: Attopsemi Technology Co., Ltd.(Shine C. Chung)
 - **Technical Problem**: Conventional metal electrical fuses in CMOS logic processes require extra masks or high-voltage devices, and current surge fusing causes micro-cracks or silicon splashing; a junction diode selector is needed to safely drive controlled electromigration.
 - **Product Linkage**: Corresponds to Attopsemi core I-fuse® 1R1D fuse cell and high-density junction diode array architecture.
 - **Inventors**: Shine C. Chung
@@ -22315,7 +22315,7 @@ Legacy dossier · front-page verified
 - **Recorded Status**: Recorded active (Recorded term date: Not determined in this review)
 - **Category & Generation**: FinFET Memory Device · FinFET Advanced Node OTP Architecture · 2016 Grant
 - **Priority / Grant**: 2010-08-20 / 2016-10-04
-- **Assignee**: Not printed on the front page
+- **Assignee**: Attopsemi Technology Co., Ltd.(Shine C. Chung)
 - **Technical Problem**: Under advanced FinFET nodes (e.g. 16nm/12nm/7nm), 3D fin heat dissipation and geometric constraints prevent direct scaling of planar fuse layouts, causing thermal runaway or gate oxide punch-through.
 - **Product Linkage**: Corresponds to Attopsemi I-fuse® IP architecture verified on 12nm and 7nm FinFET advanced nodes.
 - **Inventors**: Shine C. Chung
