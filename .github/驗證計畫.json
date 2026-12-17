@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "62f46164cb03bb869e70c51b4e3bdf9ae9a69da4",
+  "baseCommit": "e13f5a6f20cd8eb4d52a38bf553f0c70f09e0fb1",
   "documentation": [
     "docs/專利地圖修訂紀錄.md"
   ],
@@ -18,9 +18,8 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "data/nvm-search-index.js",
         "data/offline-manifest.js",
-        "scripts/nvm-historical-attribution.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/verify-patent-map-completion.mjs"
       ],
       "inputs": [
@@ -48,7 +47,7 @@
         "scripts/verify-patent-map-completion.mjs",
         "scripts/verify-patent-timeline.mjs"
       ],
-      "reason": "修改後的首頁身分驗證與完成度檢查腳本可解析。",
+      "reason": "受讓人依據呈現與完成度檢查修改後，腳本與離線清單可解析。",
       "prepare": [
         "node"
       ],
@@ -66,15 +65,11 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-search-index.js",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html"
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
         "data/media-manifest.json",
@@ -132,7 +127,7 @@
         "scripts/跨章節引用同步.mjs",
         "visual-tokens.js"
       ],
-      "reason": "兩筆受讓人與歷史分組說明變更後，技術全景與檢索資料重新生成且同步。",
+      "reason": "兩筆只列發明人紀錄的受讓人依據改為在卡片與 Markdown 匯出呈現後，技術全景重新生成且同步。",
       "prepare": [
         "node"
       ],
@@ -149,10 +144,9 @@
         "scripts/專利地圖驗證.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html"
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
         "ai-nvm-node.css",
@@ -218,7 +212,7 @@
         "生命週期圖解.css",
         "章節閱讀導覽.css"
       ],
-      "reason": "US9431127B2、US9460807B2 受讓人依專案擁有者決定補上（非首頁值）；專利地圖生成與雙語卡片契約仍成立。",
+      "reason": "卡片加上受讓人依據說明後，專利地圖生成與雙語卡片契約仍成立。",
       "prepare": [
         "node",
         "browser"
@@ -236,10 +230,9 @@
         "scripts/verify-patent-timeline.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html"
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
         "ai-nvm-node.css",
@@ -305,7 +298,7 @@
         "生命週期圖解.css",
         "章節閱讀導覽.css"
       ],
-      "reason": "兩筆受讓人變更後，專利時間軸仍正確。",
+      "reason": "卡片加上受讓人依據說明後，專利時間軸仍正確。",
       "prepare": [
         "node",
         "browser"
@@ -323,9 +316,11 @@
         "scripts/verify-patent-map-completion.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "scripts/nvm-historical-attribution.mjs",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/verify-patent-map-completion.mjs"
       ],
       "inputs": [
@@ -338,6 +333,8 @@
         "chapter-lens.css",
         "claim-scope.js",
         "data/nvm-patent-discovery-catalog.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
         "editorial-reading-ui.css",
@@ -398,7 +395,7 @@
         "生命週期圖解.css",
         "章節閱讀導覽.css"
       ],
-      "reason": "A2 契約改為：兩筆受讓人為專案擁有者決定的讓與登記值、不列為首頁核對欄位、說明引用 039919/0229。",
+      "reason": "A2 新增受讓人依據須在卡片與 Markdown 匯出呈現；B3 兩次重新導覽改等 load 與篩選狀態，修正 main e13f5a6 上 networkidle 逾時。",
       "prepare": [
         "node",
         "browser"
