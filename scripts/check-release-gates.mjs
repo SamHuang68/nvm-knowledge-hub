@@ -292,6 +292,14 @@ for (const relative of entries.keys()) if (!assetFiles.includes(relative)) failu
 const patentFigures = JSON.parse(fs.readFileSync(path.join(dataDir, "nvm-patent-figures.json"), "utf8"));
 for (const patent of patentFigures.patents ?? []) if (!patent.rights) failures.push(`${patent.id}: patent figures lack a rights statement`);
 
+// 全站搜尋涵蓋：CI 的封裝步驟每次都執行本檔，新增公開頁面若未登錄搜尋主題即失敗。
+try {
+  const { inspectSearchCoverage } = await import("./check-search-coverage.mjs");
+  failures.push(...inspectSearchCoverage(root).failures);
+} catch (error) {
+  failures.push("search coverage check could not run: " + error.message);
+}
+
 if (failures.length) {
   console.error("Release gate failed:\n" + failures.map(item => `- ${item}`).join("\n"));
   process.exit(1);
