@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "0338c940ec265a3b871b",
+  "version": "e5d0925af95ee5f110f3",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -317,7 +317,7 @@ self.NVMOfflineManifest = {
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
     "reliability-nvm-model.js": "fd037e30d964023b1f5f8c62a5e39f683db6e230a0e06eca2761014b28ef1b2b",
-    "reliability-nvm.css": "fc85b61bb7bb68afec0fe98cbfcf7f6015375afc035129003baeaa67d7e2db43",
+    "reliability-nvm.css": "6bfdc84b95be941fcc6edbb0b6bb468dec8a57e2aebfbb40dda6dbdcdbef5baa",
     "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
@@ -325,7 +325,7 @@ self.NVMOfflineManifest = {
     "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
     "secure-storage.html": "e68667f70a7625cc6393358c8352afddb0eb2c02a7200681aa4bf6fa5d5079b4",
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
-    "security-rot-caliptra-opentitan.css": "2b8dcc853227ad405fcc778050e8c59106a98a79c755e47669f23e7a0d843b3e",
+    "security-rot-caliptra-opentitan.css": "35c5875f2e40f2d12e1ea9e300edd113e04e606b9bdb2facd1b87b12892038e2",
     "security-rot-caliptra-opentitan.html": "7e68616ef208ee88a3de6d5583c43e9e666e16f1d51a3fd24d88f4085ccd831c",
     "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42915125
+  "totalBytes": 42931474
 };

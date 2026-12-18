@@ -510,3 +510,388 @@
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================================================
+   Layout pass: section rhythm, card density, label sizes, table scrolling and
+   the calculator grid. Layout only; no content, order or control is changed.
+   The page surface is the literature-paper tone that the shared sheet sets.
+   ========================================================================== */
+
+body.reliability-page {
+  --research-section-space: clamp(40px, 4.4vw, 64px);
+  --rel-surface: #fafaf7;
+  --rel-label-size: 0.8125rem;
+}
+
+/* ---------- Section rhythm ---------- */
+
+.reliability-page .paper-heading {
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.reliability-page .rel-subhead {
+  margin: 2rem 0 0.75rem;
+}
+
+.reliability-page .rel-prose {
+  margin: 1rem 0;
+}
+
+/* ---------- Small labels: nothing in the page body below 13px ---------- */
+
+html body.reliability-page .research-label,
+html body.reliability-page .research-label span,
+html body.reliability-page .research-hero-meta span,
+html body.reliability-page .paper-kicker,
+html body.reliability-page .claim-rung > span,
+html body.reliability-page .paper-conclusion small,
+html body.reliability-page .paper-conclusion .button,
+html body.reliability-page .rel-formula-row .formula-block small,
+html body.reliability-page .rel-verify > strong,
+html body.reliability-page .rel-calc-headline-label,
+html body.reliability-page .rel-calc-subtitle {
+  font-size: var(--rel-label-size);
+}
+
+html body.reliability-page .research-label,
+html body.reliability-page .research-hero-meta span,
+html body.reliability-page .paper-kicker,
+html body.reliability-page .claim-rung > span,
+html body.reliability-page .paper-conclusion small {
+  letter-spacing: 0.1em;
+}
+
+.reliability-page .rel-cite {
+  font-size: max(0.82em, var(--rel-label-size));
+}
+
+.reliability-page .rel-table small {
+  font-size: max(0.85em, var(--rel-label-size));
+}
+
+html body.reliability-page .paper-note.rel-verify {
+  max-width: 78ch;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ---------- Formula rows ---------- */
+
+html body.reliability-page .rel-formula-row .formula-block {
+  min-height: 0;
+  padding: 1.5rem 1.25rem;
+}
+
+html body.reliability-page .rel-formula-row .formula-block small {
+  margin-top: 0.6rem;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* ---------- Assumption and field cards: number and title share one row ---------- */
+
+html body.reliability-page .correction-grid {
+  gap: 1rem;
+  border: 0;
+  background: transparent;
+}
+
+html body.reliability-page .correction-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 0.8rem 0.85rem;
+  min-height: 0;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+html body.reliability-page .correction-card > span {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+}
+
+html body.reliability-page .correction-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+html body.reliability-page .correction-card p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* ---------- ECC rungs: three peers ---------- */
+
+html body.reliability-page .claim-rung h3 {
+  margin: 0.85rem 0 0.5rem;
+}
+
+html body.reliability-page .claim-rung p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+html body.reliability-page .claim-ladder {
+  gap: 1rem;
+  padding-left: 0;
+  border-top: 0;
+  border-left: 0;
+}
+
+html body.reliability-page .claim-ladder .claim-rung:last-child {
+  grid-column: auto;
+  margin: 0;
+  padding: 28px;
+}
+
+/* Decorative connector of the shared "three rungs lead to one result" layout; the three codes here are peers. */
+html body.reliability-page .claim-ladder .claim-rung:last-child::before {
+  content: none;
+}
+
+html body.reliability-page .claim-ladder .claim-rung:last-child h3 {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 620px) {
+  html body.reliability-page .claim-ladder .claim-rung:last-child {
+    padding: 20px;
+  }
+}
+
+/* ---------- Source cards ---------- */
+
+html body.reliability-page .source-card {
+  min-height: 0;
+}
+
+html body.reliability-page .source-index span {
+  font-size: var(--rel-label-size);
+  letter-spacing: 0.08em;
+}
+
+html body.reliability-page .source-content h3 {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+html body.reliability-page .source-content h3 a {
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html body.reliability-page .source-content > p:not(.source-meta) {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---------- Tables ---------- */
+
+/* Separate borders render the same hairlines and let a sticky first column keep its own lines. */
+.reliability-page .rel-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.reliability-page .rel-table tbody + tbody tr:first-child > th,
+.reliability-page .rel-table tbody + tbody tr:first-child > td {
+  border-top-width: 1px;
+}
+
+/* Row labels of the generated tables keep a readable width instead of collapsing to one character per line. */
+.reliability-page .rel-table-map tbody th[scope="row"] {
+  min-width: 6.5rem;
+}
+
+.reliability-page .rel-table-split tbody th[scope="row"] {
+  min-width: 13.5rem;
+}
+
+/* ---------- Calculator ---------- */
+
+.reliability-page .rel-calc-grid {
+  align-items: stretch;
+}
+
+.reliability-page .rel-calc-inputs > :last-child,
+.reliability-page .rel-calc-inputs > .rel-calc-field:last-of-type {
+  margin-bottom: 0;
+}
+
+/* One-column calculator on tablets: the two numeric inputs sit side by side. On wide screens the
+   input panel stays the taller one, so showing or hiding the MAP threshold row does not move the page. */
+@media (min-width: 75rem) {
+  .reliability-page .rel-calc-list > div {
+    padding: 0.55rem 0;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 60rem) {
+  .reliability-page .rel-calc-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-content: start;
+  }
+
+  .reliability-page .rel-calc-inputs > * {
+    grid-column: 1 / -1;
+  }
+
+  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(1) {
+    grid-column: 1;
+  }
+
+  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(2) {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Wide screens ---------- */
+
+@media (min-width: 75rem) {
+  /* A block with several paragraphs or list items sets them side by side; none is split. */
+  .reliability-page .rel-prose:has(> p + p),
+  .reliability-page .rel-reading {
+    max-width: none;
+    columns: 2;
+    column-gap: 3rem;
+  }
+
+  .reliability-page .rel-prose:has(> p + p) > p,
+  .reliability-page .rel-reading > li {
+    break-inside: avoid;
+  }
+
+  html body.reliability-page .correction-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Narrow screens: less sideways scrolling, first column stays in view ---------- */
+
+body.reliability-page {
+  --rel-surface-tint: #eef1f0;
+  --rel-surface-line: #dce3e2;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  body.reliability-page {
+    --rel-surface-tint: color-mix(in srgb, #173b49 5%, var(--rel-surface));
+    --rel-surface-line: color-mix(in srgb, #173b49 13%, var(--rel-surface));
+  }
+}
+
+@media (max-width: 60rem) {
+  .reliability-page .rel-table th,
+  .reliability-page .rel-table td {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .reliability-page .rel-table-classes,
+  .reliability-page .rel-table-cells,
+  .reliability-page .rel-table-compare {
+    min-width: 0;
+  }
+
+  .reliability-page .rel-table-thresholds {
+    min-width: min(100%, 42rem);
+  }
+
+  .reliability-page .rel-table-schemes {
+    min-width: 50rem;
+  }
+
+  .reliability-page .rel-table-map tbody th[scope="row"],
+  .reliability-page .rel-table-word tbody th[scope="row"] {
+    white-space: nowrap;
+  }
+
+  .reliability-page .rel-table-map tbody td:not(.num) {
+    min-width: 10.5rem;
+  }
+
+  .reliability-page .rel-table > thead > tr > th:first-child,
+  .reliability-page .rel-table-static > tbody > tr > th:first-child,
+  .reliability-page .rel-table > tbody > tr > th.rel-group {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--rel-surface-line);
+    background-color: var(--rel-surface);
+  }
+
+  .reliability-page .rel-table > thead > tr > th:first-child,
+  .reliability-page .rel-table-compare .rel-calc-selected-row > th:first-child {
+    background-color: var(--rel-surface-tint);
+  }
+}
+
+/* Tablets: the generated tables keep both the group and the row label in view. */
+@media (min-width: 40.0625rem) and (max-width: 60rem) {
+  .reliability-page .rel-table .rel-group {
+    width: 9rem;
+    max-width: 9rem;
+  }
+
+  .reliability-page .rel-table .rel-group .rel-formula {
+    white-space: normal;
+  }
+
+  .reliability-page .rel-table > tbody > tr > th.rel-group ~ th[scope="row"],
+  .reliability-page .rel-table:not(.rel-table-static) > tbody > tr > th[scope="row"]:first-child,
+  .reliability-page .rel-table:not(.rel-table-static) > thead > tr > th:nth-child(2) {
+    position: sticky;
+    left: 9rem;
+    z-index: 1;
+    border-right: 1px solid var(--rel-surface-line);
+    background-color: var(--rel-surface);
+  }
+
+  .reliability-page .rel-table:not(.rel-table-static) > thead > tr > th:nth-child(2),
+  .reliability-page .rel-table > tbody > tr.rel-bit-row > th[scope="row"] {
+    background-color: var(--rel-surface-tint);
+  }
+}
+
+@media (max-width: 40rem) {
+  .reliability-page .rel-table-thresholds {
+    min-width: 40rem;
+  }
+
+  .reliability-page .rel-table-cells th,
+  .reliability-page .rel-table-cells td {
+    padding: 0.5rem 0.5rem;
+  }
+
+  .reliability-page .rel-table-cells .num small {
+    display: block;
+  }
+
+  .reliability-page .rel-table-static > tbody > tr > th:first-child {
+    min-width: 4.75rem;
+    max-width: 8.5rem;
+  }
+
+  .reliability-page .rel-table .rel-group {
+    min-width: 6.75rem;
+    max-width: 7.75rem;
+  }
+
+  .reliability-page .rel-table .rel-group .rel-formula {
+    white-space: normal;
+  }
+}
+
+/* The closing block is left-aligned by the shared sheet; its paragraph follows the heading edge. */
+html body.reliability-page .paper-conclusion p {
+  margin-left: 0;
+  margin-right: 0;
+}
