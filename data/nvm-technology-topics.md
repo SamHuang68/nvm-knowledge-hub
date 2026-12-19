@@ -22307,6 +22307,8 @@ Claim 1 原文已導讀・Tier 2
 
 [收錄狀態來源 · 查核 2026-10-15](https://patents.google.com/patent/US9431127B2/en) — 查核日 Google Patents 索引標示有效；不等於獨立法律判定，本次不填推算期滿日。
 
+> **受讓人依據**: 公報首頁（2016-08-30）僅於 (71)/(72) 列載申請人兼發明人 Shine C. Chung，未印載 (73) 受讓人（printedAssigneeStatus: not-listed）。所列受讓人「Attopsemi Technology Co., Ltd.(Shine C. Chung)」係依專案擁有者 2026-12-15 決定，依美國專利局讓與登記 039919/0229（讓與人 Shine C. Chung、受讓方 Attopsemi Technology Co., LTD；2016-08-24 簽署、2016-09-06 登記）補上；該登記封面第 2 頁與附件第 7 頁列有申請號 13/970,562。此值非首頁所印，不判定現行所有權或完整權利鏈。
+
 - **收錄狀態**: 資料標示有效 (收錄期滿日: 未於本次核定)
 - **分類與世代**: 記憶體裝置與二極體選擇器項 · I-fuse® 1R1D 二極體選擇器架構 · 2016 年核准
 - **優先權日 / 核准日**: 2011-02-14 / 2016-08-30
@@ -22326,6 +22328,8 @@ Claim 1 原文已導讀・Tier 2
 [核准權利項與公報首頁 · 發布 2016-10-04 · 第 88 頁](https://patentimages.storage.googleapis.com/6f/c2/17/e3b27fcbb24f55/US9460807.pdf#page=88) — 權利項位於 PDF 第 88 頁；首頁第 1 頁僅列 (71) 申請人與 (72) 發明人 Shine C. Chung，未印載 (73) 受讓人。(63) 關聯申請自第 1 頁延續至第 2 頁 (60)，列載最早臨時案 61/375,653 及 61/375,660（2010-08-20）。
 
 [收錄狀態來源 · 查核 2026-10-15](https://patents.google.com/patent/US9460807B2/en) — 查核日 Google Patents 索引標示有效；不等於獨立法律判定，本次不填推算期滿日。
+
+> **受讓人依據**: 公報首頁（2016-10-04）僅於 (71)/(72) 列載申請人兼發明人 Shine C. Chung，未印載 (73) 受讓人（printedAssigneeStatus: not-listed）。所列受讓人「Attopsemi Technology Co., Ltd.(Shine C. Chung)」係依專案擁有者 2026-12-15 決定，依美國專利局讓與登記 039919/0229（讓與人 Shine C. Chung、受讓方 Attopsemi Technology Co., LTD；2016-08-24 簽署、2016-09-06 登記）補上；該登記封面第 3 頁與附件第 7 頁列有申請號 14/644,020。此值非首頁所印，不判定現行所有權或完整權利鏈。
 
 - **收錄狀態**: 資料標示有效 (收錄期滿日: 未於本次核定)
 - **分類與世代**: FinFET 記憶體裝置項 · FinFET 先進節點 OTP 架構 · 2016 年核准

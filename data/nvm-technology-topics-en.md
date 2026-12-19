@@ -22307,6 +22307,8 @@ Legacy dossier · front-page verified
 
 [Legal Status Source · Checked 2026-10-15](https://patents.google.com/patent/US9431127B2/en) — Google Patents shows active; not an independent legal determination, expiration date omitted.
 
+> **Assignee Basis**: The grant front page (2016-08-30) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). The assignee shown, Attopsemi Technology Co., Ltd.(Shine C. Chung), was added on the project owner's 2026-12-15 decision from the USPTO recorded assignment 039919/0229 (assignor Shine C. Chung, receiving party Attopsemi Technology Co., LTD; executed 2016-08-24, recorded 2016-09-06), whose cover page 2 and Attachment 1 page 7 list application 13/970,562. It is not a front-page value and does not establish current ownership or a complete title chain.
+
 - **Recorded Status**: Recorded active (Recorded term date: Not determined in this review)
 - **Category & Generation**: Memory Device and Diode Selector · I-fuse® 1R1D Diode Selector Architecture · 2016 Grant
 - **Priority / Grant**: 2011-02-14 / 2016-08-30
@@ -22326,6 +22328,8 @@ Legacy dossier · front-page verified
 [Granted Claims and Front Page · Published 2016-10-04 · p. 88](https://patentimages.storage.googleapis.com/6f/c2/17/e3b27fcbb24f55/US9460807.pdf#page=88) — Claims on PDF page 88; page 1 lists (71) Applicant and (72) Inventor Shine C. Chung with no (73) assignee printed. (63) Related U.S. Application Data continues onto page 2 (60), printing provisional applications 61/375,653 and 61/375,660 (2010-08-20).
 
 [Legal Status Source · Checked 2026-10-15](https://patents.google.com/patent/US9460807B2/en) — Google Patents shows active; not an independent legal determination, expiration date omitted.
+
+> **Assignee Basis**: The grant front page (2016-10-04) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). The assignee shown, Attopsemi Technology Co., Ltd.(Shine C. Chung), was added on the project owner's 2026-12-15 decision from the USPTO recorded assignment 039919/0229 (assignor Shine C. Chung, receiving party Attopsemi Technology Co., LTD; executed 2016-08-24, recorded 2016-09-06), whose cover page 3 and Attachment 1 page 7 list application 14/644,020. It is not a front-page value and does not establish current ownership or a complete title chain.
 
 - **Recorded Status**: Recorded active (Recorded term date: Not determined in this review)
 - **Category & Generation**: FinFET Memory Device · FinFET Advanced Node OTP Architecture · 2016 Grant

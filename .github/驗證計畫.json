@@ -2,8 +2,10 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "156139e7aba96c3b03f5a36fe438841393ee36da",
-  "documentation": [],
+  "baseCommit": "ba656581386ecd87a0d4bb063803295e07208661",
+  "documentation": [
+    "docs/專利地圖修訂紀錄.md"
+  ],
   "cases": [
     {
       "id": "JS 語法",
@@ -16,21 +18,40 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "data/nvm-search-index.js",
         "data/offline-manifest.js",
-        "scripts/nvm-vendor-patent-maps-ui.mjs"
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/verify-patent-map-completion.mjs"
       ],
       "inputs": [
         "data/nvm-search-index.js",
         "data/offline-manifest.js",
+        "nvm-patent-discovery.js",
+        "nvm-technology-atlas.js",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
         "scripts/check-js-syntax.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs"
+        "scripts/check-patent-map-audit-json.mjs",
+        "scripts/nvm-candidate-adjudication.mjs",
+        "scripts/nvm-historical-attribution.mjs",
+        "scripts/nvm-patent-discovery-ui.mjs",
+        "scripts/nvm-patent-family-topology.mjs",
+        "scripts/nvm-publication-bibliography.mjs",
+        "scripts/nvm-reissue-bibliography.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patch-ui-tech.mjs",
+        "scripts/patent-builder-helper.mjs",
+        "scripts/stage14-expansion.mjs",
+        "scripts/stage15-expansion.mjs",
+        "scripts/stage16-expansion.mjs",
+        "scripts/stage17-expansion.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "scripts/verify-patent-timeline.mjs"
       ],
-      "reason": "確認更新後之專利地圖 UI 分類模組、搜尋索引與離線清單語法正確。",
+      "reason": "受讓人依據呈現與完成度檢查修改後，腳本與離線清單可解析。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 300
     },
     {
       "id": "技術全景生成同步",
@@ -44,84 +65,73 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-search-index.js",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
         "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
+        "data/media-manifest.json",
+        "data/nvm-atlas-intro.json",
+        "data/nvm-charge-topics.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-emerging-topics.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-ip-cells-intro.json",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
+        "data/nvm-patent-discovery-catalog.json",
+        "data/nvm-patent-figures.json",
         "data/nvm-search-index.js",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "llms-full.txt",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/ai-media-notes.mjs",
         "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs"
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/hub-shared-styles.mjs",
+        "scripts/nvm-bitcell-figures.mjs",
+        "scripts/nvm-candidate-adjudication.mjs",
+        "scripts/nvm-charge-operation-diagrams.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-ip-diagrams.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/nvm-engineering-diagrams-ui.mjs",
+        "scripts/nvm-historical-attribution.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-industry-research-ui.mjs",
+        "scripts/nvm-interface-locale.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-isometric-diagrams.mjs",
+        "scripts/nvm-patent-diagrams.mjs",
+        "scripts/nvm-patent-discovery-ui.mjs",
+        "scripts/nvm-patent-family-topology.mjs",
+        "scripts/nvm-publication-bibliography.mjs",
+        "scripts/nvm-reissue-bibliography.mjs",
+        "scripts/nvm-rewrite-cycle.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-synopsys-otp-diagrams.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/nvm-visual-index.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "scripts/patent-builder-helper.mjs",
+        "scripts/split-atlas-diagrams.mjs",
+        "scripts/跨章節引用同步.mjs",
+        "visual-tokens.js"
       ],
-      "reason": "確認 YMC 新增 ymc-otp-fuse-family 分組後，雙語技術全景頁、知識資料、主題文件與搜尋索引完全同步。",
+      "reason": "兩筆只列發明人紀錄的受讓人依據改為在卡片與 Markdown 匯出呈現後，技術全景重新生成且同步。",
       "prepare": [
         "node"
       ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "離線清單一致性",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-offline-manifest.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-offline-manifest.mjs"
-      ],
-      "changes": [
-        "data/offline-manifest.js"
-      ],
-      "inputs": [
-        "data/offline-manifest.js",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-offline-manifest.mjs"
-      ],
-      "reason": "確認離線資源清單雜湊與重建後公開檔案一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "專利地圖稽核 JSON 檢查",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-patent-map-audit-json.mjs"
-      ],
-      "targets": [
-        "scripts/check-patent-map-audit-json.mjs"
-      ],
-      "changes": [
-        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json"
-      ],
-      "inputs": [
-        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json",
-        "scripts/check-patent-map-audit-json.mjs"
-      ],
-      "reason": "確認新增之 YMC 1T Fuse 方案 A 稽核 JSON 可解析且不含本機路徑。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 600
     },
     {
       "id": "專利地圖",
@@ -134,25 +144,75 @@
         "scripts/專利地圖驗證.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
         "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
+        "ai-nvm-node.css",
+        "ai-nvm-tune.css",
+        "ai-nvm.css",
+        "assurance.css",
+        "assurance.js",
+        "atlas-diagram-loader.js",
+        "chapter-lens.css",
+        "claim-scope.js",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "editorial-reading-ui.css",
+        "evidence-workbench.css",
+        "global-reading-system.css",
+        "global-search.css",
+        "home-glass-renaissance.css",
+        "home-interactions.css",
+        "hub-apps-chrome.css",
+        "hub-auto-tune.css",
+        "hub-auto-tune.js",
+        "hub-story-apps.js",
+        "hub-story-maps.css",
+        "hub-story-maps.js",
+        "hub.css",
+        "knowledge-hub-home.css",
+        "literature-editorial.css",
+        "literature-paper.js",
+        "memory-physics-contrast.css",
+        "model-boundaries.css",
+        "named-comparison.css",
+        "nvm-bitcell-figures.css",
+        "nvm-engineering-diagrams.css",
+        "nvm-industry-research.css",
+        "nvm-ip-cells.css",
+        "nvm-patent-discovery.js",
+        "nvm-portal-entry.css",
         "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
         "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
         "package-lock.json",
         "package.json",
+        "reading-controls.css",
+        "research.css",
         "scripts/build-nvm-atlas.mjs",
         "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/test-server.mjs",
-        "scripts/專利地圖驗證.mjs"
+        "scripts/專利地圖驗證.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "sram-repair.css",
+        "sram-scenario-ui.js",
+        "styles.css",
+        "surface-radius.css",
+        "tunneling-breakdown-simulator.css",
+        "visual-tokens.js",
+        "儲存狀態導讀.css",
+        "模型數值複製.js",
+        "生命週期圖解.css",
+        "章節閱讀導覽.css"
       ],
-      "reason": "於實際瀏覽器驗證 YMC 拆分為 MTP 與 Anti-Fuse/1T Fuse 兩組後，雙語桌面／手機與 845 筆公報皆正常運作。",
+      "reason": "卡片加上受讓人依據說明後，專利地圖生成與雙語卡片契約仍成立。",
       "prepare": [
         "node",
         "browser"
@@ -160,27 +220,187 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "發布譜系與閘門檢查",
+      "id": "專利時間軸",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-release-gates.mjs"
+        "scripts/verify-patent-timeline.mjs"
       ],
       "targets": [
-        "scripts/check-release-gates.mjs"
+        "scripts/verify-patent-timeline.mjs"
       ],
       "changes": [
-        "data/release-lineage.json"
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
-        "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "ai-nvm-node.css",
+        "ai-nvm-tune.css",
+        "ai-nvm.css",
+        "assurance.css",
+        "assurance.js",
+        "atlas-diagram-loader.js",
+        "chapter-lens.css",
+        "claim-scope.js",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "editorial-reading-ui.css",
+        "evidence-workbench.css",
+        "global-reading-system.css",
+        "global-search.css",
+        "home-glass-renaissance.css",
+        "home-interactions.css",
+        "hub-apps-chrome.css",
+        "hub-auto-tune.css",
+        "hub-auto-tune.js",
+        "hub-story-apps.js",
+        "hub-story-maps.css",
+        "hub-story-maps.js",
+        "hub.css",
+        "knowledge-hub-home.css",
+        "literature-editorial.css",
+        "literature-paper.js",
+        "memory-physics-contrast.css",
+        "model-boundaries.css",
+        "named-comparison.css",
+        "nvm-bitcell-figures.css",
+        "nvm-engineering-diagrams.css",
+        "nvm-industry-research.css",
+        "nvm-ip-cells.css",
+        "nvm-patent-discovery.js",
+        "nvm-portal-entry.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
+        "package-lock.json",
+        "package.json",
+        "reading-controls.css",
+        "research.css",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-timeline.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "sram-repair.css",
+        "sram-scenario-ui.js",
+        "styles.css",
+        "surface-radius.css",
+        "tunneling-breakdown-simulator.css",
+        "visual-tokens.js",
+        "儲存狀態導讀.css",
+        "模型數值複製.js",
+        "生命週期圖解.css",
+        "章節閱讀導覽.css"
       ],
-      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
+      "reason": "卡片加上受讓人依據說明後，專利時間軸仍正確。",
       "prepare": [
-        "node"
+        "node",
+        "browser"
       ],
-      "timeoutSeconds": 180
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖完成度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "changes": [
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "inputs": [
+        "ai-nvm-node.css",
+        "ai-nvm-tune.css",
+        "ai-nvm.css",
+        "assurance.css",
+        "assurance.js",
+        "atlas-diagram-loader.js",
+        "chapter-lens.css",
+        "claim-scope.js",
+        "data/nvm-patent-discovery-catalog.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "editorial-reading-ui.css",
+        "evidence-workbench.css",
+        "global-reading-system.css",
+        "global-search.css",
+        "home-glass-renaissance.css",
+        "home-interactions.css",
+        "hub-apps-chrome.css",
+        "hub-auto-tune.css",
+        "hub-auto-tune.js",
+        "hub-story-apps.js",
+        "hub-story-maps.css",
+        "hub-story-maps.js",
+        "hub.css",
+        "knowledge-hub-home.css",
+        "literature-editorial.css",
+        "literature-paper.js",
+        "memory-physics-contrast.css",
+        "model-boundaries.css",
+        "named-comparison.css",
+        "nvm-bitcell-figures.css",
+        "nvm-engineering-diagrams.css",
+        "nvm-industry-research.css",
+        "nvm-ip-cells.css",
+        "nvm-patent-discovery.js",
+        "nvm-portal-entry.css",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.css",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
+        "package-lock.json",
+        "package.json",
+        "reading-controls.css",
+        "research.css",
+        "scripts/bilingual-surface-contract.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-historical-attribution.mjs",
+        "scripts/nvm-patent-discovery-ui.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patent-builder-helper.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "sram-repair.css",
+        "sram-scenario-ui.js",
+        "styles.css",
+        "surface-radius.css",
+        "tunneling-breakdown-simulator.css",
+        "visual-tokens.js",
+        "儲存狀態導讀.css",
+        "模型數值複製.js",
+        "生命週期圖解.css",
+        "章節閱讀導覽.css"
+      ],
+      "reason": "A2 新增受讓人依據須在卡片與 Markdown 匯出呈現；B3 兩次重新導覽改等 load 與篩選狀態，修正 main e13f5a6 上 networkidle 逾時。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
     }
   ]
 }
