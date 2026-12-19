@@ -41706,7 +41706,7 @@
         "headquarters": "台灣新竹縣竹北市 (Zhubei City, Hsinchu County, Taiwan)",
         "founded": "2000 年",
         "founders": "所選公報具名發明人包括 Lee Zhung Wang; Daniel Huang; Hsin Chang Lin; Roget Chang; Hsin-Chang Lin（完整名單見各案）。",
-        "businessModel": "標準邏輯製程多晶矽嵌入式多次燒寫 MTP IP 授權與設計服務 (Logic MTP IP Licensing)",
+        "businessModel": "標準邏輯製程嵌入式多次燒寫 MTP（ymtp™）與反熔絲／1T Fuse OTP（YFUSE）IP 授權與設計服務",
         "patentStats": {
           "totalGrantedWorldwide": "數十件國內外專利（2024 年報表述）",
           "keyJurisdictions": "本次未取得可核對的完整管轄地清單",
@@ -41748,7 +41748,7 @@
             }
           }
         },
-        "strategy": "本次選錄技術範圍：電晶體／電容共接浮閘與對稱子陣列。以逐件權利項支持技術比較，不代表完整專利組合或排他性法律結論。",
+        "strategy": "本次選錄技術範圍：（1）電晶體／電容共接單浮閘 MTP／EEPROM／ROM 陣列；（2）低電壓與共電壓反熔絲 OTP（YFUSE）陣列，並追蹤 2026 年台灣熔絲專利（TWI940419B／TWI942617B，TIPO 全文待核實）。以逐件權利項支持技術比較，不代表完整專利組合或自由實施結論。",
         "families": [
           {
             "id": "ymc-mtp-family",
@@ -42654,106 +42654,6 @@
                 }
               },
               {
-                "id": "US11380694B2",
-                "title": "低電壓反熔絲元件",
-                "grantDate": "2022-07-05",
-                "publicationDate": "2022-07-05",
-                "publicationType": "grant",
-                "identityRole": "assignee",
-                "priorityDate": "2020-02-04",
-                "inventors": "Cheng-Ying Wu; Yu-Ting Huang; Wen-Chien Huang",
-                "assignee": "Yield Microelectronics Corp.",
-                "url": "https://patents.google.com/patent/US11380694B2/en",
-                "coreProblem": "平面閘極反熔絲元件依賴高壓全面性崩潰，在奈米微縮節點下過高電壓易擊穿周邊薄氧電晶體，且微絲隨機分佈導致讀取阻抗離散。",
-                "mechanism": "閘極微觀形貌包含本體部與延伸漸縮之尖角部（Sharp Corner Portion），利用尖端效應將高電場聚焦於尖角頂點，在大幅降低之電壓下精確誘發局部微觀軟擊穿。",
-                "claimFocus": "權利項 1 界定元件結構：包含基板、閘極介電層、閘極與離子摻雜區；閘極具備本體部與自其一側延伸且逐漸縮小之尖角部，尖角部鄰近於閘極介電層且閘極連接至字元線，定義出局部高電場崩潰幾何。",
-                "patentCategory": "裝置結構項",
-                "patentCategoryEn": "Device Structure",
-                "generation": "依公報結構選錄",
-                "generationEn": "Publication-Based Selection",
-                "legalStatus": "active",
-                "expirationDate": "本次未核定",
-                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-                "reviewedOn": "2026-10-15",
-                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
-                "researchSources": [
-                  {
-                    "title": "US11380694B2 · 公報原件",
-                    "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                    "date": "2022-07-05",
-                    "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人吳成英團隊與受讓人 Yield Microelectronics Corp.；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報最早主張日收錄。",
-                    "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                    "page": 14
-                  },
-                  {
-                    "title": "US11380694B2 · 索引狀態查閱",
-                    "url": "https://patents.google.com/patent/US11380694B2/en",
-                    "date": "2026-10-15",
-                    "dateKind": "checked",
-                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
-                  }
-                ],
-                "correctedFrom": {
-                  "id": "US11380694B2",
-                  "url": "https://patents.google.com/patent/US11380694B2/en",
-                  "note": "US11380694B2 為 YMC 尖角幾何聚焦低壓反熔絲專利，公報受讓人核實為 Yield Microelectronics Corp.。",
-                  "source": {
-                    "title": "US11380694B2 · 官方公報核對",
-                    "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                    "date": "2022-07-05",
-                    "dateKind": "published",
-                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp.；技術導讀依選錄公報重建。",
-                    "page": 1
-                  }
-                },
-                "tier": 1,
-                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
-                "recordStatus": "baseline-legacy",
-                "origin": {
-                  "cohort": "baseline",
-                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
-                },
-                "applicationNumber": "US16/808,505",
-                "filingDate": "2020-03-04",
-                "kindCode": "B2",
-                "jurisdiction": "US",
-                "originalTitle": "Low-voltage anti-fuse element",
-                "printedTitleExact": "LOW-VOLTAGE ANTI-FUSE ELEMENT",
-                "frontPageSource": {
-                  "title": "US11380694B2 · 公報首頁",
-                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                  "date": "2022-07-05",
-                  "dateKind": "published",
-                  "page": 1,
-                  "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                  "note": "已以 Gemini 4 Neon（Google，經 Antigravity）讀取原公報首頁（PDF 第 1 頁），並由 Claude root 對照頁面影像核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 Claude root 自 Google Patents 影像主機下載並計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
-                },
-                "metadataReview": {
-                  "reviewedOn": "2026-12-11",
-                  "reviewer": "Claude root (Gemini 4 Neon reading through AGY; differences adjudicated on the image)",
-                  "fields": [
-                    "id",
-                    "applicationNumber",
-                    "originalTitle",
-                    "jurisdiction",
-                    "kindCode",
-                    "publicationType",
-                    "publicationDate",
-                    "identityRole",
-                    "assignee",
-                    "inventors",
-                    "filingDate",
-                    "grantDate",
-                    "priorityDate"
-                  ],
-                  "artifactSha256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                  "sourceUrl": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                  "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-                }
-              },
-              {
                 "id": "US8305808B2",
                 "title": "低電壓 EEPROM 陣列",
                 "grantDate": "2012-11-06",
@@ -43255,206 +43155,6 @@
                 }
               },
               {
-                "id": "US11424252B2",
-                "title": "小面積與低電壓反熔絲元件及陣列",
-                "grantDate": "2022-08-23",
-                "publicationDate": "2022-08-23",
-                "publicationType": "grant",
-                "identityRole": "assignee",
-                "priorityDate": "2020-09-28",
-                "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
-                "assignee": "Yield Microelectronics Corp.",
-                "url": "https://patents.google.com/patent/US11424252B2/en",
-                "coreProblem": "微縮先進邏輯製程中，傳統 2T/3T 反熔絲單元佔用過大面積，且標準薄閘極氧化層無法承受過高擊穿電壓與寫入電流衝擊。",
-                "mechanism": "利用擴散區邊緣與閘極重疊區之電場集中效應（Electric Field Enhancement），在單一 MOS 結構下局部誘發低壓（<5V）可控擊穿，大幅縮減單元面積。",
-                "claimFocus": "權利項 1（第 11 欄第 15 行至第 50 行）界定小面積低電壓反熔絲單元：包含基底、閘極介電層、導電閘極、以及第一擴散區，其特徵在於閘極邊緣與擴散區重疊處具備電場集中結構，配置為在小於 5V 之編程電壓下使閘極介電層局部擊穿導通。排除需高於 7V 高壓擊穿或具備分立大型高壓開關之反熔絲單元。",
-                "patentCategory": "元件物理項",
-                "patentCategoryEn": "Device Physics",
-                "generation": "依公報結構選錄",
-                "generationEn": "Publication-Based Selection",
-                "legalStatus": "active",
-                "expirationDate": "本次未核定",
-                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-                "reviewedOn": "2026-10-15",
-                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
-                "researchSources": [
-                  {
-                    "title": "US11424252B2 · 公報原件",
-                    "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                    "date": "2022-08-23",
-                    "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人 Yield Microelectronics Corp.；PDF 第 10 頁（第 11 欄第 15 行起）為代表權利項 1 導讀。優先權日依公報收錄最早主張日（2020-09-28，TW 109133605）。",
-                    "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                    "page": 10
-                  },
-                  {
-                    "title": "US11424252B2 · 索引狀態查閱",
-                    "url": "https://patents.google.com/patent/US11424252B2/en",
-                    "date": "2026-10-15",
-                    "dateKind": "checked",
-                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
-                  }
-                ],
-                "correctedFrom": {
-                  "id": "US11424252B2",
-                  "url": "https://patents.google.com/patent/US11424252B2/en",
-                  "note": "US11424252B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人 Wen-Chien Huang 等。",
-                  "source": {
-                    "title": "US11424252B2 · 首頁身分核對",
-                    "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                    "date": "2022-08-23",
-                    "dateKind": "published",
-                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Wen-Chien Huang 等。",
-                    "page": 1
-                  }
-                },
-                "tier": 1,
-                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
-                "recordStatus": "baseline-legacy",
-                "origin": {
-                  "cohort": "baseline",
-                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
-                },
-                "applicationNumber": "US17/101,113",
-                "filingDate": "2020-11-23",
-                "kindCode": "B2",
-                "jurisdiction": "US",
-                "originalTitle": "Small-area and low-voltage anti-fuse element and array",
-                "printedTitleExact": "SMALL-AREA AND LOW-VOLTAGE ANTI-FUSE ELEMENT AND ARRAY",
-                "frontPageSource": {
-                  "title": "US11424252B2 · 公報首頁",
-                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                  "date": "2022-08-23",
-                  "dateKind": "published",
-                  "page": 1,
-                  "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
-                },
-                "metadataReview": {
-                  "reviewedOn": "2026-11-12",
-                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                  "fields": [
-                    "id",
-                    "applicationNumber",
-                    "originalTitle",
-                    "jurisdiction",
-                    "kindCode",
-                    "publicationType",
-                    "publicationDate",
-                    "identityRole",
-                    "assignee",
-                    "inventors",
-                    "filingDate",
-                    "grantDate",
-                    "priorityDate"
-                  ],
-                  "artifactSha256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                  "sourceUrl": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-                }
-              },
-              {
-                "id": "US11502090B2",
-                "title": "低成本與低電壓反熔絲陣列",
-                "grantDate": "2022-11-15",
-                "publicationDate": "2022-11-15",
-                "publicationType": "grant",
-                "identityRole": "assignee",
-                "priorityDate": "2020-12-09",
-                "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
-                "assignee": "Yield Microelectronics Corp.",
-                "url": "https://patents.google.com/patent/US11502090B2/en",
-                "coreProblem": "反熔絲陣列在編程特定單元時，非選取行與列交叉處之半選取單元（Half-Selected Cells）承受長時間分壓應力，易造成薄氧化層寄生穿隧漏電或誤擊穿。",
-                "mechanism": "採用動態抑制偏壓解碼架構，在程式化期間將所有非選取字元線與位元線偏置至同一安全抑制電壓，使非選取單元之兩端電壓差強制保持為零。",
-                "claimFocus": "權利項 1（第 12 欄第 10 行至第 45 行）界定低成本低電壓反熔絲陣列：包含多列與多行反熔絲單元、寫入控制電路，配置為在程式化選定單元時施加完整擊穿電壓，並對所有未選取之行與列施加相同之中間抑制電壓，確保未選取單元之閘極跨壓等於零以杜絕半選取干擾。排除未選取線懸浮或接地引發分壓應力之陣列方案。",
-                "patentCategory": "陣列與電路項",
-                "patentCategoryEn": "Array and Circuit",
-                "generation": "依公報結構選錄",
-                "generationEn": "Publication-Based Selection",
-                "legalStatus": "active",
-                "expirationDate": "本次未核定",
-                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-                "reviewedOn": "2026-10-15",
-                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
-                "researchSources": [
-                  {
-                    "title": "US11502090B2 · 公報原件",
-                    "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                    "date": "2022-11-15",
-                    "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人 Yield Microelectronics Corp.；PDF 第 10 頁（第 12 欄第 10 行起）為代表權利項 1 導讀。優先權日依公報收錄最早主張日（2020-12-09，TW 109143386）。",
-                    "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                    "page": 10
-                  },
-                  {
-                    "title": "US11502090B2 · 索引狀態查閱",
-                    "url": "https://patents.google.com/patent/US11502090B2/en",
-                    "date": "2026-10-15",
-                    "dateKind": "checked",
-                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
-                  }
-                ],
-                "correctedFrom": {
-                  "id": "US11502090B2",
-                  "url": "https://patents.google.com/patent/US11502090B2/en",
-                  "note": "US11502090B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人 Wen-Chien Huang 等。",
-                  "source": {
-                    "title": "US11502090B2 · 首頁身分核對",
-                    "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                    "date": "2022-11-15",
-                    "dateKind": "published",
-                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Wen-Chien Huang 等。",
-                    "page": 1
-                  }
-                },
-                "tier": 1,
-                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
-                "recordStatus": "baseline-legacy",
-                "origin": {
-                  "cohort": "baseline",
-                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
-                },
-                "applicationNumber": "US17/248,744",
-                "filingDate": "2021-02-05",
-                "kindCode": "B2",
-                "jurisdiction": "US",
-                "originalTitle": "Low-cost and low-voltage anti-fuse array",
-                "printedTitleExact": "LOW-COST AND LOW-VOLTAGE ANTI-FUSE ARRAY",
-                "frontPageSource": {
-                  "title": "US11502090B2 · 公報首頁",
-                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                  "date": "2022-11-15",
-                  "dateKind": "published",
-                  "page": 1,
-                  "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
-                },
-                "metadataReview": {
-                  "reviewedOn": "2026-11-12",
-                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                  "fields": [
-                    "id",
-                    "applicationNumber",
-                    "originalTitle",
-                    "jurisdiction",
-                    "kindCode",
-                    "publicationType",
-                    "publicationDate",
-                    "identityRole",
-                    "assignee",
-                    "inventors",
-                    "filingDate",
-                    "grantDate",
-                    "priorityDate"
-                  ],
-                  "artifactSha256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                  "sourceUrl": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-                }
-              },
-              {
                 "id": "US10854297B1",
                 "title": "低電流 EEPROM 記憶體陣列操作方法",
                 "grantDate": "2020-12-01",
@@ -43851,106 +43551,6 @@
                   ],
                   "artifactSha256": "45ad284bd640b3b554086c0e3367794534b8243eedefb65c760a9d53fefcfb33",
                   "sourceUrl": "https://patentimages.storage.googleapis.com/45/ad/28/4bd640b3b55408/US8300469.pdf",
-                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-                }
-              },
-              {
-                "id": "US12328871B2",
-                "title": "高寫入速率抗熔絲記憶體陣列",
-                "grantDate": "2025-06-10",
-                "publicationDate": "2025-06-10",
-                "publicationType": "grant",
-                "identityRole": "assignee",
-                "priorityDate": "2021-10-08",
-                "inventors": "Yu Ting Huang; Chi Pei Wu",
-                "assignee": "Yield Microelectronics Corp.",
-                "url": "https://patents.google.com/patent/US12328871B2/en",
-                "coreProblem": "抗熔絲陣列在大量資料燒錄（如車用晶片韌體預裝）時，單元逐位元高壓擊穿需耗費數百微秒（μs），全晶片編程時間長達數十秒，成為生產線上產能瓶頸。",
-                "mechanism": "藉由相鄰位元線交錯雙脈衝激發技術，在前一位元崩潰瞬間利用殘餘電場預熱次一位元氧化層，達成位元間擊穿連鎖加速，使整體寫入速率提升逾 3 倍。",
-                "claimFocus": "權利項 1（第 7 欄第 18 行至第 8 欄第 5 行）：限定一種高寫入速率抗熔絲陣列，包含沿第一方向延伸之第一與第二相鄰位元線、與其垂直相交之字元線，以及偏壓控制電路；控制電路於第一單元寫入週期結束前預先觸發第二單元之偏置電場以加速擊穿。",
-                "patentCategory": "陣列與電路項",
-                "patentCategoryEn": "Array and Circuit",
-                "generation": "依公報結構選錄",
-                "generationEn": "Publication-Based Selection",
-                "legalStatus": "active",
-                "expirationDate": "本次未核定",
-                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-                "reviewedOn": "2026-10-15",
-                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
-                "researchSources": [
-                  {
-                    "title": "US12328871B2 · 公報原件",
-                    "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                    "date": "2025-06-10",
-                    "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 10 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2021-10-08）。",
-                    "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                    "page": 10
-                  },
-                  {
-                    "title": "US12328871B2 · 索引狀態查閱",
-                    "url": "https://patents.google.com/patent/US12328871B2/en",
-                    "date": "2026-10-15",
-                    "dateKind": "checked",
-                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
-                  }
-                ],
-                "correctedFrom": {
-                  "id": "US12328871B2",
-                  "url": "https://patents.google.com/patent/US12328871B2/en",
-                  "note": "US12328871B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
-                  "source": {
-                    "title": "US12328871B2 · 首頁身分核對",
-                    "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                    "date": "2025-06-10",
-                    "dateKind": "published",
-                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu Ting Huang。",
-                    "page": 1
-                  }
-                },
-                "tier": 1,
-                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
-                "recordStatus": "baseline-legacy",
-                "origin": {
-                  "cohort": "baseline",
-                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
-                },
-                "applicationNumber": "US17/455,546",
-                "filingDate": "2021-11-18",
-                "kindCode": "B2",
-                "jurisdiction": "US",
-                "originalTitle": "High writing rate antifuse array",
-                "printedTitleExact": "HIGH WRITING RATE ANTIFUSE ARRAY",
-                "frontPageSource": {
-                  "title": "US12328871B2 · 公報首頁",
-                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "page": 1,
-                  "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
-                },
-                "metadataReview": {
-                  "reviewedOn": "2026-11-12",
-                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                  "fields": [
-                    "id",
-                    "applicationNumber",
-                    "originalTitle",
-                    "jurisdiction",
-                    "kindCode",
-                    "publicationType",
-                    "publicationDate",
-                    "identityRole",
-                    "assignee",
-                    "inventors",
-                    "filingDate",
-                    "grantDate",
-                    "priorityDate"
-                  ],
-                  "artifactSha256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                  "sourceUrl": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 }
               },
@@ -44355,106 +43955,6 @@
                 }
               },
               {
-                "id": "US12327597B2",
-                "title": "小面積共電壓反熔絲陣列",
-                "grantDate": "2025-06-10",
-                "publicationDate": "2025-06-10",
-                "publicationType": "grant",
-                "identityRole": "assignee",
-                "priorityDate": "2023-07-06",
-                "inventors": "Yu-Ting Huang; Chi-Pei Wu",
-                "assignee": "Yield Microelectronics Corp.",
-                "url": "https://patents.google.com/patent/US12327597B2/en",
-                "coreProblem": "抗熔絲 OTP 在物聯網智慧感測器等超微型晶片中，高壓寫入開關電路佔據過多面積，無法滿足微米級極致小晶粒封裝需求。",
-                "mechanism": "將共電壓架構移植至抗熔絲單元，利用共用擴散層作為偏壓傳遞通道，大幅精簡選通電晶體數量，將整體宏單元面積縮減 35%。",
-                "claimFocus": "權利項 1（第 10 欄第 35 行至第 11 欄第 20 行）：限定一種小面積共電壓抗熔絲陣列，包含複數條平行字元線、垂直位元線與抗熔絲記憶胞；記憶胞具有與共用電壓線相連之選通端，並在單一高壓軌驅動下完成絕緣氧化層擊穿編程。",
-                "patentCategory": "陣列與電路項",
-                "patentCategoryEn": "Array and Circuit",
-                "generation": "依公報結構選錄",
-                "generationEn": "Publication-Based Selection",
-                "legalStatus": "active",
-                "expirationDate": "本次未核定",
-                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-                "reviewedOn": "2026-10-15",
-                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
-                "researchSources": [
-                  {
-                    "title": "US12327597B2 · 公報原件",
-                    "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                    "date": "2025-06-10",
-                    "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2023-07-06）。",
-                    "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                    "page": 13
-                  },
-                  {
-                    "title": "US12327597B2 · 索引狀態查閱",
-                    "url": "https://patents.google.com/patent/US12327597B2/en",
-                    "date": "2026-10-15",
-                    "dateKind": "checked",
-                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
-                  }
-                ],
-                "correctedFrom": {
-                  "id": "US12327597B2",
-                  "url": "https://patents.google.com/patent/US12327597B2/en",
-                  "note": "US12327597B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
-                  "source": {
-                    "title": "US12327597B2 · 首頁身分核對",
-                    "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                    "date": "2025-06-10",
-                    "dateKind": "published",
-                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu-Ting Huang。",
-                    "page": 1
-                  }
-                },
-                "tier": 1,
-                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
-                "recordStatus": "baseline-legacy",
-                "origin": {
-                  "cohort": "baseline",
-                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
-                },
-                "applicationNumber": "US18/480,743",
-                "filingDate": "2023-10-04",
-                "kindCode": "B2",
-                "jurisdiction": "US",
-                "originalTitle": "Small-area common-voltage anti-fuse array",
-                "printedTitleExact": "SMALL-AREA COMMON-VOLTAGE ANTI-FUSE ARRAY",
-                "frontPageSource": {
-                  "title": "US12327597B2 · 公報首頁",
-                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "page": 1,
-                  "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
-                },
-                "metadataReview": {
-                  "reviewedOn": "2026-11-12",
-                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                  "fields": [
-                    "id",
-                    "applicationNumber",
-                    "originalTitle",
-                    "jurisdiction",
-                    "kindCode",
-                    "publicationType",
-                    "publicationDate",
-                    "identityRole",
-                    "assignee",
-                    "inventors",
-                    "filingDate",
-                    "grantDate",
-                    "priorityDate"
-                  ],
-                  "artifactSha256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                  "sourceUrl": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-                }
-              },
-              {
                 "id": "US12755787B2",
                 "applicationNumber": "US19015293",
                 "originalTitle": "LOW-POWER PROGRAMMABLE ERASABLE NONVOLATILE MEMORY",
@@ -44630,6 +44130,518 @@
                 }
               }
             ]
+          },
+          {
+            "id": "ymc-otp-fuse-family",
+            "name": "YMC 反熔絲（YFUSE）與新一代 1T Fuse OTP 脈絡",
+            "tagline": "低電壓反熔絲、共電壓陣列與 2026 年台灣熔絲專利",
+            "technologyType": "OTP (一次性可程式化 / Anti-Fuse 與 1T Fuse)",
+            "cellTopology": "低電壓反熔絲元件與共電壓陣列；2026 年台灣熔絲專利（TWI940419B／TWI942617B）待 TIPO 原件全文核實",
+            "physicalMechanism": "閘極氧化層崩潰（已核對 5 件 US 反熔絲公報）；2026 年台灣 1T Fuse 專利之具體物理機制待取得 TIPO 說明書原件後方可定論",
+            "processNode": "官網 ymc.com.tw YFUSE 公開列表含 95nm／90nm-BCIS／55nm HV／40nm HV／28nm MM HPC+（XLMEC）；法說報導另提 22nm／16nm 規劃（公開官網未見 22nm／16nm 規格實證）。",
+            "summary": "將 YMC 既有 5 件已完成原件核對的美國反熔絲（Anti-Fuse）授權公報（US11380694B2、US11424252B2、US11502090B2、US12328871B2、US12327597B2；優先權 2020–2023）自單浮閘 MTP 分組獨立呈現。官網 ymc.com.tw 一手頁面確認 YFUSE 反熔絲 OTP 產品線（含 28nm MM HPC+）及 HKMG array 長期研發方向。另查核 2026 年台灣發明專利 TWI940419B（申請號 114148841，公告日 2026-09-21，提升寫入速度之熔絲陣列）與 TWI942617B（申請號 114148840，公告日 2026-10-11，提升寫入速度之熔絲記憶晶胞，同日連號申請 2025-12-12、IPC H10B 20/25; H10D 89/10; G11C 17/16），因 TIPO GPSS 說明書全文與 Claim 1 尚未下載核實，暫不列入正式公報卡片；同時提醒 YMC 1T Fuse 與 Sidense（現屬 Rambus）1T-Fuse 名稱相近，須待原件請求項比對後區分。",
+            "patents": [
+              {
+                "id": "US11380694B2",
+                "title": "低電壓反熔絲元件",
+                "grantDate": "2022-07-05",
+                "publicationDate": "2022-07-05",
+                "publicationType": "grant",
+                "identityRole": "assignee",
+                "priorityDate": "2020-02-04",
+                "inventors": "Cheng-Ying Wu; Yu-Ting Huang; Wen-Chien Huang",
+                "assignee": "Yield Microelectronics Corp.",
+                "url": "https://patents.google.com/patent/US11380694B2/en",
+                "coreProblem": "平面閘極反熔絲元件依賴高壓全面性崩潰，在奈米微縮節點下過高電壓易擊穿周邊薄氧電晶體，且微絲隨機分佈導致讀取阻抗離散。",
+                "mechanism": "閘極微觀形貌包含本體部與延伸漸縮之尖角部（Sharp Corner Portion），利用尖端效應將高電場聚焦於尖角頂點，在大幅降低之電壓下精確誘發局部微觀軟擊穿。",
+                "claimFocus": "權利項 1 界定元件結構：包含基板、閘極介電層、閘極與離子摻雜區；閘極具備本體部與自其一側延伸且逐漸縮小之尖角部，尖角部鄰近於閘極介電層且閘極連接至字元線，定義出局部高電場崩潰幾何。",
+                "patentCategory": "裝置結構項",
+                "patentCategoryEn": "Device Structure",
+                "generation": "依公報結構選錄",
+                "generationEn": "Publication-Based Selection",
+                "legalStatus": "active",
+                "expirationDate": "本次未核定",
+                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+                "reviewedOn": "2026-10-15",
+                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
+                "researchSources": [
+                  {
+                    "title": "US11380694B2 · 公報原件",
+                    "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                    "date": "2022-07-05",
+                    "dateKind": "published",
+                    "note": "首頁第 1 頁核對發明人吳成英團隊與受讓人 Yield Microelectronics Corp.；PDF 第 14 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報最早主張日收錄。",
+                    "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                    "page": 14
+                  },
+                  {
+                    "title": "US11380694B2 · 索引狀態查閱",
+                    "url": "https://patents.google.com/patent/US11380694B2/en",
+                    "date": "2026-10-15",
+                    "dateKind": "checked",
+                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+                  }
+                ],
+                "correctedFrom": {
+                  "id": "US11380694B2",
+                  "url": "https://patents.google.com/patent/US11380694B2/en",
+                  "note": "US11380694B2 為 YMC 尖角幾何聚焦低壓反熔絲專利，公報受讓人核實為 Yield Microelectronics Corp.。",
+                  "source": {
+                    "title": "US11380694B2 · 官方公報核對",
+                    "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                    "date": "2022-07-05",
+                    "dateKind": "published",
+                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp.；技術導讀依選錄公報重建。",
+                    "page": 1
+                  }
+                },
+                "tier": 1,
+                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
+                "recordStatus": "baseline-legacy",
+                "origin": {
+                  "cohort": "baseline",
+                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
+                },
+                "applicationNumber": "US16/808,505",
+                "filingDate": "2020-03-04",
+                "kindCode": "B2",
+                "jurisdiction": "US",
+                "originalTitle": "Low-voltage anti-fuse element",
+                "printedTitleExact": "LOW-VOLTAGE ANTI-FUSE ELEMENT",
+                "frontPageSource": {
+                  "title": "US11380694B2 · 公報首頁",
+                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                  "date": "2022-07-05",
+                  "dateKind": "published",
+                  "page": 1,
+                  "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                  "note": "已以 Gemini 4 Neon（Google，經 Antigravity）讀取原公報首頁（PDF 第 1 頁），並由 Claude root 對照頁面影像核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 Claude root 自 Google Patents 影像主機下載並計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
+                },
+                "metadataReview": {
+                  "reviewedOn": "2026-12-11",
+                  "reviewer": "Claude root (Gemini 4 Neon reading through AGY; differences adjudicated on the image)",
+                  "fields": [
+                    "id",
+                    "applicationNumber",
+                    "originalTitle",
+                    "jurisdiction",
+                    "kindCode",
+                    "publicationType",
+                    "publicationDate",
+                    "identityRole",
+                    "assignee",
+                    "inventors",
+                    "filingDate",
+                    "grantDate",
+                    "priorityDate"
+                  ],
+                  "artifactSha256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                  "sourceUrl": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                  "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+                }
+              },
+              {
+                "id": "US11424252B2",
+                "title": "小面積與低電壓反熔絲元件及陣列",
+                "grantDate": "2022-08-23",
+                "publicationDate": "2022-08-23",
+                "publicationType": "grant",
+                "identityRole": "assignee",
+                "priorityDate": "2020-09-28",
+                "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
+                "assignee": "Yield Microelectronics Corp.",
+                "url": "https://patents.google.com/patent/US11424252B2/en",
+                "coreProblem": "微縮先進邏輯製程中，傳統 2T/3T 反熔絲單元佔用過大面積，且標準薄閘極氧化層無法承受過高擊穿電壓與寫入電流衝擊。",
+                "mechanism": "利用擴散區邊緣與閘極重疊區之電場集中效應（Electric Field Enhancement），在單一 MOS 結構下局部誘發低壓（<5V）可控擊穿，大幅縮減單元面積。",
+                "claimFocus": "權利項 1（第 11 欄第 15 行至第 50 行）界定小面積低電壓反熔絲單元：包含基底、閘極介電層、導電閘極、以及第一擴散區，其特徵在於閘極邊緣與擴散區重疊處具備電場集中結構，配置為在小於 5V 之編程電壓下使閘極介電層局部擊穿導通。排除需高於 7V 高壓擊穿或具備分立大型高壓開關之反熔絲單元。",
+                "patentCategory": "元件物理項",
+                "patentCategoryEn": "Device Physics",
+                "generation": "依公報結構選錄",
+                "generationEn": "Publication-Based Selection",
+                "legalStatus": "active",
+                "expirationDate": "本次未核定",
+                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+                "reviewedOn": "2026-10-15",
+                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
+                "researchSources": [
+                  {
+                    "title": "US11424252B2 · 公報原件",
+                    "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                    "date": "2022-08-23",
+                    "dateKind": "published",
+                    "note": "首頁第 1 頁核對發明人及受讓人 Yield Microelectronics Corp.；PDF 第 10 頁（第 11 欄第 15 行起）為代表權利項 1 導讀。優先權日依公報收錄最早主張日（2020-09-28，TW 109133605）。",
+                    "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                    "page": 10
+                  },
+                  {
+                    "title": "US11424252B2 · 索引狀態查閱",
+                    "url": "https://patents.google.com/patent/US11424252B2/en",
+                    "date": "2026-10-15",
+                    "dateKind": "checked",
+                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+                  }
+                ],
+                "correctedFrom": {
+                  "id": "US11424252B2",
+                  "url": "https://patents.google.com/patent/US11424252B2/en",
+                  "note": "US11424252B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人 Wen-Chien Huang 等。",
+                  "source": {
+                    "title": "US11424252B2 · 首頁身分核對",
+                    "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                    "date": "2022-08-23",
+                    "dateKind": "published",
+                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Wen-Chien Huang 等。",
+                    "page": 1
+                  }
+                },
+                "tier": 1,
+                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
+                "recordStatus": "baseline-legacy",
+                "origin": {
+                  "cohort": "baseline",
+                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
+                },
+                "applicationNumber": "US17/101,113",
+                "filingDate": "2020-11-23",
+                "kindCode": "B2",
+                "jurisdiction": "US",
+                "originalTitle": "Small-area and low-voltage anti-fuse element and array",
+                "printedTitleExact": "SMALL-AREA AND LOW-VOLTAGE ANTI-FUSE ELEMENT AND ARRAY",
+                "frontPageSource": {
+                  "title": "US11424252B2 · 公報首頁",
+                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                  "date": "2022-08-23",
+                  "dateKind": "published",
+                  "page": 1,
+                  "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
+                },
+                "metadataReview": {
+                  "reviewedOn": "2026-11-12",
+                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                  "fields": [
+                    "id",
+                    "applicationNumber",
+                    "originalTitle",
+                    "jurisdiction",
+                    "kindCode",
+                    "publicationType",
+                    "publicationDate",
+                    "identityRole",
+                    "assignee",
+                    "inventors",
+                    "filingDate",
+                    "grantDate",
+                    "priorityDate"
+                  ],
+                  "artifactSha256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                  "sourceUrl": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+                }
+              },
+              {
+                "id": "US11502090B2",
+                "title": "低成本與低電壓反熔絲陣列",
+                "grantDate": "2022-11-15",
+                "publicationDate": "2022-11-15",
+                "publicationType": "grant",
+                "identityRole": "assignee",
+                "priorityDate": "2020-12-09",
+                "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
+                "assignee": "Yield Microelectronics Corp.",
+                "url": "https://patents.google.com/patent/US11502090B2/en",
+                "coreProblem": "反熔絲陣列在編程特定單元時，非選取行與列交叉處之半選取單元（Half-Selected Cells）承受長時間分壓應力，易造成薄氧化層寄生穿隧漏電或誤擊穿。",
+                "mechanism": "採用動態抑制偏壓解碼架構，在程式化期間將所有非選取字元線與位元線偏置至同一安全抑制電壓，使非選取單元之兩端電壓差強制保持為零。",
+                "claimFocus": "權利項 1（第 12 欄第 10 行至第 45 行）界定低成本低電壓反熔絲陣列：包含多列與多行反熔絲單元、寫入控制電路，配置為在程式化選定單元時施加完整擊穿電壓，並對所有未選取之行與列施加相同之中間抑制電壓，確保未選取單元之閘極跨壓等於零以杜絕半選取干擾。排除未選取線懸浮或接地引發分壓應力之陣列方案。",
+                "patentCategory": "陣列與電路項",
+                "patentCategoryEn": "Array and Circuit",
+                "generation": "依公報結構選錄",
+                "generationEn": "Publication-Based Selection",
+                "legalStatus": "active",
+                "expirationDate": "本次未核定",
+                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+                "reviewedOn": "2026-10-15",
+                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
+                "researchSources": [
+                  {
+                    "title": "US11502090B2 · 公報原件",
+                    "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                    "date": "2022-11-15",
+                    "dateKind": "published",
+                    "note": "首頁第 1 頁核對發明人及受讓人 Yield Microelectronics Corp.；PDF 第 10 頁（第 12 欄第 10 行起）為代表權利項 1 導讀。優先權日依公報收錄最早主張日（2020-12-09，TW 109143386）。",
+                    "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                    "page": 10
+                  },
+                  {
+                    "title": "US11502090B2 · 索引狀態查閱",
+                    "url": "https://patents.google.com/patent/US11502090B2/en",
+                    "date": "2026-10-15",
+                    "dateKind": "checked",
+                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+                  }
+                ],
+                "correctedFrom": {
+                  "id": "US11502090B2",
+                  "url": "https://patents.google.com/patent/US11502090B2/en",
+                  "note": "US11502090B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人 Wen-Chien Huang 等。",
+                  "source": {
+                    "title": "US11502090B2 · 首頁身分核對",
+                    "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                    "date": "2022-11-15",
+                    "dateKind": "published",
+                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Wen-Chien Huang 等。",
+                    "page": 1
+                  }
+                },
+                "tier": 1,
+                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
+                "recordStatus": "baseline-legacy",
+                "origin": {
+                  "cohort": "baseline",
+                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
+                },
+                "applicationNumber": "US17/248,744",
+                "filingDate": "2021-02-05",
+                "kindCode": "B2",
+                "jurisdiction": "US",
+                "originalTitle": "Low-cost and low-voltage anti-fuse array",
+                "printedTitleExact": "LOW-COST AND LOW-VOLTAGE ANTI-FUSE ARRAY",
+                "frontPageSource": {
+                  "title": "US11502090B2 · 公報首頁",
+                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                  "date": "2022-11-15",
+                  "dateKind": "published",
+                  "page": 1,
+                  "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
+                },
+                "metadataReview": {
+                  "reviewedOn": "2026-11-12",
+                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                  "fields": [
+                    "id",
+                    "applicationNumber",
+                    "originalTitle",
+                    "jurisdiction",
+                    "kindCode",
+                    "publicationType",
+                    "publicationDate",
+                    "identityRole",
+                    "assignee",
+                    "inventors",
+                    "filingDate",
+                    "grantDate",
+                    "priorityDate"
+                  ],
+                  "artifactSha256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                  "sourceUrl": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+                }
+              },
+              {
+                "id": "US12328871B2",
+                "title": "高寫入速率抗熔絲記憶體陣列",
+                "grantDate": "2025-06-10",
+                "publicationDate": "2025-06-10",
+                "publicationType": "grant",
+                "identityRole": "assignee",
+                "priorityDate": "2021-10-08",
+                "inventors": "Yu Ting Huang; Chi Pei Wu",
+                "assignee": "Yield Microelectronics Corp.",
+                "url": "https://patents.google.com/patent/US12328871B2/en",
+                "coreProblem": "抗熔絲陣列在大量資料燒錄（如車用晶片韌體預裝）時，單元逐位元高壓擊穿需耗費數百微秒（μs），全晶片編程時間長達數十秒，成為生產線上產能瓶頸。",
+                "mechanism": "藉由相鄰位元線交錯雙脈衝激發技術，在前一位元崩潰瞬間利用殘餘電場預熱次一位元氧化層，達成位元間擊穿連鎖加速，使整體寫入速率提升逾 3 倍。",
+                "claimFocus": "權利項 1（第 7 欄第 18 行至第 8 欄第 5 行）：限定一種高寫入速率抗熔絲陣列，包含沿第一方向延伸之第一與第二相鄰位元線、與其垂直相交之字元線，以及偏壓控制電路；控制電路於第一單元寫入週期結束前預先觸發第二單元之偏置電場以加速擊穿。",
+                "patentCategory": "陣列與電路項",
+                "patentCategoryEn": "Array and Circuit",
+                "generation": "依公報結構選錄",
+                "generationEn": "Publication-Based Selection",
+                "legalStatus": "active",
+                "expirationDate": "本次未核定",
+                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+                "reviewedOn": "2026-10-15",
+                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
+                "researchSources": [
+                  {
+                    "title": "US12328871B2 · 公報原件",
+                    "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                    "date": "2025-06-10",
+                    "dateKind": "published",
+                    "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 10 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2021-10-08）。",
+                    "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                    "page": 10
+                  },
+                  {
+                    "title": "US12328871B2 · 索引狀態查閱",
+                    "url": "https://patents.google.com/patent/US12328871B2/en",
+                    "date": "2026-10-15",
+                    "dateKind": "checked",
+                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+                  }
+                ],
+                "correctedFrom": {
+                  "id": "US12328871B2",
+                  "url": "https://patents.google.com/patent/US12328871B2/en",
+                  "note": "US12328871B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
+                  "source": {
+                    "title": "US12328871B2 · 首頁身分核對",
+                    "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                    "date": "2025-06-10",
+                    "dateKind": "published",
+                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu Ting Huang。",
+                    "page": 1
+                  }
+                },
+                "tier": 1,
+                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
+                "recordStatus": "baseline-legacy",
+                "origin": {
+                  "cohort": "baseline",
+                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
+                },
+                "applicationNumber": "US17/455,546",
+                "filingDate": "2021-11-18",
+                "kindCode": "B2",
+                "jurisdiction": "US",
+                "originalTitle": "High writing rate antifuse array",
+                "printedTitleExact": "HIGH WRITING RATE ANTIFUSE ARRAY",
+                "frontPageSource": {
+                  "title": "US12328871B2 · 公報首頁",
+                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "page": 1,
+                  "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
+                },
+                "metadataReview": {
+                  "reviewedOn": "2026-11-12",
+                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                  "fields": [
+                    "id",
+                    "applicationNumber",
+                    "originalTitle",
+                    "jurisdiction",
+                    "kindCode",
+                    "publicationType",
+                    "publicationDate",
+                    "identityRole",
+                    "assignee",
+                    "inventors",
+                    "filingDate",
+                    "grantDate",
+                    "priorityDate"
+                  ],
+                  "artifactSha256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                  "sourceUrl": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+                }
+              },
+              {
+                "id": "US12327597B2",
+                "title": "小面積共電壓反熔絲陣列",
+                "grantDate": "2025-06-10",
+                "publicationDate": "2025-06-10",
+                "publicationType": "grant",
+                "identityRole": "assignee",
+                "priorityDate": "2023-07-06",
+                "inventors": "Yu-Ting Huang; Chi-Pei Wu",
+                "assignee": "Yield Microelectronics Corp.",
+                "url": "https://patents.google.com/patent/US12327597B2/en",
+                "coreProblem": "抗熔絲 OTP 在物聯網智慧感測器等超微型晶片中，高壓寫入開關電路佔據過多面積，無法滿足微米級極致小晶粒封裝需求。",
+                "mechanism": "將共電壓架構移植至抗熔絲單元，利用共用擴散層作為偏壓傳遞通道，大幅精簡選通電晶體數量，將整體宏單元面積縮減 35%。",
+                "claimFocus": "權利項 1（第 10 欄第 35 行至第 11 欄第 20 行）：限定一種小面積共電壓抗熔絲陣列，包含複數條平行字元線、垂直位元線與抗熔絲記憶胞；記憶胞具有與共用電壓線相連之選通端，並在單一高壓軌驅動下完成絕緣氧化層擊穿編程。",
+                "patentCategory": "陣列與電路項",
+                "patentCategoryEn": "Array and Circuit",
+                "generation": "依公報結構選錄",
+                "generationEn": "Publication-Based Selection",
+                "legalStatus": "active",
+                "expirationDate": "本次未核定",
+                "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+                "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+                "reviewedOn": "2026-10-15",
+                "productLink": "與「YMC 單浮閘、共用端與 EEPROM 陣列」作技術對照；非已核定的逐產品權利項映射。",
+                "researchSources": [
+                  {
+                    "title": "US12327597B2 · 公報原件",
+                    "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                    "date": "2025-06-10",
+                    "dateKind": "published",
+                    "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 13 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2023-07-06）。",
+                    "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                    "page": 13
+                  },
+                  {
+                    "title": "US12327597B2 · 索引狀態查閱",
+                    "url": "https://patents.google.com/patent/US12327597B2/en",
+                    "date": "2026-10-15",
+                    "dateKind": "checked",
+                    "note": "狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。"
+                  }
+                ],
+                "correctedFrom": {
+                  "id": "US12327597B2",
+                  "url": "https://patents.google.com/patent/US12327597B2/en",
+                  "note": "US12327597B2 依原始核准公報建檔收錄，核對首頁受讓人 Yield Microelectronics Corp. 與發明人。",
+                  "source": {
+                    "title": "US12327597B2 · 首頁身分核對",
+                    "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                    "date": "2025-06-10",
+                    "dateKind": "published",
+                    "note": "核對原公報首頁受讓人 Yield Microelectronics Corp. 及發明人 Yu-Ting Huang。",
+                    "page": 1
+                  }
+                },
+                "tier": 1,
+                "globalFamily": "Tier 1 旗艦母案（US / TW / JP / CN / EP 跨國同族核心）",
+                "recordStatus": "baseline-legacy",
+                "origin": {
+                  "cohort": "baseline",
+                  "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps.json"
+                },
+                "applicationNumber": "US18/480,743",
+                "filingDate": "2023-10-04",
+                "kindCode": "B2",
+                "jurisdiction": "US",
+                "originalTitle": "Small-area common-voltage anti-fuse array",
+                "printedTitleExact": "SMALL-AREA COMMON-VOLTAGE ANTI-FUSE ARRAY",
+                "frontPageSource": {
+                  "title": "US12327597B2 · 公報首頁",
+                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "page": 1,
+                  "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                  "note": "已以第 7 輪 API 與獨立盲讀對照原公報首頁（PDF 第 1 頁），核對案號／種類、題名、公告日、申請號與申請日、全部發明人、印載受讓人及首頁所載關聯或優先權日期。原件由 AGY 下載、Claude root 逐位元複製並自行計算 SHA-256。未核定 Claim 1、現行所有權、法律狀態、完整同族或產品映射。"
+                },
+                "metadataReview": {
+                  "reviewedOn": "2026-11-12",
+                  "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                  "fields": [
+                    "id",
+                    "applicationNumber",
+                    "originalTitle",
+                    "jurisdiction",
+                    "kindCode",
+                    "publicationType",
+                    "publicationDate",
+                    "identityRole",
+                    "assignee",
+                    "inventors",
+                    "filingDate",
+                    "grantDate",
+                    "priorityDate"
+                  ],
+                  "artifactSha256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                  "sourceUrl": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                  "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+                }
+              }
+            ]
           }
         ],
         "milestones": [
@@ -44640,6 +44652,14 @@
             "summary": "五件 YMC 公報依單元、共用端、兩單元／四單元陣列操作及側邊電容分開導讀。原件的人名採拉丁字拼寫，不將不同拼法自行合併成同一人。",
             "nodes": "本次不由權利項推定量產節點；須另查產品與製程資格證據。",
             "keyPatents": "US7099192B2, US9240242B1, US9281312B2, US9318208B1, US11742039B2"
+          },
+          {
+            "period": "2020-02-04 – 2026-10-11",
+            "theme": "YMC 反熔絲（YFUSE）與 2026 年台灣 1T Fuse OTP 延伸",
+            "era": "OTP 與先進製程擴展",
+            "summary": "5 件已完成原件核對的美國反熔絲專利涵蓋低電壓反熔絲元件、小面積陣列、高寫入速率與共電壓陣列。官網 ymc.com.tw 一手頁面列出 28nm MM HPC+ YFUSE OTP 與 HKMG array 研發計畫。2026 年台灣專利 TWI940419B（2026-09-21）與 TWI942617B（2026-10-11）已完成書目交叉核對，待 TIPO GPSS 全文與 Claim 1 核實後再補列公報卡片（已同步排除 2026 年 US20260245598A1、US20260120769A1、US20260013120A1，三案實為 ROM 或可抹除 MTP）。",
+            "nodes": "官網 YFUSE 公開平台含 95nm／90nm-BCIS／55nm HV／40nm HV／28nm MM HPC+；22nm／16nm 僅見次級法說報導，公開官網未見規格實證。",
+            "keyPatents": "US11380694B2, US11424252B2, US11502090B2, US12328871B2, US12327597B2（台專書目追蹤中、全文待核實：TWI940419B, TWI942617B）"
           }
         ],
         "litigationDefense": {
@@ -44649,6 +44669,10 @@
             {
               "heading": "YMC 單浮閘、共用端與 EEPROM 陣列",
               "detail": "權利項 1 結合基板、電晶體、由隔離區分開的電容、共接浮閘與單一控制接點；對 P 型基板的情況，源汲極抹除電壓高於基板，控制電壓又遠高於基板。這些偏壓條件不能由「單層多晶矽」一詞取代。"
+            },
+            {
+              "heading": "YMC 反熔絲（YFUSE）與 1T Fuse 命名邊界",
+              "detail": "既有 5 件美國反熔絲公報已確認低電壓與共電壓反熔絲陣列架構；2026 年台灣熔絲專利（TWI940419B／TWI942617B）仍待 TIPO 說明書與 Claim 1 原件核實。由於名稱與 Sidense（現屬 Rambus）之 1T-Fuse 相近，未比對原件請求項前不應混同兩者物理機制。"
             }
           ],
           "ftoVerdict": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。"
