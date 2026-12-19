@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "6790990ee59a749ed228",
+  "version": "5262f34c26dc5948e3ce",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -133,6 +133,7 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js",
     "reading-controls.css",
     "reading-controls.js",
+    "reading-depth.js",
     "reliability-nvm-model.js",
     "reliability-nvm.css",
     "reliability-nvm.html",
@@ -316,6 +317,7 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js": "39b50505e1ea63e40713ed07115c51e492a8c03e7db99d00cb0f5b6563ac01d6",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
+    "reading-depth.js": "05bc3b6a6906466bb967a7b6fe9719c4924bb355c31587001818520293fd12c5",
     "reliability-nvm-model.js": "fd037e30d964023b1f5f8c62a5e39f683db6e230a0e06eca2761014b28ef1b2b",
     "reliability-nvm.css": "6bfdc84b95be941fcc6edbb0b6bb468dec8a57e2aebfbb40dda6dbdcdbef5baa",
     "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
@@ -327,7 +329,7 @@ self.NVMOfflineManifest = {
     "security-assurance.html": "c45ea892ca46cf262f6f28ed55779ad73f0098414c694c6786c319f2a959f5d5",
     "security-rot-caliptra-opentitan.css": "35c5875f2e40f2d12e1ea9e300edd113e04e606b9bdb2facd1b87b12892038e2",
     "security-rot-caliptra-opentitan.html": "7e68616ef208ee88a3de6d5583c43e9e666e16f1d51a3fd24d88f4085ccd831c",
-    "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
+    "site-language.js": "47c400b30476c4c82a3a46eb8854594042c6611856614c3576183dce1b79e640",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "a469287d56da0d0b78c479aa44896b98fb482112e968d812731121fbe6c5d103",
@@ -366,5 +368,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42942754
+  "totalBytes": 42954358
 };

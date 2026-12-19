@@ -1,7 +1,7 @@
 {
   "name": "nvm-knowledge-hub",
   "private": true,
-  "version": "2.9.0",
+  "version": "2.10.0",
   "type": "module",
   "scripts": {
     "serve": "node scripts/serve-local.mjs",
@@ -15,6 +15,7 @@
     "build:nvm": "node scripts/build-nvm-atlas.mjs && node scripts/build-knowledge-hub-home.mjs && node scripts/build-isometric-sections.mjs",
     "check:nvm": "node scripts/check-js-syntax.mjs && node --test tests/test-physics-robustness.test.mjs && node scripts/build-nvm-atlas.mjs --check && node scripts/build-knowledge-hub-home.mjs --check",
     "qa:physics": "node --test tests/test-physics-robustness.test.mjs",
+    "qa:reading": "node --test tests/reading-depth.test.mjs",
     "qa:nvm": "node scripts/verify-nvm-atlas.mjs",
     "qa:bilingual": "node scripts/verify-bilingual-release.mjs",
     "qa:engineering": "node scripts/verify-nvm-engineering-diagrams.mjs",

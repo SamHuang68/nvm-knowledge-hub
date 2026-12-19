@@ -174,6 +174,14 @@
     window.HubLanguage.set(language, false);
   });
   if (routeToLanguage(initial)) return;
+  // 閱讀深度基準：不轉址的頁面才載入，每頁一次，不改版面（docs/reading-depth-tracking.md）。
+  if (!document.querySelector('script[data-hub-reading-depth]')) {
+    const reading = document.createElement('script');
+    reading.src = new URL('reading-depth.js?v=20261215', rootURL).href;
+    reading.async = true;
+    reading.dataset.hubReadingDepth = '';
+    document.head.append(reading);
+  }
   html.lang = initial === 'zh' ? 'zh-Hant' : 'en'; html.dataset.language = initial;
   const appsPages = /secure-storage\.html|security-assurance\.html|ai-nvm-opportunities\.html|iot-mcu-envm\.html|automotive-nvm\.html|specialty-nvm\.html|oip-secure-storage\.html|sram-repair\.html/i.test(hubPagePath(location.pathname));
   const sheets = [
