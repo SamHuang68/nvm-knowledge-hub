@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "auditId": "ymc-1t-fuse-plan-a-2026-12-19",
+  "vendorId": "ymc",
+  "company": "Yield Microelectronics Corp. (億而得微電子股份有限公司, 6423.TW)",
+  "reviewedOn": "2026-12-19",
+  "scope": "Plan A primary-source verification of YMC Anti-Fuse / 1T Fuse OTP patents, 2025-2026 US applications, and official ymc.com.tw YFUSE / HKMG disclosures",
+  "verifiedUsAntifuseFamily": {
+    "targetFamilyId": "ymc-otp-fuse-family",
+    "movedFromFamilyId": "ymc-mtp-family",
+    "patentIds": [
+      "US11380694B2",
+      "US11424252B2",
+      "US11502090B2",
+      "US12328871B2",
+      "US12327597B2"
+    ],
+    "note": "All 5 patents were already source-verified US grants in nvm-vendor-patent-maps; reorganized into a dedicated Anti-Fuse & 1T Fuse OTP family without deleting or altering any existing US publication records."
+  },
+  "taiwanFuseGrantsPendingFullText": [
+    {
+      "publicationNumber": "TWI940419B",
+      "certificateNumber": "I940419",
+      "applicationNumber": "114148841",
+      "titleZh": "提升寫入速度之熔絲陣列",
+      "assigneeZh": "億而得微電子股份有限公司",
+      "filingDate": "2025-12-12",
+      "grantDate": "2026-09-21",
+      "ipc": [
+        "H10B 20/25",
+        "H10D 89/10",
+        "G11C 17/16"
+      ],
+      "primaryPortal": "https://gpss.tipo.gov.tw/",
+      "verificationStatus": "bibliographic-verified-fulltext-pending",
+      "evidenceGap": "Full TIPO specification, inventors, priority claim, and Claim 1 not yet retrieved from TIPO GPSS; physical mechanism (thermal fuse vs electromigration vs gate-oxide breakdown) is not inferred."
+    },
+    {
+      "publicationNumber": "TWI942617B",
+      "certificateNumber": "I942617",
+      "applicationNumber": "114148840",
+      "titleZh": "提升寫入速度之熔絲記憶晶胞",
+      "assigneeZh": "億而得微電子股份有限公司",
+      "filingDate": "2025-12-12",
+      "grantDate": "2026-10-11",
+      "ipc": [
+        "H10B 20/25",
+        "H10D 89/10",
+        "G11C 17/16"
+      ],
+      "primaryPortal": "https://gpss.tipo.gov.tw/",
+      "verificationStatus": "bibliographic-verified-fulltext-pending",
+      "evidenceGap": "Filed same day as 114148841 (consecutive application numbers). Full TIPO specification, inventors, and Claim 1 not yet retrieved from TIPO GPSS; not added as a source-verified patent card until primary PDF is verified."
+    }
+  ],
+  "excluded2026UsApplications": [
+    {
+      "publicationNumber": "US20260245598A1",
+      "title": "Read-only memory array for reducing the layout areas of capacitors and read-only memory thereof",
+      "publishedDate": "2026-08-20",
+      "exclusionReason": "ROM array reducing capacitor layout area (N-FET + switch + capacitor), not a 1T Fuse or Anti-Fuse OTP family member."
+    },
+    {
+      "publicationNumber": "US20260120769A1",
+      "grantedNumber": "US12755787B2",
+      "title": "Low-power programmable erasable nonvolatile memory",
+      "publishedDate": "2026-04-30",
+      "exclusionReason": "Programmable erasable NVM (MTP/EEPROM class), already tracked in ymc-mtp-family as US12755787B2; not a 1T Fuse OTP."
+    },
+    {
+      "publicationNumber": "US20260013120A1",
+      "title": "Read-Only Memory Array and Read-Only Memory Thereof",
+      "publishedDate": "2026-01-08",
+      "exclusionReason": "ROM array with common source lines and perpendicular word/bit lines; not a 1T Fuse or Anti-Fuse OTP."
+    }
+  ],
+  "officialWebsiteDisclosures": {
+    "sourceDomain": "https://www.ymc.com.tw/",
+    "checkedOn": "2026-12-19",
+    "confirmedPublicItems": [
+      "YFUSE is YMC's official Anti-Fuse OTP product line (YFUSE OTP, YFUSE OTP + Information).",
+      "Public platform listings include 28nm Mixed Mode HPC+ (XLMEC, 2.5V/OD 3.3V, 4Kx8 / 8Kx8), 40nm HV, 55nm (BEMC 55HV), 90nm-BCIS (Nexchip CIS), and 95nm (Cansemi 95nm).",
+      "Official future R&D plan documents High-K Metal Gate array (HKMG array) for advanced nodes, automotive, industrial, and HPC.",
+      "Official site reports >29.5B cumulative ICs and >4,598,760 cumulative wafers; uploaded presentation lists 27 foundries across TW (6), CN (12), KR (4), JP (4), SG (1)."
+    ],
+    "unverifiedItems": [
+      "22nm and 16nm product specs or qualification status (not found on public ymc.com.tw pages; cited only in secondary investor-conference press reports).",
+      "Full YFUSE datasheets and electrical parameters (behind ymc.com.tw member login).",
+      "2025/2026 annual report exact granted vs. pending patent count table (PDF not yet directly fetched)."
+    ]
+  },
+  "namingDistinctionNote": "YMC's 1T Fuse / YFUSE must be distinguished from Sidense's (now Rambus) 1T-Fuse gate-oxide-breakdown Anti-Fuse; physical mechanism comparison requires primary TIPO full-text review of TWI940419B and TWI942617B."
+}
