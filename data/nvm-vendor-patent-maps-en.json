@@ -33472,7 +33472,7 @@
       "headquarters": "Zhubei City, Hsinchu County, Taiwan",
       "founded": "2000",
       "founders": "Inventors named in selected publications include Lee Zhung Wang; Daniel Huang; Hsin Chang Lin; Roget Chang; Hsin-Chang Lin (full names in each record).",
-      "businessModel": "Standard Logic Single-Poly Embedded Multi-Time Programmable (MTP) IP Licensing & Design Services",
+      "businessModel": "Logic-compatible embedded MTP (ymtp™) and Anti-Fuse / 1T Fuse OTP (YFUSE) IP Licensing & Design Services",
       "patentStats": {
         "totalGrantedWorldwide": "Dozens of domestic and international patents (2024 report)",
         "keyJurisdictions": "Complete jurisdiction list not verified in this review",
@@ -33514,7 +33514,7 @@
           }
         }
       },
-      "strategy": "Selected technical scope: Transistor-Capacitor Floating Gate and Symmetric Subarrays. The evidence supports claim-level comparison, not an exhaustive portfolio or legal exclusivity finding.",
+      "strategy": "Selected technical scope: (1) Transistor-capacitor single floating-gate MTP/EEPROM/ROM arrays; (2) Low-voltage and common-voltage Anti-Fuse OTP (YFUSE) arrays, plus bibliographic tracking of 2026 Taiwan fuse grants (TWI940419B / TWI942617B, TIPO full text pending). Supports claim-level technical comparison, not an exhaustive portfolio or FTO conclusion.",
       "families": [
         {
           "id": "ymc-mtp-family",
@@ -34420,106 +34420,6 @@
               }
             },
             {
-              "id": "US11380694B2",
-              "title": "Low-voltage anti-fuse element",
-              "grantDate": "2022-07-05",
-              "publicationDate": "2022-07-05",
-              "publicationType": "grant",
-              "identityRole": "assignee",
-              "priorityDate": "2020-02-04",
-              "inventors": "Cheng-Ying Wu; Yu-Ting Huang; Wen-Chien Huang",
-              "assignee": "Yield Microelectronics Corp.",
-              "url": "https://patents.google.com/patent/US11380694B2/en",
-              "coreProblem": "Planar gate antifuses require high programming voltages risking thin-oxide breakdown in surrounding logic and exhibiting large spread in post-breakdown conductive filament resistance.",
-              "mechanism": "The gate microstructure integrates a body portion with an extending tapered sharp corner portion; point-discharge electric field concentration induces localized soft breakdown at substantially lower programming voltages.",
-              "claimFocus": "Claim 1 defines a device structure: comprising a substrate, gate dielectric layer, gate, and doped region; wherein the gate comprises a body portion and an extending, gradually reducing sharp corner portion adjacent to the gate dielectric layer connected to a wordline.",
-              "patentCategory": "裝置結構項",
-              "patentCategoryEn": "Device Structure",
-              "generation": "依公報結構選錄",
-              "generationEn": "Publication-Based Selection",
-              "legalStatus": "active",
-              "expirationDate": "Not determined in this review",
-              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "reviewedOn": "2026-10-15",
-              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
-              "researchSources": [
-                {
-                  "title": "US11380694B2 · Original Publication",
-                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                  "date": "2022-07-05",
-                  "dateKind": "published",
-                  "note": "Front page 1: inventors and assignee Yield Microelectronics Corp. PDF page 14: representative claim 1 reading; not an exhaustive claim chart. Earliest claimed priority recorded from publication.",
-                  "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                  "page": 14
-                },
-                {
-                  "title": "US11380694B2 · Index Status Check",
-                  "url": "https://patents.google.com/patent/US11380694B2/en",
-                  "date": "2026-10-15",
-                  "dateKind": "checked",
-                  "note": "Status is an index snapshot, not a current legal determination or verified expiration date."
-                }
-              ],
-              "correctedFrom": {
-                "id": "US11380694B2",
-                "url": "https://patents.google.com/patent/US11380694B2/en",
-                "note": "US11380694B2 covers geometric field-concentrating low-voltage antifuse elements, verified as assigned to Yield Microelectronics Corp.",
-                "source": {
-                  "title": "US11380694B2 · Official Gazette Check",
-                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                  "date": "2022-07-05",
-                  "dateKind": "published",
-                  "note": "Original front page confirms assignee Yield Microelectronics Corp.; technical interpretation reconstructed from publication.",
-                  "page": 1
-                }
-              },
-              "tier": 1,
-              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
-              "recordStatus": "baseline-legacy",
-              "origin": {
-                "cohort": "baseline",
-                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
-              },
-              "applicationNumber": "US16/808,505",
-              "filingDate": "2020-03-04",
-              "kindCode": "B2",
-              "jurisdiction": "US",
-              "originalTitle": "Low-voltage anti-fuse element",
-              "printedTitleExact": "LOW-VOLTAGE ANTI-FUSE ELEMENT",
-              "frontPageSource": {
-                "title": "US11380694B2 · Publication Front Page",
-                "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                "date": "2022-07-05",
-                "dateKind": "published",
-                "page": 1,
-                "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              },
-              "metadataReview": {
-                "reviewedOn": "2026-12-11",
-                "reviewer": "Claude root (Gemini 4 Neon reading through AGY; differences adjudicated on the image)",
-                "fields": [
-                  "id",
-                  "applicationNumber",
-                  "originalTitle",
-                  "jurisdiction",
-                  "kindCode",
-                  "publicationType",
-                  "publicationDate",
-                  "identityRole",
-                  "assignee",
-                  "inventors",
-                  "filingDate",
-                  "grantDate",
-                  "priorityDate"
-                ],
-                "artifactSha256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
-                "sourceUrl": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
-                "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              }
-            },
-            {
               "id": "US8305808B2",
               "title": "Low-voltage EEPROM array",
               "grantDate": "2012-11-06",
@@ -35021,206 +34921,6 @@
               }
             },
             {
-              "id": "US11424252B2",
-              "title": "Small-area and low-voltage anti-fuse element and array",
-              "grantDate": "2022-08-23",
-              "publicationDate": "2022-08-23",
-              "publicationType": "grant",
-              "identityRole": "assignee",
-              "priorityDate": "2020-09-28",
-              "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
-              "assignee": "Yield Microelectronics Corp.",
-              "url": "https://patents.google.com/patent/US11424252B2/en",
-              "coreProblem": "In scaled nano-scale logic processes, anti-fuse breakdown voltages exceed standard thin-oxide dielectric limits, requiring large multi-transistor selector structures and dedicated thick oxides.",
-              "mechanism": "Utilizes electric field enhancement at gate-to-diffusion overlap regions to trigger localized controllable breakdown below 5V in a compact single-MOS structure with integrated channel clamping.",
-              "claimFocus": "Claim 1 (Col 11, L15 to L50) specifies a small-area low-voltage anti-fuse element: comprising a substrate, gate dielectric, conductive gate, and a first diffusion region, featuring an electric field enhancement structure at the gate-diffusion overlap configured to cause permanent dielectric breakdown under programming voltages < 5V. Excludes anti-fuse cells requiring programming potentials > 7V or discrete high-voltage isolation transistors.",
-              "patentCategory": "元件物理項",
-              "patentCategoryEn": "Device Physics",
-              "generation": "依公報結構選錄",
-              "generationEn": "Publication-Based Selection",
-              "legalStatus": "active",
-              "expirationDate": "Not verified in this review",
-              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "reviewedOn": "2026-10-15",
-              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
-              "researchSources": [
-                {
-                  "title": "US11424252B2 · Official Gazette Original",
-                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                  "date": "2022-08-23",
-                  "dateKind": "published",
-                  "note": "Front-page p. 1 verified assignee Yield Microelectronics Corp. and inventors; PDF p. 10 (Col 11, L15) provides Claim 1 editorial guide. Priority date recorded from earliest claim (2020-09-28, TW 109133605).",
-                  "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                  "page": 10
-                },
-                {
-                  "title": "US11424252B2 · Index Status Check",
-                  "url": "https://patents.google.com/patent/US11424252B2/en",
-                  "date": "2026-10-15",
-                  "dateKind": "checked",
-                  "note": "Status is an index snapshot, not a legal determination."
-                }
-              ],
-              "correctedFrom": {
-                "id": "US11424252B2",
-                "url": "https://patents.google.com/patent/US11424252B2/en",
-                "note": "US11424252B2 recorded from original approved gazette, verifying front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al.",
-                "source": {
-                  "title": "US11424252B2 · Front-Page Identity Verification",
-                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                  "date": "2022-08-23",
-                  "dateKind": "published",
-                  "note": "Front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al. verified from original gazette.",
-                  "page": 1
-                }
-              },
-              "tier": 1,
-              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
-              "recordStatus": "baseline-legacy",
-              "origin": {
-                "cohort": "baseline",
-                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
-              },
-              "applicationNumber": "US17/101,113",
-              "filingDate": "2020-11-23",
-              "kindCode": "B2",
-              "jurisdiction": "US",
-              "originalTitle": "Small-area and low-voltage anti-fuse element and array",
-              "printedTitleExact": "SMALL-AREA AND LOW-VOLTAGE ANTI-FUSE ELEMENT AND ARRAY",
-              "frontPageSource": {
-                "title": "US11424252B2 · Publication Front Page",
-                "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                "date": "2022-08-23",
-                "dateKind": "published",
-                "page": 1,
-                "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              },
-              "metadataReview": {
-                "reviewedOn": "2026-11-12",
-                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                "fields": [
-                  "id",
-                  "applicationNumber",
-                  "originalTitle",
-                  "jurisdiction",
-                  "kindCode",
-                  "publicationType",
-                  "publicationDate",
-                  "identityRole",
-                  "assignee",
-                  "inventors",
-                  "filingDate",
-                  "grantDate",
-                  "priorityDate"
-                ],
-                "artifactSha256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
-                "sourceUrl": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              }
-            },
-            {
-              "id": "US11502090B2",
-              "title": "Low-cost and low-voltage anti-fuse array",
-              "grantDate": "2022-11-15",
-              "publicationDate": "2022-11-15",
-              "publicationType": "grant",
-              "identityRole": "assignee",
-              "priorityDate": "2020-12-09",
-              "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
-              "assignee": "Yield Microelectronics Corp.",
-              "url": "https://patents.google.com/patent/US11502090B2/en",
-              "coreProblem": "Anti-fuse array programming exposes half-selected cells to prolonged partial voltage stress, risking gate oxide degradation or accidental false programming.",
-              "mechanism": "Employs dynamic inhibition decoding that biases all unselected wordlines and bitlines to an identical intermediate inhibition voltage, ensuring zero gate-to-channel potential across unselected cells.",
-              "claimFocus": "Claim 1 (Col 12, L10 to L45) specifies a low-cost low-voltage anti-fuse array: comprising rows and columns of cells and write control circuitry configured to apply full breakdown voltage to selected cells while simultaneously applying a uniform inhibition voltage to unselected rows and columns, forcing unselected gate differential voltages to zero. Excludes array schemes leaving unselected lines floating or grounded under half-select stress.",
-              "patentCategory": "陣列與電路項",
-              "patentCategoryEn": "Array and Circuit",
-              "generation": "依公報結構選錄",
-              "generationEn": "Publication-Based Selection",
-              "legalStatus": "active",
-              "expirationDate": "Not verified in this review",
-              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
-              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "reviewedOn": "2026-10-15",
-              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
-              "researchSources": [
-                {
-                  "title": "US11502090B2 · Official Gazette Original",
-                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                  "date": "2022-11-15",
-                  "dateKind": "published",
-                  "note": "Front-page p. 1 verified assignee Yield Microelectronics Corp. and inventors; PDF p. 10 (Col 12, L10) provides Claim 1 editorial guide. Priority date recorded from earliest claim (2020-12-09, TW 109143386).",
-                  "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                  "page": 10
-                },
-                {
-                  "title": "US11502090B2 · Index Status Check",
-                  "url": "https://patents.google.com/patent/US11502090B2/en",
-                  "date": "2026-10-15",
-                  "dateKind": "checked",
-                  "note": "Status is an index snapshot, not a legal determination."
-                }
-              ],
-              "correctedFrom": {
-                "id": "US11502090B2",
-                "url": "https://patents.google.com/patent/US11502090B2/en",
-                "note": "US11502090B2 recorded from original approved gazette, verifying front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al.",
-                "source": {
-                  "title": "US11502090B2 · Front-Page Identity Verification",
-                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                  "date": "2022-11-15",
-                  "dateKind": "published",
-                  "note": "Front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al. verified from original gazette.",
-                  "page": 1
-                }
-              },
-              "tier": 1,
-              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
-              "recordStatus": "baseline-legacy",
-              "origin": {
-                "cohort": "baseline",
-                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
-              },
-              "applicationNumber": "US17/248,744",
-              "filingDate": "2021-02-05",
-              "kindCode": "B2",
-              "jurisdiction": "US",
-              "originalTitle": "Low-cost and low-voltage anti-fuse array",
-              "printedTitleExact": "LOW-COST AND LOW-VOLTAGE ANTI-FUSE ARRAY",
-              "frontPageSource": {
-                "title": "US11502090B2 · Publication Front Page",
-                "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                "date": "2022-11-15",
-                "dateKind": "published",
-                "page": 1,
-                "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              },
-              "metadataReview": {
-                "reviewedOn": "2026-11-12",
-                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                "fields": [
-                  "id",
-                  "applicationNumber",
-                  "originalTitle",
-                  "jurisdiction",
-                  "kindCode",
-                  "publicationType",
-                  "publicationDate",
-                  "identityRole",
-                  "assignee",
-                  "inventors",
-                  "filingDate",
-                  "grantDate",
-                  "priorityDate"
-                ],
-                "artifactSha256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
-                "sourceUrl": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              }
-            },
-            {
               "id": "US10854297B1",
               "title": "Operating method of a low current electrically erasable programmable read only memory (EEPROM) array",
               "grantDate": "2020-12-01",
@@ -35617,106 +35317,6 @@
                 ],
                 "artifactSha256": "45ad284bd640b3b554086c0e3367794534b8243eedefb65c760a9d53fefcfb33",
                 "sourceUrl": "https://patentimages.storage.googleapis.com/45/ad/28/4bd640b3b55408/US8300469.pdf",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              }
-            },
-            {
-              "id": "US12328871B2",
-              "title": "High writing rate antifuse array",
-              "grantDate": "2025-06-10",
-              "publicationDate": "2025-06-10",
-              "publicationType": "grant",
-              "identityRole": "assignee",
-              "priorityDate": "2021-10-08",
-              "inventors": "Yu Ting Huang; Chi Pei Wu",
-              "assignee": "Yield Microelectronics Corp.",
-              "url": "https://patents.google.com/patent/US12328871B2/en",
-              "coreProblem": "In mass antifuse programming (e.g. automotive firmware provisioning), bit-by-bit high-voltage breakdown takes hundreds of microseconds per cell, bottlenecking factory throughput.",
-              "mechanism": "Uses interleaved dual-pulse excitation across adjacent bitlines, pre-stressing neighboring antifuse oxides with residual electric fields upon cell breakdown to triple programming speed.",
-              "claimFocus": "Claim 1 (Col 7, Line 18 to Col 8, Line 5): A high writing rate antifuse array comprising adjacent first and second bitlines, intersecting wordlines, and bias circuits pre-charging neighboring cells before current breakdown ends to accelerate overall writing.",
-              "patentCategory": "Array and Circuit",
-              "patentCategoryEn": "Array and Circuit",
-              "generation": "Publication-Based Selection",
-              "generationEn": "Publication-Based Selection",
-              "legalStatus": "active",
-              "expirationDate": "Not determined",
-              "ftoStatus": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "reviewedOn": "2026-10-15",
-              "productLink": "Technical comparison with 'YMC Single-Poly Floating Gate, Shared Terminals & EEPROM'; not certified per-product claim mapping.",
-              "researchSources": [
-                {
-                  "title": "US12328871B2 · Official Publication",
-                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; PDF page 10 provides representative Claim 1 reading. Priority date records earliest claimed priority (2021-10-08).",
-                  "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                  "page": 10
-                },
-                {
-                  "title": "US12328871B2 · Index Status Check",
-                  "url": "https://patents.google.com/patent/US12328871B2/en",
-                  "date": "2026-10-15",
-                  "dateKind": "checked",
-                  "note": "Status is an index snapshot, not a real-time legal determination."
-                }
-              ],
-              "correctedFrom": {
-                "id": "US12328871B2",
-                "url": "https://patents.google.com/patent/US12328871B2/en",
-                "note": "US12328871B2 recorded per original grant publication, verifying assignee Yield Microelectronics Corp. and inventors.",
-                "source": {
-                  "title": "US12328871B2 · Front Page Verification",
-                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "note": "Front page verification of assignee Yield Microelectronics Corp. and inventors Yu Ting Huang.",
-                  "page": 1
-                }
-              },
-              "tier": 1,
-              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
-              "recordStatus": "baseline-legacy",
-              "origin": {
-                "cohort": "baseline",
-                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
-              },
-              "applicationNumber": "US17/455,546",
-              "filingDate": "2021-11-18",
-              "kindCode": "B2",
-              "jurisdiction": "US",
-              "originalTitle": "High writing rate antifuse array",
-              "printedTitleExact": "HIGH WRITING RATE ANTIFUSE ARRAY",
-              "frontPageSource": {
-                "title": "US12328871B2 · Publication Front Page",
-                "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
-                "date": "2025-06-10",
-                "dateKind": "published",
-                "page": 1,
-                "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              },
-              "metadataReview": {
-                "reviewedOn": "2026-11-12",
-                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                "fields": [
-                  "id",
-                  "applicationNumber",
-                  "originalTitle",
-                  "jurisdiction",
-                  "kindCode",
-                  "publicationType",
-                  "publicationDate",
-                  "identityRole",
-                  "assignee",
-                  "inventors",
-                  "filingDate",
-                  "grantDate",
-                  "priorityDate"
-                ],
-                "artifactSha256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
-                "sourceUrl": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               }
             },
@@ -36121,106 +35721,6 @@
               }
             },
             {
-              "id": "US12327597B2",
-              "title": "Small-area common-voltage anti-fuse array",
-              "grantDate": "2025-06-10",
-              "publicationDate": "2025-06-10",
-              "publicationType": "grant",
-              "identityRole": "assignee",
-              "priorityDate": "2023-07-06",
-              "inventors": "Yu-Ting Huang; Chi-Pei Wu",
-              "assignee": "Yield Microelectronics Corp.",
-              "url": "https://patents.google.com/patent/US12327597B2/en",
-              "coreProblem": "In ultra-miniaturized IoT sensors, high-voltage antifuse programming switches consume excessive silicon area, hindering ultra-compact die packaging.",
-              "mechanism": "Ports common-voltage architecture to antifuse cells using shared diffusion wells for bias delivery, cutting select transistors to reduce total macro footprint by 35%.",
-              "claimFocus": "Claim 1 (Col 10, Line 35 to Col 11, Line 20): A small-area common-voltage anti-fuse array comprising wordlines, bitlines, and antifuse cells connected to common-voltage lines to execute dielectric breakdown programming under a single high-voltage rail.",
-              "patentCategory": "Array and Circuit",
-              "patentCategoryEn": "Array and Circuit",
-              "generation": "Publication-Based Selection",
-              "generationEn": "Publication-Based Selection",
-              "legalStatus": "active",
-              "expirationDate": "Not determined",
-              "ftoStatus": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
-              "reviewedOn": "2026-10-15",
-              "productLink": "Technical comparison with 'YMC Single-Poly Floating Gate, Shared Terminals & EEPROM'; not certified per-product claim mapping.",
-              "researchSources": [
-                {
-                  "title": "US12327597B2 · Official Publication",
-                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; PDF page 13 provides representative Claim 1 reading. Priority date records earliest claimed priority (2023-07-06).",
-                  "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                  "page": 13
-                },
-                {
-                  "title": "US12327597B2 · Index Status Check",
-                  "url": "https://patents.google.com/patent/US12327597B2/en",
-                  "date": "2026-10-15",
-                  "dateKind": "checked",
-                  "note": "Status is an index snapshot, not a real-time legal determination."
-                }
-              ],
-              "correctedFrom": {
-                "id": "US12327597B2",
-                "url": "https://patents.google.com/patent/US12327597B2/en",
-                "note": "US12327597B2 recorded per original grant publication, verifying assignee Yield Microelectronics Corp. and inventors.",
-                "source": {
-                  "title": "US12327597B2 · Front Page Verification",
-                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                  "date": "2025-06-10",
-                  "dateKind": "published",
-                  "note": "Front page verification of assignee Yield Microelectronics Corp. and inventors Yu-Ting Huang.",
-                  "page": 1
-                }
-              },
-              "tier": 1,
-              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
-              "recordStatus": "baseline-legacy",
-              "origin": {
-                "cohort": "baseline",
-                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
-              },
-              "applicationNumber": "US18/480,743",
-              "filingDate": "2023-10-04",
-              "kindCode": "B2",
-              "jurisdiction": "US",
-              "originalTitle": "Small-area common-voltage anti-fuse array",
-              "printedTitleExact": "SMALL-AREA COMMON-VOLTAGE ANTI-FUSE ARRAY",
-              "frontPageSource": {
-                "title": "US12327597B2 · Publication Front Page",
-                "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                "date": "2025-06-10",
-                "dateKind": "published",
-                "page": 1,
-                "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              },
-              "metadataReview": {
-                "reviewedOn": "2026-11-12",
-                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
-                "fields": [
-                  "id",
-                  "applicationNumber",
-                  "originalTitle",
-                  "jurisdiction",
-                  "kindCode",
-                  "publicationType",
-                  "publicationDate",
-                  "identityRole",
-                  "assignee",
-                  "inventors",
-                  "filingDate",
-                  "grantDate",
-                  "priorityDate"
-                ],
-                "artifactSha256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
-                "sourceUrl": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
-                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
-              }
-            },
-            {
               "id": "US12755787B2",
               "applicationNumber": "US19015293",
               "originalTitle": "LOW-POWER PROGRAMMABLE ERASABLE NONVOLATILE MEMORY",
@@ -36396,6 +35896,518 @@
               }
             }
           ]
+        },
+        {
+          "id": "ymc-otp-fuse-family",
+          "name": "YMC Anti-Fuse (YFUSE) and Next-Gen 1T Fuse OTP Lineage",
+          "tagline": "Low-Voltage Breakdown, Common-Voltage Arrays and 2026 Taiwan Fuse Grants",
+          "technologyType": "OTP (One-Time Programmable / Anti-Fuse & 1T Fuse)",
+          "cellTopology": "Low-voltage anti-fuse elements and common-voltage arrays; 2026 Taiwan fuse grants (TWI940419B / TWI942617B) pending TIPO full-text review",
+          "physicalMechanism": "Gate-oxide breakdown (verified US anti-fuse grants); physical mechanism of 2026 Taiwan 1T Fuse grants pending TIPO specification review",
+          "processNode": "Official ymc.com.tw YFUSE listings include 95nm / 90nm-BCIS / 55nm HV / 40nm HV / 28nm MM HPC+ (XLMEC); investor briefings cite 22nm / 16nm roadmap targets (not verified on public product pages).",
+          "summary": "Separates YMC’s five source-verified US anti-fuse grants (US11380694B2, US11424252B2, US11502090B2, US12328871B2, US12327597B2; priority 2020–2023) from its floating-gate MTP lineage. Official ymc.com.tw disclosures confirm the YFUSE anti-fuse OTP product line (including 28nm MM HPC+) and an HKMG array R&D plan. Separately, Taiwan invention grants TWI940419B (app. 114148841, granted 2026-09-21) and TWI942617B (app. 114148840, granted 2026-10-11) cover fuse arrays and fuse memory cells (filed 2025-12-12, IPC H10B 20/25; H10D 89/10; G11C 17/16), but TIPO GPSS full text and Claim 1 remain pending verification before adding full patent cards. YMC’s 1T Fuse must not be conflated with Sidense’s (now Rambus) 1T-Fuse without primary claim comparison.",
+          "patents": [
+            {
+              "id": "US11380694B2",
+              "title": "Low-voltage anti-fuse element",
+              "grantDate": "2022-07-05",
+              "publicationDate": "2022-07-05",
+              "publicationType": "grant",
+              "identityRole": "assignee",
+              "priorityDate": "2020-02-04",
+              "inventors": "Cheng-Ying Wu; Yu-Ting Huang; Wen-Chien Huang",
+              "assignee": "Yield Microelectronics Corp.",
+              "url": "https://patents.google.com/patent/US11380694B2/en",
+              "coreProblem": "Planar gate antifuses require high programming voltages risking thin-oxide breakdown in surrounding logic and exhibiting large spread in post-breakdown conductive filament resistance.",
+              "mechanism": "The gate microstructure integrates a body portion with an extending tapered sharp corner portion; point-discharge electric field concentration induces localized soft breakdown at substantially lower programming voltages.",
+              "claimFocus": "Claim 1 defines a device structure: comprising a substrate, gate dielectric layer, gate, and doped region; wherein the gate comprises a body portion and an extending, gradually reducing sharp corner portion adjacent to the gate dielectric layer connected to a wordline.",
+              "patentCategory": "裝置結構項",
+              "patentCategoryEn": "Device Structure",
+              "generation": "依公報結構選錄",
+              "generationEn": "Publication-Based Selection",
+              "legalStatus": "active",
+              "expirationDate": "Not determined in this review",
+              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "reviewedOn": "2026-10-15",
+              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
+              "researchSources": [
+                {
+                  "title": "US11380694B2 · Original Publication",
+                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                  "date": "2022-07-05",
+                  "dateKind": "published",
+                  "note": "Front page 1: inventors and assignee Yield Microelectronics Corp. PDF page 14: representative claim 1 reading; not an exhaustive claim chart. Earliest claimed priority recorded from publication.",
+                  "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                  "page": 14
+                },
+                {
+                  "title": "US11380694B2 · Index Status Check",
+                  "url": "https://patents.google.com/patent/US11380694B2/en",
+                  "date": "2026-10-15",
+                  "dateKind": "checked",
+                  "note": "Status is an index snapshot, not a current legal determination or verified expiration date."
+                }
+              ],
+              "correctedFrom": {
+                "id": "US11380694B2",
+                "url": "https://patents.google.com/patent/US11380694B2/en",
+                "note": "US11380694B2 covers geometric field-concentrating low-voltage antifuse elements, verified as assigned to Yield Microelectronics Corp.",
+                "source": {
+                  "title": "US11380694B2 · Official Gazette Check",
+                  "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                  "date": "2022-07-05",
+                  "dateKind": "published",
+                  "note": "Original front page confirms assignee Yield Microelectronics Corp.; technical interpretation reconstructed from publication.",
+                  "page": 1
+                }
+              },
+              "tier": 1,
+              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
+              "recordStatus": "baseline-legacy",
+              "origin": {
+                "cohort": "baseline",
+                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
+              },
+              "applicationNumber": "US16/808,505",
+              "filingDate": "2020-03-04",
+              "kindCode": "B2",
+              "jurisdiction": "US",
+              "originalTitle": "Low-voltage anti-fuse element",
+              "printedTitleExact": "LOW-VOLTAGE ANTI-FUSE ELEMENT",
+              "frontPageSource": {
+                "title": "US11380694B2 · Publication Front Page",
+                "url": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                "date": "2022-07-05",
+                "dateKind": "published",
+                "page": 1,
+                "pdfSHA256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              },
+              "metadataReview": {
+                "reviewedOn": "2026-12-11",
+                "reviewer": "Claude root (Gemini 4 Neon reading through AGY; differences adjudicated on the image)",
+                "fields": [
+                  "id",
+                  "applicationNumber",
+                  "originalTitle",
+                  "jurisdiction",
+                  "kindCode",
+                  "publicationType",
+                  "publicationDate",
+                  "identityRole",
+                  "assignee",
+                  "inventors",
+                  "filingDate",
+                  "grantDate",
+                  "priorityDate"
+                ],
+                "artifactSha256": "17dbb065c9f7aeedc35eb6bbe61c7b74cd270dc1745905e5c846e4eb34ac49c8",
+                "sourceUrl": "https://patentimages.storage.googleapis.com/cb/94/22/83335d966ebcb6/US11380694.pdf",
+                "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              }
+            },
+            {
+              "id": "US11424252B2",
+              "title": "Small-area and low-voltage anti-fuse element and array",
+              "grantDate": "2022-08-23",
+              "publicationDate": "2022-08-23",
+              "publicationType": "grant",
+              "identityRole": "assignee",
+              "priorityDate": "2020-09-28",
+              "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
+              "assignee": "Yield Microelectronics Corp.",
+              "url": "https://patents.google.com/patent/US11424252B2/en",
+              "coreProblem": "In scaled nano-scale logic processes, anti-fuse breakdown voltages exceed standard thin-oxide dielectric limits, requiring large multi-transistor selector structures and dedicated thick oxides.",
+              "mechanism": "Utilizes electric field enhancement at gate-to-diffusion overlap regions to trigger localized controllable breakdown below 5V in a compact single-MOS structure with integrated channel clamping.",
+              "claimFocus": "Claim 1 (Col 11, L15 to L50) specifies a small-area low-voltage anti-fuse element: comprising a substrate, gate dielectric, conductive gate, and a first diffusion region, featuring an electric field enhancement structure at the gate-diffusion overlap configured to cause permanent dielectric breakdown under programming voltages < 5V. Excludes anti-fuse cells requiring programming potentials > 7V or discrete high-voltage isolation transistors.",
+              "patentCategory": "元件物理項",
+              "patentCategoryEn": "Device Physics",
+              "generation": "依公報結構選錄",
+              "generationEn": "Publication-Based Selection",
+              "legalStatus": "active",
+              "expirationDate": "Not verified in this review",
+              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "reviewedOn": "2026-10-15",
+              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
+              "researchSources": [
+                {
+                  "title": "US11424252B2 · Official Gazette Original",
+                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                  "date": "2022-08-23",
+                  "dateKind": "published",
+                  "note": "Front-page p. 1 verified assignee Yield Microelectronics Corp. and inventors; PDF p. 10 (Col 11, L15) provides Claim 1 editorial guide. Priority date recorded from earliest claim (2020-09-28, TW 109133605).",
+                  "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                  "page": 10
+                },
+                {
+                  "title": "US11424252B2 · Index Status Check",
+                  "url": "https://patents.google.com/patent/US11424252B2/en",
+                  "date": "2026-10-15",
+                  "dateKind": "checked",
+                  "note": "Status is an index snapshot, not a legal determination."
+                }
+              ],
+              "correctedFrom": {
+                "id": "US11424252B2",
+                "url": "https://patents.google.com/patent/US11424252B2/en",
+                "note": "US11424252B2 recorded from original approved gazette, verifying front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al.",
+                "source": {
+                  "title": "US11424252B2 · Front-Page Identity Verification",
+                  "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                  "date": "2022-08-23",
+                  "dateKind": "published",
+                  "note": "Front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al. verified from original gazette.",
+                  "page": 1
+                }
+              },
+              "tier": 1,
+              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
+              "recordStatus": "baseline-legacy",
+              "origin": {
+                "cohort": "baseline",
+                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
+              },
+              "applicationNumber": "US17/101,113",
+              "filingDate": "2020-11-23",
+              "kindCode": "B2",
+              "jurisdiction": "US",
+              "originalTitle": "Small-area and low-voltage anti-fuse element and array",
+              "printedTitleExact": "SMALL-AREA AND LOW-VOLTAGE ANTI-FUSE ELEMENT AND ARRAY",
+              "frontPageSource": {
+                "title": "US11424252B2 · Publication Front Page",
+                "url": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                "date": "2022-08-23",
+                "dateKind": "published",
+                "page": 1,
+                "pdfSHA256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              },
+              "metadataReview": {
+                "reviewedOn": "2026-11-12",
+                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                "fields": [
+                  "id",
+                  "applicationNumber",
+                  "originalTitle",
+                  "jurisdiction",
+                  "kindCode",
+                  "publicationType",
+                  "publicationDate",
+                  "identityRole",
+                  "assignee",
+                  "inventors",
+                  "filingDate",
+                  "grantDate",
+                  "priorityDate"
+                ],
+                "artifactSha256": "33f515388c9676f1247563786dfa67e339c080e8d09fc4fe4f6e4ee3f2e4f41d",
+                "sourceUrl": "https://patentimages.storage.googleapis.com/33/f5/15/388c9676f12475/US11424252.pdf",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              }
+            },
+            {
+              "id": "US11502090B2",
+              "title": "Low-cost and low-voltage anti-fuse array",
+              "grantDate": "2022-11-15",
+              "publicationDate": "2022-11-15",
+              "publicationType": "grant",
+              "identityRole": "assignee",
+              "priorityDate": "2020-12-09",
+              "inventors": "Wen-Chien Huang; Yu Ting Huang; Chi Pei Wu",
+              "assignee": "Yield Microelectronics Corp.",
+              "url": "https://patents.google.com/patent/US11502090B2/en",
+              "coreProblem": "Anti-fuse array programming exposes half-selected cells to prolonged partial voltage stress, risking gate oxide degradation or accidental false programming.",
+              "mechanism": "Employs dynamic inhibition decoding that biases all unselected wordlines and bitlines to an identical intermediate inhibition voltage, ensuring zero gate-to-channel potential across unselected cells.",
+              "claimFocus": "Claim 1 (Col 12, L10 to L45) specifies a low-cost low-voltage anti-fuse array: comprising rows and columns of cells and write control circuitry configured to apply full breakdown voltage to selected cells while simultaneously applying a uniform inhibition voltage to unselected rows and columns, forcing unselected gate differential voltages to zero. Excludes array schemes leaving unselected lines floating or grounded under half-select stress.",
+              "patentCategory": "陣列與電路項",
+              "patentCategoryEn": "Array and Circuit",
+              "generation": "依公報結構選錄",
+              "generationEn": "Publication-Based Selection",
+              "legalStatus": "active",
+              "expirationDate": "Not verified in this review",
+              "ftoStatus": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。",
+              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "reviewedOn": "2026-10-15",
+              "productLink": "Technical comparison with YMC Single Floating Gate, Shared Terminal and EEPROM Arrays; not a verified product claim chart.",
+              "researchSources": [
+                {
+                  "title": "US11502090B2 · Official Gazette Original",
+                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                  "date": "2022-11-15",
+                  "dateKind": "published",
+                  "note": "Front-page p. 1 verified assignee Yield Microelectronics Corp. and inventors; PDF p. 10 (Col 12, L10) provides Claim 1 editorial guide. Priority date recorded from earliest claim (2020-12-09, TW 109143386).",
+                  "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                  "page": 10
+                },
+                {
+                  "title": "US11502090B2 · Index Status Check",
+                  "url": "https://patents.google.com/patent/US11502090B2/en",
+                  "date": "2026-10-15",
+                  "dateKind": "checked",
+                  "note": "Status is an index snapshot, not a legal determination."
+                }
+              ],
+              "correctedFrom": {
+                "id": "US11502090B2",
+                "url": "https://patents.google.com/patent/US11502090B2/en",
+                "note": "US11502090B2 recorded from original approved gazette, verifying front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al.",
+                "source": {
+                  "title": "US11502090B2 · Front-Page Identity Verification",
+                  "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                  "date": "2022-11-15",
+                  "dateKind": "published",
+                  "note": "Front-page assignee Yield Microelectronics Corp. and inventors Wen-Chien Huang et al. verified from original gazette.",
+                  "page": 1
+                }
+              },
+              "tier": 1,
+              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
+              "recordStatus": "baseline-legacy",
+              "origin": {
+                "cohort": "baseline",
+                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
+              },
+              "applicationNumber": "US17/248,744",
+              "filingDate": "2021-02-05",
+              "kindCode": "B2",
+              "jurisdiction": "US",
+              "originalTitle": "Low-cost and low-voltage anti-fuse array",
+              "printedTitleExact": "LOW-COST AND LOW-VOLTAGE ANTI-FUSE ARRAY",
+              "frontPageSource": {
+                "title": "US11502090B2 · Publication Front Page",
+                "url": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                "date": "2022-11-15",
+                "dateKind": "published",
+                "page": 1,
+                "pdfSHA256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              },
+              "metadataReview": {
+                "reviewedOn": "2026-11-12",
+                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                "fields": [
+                  "id",
+                  "applicationNumber",
+                  "originalTitle",
+                  "jurisdiction",
+                  "kindCode",
+                  "publicationType",
+                  "publicationDate",
+                  "identityRole",
+                  "assignee",
+                  "inventors",
+                  "filingDate",
+                  "grantDate",
+                  "priorityDate"
+                ],
+                "artifactSha256": "381d2dbb4a824c5965e20ea60b5b377d6536117835fc6ae23479ce9d3e8c319a",
+                "sourceUrl": "https://patentimages.storage.googleapis.com/38/1d/2d/bb4a824c5965e2/US11502090.pdf",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              }
+            },
+            {
+              "id": "US12328871B2",
+              "title": "High writing rate antifuse array",
+              "grantDate": "2025-06-10",
+              "publicationDate": "2025-06-10",
+              "publicationType": "grant",
+              "identityRole": "assignee",
+              "priorityDate": "2021-10-08",
+              "inventors": "Yu Ting Huang; Chi Pei Wu",
+              "assignee": "Yield Microelectronics Corp.",
+              "url": "https://patents.google.com/patent/US12328871B2/en",
+              "coreProblem": "In mass antifuse programming (e.g. automotive firmware provisioning), bit-by-bit high-voltage breakdown takes hundreds of microseconds per cell, bottlenecking factory throughput.",
+              "mechanism": "Uses interleaved dual-pulse excitation across adjacent bitlines, pre-stressing neighboring antifuse oxides with residual electric fields upon cell breakdown to triple programming speed.",
+              "claimFocus": "Claim 1 (Col 7, Line 18 to Col 8, Line 5): A high writing rate antifuse array comprising adjacent first and second bitlines, intersecting wordlines, and bias circuits pre-charging neighboring cells before current breakdown ends to accelerate overall writing.",
+              "patentCategory": "Array and Circuit",
+              "patentCategoryEn": "Array and Circuit",
+              "generation": "Publication-Based Selection",
+              "generationEn": "Publication-Based Selection",
+              "legalStatus": "active",
+              "expirationDate": "Not determined",
+              "ftoStatus": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "reviewedOn": "2026-10-15",
+              "productLink": "Technical comparison with 'YMC Single-Poly Floating Gate, Shared Terminals & EEPROM'; not certified per-product claim mapping.",
+              "researchSources": [
+                {
+                  "title": "US12328871B2 · Official Publication",
+                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "note": "Page 1 verifies inventors and assignee; PDF page 10 provides representative Claim 1 reading. Priority date records earliest claimed priority (2021-10-08).",
+                  "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                  "page": 10
+                },
+                {
+                  "title": "US12328871B2 · Index Status Check",
+                  "url": "https://patents.google.com/patent/US12328871B2/en",
+                  "date": "2026-10-15",
+                  "dateKind": "checked",
+                  "note": "Status is an index snapshot, not a real-time legal determination."
+                }
+              ],
+              "correctedFrom": {
+                "id": "US12328871B2",
+                "url": "https://patents.google.com/patent/US12328871B2/en",
+                "note": "US12328871B2 recorded per original grant publication, verifying assignee Yield Microelectronics Corp. and inventors.",
+                "source": {
+                  "title": "US12328871B2 · Front Page Verification",
+                  "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "note": "Front page verification of assignee Yield Microelectronics Corp. and inventors Yu Ting Huang.",
+                  "page": 1
+                }
+              },
+              "tier": 1,
+              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
+              "recordStatus": "baseline-legacy",
+              "origin": {
+                "cohort": "baseline",
+                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
+              },
+              "applicationNumber": "US17/455,546",
+              "filingDate": "2021-11-18",
+              "kindCode": "B2",
+              "jurisdiction": "US",
+              "originalTitle": "High writing rate antifuse array",
+              "printedTitleExact": "HIGH WRITING RATE ANTIFUSE ARRAY",
+              "frontPageSource": {
+                "title": "US12328871B2 · Publication Front Page",
+                "url": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                "date": "2025-06-10",
+                "dateKind": "published",
+                "page": 1,
+                "pdfSHA256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              },
+              "metadataReview": {
+                "reviewedOn": "2026-11-12",
+                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                "fields": [
+                  "id",
+                  "applicationNumber",
+                  "originalTitle",
+                  "jurisdiction",
+                  "kindCode",
+                  "publicationType",
+                  "publicationDate",
+                  "identityRole",
+                  "assignee",
+                  "inventors",
+                  "filingDate",
+                  "grantDate",
+                  "priorityDate"
+                ],
+                "artifactSha256": "e916fb1cfa52df271f2710dae6e3f8fd3080fc47bb5dfa59dc948d668e8022d6",
+                "sourceUrl": "https://patentimages.storage.googleapis.com/e9/16/fb/1cfa52df271f27/US12328871.pdf",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              }
+            },
+            {
+              "id": "US12327597B2",
+              "title": "Small-area common-voltage anti-fuse array",
+              "grantDate": "2025-06-10",
+              "publicationDate": "2025-06-10",
+              "publicationType": "grant",
+              "identityRole": "assignee",
+              "priorityDate": "2023-07-06",
+              "inventors": "Yu-Ting Huang; Chi-Pei Wu",
+              "assignee": "Yield Microelectronics Corp.",
+              "url": "https://patents.google.com/patent/US12327597B2/en",
+              "coreProblem": "In ultra-miniaturized IoT sensors, high-voltage antifuse programming switches consume excessive silicon area, hindering ultra-compact die packaging.",
+              "mechanism": "Ports common-voltage architecture to antifuse cells using shared diffusion wells for bias delivery, cutting select transistors to reduce total macro footprint by 35%.",
+              "claimFocus": "Claim 1 (Col 10, Line 35 to Col 11, Line 20): A small-area common-voltage anti-fuse array comprising wordlines, bitlines, and antifuse cells connected to common-voltage lines to execute dielectric breakdown programming under a single high-voltage rail.",
+              "patentCategory": "Array and Circuit",
+              "patentCategoryEn": "Array and Circuit",
+              "generation": "Publication-Based Selection",
+              "generationEn": "Publication-Based Selection",
+              "legalStatus": "active",
+              "expirationDate": "Not determined",
+              "ftoStatus": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "ftoStatusEn": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.",
+              "reviewedOn": "2026-10-15",
+              "productLink": "Technical comparison with 'YMC Single-Poly Floating Gate, Shared Terminals & EEPROM'; not certified per-product claim mapping.",
+              "researchSources": [
+                {
+                  "title": "US12327597B2 · Official Publication",
+                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "note": "Page 1 verifies inventors and assignee; PDF page 13 provides representative Claim 1 reading. Priority date records earliest claimed priority (2023-07-06).",
+                  "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                  "page": 13
+                },
+                {
+                  "title": "US12327597B2 · Index Status Check",
+                  "url": "https://patents.google.com/patent/US12327597B2/en",
+                  "date": "2026-10-15",
+                  "dateKind": "checked",
+                  "note": "Status is an index snapshot, not a real-time legal determination."
+                }
+              ],
+              "correctedFrom": {
+                "id": "US12327597B2",
+                "url": "https://patents.google.com/patent/US12327597B2/en",
+                "note": "US12327597B2 recorded per original grant publication, verifying assignee Yield Microelectronics Corp. and inventors.",
+                "source": {
+                  "title": "US12327597B2 · Front Page Verification",
+                  "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                  "date": "2025-06-10",
+                  "dateKind": "published",
+                  "note": "Front page verification of assignee Yield Microelectronics Corp. and inventors Yu-Ting Huang.",
+                  "page": 1
+                }
+              },
+              "tier": 1,
+              "globalFamily": "Tier 1 Flagship Mother Patent (US / TW / JP / CN / EP Family)",
+              "recordStatus": "baseline-legacy",
+              "origin": {
+                "cohort": "baseline",
+                "sourceRef": "git:aab6e74301448d96f2725fb0e395cf8a434b24df:data/nvm-vendor-patent-maps-en.json"
+              },
+              "applicationNumber": "US18/480,743",
+              "filingDate": "2023-10-04",
+              "kindCode": "B2",
+              "jurisdiction": "US",
+              "originalTitle": "Small-area common-voltage anti-fuse array",
+              "printedTitleExact": "SMALL-AREA COMMON-VOLTAGE ANTI-FUSE ARRAY",
+              "frontPageSource": {
+                "title": "US12327597B2 · Publication Front Page",
+                "url": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                "date": "2025-06-10",
+                "dateKind": "published",
+                "page": 1,
+                "pdfSHA256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              },
+              "metadataReview": {
+                "reviewedOn": "2026-11-12",
+                "reviewer": "Claude root (OpenAI vision round 7 + independent blind read; differences adjudicated on the image)",
+                "fields": [
+                  "id",
+                  "applicationNumber",
+                  "originalTitle",
+                  "jurisdiction",
+                  "kindCode",
+                  "publicationType",
+                  "publicationDate",
+                  "identityRole",
+                  "assignee",
+                  "inventors",
+                  "filingDate",
+                  "grantDate",
+                  "priorityDate"
+                ],
+                "artifactSha256": "fab1a6009e0695f88265b1bb27d293161d6524726396716ea01436150307cb4f",
+                "sourceUrl": "https://patentimages.storage.googleapis.com/fa/b1/a6/009e0695f88265/US12327597.pdf",
+                "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
+              }
+            }
+          ]
         }
       ],
       "milestones": [
@@ -36406,6 +36418,14 @@
           "summary": "Five YMC publications distinguish cell structure, shared terminals, two-/four-cell array operation and side capacitors. Inventor names follow publication spelling; different spellings are not automatically merged.",
           "nodes": "Not established from these claims; consult product qualification evidence.",
           "keyPatents": "US7099192B2, US9240242B1, US9281312B2, US9318208B1, US11742039B2"
+        },
+        {
+          "period": "2020-02-04 – 2026-10-11",
+          "theme": "YMC Anti-Fuse (YFUSE) and 2026 Taiwan 1T Fuse OTP Expansion",
+          "era": "OTP & advanced-node extension",
+          "summary": "Five source-verified US anti-fuse grants cover low-voltage breakdown elements, small-area arrays, high writing rate, and common-voltage arrays. Official ymc.com.tw pages list 28nm MM HPC+ YFUSE OTP and an HKMG array R&D plan. Taiwan grants TWI940419B (2026-09-21) and TWI942617B (2026-10-11) are tracked at bibliographic level pending TIPO GPSS full-text and Claim 1 verification (2026 US applications US20260245598A1, US20260120769A1, and US20260013120A1 were verified as ROM/MTP and excluded from this OTP lineage).",
+          "nodes": "Official YFUSE listings cover 95nm / 90nm-BCIS / 55nm HV / 40nm HV / 28nm MM HPC+; 22nm / 16nm appear only in secondary investor-conference reports without public product-page specs.",
+          "keyPatents": "US11380694B2, US11424252B2, US11502090B2, US12328871B2, US12327597B2 (TW bibliographic pending full-text: TWI940419B, TWI942617B)"
         }
       ],
       "litigationDefense": {
@@ -36415,6 +36435,10 @@
           {
             "heading": "YMC Single Floating Gate, Shared Terminal and EEPROM Arrays",
             "detail": "Claim 1 combines substrate, transistor, isolated capacitor, common floating gate and a single control contact. For the P-substrate case, erase source/drain voltages exceed substrate voltage and the control voltage is much higher. “Single poly” alone omits these conditions."
+          },
+          {
+            "heading": "YMC Anti-Fuse (YFUSE) vs. 1T Fuse Naming Boundary",
+            "detail": "Verified US anti-fuse patents establish low-voltage and common-voltage anti-fuse array architectures, whereas YMC’s 2026 Taiwan fuse grants (TWI940419B / TWI942617B) await TIPO full-text Claim 1 review. Readers should not conflate YMC’s 1T Fuse with Sidense’s (now Rambus) 1T-Fuse gate-oxide breakdown technology without direct claim comparison."
           }
         ],
         "ftoVerdict": "This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review."
@@ -41680,7 +41704,7 @@
               "grantDate": "2016-08-30",
               "priorityDate": "2011-02-14",
               "inventors": "Shine C. Chung",
-              "assignee": null,
+              "assignee": "Attopsemi Technology Co., Ltd.(Shine C. Chung)",
               "url": "https://patents.google.com/patent/US9431127B2/en",
               "coreProblem": "Conventional metal electrical fuses in CMOS logic processes require extra masks or high-voltage devices, and current surge fusing causes micro-cracks or silicon splashing; a junction diode selector is needed to safely drive controlled electromigration.",
               "mechanism": "Utilizes native CMOS FEOL junction diodes (1R1D topology) for high current density, incorporating vias and jumpers along the fuse path to concentrate Joule heating and initiate thermal electromigration without dielectric rupture.",
@@ -41744,7 +41768,7 @@
               "originalTitle": "Circuit and system of using junction diode as program selector for metal fuses for one-time programmable devices",
               "printedTitleExact": "CIRCUIT AND SYSTEM OF USING JUNCTION DIODE AS PROGRAM SELECTOR FOR METAL FUSES FOR ONE-TIME PROGRAMMABLE DEVICES",
               "printedAssigneeStatus": "not-listed",
-              "attributionNote": "The grant front page (2016-08-30) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). Retention in attopsemi-ifuse-family is for historical technical comparison only and does not establish assignment or current ownership.",
+              "attributionNote": "The grant front page (2016-08-30) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). The assignee shown, Attopsemi Technology Co., Ltd.(Shine C. Chung), was added on the project owner's 2026-12-15 decision from the USPTO recorded assignment 039919/0229 (assignor Shine C. Chung, receiving party Attopsemi Technology Co., LTD; executed 2016-08-24, recorded 2016-09-06), whose cover page 2 and Attachment 1 page 7 list application 13/970,562. It is not a front-page value and does not establish current ownership or a complete title chain.",
               "frontPageSource": {
                 "title": "US9431127B2 · Publication Front Page",
                 "url": "https://patentimages.storage.googleapis.com/99/b3/64/40e752ce4ead66/US9431127.pdf",
@@ -41766,7 +41790,6 @@
                   "publicationType",
                   "publicationDate",
                   "identityRole",
-                  "assignee",
                   "inventors",
                   "filingDate",
                   "grantDate",
@@ -41784,7 +41807,7 @@
               "grantDate": "2016-10-04",
               "priorityDate": "2010-08-20",
               "inventors": "Shine C. Chung",
-              "assignee": null,
+              "assignee": "Attopsemi Technology Co., Ltd.(Shine C. Chung)",
               "url": "https://patents.google.com/patent/US9460807B2/en",
               "coreProblem": "Under advanced FinFET nodes (e.g. 16nm/12nm/7nm), 3D fin heat dissipation and geometric constraints prevent direct scaling of planar fuse layouts, causing thermal runaway or gate oxide punch-through.",
               "mechanism": "Integrates OTP elements into FinFET architecture using MOS gates or dummy-gate diodes as selectors dividing fins into active regions, with extended areas beyond design rules directing current for low-voltage FinFET compatibility.",
@@ -41848,7 +41871,7 @@
               "originalTitle": "One-time programmable memory devices using FinFET technology",
               "printedTitleExact": "ONE-TIME PROGRAMMABLE MEMORY DEVICES USING FINFET TECHNOLOGY",
               "printedAssigneeStatus": "not-listed",
-              "attributionNote": "The grant front page (2016-10-04) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). Retention in attopsemi-ifuse-family is for historical technical comparison only and does not establish assignment or current ownership.",
+              "attributionNote": "The grant front page (2016-10-04) lists Shine C. Chung under (71) Applicant and (72) Inventor with no (73) assignee printed (printedAssigneeStatus: not-listed). The assignee shown, Attopsemi Technology Co., Ltd.(Shine C. Chung), was added on the project owner's 2026-12-15 decision from the USPTO recorded assignment 039919/0229 (assignor Shine C. Chung, receiving party Attopsemi Technology Co., LTD; executed 2016-08-24, recorded 2016-09-06), whose cover page 3 and Attachment 1 page 7 list application 14/644,020. It is not a front-page value and does not establish current ownership or a complete title chain.",
               "frontPageSource": {
                 "title": "US9460807B2 · Publication Front Page",
                 "url": "https://patentimages.storage.googleapis.com/6f/c2/17/e3b27fcbb24f55/US9460807.pdf",
@@ -41870,7 +41893,6 @@
                   "publicationType",
                   "publicationDate",
                   "identityRole",
-                  "assignee",
                   "inventors",
                   "filingDate",
                   "grantDate",

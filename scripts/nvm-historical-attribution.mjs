@@ -34,7 +34,9 @@ function validateGrantNumberBinding(p, h, l, s) {
 export function validatePublicationIdentity(p) {
   if (!['assignee','applicant','inventor'].includes(p.identityRole)) throw new Error('Unsupported publication identity role');
   if (p.identityRole === 'inventor') {
-    if (p.assignee !== null || p.printedAssigneeStatus !== 'not-listed') throw new Error('Inventor-only front page must not supply an assignee');
+    if (p.printedAssigneeStatus !== 'not-listed') throw new Error('Inventor-only front page must record printed assignee absence');
+    // An owner-decided assignee from a recorded assignment may be shown, but never as a front-page value.
+    if (p.assignee !== null && (typeof p.assignee !== 'string' || !p.assignee.trim() || p.metadataReview?.fields?.includes('assignee') || typeof p.attributionNote !== 'string' || !p.attributionNote.includes(p.assignee))) throw new Error('Inventor-only front page must not supply an assignee');
     text(p.inventors, 'inventors');
     if (!p.metadataReview?.fields?.includes('inventors') || !p.metadataReview.fields.includes('printedAssigneeStatus')) throw new Error('Inventor-only identity requires explicit front-page review');
   } else {

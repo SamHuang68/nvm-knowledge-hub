@@ -1,0 +1,527 @@
+/* Page styles for security-rot-caliptra-opentitan.html: Caliptra / OpenTitan pair cards, fact lists, boot chains, key
+   ladders, life-cycle pills and the role, comparison and OTP tables. Everything is scoped under .rot-page. Colours come
+   from the shared literature tokens (--editorial-*, --reading-link); the hex after each var() is the same value.
+   Night mode needs no rules here: global-reading-system.css switches no variable, it keeps every computed colour and
+   lays a warm multiply overlay over the window (html[data-theme="night"]::after), and rule 0003 forbids dark surfaces.
+   So every surface below is an opaque light colour (literature-paper.js recolours dark or translucent-dark ones), and
+   text keeps at least 4.6:1 against its surface in both themes. */
+
+.rot-page {
+  --rot-ink: var(--editorial-ink, #173b49);
+  --rot-muted: var(--editorial-muted, #526a72);
+  --rot-link: var(--reading-link, #275f82);
+  --rot-line: var(--editorial-line, #cddbdc);
+  --rot-line-strong: #b6cbc1; /* border of the shared .correction-card and .source-card */
+  --rot-card: #fff;
+  --rot-tint: #eef3ef;
+  --rot-tint-soft: #f6f8f5;
+  --rot-warn: #7a4b0b; /* VERIFY text: 6.5:1 on --rot-warn-bg */
+  --rot-warn-line: #b7791f;
+  --rot-warn-bg: #fdf1d3;
+  --rot-focus: #267997; /* focus ring colour of global-reading-system.css */
+  --rot-mono: "IBM Plex Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+  --rot-accent: var(--editorial-teal, #006f70);
+  --rot-accent-tint: #e6f1f1;
+  --rot-accent-line: #99c5c6;
+  --rot-small: 0.8125rem; /* 13px: floor for labels, chips and pills */
+  --rot-col-gap: clamp(1.25rem, 2.2vw, 2rem); /* gutter of the page's two-column grid: headings, prose, cards */
+  /* shared token read by .paper-section: 92px at 1440 left 184px of air between chapters */
+  --research-section-space: clamp(2.5rem, 4.4vw, 4rem);
+}
+
+/* ---------- Page rhythm: one two-column grid for chapter headings, running text and cards ---------- */
+
+.rot-page .paper-heading { margin-bottom: clamp(1.25rem, 2.2vw, 2rem); }
+
+/* html already reserves 110px (scroll-padding-top) for the sticky header; a second 80px margin left a chapter jump
+   with 200px of empty page above the hairline. */
+html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
+
+/* Kickers and other labels the shared sheets set at 8-12px. */
+.rot-page :is(.research-label, .research-label span, .research-hero-meta span, .paper-conclusion small, .rot-next .button) { font-size: var(--rot-small); }
+.rot-page .research-hero-meta span { letter-spacing: 0.06em; line-height: 1.5; }
+@media (min-width: 621px) { .rot-page .paper-kicker { font-size: var(--rot-small); letter-spacing: 0.14em; } }
+
+@media (min-width: 60rem) {
+  /* heading and lede share the columns of the cards below, so the lede starts where the right card starts */
+  .rot-page .paper-heading { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rot-col-gap); }
+
+  /* two or more paragraphs run in the same two columns; a paragraph is never split */
+  .rot-page .rot-prose:has(> p + p) { max-width: none; columns: 2; column-gap: var(--rot-col-gap); }
+  .rot-page .rot-prose:has(> p + p) > p { break-inside: avoid; }
+  .rot-page :is(.rot-related, #otp-applications) .rot-list { max-width: none; columns: 2; column-gap: calc(var(--rot-col-gap) + 1.3rem); }
+  .rot-page :is(.rot-related, #otp-applications) .rot-list li { break-inside: avoid; }
+}
+
+/* Paired sub-sections sit side by side (Caliptra left, OpenTitan right; attestation left, adoption right).
+   Source order is unchanged: the items are placed by row, left column first. */
+@media (min-width: 75rem) {
+  .rot-page :is(#lifecycle, #attestation) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--rot-col-gap); }
+  .rot-page :is(#lifecycle, #attestation) > * { grid-column: 1 / -1; }
+  .rot-page #lifecycle > :nth-child(3), .rot-page #attestation > :nth-child(2) { grid-area: 3 / 1; }
+  .rot-page #lifecycle > :nth-child(4), .rot-page #attestation > :nth-child(3) { grid-area: 4 / 1; }
+  .rot-page #lifecycle > :nth-child(5), .rot-page #attestation > :nth-child(4) { grid-area: 3 / 2; }
+  .rot-page #lifecycle > :nth-child(6), .rot-page #attestation > :nth-child(5) { grid-area: 4 / 2; }
+  .rot-page #lifecycle > .paper-note { grid-row: 5; }
+  .rot-page :is(#lifecycle, #attestation) > .rot-subhead { margin-top: 1.25rem; }
+  .rot-page #lifecycle > .rot-states { margin-bottom: 0.5rem; }
+  .rot-page #attestation > .rot-prose { columns: auto; margin-top: 0; }
+}
+
+/* One accent set per project; everything inside the card, chain, ladder or table header inherits it. */
+.rot-page [data-project="caliptra"] { --rot-accent: var(--reading-link, #275f82); --rot-accent-tint: #e9eff2; --rot-accent-line: #a9bfcd; }
+.rot-page [data-project="opentitan"] { --rot-accent: var(--editorial-teal, #006f70); --rot-accent-tint: #e6f1f1; --rot-accent-line: #99c5c6; }
+
+/* Shared surfaces and pills. :where() keeps their specificity at the page class, so each component can override a side. */
+.rot-page :where(.rot-pair-card, .rot-chain > li, .rot-states, .rot-table-scroll) {
+  border: 1px solid var(--rot-line-strong);
+  border-radius: 12px;
+  background: var(--rot-card);
+}
+
+.rot-page :where(.rot-chain-stage, .rot-state, .rot-ladder-level) {
+  border: 1px solid var(--rot-accent-line);
+  border-radius: 999px;
+  background: var(--rot-accent-tint);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Prose, sub-headings, lists and notes ---------- */
+
+.rot-page .rot-prose { max-width: 78ch; margin: 1.25rem 0; }
+.rot-page .rot-prose p { margin: 0 0 1rem; line-height: 1.75; }
+.rot-page .rot-prose > :last-child { margin-bottom: 0; }
+.rot-page :is(.rot-subhead, .rot-pair-card h3, .correction-card h3) { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.rot-page .rot-subhead { margin: 2rem 0 0.8rem; font-size: 1.25rem; }
+.rot-page .rot-subblock { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--rot-line); }
+.rot-page .rot-subblock > .rot-subhead:first-child { margin-top: 0; }
+.rot-page .rot-list { max-width: 78ch; margin: 1rem 0 1.5rem; padding-left: 1.3rem; line-height: 1.7; }
+.rot-page .rot-list li + li { margin-top: 0.55rem; }
+.rot-page .rot-list li::marker { color: var(--rot-accent); }
+
+/* The site shows anchors as plain text, so links in running text, lists and tables get colour and an underline. */
+.rot-page :is(.rot-prose, .rot-list, .rot-pair-card, .rot-table, .rot-chain, .paper-note, .correction-card p) a:not(.rot-cite) {
+  color: var(--rot-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.rot-page .paper-note { font-size: 0.95rem; line-height: 1.7; }
+.rot-page .rot-related { margin-top: 1.75rem; }
+.rot-page .rot-related p { margin: 0; }
+.rot-page .rot-related .rot-list { max-width: none; margin: 0.6rem 0 0; }
+
+.rot-page .rot-note-verify {
+  max-width: 78ch;
+  margin: 1.5rem 0 0;
+  border-left: 4px solid var(--rot-warn-line);
+  background: var(--rot-warn-bg);
+  color: var(--rot-ink);
+}
+
+.rot-page .verify-tag {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0.05em 0.55em;
+  border: 1px solid var(--rot-warn-line);
+  border-radius: 4px;
+  background: var(--rot-warn-bg);
+  color: var(--rot-warn);
+  font-size: var(--rot-small);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
+  white-space: nowrap;
+}
+
+.rot-page code {
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: var(--rot-tint);
+  color: var(--rot-ink);
+  font-family: var(--rot-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.rot-page .rot-table code { font-size: 0.82rem; }
+.rot-page :is(sub, sup) { font-size: max(var(--rot-small), 0.83em); line-height: 0; }
+
+/* Small superscript-like chip that links to a source card (#source-sN). */
+.rot-page a.rot-cite {
+  display: inline-block;
+  position: relative;
+  top: -0.3em;
+  margin-left: 0.2em;
+  padding: 0 0.38em;
+  border: 1px solid var(--rot-accent-line);
+  border-radius: 4px;
+  background: var(--rot-tint);
+  color: var(--rot-link);
+  font-size: var(--rot-small); /* was 0.78em: 11.2px inside tables */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rot-page a.rot-cite:hover { border-color: currentColor; }
+
+/* ---------- Pair cards and fact lists ---------- */
+
+.rot-page .rot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rot-col-gap); margin: 1.5rem 0; }
+.rot-page .rot-pair-card { container-type: inline-size; min-width: 0; padding: 1.35rem 1.4rem 1.25rem; border-top: 3px solid var(--rot-accent); }
+
+.rot-page .rot-project {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.45rem;
+  color: var(--rot-accent);
+  font-size: var(--rot-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rot-page .rot-project::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: currentColor; }
+.rot-page .rot-pair-card h3 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.rot-page .rot-pair-card > p:not(.rot-project) { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.65; }
+.rot-page .rot-facts { margin: 0.9rem 0 0; padding: 0; }
+.rot-page .rot-facts > div { display: grid; gap: 0.2rem; min-width: 0; padding: 0.6rem 0; border-top: 1px solid var(--rot-line); }
+.rot-page .rot-facts dt { color: var(--rot-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.45; overflow-wrap: anywhere; }
+.rot-page .rot-facts dd { min-width: 0; margin: 0; font-size: 0.95rem; line-height: 1.6; overflow-wrap: anywhere; }
+
+/* Label and value sit side by side once the card is wide enough; below that they stack. */
+@container (min-width: 26rem) {
+  .rot-page .rot-facts > div { grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); align-items: baseline; column-gap: 1rem; }
+}
+
+/* Numbered cards (shared .correction-grid): no empty hairline cells for 4 or 5 cards, shorter cards. */
+.rot-page .correction-grid > * { min-width: 0; }
+.rot-page .correction-grid { gap: 1rem; border: 0; background: transparent; }
+.rot-page .correction-card { min-height: 0; }
+.rot-page .correction-card h3 { margin: 1.4rem 0 0.6rem; font-size: 1.2rem; }
+.rot-page .correction-card p { margin: 0; }
+
+/* the shared stylesheet stacks .correction-grid up to 920px; here two columns start at 48rem */
+@media (min-width: 48rem) {
+  .rot-page .correction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* three columns only where each card keeps a text measure of about 20rem */
+@media (min-width: 75rem) {
+  .rot-page .correction-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rot-page .correction-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Boot chain: horizontal with arrows on wide screens, vertical with down arrows below 72rem ---------- */
+
+.rot-page .rot-chain {
+  --rot-gap: 2.25rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--rot-gap);
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rot-page .rot-chain > li { position: relative; min-width: 0; padding: 1rem 1.1rem 1.1rem; border-top: 3px solid var(--rot-accent); }
+.rot-page .rot-chain > li p { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+
+.rot-page .rot-chain-stage {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0.7rem;
+  color: var(--rot-accent);
+  font-size: var(--rot-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* Connector: ::before is the shaft, ::after the arrowhead; both are borders so they survive forced colours. */
+.rot-page .rot-chain > li + li::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  right: calc(100% + 1px);
+  width: var(--rot-gap);
+  border-top: 2px solid var(--rot-accent);
+}
+
+.rot-page .rot-chain > li + li::after {
+  content: "";
+  position: absolute;
+  top: calc(1.75rem - 4px);
+  right: calc(100% + 1px);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--rot-accent);
+}
+
+@media (max-width: 54rem) {
+  .rot-page .rot-pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* four stages across need about 18rem each; below 72rem a stage column held only some 20 Latin characters a line */
+@media (max-width: 71.99rem) {
+  .rot-page .rot-chain { --rot-gap: 1.75rem; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+
+  .rot-page .rot-chain > li + li::before {
+    inset: auto auto calc(100% + 3px) 1.6rem;
+    width: 0;
+    height: var(--rot-gap);
+    border-top: 0;
+    border-left: 2px solid var(--rot-accent);
+  }
+
+  .rot-page .rot-chain > li + li::after {
+    inset: auto auto calc(100% + 3px) calc(1.6rem - 4px);
+    border: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--rot-accent);
+  }
+}
+
+/* ---------- Key ladder: level label on the left, a connector line running down between the levels ---------- */
+
+.rot-page .rot-ladder { --rot-level-col: 5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+
+.rot-page .rot-ladder > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rot-level-col) minmax(0, 1fr);
+  column-gap: 0.9rem;
+  min-width: 0;
+  padding-bottom: 1.25rem;
+}
+
+.rot-page .rot-ladder > li:last-child { padding-bottom: 0; }
+
+.rot-page .rot-ladder > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.9rem;
+  bottom: 0.45rem;
+  left: calc(var(--rot-level-col) / 2 - 1px);
+  border-left: 2px solid var(--rot-accent);
+}
+
+.rot-page .rot-ladder > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: calc(var(--rot-level-col) / 2 - 5px);
+  border-top: 6px solid var(--rot-accent);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.rot-page .rot-ladder-level {
+  position: relative;
+  align-self: start;
+  justify-self: center;
+  box-sizing: border-box;
+  min-width: 2.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid var(--rot-accent);
+  border-radius: 1rem; /* a pill for one line, a rounded box when a long key name wraps */
+  color: var(--rot-accent);
+  font-family: var(--rot-mono);
+  font-size: var(--rot-small);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.rot-page .rot-ladder-body { min-width: 0; }
+.rot-page .rot-ladder-body strong { display: block; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.rot-page .rot-ladder-body p { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.6; }
+
+/* ---------- Life-cycle states: one row per phase, pills wrap; end states carry a stop marker ---------- */
+
+.rot-page .rot-states { margin: 1rem 0 2rem; padding: 0.35rem 1.1rem; border-left: 4px solid var(--rot-accent); }
+.rot-page .rot-state-group { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); gap: 0.5rem 1.25rem; align-items: start; padding: 0.85rem 0; }
+.rot-page .rot-state-group + .rot-state-group { border-top: 1px solid var(--rot-line); }
+
+.rot-page .rot-state-label {
+  margin: 0;
+  padding-top: 0.25rem;
+  color: var(--rot-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.rot-page .rot-state-pills { display: flex; flex-wrap: wrap; gap: 0.45rem 0.5rem; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.rot-page .rot-state { max-width: 100%; padding: 0.2rem 0.75rem; color: var(--rot-ink); font-size: 0.85rem; line-height: 1.5; }
+.rot-page .rot-state.is-terminal { border: 2px solid var(--rot-warn-line); background: var(--rot-warn-bg); color: var(--rot-warn); font-weight: 700; }
+.rot-page .rot-state.is-terminal::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.5em; background: currentColor; }
+
+/* ---------- Tables: they scroll inside .rot-table-scroll and never widen the page ---------- */
+
+.rot-page .rot-table-scroll { container-type: inline-size; max-width: 100%; margin: 1.25rem 0 1.75rem; overflow-x: auto; }
+
+/* site-shell.css gives every [tabindex] a 2px #c4a574 ring (2.2:1 on paper) with !important; this ring is 4.9:1. */
+.rot-page .rot-table-scroll:focus-visible { outline: 3px solid var(--rot-focus) !important; outline-offset: 3px !important; }
+
+/* separate borders, not collapsed: collapsed borders do not travel with sticky cells */
+.rot-page .rot-table {
+  width: 100%;
+  min-width: 40rem;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.rot-page .rot-table caption { caption-side: top; padding: 0; border-bottom: 1px solid var(--rot-line-strong); background: var(--rot-card); text-align: left; }
+
+/* The caption stays as wide as the scroll box and sticks to its left edge, so it is readable while scrolling. */
+.rot-page .rot-caption {
+  display: block;
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  width: min(100cqw, 100%);
+  padding: 0.8rem 1rem;
+  color: var(--rot-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rot-page .rot-table th,
+.rot-page .rot-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--rot-line);
+  background: var(--rot-card);
+  color: var(--rot-ink);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.rot-page .rot-table thead th {
+  border-bottom: 2px solid var(--rot-line-strong);
+  background: var(--rot-tint);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: bottom;
+}
+
+.rot-page .rot-table thead th[data-project] { border-bottom: 3px solid var(--rot-accent); background: var(--rot-accent-tint); color: var(--rot-accent); }
+.rot-page .rot-table tbody th { background: var(--rot-tint-soft); font-weight: 600; }
+.rot-page .rot-table tbody tr:last-child > * { border-bottom: 0; }
+.rot-page .rot-table .num { text-align: right; white-space: nowrap; }
+.rot-page .rot-table-roles { min-width: 46rem; }
+.rot-page .rot-table-compare { min-width: 38rem; }
+.rot-page .rot-table-wide { min-width: 62rem; }
+.rot-page :is(.rot-table-roles, .rot-table-compare) tbody th { min-width: 8.5rem; }
+
+/* Sticky first column: opaque background (set above) in both themes, so scrolled cells never show through. */
+.rot-page .rot-table-sticky :is(thead, tbody) th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 14rem; /* holds a 25-character register or partition name on one line */
+  border-right: 1px solid var(--rot-line-strong);
+  overflow-wrap: anywhere;
+}
+
+.rot-page .rot-table-sticky thead th:first-child { z-index: 2; }
+
+/* Where the role and comparison tables can scroll, their row header stays in view like the OTP tables' first column. */
+@media (max-width: 54rem) {
+  .rot-page :is(.rot-table-roles, .rot-table-compare) :is(thead, tbody) th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--rot-line-strong);
+  }
+
+  .rot-page :is(.rot-table-roles, .rot-table-compare) thead th:first-child { z-index: 2; }
+}
+
+@media (max-width: 40rem) {
+  .rot-page :is(.rot-table-roles, .rot-table-compare) tbody th { min-width: 6.5rem; }
+  .rot-page .rot-ladder { --rot-level-col: 4.5rem; }
+  .rot-page .rot-ladder > li { column-gap: 0.7rem; }
+  .rot-page .rot-pair-card { padding: 1.1rem 1rem; }
+  .rot-page .rot-chain > li { padding: 0.9rem 1rem 1rem; }
+  .rot-page .rot-state-group { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+
+  .rot-page .rot-table th,
+  .rot-page .rot-table td { padding: 0.5rem 0.65rem; line-height: 1.5; } /* site-shell sets 1.6 on phone cells */
+  .rot-page .rot-table-sticky :is(thead, tbody) th:first-child { min-width: 7.5rem; max-width: 9rem; }
+}
+
+/* ---------- Conclusion buttons ---------- */
+
+.rot-page .rot-next { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 1.75rem; }
+.rot-page .rot-next .button { max-width: 100%; margin: 0; text-align: center; }
+
+/* ---------- Source cards (shared .source-card) ---------- */
+
+/* The shared card reserves 250px; the notes here are two or three lines, so the card takes its content height. */
+.rot-page .source-card { min-height: 0; }
+.rot-page .source-content h3 { margin: 0.35rem 0 0.5rem !important; }
+
+/* The shared rule for the card's footer link (10px, letter-spaced) also caught the title and the inline links. */
+.rot-page .source-content h3 a { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.rot-page .source-content > p a { font-size: inherit; font-weight: 600; letter-spacing: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.rot-page .source-meta { font-size: var(--rot-small); letter-spacing: 0.04em; line-height: 1.5; }
+.rot-page .source-index span { font-size: var(--rot-small); letter-spacing: 0.08em; }
+
+/* the shared sheet stacks the cards up to 1180px; two columns fit from 62rem with a narrower index strip */
+@media (min-width: 62rem) and (max-width: 1180px) {
+  .rot-page .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rot-page .source-card { grid-template-columns: 64px minmax(0, 1fr); }
+  .rot-page .source-index { padding: 16px 12px; }
+}
+
+/* On phones the index becomes a strip above the note, which gives the text the full card width. */
+@media (max-width: 40rem) {
+  .rot-page .source-card { grid-template-columns: minmax(0, 1fr); }
+  .rot-page .source-index { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.75rem; padding: 0.85rem 1.1rem 0; }
+  .rot-page .source-index b { font-size: 1.25rem; }
+  .rot-page .source-index span { writing-mode: horizontal-tb; }
+  .rot-page .source-content { padding: 0.5rem 1.1rem 1rem; }
+}
+
+/* ---------- Chapter bar: pills share the row by label length, so "Keys and identity" is no longer cut to an ellipsis ---------- */
+
+@media (min-width: 1181px) {
+  html body.rot-page .lens-vertical-rail .hub-nav-pills .nav-pill.lens-node-item { flex: 1 1 auto !important; }
+}
+
+/* ---------- Print: tables are not clipped and nothing sticks ---------- */
+
+@media print {
+  .rot-page .rot-table-scroll { overflow: visible; }
+  .rot-page .rot-table { min-width: 0; font-size: 0.78rem; }
+  .rot-page .rot-table :is(th, td), .rot-page .rot-table-sticky :is(thead, tbody) th:first-child { min-width: 0; overflow-wrap: anywhere; }
+
+  .rot-page .rot-table-sticky :is(thead, tbody) th:first-child,
+  .rot-page .rot-caption { position: static; width: auto; }
+  .rot-page :is(.rot-table tr, .rot-pair-card, .rot-chain > li) { break-inside: avoid; }
+}

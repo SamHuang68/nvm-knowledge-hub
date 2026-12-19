@@ -228,11 +228,23 @@ try {
       const entry = list.find(x => x.patent.id === id)?.patent;
       assert.ok(entry, `${label}:${id} missing`);
       assert.equal(entry.identityRole, 'inventor', `${label}:${id} identityRole must be inventor`);
-      assert.equal(entry.assignee, null, `${label}:${id} assignee must be null`);
+      assert.equal(entry.assignee, 'Attopsemi Technology Co., Ltd.(Shine C. Chung)', `${label}:${id} assignee must be the owner-decided recorded-assignment value`);
+      assert.ok(!entry.metadataReview?.fields?.includes('assignee'), `${label}:${id} assignee must not be claimed as front-page reviewed`);
+      assert.ok(entry.attributionNote?.includes('039919/0229'), `${label}:${id} attributionNote must cite recorded assignment 039919/0229`);
       assert.equal(entry.printedAssigneeStatus, 'not-listed', `${label}:${id} printedAssigneeStatus must be not-listed`);
       assert.ok(entry.metadataReview?.fields?.includes('inventors'), `${label}:${id} metadataReview.fields must include inventors`);
       assert.ok(entry.metadataReview?.fields?.includes('printedAssigneeStatus'), `${label}:${id} metadataReview.fields must include printedAssigneeStatus`);
     }
+    // The assignee basis must be rendered with the card and in the Markdown export, not only stored.
+    const atlas = readText(label === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html');
+    const topics = readText(label === 'zh' ? 'data/nvm-technology-topics.md' : 'data/nvm-technology-topics-en.md');
+    for (const id of ['US9431127B2', 'US9460807B2']) {
+      const note = list.find(x => x.patent.id === id).patent.attributionNote;
+      const card = atlas.match(new RegExp(`<div data-map-record[^>]*data-map-id="${id}"[\\s\\S]*?<dl class="nvm-patent-card-body">`, 'u'))?.[0] || '';
+      assert.ok(card.includes('data-assignee-basis') && card.includes(note.replace(/&/gu, '&amp;').replace(/'/gu, '&#39;').replace(/"/gu, '&quot;')), `${label}:${id} card must render the assignee basis note`);
+      assert.ok(topics.includes(note), `${label}:${id} Markdown export must include the assignee basis note`);
+    }
+    assert.equal((atlas.match(/data-assignee-basis/gu) || []).length, 2, `${label}: only the two owner-decided assignee cards carry an assignee basis note`);
     const sst = list.find(x => x.patent.id === 'US6724241B1')?.patent;
     assert.ok(sst, `${label}:US6724241B1 missing`);
     assert.ok(sst.frontPageSource && sst.metadataReview, `${label}:US6724241B1 must carry frontPageSource and metadataReview`);
@@ -620,8 +632,10 @@ try {
       assert.equal(resetParams.has('pm_tier') || resetParams.has('pm_pubtype') || resetParams.has('pm_sort'), false, 'Reset must clear pm_tier, pm_pubtype, pm_sort');
 
       // popstate navigation across pm_tier, pm_pubtype, pm_sort
-      await page.goto(`${server.base}${file}?lang=${lang}&pm_tier=${encodeURIComponent(claimTierVal)}&pm_pubtype=grant&pm_sort=${encodeURIComponent(sortOptions[0])}#patent-maps`, { waitUntil: 'networkidle' });
+      await page.goto(`${server.base}${file}?lang=${lang}&pm_tier=${encodeURIComponent(claimTierVal)}&pm_pubtype=grant&pm_sort=${encodeURIComponent(sortOptions[0])}#patent-maps`, { waitUntil: 'load' });
+      // Re-navigations wait for load plus the URL-restored filter state; networkidle timed out on a slow runner (main e13f5a6).
       await map.locator('[data-map-controls]').waitFor({ state: 'visible' });
+      await page.waitForFunction(tierVal => document.querySelector('#nvm-map-tier')?.value === tierVal, claimTierVal);
       assert.equal(await tierSelect.inputValue(), claimTierVal);
       assert.equal(await pubTypeSelect.inputValue(), 'grant');
       assert.equal(await sortSelect.inputValue(), sortOptions[0]);
@@ -647,8 +661,9 @@ try {
         document.querySelector('#nvm-map-sort')?.value === ''
       );
       assert.equal(await map.locator('[data-map-record]:visible').count(), zhPatents.length, 'popstate goForward must restore cleared filters');
-      await page.goto(`${server.base}${file}?lang=${lang}#patent-maps`, { waitUntil: 'networkidle' });
+      await page.goto(`${server.base}${file}?lang=${lang}#patent-maps`, { waitUntil: 'load' });
       await map.locator('[data-map-controls]').waitFor({ state: 'visible' });
+      await page.waitForFunction(() => document.querySelector('#nvm-map-tier')?.value === '' && document.querySelector('#nvm-map-query')?.value === '');
 
       // Search inventor on source-verified US10910561B1 (Steven Patrick Maxwell)
       const queryInput = map.locator('#nvm-map-query');

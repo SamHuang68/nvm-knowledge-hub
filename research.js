@@ -50,7 +50,9 @@ function setResearchLanguage(nextLanguage, persist = true) {
     ? "OIP Secure Storage Brief · NVM Knowledge Hub"
     : document.body.classList.contains("evidence-page")
       ? "Evidence Ledger · NVM Knowledge Hub"
-      : (researchLanguage === "zh" ? "記憶體物理與安全 · NVM Knowledge Hub" : "Memory Physics & Security · NVM Knowledge Hub");
+      : document.body.classList.contains("memory-physics-page") || !document.documentElement.dataset.titleEn
+        ? (researchLanguage === "zh" ? "記憶體物理與安全 · NVM Knowledge Hub" : "Memory Physics & Security · NVM Knowledge Hub")
+        : document.documentElement.dataset.titleEn;
   const activePhase = document.querySelector(".state-lab-controls button.active");
   if (activePhase) updateResearchPhase(activePhase.dataset.phase);
   renderEvidenceCards();
