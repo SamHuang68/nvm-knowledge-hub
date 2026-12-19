@@ -1,4 +1,4 @@
-// 閱讀深度基準實頁驗收：18 個公開頁面各載入 reading-depth.js 一次、捲動後送出正確路徑與語言的事件、
+// 閱讀深度基準實頁驗收：20 個公開頁面各載入 reading-depth.js 一次、捲動後送出正確路徑與語言的事件、
 // 不產生與本腳本相關的錯誤，且與擋下本腳本的同頁比較版面不變。另驗語言轉址、頁內切換語言與 service worker 控制下的送出。
 // 攔下的請求以瀏覽器實際帶的 Origin 與 Content-Type 交給 functions/api/reading-events.js，確認 sendBeacon 與 keepalive fetch 都得到 204。
 import fs from 'node:fs';

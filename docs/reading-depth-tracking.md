@@ -1,6 +1,6 @@
 # 閱讀深度基準（Spec A）
 
-v2.10.0 起，18 個公開頁面（`data/public-routes.json` 的完整頁面，含 404 與中文全景頁）收集三種事件：捲動深度、H2 章節可見、實際閱讀時間。目的是建立各頁的閱讀基準，不改任何版面或可見介面。
+v2.10.0 起，20 個公開頁面（`data/public-routes.json` 的完整頁面，含 404 與中文全景頁）收集三種事件：捲動深度、H2 章節可見、實際閱讀時間。目的是建立各頁的閱讀基準，不改任何版面或可見介面。
 
 ## 組成
 
@@ -55,7 +55,7 @@ v2.10.0 起，18 個公開頁面（`data/public-routes.json` 的完整頁面，�
 - `Content-Type` 只接受 `application/json` 或 `text/plain`，其他回 415。
 - 內文上限 16 KB（超過回 413），必須是 UTF-8 JSON 物件，否則 400。
 - `pageview` 必須是 UUID 或 32 位十六進位；`events` 為 1～50 筆。
-- 事件名稱白名單；`path` 必須是 18 個正式路徑之一；`lang` ∈ {en, zh}；`depth` ∈ {25, 50, 75, 100}；`section` 為 1～64 個 ASCII 字母、數字或 `_:.-`（非 ASCII 一律拒絕）；`activeMs` 為 0～86,400,000 的整數；`seq` 為 1～100,000 的整數。任一筆不合格整批回 400，不寫入。
+- 事件名稱白名單；`path` 必須是 20 個正式路徑之一；`lang` ∈ {en, zh}；`depth` ∈ {25, 50, 75, 100}；`section` 為 1～64 個 ASCII 字母、數字或 `_:.-`（非 ASCII 一律拒絕）；`activeMs` 為 0～86,400,000 的整數；`seq` 為 1～100,000 的整數。任一筆不合格整批回 400，不寫入。
 - 未知欄位一律丟棄，只把上述欄位寫入。
 - 同一批內去除重複：每個深度門檻最多一筆 `scroll_depth`、每個章節最多一筆 `section_visible`；`reading_time` 只留 `seq` 最大的一筆。
 - 端點不需驗證身分：`Origin` 只擋瀏覽器跨站送出，非瀏覽器用戶端可以偽造，因此資料可能被灌入假事件。查詢結果應視為近似基準；是否在 `/api/reading-events` 加 WAF 速率限制規則，由 Sam 在部署時決定（本 PR 未設定）。
@@ -190,5 +190,5 @@ ORDER BY path, lang, pageviews_reached DESC
 
 - 用戶端（Chromium 夾具頁）：門檻來回捲動仍只送一次；短頁載入即達 100%；內容變高重新評估；閒置超過 30 秒不計；隱藏時暫停並立即送出；背景分頁與預先轉譯不量測、第一次可見後只啟動一次；對話框與 sr-only 的 H2 不追蹤、非 ASCII id 改用序號；閱讀時間超過一天以上限送出且端點接受；每個 H2 一次（id／序號、後補 H2、until-found 展開後）且不含標題文字；欄位白名單、識別碼不持久化、未用持久化 API；10 秒定時與 pagehide 送出、每批 ≤ 50；sendBeacon 失敗改用 keepalive fetch（`credentials: 'omit'`）；DNT／GPC 不追蹤；路徑正規化與子路徑端點。
 - Pages Function：欄位對照、丟棄未知欄位、各種不合格批次（含非 ASCII 章節）、415／413／405、Origin 缺少／不同源／`null` 回 403、批次內去重、無綁定回 204、只讀三個標頭。
-- 路由契約：用戶端與 Function 的白名單都等於 `data/public-routes.json` 的 18 頁。
+- 路由契約：用戶端與 Function 的白名單都等於 `data/public-routes.json` 的 20 頁。
 - Service worker：`api/` 直通，不呼叫 `respondWith`（含 `/nvm-knowledge-hub/sw.js` 子路徑）；Cloudflare beacon 移除規則不影響本腳本；離線清單含 `reading-depth.js`、不含 `functions/`。

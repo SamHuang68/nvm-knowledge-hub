@@ -10,7 +10,8 @@ const MAX_SEQ = 100000;
 // 與 data/public-routes.json 的完整頁面同步（tests/reading-depth.test.mjs 核對）。
 const ROUTES = new Set(['/', '/404.html', '/ai-nvm-opportunities.html', '/automotive-nvm.html', '/briefing/',
   '/iot-mcu-envm.html', '/memory-evidence.html', '/memory-physics.html', '/nvm-technology-atlas-zh.html',
-  '/nvm-technology-atlas.html', '/oip-secure-storage.html', '/secure-storage.html', '/security-assurance.html',
+  '/nvm-technology-atlas.html', '/oip-secure-storage.html', '/reliability-nvm.html', '/secure-storage.html', '/security-assurance.html',
+  '/security-rot-caliptra-opentitan.html',
   '/specialty-nvm.html', '/sram-repair.html', '/technology-comparison.html', '/tools/whitepaper-studio/', '/whitepaper/']);
 const LANGUAGES = new Set(['en', 'zh']);
 const DEPTHS = new Set([25, 50, 75, 100]);

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "d8fe3d87dbd010f33b77",
+  "version": "5262f34c26dc5948e3ce",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -317,7 +317,7 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js": "39b50505e1ea63e40713ed07115c51e492a8c03e7db99d00cb0f5b6563ac01d6",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
-    "reading-depth.js": "177691d1bad7daa88040518520ceedce94231a8d7e2adba5cf69a41c7682adb0",
+    "reading-depth.js": "05bc3b6a6906466bb967a7b6fe9719c4924bb355c31587001818520293fd12c5",
     "reliability-nvm-model.js": "fd037e30d964023b1f5f8c62a5e39f683db6e230a0e06eca2761014b28ef1b2b",
     "reliability-nvm.css": "6bfdc84b95be941fcc6edbb0b6bb468dec8a57e2aebfbb40dda6dbdcdbef5baa",
     "reliability-nvm.html": "f83a7e2c8d8a6904385bdbb743e99049cedde8acedced6b3b86d0b91af17796d",
@@ -368,5 +368,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42954288
+  "totalBytes": 42954358
 };

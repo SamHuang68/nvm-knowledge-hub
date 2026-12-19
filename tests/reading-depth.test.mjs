@@ -28,9 +28,9 @@ function routesIn(source, marker) {
 }
 
 // ---------- 路由契約 ----------
-test('用戶端與 Pages Function 的路徑白名單等於 public-routes.json 的 18 個完整頁面', () => {
+test('用戶端與 Pages Function 的路徑白名單等於 public-routes.json 的 20 個完整頁面', () => {
   const expected = canonicalRoutes();
-  assert.equal(expected.length, 18);
+  assert.equal(expected.length, 20);
   assert.deepEqual(routesIn(clientSource, 'const ROUTES = ['), expected);
   assert.deepEqual(routesIn(functionSource, 'const ROUTES = new Set(['), expected);
 });
