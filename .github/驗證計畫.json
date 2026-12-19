@@ -2,10 +2,8 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "e13f5a6f20cd8eb4d52a38bf553f0c70f09e0fb1",
-  "documentation": [
-    "docs/網站分階段優化紀錄-20261008.md"
-  ],
+  "baseCommit": "0f61b385ad9da7365edc817674f353599733e8a0",
+  "documentation": [],
   "cases": [
     {
       "id": "JS 語法",
@@ -18,15 +16,59 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "data/offline-manifest.js"
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
       "inputs": [
+        "data/nvm-search-index.js",
         "data/offline-manifest.js",
-        "research.js",
-        "scripts/ai-media-notes.mjs",
-        "scripts/check-js-syntax.mjs"
+        "scripts/check-js-syntax.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
-      "reason": "重建後的 data/offline-manifest.js 語法正確。",
+      "reason": "確認更新後之專利地圖 UI 分類模組、搜尋索引與離線清單語法正確。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "技術全景生成同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "確認 YMC 新增 ymc-otp-fuse-family 分組後，雙語技術全景頁、知識資料、主題文件與搜尋索引完全同步。",
       "prepare": [
         "node"
       ],
@@ -44,50 +86,73 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "data/offline-manifest.js",
-        "reliability-nvm.css",
-        "security-rot-caliptra-opentitan.css"
+        "data/offline-manifest.js"
       ],
       "inputs": [
         "data/offline-manifest.js",
-        "index.html",
-        "reliability-nvm.css",
-        "scripts/build-offline-manifest.mjs",
-        "security-rot-caliptra-opentitan.css",
-        "sw.js"
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-offline-manifest.mjs"
       ],
-      "reason": "兩頁樣式修改後，離線清單的雜湊與檔案內容一致。",
+      "reason": "確認離線資源清單雜湊與重建後公開檔案一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "Security 頁淡色主題渲染",
+      "id": "專利地圖稽核 JSON 檢查",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-light-theme.mjs",
-        "security-rot-caliptra-opentitan.html"
+        "scripts/check-patent-map-audit-json.mjs"
       ],
       "targets": [
-        "scripts/verify-light-theme.mjs"
+        "scripts/check-patent-map-audit-json.mjs"
       ],
       "changes": [
-        "security-rot-caliptra-opentitan.css"
+        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json"
       ],
       "inputs": [
-        "data/public-routes.json",
+        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json",
+        "scripts/check-patent-map-audit-json.mjs"
+      ],
+      "reason": "確認新增之 YMC 1T Fuse 方案 A 稽核 JSON 可解析且不含本機路徑。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "專利地圖",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "targets": [
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "changes": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
         "package-lock.json",
         "package.json",
-        "research.js",
-        "scripts/public-routes.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/test-server.mjs",
-        "scripts/verify-light-theme.mjs",
-        "security-rot-caliptra-opentitan.css",
-        "security-rot-caliptra-opentitan.html"
+        "scripts/專利地圖驗證.mjs"
       ],
-      "reason": "排版樣式修改後，Security 頁在 1440 與 390 寬度仍渲染為淡色底，語言切換鈕對比足夠。",
+      "reason": "於實際瀏覽器驗證 YMC 拆分為 MTP 與 Anti-Fuse/1T Fuse 兩組後，雙語桌面／手機與 845 筆公報皆正常運作。",
       "prepare": [
         "node",
         "browser"
@@ -95,100 +160,27 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "Reliability 頁淡色主題渲染",
+      "id": "發布譜系與閘門檢查",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-light-theme.mjs",
-        "reliability-nvm.html"
+        "scripts/check-release-gates.mjs"
       ],
       "targets": [
-        "scripts/verify-light-theme.mjs"
+        "scripts/check-release-gates.mjs"
       ],
       "changes": [
-        "reliability-nvm.css"
+        "data/release-lineage.json"
       ],
       "inputs": [
-        "data/public-routes.json",
-        "package-lock.json",
-        "package.json",
-        "reliability-nvm-model.js",
-        "reliability-nvm.css",
-        "reliability-nvm.html",
-        "reliability-nvm.js",
-        "research.js",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-light-theme.mjs"
+        "data/release-lineage.json",
+        "scripts/check-release-gates.mjs"
       ],
-      "reason": "排版樣式修改後（含橫向捲動時固定首欄的淡色底），Reliability 頁在 1440 與 390 寬度仍渲染為淡色底。",
+      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
       "prepare": [
-        "node",
-        "browser"
+        "node"
       ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "Security 頁日夜模式與頁首版面",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-theme-toggle.mjs",
-        "security-rot-caliptra-opentitan.html"
-      ],
-      "targets": [
-        "scripts/verify-theme-toggle.mjs"
-      ],
-      "changes": [
-        "security-rot-caliptra-opentitan.css"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "research.js",
-        "scripts/test-server.mjs",
-        "scripts/verify-theme-toggle.mjs",
-        "security-rot-caliptra-opentitan.css",
-        "security-rot-caliptra-opentitan.html"
-      ],
-      "reason": "排版樣式修改後，Security 頁在多種寬度、雙語與日／夜模式下頁首控制項無重疊或溢出，夜間模式不改變元素計算色。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "Reliability 頁日夜模式與頁首版面",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-theme-toggle.mjs",
-        "reliability-nvm.html"
-      ],
-      "targets": [
-        "scripts/verify-theme-toggle.mjs"
-      ],
-      "changes": [
-        "reliability-nvm.css"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "reliability-nvm-model.js",
-        "reliability-nvm.css",
-        "reliability-nvm.html",
-        "reliability-nvm.js",
-        "research.js",
-        "scripts/test-server.mjs",
-        "scripts/verify-theme-toggle.mjs"
-      ],
-      "reason": "排版樣式修改後，Reliability 頁在多種寬度、雙語與日／夜模式下頁首控制項無重疊或溢出，夜間模式不改變元素計算色。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
+      "timeoutSeconds": 180
     }
   ]
 }
