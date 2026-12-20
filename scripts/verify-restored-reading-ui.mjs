@@ -95,8 +95,8 @@ try {
     assert.ok(await page.locator('.slide-notes:not([hidden])').count()>0);
     await locale(); await fits();
     await open('sram-repair.html');
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://hub.samhuang68.org/sram-repair.html');
-    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),'https://hub.samhuang68.org/sram-repair.html');
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://hub.samhuang68.org/sram-repair');
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),'https://hub.samhuang68.org/sram-repair');
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('hub-apps-page')),true);
     for (const width of [390,320]) {
       await page.setViewportSize({width,height:844});

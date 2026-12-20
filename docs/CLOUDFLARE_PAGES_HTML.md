@@ -50,3 +50,7 @@ Cloudflare Web Analytics／Insights 會在**看起來像瀏覽器文件**的 HTM
 4. 開啟 `https://hub.samhuang68.org/memory-physics`。同樣應顯示該頁。
 5. 開啟 `https://hub.samhuang68.org/nvm-technology-atlas.html`。頁面應正常顯示。語言切換仍指向 `nvm-technology-atlas.html`／`nvm-technology-atlas-zh.html`。
 6. `https://samhuang68.github.io/nvm-knowledge-hub/memory-physics.html` 應維持 200，且網址仍含 `.html`。
+
+## canonical 與 sitemap 使用無副檔名網址（2026-12-20）
+
+因為 Cloudflare Pages 一律把 `/頁面.html` 以 308 導向 `/頁面`，公開頁面的 `rel="canonical"`、`hreflang` 替代連結、`og:url`、JSON-LD 的 `url`／`@id`／`item` 與 `sitemap.xml` 的 `<loc>` 改用最終的無副檔名網址（例如 `https://hub.samhuang68.org/memory-physics`）。目錄頁維持結尾的 `/`。站內相對連結、`404.html` 與 GitHub Pages 鏡像的網址不變。`scripts/check-sitemap-headers.mjs` 會拒絕帶 `.html` 的 sitemap 網址，並核對每頁 canonical 與 sitemap 一致。
