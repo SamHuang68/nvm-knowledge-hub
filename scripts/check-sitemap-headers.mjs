@@ -26,7 +26,9 @@ for (const {loc, lastmod} of entries) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod ?? '')) failures.push(`${loc} 的 lastmod 不是 YYYY-MM-DD：${lastmod}`);
   else if (lastmod > today) failures.push(`${loc} 的 lastmod 在未來：${lastmod}`);
   const relative = loc.slice(base.length);
-  const file = relative === '' || relative.endsWith('/') ? `${relative}index.html` : relative;
+  // Cloudflare Pages 以 308 把 .html 導向無副檔名路徑，sitemap 與 canonical 一律使用最終網址。
+  if (relative.endsWith('.html')) failures.push(`sitemap 網址不可帶 .html（Cloudflare 會 308 轉址）：${loc}`);
+  const file = relative === '' || relative.endsWith('/') ? `${relative}index.html` : relative.endsWith('.html') ? relative : `${relative}.html`;
   if (!fs.existsSync(path.join(root, file))) { failures.push(`sitemap 指向不存在的檔案：${file}`); continue; }
   const canonical = read(file).match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
   if (canonical !== loc) failures.push(`${file} 的 canonical（${canonical}）與 sitemap（${loc}）不一致`);
