@@ -801,9 +801,10 @@ function correctionMarkdown(p,en){
   const correction=c?`${en?'Correction History':'案卷更正紀錄'} · [${c.id}](${c.url}) — ${c.note} ${sourcedNoteMarkdown(c.source,en)}`:'';
   return [front,correction].filter(Boolean).join('<br>');
 }
-// An inventor-only front page may carry an owner-decided assignee; its recorded-assignment basis travels with the card.
+// An inventor-only front page may carry an owner-decided assignee, and a record whose assignee the owner settled
+// (assigneeDecidedOn) explains the decision; either way the basis travels with the card.
 function assigneeBasisNote(p){
-  return p.identityRole==='inventor' && p.assignee && p.attributionNote ? p.attributionNote : '';
+  return (p.identityRole==='inventor' || p.assigneeDecidedOn) && p.assignee && p.attributionNote ? p.attributionNote : '';
 }
 function assigneeBasisHtml(p,en){
   const note=assigneeBasisNote(p);

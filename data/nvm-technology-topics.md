@@ -24636,6 +24636,8 @@ Claim 1 是非揮發性半導體記憶體裝置項。N通道記憶單元依欄�
 
 [US6724241B1 · 索引狀態查閱 · 查核 2026-10-15](https://patents.google.com/patent/US6724241B1/en) — 狀態僅為索引快照，不是即時法律判定，亦未核定期滿日。
 
+> **受讓人依據**: 公報首頁（2004-04-20）(73) 印載受讓人為 Atmel Corporation（San Jose, CA），(75) 發明人為 Lorenzo Bedarida、Simone Bartoli、Stefano Sivero。受讓人依首頁所印列為 Atmel Corporation，係專案擁有者 2026-12-20 交辦決定；首頁印載明確、沒有歸屬爭議，故不採「公司(作者)」格式。Google Patents 法律事件（2026-12-20 查閱）另列 2003-02-19 三位發明人讓與 Atmel Corporation，以及 2020-02-04 由 Atmel Corporation、Microchip Technology Inc.、Microsemi Corporation 讓與 Sonrai Memory Limited、2024-03-09 再讓與 Nera Innovations Limited，該站並標示預期期滿日 2023-01-27；這些後續讓與未另核美國專利局登記原件，也不改變首頁受讓人。原案卷留置於 sst-superflash-family 僅作歷史技術分組對照；首頁未印載 Silicon Storage Technology, Inc.，現行所有權、授權關係與產品對應皆未核實。
+
 - **收錄狀態**: 資料標示屆滿 (收錄期滿日: 本次未核定)
 - **分類與世代**: 周邊電路項 · 依公報結構選錄
 - **優先權日 / 核准日**: 2002-10-25 / 2004-04-20
