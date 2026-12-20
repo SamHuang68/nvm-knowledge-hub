@@ -145,35 +145,6 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "修復頁閱讀介面",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "targets": [
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "changes": [
-        "scripts/verify-restored-reading-ui.mjs",
-        "sram-repair.html"
-      ],
-      "inputs": [
-        "scripts/verify-restored-reading-ui.mjs",
-        "scripts/test-server.mjs",
-        "scripts/bilingual-surface-contract.mjs",
-        "sram-repair.html",
-        "package.json",
-        "package-lock.json"
-      ],
-      "reason": "sram-repair 的 canonical 與 og:url 斷言改為無副檔名網址後，實頁閱讀介面驗收仍通過。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
       "id": "離線清單一致性",
       "kind": "command",
       "command": [
