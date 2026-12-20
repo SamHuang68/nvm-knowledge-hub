@@ -101,3 +101,58 @@ jobs:
       - name: 發布本次已驗證的產物
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  deploy-cloudflare:
+    # Cloudflare Pages 的 Git 自動部署關閉後，只有驗證通過的 main 提交才由這裡上傳到 hub-samhuang68。
+    name: 部署已驗證的網站到 Cloudflare Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    concurrency:
+      group: cloudflare-pages-production
+      cancel-in-progress: false
+    environment:
+      name: cloudflare-pages
+      url: https://hub.samhuang68.org/
+    steps:
+      - name: 確認發布提交仍是主分支最新版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          ACTUAL_SHA=$(gh api "repos/$REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$ACTUAL_SHA" = "$EXPECTED_SHA"
+      - name: 確認 Cloudflare 憑證已設定
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::缺少 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID；請在 repo 的 Actions secrets 加入後重新執行。見 docs/CLOUDFLARE_PAGES_DEPLOY.md。"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 24
+      - name: 封裝同一提交並重新核對公開內容
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD | tar -x --directory "$RUNNER_TEMP/site"
+          node scripts/verify-release-artifact.mjs "$RUNNER_TEMP/site"
+          node "$RUNNER_TEMP/site/scripts/check-release-gates.mjs"
+          # 與 GitHub Pages 上傳相同：隱藏維護檔不公開。
+          find "$RUNNER_TEMP/site" -mindepth 1 -name '.*' -prune -exec rm -rf {} +
+      - name: 上傳到 Cloudflare Pages 正式環境
+        working-directory: ${{ runner.temp }}/site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          COMMIT_SHA: ${{ github.sha }}
+        # 在站點目錄內執行，functions/ 與 _headers 隨同一份產物部署。
+        run: npx --yes wrangler@4.176.0 pages deploy . --project-name=hub-samhuang68 --branch=main --commit-hash="$COMMIT_SHA" --commit-dirty=false
