@@ -238,16 +238,18 @@ try {
     // The assignee basis must be rendered with the card and in the Markdown export, not only stored.
     const atlas = readText(label === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html');
     const topics = readText(label === 'zh' ? 'data/nvm-technology-topics.md' : 'data/nvm-technology-topics-en.md');
-    for (const id of ['US9431127B2', 'US9460807B2']) {
+    for (const id of ['US9431127B2', 'US9460807B2', 'US6724241B1']) {
       const note = list.find(x => x.patent.id === id).patent.attributionNote;
       const card = atlas.match(new RegExp(`<div data-map-record[^>]*data-map-id="${id}"[\\s\\S]*?<dl class="nvm-patent-card-body">`, 'u'))?.[0] || '';
       assert.ok(card.includes('data-assignee-basis') && card.includes(note.replace(/&/gu, '&amp;').replace(/'/gu, '&#39;').replace(/"/gu, '&quot;')), `${label}:${id} card must render the assignee basis note`);
       assert.ok(topics.includes(note), `${label}:${id} Markdown export must include the assignee basis note`);
     }
-    assert.equal((atlas.match(/data-assignee-basis/gu) || []).length, 2, `${label}: only the two owner-decided assignee cards carry an assignee basis note`);
+    assert.equal((atlas.match(/data-assignee-basis/gu) || []).length, 3, `${label}: only the three owner-decided assignee cards carry an assignee basis note`);
     const sst = list.find(x => x.patent.id === 'US6724241B1')?.patent;
     assert.ok(sst, `${label}:US6724241B1 missing`);
     assert.ok(sst.frontPageSource && sst.metadataReview, `${label}:US6724241B1 must carry frontPageSource and metadataReview`);
+    assert.equal(sst.assignee, 'Atmel Corporation', `${label}:US6724241B1 assignee must stay the printed (73) Atmel Corporation`);
+    assert.equal(sst.assigneeDecidedOn, '2026-12-20', `${label}:US6724241B1 must record the owner-delegated assignee decision`);
   }
   recordCheck(true, 'A2: baseline-legacy front-page verification == 462/462 (100%) + US9431127B2/US9460807B2/US6724241B1 contracts');
 } catch (err) {
