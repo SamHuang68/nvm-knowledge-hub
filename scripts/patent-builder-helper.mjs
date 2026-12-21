@@ -44,6 +44,14 @@ export function rejectSyntheticPublicationEvidence(p, sources = [...(p.researchS
     let current;
     if (Number.isInteger(source.page) && (source.page < 1 || source.page > 26)) current = crypto.createHash('sha256').update(`${p.id}-${p.grantDate}-${source.page}`).digest('hex');
     if (recipes.pages.has(source.pdfSHA256) || recipes.urls.has(source.url) || current && (source.pdfSHA256 === current || source.url === recipes.urlFor(current))) throw new Error(`公報證據不得使用案號、日期與頁碼的合成雜湊或網址：${p.id}`);
+    const gcsMatch = typeof source.url === 'string' && source.url.match(/patentimages\.storage\.googleapis\.com\/([0-9a-f]{2})\/([0-9a-f]{2})\/([0-9a-f]{2})\/([0-9a-f]{14})\//i);
+    if (gcsMatch && typeof source.pdfSHA256 === 'string') {
+      const seg = (gcsMatch[1] + gcsMatch[2] + gcsMatch[3] + gcsMatch[4]).toLowerCase();
+      const sha = source.pdfSHA256.toLowerCase();
+      if (sha.startsWith(seg) || seg === sha.slice(0, 6) + sha.slice(0, 14)) {
+        throw new Error(`公報證據不得以 pdfSHA256 拼接 patentimages 路徑：${p.id}`);
+      }
+    }
     for (const reference of source.references || []) visit(reference);
   }
   for (const source of sources) visit(source);

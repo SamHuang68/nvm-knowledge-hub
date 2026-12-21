@@ -19,6 +19,7 @@
         "data/nvm-search-index.js",
         "data/offline-manifest.js",
         "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patent-builder-helper.mjs",
         "scripts/verify-patent-map-completion.mjs",
         "search-controller.js"
       ],
@@ -27,6 +28,7 @@
         "data/offline-manifest.js",
         "scripts/check-js-syntax.mjs",
         "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patent-builder-helper.mjs",
         "scripts/verify-patent-map-completion.mjs",
         "search-controller.js"
       ],
@@ -58,7 +60,8 @@
         "data/nvm-vendor-patent-maps.json",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
-        "scripts/nvm-vendor-patent-maps-ui.mjs"
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patent-builder-helper.mjs"
       ],
       "inputs": [
         "data/nvm-knowledge-catalog.json",
@@ -72,7 +75,8 @@
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
         "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs"
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/patent-builder-helper.mjs"
       ],
       "reason": "確認新增 CFX（17 家廠商／851 份公報）後，雙語技術全景頁與衍生資料一致。",
       "prepare": [
