@@ -73,6 +73,7 @@
 .knowledge-experiment-groups a{display:block;padding:12px 0;min-height:44px;border-bottom:1px solid #cfdee3;color:#2f607f;font-size:15px;text-decoration:none}
 .knowledge-experiment-groups a:hover{text-decoration:underline;color:#006667}
 .knowledge-experiment-groups a:focus-visible{outline:3px solid #a77742;outline-offset:3px}
+@media(min-width:960px){.storage-mode-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.storage-panels figure[data-storage-panel]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px 24px;align-items:start}.storage-panels figure[data-storage-panel] .storage-causal-chain{margin:0!important}.storage-panels figure[data-storage-panel] figcaption{grid-column:1/-1}.storage-state-svg{max-height:172px}}
 @media(max-width:620px){.storage-explorer h3{font-size:22px}.storage-state-pair{gap:8px;padding:8px}.storage-explorer button{padding:8px}.storage-playback{gap:6px}.storage-causal-chain li{padding:8px 4px}}
 @media(max-width:1100px){.knowledge-experiment-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.knowledge-experiments h2{font-size:26px}.knowledge-experiment-groups{grid-template-columns:1fr;gap:24px}.knowledge-experiment-flow{gap:8px;font-size:12px}.knowledge-experiment-flow>span{padding:10px 6px}.knowledge-experiment-flow b{font-size:16px}}
