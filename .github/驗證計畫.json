@@ -71,6 +71,32 @@
       "timeoutSeconds": 300
     },
     {
+      "id": "首頁目錄同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-knowledge-hub-home.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "changes": [
+        "index.html"
+      ],
+      "inputs": [
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "reason": "確認首頁具名技術路線計數同步由 87 更新為 95。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
       "id": "離線清單一致性",
       "kind": "command",
       "command": [
@@ -88,6 +114,7 @@
         "data/nvm-industry-research-en.json",
         "data/nvm-industry-research.json",
         "data/offline-manifest.js",
+        "index.html",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
         "scripts/build-offline-manifest.mjs"

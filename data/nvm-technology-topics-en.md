@@ -11501,7 +11501,7 @@ I-fuse programs via controlled electromigration below the thermal-runaway ruptur
 
 Independent logic MTP IP supplier · Commercial licensed IP (180nm–22nm)
 
-TwinBit traps hot electrons in standard-CMOS sidewall spacers and erases via hot-hole injection with zero extra masks; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit.
+TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell.
 
 Targets low-to-medium density trim/key/code MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.
 

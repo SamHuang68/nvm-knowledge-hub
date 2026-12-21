@@ -1209,7 +1209,7 @@ window.NVMTopicIndex = [
     "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
     "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
     "url": "nvm-technology-atlas.html#company-nscore-twinbit-mtp",
-    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Sidewall-Spacer Charge-Trapping MTP TwinBit traps hot electrons in standard-CMOS sidewall spacers and erases via hot-hole injection with zero extra masks; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下以側壁間隙壁（sidewall spacer）捕捉熱電子寫入、熱電洞抹除；Gen-1 涵蓋 180nm–55nm（>10,000 次 P/E），Gen-2 延伸至 40nm–22nm HKMG，容量 64-bit 至 512K-bit。"
+    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Sidewall-Spacer Charge-Trapping MTP TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。"
   },
   {
     "title_zh": "Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash",
