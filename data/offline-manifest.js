@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "1f0482a1120d63682ef0",
+  "version": "d1b8779fb81511af95ee",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -238,7 +238,7 @@ self.NVMOfflineManifest = {
     "cxl-memory-pooling-simulator.js": "b184d73477e868fea03f20fbf798753f76917cd41aaec329b91631b3036e33f0",
     "data/ai-nvm-opportunities-knowledge.json": "59d32fe8e88e96654440951b1ec176161e28855a21019162d3c58cd17d4108a1",
     "data/named-nvm-comparison.json": "69f18cd39e195164c8139e9079d4c8df2647a8c74b3ff826c667304f12330de1",
-    "data/nvm-search-index.js": "39bbae24aedbdfefe72e0465a992f8bbb2ecbada8622140126b8fcc14a57e6ce",
+    "data/nvm-search-index.js": "f21b04c9ac67cdda3fb03de4ce98d5b4c0cc550f5ad00862bd0fd158375d54dd",
     "deep-space-sel-retention-simulator.js": "985d2a85214e0971b7bab09c5cd087489487559217980bba4be9769c4336897f",
     "deferred-backgrounds.js": "a74dc489a74403e27ade20c4d0d16306d4d2f00c0f697cbff9662908ce0371a4",
     "demura-lut-calculator.js": "db3216b95b1e03e0f559d94139e72ca03aa11a00b8f2dc7ce098ba24fd185084",
@@ -267,7 +267,7 @@ self.NVMOfflineManifest = {
     "hub.css": "e3c30173bd347341fd7011c32d15d113e32c6be5e06623fff16b70104c586147",
     "hub.js": "73d1f69a2d2ab34756719842456993c4fd6b2be393909da2419560703b1da24a",
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
-    "index.html": "216d80e9a4596f1c109ee963dbf98f33ace834a9555f719dd128aaf079771399",
+    "index.html": "d2664e9f77299c56bf962c97622e991dc110aa99639873559e1568eb286069cf",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "99691246fbd235c85c5c7e3d2c7913e84fe90496d1940dd46631fd155b3bcf78",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
@@ -298,9 +298,9 @@ self.NVMOfflineManifest = {
     "nvm-ip-cells.css": "30752fed351f32bd9b7a685050b503dc9ecaa799a259c248ccfd1c131a89074a",
     "nvm-patent-discovery.js": "a072345c5e210c6e4710a6a55fe42850c2dd35c31ed682726fb3a9c1a2ac60d6",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "343e5e5cfd79062f679aabb77aa55acba195d7ab7eccf539d59937f541547e24",
+    "nvm-technology-atlas-zh.html": "245fa5315e89387d08b9e9e0b8cf9f1680f007e49311899a886ffc7ee11ef010",
     "nvm-technology-atlas.css": "7f3b3809ea7001c2f545ee57582d88c058acd3c6279e8373691e87d7936b69d8",
-    "nvm-technology-atlas.html": "1ed8b7a2455585e6e4da7be658e0d7d12dcd5e713b5cbc58e974941612b25e0e",
+    "nvm-technology-atlas.html": "319bafcf7f1cdc9a5d5c9420c158d88a852213e5f422e984c872b2fa9053e51d",
     "nvm-technology-atlas.js": "0c241f7c1733eb0c202da38f2bfc69fbf5173cfa58c6fa21d0750f0a1e305036",
     "nvm-vendor-patent-maps.css": "8610666bd664d034c046bc47201177aa7e1ef0f535ef1cccbc6c73e5198bd28c",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
@@ -322,7 +322,7 @@ self.NVMOfflineManifest = {
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
     "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
-    "search-controller.js": "16f05e7940cdd631ae9ab6e52f8cae50ec527c97dd93c8c17f418104ff8fccd1",
+    "search-controller.js": "3ca25db9f029cfacaff55af34153ae861c2277ea29de4e2fa08263b412db69fb",
     "secure-storage.html": "50fd0ff4df79d7ea3be95c2c304b4ef7165084e7bbacf9d3f8afdb600657fab2",
     "security-assurance.html": "d70b30b2ef19a76e19297a051b9d66f52a93d5983f9e36a0585233454225253c",
     "security-rot-caliptra-opentitan.css": "35c5875f2e40f2d12e1ea9e300edd113e04e606b9bdb2facd1b87b12892038e2",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 42947962
+  "totalBytes": 43079740
 };

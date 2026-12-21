@@ -385,7 +385,7 @@ function metadataVendorMarkdown(vendor,en) {
 
 // 分類只引用既有技術組合 ID；新增組合必須明確分類，不能靜默猜測。
 export const patentMapTechnologies = {
-  otp: {label: 'OTP', families: ['neobit-family', 'neofuse-family', 'kilopass-xpm-family', 'kilopass-secretcode-family', 'sidense-1tfuse-family', 'attopsemi-ifuse-family', 'ymc-otp-fuse-family']},
+  otp: {label: 'OTP', families: ['neobit-family', 'neofuse-family', 'kilopass-xpm-family', 'kilopass-secretcode-family', 'sidense-1tfuse-family', 'attopsemi-ifuse-family', 'ymc-otp-fuse-family', 'cfx-gox-otp-family']},
   mtp: {label: 'MTP', families: ['neoee-family', 'neomtp-family', 'ymc-mtp-family', 'aeon-fnfn-family', 'nscore-spacer-family', 'floadia-zt-family']},
   eflash: {label: 'eFlash', families: ['floadia-g1g2-family', 'sst-superflash-family', 'macronix-flash-family']},
   mram: {label: 'MRAM', families: ['everspin-toggle-family', 'everspin-stt-family', 'spinmem-mram-family', 'everspin-mram-publications-family']},
