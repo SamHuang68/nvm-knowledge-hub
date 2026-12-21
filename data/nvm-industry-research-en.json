@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "asOf": "2026-09-10",
+  "asOf": "2026-12-21",
   "title": "Major Industry and Research Routes",
   "intro": "Trace named implementations from purchasable memories and integrable IP/processes to materials and arrays still under validation. Align mechanisms, measurement levels and maturity before assessing application value.",
   "thesisTitle": "A Technology Name Does Not Define a Deliverable",
@@ -1547,6 +1547,102 @@
       "locator": "Embedded RRAM paragraph",
       "claim": "The current page lists high-volume eRRAM production at 40/28/22/12nm and commercial N12e volume production.",
       "limit": "Undated current-status snapshot; it establishes neither a unique first-production date nor 12nm automotive qualification."
+    },
+    {
+      "id": "ECO-YMC-YFUSE-2026",
+      "url": "https://www.ymc.com.tw/index_en.php",
+      "date": "2026-12-21",
+      "label": "YMC: YFUSE Anti-Fuse OTP and 1T Fuse Patent Lineage",
+      "claim": "Official ymc.com.tw disclosures list YFUSE Anti-Fuse OTP across 95nm (Cansemi), 90nm-BCIS (Nexchip), 55nm (BEMC 55HV), 40nm HV, and 28nm MM HPC+ (XLMEC, 2.5V/OD 3.3V, 4Kx8 & 8Kx8) plus an HKMG array R&D plan, backed by 5 verified US anti-fuse grants (US11380694B2–US12327597B2) and 2 bibliographic 2026 Taiwan fuse grants (TWI940419B / TWI942617B).",
+      "limit": "22nm/16nm appear only in secondary press reports without public product pages; full datasheets require member login, and TWI940419B/TWI942617B await TIPO full text.",
+      "locator": "Official website and verified patent audit",
+      "kind": "Official primary disclosure / patent audit",
+      "evidence": "Verified official listings and 5 US grant PDFs",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-CFX-GOX-OTP-2026",
+      "url": "https://www.chuangfeixin.com/otpip",
+      "date": "2026-12-21",
+      "label": "CFX (Chuangfeixin): GOX AntiFuse OTP IP and US Grants",
+      "claim": "Official chuangfeixin.com pages list zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP from 0.18um to 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse OTP grants (US11296096B2–US11690218B2) are PDF-verified.",
+      "limit": "Official site states multiple CN/US patents qualitatively without an exact total; no 14nm FinFET disclosure was found.",
+      "locator": "Official OTP IP page and 6 US grant PDFs",
+      "kind": "Official primary disclosure / patent audit",
+      "evidence": "Verified official listings and 6 US grant PDFs",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-ATTOPSEMI-IFUSE-2023",
+      "url": "https://www.attopsemi.com/",
+      "date": "2023-04-01",
+      "label": "Attopsemi: I-fuse Controlled-Electromigration OTP IP",
+      "claim": "Uses controlled electromigration (EM) below the thermal-runaway rupture point with zero extra masks and no charge pumps; silicon-proven across 180nm, 22nm FDX, and 12nm FinFET (Apr 2023, 4Kb macro < 0.02 mm2), with 7nm FinFET silicon validation reported.",
+      "limit": "5nm/3nm/GAA remain roadmap scalability targets rather than verified mass production; OTP only (non-erasable).",
+      "locator": "Official website and 12nm/7nm disclosures",
+      "kind": "Official primary disclosure",
+      "evidence": "Verified official summary and Design-Reuse notice",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-NSCORE-TWINBIT",
+      "url": "https://www.nscore.com/",
+      "date": "2026-12-21",
+      "label": "NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP",
+      "claim": "Zero-mask standard-CMOS charge-trapping MTP using hot-electron injection into the sidewall spacer and hot-hole erase; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit.",
+      "limit": "Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
+      "locator": "Official product overview and Design-Reuse",
+      "kind": "Official primary disclosure",
+      "evidence": "Verified official technical summary",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-FLOADIA-G1G2",
+      "url": "https://www.floadia.com/",
+      "date": "2026-12-21",
+      "label": "Floadia: LEE Flash G1 / G2 SONOS Embedded Flash",
+      "claim": "Single-poly SONOS charge-trapping eFlash using FN tunneling (pA rewrite current, 100K cycles, unchanged foundry SPICE/PDK); G1 (1T SONOS, +2–3 extra masks) is qualified on TSMC 180BCD Gen3 (AEC-Q100 Grade 1), 130BCD Plus, and 90BCD, while G2 (+4–5 masks) targets multi-MB logic integration.",
+      "limit": "Requires extra masks (not zero-mask); mass-production qualification status for G1 at 40nm and G2 at 55BCD is not verified from public summaries.",
+      "locator": "Official technology and product pages",
+      "kind": "Official primary disclosure",
+      "evidence": "Verified official technical summary",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-ACTT-LOGICFLASH",
+      "url": "https://www.design-reuse.com/",
+      "date": "2026-12-21",
+      "label": "Chengdu Actt Microelectronics: LogicFlash and SuperMTP eNVM",
+      "claim": "Single-poly floating-gate (2T1C, CHEI program / FN erase) zero-mask LogicFlash MTP (10K–100K P/E) plus +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm–40nm.",
+      "limit": "Entity is Chengdu Actt Microelectronics (China); foundry-specific mass-production qualification lists at 55nm/40nm are not directly verified on primary pages.",
+      "locator": "Design-Reuse and public technical briefs",
+      "kind": "Public IP directory / technical brief",
+      "evidence": "Verified public technical summaries",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-EMEMORY-NEOPUF",
+      "url": "https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/PUF2022.pdf",
+      "date": "2022-01-01",
+      "label": "eMemory: NeoPUF Quantum-Tunneling PUF IP",
+      "claim": "Zero-mask standard-CMOS PUF leveraging competing trap-assisted quantum tunneling for native chip fingerprints and entropy (~50% randomness, no aging decay, up to 175C), commonly paired with NeoFuse up to TSMC N5/N4P/N3P.",
+      "limit": "Hardware security root-of-entropy IP rather than bulk non-volatile storage; secure key/config storage requires pairing with NeoFuse OTP.",
+      "locator": "Product Brief PUF2022.pdf and official articles",
+      "kind": "Official primary disclosure",
+      "evidence": "Verified official brief and technical summary",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "ECO-NOVOCELL-SMARTBIT-2013",
+      "url": "https://ir.microchip.com/news-events/press-releases/detail/767/microchip-technology-subsidiary-sst-and-novocell-semiconductor-announce-acquisition-of-novocell-by-sst",
+      "date": "2013-06-03",
+      "label": "Microchip / SST Acquisition of Novocell Semiconductor (SmartBit OTP)",
+      "claim": "Novocell SmartBit is a zero-mask standard-CMOS oxide-breakdown anti-fuse OTP featuring dynamic DONE breakdown sensing and an internal HV generator, historically validated on IBM 350nm–130nm and 45nm SOI; acquired by Microchip subsidiary SST in June 2013.",
+      "limit": "Historical acquired lineage (original standalone site retired); no post-2013 public silicon qualification below 22nm FinFET was verified.",
+      "locator": "Microchip IR press release and Design-Reuse archive",
+      "kind": "Official acquisition press release / archive",
+      "evidence": "Verified official press release and archive summary",
+      "accessedAt": "2026-12-21"
     }
   ],
   "landscape": [
@@ -2969,6 +3065,134 @@
         "RES-P-ADESTO-CBRAM"
       ],
       "target": "research"
+    },
+    {
+      "id": "ymc-yfuse-otp",
+      "name": "YMC · YFUSE / 1T Fuse OTP",
+      "technology": "Anti-Fuse / 1T Fuse OTP (<5V Tapered Single-MOS)",
+      "family": "OTP / MTP",
+      "role": "Independent eNVM IP supplier",
+      "maturity": "Commercial IP (28nm–95nm public platforms)",
+      "claim": "Beyond its flagship 1T1C floating-gate MTP, YMC offers standard-CMOS Anti-Fuse OTP (YFUSE) publicly listed across 95nm, 90nm-BCIS, 55nm HV, 40nm HV, and 28nm MM HPC+ (XLMEC, 4Kx8/8Kx8) plus an HKMG array R&D plan; backed by 5 verified US anti-fuse grants (<5V tapered corner, zero-differential inhibit, 3x dual-pulse, -35% shared-well macro area) distinct from Synopsys/Sidense 1T-Fuse.",
+      "limit": "22nm/16nm appear only in secondary press reports without public product pages; 2026 Taiwan fuse grants (TWI940419B / TWI942617B) await TIPO full-text review.",
+      "dateLabel": "Website & patent audit 2026-12-21",
+      "sourceIds": [
+        "ECO-YMC-YFUSE-2026"
+      ],
+      "target": "family-ymc-otp-fuse-family",
+      "search": "YMC Yield Microelectronics YFUSE 1T Fuse OTP Anti-Fuse 28nm XLMEC HKMG US11380694B2 US11424252B2 US11502090B2 US12328871B2 US12327597B2"
+    },
+    {
+      "id": "cfx-gox-otp",
+      "name": "CFX (Chuangfeixin) · GOX AntiFuse / eFuse OTP",
+      "technology": "Zero-Mask GOX Antifuse OTP (Hybrid Device / Junction)",
+      "family": "OTP / MTP",
+      "role": "Independent eNVM IP supplier",
+      "maturity": "Production IP (0.18um–22nm)",
+      "claim": "Zhuhai Chuangfeixin (CFX) licenses zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP spanning 0.18um BCD, 130nm CIS, 90nm, 55nm HV/LL, 40nm Logic/HV, 28nm HV, and 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse grants (US11296096B2–US11690218B2) are PDF-verified.",
+      "limit": "Official site does not disclose an exact total patent count and shows no 14nm FinFET offering; electrical specs require foundry-specific datasheets.",
+      "dateLabel": "Website & patent audit 2026-12-21",
+      "sourceIds": [
+        "ECO-CFX-GOX-OTP-2026"
+      ],
+      "target": "family-cfx-gox-otp-family",
+      "search": "CFX Chuangfeixin GOX AntiFuse eFuse OTP 22nm 40nm 55nm SMIC US11018143B1 US11296096B2"
+    },
+    {
+      "id": "attopsemi-ifuse-otp",
+      "name": "Attopsemi · I-fuse OTP",
+      "technology": "Controlled-Electromigration (EM) Metal Fuse OTP",
+      "family": "OTP / MTP",
+      "role": "Independent OTP IP supplier",
+      "maturity": "Silicon-proven IP (180nm–7nm FinFET)",
+      "claim": "I-fuse programs via controlled electromigration below the thermal-runaway rupture point at low voltage (1.7V–2.5V) with zero extra masks and no charge pumps; silicon-proven across 180nm, 22nm FDX, 12nm FinFET (Apr 2023, 4Kb < 0.02 mm2), and 7nm FinFET validation.",
+      "limit": "5nm/3nm/GAA remain roadmap scalability targets rather than verified mass production; one-time programmable only.",
+      "dateLabel": "12nm notice 2023-04; checked 2026-12-21",
+      "sourceIds": [
+        "ECO-ATTOPSEMI-IFUSE-2023"
+      ],
+      "target": "vendor-attopsemi",
+      "search": "Attopsemi I-fuse electromigration EM OTP 22FDX 12nm 7nm FinFET"
+    },
+    {
+      "id": "nscore-twinbit-mtp",
+      "name": "NSCore · TwinBit Logic MTP",
+      "technology": "Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+      "family": "OTP / MTP",
+      "role": "Independent logic MTP IP supplier",
+      "maturity": "Commercial licensed IP (180nm–22nm)",
+      "claim": "TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell.",
+      "limit": "Targets low-to-medium density trim/key/code MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
+      "dateLabel": "Website checked 2026-12-21",
+      "sourceIds": [
+        "ECO-NSCORE-TWINBIT"
+      ],
+      "target": "vendor-nscore",
+      "search": "NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG"
+    },
+    {
+      "id": "floadia-g1-g2-eflash",
+      "name": "Floadia · LEE Flash G1 / G2 eFlash",
+      "technology": "Single-Poly SONOS FN-Tunneling Embedded Flash",
+      "family": "NOR / eFlash / SONOS",
+      "role": "Independent eFlash / MTP IP supplier",
+      "maturity": "Production automotive-qualified IP (180BCD–90BCD)",
+      "claim": "Floadia LEE Flash G1 (1T SONOS, +2–3 extra masks) and G2 (+4–5 masks for multi-MB logic integration) use pA-level FN tunneling (100K cycles) without altering baseline foundry SPICE/PDK models; G1 is qualified on TSMC 180BCD Gen3 (AEC-Q100 Grade 1), 130BCD Plus, and 90BCD.",
+      "limit": "Requires extra masks (distinct from zero-mask ZT MTP); mass-production qualification of G1 at 40nm and G2 at 55BCD is not verified in public summaries.",
+      "dateLabel": "Website checked 2026-12-21",
+      "sourceIds": [
+        "ECO-FLOADIA-G1G2"
+      ],
+      "target": "vendor-floadia",
+      "search": "Floadia LEE Flash G1 G2 SONOS eFlash FN tunneling 180BCD 130BCD 90BCD AEC-Q100"
+    },
+    {
+      "id": "actt-logicflash-mtp",
+      "name": "Chengdu Actt · LogicFlash / SuperMTP",
+      "technology": "Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
+      "family": "OTP / MTP",
+      "role": "China-based independent eNVM IP supplier",
+      "maturity": "Commercial IP (180nm–40nm reported scope)",
+      "claim": "Chengdu Actt Microelectronics offers zero-mask single-poly 2T1C floating-gate LogicFlash MTP (CHEI program / FN erase, 10K–100K P/E) alongside +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm to 40nm.",
+      "limit": "Entity is Chengdu Actt Microelectronics (China); foundry-specific mass-production qualification at 55nm/40nm is not directly verified on primary pages.",
+      "dateLabel": "Public directory checked 2026-12-21",
+      "sourceIds": [
+        "ECO-ACTT-LOGICFLASH"
+      ],
+      "target": "comparison",
+      "search": "Actt Chengdu LogicFlash SuperMTP LogicEE single-poly 2T1C CHEI FN MTP BCD"
+    },
+    {
+      "id": "ememory-neopuf",
+      "name": "eMemory · NeoPUF",
+      "technology": "Zero-Mask Quantum-Tunneling PUF (Root of Entropy)",
+      "family": "PUF",
+      "role": "Independent security & NVM IP supplier",
+      "maturity": "Advanced-node commercial IP (up to TSMC N3P)",
+      "claim": "NeoPUF exploits competing trap-assisted quantum tunneling in zero-mask standard CMOS to generate native chip fingerprints with ~50% randomness, zero aging decay, and 175C operation, commonly paired with NeoFuse up to TSMC N5/N4P/N3P.",
+      "limit": "Hardware security entropy IP rather than bulk non-volatile storage; secure key/config storage requires pairing with NeoFuse OTP.",
+      "dateLabel": "Product brief 2022; checked 2026-12-21",
+      "sourceIds": [
+        "ECO-EMEMORY-NEOPUF"
+      ],
+      "target": "family-neopuf-family",
+      "search": "eMemory NeoPUF quantum tunneling PUF zero-mask 175C N5 N4P N3P NeoFuse"
+    },
+    {
+      "id": "novocell-smartbit-otp",
+      "name": "Novocell (Acquired by Microchip / SST in 2013) · SmartBit OTP",
+      "technology": "Zero-Mask Oxide-Breakdown Antifuse OTP (Historical Lineage)",
+      "family": "OTP / MTP",
+      "role": "Historical OTP IP supplier (acquired by SST)",
+      "maturity": "Historical validated route (350nm–130nm / 45nm SOI)",
+      "claim": "Novocell SmartBit is a zero-mask standard-CMOS hard-breakdown anti-fuse OTP featuring dynamic DONE sensing and an internal HV generator, historically validated on IBM 350nm–130nm and 45nm SOI before its June 2013 acquisition by Microchip subsidiary SST.",
+      "limit": "Historical acquired lineage (standalone brand site retired); no post-2013 public silicon qualification below 22nm FinFET was verified.",
+      "dateLabel": "Acquisition 2013-06; checked 2026-12-21",
+      "sourceIds": [
+        "ECO-NOVOCELL-SMARTBIT-2013"
+      ],
+      "target": "vendor-sst",
+      "search": "Novocell SmartBit Microchip SST anti-fuse OTP 130nm 45nm SOI acquired 2013"
     }
   ]
 }

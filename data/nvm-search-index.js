@@ -1188,6 +1188,54 @@ window.NVMTopicIndex = [
     "tags": "Adesto Technologies (Dialog / Renesas) Adesto: CBRAM Reliability Research Announcement CBRAM research and historical IoT commercialization paragraphs. Supports CBRAM and historical products; the announcement does not disclose a universal copper stack, 1µA, TΩ or current MCU integration. Adesto: CBRAM Reliability Research Announcement CBRAM research and historical IoT commercialization paragraphs CBRAM 研究與歷史 IoT 商品敘述。支持 CBRAM 技術與歷史商品；此公告不揭露通用銅堆疊、1µA、TΩ 或現行 MCU 整合。"
   },
   {
+    "title_zh": "億而得 YMC · YFUSE / 1T Fuse OTP · Anti-Fuse / 1T Fuse OTP (<5V Tapered Single-MOS)",
+    "title_en": "YMC · YFUSE / 1T Fuse OTP · Anti-Fuse / 1T Fuse OTP (<5V Tapered Single-MOS)",
+    "url": "nvm-technology-atlas.html#company-ymc-yfuse-otp",
+    "tags": "YMC · YFUSE / 1T Fuse OTP Anti-Fuse / 1T Fuse OTP (<5V Tapered Single-MOS) Beyond its flagship 1T1C floating-gate MTP, YMC offers standard-CMOS Anti-Fuse OTP (YFUSE) publicly listed across 95nm, 90nm-BCIS, 55nm HV, 40nm HV, and 28nm MM HPC+ (XLMEC, 4Kx8/8Kx8) plus an HKMG array R&D plan; backed by 5 verified US anti-fuse grants (<5V tapered corner, zero-differential inhibit, 3x dual-pulse, -35% shared-well macro area) distinct from Synopsys/Sidense 1T-Fuse. YMC Yield Microelectronics YFUSE 1T Fuse OTP Anti-Fuse 28nm XLMEC HKMG US11380694B2 US11424252B2 US11502090B2 US12328871B2 US12327597B2 億而得除主力 1T1C 浮閘 MTP 外，推出標準 CMOS 反熔絲 OTP（YFUSE），官網公開涵蓋 95nm、90nm-BCIS、55nm HV、40nm HV 與 28nm MM HPC+（XLMEC，4Kx8／8Kx8）及 HKMG array 研發；以 5 件已核對美國反熔絲專利（<5V 漸縮尖角、ΔV=0V 統一抑制、3 倍速雙脈衝與 -35% 共用井）區隔於 Synopsys／Sidense 1T-Fuse。"
+  },
+  {
+    "title_zh": "珠海創飛芯 CFX · GOX AntiFuse / eFuse OTP · Zero-Mask GOX Antifuse OTP (Hybrid Device / Junction)",
+    "title_en": "CFX (Chuangfeixin) · GOX AntiFuse / eFuse OTP · Zero-Mask GOX Antifuse OTP (Hybrid Device / Junction)",
+    "url": "nvm-technology-atlas.html#company-cfx-gox-otp",
+    "tags": "CFX (Chuangfeixin) · GOX AntiFuse / eFuse OTP Zero-Mask GOX Antifuse OTP (Hybrid Device / Junction) Zhuhai Chuangfeixin (CFX) licenses zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP spanning 0.18um BCD, 130nm CIS, 90nm, 55nm HV/LL, 40nm Logic/HV, 28nm HV, and 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse grants (US11296096B2–US11690218B2) are PDF-verified. CFX Chuangfeixin GOX AntiFuse eFuse OTP 22nm 40nm 55nm SMIC US11018143B1 US11296096B2 珠海創飛芯（CFX）提供 100% 標準 CMOS 相容之閘極氧化層擊穿（GOX AntiFuse）與 eFuse OTP IP，涵蓋 0.18µm BCD、130nm CIS、90nm、55nm HV／LL、40nm Logic／HV、28nm HV 至 22nm Logic，2026 年 2 月累計量產突破百萬片晶圓；本站已核對 6 件美國授權反熔絲 OTP 公報（US11296096B2–US11690218B2）。"
+  },
+  {
+    "title_zh": "上峰科技 Attopsemi · I-fuse® OTP · Controlled-Electromigration (EM) Metal Fuse OTP",
+    "title_en": "Attopsemi · I-fuse OTP · Controlled-Electromigration (EM) Metal Fuse OTP",
+    "url": "nvm-technology-atlas.html#company-attopsemi-ifuse-otp",
+    "tags": "Attopsemi · I-fuse OTP Controlled-Electromigration (EM) Metal Fuse OTP I-fuse programs via controlled electromigration below the thermal-runaway rupture point at low voltage (1.7V–2.5V) with zero extra masks and no charge pumps; silicon-proven across 180nm, 22nm FDX, 12nm FinFET (Apr 2023, 4Kb < 0.02 mm2), and 7nm FinFET validation. Attopsemi I-fuse electromigration EM OTP 22FDX 12nm 7nm FinFET I-fuse® 以低於熱失控爆裂門檻的受控電遷移（EM）機制進行低壓編程（1.7V–2.5V），零額外光罩且免高壓電荷泵；已於 180nm、22nm FDX、12nm FinFET（2023 年 4 月，4Kb < 0.02 mm²）與 7nm FinFET 完成矽驗證。"
+  },
+  {
+    "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+    "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+    "url": "nvm-technology-atlas.html#company-nscore-twinbit-mtp",
+    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Sidewall-Spacer Charge-Trapping MTP TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。"
+  },
+  {
+    "title_zh": "Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash",
+    "title_en": "Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash",
+    "url": "nvm-technology-atlas.html#company-floadia-g1-g2-eflash",
+    "tags": "Floadia · LEE Flash G1 / G2 eFlash Single-Poly SONOS FN-Tunneling Embedded Flash Floadia LEE Flash G1 (1T SONOS, +2–3 extra masks) and G2 (+4–5 masks for multi-MB logic integration) use pA-level FN tunneling (100K cycles) without altering baseline foundry SPICE/PDK models; G1 is qualified on TSMC 180BCD Gen3 (AEC-Q100 Grade 1), 130BCD Plus, and 90BCD. Floadia LEE Flash G1 G2 SONOS eFlash FN tunneling 180BCD 130BCD 90BCD AEC-Q100 Floadia LEE Flash G1（1T SONOS，+2–3 層光罩）與 G2（+4–5 層光罩，支援數 MB 與邏輯整合）皆採 pA 級 FN 穿隧重寫（100K 次耐寫）且不改動晶圓廠標準 SPICE／PDK；G1 已於 TSMC 180BCD Gen3（AEC-Q100 Grade 1）、130BCD Plus 與 90BCD 驗證。"
+  },
+  {
+    "title_zh": "成都銳成芯微 Actt · LogicFlash® / SuperMTP® · Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
+    "title_en": "Chengdu Actt · LogicFlash / SuperMTP · Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
+    "url": "nvm-technology-atlas.html#company-actt-logicflash-mtp",
+    "tags": "Chengdu Actt · LogicFlash / SuperMTP Single-Poly 2T1C Floating-Gate MTP / BCD eFlash Chengdu Actt Microelectronics offers zero-mask single-poly 2T1C floating-gate LogicFlash MTP (CHEI program / FN erase, 10K–100K P/E) alongside +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm to 40nm. Actt Chengdu LogicFlash SuperMTP LogicEE single-poly 2T1C CHEI FN MTP BCD 成都銳成芯微（Chengdu Actt Microelectronics）提供標準邏輯零光罩 2T1C 浮閘 LogicFlash®（CHEI 寫入／FN 抹除，10K–100K P/E），以及 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm 至 40nm。"
+  },
+  {
+    "title_zh": "力旺 eMemory · NeoPUF · Zero-Mask Quantum-Tunneling PUF (Root of Entropy)",
+    "title_en": "eMemory · NeoPUF · Zero-Mask Quantum-Tunneling PUF (Root of Entropy)",
+    "url": "nvm-technology-atlas.html#company-ememory-neopuf",
+    "tags": "eMemory · NeoPUF Zero-Mask Quantum-Tunneling PUF (Root of Entropy) NeoPUF exploits competing trap-assisted quantum tunneling in zero-mask standard CMOS to generate native chip fingerprints with ~50% randomness, zero aging decay, and 175C operation, commonly paired with NeoFuse up to TSMC N5/N4P/N3P. eMemory NeoPUF quantum tunneling PUF zero-mask 175C N5 N4P N3P NeoFuse NeoPUF 於標準邏輯 CMOS 零額外光罩下利用競爭式缺陷輔助量子穿隧產生原生晶片指紋，具近似 50% 隨機性、無老化衰退與 175°C 耐溫特性，常與 NeoFuse 搭配並延伸至 TSMC N5／N4P／N3P。"
+  },
+  {
+    "title_zh": "Novocell（2013 年併入 Microchip / SST）· SmartBit™ OTP · Zero-Mask Oxide-Breakdown Antifuse OTP (Historical Lineage)",
+    "title_en": "Novocell (Acquired by Microchip / SST in 2013) · SmartBit OTP · Zero-Mask Oxide-Breakdown Antifuse OTP (Historical Lineage)",
+    "url": "nvm-technology-atlas.html#company-novocell-smartbit-otp",
+    "tags": "Novocell (Acquired by Microchip / SST in 2013) · SmartBit OTP Zero-Mask Oxide-Breakdown Antifuse OTP (Historical Lineage) Novocell SmartBit is a zero-mask standard-CMOS hard-breakdown anti-fuse OTP featuring dynamic DONE sensing and an internal HV generator, historically validated on IBM 350nm–130nm and 45nm SOI before its June 2013 acquisition by Microchip subsidiary SST. Novocell SmartBit Microchip SST anti-fuse OTP 130nm 45nm SOI acquired 2013 Novocell SmartBit™ 採標準邏輯 CMOS 零光罩氧化層硬崩潰反熔絲架構，具動態寫入「DONE」監測與內建高壓產生器，曾於 IBM 350nm–130nm 與 45nm SOI 驗證；2013 年 6 月由 Microchip 旗下 SST 收購整合。"
+  },
+  {
     "title_zh": "Toggle、DDR STT 與 xSPI 的三條產品線",
     "title_en": "Three Product Lines: Toggle, DDR STT and xSPI",
     "url": "nvm-technology-atlas.html#research-everspin",
