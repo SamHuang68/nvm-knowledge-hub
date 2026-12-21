@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "auditId": "ymc-1t-fuse-plan-a-2026-12-19",
+  "auditId": "ymc-1t-fuse-plan-a-2026-12-21",
   "vendorId": "ymc",
   "company": "Yield Microelectronics Corp. (億而得微電子股份有限公司, 6423.TW)",
-  "reviewedOn": "2026-12-19",
-  "scope": "Plan A primary-source verification of YMC Anti-Fuse / 1T Fuse OTP patents, 2025-2026 US applications, and official ymc.com.tw YFUSE / HKMG disclosures",
+  "reviewedOn": "2026-12-21",
+  "scope": "Plan A primary-source verification and Synopsys (Sidense 2017 + Kilopass 2018) vs. YMC 1T OTP technical/FTO alignment",
   "verifiedUsAntifuseFamily": {
     "targetFamilyId": "ymc-otp-fuse-family",
     "movedFromFamilyId": "ymc-mtp-family",
@@ -15,7 +15,24 @@
       "US12328871B2",
       "US12327597B2"
     ],
-    "note": "All 5 patents were already source-verified US grants in nvm-vendor-patent-maps; reorganized into a dedicated Anti-Fuse & 1T Fuse OTP family without deleting or altering any existing US publication records."
+    "verifiedForeignFamilyLinks": [
+      {
+        "usGrant": "US11380694B2",
+        "usApplication": "US16/808,799",
+        "usPublication": "US20210242223A1",
+        "twGrant": "TWI718861B",
+        "twApplication": "TW109103372A"
+      },
+      {
+        "usGrant": "US12328871B2",
+        "usApplication": "US17/455,546",
+        "twGrant": "TWI769095B",
+        "twApplication": "TW110137425",
+        "cnGrant": "CN115968198B",
+        "cnApplication": "CN202111229153.X"
+      }
+    ],
+    "note": "All 5 patents are source-verified US grants in nvm-vendor-patent-maps (priority 2020-2023, granted 2022-2025, nominal term horizon ~2040-2043). No other US anti-fuse/fuse/1T OTP grants assigned to Yield Microelectronics Corp. were found in Google Patents/Justia public search indexes as of 2026-12-21."
   },
   "taiwanFuseGrantsPendingFullText": [
     {
@@ -26,6 +43,7 @@
       "assigneeZh": "億而得微電子股份有限公司",
       "filingDate": "2025-12-12",
       "grantDate": "2026-09-21",
+      "patentTerm": "2026-09-21 to 2045-12-11",
       "ipc": [
         "H10B 20/25",
         "H10D 89/10",
@@ -33,7 +51,7 @@
       ],
       "primaryPortal": "https://gpss.tipo.gov.tw/",
       "verificationStatus": "bibliographic-verified-fulltext-pending",
-      "evidenceGap": "Full TIPO specification, inventors, priority claim, and Claim 1 not yet retrieved from TIPO GPSS; physical mechanism (thermal fuse vs electromigration vs gate-oxide breakdown) is not inferred."
+      "evidenceGap": "Re-checked 2026-12-21: not yet indexed in Google Patents, Espacenet, Lens.org, or WIPO PATENTSCOPE. Full TIPO specification, inventors, priority claim, and Claim 1 remain pending; physical mechanism (thermal fuse vs electromigration vs gate-oxide breakdown) is not inferred."
     },
     {
       "publicationNumber": "TWI942617B",
@@ -43,6 +61,7 @@
       "assigneeZh": "億而得微電子股份有限公司",
       "filingDate": "2025-12-12",
       "grantDate": "2026-10-11",
+      "patentTerm": "2026-10-11 to 2045-12-11",
       "ipc": [
         "H10B 20/25",
         "H10D 89/10",
@@ -50,7 +69,7 @@
       ],
       "primaryPortal": "https://gpss.tipo.gov.tw/",
       "verificationStatus": "bibliographic-verified-fulltext-pending",
-      "evidenceGap": "Filed same day as 114148841 (consecutive application numbers). Full TIPO specification, inventors, and Claim 1 not yet retrieved from TIPO GPSS; not added as a source-verified patent card until primary PDF is verified."
+      "evidenceGap": "Filed same day as 114148841 (consecutive application numbers). Re-checked 2026-12-21: full TIPO specification, inventors, and Claim 1 remain pending; not added as a source-verified patent card until primary PDF is verified."
     }
   ],
   "excluded2026UsApplications": [
@@ -74,12 +93,18 @@
       "exclusionReason": "ROM array with common source lines and perpendicular word/bit lines; not a 1T Fuse or Anti-Fuse OTP."
     }
   ],
+  "synopsysVsYmcTechnicalComparison": {
+    "incumbentLineage": "Synopsys consolidated Sidense (acquired 2017; 27 1T-Fuse grants: 16 active, 10 expired, 1 other) and Kilopass (acquired 2018; 59 XPM + 3 SecretCode grants: 54 active, 6 expired) — 70 active US anti-fuse grants (~2036-2039) plus 16 expired foundational grants (2001-2005).",
+    "bitcellPhysicsContrast": "Sidense split-channel dual-oxide (US7402855B2 / US8283751B2 / US9129687B2) and Kilopass ultra-thin 1.5-5nm oxide (US6667902B2 / US6940751B2) vs. YMC tapered sharp-corner and gate-diffusion overlap single-MOS breakdown <5V (US11380694B2 / US11424252B2).",
+    "arrayBiasAndThroughputContrast": "Sidense regulated unselected bitline precharge (US9275753B2) and Kilopass bipolar BL pulses (-1V to -2V, US9852805B2) vs. YMC uniform WL=BL=V_INH yielding zero unselected differential (US11502090B2), interleaved 3x dual-pulse writing (US12328871B2), and single HV common-voltage rail (-35% macro area, US12327597B2).",
+    "securityAndFtoBoundary": "Synopsys maintains active anti-fuse PUF (US10032521B2, US10623192B2), power-signature suppression (US9870810B2), and opposite-well leakage isolation (US9129687B2); YMC's 5 verified US grants focus on low-voltage breakdown, disturb inhibition, write rate, and area compaction, without dedicated PUF/SCA claims in those 5 grants."
+  },
   "officialWebsiteDisclosures": {
     "sourceDomain": "https://www.ymc.com.tw/",
-    "checkedOn": "2026-12-19",
+    "checkedOn": "2026-12-21",
     "confirmedPublicItems": [
       "YFUSE is YMC's official Anti-Fuse OTP product line (YFUSE OTP, YFUSE OTP + Information).",
-      "Public platform listings include 28nm Mixed Mode HPC+ (XLMEC, 2.5V/OD 3.3V, 4Kx8 / 8Kx8), 40nm HV, 55nm (BEMC 55HV), 90nm-BCIS (Nexchip CIS), and 95nm (Cansemi 95nm).",
+      "Public platform listings include 28nm Mixed Mode HPC+ (XLMEC, 2.5V/OD 3.3V, 4Kx8 & 8Kx8), 40nm HV, 55nm (BEMC 55HV), 90nm-BCIS (Nexchip CIS), and 95nm (Cansemi 95nm).",
       "Official future R&D plan documents High-K Metal Gate array (HKMG array) for advanced nodes, automotive, industrial, and HPC.",
       "Official site reports >29.5B cumulative ICs and >4,598,760 cumulative wafers; uploaded presentation lists 27 foundries across TW (6), CN (12), KR (4), JP (4), SG (1)."
     ],
@@ -89,5 +114,5 @@
       "2025/2026 annual report exact granted vs. pending patent count table (PDF not yet directly fetched)."
     ]
   },
-  "namingDistinctionNote": "YMC's 1T Fuse / YFUSE must be distinguished from Sidense's (now Rambus) 1T-Fuse gate-oxide-breakdown Anti-Fuse; physical mechanism comparison requires primary TIPO full-text review of TWI940419B and TWI942617B."
+  "namingDistinctionNote": "Corrected 2026-12-21: Sidense (1T-Fuse) was acquired by Synopsys in 2017 (not Rambus); Kilopass (XPM/SecretCode) was acquired by Synopsys in 2018. YMC's 1T Fuse / YFUSE must be distinguished from Synopsys/Sidense's 1T-Fuse split-channel anti-fuse; physical mechanism comparison of YMC's 2026 TW fuse grants requires primary TIPO full-text review of TWI940419B and TWI942617B."
 }
