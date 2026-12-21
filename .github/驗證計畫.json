@@ -2,150 +2,11 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "55877c37a87368da880826884718c3de4572504b",
-  "documentation": [
-    "docs/CLOUDFLARE_PAGES_HTML.md"
-  ],
+  "baseCommit": "d19afd4df9563b65466d4701db76159a459e6bcc",
+  "documentation": [],
   "cases": [
     {
-      "id": "sitemap 與 canonical",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-sitemap-headers.mjs"
-      ],
-      "targets": [
-        "scripts/check-sitemap-headers.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "memory-evidence.html",
-        "memory-physics.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "oip-secure-storage.html",
-        "reliability-nvm.html",
-        "scripts/check-sitemap-headers.mjs",
-        "secure-storage.html",
-        "security-assurance.html",
-        "security-rot-caliptra-opentitan.html",
-        "sitemap.xml",
-        "specialty-nvm.html",
-        "sram-repair.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "_headers",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "briefing/index.html",
-        "index.html",
-        "iot-mcu-envm.html",
-        "memory-evidence.html",
-        "memory-physics.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "oip-secure-storage.html",
-        "reliability-nvm.html",
-        "scripts/check-sitemap-headers.mjs",
-        "secure-storage.html",
-        "security-assurance.html",
-        "security-rot-caliptra-opentitan.html",
-        "sitemap.xml",
-        "specialty-nvm.html",
-        "sram-repair.html",
-        "technology-comparison.html",
-        "tools/whitepaper-studio/index.html",
-        "whitepaper/index.html"
-      ],
-      "reason": "sitemap 與各頁 canonical 改用 Cloudflare 308 之後的無副檔名網址，兩者逐頁一致；檢查拒絕帶 .html 的 sitemap 網址。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 120
-    },
-    {
-      "id": "技術全景生成同步",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-nvm-atlas.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-nvm-atlas.mjs"
-      ],
-      "changes": [
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-nvm-atlas.mjs"
-      ],
-      "inputs": [
-        "data/media-manifest.json",
-        "data/nvm-atlas-intro.json",
-        "data/nvm-charge-topics.json",
-        "data/nvm-comparison-systems.json",
-        "data/nvm-emerging-topics.json",
-        "data/nvm-foundry-roadmap.json",
-        "data/nvm-industry-research.json",
-        "data/nvm-ip-cells-intro.json",
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-patent-discovery-catalog.json",
-        "data/nvm-patent-figures.json",
-        "data/nvm-search-index.js",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "llms-full.txt",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/ai-media-notes.mjs",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/build-patent-map-artifacts.mjs",
-        "scripts/hub-shared-styles.mjs",
-        "scripts/nvm-bitcell-figures.mjs",
-        "scripts/nvm-candidate-adjudication.mjs",
-        "scripts/nvm-charge-operation-diagrams.mjs",
-        "scripts/nvm-ememory-ip-diagrams.mjs",
-        "scripts/nvm-emerging-ip-diagrams.mjs",
-        "scripts/nvm-emerging-operation-diagrams.mjs",
-        "scripts/nvm-engineering-diagrams-ui.mjs",
-        "scripts/nvm-historical-attribution.mjs",
-        "scripts/nvm-impinj-ip-diagrams.mjs",
-        "scripts/nvm-industry-research-ui.mjs",
-        "scripts/nvm-interface-locale.mjs",
-        "scripts/nvm-ip-curriculum-ui.mjs",
-        "scripts/nvm-isometric-diagrams.mjs",
-        "scripts/nvm-patent-diagrams.mjs",
-        "scripts/nvm-patent-discovery-ui.mjs",
-        "scripts/nvm-patent-family-topology.mjs",
-        "scripts/nvm-publication-bibliography.mjs",
-        "scripts/nvm-reissue-bibliography.mjs",
-        "scripts/nvm-rewrite-cycle.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "scripts/nvm-synopsys-otp-diagrams.mjs",
-        "scripts/nvm-vendor-patent-maps-ui.mjs",
-        "scripts/nvm-visual-index.mjs",
-        "scripts/nvm-ymc-ip-diagrams.mjs",
-        "scripts/patent-builder-helper.mjs",
-        "scripts/split-atlas-diagrams.mjs",
-        "scripts/跨章節引用同步.mjs",
-        "visual-tokens.js"
-      ],
-      "reason": "技術全景兩頁的 canonical、hreflang、og:url 與 JSON-LD 改為無副檔名網址後，生成器與已提交的頁面仍一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "離線清單一致性",
+      "id": "JS 語法與離線清單",
       "kind": "command",
       "command": [
         "node",
@@ -159,86 +20,130 @@
         "data/offline-manifest.js"
       ],
       "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "iot-mcu-envm.html",
-        "memory-evidence.html",
-        "memory-physics.html",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
-        "oip-secure-storage.html",
-        "reliability-nvm.html",
-        "scripts/build-offline-manifest.mjs",
-        "secure-storage.html",
-        "security-assurance.html",
-        "security-rot-caliptra-opentitan.html",
-        "specialty-nvm.html",
-        "sram-repair.html",
-        "technology-comparison.html"
+        "scripts/build-offline-manifest.mjs"
       ],
-      "reason": "公開頁面內容變更後，離線清單雜湊重新產生且一致。",
+      "reason": "確認離線資源清單雜湊與重建後公開檔案一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "JS 語法",
+      "id": "技術全景生成同步",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-js-syntax.mjs",
-        "data/offline-manifest.js",
         "scripts/build-nvm-atlas.mjs",
-        "scripts/check-sitemap-headers.mjs",
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "targets": [
-        "scripts/check-js-syntax.mjs",
-        "data/offline-manifest.js",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/check-sitemap-headers.mjs",
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "changes": [
-        "data/offline-manifest.js",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/check-sitemap-headers.mjs",
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "inputs": [
-        "scripts/check-js-syntax.mjs",
-        "data/offline-manifest.js",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/check-sitemap-headers.mjs",
-        "scripts/verify-restored-reading-ui.mjs"
-      ],
-      "reason": "本次修改的 JS 檔可正確解析。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "發布來源紀錄",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-release-lineage.mjs",
         "--check"
       ],
       "targets": [
-        "scripts/build-release-lineage.mjs"
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "reason": "確認 YMC OTP 與 Synopsys 1T OTP 對照更新後，雙語技術全景頁、知識資料與主題文件完全同步。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖稽核 JSON 檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-patent-map-audit-json.mjs"
+      ],
+      "targets": [
+        "scripts/check-patent-map-audit-json.mjs"
+      ],
+      "changes": [
+        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json"
+      ],
+      "inputs": [
+        "docs/research/patent-map/ymc-1t-fuse-plan-a-audit.json",
+        "scripts/check-patent-map-audit-json.mjs"
+      ],
+      "reason": "確認更新後之 YMC 1T Fuse 稽核 JSON 可解析且不含本機路徑。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "專利地圖",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "targets": [
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "changes": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html"
+      ],
+      "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/test-server.mjs",
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "reason": "於實際瀏覽器驗證 YMC OTP 專利地圖雙語桌面／手機與 845 筆公報無回歸。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "發布譜系與閘門檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
       ],
       "changes": [
         "data/release-lineage.json"
       ],
       "inputs": [
         "data/release-lineage.json",
-        "scripts/build-release-lineage.mjs"
+        "scripts/check-release-gates.mjs"
       ],
-      "reason": "發布來源紀錄綁定本次提交。",
+      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
       "prepare": [
         "node"
       ],

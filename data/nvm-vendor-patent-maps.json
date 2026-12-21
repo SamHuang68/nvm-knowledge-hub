@@ -35902,10 +35902,10 @@
           "name": "YMC 反熔絲（YFUSE）與新一代 1T Fuse OTP 脈絡",
           "tagline": "低電壓反熔絲、共電壓陣列與 2026 年台灣熔絲專利",
           "technologyType": "OTP (一次性可程式化 / Anti-Fuse 與 1T Fuse)",
-          "cellTopology": "低電壓反熔絲元件與共電壓陣列；2026 年台灣熔絲專利（TWI940419B／TWI942617B）待 TIPO 原件全文核實",
-          "physicalMechanism": "閘極氧化層崩潰（已核對 5 件 US 反熔絲公報）；2026 年台灣 1T Fuse 專利之具體物理機制待取得 TIPO 說明書原件後方可定論",
-          "processNode": "官網 ymc.com.tw YFUSE 公開列表含 95nm／90nm-BCIS／55nm HV／40nm HV／28nm MM HPC+（XLMEC）；法說報導另提 22nm／16nm 規劃（公開官網未見 22nm／16nm 規格實證）。",
-          "summary": "將 YMC 既有 5 件已完成原件核對的美國反熔絲（Anti-Fuse）授權公報（US11380694B2、US11424252B2、US11502090B2、US12328871B2、US12327597B2；優先權 2020–2023）自單浮閘 MTP 分組獨立呈現。官網 ymc.com.tw 一手頁面確認 YFUSE 反熔絲 OTP 產品線（含 28nm MM HPC+）及 HKMG array 長期研發方向。另查核 2026 年台灣發明專利 TWI940419B（申請號 114148841，公告日 2026-09-21，提升寫入速度之熔絲陣列）與 TWI942617B（申請號 114148840，公告日 2026-10-11，提升寫入速度之熔絲記憶晶胞，同日連號申請 2025-12-12、IPC H10B 20/25; H10D 89/10; G11C 17/16），因 TIPO GPSS 說明書全文與 Claim 1 尚未下載核實，暫不列入正式公報卡片；同時提醒 YMC 1T Fuse 與 Sidense（現屬 Rambus）1T-Fuse 名稱相近，須待原件請求項比對後區分。",
+          "cellTopology": "漸縮尖角閘極與閘極-擴散重疊單 MOS（<5V）搭配共用擴散井共電壓軌（巨集面積縮減 35%）；2026 年台灣熔絲專利（TWI940419B／TWI942617B）待 TIPO 原件全文核實",
+          "physicalMechanism": "<5V 局部閘極氧化層崩潰、統一 WL=BL=V_INH 零壓差抑制（ΔV=0V）與交錯雙脈衝 3 倍速寫入（已核對 5 件 US 反熔絲公報）；2026 年台灣 1T Fuse 專利之具體物理機制待取得 TIPO 說明書原件後方可定論",
+          "processNode": "官網 ymc.com.tw YFUSE 公開平台確認涵蓋 95nm（Cansemi）、90nm-BCIS（Nexchip）、55nm（BEMC 55HV）、40nm HV 與 28nm Mixed Mode HPC+（XLMEC，2.5V/OD 3.3V，4Kx8 & 8Kx8）及 HKMG array 研發計畫；22nm／16nm 僅見次級法說報導。",
+          "summary": "將 YMC 既有 5 件已完成原件核對的美國反熔絲（Anti-Fuse）有效授權公報（US11380694B2〔對應 TWI718861B〕、US11424252B2、US11502090B2、US12328871B2〔對應 TWI769095B／CN115968198B〕、US12327597B2；優先權 2020–2023，名義保護期約至 2040–2043）自 23 件單浮閘 MTP 分組獨立呈現。相較 Synopsys 併購之 Sidense 分離通道雙氧化層 1T-Fuse（2017 年併入 Synopsys）與 Kilopass 1.5–5nm 超薄氧化層 XPM（2018 年併入 Synopsys），YMC 採漸縮尖角單 MOS（<5V）、統一 WL=BL=V_INH 零壓差抑制（ΔV=0V）、交錯 3 倍速雙脈衝寫入與共用井單高壓軌（面積縮減 35%）。官網 ymc.com.tw 確認 YFUSE 涵蓋 95nm–28nm MM HPC+ 與 HKMG array 研發計畫；另 2026 年台灣發明專利 TWI940419B（申請號 114148841，專利權期間 2026-09-21～2045-12-11）與 TWI942617B（申請號 114148840，專利權期間 2026-10-11～2045-12-11；IPC H10B 20/25; H10D 89/10; G11C 17/16）維持書目追蹤，待 TIPO GPSS 說明書全文與 Claim 1 核實後再補列正式公報卡片。",
           "patents": [
             {
               "id": "US11380694B2",
@@ -36437,8 +36437,8 @@
             "detail": "權利項 1 結合基板、電晶體、由隔離區分開的電容、共接浮閘與單一控制接點；對 P 型基板的情況，源汲極抹除電壓高於基板，控制電壓又遠高於基板。這些偏壓條件不能由「單層多晶矽」一詞取代。"
           },
           {
-            "heading": "YMC 反熔絲（YFUSE）與 1T Fuse 命名邊界",
-            "detail": "既有 5 件美國反熔絲公報已確認低電壓與共電壓反熔絲陣列架構；2026 年台灣熔絲專利（TWI940419B／TWI942617B）仍待 TIPO 說明書與 Claim 1 原件核實。由於名稱與 Sidense（現屬 Rambus）之 1T-Fuse 相近，未比對原件請求項前不應混同兩者物理機制。"
+            "heading": "Synopsys（Sidense 1T-Fuse + Kilopass XPM）vs. YMC（YFUSE／1T Fuse）技術與 FTO 邊界",
+            "detail": "Synopsys 先後併購 Sidense（2017 年；27 件 1T-Fuse：16 有效、10 屆滿）與 Kilopass（2018 年；59 件 XPM + 3 件 SecretCode：54 有效、6 屆滿），形成 70 件有效美國反熔絲專利護城河（保護期約至 2036–2039）。雖 16 件 2001–2005 基礎專利（如 US6667902B2、US6940751B2、US7402855B2、US8283751B2、US8130532B2）已屆滿，Synopsys 仍握有異型井漏電隔離（US9129687B2）、受控位元線預充抑制（US9275753B2）、雙極位元線脈衝（US9852805B2）、反熔絲 PUF（US10032521B2、US10623192B2）與側通道功耗遮罩（US9870810B2）等有效權利項。YMC 5 件有效美專（約至 2040–2043）以漸縮尖角 <5V 單 MOS、ΔV=0V 統一抑制、3 倍速雙脈衝與單高壓共電壓軌切出差異化路徑，但此 5 件尚未見專屬 PUF／側通道防禦請求項。YMC 1T Fuse 與 Synopsys／Sidense 1T-Fuse 名稱相近但源流不同（更正先前誤植之 Rambus 說法）；2026 年台灣熔絲專利 TWI940419B／TWI942617B 仍待 TIPO 全文與 Claim 1 核實。"
           }
         ],
         "ftoVerdict": "本導讀不判定即時效力或自由實施；須另查審查歷程、維持費、期間與相關權利。"
