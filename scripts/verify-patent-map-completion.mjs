@@ -261,8 +261,8 @@ let us10910561Mode = 'unknown';
 try {
   const svZh = zhPatents.filter(x => x.patent.recordStatus === 'source-verified');
   const svEn = enPatents.filter(x => x.patent.recordStatus === 'source-verified');
-  assert.equal(svZh.length, 383, `Expected 383 source-verified records, got ${svZh.length}`);
-  assert.equal(svEn.length, 383);
+  assert.equal(svZh.length, 389, `Expected 389 source-verified records, got ${svZh.length}`);
+  assert.equal(svEn.length, 389);
 
   const pZh = svZh.find(x => x.patent.id === 'US10910561B1')?.patent;
   const pEn = svEn.find(x => x.patent.id === 'US10910561B1')?.patent;
@@ -274,8 +274,8 @@ try {
     validateClaimReview(pEn);
     const claimCountZh = svZh.filter(x => Boolean(x.patent.claimReview)).length;
     const claimCountEn = svEn.filter(x => Boolean(x.patent.claimReview)).length;
-    assert.equal(claimCountZh, 383, `Expected 383/383 Claim 1 reviews in ZH, got ${claimCountZh}`);
-    assert.equal(claimCountEn, 383, `Expected 383/383 Claim 1 reviews in EN, got ${claimCountEn}`);
+    assert.equal(claimCountZh, 389, `Expected 389/389 Claim 1 reviews in ZH, got ${claimCountZh}`);
+    assert.equal(claimCountEn, 389, `Expected 389/389 Claim 1 reviews in EN, got ${claimCountEn}`);
     us10910561Mode = 'claim-reviewed';
   } else {
     for (const [label, rec] of [['zh', pZh], ['en', pEn]]) {
@@ -388,17 +388,17 @@ try {
   const p6 = knowledgeCatalog.sections.flatMap(s => s.items).find(item => item.id === 'P6');
   assert.ok(p6, 'P6 item missing in nvm-knowledge-catalog.json');
   const p6Text = [p6.titleZh, p6.titleEn, p6.descriptionZh, p6.descriptionEn, p6.metaZh, p6.metaEn].join(' ');
-  assert.ok(p6Text.includes('16'), 'P6 must reflect 16 vendors');
-  assert.ok(p6Text.includes('845'), 'P6 must reflect 845 publications');
+  assert.ok(p6Text.includes('17'), 'P6 must reflect 17 vendors');
+  assert.ok(p6Text.includes('851'), 'P6 must reflect 851 publications');
   assert.equal(/\b14\b|477/u.test(p6Text), false, `P6 still contains stale 14/477 counts: ${p6Text}`);
 
   const matrixEntry = searchControllerSrc.match(/\{[^}]*url:'nvm-technology-atlas\.html#vendor-patent-matrix'[^}]*\}/u)?.[0];
   assert.ok(matrixEntry, 'PAGE_CATALOG patent matrix entry missing in search-controller.js');
-  assert.ok(matrixEntry.includes('16'), 'search-controller.js patent matrix entry must reflect 16 vendors');
-  assert.ok(matrixEntry.includes('845'), 'search-controller.js patent matrix entry must reflect 845 publications');
+  assert.ok(matrixEntry.includes('17'), 'search-controller.js patent matrix entry must reflect 17 vendors');
+  assert.ok(matrixEntry.includes('851'), 'search-controller.js patent matrix entry must reflect 851 publications');
   assert.equal(/\b14\b|477/u.test(matrixEntry), false, `search-controller.js still contains stale 14/477 counts: ${matrixEntry}`);
 
-  recordCheck(true, 'A7: nvm-knowledge-catalog.json (P6) & search-controller.js synced to 16 vendors / 845 publications');
+  recordCheck(true, 'A7: nvm-knowledge-catalog.json (P6) & search-controller.js synced to 17 vendors / 851 publications');
 } catch (err) {
   recordCheck(false, 'A7: Home catalog & search-controller counts sync', { error: err.message });
 }
