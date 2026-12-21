@@ -34,8 +34,14 @@ body.hub-reading-home, body.nvm-atlas-page { -webkit-font-smoothing: antialiased
 
 /* 首頁：一個主要敘事，配合可閱讀、可點選的物理索引。 */
 .knowledge-editorial-hero { background: linear-gradient(180deg, #f5f8f5 0%, #eaf1ed 100%); color: var(--editorial-ink); border-bottom: 1px solid var(--editorial-line); }
-.knowledge-editorial-inner { max-width: 1420px; margin: auto; padding: 40px var(--hub-keepout) 36px; display: grid; grid-template-columns: 1.14fr 1fr; gap: clamp(32px, 4vw, 56px); align-items: start; }
-.knowledge-editorial-hero .knowledge-intro-header { padding: 0; margin: 0; }
+.knowledge-editorial-inner { max-width: 1420px; margin: auto; padding: 40px var(--hub-keepout) 36px; display: grid; grid-template-columns: 1fr; gap: clamp(28px, 3vw, 40px); align-items: start; }
+.knowledge-editorial-hero .knowledge-intro-header { padding: 0; margin: 0; max-width: none; }
+@media (min-width: 961px) {
+  .knowledge-editorial-hero .knowledge-intro-header { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr); gap: 0 clamp(32px, 4vw, 56px); align-items: start; }
+  .knowledge-editorial-hero .knowledge-intro-header > :not(.knowledge-tasks) { grid-column: 1; }
+  .knowledge-editorial-hero .knowledge-tasks { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; border-top: 0; max-width: none; }
+  .knowledge-editorial-hero .knowledge-tasks > h2 { padding-top: 0; margin-bottom: 8px; }
+}
 .knowledge-editorial-hero .eyebrow { color: var(--editorial-copper); font-size: 12px; margin-bottom: 23px; letter-spacing: .08em; }
 .knowledge-editorial-hero h1 { font-size: clamp(42px, 4.5vw, 64px); line-height: 1.16; letter-spacing: -.03em; max-width: 11em; font-weight: 600; color: var(--editorial-ink); }
 .knowledge-editorial-hero .knowledge-intro { font-size: 18px; line-height: 1.85; color: #284853; max-width: 37em; margin-top: 26px; }
@@ -44,17 +50,18 @@ body.hub-reading-home, body.nvm-atlas-page { -webkit-font-smoothing: antialiased
 .knowledge-editorial-hero .knowledge-primary { background: var(--editorial-teal); color: #ffffff !important; padding: 13px 19px; border-radius: 2px; }
 .knowledge-editorial-hero .knowledge-primary:hover { background: #004f50; }
 .knowledge-editorial-hero a:focus-visible { outline-color: var(--editorial-teal); }
-.knowledge-physics { margin: 0; min-width: 0; border-top: 1px solid #b8cbc5; background: rgba(255, 255, 255, 0.72); padding: 0 20px 16px; border-radius: 4px; border: 1px solid #c5d6d1; }
+.knowledge-physics { margin: 0; min-width: 0; border-top: 1px solid #b8cbc5; background: rgba(255, 255, 255, 0.72); padding: 0 24px 20px; border-radius: 4px; border: 1px solid #c5d6d1; }
 .knowledge-physics summary { color: var(--editorial-ink); font-size: 15px; font-weight: 600; padding: 17px 0 12px; }
-.knowledge-physics-index a { display: grid; grid-template-columns: 65px 1fr auto; align-items: center; gap: 16px; min-height: 74px; padding: 9px 6px; border-top: 1px solid #d2dfdc; text-decoration: none; }
+.knowledge-physics-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.knowledge-physics-index a { display: grid; grid-template-columns: 1fr; align-content: start; align-items: start; gap: 10px; min-height: 74px; padding: 14px 16px; border: 1px solid #d2dfdc; border-radius: 8px; text-decoration: none; }
 .knowledge-physics-index a:hover { background: #e3ede8; }
 .storage-glyph { display: block; width: 64px; height: 60px; fill: none; stroke: #006667; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .storage-glyph .storage-fill { fill: #006667; stroke: none; }
 .storage-glyph .storage-faint { fill: #cbe0dc; stroke: none; }
-.knowledge-physics-index strong { display: block; font-size: 19px; font-weight: 600; color: var(--editorial-ink); }
-.knowledge-physics-index span { display: block; color: #35525c; font-size: 15px; margin-top: 2px; }
+.knowledge-physics-index strong { display: block; font-size: 18px; font-weight: 600; color: var(--editorial-ink); }
+.knowledge-physics-index span { display: block; color: #35525c; font-size: 14px; line-height: 1.55; margin-top: 4px; }
 .knowledge-physics-index [data-lang] { font-size: inherit; color: inherit; margin: 0; }
-.knowledge-physics-index small { color: #455e66; font-size: 11px; text-align: right; max-width: 11.5rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.knowledge-physics-index small { color: #455e66; font-size: 11px; text-align: left; max-width: none; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; margin-top: auto; padding-top: 4px; }
 .knowledge-physics>p { margin: 13px 0 0; font-size: 12px; line-height: 1.7; color: #455e66; }
 .knowledge-coverage { max-width: 1324px; margin: 8px auto 0; display: grid; grid-template-columns: repeat(3,1fr) 1.25fr; border-top: 1px solid #bdd0cb; }
 .knowledge-coverage>div { padding: 24px 25px 25px; border-left: 1px solid #bdd0cb; display: flex; align-items: baseline; gap: 18px; }
@@ -75,6 +82,9 @@ body.hub-reading-home, body.nvm-atlas-page { -webkit-font-smoothing: antialiased
 .hub-rail-indicator { background: var(--editorial-teal); }
 .knowledge-section { display: grid; grid-template-columns: minmax(180px, .34fr) minmax(0, 1fr); gap: 42px; padding: 46px 0 12px; }
 .knowledge-section>header { display: block; padding-right: 8px; }
+@media (min-width: 901px) {
+  .knowledge-section>header { position: sticky; top: var(--home-anchor-top, 145px); align-self: start; }
+}
 .knowledge-section .section-number { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(120, 80, 33, 0.1); border: 1px solid rgba(120, 80, 33, 0.24); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--editorial-copper); margin-bottom: 12px; }
 .knowledge-section h2 { font-size: 30px; font-weight: 500; line-height: 1.3; }
 .knowledge-section>header p { font-size: 15px; line-height: 1.8; margin-top: 17px; }
@@ -116,11 +126,10 @@ html:has(.nvm-atlas-page) { scroll-padding-top: var(--nvm-anchor-top, 100px); }
 html:not(.nvm-keyboard-navigation) .nvm-atlas-page [data-route-heading]:focus-visible { outline: none; }
 
 @media(max-width:1180px) {
- .knowledge-editorial-inner { padding: 44px 30px 34px; gap: 36px; grid-template-columns: 1fr 1fr; }
+ .knowledge-editorial-inner { padding: 36px 30px 32px; gap: 30px; grid-template-columns: 1fr; }
  .knowledge-coverage { margin-inline: 30px; }
  .knowledge-coverage>div { padding-inline: 19px; gap: 12px; }
- .knowledge-physics-index a { grid-template-columns: 57px 1fr; gap: 8px 12px; align-items: start; }
- .knowledge-physics-index small { grid-column: 2; display: block; max-width: none; text-align: left; }
+ .knowledge-physics-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
  .knowledge-section { gap: 30px; grid-template-columns: minmax(180px,.32fr) minmax(0,1fr); }
  .nvm-layout { grid-template-columns: 192px minmax(0,1fr); gap: 26px; padding-inline: 28px; }
 }
@@ -154,16 +163,20 @@ html:not(.nvm-keyboard-navigation) .nvm-atlas-page [data-route-heading]:focus-vi
  .knowledge-editorial-hero .knowledge-intro { font-size: 16px; line-height: 1.8; margin-top: 20px; }
  .knowledge-editorial-hero .knowledge-actions { gap: 8px 18px; margin-top: 23px; }
  .knowledge-editorial-hero .knowledge-actions a { font-size: 14px; }
+ .knowledge-physics { padding: 0 14px 16px; }
  .knowledge-physics summary { font-size: 14px; padding-top: 15px; }
- .knowledge-physics-index { column-gap: 16px; }
- .knowledge-physics-index a { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; align-content: start; }
- .knowledge-physics-index small { grid-column: 1; }
- .knowledge-physics-index strong { font-size: 18px; }
- .knowledge-physics-index a>div>span { font-size: 15px; line-height: 1.55; }
- .knowledge-physics .storage-glyph { width: 59px; height: 54px; }
- .knowledge-coverage { margin-inline: var(--hub-keepout, 24px); }
- .knowledge-coverage>div { padding: 18px 13px; }
- .knowledge-coverage dd { font-size: 30px; }
+ .knowledge-physics-index { grid-template-columns: 1fr; gap: 10px; }
+ .knowledge-physics-index a { grid-template-columns: 56px 1fr; gap: 6px 12px; padding: 12px; align-content: start; }
+ .knowledge-physics-index small { grid-column: 2; }
+ .knowledge-physics-index strong { font-size: 17px; }
+ .knowledge-physics-index a>div>span { font-size: 14px; line-height: 1.55; }
+ .knowledge-physics .storage-glyph { width: 52px; height: 48px; }
+ .knowledge-coverage { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: var(--hub-keepout, 24px); }
+ .knowledge-coverage .knowledge-coverage-note { display: flex; }
+ .knowledge-coverage>div { padding: 16px 12px; border-left: 0; border-bottom: 1px solid #bdd0cb; }
+ .knowledge-coverage>div:nth-child(even) { border-left: 1px solid #bdd0cb; }
+ .knowledge-coverage>div:nth-child(n+3) { border-bottom: 0; }
+ .knowledge-coverage dd { font-size: 28px; }
  .knowledge-coverage dt { font-size: 12px; }
  .knowledge-map { padding-top: 10px; }
  .hub-rail-btn { gap: 6px; padding: 7px 6px; min-height: 44px; }

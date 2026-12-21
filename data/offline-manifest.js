@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "8283dd6ef495fab4bd80",
+  "version": "ddffa6f895d60439d80f",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -244,7 +244,7 @@ self.NVMOfflineManifest = {
     "demura-lut-calculator.js": "db3216b95b1e03e0f559d94139e72ca03aa11a00b8f2dc7ce098ba24fd185084",
     "differential-sensing-simulator.js": "baaec78a14fffe8e02bc9811537bfe3ab6a2ebaa9c3f6628826268b9142bc1cd",
     "dpa-cpa-leakage-simulator.js": "4fdddad078bc813ad5334e2ae29ed8a4f5e26a295c928a81549c60774840e756",
-    "editorial-reading-ui.css": "64c39fad54577c4832e353ec71198d7d38d0d97de2334922a78ec981ced1fae0",
+    "editorial-reading-ui.css": "eedee260992a34be614933477bdd40e1db4bbf3c015a9683a77afbf5f5d1a7e7",
     "ev-bms-cmti-isolation-journal-simulator.js": "c8d976da55dc096a510a917385989a17d1cc27e4d72f5fab3445ee9f0b92588b",
     "evidence-workbench.css": "b077fd188e73256fa0e9b2b8497feb698603e89cb8ad73648180c7c471011ba9",
     "evidence-workbench.js": "86984da8da59d17546b8cf8b6a9595ac8d3c08a02efad25de24dc590e92aee17",
@@ -253,7 +253,7 @@ self.NVMOfflineManifest = {
     "global-reading-system.css": "c78d5070c88c1f98f92447108701c7e25c9f8780a45b3f2622501d7b75c64d9a",
     "global-search.css": "e4ebc7367408f07c0b004d853f785edbaad18c4afb666bae776fe8e221c3a313",
     "hbm4-base-die-repair-probe-simulator.js": "877233c1409a522c9c07cb037974129b604bed5c719f237516d230619dea4bfc",
-    "home-glass-renaissance.css": "36f6801f17061ced6ee6aa66fb65c83f8d9f23492144ce077df37c7ea30884e2",
+    "home-glass-renaissance.css": "de940b533d0e220d8ae55343b0c8de7c6ea9fbc2ee3e43c9ee60ac7f8ab9f502",
     "home-interactions.css": "3dc77f4e11e5b02e6cfdad06e008fdf5a9b1c7d96f4a048338eb2672bee1ebd9",
     "home-navigation.js": "741ba4a58d4a68eaf3e3e9509b123343919a77523550d8f1462154f4b4571c4b",
     "hub-apps-chrome.css": "f1ee95b82e3aa3acf879493a4514b7081430d649700a5d269655ae01efcd73d6",
@@ -320,7 +320,7 @@ self.NVMOfflineManifest = {
     "reliability-nvm.css": "6bfdc84b95be941fcc6edbb0b6bb468dec8a57e2aebfbb40dda6dbdcdbef5baa",
     "reliability-nvm.html": "99b07c955c72cde69869c4bebc4c75a2f81eb2bdc97004be3f60270733424606",
     "reliability-nvm.js": "be03611184599c2defea9f60b432bba68d0cafaa2d2a935273994b1b5d1a81e1",
-    "research.css": "68d4375ba2d9c8f54db1172f1cd4d28c8b871b97e17bb6cfd4bd3923d3e42053",
+    "research.css": "b9037698b892b3f226e5c42ccfcfb7ea4e5f8621c00787ed8239c6c4450a97b1",
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
     "search-controller.js": "3ca25db9f029cfacaff55af34153ae861c2277ea29de4e2fa08263b412db69fb",
     "secure-storage.html": "50fd0ff4df79d7ea3be95c2c304b4ef7165084e7bbacf9d3f8afdb600657fab2",
@@ -359,12 +359,12 @@ self.NVMOfflineManifest = {
     "whitepaper/assets/whitepaper.js": "cde154991dbdb6730c33a6da972d57818191cdcd668e0178dd9f07c61198515a",
     "whitepaper/assets/whitepaper_i18n.js": "1a80caf7221a052c98828693d10982531f3fcba482cc0c1db82dfdabf8d4c83e",
     "whitepaper/index.html": "d505ec1dee0426994d5d3c101a8a0846ebdf660a87ee77d359f6332ea8fd41f6",
-    "儲存狀態導讀.css": "229941dc80734179cbdfc11f2a25680b20e55d1451ac3e33e3421460e0a4c4d2",
+    "儲存狀態導讀.css": "bdd36ac3be9646e4ef132a159d41e7a5732b996a0f561ec4d941ef648d70b755",
     "儲存狀態導讀.js": "539246e9f1472482fafe2d875b9cec98db1013d57bd34c95fb15ebb804289851",
     "操作圖步進演示.js": "93a65d2c56f4a065d401d0a5be68af414827df2fe7bbbd6e0f9b7d6d94a91188",
     "模型數值複製.js": "006ebdb7348aebac56908688e908fa3dc659c4f5d60d10c26f95b4d115840634",
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43133235
+  "totalBytes": 43135167
 };
