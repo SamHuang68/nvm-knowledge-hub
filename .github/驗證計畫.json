@@ -61,7 +61,7 @@
         "reliability-nvm.html",
         "scripts/compute-reliability-ecc.mjs"
       ],
-      "reason": "頁面中的方案圖、ECC I/O 圖、2^N 規則表、陣列占用表與計算表必須與產生器輸出一致；封閉式數值須與精確枚舉相符，SECDED 與 DEC-TED 各寬度的編碼須通過錯誤樣式逐一測試。",
+      "reason": "頁面中的方案圖、ECC I/O 圖、陣列占用表與計算表必須與產生器輸出一致；封閉式數值須與精確枚舉相符，32 個使用者位元的 SECDED（40 個 I/O）與 DEC-TED（46 個 I/O）編碼須通過錯誤樣式逐一測試。",
       "prepare": [
         "node"
       ],

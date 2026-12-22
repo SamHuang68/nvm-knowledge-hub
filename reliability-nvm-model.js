@@ -9,8 +9,8 @@
 //   Cell failures are independent hard failures. The programmed state is the conducting state.
 //   An indeterminate comparison (equal currents on both sense inputs) counts as a failure.
 
-export const MODEL_VERSION = 'reliability-nvm-v2';
-export const DATA_BITS = 64;
+export const MODEL_VERSION = 'reliability-nvm-v3';
+export const DATA_BITS = 32; // user bits per word
 export const P_MIN = 1e-12;
 export const P_MAX = 0.5;
 
@@ -38,35 +38,46 @@ export function cellCode(schemeId) {
 
 export const ECC_IDS = Object.freeze(['none', 'secded', 'dected']);
 
-// Check bits of a single-error-correcting Hamming code for k data bits: the smallest r with
-// 2^r >= k + r + 1. For k = 2^N data bits (N >= 2) this is N + 1.
+// Check bits of a single-error-correcting Hamming code for k protected bits: the smallest r with
+// 2^r >= k + r + 1. For 2^N user bits (N >= 2) this is N + 1, also with the ECC flag protected.
 export function secCheckBits(k) {
   let r = 1;
   while (2 ** r < k + r + 1) r += 1;
   return r;
 }
 
-// Field degree m of the double-error-correcting binary BCH code that is shortened to k data bits:
-// the smallest m with 2^m - 1 >= k + 2m. The code has 2m check bits.
+// Field degree m of the double-error-correcting binary BCH code that is shortened to k protected
+// bits: the smallest m with 2^m - 1 >= k + 2m. The code has 2m check bits.
 export function decFieldDegree(k) {
   let m = 3;
   while (2 ** m - 1 < k + 2 * m) m += 1;
   return m;
 }
 
-// Code for k data bits. correct: errors corrected per word. detect: errors guaranteed to be
-// flagged when not corrected.
-//   secded  Hamming code plus one overall parity bit
-//   dected  shortened BCH code plus one overall parity bit
+// Word layout for k user bits. A word with ECC adds three groups of I/O to the user bits:
+//   ecc         check bits of the correcting code: Hamming (secded) or shortened BCH (dected)
+//   correction  one overall parity bit, which lets the code detect one error more than it
+//               corrects (the field keeps its earlier name)
+//   flag        one ECC flag; the model treats it as a stored bit that the code protects like a
+//               user bit
+// n counts every I/O of the word. correct: errors corrected per word. detect: errors guaranteed
+// to be flagged when not corrected.
+const CORRECTION_BITS = 1;
+const FLAG_BITS = 1;
+
 export function codeFor(k, eccId) {
   if (!Number.isInteger(k) || k < 1) throw new InputError('dataBits', 'dataBits must be a positive integer');
-  if (eccId === 'none') return { id: eccId, n: k, k, correct: 0, detect: 0 };
-  if (eccId === 'secded') return { id: eccId, n: k + secCheckBits(k) + 1, k, correct: 1, detect: 2 };
-  if (eccId === 'dected') return { id: eccId, n: k + 2 * decFieldDegree(k) + 1, k, correct: 2, detect: 3 };
+  if (eccId === 'none') return { id: eccId, n: k, k, ecc: 0, correction: 0, flag: 0, correct: 0, detect: 0 };
+  const protectedBits = k + FLAG_BITS;
+  const layout = (ecc, correct, detect) => ({
+    id: eccId, n: protectedBits + ecc + CORRECTION_BITS, k, ecc, correction: CORRECTION_BITS, flag: FLAG_BITS, correct, detect,
+  });
+  if (eccId === 'secded') return layout(secCheckBits(protectedBits), 1, 2);
+  if (eccId === 'dected') return layout(2 * decFieldDegree(protectedBits), 2, 3);
   throw new InputError('ecc', `Unknown ECC option: ${eccId}`);
 }
 
-// The three options at the page's word width: (64,64), (72,64) and (79,64).
+// The three options at the page's word width: 32, 32 + 6 + 1 + 1 = 40 and 32 + 12 + 1 + 1 = 46 I/O.
 export const ECC_OPTIONS = Object.freeze(ECC_IDS.map(id => Object.freeze(codeFor(DATA_BITS, id))));
 
 // TMR vote: decide "programmed" when at least `threshold` of the three cells read as programmed.
@@ -198,7 +209,7 @@ export function cellsPerDataBit(schemeId, eccId) {
 }
 
 // Share of the array cells that hold a user bit: k user bits in a word of n stored bits, each
-// stored bit built from `cells` cells. The rest is redundant cells and check bits.
+// stored bit built from `cells` cells. The rest is redundant cells and the I/O added by ECC.
 export function userBitShare(schemeId, eccId) {
   const ecc = eccById(eccId);
   return ecc.k / (schemeById(schemeId).cells * ecc.n);
@@ -226,7 +237,10 @@ export function evaluate(input) {
     input: { scheme, ecc, p, rho, q, voteWeighting, marginShare },
     bit,
     word,
-    code: { n: eccDef.n, k: eccDef.k, parity: eccDef.n - eccDef.k, correct: eccDef.correct, detect: eccDef.detect },
+    code: {
+      n: eccDef.n, k: eccDef.k, parity: eccDef.n - eccDef.k, ecc: eccDef.ecc, correction: eccDef.correction, flag: eccDef.flag,
+      correct: eccDef.correct, detect: eccDef.detect,
+    },
     cells: {
       perStoredBit: schemeDef.cells,
       perDataBit: (schemeDef.cells * eccDef.n) / eccDef.k,

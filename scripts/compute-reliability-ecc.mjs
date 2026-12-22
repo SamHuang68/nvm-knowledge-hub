@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   DATA_BITS, ECC_OPTIONS, MODEL_VERSION, SCHEMES,
-  bitFailure, cellCode, cellsPerDataBit, codeFor, decFieldDegree, secCheckBits, userBitShare,
+  bitFailure, cellCode, cellsPerDataBit, decFieldDegree, secCheckBits, userBitShare,
   voteThreshold, voteWeights, wordFailure,
 } from '../reliability-nvm-model.js';
 
@@ -194,11 +194,13 @@ const SCHEME_LABELS = {
   tmr: { en: 'TMR', zh: 'TMR', noteEn: '2-of-3 majority vote', noteZh: '三取二多數決' },
 };
 
+// code is (n,k): n I/O per word, k of them user bits.
 const ECC_LABELS = {
-  none: { en: 'no ECC', zh: '無 ECC', code: '(64,64)' },
-  secded: { en: 'SECDED', zh: 'SECDED', code: '(72,64)' },
-  dected: { en: 'DEC-TED', zh: 'DEC-TED', code: '(79,64)' },
+  none: { en: 'no ECC', zh: '無 ECC' },
+  secded: { en: 'SECDED', zh: 'SECDED' },
+  dected: { en: 'DEC-TED', zh: 'DEC-TED' },
 };
+for (const option of ECC_OPTIONS) ECC_LABELS[option.id].code = `(${option.n},${option.k})`;
 
 // Worst-case per-bit formula printed for each case. `evaluate` restates it numerically so the
 // printed formula is itself checked against the enumeration.
@@ -318,18 +320,21 @@ assert.deepEqual(
 );
 
 // ---------------------------------------------------------------------------------------------
-// Code family: check bits for 2^N data bits. Each code is built as explicit parity-check columns,
-// one per stored bit, and the guarantee is tested on every error pattern it covers.
+// Word layout and code check. The model's ECC options must be the layouts the page states: 32 user
+// bits, plus 6 + 1 + 1 I/O for SECDED and 12 + 1 + 1 for DEC-TED (check bits of the correcting
+// code, one overall parity bit, one ECC flag). Each code is then built as explicit parity-check
+// columns, one per I/O of the word, and the guarantee is tested on every error pattern it covers.
 
-const CODE_WIDTHS = [8, 16, 32, 64, 128];
-// Primitive polynomials over GF(2) as bit masks: 0b100101 is x^5 + x^2 + 1.
-const PRIMITIVE_POLYNOMIALS = { 5: 0b100101, 6: 0b1000011, 7: 0b10001001, 8: 0b100011101 };
-
-function bitCount(value) {
-  let count = 0;
-  for (let rest = value; rest; rest &= rest - 1) count += 1;
-  return count;
+const WORD_LAYOUTS = { none: [0, 0, 0], secded: [6, 1, 1], dected: [12, 1, 1] };
+assert.equal(DATA_BITS, 32, 'the page states 32 user bits per word');
+assert.equal(secCheckBits(DATA_BITS), Math.log2(DATA_BITS) + 1, 'SEC needs N + 1 check bits for 2^N user bits');
+for (const option of ECC_OPTIONS) {
+  assert.deepEqual([option.ecc, option.correction, option.flag], WORD_LAYOUTS[option.id], `${option.id}: I/O layout`);
+  assert.equal(option.n, option.k + option.ecc + option.correction + option.flag, `${option.id}: I/O per word`);
 }
+
+// Primitive polynomials over GF(2) as bit masks: 0b1000011 is x^6 + x + 1.
+const PRIMITIVE_POLYNOMIALS = { 6: 0b1000011 };
 
 // powers[i] = x^i in GF(2^m), as an m-bit integer.
 function fieldPowers(m) {
@@ -348,20 +353,27 @@ function fieldPowers(m) {
   return powers;
 }
 
-// SECDED: distinct odd-weight columns of r + 1 bits, the Hsiao form of the extended Hamming code.
+// Rows of the parity-check matrix: the check bits of the correcting code plus the overall parity
+// bit (`correction` in the model). The user bits and the ECC flag are the protected bits.
+const checkRows = code => code.ecc + code.correction;
+
+// SECDED: bit i of the shortened Hamming code has the column i + 1, a distinct nonzero value of
+// `ecc` bits. One more row is the overall parity over every I/O, and the parity bit itself is the
+// last column.
 function secdedColumns(code) {
-  const checkBits = code.n - code.k;
+  const parity = 2 ** code.ecc;
+  assert.ok(code.n - 1 < parity, 'the Hamming columns must be distinct and nonzero');
   const columns = [];
-  for (let value = 1; value < 2 ** checkBits && columns.length < code.n; value += 1) {
-    if (bitCount(value) % 2 === 1) columns.push(value);
-  }
+  for (let i = 0; i < code.n - 1; i += 1) columns.push(parity + i + 1);
+  columns.push(parity);
   return columns;
 }
 
 // DEC-TED: bit i of the shortened BCH code has the column (x^i, x^3i). One more row is the overall
-// parity over every stored bit, and the parity bit itself is the last column.
+// parity over every I/O, and the parity bit itself is the last column.
 function dectedColumns(code) {
-  const m = decFieldDegree(code.k);
+  const m = decFieldDegree(code.k + code.flag);
+  assert.equal(code.ecc, 2 * m, 'the BCH code has 2m check bits');
   const powers = fieldPowers(m);
   const parity = 2 ** (2 * m);
   const columns = [];
@@ -409,8 +421,8 @@ function choose(n, r) {
 // to `detect` errors may have syndrome zero or the syndrome of a correctable pattern.
 let codePatternsChecked = 0;
 function verifyCode(label, code, columns) {
-  assert.equal(columns.length, code.n, `${label}: one column per stored bit`);
-  assert.equal(rank(columns), code.n - code.k, `${label}: the check bits must be independent`);
+  assert.equal(columns.length, code.n, `${label}: one column per I/O`);
+  assert.equal(rank(columns), checkRows(code), `${label}: the check bits must be independent`);
   const correctable = new Set();
   forEachPattern(columns, code.correct, (weight, syndrome) => {
     if (syndrome === 0 || correctable.has(syndrome)) assert.fail(`${label}: a pattern of ${weight} bit errors cannot be corrected`);
@@ -428,29 +440,17 @@ function verifyCode(label, code, columns) {
   codePatternsChecked += patterns;
 }
 
-const codeFamily = CODE_WIDTHS.map(dataBits => {
-  const log2 = Math.log2(dataBits);
-  assert.ok(Number.isInteger(log2), 'code family widths are powers of two');
-  const sec = secCheckBits(dataBits);
-  assert.equal(sec, log2 + 1, `SEC needs N + 1 check bits for 2^N = ${dataBits} data bits`);
-  const secded = codeFor(dataBits, 'secded');
-  const dected = codeFor(dataBits, 'dected');
-  assert.equal(secded.n - secded.k, log2 + 2, `SECDED needs N + 2 check bits for ${dataBits} data bits`);
-  verifyCode(`SECDED (${secded.n},${secded.k})`, secded, secdedColumns(secded));
-  verifyCode(`DEC-TED (${dected.n},${dected.k})`, dected, dectedColumns(dected));
-  return { dataBits, log2, sec, secded, dected, fieldDegree: decFieldDegree(dataBits) };
+const CODE_COLUMNS = { secded: secdedColumns, dected: dectedColumns };
+const verifiedCodes = ECC_OPTIONS.filter(option => option.correct > 0).map(option => {
+  verifyCode(`${ECC_LABELS[option.id].en} ${ECC_LABELS[option.id].code}`, option, CODE_COLUMNS[option.id](option));
+  return option.id;
 });
-
-// The page's word width uses the same codes as the family row for 64 data bits.
-const pageFamily = codeFamily.find(row => row.dataBits === DATA_BITS);
-assert.deepEqual([pageFamily.secded, pageFamily.dected], [ECC_OPTIONS[1], ECC_OPTIONS[2]], 'ECC options must match the code family');
 
 // ---------------------------------------------------------------------------------------------
 // JSON
 
 const roundWeight = value => (Number.isFinite(value) ? Number(value.toFixed(6)) : null);
 const roundShare = value => Number(value.toFixed(6));
-const codeSummary = code => ({ n: code.n, k: code.k, checkBits: code.n - code.k, checkShare: roundShare((code.n - code.k) / code.n) });
 const texts = shown => shown.map(item => item.text);
 const output = {
   schemaVersion: 2,
@@ -463,20 +463,24 @@ const output = {
     p: 'Probability that a programmed cell is read as unprogrammed.',
     q: 'Probability that an unprogrammed cell is read as programmed; q = rho * p.',
     bitFailure: 'Probability that one stored bit is read wrong or indeterminate. worst = max(stored1, stored0).',
-    wordFailure: 'Probability that a word holds more bit errors than the code corrects, computed with the worst-case bit failure.',
+    wordFailure: 'Probability that the n I/O of a word hold more bit errors than the code corrects, computed with the worst-case bit failure.',
     guaranteedFlagged: 'Probability of exactly `detects` bit errors: uncorrectable, and guaranteed to be flagged.',
     beyondGuarantee: 'Probability of more than `detects` bit errors: may be flagged, miscorrected, or missed.',
-    cellsPerDataBit: 'Cells per stored bit times n / k, so ECC parity is included.',
-    userBitShare: 'Share of the array cells that hold a user bit: k / (cells per stored bit times n). The rest is redundant cells and check bits.',
+    cellsPerDataBit: 'Cells per user bit: cells per stored bit times n / k, so the I/O added by ECC are included.',
+    userBitShare: 'Share of the array cells that hold a user bit: k / (cells per stored bit times n). The rest is redundant cells and the I/O added by ECC.',
     cellCode: 'xCyB: x cells store y user bits.',
-    checkShare: 'Check bits as a share of the stored word: (n - k) / n.',
+    parityBits: 'I/O that ECC adds to the k user bits of a word: eccCheckBits + correctionBits + flagBits = n - k.',
+    eccCheckBits: 'Check bits of the correcting code: 6 for the Hamming code of SECDED, 12 for the shortened BCH code of DEC-TED.',
+    correctionBits: 'The overall parity bit, which lets the code detect one error more than it corrects. The field keeps its earlier name.',
+    flagBits: 'The ECC flag. The model treats it as a stored bit that the code protects like a user bit.',
     display: 'The value as printed on the page, rounded to 3 significant digits.',
   },
   assumptions: [
     'Cell failures are independent hard failures: a failed cell reads exactly like a cell in the other state.',
     'The programmed state is the conducting (high read current) state.',
     'An indeterminate sense comparison (equal currents on both inputs) counts as a bit failure.',
-    'Data bits and parity bits use the same bit-cell scheme and fail independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.',
+    'Every I/O of a word (user bits, check bits, the overall parity bit and the ECC flag) uses the same bit-cell scheme and fails independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.',
+    'The 8 I/O that SECDED adds are modelled as 6 check bits, 1 overall parity bit and 1 ECC flag, and the 14 I/O that DEC-TED adds as 12 check bits, 1 overall parity bit and 1 ECC flag. The ECC flag is modelled as one more stored bit that the code protects. A design that defines these bits differently has a different code and different word values; if its ECC flag is not a stored bit, the I/O per word differ as well.',
     'Differential schemes are tabulated with margin-recoverable share m = 0: every raw failure is treated as a hard failure.',
     'The TMR rows use the 2-of-3 majority vote (equal vote weights); voteWeightingExamples shows log-likelihood-ratio weights.',
     'Probabilities are exact rational results rounded half-up to 12 significant digits.',
@@ -486,21 +490,14 @@ const output = {
     n: option.n,
     k: option.k,
     parityBits: option.n - option.k,
+    eccCheckBits: option.ecc,
+    correctionBits: option.correction,
+    flagBits: option.flag,
     corrects: option.correct,
     detects: option.detect,
     wordFailsAtErrors: option.correct + 1,
   })),
   schemes: SCHEMES.map(scheme => ({ id: scheme.id, cellCode: cellCode(scheme.id), cellsPerBit: scheme.cells })),
-  codeFamily: {
-    note: 'Check bits for 2^N data bits. SEC is a Hamming code (N + 1 check bits), SECDED adds one overall parity bit, DEC-TED is a shortened BCH code over GF(2^m) with 2m check bits plus one overall parity bit.',
-    rows: codeFamily.map(row => ({
-      dataBits: row.dataBits,
-      log2DataBits: row.log2,
-      secCheckBits: row.sec,
-      secded: codeSummary(row.secded),
-      dected: { ...codeSummary(row.dected), fieldDegree: row.fieldDegree },
-    })),
-  },
   cases: cases.map(entry => ({
     id: entry.id,
     rho: entry.rho,
@@ -541,7 +538,8 @@ const output = {
     method: 'Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.',
     relativeTolerance: TOLERANCE,
     valuesChecked,
-    codeMethod: 'Each SECDED and DEC-TED code of the code family is built as parity-check columns. Every pattern of up to `corrects` bit errors has its own nonzero syndrome, and no pattern of up to `detects` bit errors has syndrome zero or the syndrome of a correctable pattern.',
+    codeMethod: 'The SECDED and DEC-TED codes are built as parity-check columns, one per I/O of the word. Every pattern of up to `corrects` bit errors has its own nonzero syndrome, and no pattern of up to `detects` bit errors has syndrome zero or the syndrome of a correctable pattern.',
+    codesChecked: verifiedCodes,
     codeErrorPatternsChecked: codePatternsChecked,
   },
 };
@@ -569,8 +567,8 @@ ${eccRows}
   }).join('\n');
   const captionId = `rel-caption-${entry.id}`;
   return scrollRegion(captionId, `        <table class="rel-table rel-table-word" data-case="${entry.id}">
-          <caption id="${captionId}">${bi(`${entry.title.en}: bit and word failure probability, ${DATA_BITS} data bits per word`, `${entry.title.zh}：位元與字組失效機率，每字組 ${DATA_BITS} 個資料位元`)}</caption>
-          <thead><tr><th scope="col">${bi('Bit-cell scheme', '位元胞方案')}</th><th scope="col">${bi('Level', '層級')}</th><th scope="col" class="num">${bi('Cells per data bit', '每資料位元胞數')}</th><th scope="col" class="num">${bi('Cells per word', '每字組胞數')}</th>${head}</tr></thead>
+          <caption id="${captionId}">${bi(`${entry.title.en}: bit and word failure probability, ${DATA_BITS} user bits per word`, `${entry.title.zh}：位元與字組失效機率，每字組 ${DATA_BITS} 個使用者位元`)}</caption>
+          <thead><tr><th scope="col">${bi('Bit-cell scheme', '位元胞方案')}</th><th scope="col">${bi('Level', '層級')}</th><th scope="col" class="num">${bi('Cells per user bit', '每使用者位元胞數')}</th><th scope="col" class="num">${bi('Cells per word', '每字組胞數')}</th>${head}</tr></thead>
 ${groups}
         </table>`);
 }
@@ -628,7 +626,7 @@ ${groups}
 
 // ---------------------------------------------------------------------------------------------
 // Array and I/O figures. They quote the case tables at p = 10^-4 and draw only what the model
-// states: cells per user bit, check bits per word, and the read rule of each scheme.
+// states: cells per user bit, the I/O of a word, and the read rule of each scheme.
 
 const FIGURE_P_EXPONENT = 4;
 const FIGURE_P_INDEX = P_EXPONENTS.indexOf(FIGURE_P_EXPONENT);
@@ -724,16 +722,33 @@ ${cards}
         </div>`;
 }
 
-// One word as a row of I/O columns: data I/O first, check I/O after them, in groups of eight.
+// One word as a row of I/O columns in groups of eight: the user bits first, then the I/O that ECC
+// adds. Each added role has its own fill and its own mark, so it does not depend on colour alone.
+const IO_ROLES = [
+  { key: 'user', label: ['User bit', '使用者位元'], count: code => code.k },
+  { key: 'ecc', label: ['Check bit', '檢查位元'], count: code => code.ecc, mark: x => `M${x + 2} 8H${x + 6}` },
+  { key: 'correction', label: ['Overall parity bit', '整體同位位元'], count: code => code.correction, mark: x => `M${x + 4} 5V11M${x + 1.5} 8H${x + 6.5}` },
+  { key: 'flag', label: ['ECC flag', 'ECC flag'], count: code => code.flag, mark: x => `M${x + 2.5} 12V4H${x + 6}L${x + 4.6} 5.8L${x + 6} 7.6H${x + 2.5}` },
+];
+const IO_HEIGHT = 16;
+
 function ioStrip(code, slots) {
   const position = index => index * 9 + Math.floor(index / 8) * 4;
-  const cells = Array.from({ length: code.n }, (_, index) => {
+  let index = 0;
+  const cells = IO_ROLES.flatMap(role => Array.from({ length: role.count(code) }, () => {
     const x = position(index);
-    return index < code.k
-      ? `<rect class="rel-io-data" x="${x}" y="0" width="8" height="22" rx="1"/>`
-      : `<rect class="rel-io-check" x="${x}" y="0" width="8" height="22" rx="1"/><path class="rel-io-mark" d="M${x + 2} 11H${x + 6}"/>`;
-  }).join('');
-  return `<svg class="rel-io-strip" viewBox="0 0 ${position(slots - 1) + 8} 22" ${SVG_ATTRIBUTES}>${cells}</svg>`;
+    index += 1;
+    return `<rect class="rel-io-${role.key}" x="${x}" y="0" width="8" height="${IO_HEIGHT}" rx="1"/>${role.mark ? `<path class="rel-io-mark" d="${role.mark(x)}"/>` : ''}`;
+  })).join('');
+  assert.equal(index, code.n, 'the strip draws every I/O of the word');
+  return `<svg class="rel-io-strip" viewBox="0 0 ${position(slots - 1) + 8} ${IO_HEIGHT}" ${SVG_ATTRIBUTES}>${cells}</svg>`;
+}
+
+// The roles present in one word, with their I/O counts, in the order of the strip.
+function ioLegend(code) {
+  const items = IO_ROLES.filter(role => role.count(code) > 0)
+    .map(role => `<li><i class="rel-key-${role.key}"></i>${bi(role.label[0], role.label[1])} <b>${role.count(code)}</b></li>`).join('');
+  return `<ul class="rel-legend rel-io-legend">${items}</ul>`;
 }
 
 const OUTCOME_LABELS = {
@@ -767,19 +782,18 @@ function renderEccCards() {
   const single = caseRow(cases[0], 'single');
   const cards = ECC_OPTIONS.map((option, index) => {
     const label = ECC_LABELS[option.id];
-    const checkBits = option.n - option.k;
+    const added = option.n - option.k;
     const shown = single.ecc[index].shown[FIGURE_P_INDEX];
     const [capabilityEn, capabilityZh] = CAPABILITY_LABELS[option.id];
-    const total = checkBits
-      ? bi(`${option.k} data + ${checkBits} check = ${option.n}`, `${option.k} 資料 + ${checkBits} 檢查 = ${option.n}`)
-      : bi(`${option.k} data`, `${option.k} 資料`);
+    const total = added ? `${option.k} + ${option.ecc} + ${option.correction} + ${option.flag} = ${option.n}` : String(option.k);
     return `          <article class="rel-io-card" data-ecc="${option.id}">
             <header><h4>${eccTitle(label)} <small>${label.code}</small></h4><p>${bi(capabilityEn, capabilityZh)}</p></header>
             ${ioStrip(option, slots)}
+            ${ioLegend(option)}
             <dl class="rel-io-stats">
               <div><dt>${bi('I/O per word', '每字組 I/O 數')}</dt><dd>${total}</dd></div>
-              <div><dt>${bi('Check I/O share of the array', '檢查 I/O 占陣列')}</dt><dd>${percent(checkBits / option.n)}</dd></div>
-              <div><dt>${bi('Array growth over no ECC', '相對無 ECC 的陣列增加')}</dt><dd>+${percent(checkBits / option.k)}</dd></div>
+              <div><dt>${bi('I/O added by ECC, share of the array', 'ECC 增加的 I/O 占陣列')}</dt><dd>${percent(added / option.n)}</dd></div>
+              <div><dt>${bi('Array growth over no ECC', '相對無 ECC 的陣列增加')}</dt><dd>+${percent(added / option.k)}</dd></div>
               <div><dt>P<sub>word</sub> · 1C1B, p = ${power(FIGURE_P_EXPONENT)}</dt><dd data-value="${shown.text}">${shown.html}</dd></div>
             </dl>
             <ol class="rel-ladder">${errorLadder(option)}</ol>
@@ -788,26 +802,6 @@ function renderEccCards() {
   return `        <div class="rel-io-list">
 ${cards}
         </div>`;
-}
-
-function renderFamilyTable() {
-  const rows = codeFamily.map(row => {
-    const cells = [row.secded, row.dected].map((code, index) => {
-      const checkBits = code.n - code.k;
-      const degree = index === 1 ? ` <small>m = ${row.fieldDegree}</small>` : '';
-      return `<td class="num">${checkBits}${degree}</td><td class="num">(${code.n},${code.k})</td><td class="num">${percent(checkBits / code.n)}</td>`;
-    }).join('');
-    const current = row.dataBits === DATA_BITS;
-    const mark = current ? ` <small>${bi('this page', '本頁採用')}</small>` : '';
-    return `            <tr data-data-bits="${row.dataBits}"${current ? ' class="rel-family-current"' : ''}><th scope="row">${row.dataBits} = 2<sup>${row.log2}</sup>${mark}</th><td class="num">${row.sec}</td>${cells}</tr>`;
-  }).join('\n');
-  return scrollRegion('rel-caption-family', `        <table class="rel-table rel-table-static rel-table-family">
-          <caption id="rel-caption-family">${bi('Check I/O needed for 2<sup>N</sup> data I/O, and the share of the array they occupy', '2<sup>N</sup> 個資料 I/O 所需的檢查 I/O 數，以及檢查 I/O 占陣列的比例')}</caption>
-          <thead><tr><th scope="col">${bi('Data I/O', '資料 I/O')} · 2<sup>N</sup></th><th scope="col" class="num">SEC · N + 1</th><th scope="col" class="num">SECDED · N + 2</th><th scope="col" class="num">SECDED (n, k)</th><th scope="col" class="num">SECDED · ${bi('array share', '占陣列')}</th><th scope="col" class="num">DEC-TED · 2m + 1</th><th scope="col" class="num">DEC-TED (n, k)</th><th scope="col" class="num">DEC-TED · ${bi('array share', '占陣列')}</th></tr></thead>
-          <tbody>
-${rows}
-          </tbody>
-        </table>`);
 }
 
 // Fifteen combinations at one word width: what the array spends per user bit, and the word failure
@@ -828,7 +822,7 @@ function renderCostTable() {
     const rows = ECC_OPTIONS.map((option, index) => {
       const eccLabel = ECC_LABELS[option.id];
       const perDataBit = cellsPerDataBit(scheme.id, option.id);
-      const checkCells = (scheme.cells * (option.n - option.k)) / option.k;
+      const checkCells = (scheme.cells * (option.n - option.k)) / option.k; // cells of the I/O added by ECC
       const stack = `<span class="rel-stack" aria-hidden="true">${segment('user', 1)}${segment('extra', scheme.cells - 1)}${segment('check', checkCells)}</span>`;
       const levels = cases.map(entry => {
         const shown = caseRow(entry, scheme.id).ecc[index].shown[FIGURE_P_INDEX];
@@ -852,7 +846,6 @@ ${groups}
 const regions = {
   'SCHEME-CARDS': renderSchemeCards(),
   'ECC-IO': renderEccCards(),
-  'CODE-FAMILY': renderFamilyTable(),
   'ARRAY-COST': renderCostTable(),
   'VOTE-WEIGHTING': renderVoteTable(voteExamples),
   'ECC-SPLIT': renderSplitTable(splitSource),
@@ -897,7 +890,7 @@ if (htmlCurrent !== htmlExpected) {
   if (!check) fs.writeFileSync(htmlPath, htmlExpected);
 }
 
-const summary = `${valuesChecked} values agree with exact enumeration (largest relative gap ${largestGap.toExponential(2)}, tolerance ${TOLERANCE}); ${codeFamily.length * 2} codes hold their guarantee on ${codePatternsChecked} error patterns`;
+const summary = `${valuesChecked} values agree with exact enumeration (largest relative gap ${largestGap.toExponential(2)}, tolerance ${TOLERANCE}); ${verifiedCodes.length} codes hold their guarantee on ${codePatternsChecked} error patterns`;
 if (check && stale.length) {
   console.error(`Reliability tables are stale: ${stale.join(', ')}. Run node scripts/compute-reliability-ecc.mjs`);
   process.exit(1);

@@ -240,6 +240,24 @@
   min-width: 56rem;
 }
 
+/* Word layout of the ECC options: seven columns, the last one is a sentence. */
+.reliability-page .rel-table-codes {
+  min-width: 62rem;
+}
+
+.reliability-page .rel-table-codes tbody th {
+  white-space: nowrap;
+}
+
+.reliability-page .rel-table-codes td:last-child {
+  min-width: 18rem;
+}
+
+/* The I/O that ECC adds, written out per code: keep it to two lines. */
+.reliability-page .rel-table-codes td:nth-child(3) {
+  min-width: 17rem;
+}
+
 .reliability-page .rel-table-classes,
 .reliability-page .rel-table-compare {
   min-width: 36rem;
@@ -897,8 +915,8 @@ html body.reliability-page .paper-conclusion p {
 }
 
 /* ==========================================================================
-   Array and I/O figures (section 02): scheme cards, ECC I/O strips, the code-family table and the
-   array-cost table. The generator writes the markup. Lines and text follow currentColor; fills are
+   Array and I/O figures (section 02): scheme cards, ECC I/O strips and the array-cost table.
+   The generator writes the markup. Lines and text follow currentColor; fills are
    the light and mid tones of the shared engineering palette.
    ========================================================================== */
 
@@ -907,6 +925,9 @@ body.reliability-page {
   --rel-fill-cell: #bed1e2;
   --rel-fill-complement: #f3e2af;
   --rel-fill-check: #d98762;
+  --rel-fill-correction: #e9cb6b;
+  --rel-fill-flag: #8cc5b3;
+  --rel-io-ink: #17212b;
   --rel-level: #087766;
   --rel-ok: #087766;
   --rel-corrected: #075f9d;
@@ -948,7 +969,7 @@ body.reliability-page {
   border-radius: 2px;
 }
 
-.reliability-page .rel-key-data,
+.reliability-page .rel-key-user,
 .reliability-page .rel-seg-user {
   background: var(--rel-fill-user);
 }
@@ -958,9 +979,17 @@ body.reliability-page {
   box-shadow: inset 0 0 0 1px var(--rel-fill-user);
 }
 
-.reliability-page .rel-key-check,
+.reliability-page .rel-key-ecc,
 .reliability-page .rel-seg-check {
   background: var(--rel-fill-check);
+}
+
+.reliability-page .rel-key-correction {
+  background: var(--rel-fill-correction);
+}
+
+.reliability-page .rel-key-flag {
+  background: var(--rel-fill-flag);
 }
 
 /* ---------- Scheme cards: one I/O slice per scheme ---------- */
@@ -1183,20 +1212,42 @@ body.reliability-page {
   height: auto;
 }
 
-.reliability-page .rel-io-data {
+.reliability-page .rel-io-user {
   fill: var(--rel-fill-user);
   stroke: none;
 }
 
-.reliability-page .rel-io-check {
+.reliability-page .rel-io-ecc {
   fill: var(--rel-fill-check);
   stroke: none;
 }
 
+.reliability-page .rel-io-correction {
+  fill: var(--rel-fill-correction);
+  stroke: none;
+}
+
+.reliability-page .rel-io-flag {
+  fill: var(--rel-fill-flag);
+  stroke: none;
+}
+
+/* The fills are the same in the day and night themes, so the marks use a fixed dark ink. */
 .reliability-page .rel-io-mark {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
+  stroke: var(--rel-io-ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reliability-page .rel-io-legend {
+  margin: 0.6rem 0 0;
+}
+
+.reliability-page .rel-io-legend b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .reliability-page .rel-io-stats {
@@ -1251,17 +1302,7 @@ body.reliability-page {
   border-top-color: var(--rel-error);
 }
 
-/* ---------- Code-family and array-cost tables ---------- */
-
-.reliability-page .rel-table-family {
-  min-width: 56rem;
-}
-
-.reliability-page .rel-table-family .rel-family-current > th,
-.reliability-page .rel-table-family .rel-family-current > td {
-  background: var(--rel-tint);
-  font-weight: 600;
-}
+/* ---------- Array-cost table ---------- */
 
 .reliability-page .rel-table-cost {
   min-width: 60rem;

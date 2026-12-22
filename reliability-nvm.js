@@ -26,7 +26,8 @@ const PROBABILITY_OUTPUTS = {
 
 const TEXT_OUTPUTS = {
   relOutCode: result => `(${result.code.n},${result.code.k})`,
-  relOutParity: result => String(result.code.parity),
+  // I/O that ECC adds to the word: check bits + overall parity bit + ECC flag.
+  relOutParity: result => (result.code.parity ? `${result.code.parity} = ${result.code.ecc} + ${result.code.correction} + ${result.code.flag}` : '0'),
   relOutCorrect: result => String(result.code.correct),
   relOutDetect: result => String(result.code.detect),
   relOutCellsBit: result => `${result.cells.perStoredBit} · ${result.cells.code}`,
