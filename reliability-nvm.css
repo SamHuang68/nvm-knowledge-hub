@@ -1393,3 +1393,908 @@ body.reliability-page {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Overview figures (section 02): one failed cell, bit errors in a word, and the
+   array of one word at one scale. The generator writes the markup and all text
+   is HTML. On wide screens each figure is a grid under a header row. Below the
+   breakpoint every row becomes a card and each box shows its own label.
+   The tints are opaque light colours: literature-paper.js treats a translucent
+   dark colour as a dark panel and replaces it with the paper colour. It leaves
+   borders alone, and textless marks only up to 24px high.
+   ========================================================================== */
+
+body.reliability-page {
+  --rel-good-tint: #e7f0eb;
+  --rel-bad-tint: #f7e9e5;
+  --rel-warn-tint: #f3e8df;
+  --rel-corrected-tint: #e2eaee;
+}
+
+.reliability-page .rel-figure {
+  margin: 1.5rem 0 2.5rem;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--rel-line);
+  border-radius: 14px;
+}
+
+/* The question, the conclusion as the heading, then what the conclusion costs. */
+.reliability-page .rel-figure-head {
+  margin-bottom: 1.2rem;
+}
+
+.reliability-page .rel-figure-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.reliability-page .rel-figure h4 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.reliability-page .rel-figure-lede {
+  max-width: 84ch;
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.reliability-page .rel-figure-notes {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 100ch;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rel-label-size);
+  line-height: 1.6;
+}
+
+.reliability-page .rel-figure-notes sub,
+.reliability-page .rel-figure-notes sup,
+.reliability-page .rel-fm-rownote sub {
+  line-height: 0;
+}
+
+.reliability-page .rel-fm-legend,
+.reliability-page .rel-em-legend,
+.reliability-page .rel-am-legend {
+  margin: 0 0 1rem;
+}
+
+/* The drawn marks keep their fills where the browser would drop backgrounds. */
+.reliability-page .rel-figure .rel-legend i,
+.reliability-page .rel-fm-c,
+.reliability-page .rel-fm-squares i,
+.reliability-page .rel-em-word i {
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+/* ---------- Shared grid: header row, row head, boxes ---------- */
+
+.reliability-page .rel-fm-grid,
+.reliability-page .rel-em-grid,
+.reliability-page .rel-am-grid {
+  display: grid;
+  border-top: 1px solid var(--rel-line);
+}
+
+.reliability-page .rel-fm-grid {
+  grid-template-columns: minmax(8rem, 0.85fr) repeat(2, minmax(0, 1.5fr)) minmax(0, 1.05fr) minmax(0, 1.2fr);
+}
+
+.reliability-page .rel-em-grid {
+  grid-template-columns: minmax(7.5rem, 0.8fr) repeat(var(--rel-em-counts), minmax(0, 1fr)) minmax(0, 1.8fr);
+}
+
+.reliability-page .rel-am-grid {
+  grid-template-columns: minmax(8rem, 11.5rem) minmax(0, 1fr);
+}
+
+.reliability-page .rel-fm-head,
+.reliability-page .rel-em-head,
+.reliability-page .rel-am-head,
+.reliability-page .rel-fm-row,
+.reliability-page .rel-em-row,
+.reliability-page .rel-am-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--rel-line);
+}
+
+.reliability-page .rel-fm-head,
+.reliability-page .rel-em-head,
+.reliability-page .rel-am-head {
+  background: var(--rel-tint);
+}
+
+.reliability-page .rel-col-head {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  line-height: 1.45;
+}
+
+.reliability-page .rel-col-head b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.reliability-page .rel-col-head small {
+  font-size: var(--rel-label-size);
+  opacity: 0.88;
+}
+
+.reliability-page .rel-row-head,
+.reliability-page .rel-fm-cell,
+.reliability-page .rel-fm-ref,
+.reliability-page .rel-fm-cost,
+.reliability-page .rel-em-cell,
+.reliability-page .rel-em-cost,
+.reliability-page .rel-am-band {
+  min-width: 0;
+  padding: 0.85rem 0.9rem 0.95rem;
+}
+
+.reliability-page .rel-fm-cell,
+.reliability-page .rel-fm-ref,
+.reliability-page .rel-fm-cost,
+.reliability-page .rel-em-cell,
+.reliability-page .rel-em-cost,
+.reliability-page .rel-am-band,
+.reliability-page .rel-am-scale,
+.reliability-page .rel-col-head + .rel-col-head {
+  border-left: 1px solid var(--rel-line-soft);
+}
+
+.reliability-page .rel-row-head h5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.reliability-page .rel-row-head h5 small {
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.reliability-page .rel-row-head p {
+  margin: 0.3rem 0 0;
+  font-size: var(--rel-label-size);
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+/* Text for assistive technology. The header row names the columns on wide screens, so the label
+   inside each box is hidden there too, and so are the ECC name and the I/O count under each band
+   of figure 3. */
+.reliability-page .rel-sr,
+.reliability-page .rel-cell-label,
+.reliability-page .rel-am-ecc,
+.reliability-page .rel-am-totals .rel-am-io {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.reliability-page .rel-ico {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reliability-page .rel-ico-dashed {
+  stroke-dasharray: 2.6 2.2;
+}
+
+.reliability-page .rel-cost-line {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.reliability-page .rel-cost-line strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.reliability-page .rel-cost-line > span {
+  display: block;
+  font-size: var(--rel-label-size);
+  opacity: 0.9;
+}
+
+/* A verdict: the mark stays to the left of its words, also when the words wrap. */
+.reliability-page .rel-fm-verdict,
+.reliability-page .rel-em-verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  line-height: 1.35;
+}
+
+.reliability-page .rel-em-verdict,
+.reliability-page .rel-fm-ref .rel-fm-verdict {
+  margin-top: 0;
+}
+
+.reliability-page .rel-fm-verdict .rel-ico,
+.reliability-page .rel-em-verdict .rel-ico {
+  margin-top: 0.13rem;
+}
+
+.reliability-page .rel-fm-verdict strong,
+.reliability-page .rel-em-verdict strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.reliability-page .rel-fm-why,
+.reliability-page .rel-em-why {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* ---------- Figure 1: one failed cell ---------- */
+
+.reliability-page .rel-fm-row > .rel-row-head {
+  grid-column: 1;
+}
+
+.reliability-page .rel-fm-cell[data-kind="loss"] {
+  grid-column: 2;
+}
+
+.reliability-page .rel-fm-cell[data-kind="disturb"] {
+  grid-column: 3;
+}
+
+.reliability-page .rel-fm-ref {
+  grid-column: 4;
+}
+
+.reliability-page .rel-fm-cost {
+  grid-column: 5;
+}
+
+.reliability-page .rel-fm-row.has-note > .rel-row-head,
+.reliability-page .rel-fm-row.has-note > .rel-fm-ref,
+.reliability-page .rel-fm-row.has-note > .rel-fm-cost {
+  grid-row: 1 / span 2;
+}
+
+/* The note under both directions carries the same warning as a box that is worse than the baseline. */
+.reliability-page .rel-fm-rownote {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.65rem;
+  border-top: 1px solid var(--rel-line-soft);
+  border-left: 1px solid var(--rel-line-soft);
+  background: var(--rel-bad-tint);
+  color: var(--rel-error);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.reliability-page .rel-fm-cell[data-verdict="tolerated"],
+.reliability-page .rel-fm-ref[data-reference="false"] {
+  background: var(--rel-good-tint);
+}
+
+.reliability-page .rel-fm-cell[data-verdict="worse"] {
+  background: var(--rel-bad-tint);
+}
+
+.reliability-page .rel-fm-story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin: 0;
+  font-size: var(--rel-label-size);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.reliability-page .rel-fm-stored {
+  flex-basis: 100%;
+  opacity: 0.88;
+}
+
+.reliability-page .rel-fm-cells,
+.reliability-page .rel-fm-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* The arrow and the read value stay together; in a narrow box the value drops under the arrow. */
+.reliability-page .rel-fm-out {
+  flex-wrap: wrap;
+  gap: 0.3rem 0.55rem;
+}
+
+/* A cell. The fills are the same in the day and night themes, so the state mark uses a fixed ink. */
+.reliability-page .rel-fm-c,
+.reliability-page .rel-legend .rel-fm-c {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: var(--rel-fill-cell);
+}
+
+.reliability-page .rel-fm-c.is-complement {
+  background: var(--rel-fill-complement);
+}
+
+.reliability-page .rel-fm-c::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin: auto;
+  border: 1.5px solid var(--rel-io-ink);
+  border-radius: 50%;
+}
+
+.reliability-page .rel-fm-c.is-on::before {
+  background: var(--rel-io-ink);
+}
+
+.reliability-page .rel-fm-c.is-failed {
+  border-color: var(--rel-error);
+  box-shadow: 0 0 0 2px var(--rel-error);
+}
+
+.reliability-page .rel-fm-bolt {
+  position: absolute;
+  top: -0.55rem;
+  left: -0.55rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--rel-error);
+}
+
+.reliability-page .rel-fm-bolt path {
+  fill: #fff;
+  stroke: none;
+}
+
+/* True side against complement side. */
+.reliability-page .rel-fm-versus {
+  flex: none;
+  width: 0;
+  height: 1.4rem;
+  margin: 0 0.15rem;
+  border-left: 1.5px solid currentColor;
+  opacity: 0.6;
+}
+
+.reliability-page .rel-fm-arrow {
+  flex: none;
+  width: 1.35rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reliability-page .rel-fm-read {
+  padding: 0.12rem 0.6rem;
+  white-space: nowrap;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: var(--rel-surface);
+  font-weight: 700;
+}
+
+.reliability-page .rel-fm-read[data-ok="true"] {
+  color: var(--rel-ok);
+}
+
+.reliability-page .rel-fm-read[data-ok="false"] {
+  color: var(--rel-error);
+}
+
+.reliability-page .rel-fm-cell[data-verdict="tolerated"] .rel-fm-verdict,
+.reliability-page .rel-fm-ref[data-reference="false"] .rel-fm-verdict {
+  color: var(--rel-ok);
+}
+
+.reliability-page .rel-fm-cell:not([data-verdict="tolerated"]) .rel-fm-verdict .rel-ico,
+.reliability-page .rel-fm-cell[data-verdict="worse"] .rel-fm-verdict,
+.reliability-page .rel-fm-cell[data-verdict="worse"] .rel-fm-tag {
+  color: var(--rel-error);
+}
+
+/* How the box compares with the baseline, on a line of its own. */
+.reliability-page .rel-fm-tag {
+  width: fit-content;
+  margin: 0.3rem 0 0;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--rel-line);
+  border-radius: 0.5rem;
+  font-size: var(--rel-label-size);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.reliability-page .rel-fm-cell[data-verdict="worse"] .rel-fm-tag {
+  border-color: currentColor;
+}
+
+.reliability-page .rel-fm-refmark {
+  flex: none;
+  padding: 0 0.3rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: var(--rel-label-size);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reliability-page .rel-fm-ref[data-reference="false"] .rel-fm-refmark {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.reliability-page .rel-fm-squares {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+}
+
+.reliability-page .rel-fm-squares i {
+  flex: 0 1 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.reliability-page .rel-fm-legend {
+  gap: 0.5rem 1.6rem;
+}
+
+/* ---------- Figure 2: bit errors in one word ---------- */
+
+.reliability-page .rel-em-cell {
+  grid-column: span var(--rel-span, 1);
+  border-top: 4px solid var(--rel-line);
+}
+
+.reliability-page .rel-em-cell[data-outcome="corrected"] {
+  border-top-color: var(--rel-corrected);
+  background: var(--rel-corrected-tint);
+}
+
+.reliability-page .rel-em-cell[data-outcome="corrected"] .rel-em-verdict {
+  color: var(--rel-corrected);
+}
+
+.reliability-page .rel-em-cell[data-outcome="detected"] {
+  border-top-color: var(--rel-warn);
+  background: var(--rel-warn-tint);
+}
+
+.reliability-page .rel-em-cell[data-outcome="detected"] .rel-em-verdict {
+  color: var(--rel-warn);
+}
+
+.reliability-page .rel-em-cell[data-outcome="beyond"],
+.reliability-page .rel-em-cell[data-outcome="silent"] {
+  border-top-color: var(--rel-error);
+}
+
+.reliability-page .rel-em-cell[data-outcome="beyond"] {
+  border-top-style: dashed;
+}
+
+.reliability-page .rel-em-cell[data-outcome="silent"] {
+  background: var(--rel-bad-tint);
+}
+
+.reliability-page .rel-em-cell[data-outcome="beyond"] .rel-em-verdict,
+.reliability-page .rel-em-cell[data-outcome="silent"] .rel-em-verdict {
+  color: var(--rel-error);
+}
+
+.reliability-page .rel-em-word {
+  display: flex;
+  gap: 2px;
+}
+
+.reliability-page .rel-em-word i {
+  width: 4px;
+  height: 1rem;
+  border-radius: 1px;
+  background: var(--rel-fill-user);
+}
+
+.reliability-page .rel-em-word .is-error {
+  background: var(--rel-error);
+}
+
+/* ---------- Figures 2 and 3: the cells of a word ---------- */
+
+/* One stroke per run of cells. The generator hands over the cell size and the dashes that follow
+   its column grid, so the boxes drawn are the cells counted. */
+.reliability-page .rel-am-array {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The I/O strip of figure 2: one bar per I/O. */
+.reliability-page .rel-am-array.rel-am-strip {
+  height: 0.95rem;
+}
+
+.reliability-page .rel-am-array path {
+  fill: none;
+  stroke-width: var(--rel-cell);
+  stroke-dasharray: var(--rel-dashes);
+  stroke-linecap: butt;
+}
+
+.reliability-page .rel-am-user {
+  stroke: var(--rel-fill-user);
+}
+
+.reliability-page .rel-am-extra {
+  stroke: var(--rel-fill-cell);
+}
+
+.reliability-page .rel-am-check {
+  stroke: var(--rel-fill-check);
+}
+
+.reliability-page .rel-am-array .rel-am-mark,
+.reliability-page .rel-am-array .rel-am-tick {
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.reliability-page .rel-am-array .rel-am-mark {
+  stroke: var(--rel-io-ink);
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+}
+
+.reliability-page .rel-am-array .rel-am-tick {
+  stroke: currentColor;
+  stroke-width: 1.5px;
+}
+
+.reliability-page .rel-am-key-check {
+  background-image: linear-gradient(135deg, transparent 44%, var(--rel-io-ink) 44%, var(--rel-io-ink) 56%, transparent 56%);
+}
+
+.reliability-page .rel-legend .rel-am-key-tick {
+  width: 0;
+  margin: 0 0.4rem;
+  border-left: 1.5px solid currentColor;
+  border-radius: 0;
+}
+
+/* The header labels and the numbers under each band sit in columns that end at the lines. */
+.reliability-page .rel-am-scale,
+.reliability-page .rel-am-totals {
+  display: grid;
+  grid-template-columns: var(--rel-am-cols);
+  margin: 0;
+  list-style: none;
+  text-align: right;
+}
+
+.reliability-page .rel-am-scale {
+  align-items: end;
+  padding: 0 0.9rem;
+}
+
+.reliability-page .rel-am-totals {
+  padding: 0;
+}
+
+.reliability-page .rel-am-scale > span,
+.reliability-page .rel-am-totals > li {
+  display: grid;
+  justify-content: end;
+  justify-items: end;
+  min-width: 0;
+  padding: 0.35rem 0.45rem 0.4rem 0;
+  border-right: 1.5px solid currentColor;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.reliability-page .rel-am-scale > span {
+  align-content: end;
+  gap: 0.05rem;
+  padding-top: 0.7rem;
+}
+
+.reliability-page .rel-am-scale b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.reliability-page .rel-am-scale small,
+.reliability-page .rel-am-share,
+.reliability-page .rel-am-keys {
+  font-size: var(--rel-label-size);
+}
+
+.reliability-page .rel-am-scale small,
+.reliability-page .rel-am-keys {
+  opacity: 0.9;
+}
+
+/* Two lines of numbers under a band, with their names at the left end of the lines. */
+.reliability-page .rel-am-data {
+  --rel-am-rows: 1.7rem 1.3rem;
+  display: grid;
+}
+
+.reliability-page .rel-am-data > * {
+  grid-area: 1 / 1;
+}
+
+.reliability-page .rel-am-keys,
+.reliability-page .rel-am-totals > li {
+  grid-template-rows: var(--rel-am-rows);
+  align-items: center;
+}
+
+.reliability-page .rel-am-keys {
+  display: grid;
+  justify-self: start;
+  margin: 0;
+  padding: 0.35rem 0 0.4rem;
+  line-height: 1.3;
+}
+
+.reliability-page .rel-am-keys .rel-am-io {
+  display: none;
+}
+
+.reliability-page .rel-am-totals {
+  font-variant-numeric: tabular-nums;
+}
+
+.reliability-page .rel-am-totals strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------- Narrower screens: one card per row ---------- */
+
+@media (max-width: 62rem) {
+  .reliability-page .rel-fm-head,
+  .reliability-page .rel-em-head,
+  .reliability-page .rel-am-head {
+    display: none;
+  }
+
+  .reliability-page .rel-fm-grid,
+  .reliability-page .rel-em-grid,
+  .reliability-page .rel-am-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    border-top: 0;
+  }
+
+  .reliability-page .rel-fm-row,
+  .reliability-page .rel-em-row,
+  .reliability-page .rel-am-row {
+    grid-column: auto;
+    overflow: hidden;
+    border: 1px solid var(--rel-line);
+    border-radius: 12px;
+  }
+
+  .reliability-page .rel-fm-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reliability-page .rel-am-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The boxes of a card wrap; a box that covers more error counts takes more of the spare width. */
+  .reliability-page .rel-em-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .reliability-page .rel-em-row > .rel-row-head,
+  .reliability-page .rel-em-cost {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+  }
+
+  .reliability-page .rel-em-cell {
+    box-sizing: border-box;
+    flex: var(--rel-span, 1) 1 8rem;
+    border-left: 0;
+  }
+
+  .reliability-page .rel-fm-row > .rel-row-head,
+  .reliability-page .rel-fm-row.has-note > .rel-row-head,
+  .reliability-page .rel-fm-rownote {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .reliability-page .rel-fm-cell[data-kind],
+  .reliability-page .rel-fm-ref,
+  .reliability-page .rel-fm-cost,
+  .reliability-page .rel-fm-row.has-note > .rel-fm-ref,
+  .reliability-page .rel-fm-row.has-note > .rel-fm-cost {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .reliability-page .rel-fm-row > .rel-row-head,
+  .reliability-page .rel-em-row > .rel-row-head,
+  .reliability-page .rel-am-row > .rel-row-head {
+    background: var(--rel-tint);
+  }
+
+  .reliability-page .rel-fm-cell,
+  .reliability-page .rel-fm-ref,
+  .reliability-page .rel-fm-cost,
+  .reliability-page .rel-fm-rownote,
+  .reliability-page .rel-em-cost,
+  .reliability-page .rel-am-band {
+    border-top: 1px solid var(--rel-line-soft);
+  }
+
+  .reliability-page .rel-fm-cell[data-kind="loss"],
+  .reliability-page .rel-fm-ref,
+  .reliability-page .rel-fm-rownote,
+  .reliability-page .rel-em-cost,
+  .reliability-page .rel-am-band {
+    border-left: 0;
+  }
+
+  .reliability-page .rel-cell-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 0.55rem;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: var(--rel-label-size);
+    font-weight: 700;
+    line-height: 1.4;
+    opacity: 0.88;
+  }
+
+  .reliability-page .rel-cell-label span span {
+    white-space: nowrap;
+  }
+
+  /* Figure 3: the numbers no longer fit under the lines, so each card lists them in a small
+     table, one row per ECC option. */
+  .reliability-page .rel-am-data {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .reliability-page .rel-am-keys,
+  .reliability-page .rel-am-totals > li {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 1.3fr;
+    grid-template-rows: none;
+    justify-content: stretch;
+    justify-items: end;
+    column-gap: 0.4rem;
+    max-width: 26rem;
+    padding: 0.3rem 0;
+    border-right: 0;
+  }
+
+  .reliability-page .rel-am-keys {
+    align-items: end;
+    border-bottom: 1px solid var(--rel-line-soft);
+    text-align: right;
+  }
+
+  .reliability-page .rel-am-keys .rel-am-io {
+    display: block;
+    grid-column: 2;
+  }
+
+  .reliability-page .rel-am-totals {
+    display: block;
+  }
+
+  .reliability-page .rel-am-totals > li {
+    align-items: baseline;
+  }
+
+  .reliability-page .rel-am-ecc,
+  .reliability-page .rel-am-totals .rel-am-io {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    font-size: var(--rel-label-size);
+  }
+
+  .reliability-page .rel-am-ecc {
+    justify-self: start;
+    font-weight: 700;
+  }
+}
+
+/* Phones: tighter boxes, so the two failure directions still sit side by side. */
+@media (max-width: 34rem) {
+  .reliability-page .rel-fm-cell,
+  .reliability-page .rel-fm-ref,
+  .reliability-page .rel-fm-cost {
+    padding: 0.7rem 0.65rem 0.8rem;
+  }
+
+  .reliability-page .rel-fm-c,
+  .reliability-page .rel-legend .rel-fm-c {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .reliability-page .rel-fm-versus {
+    height: 1.2rem;
+  }
+}
+
+/* Very narrow phones: the two failure directions stack. */
+@media (max-width: 23rem) {
+  .reliability-page .rel-fm-cell[data-kind] {
+    grid-column: 1 / -1;
+    border-left: 0;
+  }
+}

@@ -731,17 +731,18 @@ const IO_ROLES = [
   { key: 'flag', label: ['ECC flag', 'ECC flag'], count: code => code.flag, mark: x => `M${x + 2.5} 12V4H${x + 6}L${x + 4.6} 5.8L${x + 6} 7.6H${x + 2.5}` },
 ];
 const IO_HEIGHT = 16;
+// Left edge of I/O column `index`: 8 wide, 1 apart, and 4 more between groups of eight.
+const ioPosition = index => index * 9 + Math.floor(index / 8) * 4;
 
 function ioStrip(code, slots) {
-  const position = index => index * 9 + Math.floor(index / 8) * 4;
   let index = 0;
   const cells = IO_ROLES.flatMap(role => Array.from({ length: role.count(code) }, () => {
-    const x = position(index);
+    const x = ioPosition(index);
     index += 1;
     return `<rect class="rel-io-${role.key}" x="${x}" y="0" width="8" height="${IO_HEIGHT}" rx="1"/>${role.mark ? `<path class="rel-io-mark" d="${role.mark(x)}"/>` : ''}`;
   })).join('');
   assert.equal(index, code.n, 'the strip draws every I/O of the word');
-  return `<svg class="rel-io-strip" viewBox="0 0 ${position(slots - 1) + 8} ${IO_HEIGHT}" ${SVG_ATTRIBUTES}>${cells}</svg>`;
+  return `<svg class="rel-io-strip" viewBox="0 0 ${ioPosition(slots - 1) + 8} ${IO_HEIGHT}" ${SVG_ATTRIBUTES}>${cells}</svg>`;
 }
 
 // The roles present in one word, with their I/O counts, in the order of the strip.
@@ -764,13 +765,22 @@ const CAPABILITY_LABELS = {
   dected: ['Corrects 2 bit errors · detects 3', '更正 2 個位元錯誤 · 偵測 3 個'],
 };
 
-// What the decoder does with 0, 1, 2 ... bit errors in a word, read off correct and detect.
+// What the decoder does with 1, 2, 3 ... bit errors in a word, read off correct and detect. The
+// last step has no upper end.
+function outcomeSteps(code) {
+  const steps = [];
+  if (code.correct > 0) steps.push({ from: 1, to: code.correct, outcome: 'corrected' });
+  if (code.detect > code.correct) steps.push({ from: code.correct + 1, to: code.detect, outcome: 'detected' });
+  steps.push({ from: code.detect + 1, to: Infinity, outcome: code.detect > 0 ? 'beyond' : 'silent' });
+  return steps;
+}
+
 function errorLadder(code) {
-  const range = (from, to) => (from === to ? String(from) : `${from}–${to}`);
-  const steps = [{ count: '0', outcome: 'ok', plural: true }];
-  if (code.correct > 0) steps.push({ count: range(1, code.correct), outcome: 'corrected', plural: code.correct > 1 });
-  if (code.detect > code.correct) steps.push({ count: range(code.correct + 1, code.detect), outcome: 'detected', plural: true });
-  steps.push({ count: `≥ ${code.detect + 1}`, outcome: code.detect > 0 ? 'beyond' : 'silent', plural: code.detect > 0 });
+  const range = (from, to) => (to === Infinity ? `≥ ${from}` : from === to ? String(from) : `${from}–${to}`);
+  const steps = [
+    { count: '0', outcome: 'ok', plural: true },
+    ...outcomeSteps(code).map(step => ({ count: range(step.from, step.to), outcome: step.outcome, plural: step.from > 1 || (step.to > 1 && step.to !== Infinity) })),
+  ];
   return steps.map(step => {
     const [en, zh] = OUTCOME_LABELS[step.outcome];
     return `<li data-outcome="${step.outcome}"><span>${bi(`${step.count} bit ${step.plural ? 'errors' : 'error'}`, `${step.count} 個位元錯誤`)}</span><strong>${bi(en, zh)}</strong></li>`;
@@ -843,7 +853,548 @@ ${groups}
         </table>`);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Overview figures. They answer the two questions a reader brings to this section: which failure
+// does a scheme or a code absorb, and what does it cost in cells and I/O. Every verdict is read
+// off the read circuits and the code parameters above, and every count is one the tables print.
+// The heading of a figure states its conclusion. Labels are HTML; the drawings hold shapes only.
+
+const ICONS = {
+  check: '<circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/>',
+  cross: '<circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/>',
+  flag: '<path d="M4 14.8V1.6M4 2.4h8.6l-2.4 2.9 2.4 2.9H4"/>',
+  open: '<circle class="rel-ico-dashed" cx="8" cy="8" r="6.9"/><path d="M8 4.2v4.6M8 11.3v.5"/>',
+};
+const icon = name => `<svg class="rel-ico" viewBox="0 0 16 16" ${SVG_ATTRIBUTES}>${ICONS[name]}</svg>`;
+const ARROW = `<svg class="rel-fm-arrow" viewBox="0 0 22 12" ${SVG_ATTRIBUTES}><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg>`;
+// The failed cell carries a bolt, so a cross always means a wrong bit.
+const FAILED_MARK = `<svg class="rel-fm-bolt" viewBox="0 0 12 12" ${SVG_ATTRIBUTES}><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg>`;
+const capital = sentence => sentence[0].toUpperCase() + sentence.slice(1);
+const tidy = value => String(Number(value.toFixed(3)));
+const shownValue = shown => `<span data-value="${shown.text}">${shown.html}</span>`;
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+// Text for assistive technology only.
+const unseen = content => `<span class="rel-sr">${content}</span>`;
+
+function figureFrame(id, name, question, title, lede, body, notes) {
+  const noteItems = notes.map(([en, zh]) => `            <li>${bi(en, zh)}</li>`).join('\n');
+  return `        <figure class="rel-figure rel-figure-${name}" aria-labelledby="${id}">
+          <header class="rel-figure-head">
+            <p class="rel-figure-kicker">${bi(question[0], question[1])}</p>
+            <h4 id="${id}">${bi(title[0], title[1])}</h4>
+            <p class="rel-figure-lede">${bi(lede[0], lede[1])}</p>
+          </header>
+${body}
+          <ul class="rel-figure-notes">
+${noteItems}
+          </ul>
+        </figure>`;
+}
+
+// The I/O that each code adds, by role, in the words of the I/O cards.
+function eccCompositionNote() {
+  const coded = ECC_OPTIONS.filter(option => option.n > option.k);
+  const lowerFirst = label => (/^[A-Z][a-z]/u.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
+  const parts = coded.map(option => {
+    const added = option.n - option.k;
+    const roles = IO_ROLES.filter(role => role.key !== 'user' && role.count(option) > 0);
+    assert.equal(roles.reduce((sum, role) => sum + role.count(option), 0), added, `${option.id}: the roles must add up to the I/O that ECC adds`);
+    return [
+      `the ${added} I/O that ${ECC_LABELS[option.id].en} adds are ${roles.map(role => plural(role.count(option), lowerFirst(role.label[0]))).join(' + ')}`,
+      `${ECC_LABELS[option.id].zh} 增加的 ${added} 個 I/O 是 ${roles.map(role => `${role.count(option)} 個${/^[A-Za-z]/u.test(role.label[1]) ? ' ' : ''}${role.label[1]}`).join(' + ')}`,
+    ];
+  });
+  const flags = new Set(coded.map(option => option.flag));
+  assert.equal(flags.size, 1, 'every code stores the same number of ECC flags');
+  const [flag] = flags;
+  return [
+    `In the model of this page, ${parts.map(part => part[0]).join(', and ')}. A design whose ECC flag is a decoder output and not a stored bit has ${flag} I/O fewer per word.`,
+    `本頁模型中，${parts.map(part => part[1]).join('；')}。ECC flag 若是解碼器的輸出而不是儲存位元，每個字組少 ${flag} 個 I/O。`,
+  ];
+}
+
+// ---- Figure 1: one failed cell at a time, through the literal read circuit ----
+
+// `flips` is the stored state of the cell that fails; `storedBit` is the stored value drawn.
+const FAILURE_KINDS = [
+  {
+    id: 'loss', flips: 1, storedBit: 1, symbol: 'p',
+    title: ['Programmed-state loss', '已燒錄態流失'],
+    reads: ['a programmed cell reads as unprogrammed', '已燒錄的胞讀成未燒錄'],
+  },
+  {
+    id: 'disturb', flips: 0, storedBit: 0, symbol: 'q',
+    title: ['False conduction', '未燒錄胞誤導通'],
+    reads: ['an unprogrammed cell reads as programmed', '未燒錄的胞讀成已燒錄'],
+  },
+];
+const EQUAL_VOTE = { programmed: 1, unprogrammed: 1 };
+const FIRST_ORDER_PROBE = 1e-4; // p or q at which a fault count is compared with the closed form
+
+function singleCellFaults(schemeId, kind) {
+  const circuit = READ_CIRCUITS[schemeId];
+  return [1, 0].flatMap(bit => {
+    const layout = circuit.layout(bit);
+    return layout.flatMap((programmed, index) => {
+      if (programmed !== kind.flips) return [];
+      const conducting = layout.map((state, at) => (at === index ? 1 - state : state));
+      const read = circuit.decide(conducting, EQUAL_VOTE);
+      return [{ bit, index, conducting, read, fails: read !== bit }];
+    });
+  });
+}
+
+// failing: single-cell faults of this kind that fail the bit, for the stored value with the most.
+function failureCoverage(scheme) {
+  const kinds = FAILURE_KINDS.map(kind => {
+    const faults = singleCellFaults(scheme.id, kind);
+    const perBit = [1, 0].map(bit => faults.filter(fault => fault.bit === bit));
+    for (const own of perBit) {
+      assert.ok(own.every(fault => fault.fails) || own.every(fault => !fault.fails), `${scheme.id}/${kind.id}: cells of one stored value must fail alike`);
+    }
+    const failing = Math.max(...perBit.map(own => own.filter(fault => fault.fails).length));
+    const lossOnly = kind.id === 'loss';
+    const closed = bitFailure(scheme.id, lossOnly ? FIRST_ORDER_PROBE : 0, lossOnly ? 0 : FIRST_ORDER_PROBE, { voteWeighting: 'equal' });
+    assert.ok(Math.abs(closed.worst - failing * FIRST_ORDER_PROBE) <= 10 * FIRST_ORDER_PROBE ** 2, `${scheme.id}/${kind.id}: ${failing} failing single-cell faults disagree with the closed form ${closed.worst}`);
+    const example = faults.find(fault => fault.bit === kind.storedBit);
+    assert.ok(example, `${scheme.id}/${kind.id}: no cell of that state when ${kind.storedBit} is stored`);
+    assert.equal(example.fails, failing > 0, `${scheme.id}/${kind.id}: the drawn fault must show the verdict`);
+    return { kind, faults, failing, example };
+  });
+  // Both directions hit the same stored value when one bit holds a programmed and an unprogrammed cell.
+  const adds = [1, 0].some(bit => kinds.every(entry => entry.faults.some(fault => fault.bit === bit && fault.fails)));
+  return { kinds, adds };
+}
+
+function cellRoles(schemeId) {
+  const figure = SCHEME_FIGURES[schemeId];
+  const roles = figure.vote
+    ? figure.vote.map(() => 'true')
+    : [...figure.trueCells.map(() => 'true'), ...figure.complementCells.map(() => 'complement')];
+  assert.deepEqual(roles.map(role => (role === 'true' ? 1 : 0)), READ_CIRCUITS[schemeId].layout(1), `${schemeId}: the drawing and the read circuit disagree on the complement cells`);
+  return roles;
+}
+const usesReference = schemeId => Boolean(SCHEME_FIGURES[schemeId].vote || SCHEME_FIGURES[schemeId].reference);
+
+// What a sentence may quote from the drawn fault: the read value, the cells that conduct on each
+// side, and the state of the cells that did not fail.
+const STATE_WORDS = { 1: ['programmed', '已燒錄'], 0: ['unprogrammed', '未燒錄'] };
+function faultFacts(schemeId, example) {
+  const roles = cellRoles(schemeId);
+  const conductingOn = role => example.conducting.filter((state, index) => state === 1 && roles[index] === role).length;
+  const others = example.conducting.filter((_, index) => index !== example.index);
+  if (SCHEME_FIGURES[schemeId].vote) assert.ok(others.every(state => state === example.bit), `${schemeId}: the cells that did not fail read as stored`);
+  return { read: example.read, trueOn: conductingOn('true'), complementOn: conductingOn('complement'), others: others.length, intact: STATE_WORDS[example.bit] };
+}
+
+// One sentence per drawn fault. `fails` restates the verdict and is checked against the circuit.
+const voteStory = fact => [
+  `The other ${fact.others} cells read ${fact.intact[0]}, so the vote still gives ${fact.read}.`,
+  `另外 ${fact.others} 胞讀成${fact.intact[1]}，多數決仍判 ${fact.read}。`,
+];
+const FAILURE_STORIES = {
+  single: {
+    loss: { fails: true, text: fact => [`The only cell stops conducting, so the bit reads ${fact.read}.`, `唯一的胞不導通，位元讀成 ${fact.read}。`] },
+    disturb: { fails: true, text: fact => [`The only cell conducts, so the bit reads ${fact.read}.`, `唯一的胞誤導通，位元讀成 ${fact.read}。`] },
+  },
+  redundant: {
+    loss: { fails: false, text: () => ['The other cell still conducts, so the read value holds.', '另一胞仍然導通，讀出值不變。'] },
+    disturb: { fails: true, text: fact => [`Either cell conducting is enough to read ${fact.read}.`, `兩胞中任何一胞誤導通，位元就讀成 ${fact.read}。`] },
+  },
+  differential: {
+    loss: { fails: true, text: () => ['Neither side conducts. The comparison is indeterminate and counts as a failure.', '兩端都不導通，無法判定，視為失效。'] },
+    disturb: { fails: true, text: () => ['Both sides conduct. The comparison is indeterminate and counts as a failure.', '兩端都導通，無法判定，視為失效。'] },
+  },
+  'differential-redundant': {
+    loss: {
+      fails: false,
+      text: fact => [
+        `The true side still has ${fact.trueOn} conducting ${fact.trueOn === 1 ? 'cell' : 'cells'} and the complement side ${fact.complementOn}, so the bit still reads ${fact.read}.`,
+        `真值側還有 ${fact.trueOn} 胞導通，互補側 ${fact.complementOn} 胞，仍讀出 ${fact.read}。`,
+      ],
+    },
+    disturb: {
+      fails: false,
+      text: fact => [
+        `The true side has ${fact.trueOn} conducting ${fact.trueOn === 1 ? 'cell' : 'cells'} against ${fact.complementOn} on the complement side, so the bit still reads ${fact.read}.`,
+        `真值側只有 ${fact.trueOn} 胞誤導通，互補側有 ${fact.complementOn} 胞導通，仍讀出 ${fact.read}。`,
+      ],
+    },
+  },
+  tmr: {
+    loss: { fails: false, text: voteStory },
+    disturb: { fails: false, text: voteStory },
+  },
+};
+const REFERENCE_NOTES = {
+  single: ['The cell current is compared with a reference.', '胞電流與參考準位比較。'],
+  redundant: ['The summed current of the two cells is compared with a reference.', '兩胞電流相加後與參考準位比較。'],
+  tmr: ['Each of the three cells is compared with a reference.', '三胞各自與參考準位比較。'],
+};
+const READ_LABELS = { 1: ['Reads 1', '讀出 1'], 0: ['Reads 0', '讀出 0'], null: ['Indeterminate', '無法判定'] };
+
+function cellGlyph(role, conducting, failed) {
+  return `<i class="rel-fm-c${role === 'complement' ? ' is-complement' : ''}${conducting ? ' is-on' : ''}${failed ? ' is-failed' : ''}">${failed ? FAILED_MARK : ''}</i>`;
+}
+
+function storyDrawing(schemeId, example) {
+  const roles = cellRoles(schemeId);
+  const cells = roles.map((role, index) => {
+    const divider = index > 0 && roles[index - 1] !== role ? '<i class="rel-fm-versus"></i>' : '';
+    return `${divider}${cellGlyph(role, example.conducting[index], index === example.index)}`;
+  }).join('');
+  const [readEn, readZh] = READ_LABELS[String(example.read)];
+  return `<p class="rel-fm-story"><span class="rel-fm-stored">${bi(`Stores ${example.bit}`, `存入 ${example.bit}`)}</span><span class="rel-fm-cells" aria-hidden="true">${cells}</span><span class="rel-fm-out">${ARROW}<span class="rel-fm-read" data-ok="${!example.fails}">${bi(readEn, readZh)}</span></span></p>`;
+}
+
+function renderFailureFigure() {
+  const baseline = SCHEMES[0];
+  assert.equal(baseline.id, 'single', 'the first scheme is the baseline of the figure');
+  const baselineCode = cellCode(baseline.id);
+  const coverage = new Map(SCHEMES.map(scheme => [scheme.id, failureCoverage(scheme)]));
+  const symmetric = cases.find(entry => entry.id === 'symmetric');
+  assert.equal(symmetric.rho, 1, 'the row note quotes the symmetric case as q = p');
+  const symmetricBit = schemeId => caseRow(symmetric, schemeId).bit;
+  // Whole-number ratio of P_bit to the baseline in the symmetric case, at the figure's p.
+  const symmetricRatio = schemeId => {
+    const ratio = symmetricBit(schemeId).worst[FIGURE_P_INDEX] / symmetricBit(baseline.id).worst[FIGURE_P_INDEX];
+    assert.ok(Math.abs(ratio - Math.round(ratio)) < 1e-3, `${schemeId}: P_bit ratio to the baseline must be a whole number to first order`);
+    return Math.round(ratio);
+  };
+  const verdictOf = (scheme, entry) => {
+    const reference = coverage.get(baseline.id).kinds.find(item => item.kind.id === entry.kind.id).failing;
+    if (entry.failing === 0) return { id: 'tolerated' };
+    if (scheme.id === baseline.id) return { id: 'baseline' };
+    if (entry.failing === reference) return { id: 'same' };
+    assert.ok(entry.failing > reference && entry.failing % reference === 0, `${scheme.id}/${entry.kind.id}: unexpected fault count`);
+    return { id: 'worse', factor: entry.failing / reference };
+  };
+  // The tag speaks of one direction only: the other failure probability is taken as zero.
+  const verdictLines = verdict => {
+    if (verdict.id === 'tolerated') return `<p class="rel-fm-verdict">${icon('check')}<strong>${bi('Tolerates 1 cell', '容忍 1 胞')}</strong></p>`;
+    const tag = {
+      baseline: ['Baseline', '比較基準'],
+      same: [`Same probability as ${baselineCode} in this direction`, `此方向的機率與 ${baselineCode} 相同`],
+      worse: [`About ${verdict.factor}× the ${baselineCode} probability in this direction †`, `此方向的機率約為 ${baselineCode} 的 ${verdict.factor} 倍 †`],
+    }[verdict.id];
+    return `<p class="rel-fm-verdict">${icon('cross')}<strong>${bi('Bit fails', '位元失效')}</strong></p>
+                <p class="rel-fm-tag">${bi(tag[0], tag[1])}</p>`;
+  };
+
+  const verdicts = new Map();
+  const flagged = []; // schemes whose symmetric-case P_bit is a multiple of the baseline
+  const rows = SCHEMES.map(scheme => {
+    const label = SCHEME_LABELS[scheme.id];
+    const { kinds, adds } = coverage.get(scheme.id);
+    const cells = kinds.map(entry => {
+      const verdict = verdictOf(scheme, entry);
+      verdicts.set(`${scheme.id}/${entry.kind.id}`, verdict);
+      const story = FAILURE_STORIES[scheme.id][entry.kind.id];
+      assert.equal(story.fails, entry.example.fails, `${scheme.id}/${entry.kind.id}: the sentence and the circuit disagree`);
+      if (verdict.id === 'worse') assert.equal(symmetricRatio(scheme.id), verdict.factor, `${scheme.id}: the fault count and the symmetric case disagree`);
+      const [storyEn, storyZh] = story.text(faultFacts(scheme.id, entry.example));
+      return `              <div class="rel-fm-cell" data-kind="${entry.kind.id}" data-verdict="${verdict.id}">
+                <p class="rel-cell-label">${bi(`${entry.kind.title[0]} · <span>probability ${entry.kind.symbol}</span>`, `${entry.kind.title[1]} · <span>機率 ${entry.kind.symbol}</span>`)}</p>
+                ${storyDrawing(scheme.id, entry.example)}
+                ${verdictLines(verdict)}
+                <p class="rel-fm-why">${bi(storyEn, storyZh)}</p>
+              </div>`;
+    }).join('\n');
+    const worse = kinds.some(entry => verdictOf(scheme, entry).id === 'worse');
+    if (worse || adds) flagged.push(scheme);
+    const rowNote = adds
+      ? `\n              <p class="rel-fm-rownote">${bi(`Every bit holds one programmed and one unprogrammed cell, so the two failure probabilities add: at q = p, P<sub>bit</sub> is about ${symmetricRatio(scheme.id)}× that of ${baselineCode}. †`, `每個位元都有一顆已燒錄胞與一顆未燒錄胞，兩個方向的失效機率相加：q = p 時，P<sub>bit</sub> 約為 ${baselineCode} 的 ${symmetricRatio(scheme.id)} 倍。†`)}</p>`
+      : '';
+    const reference = usesReference(scheme.id);
+    const referenceNote = reference ? REFERENCE_NOTES[scheme.id] : ['Reference-margin failures disappear. ‡', '參考裕度造成的失效消失。‡'];
+    assert.ok(referenceNote, `${scheme.id}: missing reference note`);
+    const share = 1 / scheme.cells;
+    const squares = Array.from({ length: scheme.cells }, (_, index) => `<i class="${index === 0 ? 'rel-seg-user' : 'rel-seg-extra'}"></i>`).join('');
+    return `            <article class="rel-fm-row${adds ? ' has-note' : ''}" data-scheme="${scheme.id}">
+              <header class="rel-row-head"><h5><span class="rel-code">${cellCode(scheme.id)}</span> <span>${bi(label.en, label.zh)}</span></h5><p>${bi(capital(label.noteEn), label.noteZh)}</p></header>
+${cells}${rowNote}
+              <div class="rel-fm-ref" data-reference="${reference}">
+                <p class="rel-cell-label">${bi('Reference', '參考準位')}</p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong>${reference ? bi('Needs a reference', '需要參考準位') : bi('No reference', '不需要參考準位')}</strong></p>
+                <p class="rel-fm-why">${bi(referenceNote[0], referenceNote[1])}</p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label">${bi('Cost · cells per user bit', '代價 · 每使用者位元胞數')}</p>
+                <p class="rel-fm-squares" aria-hidden="true">${squares}</p>
+                <p class="rel-cost-line"><strong>${bi(plural(scheme.cells, 'cell'), `${scheme.cells} 胞`)}</strong><span>${bi(`User bits in the same array: ${percentShort(share)}`, `同面積可存的使用者位元 ${percentShort(share)}`)}</span></p>
+              </div>
+            </article>`;
+  }).join('\n');
+
+  const failureHeads = FAILURE_KINDS.map(kind => {
+    const before = cellGlyph('true', kind.flips === 1, false);
+    const after = cellGlyph('true', kind.flips !== 1, true);
+    return `              <div class="rel-col-head"><span class="rel-fm-cells">${before}${ARROW}${after}</span><b>${bi(kind.title[0], kind.title[1])}</b><small>${bi(`${capital(kind.reads[0])} · probability ${kind.symbol}`, `${kind.reads[1]} · 機率 ${kind.symbol}`)}</small></div>`;
+  }).join('\n');
+  const body = `          <ul class="rel-legend rel-fm-legend">
+            <li>${cellGlyph('true', true, false)}${bi('Reads as programmed (conducts)', '讀成已燒錄（導通）')}</li>
+            <li>${cellGlyph('true', false, false)}${bi('Reads as unprogrammed (does not conduct)', '讀成未燒錄（不導通）')}</li>
+            <li>${cellGlyph('complement', false, false)}${bi('Complement cell, stores the inverted data', '互補胞，存放反相資料')}</li>
+            <li>${cellGlyph('true', false, true)}${bi('The failed cell: it reads as the other state', '失效的那一胞，讀成相反的狀態')}</li>
+          </ul>
+          <div class="rel-fm-grid">
+            <div class="rel-fm-head" aria-hidden="true">
+              <div class="rel-col-head"><b>${bi('Bit-cell scheme', '位元胞方案')}</b></div>
+${failureHeads}
+              <div class="rel-col-head"><b>${bi('Reference', '參考準位')}</b><small>${bi('Does the read compare against one?', '讀取時要不要拿它來比')}</small></div>
+              <div class="rel-col-head"><b>${bi('Cost', '代價')}</b><small>${bi('Cells per user bit · one box is one cell, the dark one holds the bit', '每使用者位元胞數 · 每格 1 胞，深色那格存放位元')}</small></div>
+            </div>
+${rows}
+          </div>`;
+
+  // The heading and the lede state these verdicts in words.
+  const expected = {
+    'redundant/loss': 'tolerated', 'redundant/disturb': 'worse',
+    'differential/loss': 'same', 'differential/disturb': 'same',
+    'differential-redundant/loss': 'tolerated', 'differential-redundant/disturb': 'tolerated',
+    'tmr/loss': 'tolerated', 'tmr/disturb': 'tolerated',
+  };
+  for (const [key, verdict] of Object.entries(expected)) assert.equal(verdicts.get(key).id, verdict, `figure 1 heading no longer matches the circuit at ${key}`);
+  assert.equal(usesReference('differential'), false, 'figure 1 lede: differential reads without a reference');
+  const name = id => [`${SCHEME_LABELS[id].en} ${cellCode(id)}`, `${SCHEME_LABELS[id].zh} ${cellCode(id)}`];
+  const tolerant = SCHEMES.filter(scheme => FAILURE_KINDS.every(kind => verdicts.get(`${scheme.id}/${kind.id}`).id === 'tolerated'));
+  assert.equal(tolerant.length, 2, 'figure 1 heading names two schemes');
+  const flaggedValues = [baseline, ...flagged].map(scheme => {
+    const shown = shownValue(symmetricBit(scheme.id).shown[FIGURE_P_INDEX]);
+    return [`${name(scheme.id)[0]} ${shown}`, `${name(scheme.id)[1]} ${shown}`];
+  });
+  const worseFactor = verdicts.get('redundant/disturb').factor;
+  const notes = [
+    [
+      `Each row is a bit-cell scheme, and each failure direction is drawn with one failed cell. ${FAILURE_KINDS.map(kind => `${kind.symbol} is the probability that ${kind.reads[0]}`).join('; ')}.`,
+      `每一列是一種位元胞方案，兩個失效方向各畫一顆胞失效時的讀取結果。${FAILURE_KINDS.map(kind => `${kind.symbol} 是${kind.reads[1]}的機率`).join('，')}。`,
+    ],
+    ['"Tolerates 1 cell" means that one failed cell does not change the read value. Two or more failed cells in the same bit can still read wrong.', '「容忍 1 胞」指單一胞失效不改變讀出值；同一位元有兩胞以上失效時，仍可能讀錯。'],
+    [`† P<sub>bit</sub> in ${symmetric.title.en} at p = ${power(FIGURE_P_EXPONENT)}: ${flaggedValues.map(item => item[0]).join(', ')}.`, `† ${symmetric.title.zh}、p = ${power(FIGURE_P_EXPONENT)} 時的 P<sub>bit</sub>：${flaggedValues.map(item => item[1]).join('、')}。`],
+    ['‡ A differential read compares a cell with its complement, so failures caused by too little reference margin disappear. The tables set the margin share to 0, so their values do not include this gain. The calculator lets you set it.', '‡ 差動讀取拿互補胞當比較對象，參考裕度不足造成的失效因此消失。表格把裕度占比設為 0，這項好處沒有計入表列數值，可在計算器調整。'],
+    ['Outside the model: correlated failures, such as a shared reference or clustered defects. Every box assumes that cells fail independently.', '模型之外：相關性失效（例如共用參考準位或群聚缺陷）。圖中每一格都假設各胞獨立失效。'],
+  ];
+  return figureFrame(
+    'rel-figure-cell-failures', 'cells',
+    ['Figure 1 · What one failed cell does to the bit', '圖 1 · 一顆位元胞失效時，讀出的位元還對不對'],
+    [
+      `${tolerant.map(scheme => name(scheme.id)[0]).join(' and ')} tolerate one failed cell in either direction`,
+      `${tolerant.map(scheme => name(scheme.id)[1]).join(' 與 ')} 在兩個失效方向都容忍一胞失效`,
+    ],
+    [
+      `They cost ${tolerant.map(scheme => scheme.cells).join(' and ')} cells per user bit. ${name('redundant')[0]} tolerates programmed-state loss only, and has about ${worseFactor}× the ${baselineCode} failure probability when an unprogrammed cell conducts. ${name('differential')[0]} tolerates no hard failure of a single cell; what it buys is a read without a reference.`,
+      `代價是每個使用者位元 ${tolerant.map(scheme => `${scheme.cells} 胞`).join('與 ')}。${name('redundant')[1]} 只容忍已燒錄態流失，未燒錄胞誤導通的失效機率約為 ${baselineCode} 的 ${worseFactor} 倍。${name('differential')[1]} 不容忍任何一胞的硬失效，換到的是讀取不需要參考準位。`,
+    ],
+    body, notes,
+  );
+}
+
+// ---- Figure 2: bit errors in one word against what each code does with them ----
+
+// `short` replaces the label of the I/O cards where a box needs a shorter one.
+const ECC_OUTCOMES = {
+  corrected: { icon: 'check', why: ['The word reads correctly.', '讀出的資料正確。'] },
+  detected: { icon: 'flag', short: ['detected and flagged', '偵測並標記'], why: ['Not corrected, but guaranteed to be flagged.', '無法更正，但保證會被標記。'] },
+  beyond: { icon: 'open', why: ['The decoder may flag the word, miss the error, or correct to a wrong word.', '解碼器可能標記、漏掉錯誤，或更正成錯誤的字組。'] },
+  silent: { icon: 'cross', why: ['Nothing checks the word, so the error goes unnoticed.', '沒有任何檢查，錯誤不會被發現。'] },
+};
+
+// Cells of one word on the column grid of ioStrip: one row per cell of the bit, one column per
+// I/O. Each run of cells is one dashed stroke, and CELL_DASHES hands the stylesheet the dashes
+// that follow ioPosition. `marks` adds a diagonal to the cells of the I/O that ECC adds.
+const CELL_SIZE = 7;
+const CELL_DASHES = Array.from({ length: 8 }, (_, index) => `${CELL_SIZE} ${ioPosition(index + 1) - ioPosition(index) - CELL_SIZE}`).join(' ');
+function cellRows(cellsPerBit, code, slots, marks) {
+  assert.equal(code.k % 8, 0, 'the I/O added by ECC must start a new group of eight');
+  const rows = Array.from({ length: cellsPerBit }, (_, row) => {
+    const y = row * 9 + CELL_SIZE / 2;
+    const user = `<path class="${row === 0 ? 'rel-am-user' : 'rel-am-extra'}" d="M0 ${y}H${ioPosition(code.k - 1) + CELL_SIZE}"/>`;
+    if (code.n === code.k) return user;
+    const added = `<path class="rel-am-check" d="M${ioPosition(code.k)} ${y}H${ioPosition(code.n - 1) + CELL_SIZE}"/>`;
+    const strokes = marks
+      ? `<path class="rel-am-mark" d="${Array.from({ length: code.n - code.k }, (_, index) => `M${ioPosition(code.k + index) + 2} ${y + 1.5}l3-3`).join('')}"/>`
+      : '';
+    return `${user}${added}${strokes}`;
+  }).join('');
+  return { width: ioPosition(slots - 1) + CELL_SIZE, height: cellsPerBit * 9 - 2, rows };
+}
+// A line after I/O `count`: the middle of the gap to the next I/O, or the right edge of the drawing.
+const tickAfter = (count, slots) => (count === slots ? ioPosition(slots - 1) + CELL_SIZE : (ioPosition(count - 1) + CELL_SIZE + ioPosition(count)) / 2);
+// `strip` stretches the drawing to the height its stylesheet rule sets: one bar per I/O.
+function cellSvg(drawing, ticks, strip = false) {
+  const lines = `<path class="rel-am-tick" d="${ticks.map(tick => `M${tick} 0V${drawing.height}`).join('')}"/>`;
+  return `<svg class="rel-am-array${strip ? ' rel-am-strip' : ''}" viewBox="0 0 ${drawing.width} ${drawing.height}"${strip ? ' preserveAspectRatio="none"' : ''} style="--rel-cell:${CELL_SIZE};--rel-dashes:${CELL_DASHES}" ${SVG_ATTRIBUTES}>${drawing.rows}${lines}</svg>`;
+}
+
+function renderEccFigure() {
+  const slots = Math.max(...ECC_OPTIONS.map(option => option.n));
+  const last = Math.max(...ECC_OPTIONS.map(option => option.detect)) + 1; // the last column stands for `last` or more
+  const counts = Array.from({ length: last }, (_, index) => index + 1);
+  const countLabel = (from, to) => {
+    if (to === last) return [`${from} or more bit errors`, `${from} 個以上位元錯誤`];
+    if (from === to) return [`${from} bit ${from === 1 ? 'error' : 'errors'}`, `${from} 個位元錯誤`];
+    return [`${from}–${to} bit errors`, `${from}–${to} 個位元錯誤`];
+  };
+  const rows = ECC_OPTIONS.map(option => {
+    const label = ECC_LABELS[option.id];
+    const runs = outcomeSteps(option).filter(step => step.from <= last).map(step => ({ ...step, to: Math.min(step.to, last) }));
+    assert.equal(runs.reduce((sum, run) => sum + run.to - run.from + 1, 0), last, `${option.id}: the boxes must cover every column`);
+    const cells = runs.map(run => {
+      const [labelEn, labelZh] = countLabel(run.from, run.to);
+      const detail = ECC_OUTCOMES[run.outcome];
+      const [nameEn, nameZh] = detail.short ?? OUTCOME_LABELS[run.outcome];
+      return `              <div class="rel-em-cell" data-outcome="${run.outcome}" style="--rel-span:${run.to - run.from + 1}">
+                <p class="rel-cell-label">${bi(labelEn, labelZh)}</p>
+                <p class="rel-em-verdict">${icon(detail.icon)}<strong>${bi(capital(nameEn), nameZh)}</strong></p>
+                <p class="rel-em-why">${bi(detail.why[0], detail.why[1])}</p>
+              </div>`;
+    }).join('\n');
+    const added = option.n - option.k;
+    const cost = added
+      ? bi(`${added} more than no ECC · array +${percent(added / option.k)}`, `比無 ECC 多 ${added} 個 · 陣列 +${percent(added / option.k)}`)
+      : bi('User bits only', '只有使用者位元');
+    return `            <article class="rel-em-row" data-ecc="${option.id}">
+              <header class="rel-row-head"><h5>${eccTitle(label)} <small>${label.code}</small></h5></header>
+${cells}
+              <div class="rel-em-cost">
+                <p class="rel-cell-label">${bi('Cost · I/O per word', '代價 · 每字組 I/O 數')}</p>
+                ${cellSvg(cellRows(1, option, slots, true), [tickAfter(option.k, slots)], true)}
+                <p class="rel-cost-line"><strong>${bi(`${option.n} I/O`, `${option.n} 個 I/O`)}</strong><span>${cost}</span></p>
+              </div>
+            </article>`;
+  }).join('\n');
+
+  const WORD_BARS = 12;
+  const countHeads = counts.map(count => {
+    const marked = new Set(Array.from({ length: count }, (_, index) => Math.floor(((index + 0.5) * WORD_BARS) / count)));
+    assert.equal(marked.size, count, 'each bit error needs its own bar');
+    const bars = Array.from({ length: WORD_BARS }, (_, index) => `<i${marked.has(index) ? ' class="is-error"' : ''}></i>`).join('');
+    const [labelEn, labelZh] = countLabel(count, count);
+    return `              <div class="rel-col-head"><span class="rel-em-word">${bars}</span><b>${bi(labelEn, labelZh)}</b></div>`;
+  }).join('\n');
+  const body = `          <ul class="rel-legend rel-em-legend">
+            <li><i class="rel-seg-user"></i>${bi('I/O of the user bits', '使用者位元的 I/O')}</li>
+            <li><i class="rel-seg-check rel-am-key-check"></i>${bi('I/O added by ECC', 'ECC 增加的 I/O')}</li>
+          </ul>
+          <div class="rel-em-grid" style="--rel-em-counts:${counts.length}">
+            <div class="rel-em-head" aria-hidden="true">
+              <div class="rel-col-head"><b>${bi('Word ECC', '字組 ECC')}</b></div>
+${countHeads}
+              <div class="rel-col-head"><b>${bi('Cost', '代價')}</b><small>${bi('I/O per word · one bar is one I/O', '每字組 I/O 數 · 每格 1 個 I/O')}</small></div>
+            </div>
+${rows}
+          </div>`;
+
+  const coded = ECC_OPTIONS.filter(option => option.correct > 0);
+  const addedIo = coded.map(option => option.n - option.k);
+  const growth = coded.map(option => `+${percent((option.n - option.k) / option.k)}`);
+  return figureFrame(
+    'rel-figure-word-errors', 'word',
+    ['Figure 2 · What ECC does with the bit errors of a word', '圖 2 · 一個字組裡有幾個位元錯誤時，ECC 做什麼'],
+    [
+      coded.map(option => `${ECC_LABELS[option.id].en} corrects ${plural(option.correct, 'bit error')} and detects ${option.detect}`).join('; '),
+      coded.map(option => `${ECC_LABELS[option.id].zh} 更正 ${option.correct} 個位元錯誤、偵測 ${option.detect} 個`).join('；'),
+    ],
+    [
+      `The cost is ${addedIo.join(' or ')} more I/O per word (array ${growth.join(' or ')}). ECC does not look at the failure direction; it only counts how many I/O of a word read wrong. More errors than a code detects are beyond its guarantee: the decoder may flag the word, miss the error, or correct to a wrong word.`,
+      `代價是每個字組多 ${addedIo.join(' 或 ')} 個 I/O（陣列 ${growth.join('、')}）。ECC 不分失效方向，只看一個字組裡有幾個位元讀錯。錯誤數超過保證偵測的個數，就超出保證範圍：解碼器可能標記、漏掉錯誤，或更正成錯誤的字組。`,
+    ],
+    body,
+    [
+      [`Every word has ${DATA_BITS} user bits. The I/O strips share one scale, and the line marks I/O ${DATA_BITS}.`, `每個字組都是 ${DATA_BITS} 個使用者位元。各列的 I/O 條按同一比例畫出，直線標出第 ${DATA_BITS} 個 I/O。`],
+      eccCompositionNote(),
+    ],
+  );
+}
+
+// ---- Figure 3: the cells of one word for the fifteen combinations, at one scale ----
+
+// One band per scheme, as wide as the widest word. A line after the last I/O of each ECC option
+// marks where that word ends, and the numbers under a line count the word up to it.
+function renderArrayFigure() {
+  const options = ECC_OPTIONS;
+  const widest = options.at(-1);
+  assert.ok(options.every((option, index) => index === 0 || option.n > options[index - 1].n), 'ECC options must be ordered by word width');
+  assert.equal(options[0].n, options[0].k, 'the first ECC option adds no I/O');
+  const slots = widest.n;
+  const ticks = options.map(option => tickAfter(option.n, slots));
+  const columns = ticks.map((tick, index) => `${tick - (index === 0 ? 0 : ticks[index - 1])}fr`).join(' ');
+  const source = cases[0];
+  const words = [];
+  const rows = SCHEMES.map(scheme => {
+    const label = SCHEME_LABELS[scheme.id];
+    const drawing = cellRows(scheme.cells, widest, slots, true);
+    assert.equal(drawing.width, ticks.at(-1), 'the band and its lines share one width');
+    const totals = options.map((option, index) => {
+      const entry = caseRow(source, scheme.id).ecc[index];
+      assert.equal(entry.cellsPerWord, scheme.cells * option.n, 'the drawing and the table count the same cells');
+      words.push(entry.cellsPerWord);
+      return `                    <li data-ecc="${option.id}"><span class="rel-am-ecc">${eccTitle(ECC_LABELS[option.id])}${unseen(': ')}</span><span class="rel-am-io">${option.n}${unseen(bi(' I/O per word, ', ' 個 I/O，'))}</span><strong>${entry.cellsPerWord}${unseen(bi(' cells, ', ' 胞，'))}</strong><span class="rel-am-share">${unseen(bi('user bits, share of the array ', '使用者位元占陣列 '))}${percent(entry.userBitShare)}</span></li>`;
+    }).join('\n');
+    return `            <article class="rel-am-row" data-scheme="${scheme.id}">
+              <header class="rel-row-head"><h5><span class="rel-code">${cellCode(scheme.id)}</span> <span>${bi(label.en, label.zh)}</span></h5><p>${bi(`${plural(scheme.cells, 'cell')} per I/O`, `每個 I/O ${scheme.cells} 胞`)}</p></header>
+              <div class="rel-am-band">
+                ${cellSvg(drawing, ticks.slice(0, -1))}
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io">${bi('I/O per word', '每字組 I/O 數')}</span><span>${bi('Cells per word', '每字組胞數')}</span><span>${bi('User-bit share', '使用者位元占陣列')}</span></p>
+                  <ul class="rel-am-totals">
+${totals}
+                  </ul>
+                </div>
+              </div>
+            </article>`;
+  }).join('\n');
+  const scale = options.map(option => `<span><b>${eccTitle(ECC_LABELS[option.id])}</b><small>I/O 1–${option.n}</small></span>`).join('');
+  const ends = options.map(option => {
+    const label = ECC_LABELS[option.id];
+    return [`I/O ${option.n} with ${label.en}`, `${label.zh} 到第 ${option.n} 個 I/O`];
+  });
+  const body = `          <ul class="rel-legend rel-am-legend">
+            <li><i class="rel-seg-user"></i>${bi('Cell that holds the user bit', '存放使用者位元的胞')}</li>
+            <li><i class="rel-seg-extra"></i>${bi('Redundant or complement cells of the same bit', '同一位元的冗餘胞或互補胞')}</li>
+            <li><i class="rel-seg-check rel-am-key-check"></i>${bi('Cells in the I/O that ECC adds', 'ECC 增加的 I/O 的胞')}</li>
+            <li><i class="rel-am-key-tick"></i>${bi(`End of the word: ${ends.map(item => item[0]).join(', ')}`, `字組的結尾：${ends.map(item => item[1]).join('，')}`)}</li>
+          </ul>
+          <div class="rel-am-grid" style="--rel-am-cols:${columns}">
+            <div class="rel-am-head" aria-hidden="true">
+              <div class="rel-col-head"><b>${bi('Bit-cell scheme', '位元胞方案')}</b></div>
+              <div class="rel-am-scale">${scale}</div>
+            </div>
+${rows}
+          </div>`;
+
+  const smallest = Math.min(...words);
+  const largest = Math.max(...words);
+  const coded = options.filter(option => option.n > option.k);
+  const growth = coded.map(option => `+${percent((option.n - option.k) / option.k)}`);
+  const addedIo = coded.map(option => option.n - option.k);
+  const multiples = SCHEMES.map(scheme => scheme.cells).filter(count => count > 1);
+  return figureFrame(
+    'rel-figure-array-scale', 'array',
+    [`Figure 3 · How much array one word takes for the same ${DATA_BITS} user bits`, `圖 3 · 同樣存 ${DATA_BITS} 個使用者位元，一個字組占多大的陣列`],
+    [
+      `One word takes ${smallest} to ${largest} cells: the largest is ${tidy(largest / smallest)}× the smallest`,
+      `一個字組的陣列從 ${smallest} 胞到 ${largest} 胞，最大是最小的 ${tidy(largest / smallest)} 倍`,
+    ],
+    [
+      `ECC adds ${addedIo.join(' or ')} I/O to the word (array ${growth.join(' or ')}), and cell redundancy multiplies the cells per I/O by ${Math.min(...multiples)} to ${Math.max(...multiples)}. The two multiply.`,
+      `ECC 讓字組多 ${addedIo.join(' 或 ')} 個 I/O（陣列 ${growth.join('、')}），位元胞冗餘讓每個 I/O 的胞數變成 ${Math.min(...multiples)} 到 ${Math.max(...multiples)} 倍，兩者相乘。`,
+    ],
+    body,
+    [
+      [
+        'One box is one cell, and the five rows share one scale. Across: the I/O of one word. Down: the cells per I/O. The numbers for each ECC count the word up to its end line. The user-bit share is the part of those cells that holds user bits. The drawing counts cells; it is not a layout.',
+        '每格是一顆位元胞，五列用同一比例：橫向是一個字組的 I/O，縱向是每個 I/O 的胞數。每種 ECC 的數字都算到該字組結尾的直線為止；「使用者位元占陣列」是其中存放使用者位元的比例。這是計數用的比例圖，不是佈局圖。',
+      ],
+      eccCompositionNote(),
+    ],
+  );
+}
+
 const regions = {
+  'FIGURE-CELL-FAILURES': renderFailureFigure(),
+  'FIGURE-WORD-ERRORS': renderEccFigure(),
+  'FIGURE-ARRAY-SCALE': renderArrayFigure(),
   'SCHEME-CARDS': renderSchemeCards(),
   'ECC-IO': renderEccCards(),
   'ARRAY-COST': renderCostTable(),

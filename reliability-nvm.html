@@ -190,6 +190,354 @@
           <p><span data-lang="zh">方案代號寫成 xCyB：C 是位元胞（cell），B 是使用者位元（user bit）。1C1B 表示一個位元胞存一個使用者位元；2C1B、3C1B、4C1B 表示兩個、三個、四個位元胞合起來只存一個使用者位元。ECC 增加的 I/O 不計入 xCyB，而是以字組多出來的 I/O 數另外計算。</span><span data-lang="en">Scheme codes are written xCyB: C counts cells and B counts user bits. 1C1B stores one user bit in one cell; 2C1B, 3C1B and 4C1B spend two, three or four cells on one user bit. The I/O that ECC adds are not part of the xCyB code. They are counted separately, as extra I/O of the word.</span></p>
         </div>
 
+        <h3 class="rel-subhead"><span data-lang="en">At a glance: which failure is tolerated, and at what cost</span><span data-lang="zh">先看圖：容忍哪一種失效，付出多少位元胞與 I/O</span></h3>
+        <div class="rel-prose">
+          <p><span data-lang="en">The three figures below answer two questions first: which failure each option tolerates, and how many cells and I/O it costs in the array. The verdicts follow from the read circuits and the code parameters, and the cells and I/O are drawn to scale. The probabilities and formulas are in the cards and tables that follow.</span><span data-lang="zh">下面三張圖先回答兩件事：每一種做法容忍哪一種失效，以及它在陣列上要付出多少位元胞與 I/O。圖中的判定由讀取電路與 ECC 的參數直接推得，胞數與 I/O 數按比例畫出。機率數值與公式列在後面的圖卡與表格。</span></p>
+        </div>
+<!-- RELIABILITY-TABLE:FIGURE-CELL-FAILURES:START -->
+        <figure class="rel-figure rel-figure-cells" aria-labelledby="rel-figure-cell-failures">
+          <header class="rel-figure-head">
+            <p class="rel-figure-kicker"><span data-lang="en">Figure 1 · What one failed cell does to the bit</span><span data-lang="zh">圖 1 · 一顆位元胞失效時，讀出的位元還對不對</span></p>
+            <h4 id="rel-figure-cell-failures"><span data-lang="en">Differential redundant 4C1B and TMR 3C1B tolerate one failed cell in either direction</span><span data-lang="zh">差動冗餘 4C1B 與 TMR 3C1B 在兩個失效方向都容忍一胞失效</span></h4>
+            <p class="rel-figure-lede"><span data-lang="en">They cost 4 and 3 cells per user bit. Redundant 2C1B tolerates programmed-state loss only, and has about 2× the 1C1B failure probability when an unprogrammed cell conducts. Differential 2C1B tolerates no hard failure of a single cell; what it buys is a read without a reference.</span><span data-lang="zh">代價是每個使用者位元 4 胞與 3 胞。冗餘 2C1B 只容忍已燒錄態流失，未燒錄胞誤導通的失效機率約為 1C1B 的 2 倍。差動 2C1B 不容忍任何一胞的硬失效，換到的是讀取不需要參考準位。</span></p>
+          </header>
+          <ul class="rel-legend rel-fm-legend">
+            <li><i class="rel-fm-c is-on"></i><span data-lang="en">Reads as programmed (conducts)</span><span data-lang="zh">讀成已燒錄（導通）</span></li>
+            <li><i class="rel-fm-c"></i><span data-lang="en">Reads as unprogrammed (does not conduct)</span><span data-lang="zh">讀成未燒錄（不導通）</span></li>
+            <li><i class="rel-fm-c is-complement"></i><span data-lang="en">Complement cell, stores the inverted data</span><span data-lang="zh">互補胞，存放反相資料</span></li>
+            <li><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><span data-lang="en">The failed cell: it reads as the other state</span><span data-lang="zh">失效的那一胞，讀成相反的狀態</span></li>
+          </ul>
+          <div class="rel-fm-grid">
+            <div class="rel-fm-head" aria-hidden="true">
+              <div class="rel-col-head"><b><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></b></div>
+              <div class="rel-col-head"><span class="rel-fm-cells"><i class="rel-fm-c is-on"></i><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i></span><b><span data-lang="en">Programmed-state loss</span><span data-lang="zh">已燒錄態流失</span></b><small><span data-lang="en">A programmed cell reads as unprogrammed · probability p</span><span data-lang="zh">已燒錄的胞讀成未燒錄 · 機率 p</span></small></div>
+              <div class="rel-col-head"><span class="rel-fm-cells"><i class="rel-fm-c"></i><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i></span><b><span data-lang="en">False conduction</span><span data-lang="zh">未燒錄胞誤導通</span></b><small><span data-lang="en">An unprogrammed cell reads as programmed · probability q</span><span data-lang="zh">未燒錄的胞讀成已燒錄 · 機率 q</span></small></div>
+              <div class="rel-col-head"><b><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></b><small><span data-lang="en">Does the read compare against one?</span><span data-lang="zh">讀取時要不要拿它來比</span></small></div>
+              <div class="rel-col-head"><b><span data-lang="en">Cost</span><span data-lang="zh">代價</span></b><small><span data-lang="en">Cells per user bit · one box is one cell, the dark one holds the bit</span><span data-lang="zh">每使用者位元胞數 · 每格 1 胞，深色那格存放位元</span></small></div>
+            </div>
+            <article class="rel-fm-row" data-scheme="single">
+              <header class="rel-row-head"><h5><span class="rel-code">1C1B</span> <span><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></span></h5><p><span data-lang="en">Compared with a reference</span><span data-lang="zh">與參考準位比較</span></p></header>
+              <div class="rel-fm-cell" data-kind="loss" data-verdict="baseline">
+                <p class="rel-cell-label"><span data-lang="en">Programmed-state loss · <span>probability p</span></span><span data-lang="zh">已燒錄態流失 · <span>機率 p</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 1</span><span data-lang="zh">存入 1</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="false"><span data-lang="en">Reads 0</span><span data-lang="zh">讀出 0</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Bit fails</span><span data-lang="zh">位元失效</span></strong></p>
+                <p class="rel-fm-tag"><span data-lang="en">Baseline</span><span data-lang="zh">比較基準</span></p>
+                <p class="rel-fm-why"><span data-lang="en">The only cell stops conducting, so the bit reads 0.</span><span data-lang="zh">唯一的胞不導通，位元讀成 0。</span></p>
+              </div>
+              <div class="rel-fm-cell" data-kind="disturb" data-verdict="baseline">
+                <p class="rel-cell-label"><span data-lang="en">False conduction · <span>probability q</span></span><span data-lang="zh">未燒錄胞誤導通 · <span>機率 q</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 0</span><span data-lang="zh">存入 0</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="false"><span data-lang="en">Reads 1</span><span data-lang="zh">讀出 1</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Bit fails</span><span data-lang="zh">位元失效</span></strong></p>
+                <p class="rel-fm-tag"><span data-lang="en">Baseline</span><span data-lang="zh">比較基準</span></p>
+                <p class="rel-fm-why"><span data-lang="en">The only cell conducts, so the bit reads 1.</span><span data-lang="zh">唯一的胞誤導通，位元讀成 1。</span></p>
+              </div>
+              <div class="rel-fm-ref" data-reference="true">
+                <p class="rel-cell-label"><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong><span data-lang="en">Needs a reference</span><span data-lang="zh">需要參考準位</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The cell current is compared with a reference.</span><span data-lang="zh">胞電流與參考準位比較。</span></p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · cells per user bit</span><span data-lang="zh">代價 · 每使用者位元胞數</span></p>
+                <p class="rel-fm-squares" aria-hidden="true"><i class="rel-seg-user"></i></p>
+                <p class="rel-cost-line"><strong><span data-lang="en">1 cell</span><span data-lang="zh">1 胞</span></strong><span><span data-lang="en">User bits in the same array: 100%</span><span data-lang="zh">同面積可存的使用者位元 100%</span></span></p>
+              </div>
+            </article>
+            <article class="rel-fm-row" data-scheme="redundant">
+              <header class="rel-row-head"><h5><span class="rel-code">2C1B</span> <span><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></span></h5><p><span data-lang="en">OR read</span><span data-lang="zh">OR 讀取</span></p></header>
+              <div class="rel-fm-cell" data-kind="loss" data-verdict="tolerated">
+                <p class="rel-cell-label"><span data-lang="en">Programmed-state loss · <span>probability p</span></span><span data-lang="zh">已燒錄態流失 · <span>機率 p</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 1</span><span data-lang="zh">存入 1</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c is-on"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="true"><span data-lang="en">Reads 1</span><span data-lang="zh">讀出 1</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Tolerates 1 cell</span><span data-lang="zh">容忍 1 胞</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The other cell still conducts, so the read value holds.</span><span data-lang="zh">另一胞仍然導通，讀出值不變。</span></p>
+              </div>
+              <div class="rel-fm-cell" data-kind="disturb" data-verdict="worse">
+                <p class="rel-cell-label"><span data-lang="en">False conduction · <span>probability q</span></span><span data-lang="zh">未燒錄胞誤導通 · <span>機率 q</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 0</span><span data-lang="zh">存入 0</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="false"><span data-lang="en">Reads 1</span><span data-lang="zh">讀出 1</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Bit fails</span><span data-lang="zh">位元失效</span></strong></p>
+                <p class="rel-fm-tag"><span data-lang="en">About 2× the 1C1B probability in this direction †</span><span data-lang="zh">此方向的機率約為 1C1B 的 2 倍 †</span></p>
+                <p class="rel-fm-why"><span data-lang="en">Either cell conducting is enough to read 1.</span><span data-lang="zh">兩胞中任何一胞誤導通，位元就讀成 1。</span></p>
+              </div>
+              <div class="rel-fm-ref" data-reference="true">
+                <p class="rel-cell-label"><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong><span data-lang="en">Needs a reference</span><span data-lang="zh">需要參考準位</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The summed current of the two cells is compared with a reference.</span><span data-lang="zh">兩胞電流相加後與參考準位比較。</span></p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · cells per user bit</span><span data-lang="zh">代價 · 每使用者位元胞數</span></p>
+                <p class="rel-fm-squares" aria-hidden="true"><i class="rel-seg-user"></i><i class="rel-seg-extra"></i></p>
+                <p class="rel-cost-line"><strong><span data-lang="en">2 cells</span><span data-lang="zh">2 胞</span></strong><span><span data-lang="en">User bits in the same array: 50%</span><span data-lang="zh">同面積可存的使用者位元 50%</span></span></p>
+              </div>
+            </article>
+            <article class="rel-fm-row has-note" data-scheme="differential">
+              <header class="rel-row-head"><h5><span class="rel-code">2C1B</span> <span><span data-lang="en">Differential</span><span data-lang="zh">差動</span></span></h5><p><span data-lang="en">True vs complement</span><span data-lang="zh">真值胞對互補胞</span></p></header>
+              <div class="rel-fm-cell" data-kind="loss" data-verdict="same">
+                <p class="rel-cell-label"><span data-lang="en">Programmed-state loss · <span>probability p</span></span><span data-lang="zh">已燒錄態流失 · <span>機率 p</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 1</span><span data-lang="zh">存入 1</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-versus"></i><i class="rel-fm-c is-complement"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="false"><span data-lang="en">Indeterminate</span><span data-lang="zh">無法判定</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Bit fails</span><span data-lang="zh">位元失效</span></strong></p>
+                <p class="rel-fm-tag"><span data-lang="en">Same probability as 1C1B in this direction</span><span data-lang="zh">此方向的機率與 1C1B 相同</span></p>
+                <p class="rel-fm-why"><span data-lang="en">Neither side conducts. The comparison is indeterminate and counts as a failure.</span><span data-lang="zh">兩端都不導通，無法判定，視為失效。</span></p>
+              </div>
+              <div class="rel-fm-cell" data-kind="disturb" data-verdict="same">
+                <p class="rel-cell-label"><span data-lang="en">False conduction · <span>probability q</span></span><span data-lang="zh">未燒錄胞誤導通 · <span>機率 q</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 0</span><span data-lang="zh">存入 0</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-versus"></i><i class="rel-fm-c is-complement is-on"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="false"><span data-lang="en">Indeterminate</span><span data-lang="zh">無法判定</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Bit fails</span><span data-lang="zh">位元失效</span></strong></p>
+                <p class="rel-fm-tag"><span data-lang="en">Same probability as 1C1B in this direction</span><span data-lang="zh">此方向的機率與 1C1B 相同</span></p>
+                <p class="rel-fm-why"><span data-lang="en">Both sides conduct. The comparison is indeterminate and counts as a failure.</span><span data-lang="zh">兩端都導通，無法判定，視為失效。</span></p>
+              </div>
+              <p class="rel-fm-rownote"><span data-lang="en">Every bit holds one programmed and one unprogrammed cell, so the two failure probabilities add: at q = p, P<sub>bit</sub> is about 2× that of 1C1B. †</span><span data-lang="zh">每個位元都有一顆已燒錄胞與一顆未燒錄胞，兩個方向的失效機率相加：q = p 時，P<sub>bit</sub> 約為 1C1B 的 2 倍。†</span></p>
+              <div class="rel-fm-ref" data-reference="false">
+                <p class="rel-cell-label"><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong><span data-lang="en">No reference</span><span data-lang="zh">不需要參考準位</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">Reference-margin failures disappear. ‡</span><span data-lang="zh">參考裕度造成的失效消失。‡</span></p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · cells per user bit</span><span data-lang="zh">代價 · 每使用者位元胞數</span></p>
+                <p class="rel-fm-squares" aria-hidden="true"><i class="rel-seg-user"></i><i class="rel-seg-extra"></i></p>
+                <p class="rel-cost-line"><strong><span data-lang="en">2 cells</span><span data-lang="zh">2 胞</span></strong><span><span data-lang="en">User bits in the same array: 50%</span><span data-lang="zh">同面積可存的使用者位元 50%</span></span></p>
+              </div>
+            </article>
+            <article class="rel-fm-row" data-scheme="differential-redundant">
+              <header class="rel-row-head"><h5><span class="rel-code">4C1B</span> <span><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></span></h5><p><span data-lang="en">2 true vs 2 complement</span><span data-lang="zh">2 真值胞對 2 互補胞</span></p></header>
+              <div class="rel-fm-cell" data-kind="loss" data-verdict="tolerated">
+                <p class="rel-cell-label"><span data-lang="en">Programmed-state loss · <span>probability p</span></span><span data-lang="zh">已燒錄態流失 · <span>機率 p</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 1</span><span data-lang="zh">存入 1</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c is-on"></i><i class="rel-fm-versus"></i><i class="rel-fm-c is-complement"></i><i class="rel-fm-c is-complement"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="true"><span data-lang="en">Reads 1</span><span data-lang="zh">讀出 1</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Tolerates 1 cell</span><span data-lang="zh">容忍 1 胞</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The true side still has 1 conducting cell and the complement side 0, so the bit still reads 1.</span><span data-lang="zh">真值側還有 1 胞導通，互補側 0 胞，仍讀出 1。</span></p>
+              </div>
+              <div class="rel-fm-cell" data-kind="disturb" data-verdict="tolerated">
+                <p class="rel-cell-label"><span data-lang="en">False conduction · <span>probability q</span></span><span data-lang="zh">未燒錄胞誤導通 · <span>機率 q</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 0</span><span data-lang="zh">存入 0</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c"></i><i class="rel-fm-versus"></i><i class="rel-fm-c is-complement is-on"></i><i class="rel-fm-c is-complement is-on"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="true"><span data-lang="en">Reads 0</span><span data-lang="zh">讀出 0</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Tolerates 1 cell</span><span data-lang="zh">容忍 1 胞</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The true side has 1 conducting cell against 2 on the complement side, so the bit still reads 0.</span><span data-lang="zh">真值側只有 1 胞誤導通，互補側有 2 胞導通，仍讀出 0。</span></p>
+              </div>
+              <div class="rel-fm-ref" data-reference="false">
+                <p class="rel-cell-label"><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong><span data-lang="en">No reference</span><span data-lang="zh">不需要參考準位</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">Reference-margin failures disappear. ‡</span><span data-lang="zh">參考裕度造成的失效消失。‡</span></p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · cells per user bit</span><span data-lang="zh">代價 · 每使用者位元胞數</span></p>
+                <p class="rel-fm-squares" aria-hidden="true"><i class="rel-seg-user"></i><i class="rel-seg-extra"></i><i class="rel-seg-extra"></i><i class="rel-seg-extra"></i></p>
+                <p class="rel-cost-line"><strong><span data-lang="en">4 cells</span><span data-lang="zh">4 胞</span></strong><span><span data-lang="en">User bits in the same array: 25%</span><span data-lang="zh">同面積可存的使用者位元 25%</span></span></p>
+              </div>
+            </article>
+            <article class="rel-fm-row" data-scheme="tmr">
+              <header class="rel-row-head"><h5><span class="rel-code">3C1B</span> <span><span data-lang="en">TMR</span><span data-lang="zh">TMR</span></span></h5><p><span data-lang="en">2-of-3 majority vote</span><span data-lang="zh">三取二多數決</span></p></header>
+              <div class="rel-fm-cell" data-kind="loss" data-verdict="tolerated">
+                <p class="rel-cell-label"><span data-lang="en">Programmed-state loss · <span>probability p</span></span><span data-lang="zh">已燒錄態流失 · <span>機率 p</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 1</span><span data-lang="zh">存入 1</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c is-on"></i><i class="rel-fm-c is-on"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="true"><span data-lang="en">Reads 1</span><span data-lang="zh">讀出 1</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Tolerates 1 cell</span><span data-lang="zh">容忍 1 胞</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The other 2 cells read programmed, so the vote still gives 1.</span><span data-lang="zh">另外 2 胞讀成已燒錄，多數決仍判 1。</span></p>
+              </div>
+              <div class="rel-fm-cell" data-kind="disturb" data-verdict="tolerated">
+                <p class="rel-cell-label"><span data-lang="en">False conduction · <span>probability q</span></span><span data-lang="zh">未燒錄胞誤導通 · <span>機率 q</span></span></p>
+                <p class="rel-fm-story"><span class="rel-fm-stored"><span data-lang="en">Stores 0</span><span data-lang="zh">存入 0</span></span><span class="rel-fm-cells" aria-hidden="true"><i class="rel-fm-c is-on is-failed"><svg class="rel-fm-bolt" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M7.2 1.2L2.8 6.9h2.7l-.7 3.9 4.4-5.7H6.5z"/></svg></i><i class="rel-fm-c"></i><i class="rel-fm-c"></i></span><span class="rel-fm-out"><svg class="rel-fm-arrow" viewBox="0 0 22 12" aria-hidden="true" focusable="false" data-engineering-palette><path d="M1 6h19M15.5 1.5L20 6l-4.5 4.5"/></svg><span class="rel-fm-read" data-ok="true"><span data-lang="en">Reads 0</span><span data-lang="zh">讀出 0</span></span></span></p>
+                <p class="rel-fm-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Tolerates 1 cell</span><span data-lang="zh">容忍 1 胞</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">The other 2 cells read unprogrammed, so the vote still gives 0.</span><span data-lang="zh">另外 2 胞讀成未燒錄，多數決仍判 0。</span></p>
+              </div>
+              <div class="rel-fm-ref" data-reference="true">
+                <p class="rel-cell-label"><span data-lang="en">Reference</span><span data-lang="zh">參考準位</span></p>
+                <p class="rel-fm-verdict"><span class="rel-fm-refmark" aria-hidden="true">REF</span><strong><span data-lang="en">Needs a reference</span><span data-lang="zh">需要參考準位</span></strong></p>
+                <p class="rel-fm-why"><span data-lang="en">Each of the three cells is compared with a reference.</span><span data-lang="zh">三胞各自與參考準位比較。</span></p>
+              </div>
+              <div class="rel-fm-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · cells per user bit</span><span data-lang="zh">代價 · 每使用者位元胞數</span></p>
+                <p class="rel-fm-squares" aria-hidden="true"><i class="rel-seg-user"></i><i class="rel-seg-extra"></i><i class="rel-seg-extra"></i></p>
+                <p class="rel-cost-line"><strong><span data-lang="en">3 cells</span><span data-lang="zh">3 胞</span></strong><span><span data-lang="en">User bits in the same array: 33.3%</span><span data-lang="zh">同面積可存的使用者位元 33.3%</span></span></p>
+              </div>
+            </article>
+          </div>
+          <ul class="rel-figure-notes">
+            <li><span data-lang="en">Each row is a bit-cell scheme, and each failure direction is drawn with one failed cell. p is the probability that a programmed cell reads as unprogrammed; q is the probability that an unprogrammed cell reads as programmed.</span><span data-lang="zh">每一列是一種位元胞方案，兩個失效方向各畫一顆胞失效時的讀取結果。p 是已燒錄的胞讀成未燒錄的機率，q 是未燒錄的胞讀成已燒錄的機率。</span></li>
+            <li><span data-lang="en">"Tolerates 1 cell" means that one failed cell does not change the read value. Two or more failed cells in the same bit can still read wrong.</span><span data-lang="zh">「容忍 1 胞」指單一胞失效不改變讀出值；同一位元有兩胞以上失效時，仍可能讀錯。</span></li>
+            <li><span data-lang="en">† P<sub>bit</sub> in Case B · symmetric flips (q = p) at p = 10<sup>−4</sup>: Single-ended 1C1B <span data-value="1.00e-4">1.00 × 10<sup>−4</sup></span>, Redundant 2C1B <span data-value="2.00e-4">2.00 × 10<sup>−4</sup></span>, Differential 2C1B <span data-value="2.00e-4">2.00 × 10<sup>−4</sup></span>.</span><span data-lang="zh">† 情境 B · 兩個方向對稱翻轉（q = p）、p = 10<sup>−4</sup> 時的 P<sub>bit</sub>：單端 1C1B <span data-value="1.00e-4">1.00 × 10<sup>−4</sup></span>、冗餘 2C1B <span data-value="2.00e-4">2.00 × 10<sup>−4</sup></span>、差動 2C1B <span data-value="2.00e-4">2.00 × 10<sup>−4</sup></span>。</span></li>
+            <li><span data-lang="en">‡ A differential read compares a cell with its complement, so failures caused by too little reference margin disappear. The tables set the margin share to 0, so their values do not include this gain. The calculator lets you set it.</span><span data-lang="zh">‡ 差動讀取拿互補胞當比較對象，參考裕度不足造成的失效因此消失。表格把裕度占比設為 0，這項好處沒有計入表列數值，可在計算器調整。</span></li>
+            <li><span data-lang="en">Outside the model: correlated failures, such as a shared reference or clustered defects. Every box assumes that cells fail independently.</span><span data-lang="zh">模型之外：相關性失效（例如共用參考準位或群聚缺陷）。圖中每一格都假設各胞獨立失效。</span></li>
+          </ul>
+        </figure>
+      <!-- RELIABILITY-TABLE:FIGURE-CELL-FAILURES:END -->
+<!-- RELIABILITY-TABLE:FIGURE-WORD-ERRORS:START -->
+        <figure class="rel-figure rel-figure-word" aria-labelledby="rel-figure-word-errors">
+          <header class="rel-figure-head">
+            <p class="rel-figure-kicker"><span data-lang="en">Figure 2 · What ECC does with the bit errors of a word</span><span data-lang="zh">圖 2 · 一個字組裡有幾個位元錯誤時，ECC 做什麼</span></p>
+            <h4 id="rel-figure-word-errors"><span data-lang="en">SECDED corrects 1 bit error and detects 2; DEC-TED corrects 2 bit errors and detects 3</span><span data-lang="zh">SECDED 更正 1 個位元錯誤、偵測 2 個；DEC-TED 更正 2 個位元錯誤、偵測 3 個</span></h4>
+            <p class="rel-figure-lede"><span data-lang="en">The cost is 8 or 14 more I/O per word (array +25.0% or +43.8%). ECC does not look at the failure direction; it only counts how many I/O of a word read wrong. More errors than a code detects are beyond its guarantee: the decoder may flag the word, miss the error, or correct to a wrong word.</span><span data-lang="zh">代價是每個字組多 8 或 14 個 I/O（陣列 +25.0%、+43.8%）。ECC 不分失效方向，只看一個字組裡有幾個位元讀錯。錯誤數超過保證偵測的個數，就超出保證範圍：解碼器可能標記、漏掉錯誤，或更正成錯誤的字組。</span></p>
+          </header>
+          <ul class="rel-legend rel-em-legend">
+            <li><i class="rel-seg-user"></i><span data-lang="en">I/O of the user bits</span><span data-lang="zh">使用者位元的 I/O</span></li>
+            <li><i class="rel-seg-check rel-am-key-check"></i><span data-lang="en">I/O added by ECC</span><span data-lang="zh">ECC 增加的 I/O</span></li>
+          </ul>
+          <div class="rel-em-grid" style="--rel-em-counts:4">
+            <div class="rel-em-head" aria-hidden="true">
+              <div class="rel-col-head"><b><span data-lang="en">Word ECC</span><span data-lang="zh">字組 ECC</span></b></div>
+              <div class="rel-col-head"><span class="rel-em-word"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-error"></i><i></i><i></i><i></i><i></i><i></i></span><b><span data-lang="en">1 bit error</span><span data-lang="zh">1 個位元錯誤</span></b></div>
+              <div class="rel-col-head"><span class="rel-em-word"><i></i><i></i><i></i><i class="is-error"></i><i></i><i></i><i></i><i></i><i></i><i class="is-error"></i><i></i><i></i></span><b><span data-lang="en">2 bit errors</span><span data-lang="zh">2 個位元錯誤</span></b></div>
+              <div class="rel-col-head"><span class="rel-em-word"><i></i><i></i><i class="is-error"></i><i></i><i></i><i></i><i class="is-error"></i><i></i><i></i><i></i><i class="is-error"></i><i></i></span><b><span data-lang="en">3 bit errors</span><span data-lang="zh">3 個位元錯誤</span></b></div>
+              <div class="rel-col-head"><span class="rel-em-word"><i></i><i class="is-error"></i><i></i><i></i><i class="is-error"></i><i></i><i></i><i class="is-error"></i><i></i><i></i><i class="is-error"></i><i></i></span><b><span data-lang="en">4 or more bit errors</span><span data-lang="zh">4 個以上位元錯誤</span></b></div>
+              <div class="rel-col-head"><b><span data-lang="en">Cost</span><span data-lang="zh">代價</span></b><small><span data-lang="en">I/O per word · one bar is one I/O</span><span data-lang="zh">每字組 I/O 數 · 每格 1 個 I/O</span></small></div>
+            </div>
+            <article class="rel-em-row" data-ecc="none">
+              <header class="rel-row-head"><h5><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span> <small>(32,32)</small></h5></header>
+              <div class="rel-em-cell" data-outcome="silent" style="--rel-span:4">
+                <p class="rel-cell-label"><span data-lang="en">1 or more bit errors</span><span data-lang="zh">1 個以上位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg><strong><span data-lang="en">Wrong data, no flag</span><span data-lang="zh">讀出錯誤資料，沒有任何標記</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">Nothing checks the word, so the error goes unnoticed.</span><span data-lang="zh">沒有任何檢查，錯誤不會被發現。</span></p>
+              </div>
+              <div class="rel-em-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · I/O per word</span><span data-lang="zh">代價 · 每字組 I/O 數</span></p>
+                <svg class="rel-am-array rel-am-strip" viewBox="0 0 432 7" preserveAspectRatio="none" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-tick" d="M301 0V7"/></svg>
+                <p class="rel-cost-line"><strong><span data-lang="en">32 I/O</span><span data-lang="zh">32 個 I/O</span></strong><span><span data-lang="en">User bits only</span><span data-lang="zh">只有使用者位元</span></span></p>
+              </div>
+            </article>
+            <article class="rel-em-row" data-ecc="secded">
+              <header class="rel-row-head"><h5><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span> <small>(40,32)</small></h5></header>
+              <div class="rel-em-cell" data-outcome="corrected" style="--rel-span:1">
+                <p class="rel-cell-label"><span data-lang="en">1 bit error</span><span data-lang="zh">1 個位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Corrected</span><span data-lang="zh">更正</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">The word reads correctly.</span><span data-lang="zh">讀出的資料正確。</span></p>
+              </div>
+              <div class="rel-em-cell" data-outcome="detected" style="--rel-span:1">
+                <p class="rel-cell-label"><span data-lang="en">2 bit errors</span><span data-lang="zh">2 個位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><path d="M4 14.8V1.6M4 2.4h8.6l-2.4 2.9 2.4 2.9H4"/></svg><strong><span data-lang="en">Detected and flagged</span><span data-lang="zh">偵測並標記</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">Not corrected, but guaranteed to be flagged.</span><span data-lang="zh">無法更正，但保證會被標記。</span></p>
+              </div>
+              <div class="rel-em-cell" data-outcome="beyond" style="--rel-span:2">
+                <p class="rel-cell-label"><span data-lang="en">3 or more bit errors</span><span data-lang="zh">3 個以上位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle class="rel-ico-dashed" cx="8" cy="8" r="6.9"/><path d="M8 4.2v4.6M8 11.3v.5"/></svg><strong><span data-lang="en">Beyond the guarantee</span><span data-lang="zh">超出保證範圍</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">The decoder may flag the word, miss the error, or correct to a wrong word.</span><span data-lang="zh">解碼器可能標記、漏掉錯誤，或更正成錯誤的字組。</span></p>
+              </div>
+              <div class="rel-em-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · I/O per word</span><span data-lang="zh">代價 · 每字組 I/O 數</span></p>
+                <svg class="rel-am-array rel-am-strip" viewBox="0 0 432 7" preserveAspectRatio="none" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H374"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3"/><path class="rel-am-tick" d="M301 0V7"/></svg>
+                <p class="rel-cost-line"><strong><span data-lang="en">40 I/O</span><span data-lang="zh">40 個 I/O</span></strong><span><span data-lang="en">8 more than no ECC · array +25.0%</span><span data-lang="zh">比無 ECC 多 8 個 · 陣列 +25.0%</span></span></p>
+              </div>
+            </article>
+            <article class="rel-em-row" data-ecc="dected">
+              <header class="rel-row-head"><h5><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span> <small>(46,32)</small></h5></header>
+              <div class="rel-em-cell" data-outcome="corrected" style="--rel-span:2">
+                <p class="rel-cell-label"><span data-lang="en">1–2 bit errors</span><span data-lang="zh">1–2 個位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle cx="8" cy="8" r="6.9"/><path d="M4.4 8.3l2.5 2.5 4.8-5.4"/></svg><strong><span data-lang="en">Corrected</span><span data-lang="zh">更正</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">The word reads correctly.</span><span data-lang="zh">讀出的資料正確。</span></p>
+              </div>
+              <div class="rel-em-cell" data-outcome="detected" style="--rel-span:1">
+                <p class="rel-cell-label"><span data-lang="en">3 bit errors</span><span data-lang="zh">3 個位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><path d="M4 14.8V1.6M4 2.4h8.6l-2.4 2.9 2.4 2.9H4"/></svg><strong><span data-lang="en">Detected and flagged</span><span data-lang="zh">偵測並標記</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">Not corrected, but guaranteed to be flagged.</span><span data-lang="zh">無法更正，但保證會被標記。</span></p>
+              </div>
+              <div class="rel-em-cell" data-outcome="beyond" style="--rel-span:1">
+                <p class="rel-cell-label"><span data-lang="en">4 or more bit errors</span><span data-lang="zh">4 個以上位元錯誤</span></p>
+                <p class="rel-em-verdict"><svg class="rel-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-engineering-palette><circle class="rel-ico-dashed" cx="8" cy="8" r="6.9"/><path d="M8 4.2v4.6M8 11.3v.5"/></svg><strong><span data-lang="en">Beyond the guarantee</span><span data-lang="zh">超出保證範圍</span></strong></p>
+                <p class="rel-em-why"><span data-lang="en">The decoder may flag the word, miss the error, or correct to a wrong word.</span><span data-lang="zh">解碼器可能標記、漏掉錯誤，或更正成錯誤的字組。</span></p>
+              </div>
+              <div class="rel-em-cost">
+                <p class="rel-cell-label"><span data-lang="en">Cost · I/O per word</span><span data-lang="zh">代價 · 每字組 I/O 數</span></p>
+                <svg class="rel-am-array rel-am-strip" viewBox="0 0 432 7" preserveAspectRatio="none" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-tick" d="M301 0V7"/></svg>
+                <p class="rel-cost-line"><strong><span data-lang="en">46 I/O</span><span data-lang="zh">46 個 I/O</span></strong><span><span data-lang="en">14 more than no ECC · array +43.8%</span><span data-lang="zh">比無 ECC 多 14 個 · 陣列 +43.8%</span></span></p>
+              </div>
+            </article>
+          </div>
+          <ul class="rel-figure-notes">
+            <li><span data-lang="en">Every word has 32 user bits. The I/O strips share one scale, and the line marks I/O 32.</span><span data-lang="zh">每個字組都是 32 個使用者位元。各列的 I/O 條按同一比例畫出，直線標出第 32 個 I/O。</span></li>
+            <li><span data-lang="en">In the model of this page, the 8 I/O that SECDED adds are 6 check bits + 1 overall parity bit + 1 ECC flag, and the 14 I/O that DEC-TED adds are 12 check bits + 1 overall parity bit + 1 ECC flag. A design whose ECC flag is a decoder output and not a stored bit has 1 I/O fewer per word.</span><span data-lang="zh">本頁模型中，SECDED 增加的 8 個 I/O 是 6 個檢查位元 + 1 個整體同位位元 + 1 個 ECC flag；DEC-TED 增加的 14 個 I/O 是 12 個檢查位元 + 1 個整體同位位元 + 1 個 ECC flag。ECC flag 若是解碼器的輸出而不是儲存位元，每個字組少 1 個 I/O。</span></li>
+          </ul>
+        </figure>
+      <!-- RELIABILITY-TABLE:FIGURE-WORD-ERRORS:END -->
+<!-- RELIABILITY-TABLE:FIGURE-ARRAY-SCALE:START -->
+        <figure class="rel-figure rel-figure-array" aria-labelledby="rel-figure-array-scale">
+          <header class="rel-figure-head">
+            <p class="rel-figure-kicker"><span data-lang="en">Figure 3 · How much array one word takes for the same 32 user bits</span><span data-lang="zh">圖 3 · 同樣存 32 個使用者位元，一個字組占多大的陣列</span></p>
+            <h4 id="rel-figure-array-scale"><span data-lang="en">One word takes 32 to 184 cells: the largest is 5.75× the smallest</span><span data-lang="zh">一個字組的陣列從 32 胞到 184 胞，最大是最小的 5.75 倍</span></h4>
+            <p class="rel-figure-lede"><span data-lang="en">ECC adds 8 or 14 I/O to the word (array +25.0% or +43.8%), and cell redundancy multiplies the cells per I/O by 2 to 4. The two multiply.</span><span data-lang="zh">ECC 讓字組多 8 或 14 個 I/O（陣列 +25.0%、+43.8%），位元胞冗餘讓每個 I/O 的胞數變成 2 到 4 倍，兩者相乘。</span></p>
+          </header>
+          <ul class="rel-legend rel-am-legend">
+            <li><i class="rel-seg-user"></i><span data-lang="en">Cell that holds the user bit</span><span data-lang="zh">存放使用者位元的胞</span></li>
+            <li><i class="rel-seg-extra"></i><span data-lang="en">Redundant or complement cells of the same bit</span><span data-lang="zh">同一位元的冗餘胞或互補胞</span></li>
+            <li><i class="rel-seg-check rel-am-key-check"></i><span data-lang="en">Cells in the I/O that ECC adds</span><span data-lang="zh">ECC 增加的 I/O 的胞</span></li>
+            <li><i class="rel-am-key-tick"></i><span data-lang="en">End of the word: I/O 32 with no ECC, I/O 40 with SECDED, I/O 46 with DEC-TED</span><span data-lang="zh">字組的結尾：無 ECC 到第 32 個 I/O，SECDED 到第 40 個 I/O，DEC-TED 到第 46 個 I/O</span></li>
+          </ul>
+          <div class="rel-am-grid" style="--rel-am-cols:301fr 76fr 55fr">
+            <div class="rel-am-head" aria-hidden="true">
+              <div class="rel-col-head"><b><span data-lang="en">Bit-cell scheme</span><span data-lang="zh">位元胞方案</span></b></div>
+              <div class="rel-am-scale"><span><b><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span></b><small>I/O 1–32</small></span><span><b><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span></b><small>I/O 1–40</small></span><span><b><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span></b><small>I/O 1–46</small></span></div>
+            </div>
+            <article class="rel-am-row" data-scheme="single">
+              <header class="rel-row-head"><h5><span class="rel-code">1C1B</span> <span><span data-lang="en">Single-ended</span><span data-lang="zh">單端</span></span></h5><p><span data-lang="en">1 cell per I/O</span><span data-lang="zh">每個 I/O 1 胞</span></p></header>
+              <div class="rel-am-band">
+                <svg class="rel-am-array" viewBox="0 0 432 7" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-tick" d="M301 0V7M377 0V7"/></svg>
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io"><span data-lang="en">I/O per word</span><span data-lang="zh">每字組 I/O 數</span></span><span><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></span><span><span data-lang="en">User-bit share</span><span data-lang="zh">使用者位元占陣列</span></span></p>
+                  <ul class="rel-am-totals">
+                    <li data-ecc="none"><span class="rel-am-ecc"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span><span class="rel-sr">: </span></span><span class="rel-am-io">32<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>32<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>100.0%</span></li>
+                    <li data-ecc="secded"><span class="rel-am-ecc"><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span><span class="rel-sr">: </span></span><span class="rel-am-io">40<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>40<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>80.0%</span></li>
+                    <li data-ecc="dected"><span class="rel-am-ecc"><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span><span class="rel-sr">: </span></span><span class="rel-am-io">46<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>46<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>69.6%</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="rel-am-row" data-scheme="redundant">
+              <header class="rel-row-head"><h5><span class="rel-code">2C1B</span> <span><span data-lang="en">Redundant</span><span data-lang="zh">冗餘</span></span></h5><p><span data-lang="en">2 cells per I/O</span><span data-lang="zh">每個 I/O 2 胞</span></p></header>
+              <div class="rel-am-band">
+                <svg class="rel-am-array" viewBox="0 0 432 16" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-extra" d="M0 12.5H298"/><path class="rel-am-check" d="M304 12.5H432"/><path class="rel-am-mark" d="M306 14l3-3M315 14l3-3M324 14l3-3M333 14l3-3M342 14l3-3M351 14l3-3M360 14l3-3M369 14l3-3M382 14l3-3M391 14l3-3M400 14l3-3M409 14l3-3M418 14l3-3M427 14l3-3"/><path class="rel-am-tick" d="M301 0V16M377 0V16"/></svg>
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io"><span data-lang="en">I/O per word</span><span data-lang="zh">每字組 I/O 數</span></span><span><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></span><span><span data-lang="en">User-bit share</span><span data-lang="zh">使用者位元占陣列</span></span></p>
+                  <ul class="rel-am-totals">
+                    <li data-ecc="none"><span class="rel-am-ecc"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span><span class="rel-sr">: </span></span><span class="rel-am-io">32<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>64<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>50.0%</span></li>
+                    <li data-ecc="secded"><span class="rel-am-ecc"><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span><span class="rel-sr">: </span></span><span class="rel-am-io">40<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>80<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>40.0%</span></li>
+                    <li data-ecc="dected"><span class="rel-am-ecc"><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span><span class="rel-sr">: </span></span><span class="rel-am-io">46<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>92<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>34.8%</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="rel-am-row" data-scheme="differential">
+              <header class="rel-row-head"><h5><span class="rel-code">2C1B</span> <span><span data-lang="en">Differential</span><span data-lang="zh">差動</span></span></h5><p><span data-lang="en">2 cells per I/O</span><span data-lang="zh">每個 I/O 2 胞</span></p></header>
+              <div class="rel-am-band">
+                <svg class="rel-am-array" viewBox="0 0 432 16" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-extra" d="M0 12.5H298"/><path class="rel-am-check" d="M304 12.5H432"/><path class="rel-am-mark" d="M306 14l3-3M315 14l3-3M324 14l3-3M333 14l3-3M342 14l3-3M351 14l3-3M360 14l3-3M369 14l3-3M382 14l3-3M391 14l3-3M400 14l3-3M409 14l3-3M418 14l3-3M427 14l3-3"/><path class="rel-am-tick" d="M301 0V16M377 0V16"/></svg>
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io"><span data-lang="en">I/O per word</span><span data-lang="zh">每字組 I/O 數</span></span><span><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></span><span><span data-lang="en">User-bit share</span><span data-lang="zh">使用者位元占陣列</span></span></p>
+                  <ul class="rel-am-totals">
+                    <li data-ecc="none"><span class="rel-am-ecc"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span><span class="rel-sr">: </span></span><span class="rel-am-io">32<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>64<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>50.0%</span></li>
+                    <li data-ecc="secded"><span class="rel-am-ecc"><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span><span class="rel-sr">: </span></span><span class="rel-am-io">40<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>80<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>40.0%</span></li>
+                    <li data-ecc="dected"><span class="rel-am-ecc"><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span><span class="rel-sr">: </span></span><span class="rel-am-io">46<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>92<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>34.8%</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="rel-am-row" data-scheme="differential-redundant">
+              <header class="rel-row-head"><h5><span class="rel-code">4C1B</span> <span><span data-lang="en">Differential redundant</span><span data-lang="zh">差動冗餘</span></span></h5><p><span data-lang="en">4 cells per I/O</span><span data-lang="zh">每個 I/O 4 胞</span></p></header>
+              <div class="rel-am-band">
+                <svg class="rel-am-array" viewBox="0 0 432 34" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-extra" d="M0 12.5H298"/><path class="rel-am-check" d="M304 12.5H432"/><path class="rel-am-mark" d="M306 14l3-3M315 14l3-3M324 14l3-3M333 14l3-3M342 14l3-3M351 14l3-3M360 14l3-3M369 14l3-3M382 14l3-3M391 14l3-3M400 14l3-3M409 14l3-3M418 14l3-3M427 14l3-3"/><path class="rel-am-extra" d="M0 21.5H298"/><path class="rel-am-check" d="M304 21.5H432"/><path class="rel-am-mark" d="M306 23l3-3M315 23l3-3M324 23l3-3M333 23l3-3M342 23l3-3M351 23l3-3M360 23l3-3M369 23l3-3M382 23l3-3M391 23l3-3M400 23l3-3M409 23l3-3M418 23l3-3M427 23l3-3"/><path class="rel-am-extra" d="M0 30.5H298"/><path class="rel-am-check" d="M304 30.5H432"/><path class="rel-am-mark" d="M306 32l3-3M315 32l3-3M324 32l3-3M333 32l3-3M342 32l3-3M351 32l3-3M360 32l3-3M369 32l3-3M382 32l3-3M391 32l3-3M400 32l3-3M409 32l3-3M418 32l3-3M427 32l3-3"/><path class="rel-am-tick" d="M301 0V34M377 0V34"/></svg>
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io"><span data-lang="en">I/O per word</span><span data-lang="zh">每字組 I/O 數</span></span><span><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></span><span><span data-lang="en">User-bit share</span><span data-lang="zh">使用者位元占陣列</span></span></p>
+                  <ul class="rel-am-totals">
+                    <li data-ecc="none"><span class="rel-am-ecc"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span><span class="rel-sr">: </span></span><span class="rel-am-io">32<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>128<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>25.0%</span></li>
+                    <li data-ecc="secded"><span class="rel-am-ecc"><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span><span class="rel-sr">: </span></span><span class="rel-am-io">40<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>160<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>20.0%</span></li>
+                    <li data-ecc="dected"><span class="rel-am-ecc"><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span><span class="rel-sr">: </span></span><span class="rel-am-io">46<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>184<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>17.4%</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="rel-am-row" data-scheme="tmr">
+              <header class="rel-row-head"><h5><span class="rel-code">3C1B</span> <span><span data-lang="en">TMR</span><span data-lang="zh">TMR</span></span></h5><p><span data-lang="en">3 cells per I/O</span><span data-lang="zh">每個 I/O 3 胞</span></p></header>
+              <div class="rel-am-band">
+                <svg class="rel-am-array" viewBox="0 0 432 25" style="--rel-cell:7;--rel-dashes:7 2 7 2 7 2 7 2 7 2 7 2 7 2 7 6" aria-hidden="true" focusable="false" data-engineering-palette><path class="rel-am-user" d="M0 3.5H298"/><path class="rel-am-check" d="M304 3.5H432"/><path class="rel-am-mark" d="M306 5l3-3M315 5l3-3M324 5l3-3M333 5l3-3M342 5l3-3M351 5l3-3M360 5l3-3M369 5l3-3M382 5l3-3M391 5l3-3M400 5l3-3M409 5l3-3M418 5l3-3M427 5l3-3"/><path class="rel-am-extra" d="M0 12.5H298"/><path class="rel-am-check" d="M304 12.5H432"/><path class="rel-am-mark" d="M306 14l3-3M315 14l3-3M324 14l3-3M333 14l3-3M342 14l3-3M351 14l3-3M360 14l3-3M369 14l3-3M382 14l3-3M391 14l3-3M400 14l3-3M409 14l3-3M418 14l3-3M427 14l3-3"/><path class="rel-am-extra" d="M0 21.5H298"/><path class="rel-am-check" d="M304 21.5H432"/><path class="rel-am-mark" d="M306 23l3-3M315 23l3-3M324 23l3-3M333 23l3-3M342 23l3-3M351 23l3-3M360 23l3-3M369 23l3-3M382 23l3-3M391 23l3-3M400 23l3-3M409 23l3-3M418 23l3-3M427 23l3-3"/><path class="rel-am-tick" d="M301 0V25M377 0V25"/></svg>
+                <div class="rel-am-data">
+                  <p class="rel-am-keys" aria-hidden="true"><span class="rel-am-io"><span data-lang="en">I/O per word</span><span data-lang="zh">每字組 I/O 數</span></span><span><span data-lang="en">Cells per word</span><span data-lang="zh">每字組胞數</span></span><span><span data-lang="en">User-bit share</span><span data-lang="zh">使用者位元占陣列</span></span></p>
+                  <ul class="rel-am-totals">
+                    <li data-ecc="none"><span class="rel-am-ecc"><span data-lang="en">No ECC</span><span data-lang="zh">無 ECC</span><span class="rel-sr">: </span></span><span class="rel-am-io">32<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>96<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>33.3%</span></li>
+                    <li data-ecc="secded"><span class="rel-am-ecc"><span data-lang="en">SECDED</span><span data-lang="zh">SECDED</span><span class="rel-sr">: </span></span><span class="rel-am-io">40<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>120<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>26.7%</span></li>
+                    <li data-ecc="dected"><span class="rel-am-ecc"><span data-lang="en">DEC-TED</span><span data-lang="zh">DEC-TED</span><span class="rel-sr">: </span></span><span class="rel-am-io">46<span class="rel-sr"><span data-lang="en"> I/O per word, </span><span data-lang="zh"> 個 I/O，</span></span></span><strong>138<span class="rel-sr"><span data-lang="en"> cells, </span><span data-lang="zh"> 胞，</span></span></strong><span class="rel-am-share"><span class="rel-sr"><span data-lang="en">user bits, share of the array </span><span data-lang="zh">使用者位元占陣列 </span></span>23.2%</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+          <ul class="rel-figure-notes">
+            <li><span data-lang="en">One box is one cell, and the five rows share one scale. Across: the I/O of one word. Down: the cells per I/O. The numbers for each ECC count the word up to its end line. The user-bit share is the part of those cells that holds user bits. The drawing counts cells; it is not a layout.</span><span data-lang="zh">每格是一顆位元胞，五列用同一比例：橫向是一個字組的 I/O，縱向是每個 I/O 的胞數。每種 ECC 的數字都算到該字組結尾的直線為止；「使用者位元占陣列」是其中存放使用者位元的比例。這是計數用的比例圖，不是佈局圖。</span></li>
+            <li><span data-lang="en">In the model of this page, the 8 I/O that SECDED adds are 6 check bits + 1 overall parity bit + 1 ECC flag, and the 14 I/O that DEC-TED adds are 12 check bits + 1 overall parity bit + 1 ECC flag. A design whose ECC flag is a decoder output and not a stored bit has 1 I/O fewer per word.</span><span data-lang="zh">本頁模型中，SECDED 增加的 8 個 I/O 是 6 個檢查位元 + 1 個整體同位位元 + 1 個 ECC flag；DEC-TED 增加的 14 個 I/O 是 12 個檢查位元 + 1 個整體同位位元 + 1 個 ECC flag。ECC flag 若是解碼器的輸出而不是儲存位元，每個字組少 1 個 I/O。</span></li>
+          </ul>
+        </figure>
+      <!-- RELIABILITY-TABLE:FIGURE-ARRAY-SCALE:END -->
+
         <h3 class="rel-subhead"><span data-lang="en">The read path of one I/O</span><span data-lang="zh">一個 I/O 的讀取路徑</span></h3>
         <ul class="rel-key">
           <li><b>WL</b> <span data-lang="en">word line</span><span data-lang="zh">字元線</span></li>
