@@ -29,7 +29,8 @@ function fixture(label) {
   for (const file of ['index.html', 'site-language.js']) manifest.digests[file] = digest(canonical(file, files.get(file)));
   manifest.version = digest(Buffer.from(JSON.stringify(manifest.digests))).slice(0,20);
   files.set('data/offline-manifest.js', Buffer.from('self.NVMOfflineManifest = '+JSON.stringify(manifest)+';\n'));
-  files.set('sw.js', Buffer.from(worker+`\n/* ${label}：測試伺服器模擬版本更新。 */\n`));
+  // 與正式發布相同：各版本的 sw.js 位元組一致，版本只寫在它匯入的 data/offline-manifest.js。
+  files.set('sw.js', Buffer.from(worker));
   return { label, files, manifest };
 }
 const first = fixture('第一版');
@@ -49,7 +50,9 @@ const server = http.createServer((request, response) => {
   let file = pathname.startsWith(scope) ? pathname.slice(scope.length) : '';
   if (!file || file.endsWith('/')) file += 'index.html';
   const bytes = pathname.startsWith(scope) ? current.files.get(file) : undefined;
-  response.writeHead(bytes ? 200 : 404, { 'Content-Type':`${mime[path.extname(file)] || 'text/plain'}; charset=utf-8`, 'Cache-Control':'no-store' });
+  // 與正式主機相同：HTML 每次重新驗證，其餘資源（含 sw.js 與離線清單）可由瀏覽器快取四小時。
+  const cacheControl = path.extname(file) === '.html' ? 'public, max-age=0, must-revalidate' : 'public, max-age=14400, must-revalidate';
+  response.writeHead(bytes ? 200 : 404, { 'Content-Type':`${mime[path.extname(file)] || 'text/plain'}; charset=utf-8`, 'Cache-Control':cacheControl });
   response.end(bytes || '測試伺服器未提供此附件');
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -94,7 +97,10 @@ async function requestUpdate() {
   return page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const outcome = new Promise(resolve => {
+      // 瀏覽器沒有發現新版時回報結果，不讓檢查無限期等待。
+      const timer = setTimeout(() => resolve('未發現新版'), 20000);
       registration.addEventListener('updatefound', () => {
+        clearTimeout(timer);
         const candidate = registration.installing;
         candidate.addEventListener('statechange', () => {
           if (candidate.state === 'installed' || candidate.state === 'redundant') resolve(candidate.state);

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "1186342759af1c0f7abf",
+  "version": "b29efd6dacb4ac106f12",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -327,7 +327,7 @@ self.NVMOfflineManifest = {
     "security-assurance.html": "d70b30b2ef19a76e19297a051b9d66f52a93d5983f9e36a0585233454225253c",
     "security-rot-caliptra-opentitan.css": "35c5875f2e40f2d12e1ea9e300edd113e04e606b9bdb2facd1b87b12892038e2",
     "security-rot-caliptra-opentitan.html": "e2efdb57bf3dfc9fc01bbd050004ca0240ec0d4f4ea23cce04fb41bc1a0cf27d",
-    "site-language.js": "9f0986b21a5c76246fc66aea3eeea69ca03c7d71c75f70ed4852a16ed47b2940",
+    "site-language.js": "9a20f00ed8947ef53512b6a306577b6ea1a016bca191e5213b13d9c4d10182dd",
     "site-shell.css": "2348670bdf05e31c55a8b3f23d289f7f4504045749c1b68f377bcfa8a71a73a4",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "a469287d56da0d0b78c479aa44896b98fb482112e968d812731121fbe6c5d103",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43207311
+  "totalBytes": 43207590
 };

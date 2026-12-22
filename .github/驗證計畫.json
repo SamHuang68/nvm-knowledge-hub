@@ -2,9 +2,97 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "27431a7ebab39467ef923425c584b87e61ec7a85",
+  "baseCommit": "905a08fc72f8be544fdfacd5b4e5117cd25bc95d",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "scripts/verify-offline-cache.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/verify-offline-cache.mjs",
+        "site-language.js"
+      ],
+      "reason": "確認修改後的註冊程式、離線快取測試與重建的離線清單都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "scripts/build-offline-manifest.mjs",
+        "site-language.js",
+        "sw.js"
+      ],
+      "reason": "site-language.js 修改後，離線資源清單的雜湊須與公開檔案一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "離線快取更新流程",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-offline-cache.mjs"
+      ],
+      "targets": [
+        "scripts/verify-offline-cache.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-offline-cache.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-offline-cache.mjs",
+        "site-language.js",
+        "sw.js",
+        "tools/whitepaper-studio/src/data/nvm_specs.js"
+      ],
+      "reason": "在與正式發布相同的條件下（sw.js 不變、資源可由瀏覽器快取四小時），確認瀏覽器能發現新版、新版完整安裝後等待，舊分頁關閉後啟用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    }
+  ]
 }

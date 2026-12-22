@@ -415,7 +415,9 @@
         : (hubPagePath(location.pathname).includes('/briefing/') || hubPagePath(location.pathname).includes('/whitepaper/'))
           ? '../sw.js'
           : './sw.js';
-      navigator.serviceWorker.register(swPath).catch(() => {});
+      // 版本寫在 sw.js 匯入的 data/offline-manifest.js。預設的 updateViaCache 會讓匯入檔走 HTTP 快取，
+      // 主機若讓它快取數小時，瀏覽器在這段時間內查不到新版；改成每次檢查都向主機確認。
+      navigator.serviceWorker.register(swPath, { updateViaCache: 'none' }).catch(() => {});
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
