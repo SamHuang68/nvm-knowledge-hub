@@ -1206,10 +1206,10 @@ window.NVMTopicIndex = [
     "tags": "Attopsemi · I-fuse OTP Controlled-Electromigration (EM) Metal Fuse OTP I-fuse programs via controlled electromigration below the thermal-runaway rupture point at low voltage (1.7V–2.5V) with zero extra masks and no charge pumps; silicon-proven across 180nm, 22nm FDX, 12nm FinFET (Apr 2023, 4Kb < 0.02 mm2), and 7nm FinFET validation. Attopsemi I-fuse electromigration EM OTP 22FDX 12nm 7nm FinFET I-fuse® 以低於熱失控爆裂門檻的受控電遷移（EM）機制進行低壓編程（1.7V–2.5V），零額外光罩且免高壓電荷泵；已於 180nm、22nm FDX、12nm FinFET（2023 年 4 月，4Kb < 0.02 mm²）與 7nm FinFET 完成矽驗證。"
   },
   {
-    "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
-    "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+    "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Logic MTP (Gen-2 Pch Schottky Hot-Carrier Cell)",
+    "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Logic MTP (Gen-2 Pch Schottky Hot-Carrier Cell)",
     "url": "nvm-technology-atlas.html#company-nscore-twinbit-mtp",
-    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Sidewall-Spacer Charge-Trapping MTP TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。"
+    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Logic MTP (Gen-2 Pch Schottky Hot-Carrier Cell) TwinBit delivers zero-mask logic MTP in standard CMOS. Gen-1 covers 180nm–55nm and 64-bit to 512K-bit with >10K program cycles, and its storage mechanism is (undisclosed). Gen-2 (40nm–22nm and beyond) uses a Pch Schottky cell that programs by hot holes and erases by hot electrons. NSCore TwinBit logic MTP Pch Schottky hot hole program hot electron erase 180nm 55nm 40nm 22nm TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，64-bit 至 512K-bit，>10K 次寫入）儲存機制（未揭露）；Gen-2（40nm–22nm 及更先進節點）採 Pch Schottky 單元，熱電洞寫入、熱電子抹除。"
   },
   {
     "title_zh": "Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash",

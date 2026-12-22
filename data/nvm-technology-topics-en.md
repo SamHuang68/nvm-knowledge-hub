@@ -8472,7 +8472,7 @@ Evaluate an SCM candidate through three questions: Which specific workload bottl
 - [ECO-YMC-YFUSE-2026: YMC: YFUSE Anti-Fuse OTP and 1T Fuse Patent Lineage](https://www.ymc.com.tw/index_en.php). Official primary disclosure / patent audit; 2026-12-21; Accessed 2026-12-21; Location in the Source: Official website and verified patent audit; Limitations: 22nm/16nm appear only in secondary press reports without public product pages; full datasheets require member login, and TWI940419B/TWI942617B await TIPO full text.
 - [ECO-CFX-GOX-OTP-2026: CFX (Chuangfeixin): GOX AntiFuse OTP IP and US Grants](https://www.chuangfeixin.com/otpip). Official primary disclosure / patent audit; 2026-12-21; Accessed 2026-12-21; Location in the Source: Official OTP IP page and 6 US grant PDFs; Limitations: Official site states multiple CN/US patents qualitatively without an exact total; no 14nm FinFET disclosure was found.
 - [ECO-ATTOPSEMI-IFUSE-2023: Attopsemi: I-fuse Controlled-Electromigration OTP IP](https://www.attopsemi.com/). Official primary disclosure; 2023-04-01; Accessed 2026-12-21; Location in the Source: Official website and 12nm/7nm disclosures; Limitations: 5nm/3nm/GAA remain roadmap scalability targets rather than verified mass production; OTP only (non-erasable).
-- [ECO-NSCORE-TWINBIT: NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP](https://www.nscore.com/). Official primary disclosure; 2026-12-21; Accessed 2026-12-21; Location in the Source: Official product overview and Design-Reuse; Limitations: Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.
+- [ECO-NSCORE-TWINBIT: NSCore: TwinBit Zero-Mask Logic MTP (Gen-1 / Gen-2)](https://www.nscore.com/products/twinbit-gen2/). Official primary disclosure; 2026-12-21; Accessed 2026-12-22; Location in the Source: TwinBit Gen-2 page (T-CAD: Hot-Hole Generation Distribution in Program / Hot-Electron Generation Distribution in Erase) and TwinBit Gen-1 page (nodes, capacity, endurance); Limitations: Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.
 - [ECO-FLOADIA-G1G2: Floadia: LEE Flash G1 / G2 SONOS Embedded Flash](https://www.floadia.com/). Official primary disclosure; 2026-12-21; Accessed 2026-12-21; Location in the Source: Official technology and product pages; Limitations: Requires extra masks (not zero-mask); mass-production qualification status for G1 at 40nm and G2 at 55BCD is not verified from public summaries.
 - [ECO-ACTT-LOGICFLASH: Chengdu Actt Microelectronics: LogicFlash and SuperMTP eNVM](https://www.design-reuse.com/). Public IP directory / technical brief; 2026-12-21; Accessed 2026-12-21; Location in the Source: Design-Reuse and public technical briefs; Limitations: Entity is Chengdu Actt Microelectronics (China); foundry-specific mass-production qualification lists at 55nm/40nm are not directly verified on primary pages.
 - [ECO-EMEMORY-NEOPUF: eMemory: NeoPUF Quantum-Tunneling PUF IP](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/PUF2022.pdf). Official primary disclosure; 2022-01-01; Accessed 2026-12-21; Location in the Source: Product Brief PUF2022.pdf and official articles; Limitations: Hardware security root-of-entropy IP rather than bulk non-volatile storage; secure key/config storage requires pairing with NeoFuse OTP.
@@ -11497,17 +11497,17 @@ I-fuse programs via controlled electromigration below the thermal-runaway ruptur
 
 - [ECO-ATTOPSEMI-IFUSE-2023: Attopsemi: I-fuse Controlled-Electromigration OTP IP](https://www.attopsemi.com/)
 
-### NSCore · TwinBit Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP
+### NSCore · TwinBit Logic MTP · Zero-Mask Logic MTP (Gen-2 Pch Schottky Hot-Carrier Cell)
 
 Independent logic MTP IP supplier · Commercial licensed IP (180nm–22nm)
 
-TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell.
+TwinBit delivers zero-mask logic MTP in standard CMOS. Gen-1 covers 180nm–55nm and 64-bit to 512K-bit with >10K program cycles, and its storage mechanism is (undisclosed). Gen-2 (40nm–22nm and beyond) uses a Pch Schottky cell that programs by hot holes and erases by hot electrons.
 
 Targets low-to-medium density trim/key/code MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.
 
-Website checked 2026-12-21
+Website checked 2026-12-22
 
-- [ECO-NSCORE-TWINBIT: NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP](https://www.nscore.com/)
+- [ECO-NSCORE-TWINBIT: NSCore: TwinBit Zero-Mask Logic MTP (Gen-1 / Gen-2)](https://www.nscore.com/products/twinbit-gen2/)
 
 ### Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash
 

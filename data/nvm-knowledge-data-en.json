@@ -6846,15 +6846,15 @@
       },
       {
         "id": "ECO-NSCORE-TWINBIT",
-        "url": "https://www.nscore.com/",
+        "url": "https://www.nscore.com/products/twinbit-gen2/",
         "date": "2026-12-21",
-        "label": "NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP",
-        "claim": "Zero-mask standard-CMOS charge-trapping MTP using hot-electron injection into the sidewall spacer and hot-hole erase; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit.",
+        "label": "NSCore: TwinBit Zero-Mask Logic MTP (Gen-1 / Gen-2)",
+        "claim": "Zero-mask standard-CMOS logic MTP. Gen-2 (40nm–22nm and beyond) is a Pch Schottky non-volatile memory cell: the vendor T-CAD figures show hot-hole generation in program and hot-electron generation in erase. Gen-1 spans 180nm–55nm, 64-bit to 512K-bit, >10K program cycles; its storage mechanism is (undisclosed).",
         "limit": "Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
-        "locator": "Official product overview and Design-Reuse",
+        "locator": "TwinBit Gen-2 page (T-CAD: Hot-Hole Generation Distribution in Program / Hot-Electron Generation Distribution in Erase) and TwinBit Gen-1 page (nodes, capacity, endurance)",
         "kind": "Official primary disclosure",
-        "evidence": "Verified official technical summary",
-        "accessedAt": "2026-12-21"
+        "evidence": "Read the official Gen-1 and Gen-2 product pages; neither describes sidewall-spacer storage",
+        "accessedAt": "2026-12-22"
       },
       {
         "id": "ECO-FLOADIA-G1G2",
@@ -8377,18 +8377,18 @@
       {
         "id": "nscore-twinbit-mtp",
         "name": "NSCore · TwinBit Logic MTP",
-        "technology": "Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+        "technology": "Zero-Mask Logic MTP (Gen-2 Pch Schottky Hot-Carrier Cell)",
         "family": "OTP / MTP",
         "role": "Independent logic MTP IP supplier",
         "maturity": "Commercial licensed IP (180nm–22nm)",
-        "claim": "TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell.",
+        "claim": "TwinBit delivers zero-mask logic MTP in standard CMOS. Gen-1 covers 180nm–55nm and 64-bit to 512K-bit with >10K program cycles, and its storage mechanism is (undisclosed). Gen-2 (40nm–22nm and beyond) uses a Pch Schottky cell that programs by hot holes and erases by hot electrons.",
         "limit": "Targets low-to-medium density trim/key/code MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
-        "dateLabel": "Website checked 2026-12-21",
+        "dateLabel": "Website checked 2026-12-22",
         "sourceIds": [
           "ECO-NSCORE-TWINBIT"
         ],
         "target": "vendor-nscore",
-        "search": "NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG"
+        "search": "NSCore TwinBit logic MTP Pch Schottky hot hole program hot electron erase 180nm 55nm 40nm 22nm"
       },
       {
         "id": "floadia-g1-g2-eflash",
@@ -164972,15 +164972,15 @@
     },
     {
       "id": "ECO-NSCORE-TWINBIT",
-      "url": "https://www.nscore.com/",
+      "url": "https://www.nscore.com/products/twinbit-gen2/",
       "date": "2026-12-21",
-      "label": "NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP",
-      "claim": "Zero-mask standard-CMOS charge-trapping MTP using hot-electron injection into the sidewall spacer and hot-hole erase; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit.",
+      "label": "NSCore: TwinBit Zero-Mask Logic MTP (Gen-1 / Gen-2)",
+      "claim": "Zero-mask standard-CMOS logic MTP. Gen-2 (40nm–22nm and beyond) is a Pch Schottky non-volatile memory cell: the vendor T-CAD figures show hot-hole generation in program and hot-electron generation in erase. Gen-1 spans 180nm–55nm, 64-bit to 512K-bit, >10K program cycles; its storage mechanism is (undisclosed).",
       "limit": "Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
-      "locator": "Official product overview and Design-Reuse",
+      "locator": "TwinBit Gen-2 page (T-CAD: Hot-Hole Generation Distribution in Program / Hot-Electron Generation Distribution in Erase) and TwinBit Gen-1 page (nodes, capacity, endurance)",
       "kind": "Official primary disclosure",
-      "evidence": "Verified official technical summary",
-      "accessedAt": "2026-12-21"
+      "evidence": "Read the official Gen-1 and Gen-2 product pages; neither describes sidewall-spacer storage",
+      "accessedAt": "2026-12-22"
     },
     {
       "id": "ECO-FLOADIA-G1G2",

@@ -8472,7 +8472,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ECO-YMC-YFUSE-2026：億而得 YMC：YFUSE 反熔絲 OTP 與 1T Fuse 專利脈絡](https://www.ymc.com.tw/index_en.php)。官方一手資料／專利公報核對；2026-12-21；查閱 2026-12-21；定位：官網產品頁與本站專利地圖稽核檔；限制：22nm／16nm 僅見次級法說報導、公開官網未見規格實證；完整 Datasheet 位於會員專區，TWI940419B／TWI942617B 仍待 TIPO 全文核實。
 - [ECO-CFX-GOX-OTP-2026：珠海創飛芯 CFX：GOX AntiFuse OTP IP 與美國授權公報](https://www.chuangfeixin.com/otpip)。官方一手資料／專利公報核對；2026-12-21；查閱 2026-12-21；定位：官網 OTP IP 頁面與 6 件 US 公報 PDF；限制：官網未公布確切專利總數，且公開資料未見 14nm FinFET 揭露；完整電性規格須向原廠查核。
 - [ECO-ATTOPSEMI-IFUSE-2023：上峰科技 Attopsemi：I-fuse® 受控電遷移 OTP IP](https://www.attopsemi.com/)。官方一手資料；2023-04-01；查閱 2026-12-21；定位：官網技術說明與 12nm／7nm 公開公告；限制：5nm／3nm／GAA 屬技術藍圖與可擴展性目標，尚未驗證達量產狀態；僅支援一次可程式化（OTP）。
-- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP](https://www.nscore.com/)。官方一手資料；2026-12-21；查閱 2026-12-21；定位：官網產品介紹與 Design-Reuse；限制：定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。
+- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩邏輯 MTP（Gen-1／Gen-2）](https://www.nscore.com/products/twinbit-gen2/)。官方一手資料；2026-12-21；查閱 2026-12-22；定位：TwinBit Gen-2 產品頁（T-CAD：寫入熱電洞產生分布／抹除熱電子產生分布）與 TwinBit Gen-1 產品頁（節點、容量、耐久）；限制：定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。
 - [ECO-FLOADIA-G1G2：Floadia：LEE Flash G1／G2 SONOS 嵌入式快閃記憶體](https://www.floadia.com/)。官方一手資料；2026-12-21；查閱 2026-12-21；定位：官網技術與產品頁面；限制：G1／G2 明確需增加額外光罩（非零光罩）；G1 40nm 與 G2 55BCD 之量產認證狀態未於公開摘要證實。
 - [ECO-ACTT-LOGICFLASH：成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM](https://www.design-reuse.com/)。公開技術簡報／IP 目錄；2026-12-21；查閱 2026-12-21；定位：Design-Reuse 與公開技術簡報；限制：主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；55nm／40nm 具體量產晶圓廠清單未於一手官網原頁直接核實。
 - [ECO-EMEMORY-NEOPUF：力旺 eMemory：NeoPUF 量子穿隧物理不可複製功能 IP](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/PUF2022.pdf)。官方一手資料；2022-01-01；查閱 2026-12-21；定位：Product Brief PUF2022.pdf 與官方技術文章；限制：NeoPUF 為硬體安全熵源／金鑰指紋 IP，非大容量資料儲存記憶體；安全儲存仍需搭配 NeoFuse OTP 等記憶體。
@@ -11497,17 +11497,17 @@ I-fuse® 以低於熱失控爆裂門檻的受控電遷移（EM）機制進行低
 
 - [ECO-ATTOPSEMI-IFUSE-2023：上峰科技 Attopsemi：I-fuse® 受控電遷移 OTP IP](https://www.attopsemi.com/)
 
-### NSCore · TwinBit™ Logic MTP · 零光罩側壁間隙壁電荷捕捉 MTP
+### NSCore · TwinBit™ Logic MTP · 零光罩邏輯 MTP（Gen-2 Pch Schottky 熱載子單元）
 
 獨立邏輯 MTP IP 供應商 · 商用授權 IP（180nm–22nm）
 
-TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。
+TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，64-bit 至 512K-bit，>10K 次寫入）儲存機制（未揭露）；Gen-2（40nm–22nm 及更先進節點）採 Pch Schottky 單元，熱電洞寫入、熱電子抹除。
 
 定位中小容量邏輯修調／金鑰／程式碼 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別代工廠認證紀錄未逐一公開。
 
-官網查核 2026-12-21
+官網查核 2026-12-22
 
-- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP](https://www.nscore.com/)
+- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩邏輯 MTP（Gen-1／Gen-2）](https://www.nscore.com/products/twinbit-gen2/)
 
 ### Floadia · LEE Flash G1 / G2 eFlash · 單層多晶矽 SONOS FN 穿隧嵌入式快閃記憶體
 
