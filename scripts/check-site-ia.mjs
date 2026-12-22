@@ -107,6 +107,12 @@ export async function inspectSite(siteRoot = root) {
         reference.target = `${reference.target.replace(/\/$/u, "")}/index.html`;
         absolute = path.join(absolute, "index.html");
       }
+      // Cloudflare Pages 以 /頁面 提供 /頁面.html（docs/CLOUDFLARE_PAGES_HTML.md），
+      // 無副檔名的公開網址對應同名的 .html 檔。
+      if (!fs.existsSync(absolute) && !path.extname(absolute) && fs.existsSync(`${absolute}.html`)) {
+        reference.target = `${reference.target}.html`;
+        absolute = `${absolute}.html`;
+      }
       if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) throw new Error(`本機目標不存在：${reference.target}`);
       if (/\.html?$/iu.test(reference.target) && !documents.has(reference.target)) throw new Error(`HTML 目標不在公開頁面清單或大小寫不符：${reference.target}`);
       return reference;

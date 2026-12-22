@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "model": "reliability-nvm-v1",
+  "schemaVersion": 2,
+  "model": "reliability-nvm-v2",
   "generatedBy": "scripts/compute-reliability-ecc.mjs",
   "page": "reliability-nvm.html",
   "dataBitsPerWord": 64,
@@ -18,6 +18,9 @@
     "guaranteedFlagged": "Probability of exactly `detects` bit errors: uncorrectable, and guaranteed to be flagged.",
     "beyondGuarantee": "Probability of more than `detects` bit errors: may be flagged, miscorrected, or missed.",
     "cellsPerDataBit": "Cells per stored bit times n / k, so ECC parity is included.",
+    "userBitShare": "Share of the array cells that hold a user bit: k / (cells per stored bit times n). The rest is redundant cells and check bits.",
+    "cellCode": "xCyB: x cells store y user bits.",
+    "checkShare": "Check bits as a share of the stored word: (n - k) / n.",
     "display": "The value as printed on the page, rounded to 3 significant digits."
   },
   "assumptions": [
@@ -26,7 +29,7 @@
     "An indeterminate sense comparison (equal currents on both inputs) counts as a bit failure.",
     "Data bits and parity bits use the same bit-cell scheme and fail independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.",
     "Differential schemes are tabulated with margin-recoverable share m = 0: every raw failure is treated as a hard failure.",
-    "The MAP rows use equal vote weights (2-of-3 majority); mapWeightingExamples shows log-likelihood-ratio weights.",
+    "The TMR rows use the 2-of-3 majority vote (equal vote weights); voteWeightingExamples shows log-likelihood-ratio weights.",
     "Probabilities are exact rational results rounded half-up to 12 significant digits."
   ],
   "eccOptions": [
@@ -61,25 +64,125 @@
   "schemes": [
     {
       "id": "single",
+      "cellCode": "1C1B",
       "cellsPerBit": 1
     },
     {
       "id": "redundant",
+      "cellCode": "2C1B",
       "cellsPerBit": 2
     },
     {
       "id": "differential",
+      "cellCode": "2C1B",
       "cellsPerBit": 2
     },
     {
       "id": "differential-redundant",
+      "cellCode": "4C1B",
       "cellsPerBit": 4
     },
     {
-      "id": "map",
+      "id": "tmr",
+      "cellCode": "3C1B",
       "cellsPerBit": 3
     }
   ],
+  "codeFamily": {
+    "note": "Check bits for 2^N data bits. SEC is a Hamming code (N + 1 check bits), SECDED adds one overall parity bit, DEC-TED is a shortened BCH code over GF(2^m) with 2m check bits plus one overall parity bit.",
+    "rows": [
+      {
+        "dataBits": 8,
+        "log2DataBits": 3,
+        "secCheckBits": 4,
+        "secded": {
+          "n": 13,
+          "k": 8,
+          "checkBits": 5,
+          "checkShare": 0.384615
+        },
+        "dected": {
+          "n": 19,
+          "k": 8,
+          "checkBits": 11,
+          "checkShare": 0.578947,
+          "fieldDegree": 5
+        }
+      },
+      {
+        "dataBits": 16,
+        "log2DataBits": 4,
+        "secCheckBits": 5,
+        "secded": {
+          "n": 22,
+          "k": 16,
+          "checkBits": 6,
+          "checkShare": 0.272727
+        },
+        "dected": {
+          "n": 27,
+          "k": 16,
+          "checkBits": 11,
+          "checkShare": 0.407407,
+          "fieldDegree": 5
+        }
+      },
+      {
+        "dataBits": 32,
+        "log2DataBits": 5,
+        "secCheckBits": 6,
+        "secded": {
+          "n": 39,
+          "k": 32,
+          "checkBits": 7,
+          "checkShare": 0.179487
+        },
+        "dected": {
+          "n": 45,
+          "k": 32,
+          "checkBits": 13,
+          "checkShare": 0.288889,
+          "fieldDegree": 6
+        }
+      },
+      {
+        "dataBits": 64,
+        "log2DataBits": 6,
+        "secCheckBits": 7,
+        "secded": {
+          "n": 72,
+          "k": 64,
+          "checkBits": 8,
+          "checkShare": 0.111111
+        },
+        "dected": {
+          "n": 79,
+          "k": 64,
+          "checkBits": 15,
+          "checkShare": 0.189873,
+          "fieldDegree": 7
+        }
+      },
+      {
+        "dataBits": 128,
+        "log2DataBits": 7,
+        "secCheckBits": 8,
+        "secded": {
+          "n": 137,
+          "k": 128,
+          "checkBits": 9,
+          "checkShare": 0.065693
+        },
+        "dected": {
+          "n": 145,
+          "k": 128,
+          "checkBits": 17,
+          "checkShare": 0.117241,
+          "fieldDegree": 8
+        }
+      }
+    ]
+  },
   "cases": [
     {
       "id": "programmed-loss",
@@ -120,6 +223,7 @@
               "id": "none",
               "cellsPerDataBit": 1,
               "cellsPerWord": 64,
+              "userBitShare": 1,
               "wordFailure": [
                 0.0620250361742,
                 0.00637988160054,
@@ -149,6 +253,7 @@
               "id": "secded",
               "cellsPerDataBit": 1.125,
               "cellsPerWord": 72,
+              "userBitShare": 0.888889,
               "wordFailure": [
                 0.00243975117626,
                 0.0000254410280781,
@@ -178,6 +283,7 @@
               "id": "dected",
               "cellsPerDataBit": 1.234375,
               "cellsPerWord": 79,
+              "userBitShare": 0.810127,
               "wordFailure": [
                 0.0000747039854023,
                 7.86295991756e-8,
@@ -240,6 +346,7 @@
               "id": "none",
               "cellsPerDataBit": 2,
               "cellsPerWord": 128,
+              "userBitShare": 0.5,
               "wordFailure": [
                 0.0000639979840417,
                 6.399997984e-7,
@@ -269,6 +376,7 @@
               "id": "secded",
               "cellsPerDataBit": 2.25,
               "cellsPerWord": 144,
+              "userBitShare": 0.444444,
               "wordFailure": [
                 2.55588072309e-9,
                 2.5559988072e-13,
@@ -298,6 +406,7 @@
               "id": "dected",
               "cellsPerDataBit": 2.46875,
               "cellsPerWord": 158,
+              "userBitShare": 0.405063,
               "wordFailure": [
                 7.90744926322e-14,
                 7.9078954925e-20,
@@ -360,6 +469,7 @@
               "id": "none",
               "cellsPerDataBit": 2,
               "cellsPerWord": 128,
+              "userBitShare": 0.5,
               "wordFailure": [
                 0.0620250361742,
                 0.00637988160054,
@@ -389,6 +499,7 @@
               "id": "secded",
               "cellsPerDataBit": 2.25,
               "cellsPerWord": 144,
+              "userBitShare": 0.444444,
               "wordFailure": [
                 0.00243975117626,
                 0.0000254410280781,
@@ -418,6 +529,7 @@
               "id": "dected",
               "cellsPerDataBit": 2.46875,
               "cellsPerWord": 158,
+              "userBitShare": 0.405063,
               "wordFailure": [
                 0.0000747039854023,
                 7.86295991756e-8,
@@ -480,6 +592,7 @@
               "id": "none",
               "cellsPerDataBit": 4,
               "cellsPerWord": 256,
+              "userBitShare": 0.25,
               "wordFailure": [
                 0.0000639979840417,
                 6.399997984e-7,
@@ -509,6 +622,7 @@
               "id": "secded",
               "cellsPerDataBit": 4.5,
               "cellsPerWord": 288,
+              "userBitShare": 0.222222,
               "wordFailure": [
                 2.55588072309e-9,
                 2.5559988072e-13,
@@ -538,6 +652,7 @@
               "id": "dected",
               "cellsPerDataBit": 4.9375,
               "cellsPerWord": 316,
+              "userBitShare": 0.202532,
               "wordFailure": [
                 7.90744926322e-14,
                 7.9078954925e-20,
@@ -566,7 +681,7 @@
           ]
         },
         {
-          "scheme": "map",
+          "scheme": "tmr",
           "cellsPerBit": 3,
           "worstCaseBitFormula": "3p^2 - 2p^3",
           "bitFailure": {
@@ -600,6 +715,7 @@
               "id": "none",
               "cellsPerDataBit": 3,
               "cellsPerWord": 192,
+              "userBitShare": 0.333333,
               "wordFailure": [
                 0.000191853881307,
                 0.00000191987018584,
@@ -629,6 +745,7 @@
               "id": "secded",
               "cellsPerDataBit": 3.375,
               "cellsPerWord": 216,
+              "userBitShare": 0.296296,
               "wordFailure": [
                 2.29701243501e-8,
                 2.30009007031e-12,
@@ -658,6 +775,7 @@
               "id": "dected",
               "cellsPerDataBit": 3.703125,
               "cellsPerWord": 237,
+              "userBitShare": 0.270042,
               "wordFailure": [
                 2.13050147786e-12,
                 2.13470235177e-18,
@@ -726,6 +844,7 @@
               "id": "none",
               "cellsPerDataBit": 1,
               "cellsPerWord": 64,
+              "userBitShare": 1,
               "wordFailure": [
                 0.0620250361742,
                 0.00637988160054,
@@ -755,6 +874,7 @@
               "id": "secded",
               "cellsPerDataBit": 1.125,
               "cellsPerWord": 72,
+              "userBitShare": 0.888889,
               "wordFailure": [
                 0.00243975117626,
                 0.0000254410280781,
@@ -784,6 +904,7 @@
               "id": "dected",
               "cellsPerDataBit": 1.234375,
               "cellsPerWord": 79,
+              "userBitShare": 0.810127,
               "wordFailure": [
                 0.0000747039854023,
                 7.86295991756e-8,
@@ -846,6 +967,7 @@
               "id": "none",
               "cellsPerDataBit": 2,
               "cellsPerWord": 128,
+              "userBitShare": 0.5,
               "wordFailure": [
                 0.120202967236,
                 0.0127190603118,
@@ -875,6 +997,7 @@
               "id": "secded",
               "cellsPerDataBit": 2.25,
               "cellsPerWord": 144,
+              "userBitShare": 0.444444,
               "wordFailure": [
                 0.00930851472611,
                 0.000101280598734,
@@ -904,6 +1027,7 @@
               "id": "dected",
               "cellsPerDataBit": 2.46875,
               "cellsPerWord": 158,
+              "userBitShare": 0.405063,
               "wordFailure": [
                 0.000563852052284,
                 6.25369631362e-7,
@@ -966,6 +1090,7 @@
               "id": "none",
               "cellsPerDataBit": 2,
               "cellsPerWord": 128,
+              "userBitShare": 0.5,
               "wordFailure": [
                 0.120202967236,
                 0.0127190603118,
@@ -995,6 +1120,7 @@
               "id": "secded",
               "cellsPerDataBit": 2.25,
               "cellsPerWord": 144,
+              "userBitShare": 0.444444,
               "wordFailure": [
                 0.00930851472611,
                 0.000101280598734,
@@ -1024,6 +1150,7 @@
               "id": "dected",
               "cellsPerDataBit": 2.46875,
               "cellsPerWord": 158,
+              "userBitShare": 0.405063,
               "wordFailure": [
                 0.000563852052284,
                 6.25369631362e-7,
@@ -1086,6 +1213,7 @@
               "id": "none",
               "cellsPerDataBit": 4,
               "cellsPerWord": 256,
+              "userBitShare": 0.25,
               "wordFailure": [
                 0.000383415818297,
                 0.00000383948076354,
@@ -1115,6 +1243,7 @@
               "id": "secded",
               "cellsPerDataBit": 4.5,
               "cellsPerWord": 288,
+              "userBitShare": 0.222222,
               "wordFailure": [
                 9.17452218576e-8,
                 9.19912074145e-12,
@@ -1144,6 +1273,7 @@
               "id": "dected",
               "cellsPerDataBit": 4.9375,
               "cellsPerWord": 316,
+              "userBitShare": 0.202532,
               "wordFailure": [
                 1.70070467583e-11,
                 1.70741743555e-17,
@@ -1172,7 +1302,7 @@
           ]
         },
         {
-          "scheme": "map",
+          "scheme": "tmr",
           "cellsPerBit": 3,
           "worstCaseBitFormula": "3p^2 - 2p^3",
           "bitFailure": {
@@ -1206,6 +1336,7 @@
               "id": "none",
               "cellsPerDataBit": 3,
               "cellsPerWord": 192,
+              "userBitShare": 0.333333,
               "wordFailure": [
                 0.000191853881307,
                 0.00000191987018584,
@@ -1235,6 +1366,7 @@
               "id": "secded",
               "cellsPerDataBit": 3.375,
               "cellsPerWord": 216,
+              "userBitShare": 0.296296,
               "wordFailure": [
                 2.29701243501e-8,
                 2.30009007031e-12,
@@ -1264,6 +1396,7 @@
               "id": "dected",
               "cellsPerDataBit": 3.703125,
               "cellsPerWord": 237,
+              "userBitShare": 0.270042,
               "wordFailure": [
                 2.13050147786e-12,
                 2.13470235177e-18,
@@ -1294,8 +1427,8 @@
       ]
     }
   ],
-  "mapWeightingExamples": {
-    "note": "Three cells per bit. A weight of null is infinite (q = 0). average assumes equal priors for a stored 1 and a stored 0.",
+  "voteWeightingExamples": {
+    "note": "TMR, three cells per bit. A weight of null is infinite (q = 0). average assumes equal priors for a stored 1 and a stored 0.",
     "p": 0.0001,
     "rows": [
       {
@@ -1395,6 +1528,8 @@
   "verification": {
     "method": "Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.",
     "relativeTolerance": 1e-10,
-    "valuesChecked": 496
+    "valuesChecked": 496,
+    "codeMethod": "Each SECDED and DEC-TED code of the code family is built as parity-check columns. Every pattern of up to `corrects` bit errors has its own nonzero syndrome, and no pattern of up to `detects` bit errors has syndrome zero or the syndrome of a correctable pattern.",
+    "codeErrorPatternsChecked": 623356
   }
 }

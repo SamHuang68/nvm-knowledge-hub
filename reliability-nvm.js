@@ -29,9 +29,10 @@ const TEXT_OUTPUTS = {
   relOutParity: result => String(result.code.parity),
   relOutCorrect: result => String(result.code.correct),
   relOutDetect: result => String(result.code.detect),
-  relOutCellsBit: result => String(result.cells.perStoredBit),
+  relOutCellsBit: result => `${result.cells.perStoredBit} · ${result.cells.code}`,
   relOutCellsData: result => result.cells.perDataBit.toFixed(3),
   relOutCellsWord: result => String(result.cells.perWord),
+  relOutShare: result => `${(result.cells.userBitShare * 100).toFixed(1)}%`,
 };
 
 const byId = id => document.getElementById(id);
@@ -122,7 +123,7 @@ function update(root) {
   const input = {
     scheme: checkedValue(root, 'relScheme'),
     ecc: checkedValue(root, 'relEcc'),
-    mapWeighting: checkedValue(root, 'relMapWeighting'),
+    voteWeighting: checkedValue(root, 'relVoteWeighting'),
     p: readNumber(FIELDS.p.input),
     rho: readNumber(FIELDS.rho.input),
     marginShare: readNumber(FIELDS.marginShare.input),
