@@ -93,6 +93,30 @@
         "browser"
       ],
       "timeoutSeconds": 600
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "內容提交後重新產生的發布來源紀錄，須與目前提交的檔案樹與治理資料雜湊一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
     }
   ]
 }
