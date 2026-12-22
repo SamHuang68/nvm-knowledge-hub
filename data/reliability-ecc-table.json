@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "model": "reliability-nvm-v1",
+  "schemaVersion": 2,
+  "model": "reliability-nvm-v3",
   "generatedBy": "scripts/compute-reliability-ecc.mjs",
   "page": "reliability-nvm.html",
-  "dataBitsPerWord": 64,
+  "dataBitsPerWord": 32,
   "cellFailureProbabilities": [
     0.001,
     0.0001,
@@ -14,45 +14,61 @@
     "p": "Probability that a programmed cell is read as unprogrammed.",
     "q": "Probability that an unprogrammed cell is read as programmed; q = rho * p.",
     "bitFailure": "Probability that one stored bit is read wrong or indeterminate. worst = max(stored1, stored0).",
-    "wordFailure": "Probability that a word holds more bit errors than the code corrects, computed with the worst-case bit failure.",
+    "wordFailure": "Probability that the n I/O of a word hold more bit errors than the code corrects, computed with the worst-case bit failure.",
     "guaranteedFlagged": "Probability of exactly `detects` bit errors: uncorrectable, and guaranteed to be flagged.",
     "beyondGuarantee": "Probability of more than `detects` bit errors: may be flagged, miscorrected, or missed.",
-    "cellsPerDataBit": "Cells per stored bit times n / k, so ECC parity is included.",
+    "cellsPerDataBit": "Cells per user bit: cells per stored bit times n / k, so the I/O added by ECC are included.",
+    "userBitShare": "Share of the array cells that hold a user bit: k / (cells per stored bit times n). The rest is redundant cells and the I/O added by ECC.",
+    "cellCode": "xCyB: x cells store y user bits.",
+    "parityBits": "I/O that ECC adds to the k user bits of a word: eccCheckBits + correctionBits + flagBits = n - k.",
+    "eccCheckBits": "Check bits of the correcting code: 6 for the Hamming code of SECDED, 12 for the shortened BCH code of DEC-TED.",
+    "correctionBits": "The overall parity bit, which lets the code detect one error more than it corrects. The field keeps its earlier name.",
+    "flagBits": "The ECC flag. The model treats it as a stored bit that the code protects like a user bit.",
     "display": "The value as printed on the page, rounded to 3 significant digits."
   },
   "assumptions": [
     "Cell failures are independent hard failures: a failed cell reads exactly like a cell in the other state.",
     "The programmed state is the conducting (high read current) state.",
     "An indeterminate sense comparison (equal currents on both inputs) counts as a bit failure.",
-    "Data bits and parity bits use the same bit-cell scheme and fail independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.",
+    "Every I/O of a word (user bits, check bits, the overall parity bit and the ECC flag) uses the same bit-cell scheme and fails independently with the worst-case bit failure probability, so word values are upper bounds over data patterns.",
+    "The 8 I/O that SECDED adds are modelled as 6 check bits, 1 overall parity bit and 1 ECC flag, and the 14 I/O that DEC-TED adds as 12 check bits, 1 overall parity bit and 1 ECC flag. The ECC flag is modelled as one more stored bit that the code protects. A design that defines these bits differently has a different code and different word values; if its ECC flag is not a stored bit, the I/O per word differ as well.",
     "Differential schemes are tabulated with margin-recoverable share m = 0: every raw failure is treated as a hard failure.",
-    "The MAP rows use equal vote weights (2-of-3 majority); mapWeightingExamples shows log-likelihood-ratio weights.",
+    "The TMR rows use the 2-of-3 majority vote (equal vote weights); voteWeightingExamples shows log-likelihood-ratio weights.",
     "Probabilities are exact rational results rounded half-up to 12 significant digits."
   ],
   "eccOptions": [
     {
       "id": "none",
-      "n": 64,
-      "k": 64,
+      "n": 32,
+      "k": 32,
       "parityBits": 0,
+      "eccCheckBits": 0,
+      "correctionBits": 0,
+      "flagBits": 0,
       "corrects": 0,
       "detects": 0,
       "wordFailsAtErrors": 1
     },
     {
       "id": "secded",
-      "n": 72,
-      "k": 64,
+      "n": 40,
+      "k": 32,
       "parityBits": 8,
+      "eccCheckBits": 6,
+      "correctionBits": 1,
+      "flagBits": 1,
       "corrects": 1,
       "detects": 2,
       "wordFailsAtErrors": 2
     },
     {
       "id": "dected",
-      "n": 79,
-      "k": 64,
-      "parityBits": 15,
+      "n": 46,
+      "k": 32,
+      "parityBits": 14,
+      "eccCheckBits": 12,
+      "correctionBits": 1,
+      "flagBits": 1,
       "corrects": 2,
       "detects": 3,
       "wordFailsAtErrors": 3
@@ -61,22 +77,27 @@
   "schemes": [
     {
       "id": "single",
+      "cellCode": "1C1B",
       "cellsPerBit": 1
     },
     {
       "id": "redundant",
+      "cellCode": "2C1B",
       "cellsPerBit": 2
     },
     {
       "id": "differential",
+      "cellCode": "2C1B",
       "cellsPerBit": 2
     },
     {
       "id": "differential-redundant",
+      "cellCode": "4C1B",
       "cellsPerBit": 4
     },
     {
-      "id": "map",
+      "id": "tmr",
+      "cellCode": "3C1B",
       "cellsPerBit": 3
     }
   ],
@@ -119,12 +140,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 1,
-              "cellsPerWord": 64,
+              "cellsPerWord": 32,
+              "userBitShare": 1,
               "wordFailure": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "guaranteedFlagged": [
                 0,
@@ -133,74 +155,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "display": [
-                "6.20e-2",
-                "6.38e-3",
-                "6.40e-4",
-                "6.40e-5"
+                "3.15e-2",
+                "3.20e-3",
+                "3.20e-4",
+                "3.20e-5"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 1.125,
-              "cellsPerWord": 72,
+              "cellsPerDataBit": 1.25,
+              "cellsPerWord": 40,
+              "userBitShare": 0.8,
               "wordFailure": [
-                0.00243975117626,
-                0.0000254410280781,
-                2.55480750858e-7,
-                2.55588072309e-9
+                0.000760511557049,
+                0.0000077802673907,
+                7.79802427414e-8,
+                7.79980240274e-10
               ],
               "guaranteedFlagged": [
-                0.00238311513754,
-                0.0000253816958772,
-                2.55421141713e-7,
-                2.55582108617e-9
+                0.000750901817106,
+                0.00000777041476826,
+                7.79703654827e-8,
+                7.79970360548e-10
               ],
               "beyondGuarantee": [
-                0.0000566360387226,
-                5.93322009325e-8,
-                5.96091446934e-11,
-                5.96369137139e-14
+                0.00000960973994225,
+                9.85262244212e-9,
+                9.87725869477e-12,
+                9.87972583395e-15
               ],
               "display": [
-                "2.44e-3",
-                "2.54e-5",
-                "2.55e-7",
-                "2.56e-9"
+                "7.61e-4",
+                "7.78e-6",
+                "7.80e-8",
+                "7.80e-10"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 1.234375,
-              "cellsPerWord": 79,
+              "cellsPerDataBit": 1.4375,
+              "cellsPerWord": 46,
+              "userBitShare": 0.695652,
               "wordFailure": [
-                0.0000747039854023,
-                7.86295991756e-8,
-                7.90339384897e-11,
-                7.90744926322e-14
+                0.0000146985766532,
+                1.51311266517e-8,
+                1.51751052724e-11,
+                1.51795104532e-14
               ],
               "guaranteedFlagged": [
-                0.0000732889119088,
-                7.84802478024e-8,
-                7.9018922492e-11,
-                7.90729902214e-14
+                0.0000145407820625,
+                1.51148628883e-8,
+                1.51734739706e-11,
+                1.51793472737e-14
               ],
               "beyondGuarantee": [
-                0.00000141507349348,
-                1.49351373238e-10,
-                1.5015997773e-14,
-                1.50241085272e-18
+                1.57794590768e-7,
+                1.62637634012e-11,
+                1.63130179206e-15,
+                1.63179517078e-19
               ],
               "display": [
-                "7.47e-5",
-                "7.86e-8",
-                "7.90e-11",
-                "7.91e-14"
+                "1.47e-5",
+                "1.51e-8",
+                "1.52e-11",
+                "1.52e-14"
               ]
             }
           ]
@@ -239,12 +263,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 2,
-              "cellsPerWord": 128,
+              "cellsPerWord": 64,
+              "userBitShare": 0.5,
               "wordFailure": [
-                0.0000639979840417,
-                6.399997984e-7,
-                6.39999997984e-9,
-                6.3999999998e-11
+                0.000031999504005,
+                3.199999504e-7,
+                3.19999999504e-9,
+                3.19999999995e-11
               ],
               "guaranteedFlagged": [
                 0,
@@ -253,74 +278,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.0000639979840417,
-                6.399997984e-7,
-                6.39999997984e-9,
-                6.3999999998e-11
+                0.000031999504005,
+                3.199999504e-7,
+                3.19999999504e-9,
+                3.19999999995e-11
               ],
               "display": [
-                "6.40e-5",
-                "6.40e-7",
-                "6.40e-9",
-                "6.40e-11"
+                "3.20e-5",
+                "3.20e-7",
+                "3.20e-9",
+                "3.20e-11"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 2.25,
-              "cellsPerWord": 144,
+              "cellsPerDataBit": 2.5,
+              "cellsPerWord": 80,
+              "userBitShare": 0.4,
               "wordFailure": [
-                2.55588072309e-9,
-                2.5559988072e-13,
-                2.55599998807e-17,
-                2.55599999988e-21
+                7.79980240274e-10,
+                7.799998024e-14,
+                7.79999998024e-18,
+                7.7999999998e-22
               ],
               "guaranteedFlagged": [
-                2.55582108617e-9,
-                2.5559982108e-13,
-                2.55599998211e-17,
-                2.55599999982e-21
+                7.79970360548e-10,
+                7.799997036e-14,
+                7.79999997036e-18,
+                7.7999999997e-22
               ],
               "beyondGuarantee": [
-                5.96369137139e-14,
-                5.96399691363e-20,
-                5.96399996914e-26,
-                5.96399999969e-32
+                9.87972583395e-15,
+                9.8799972583e-21,
+                9.87999997258e-27,
+                9.87999999973e-33
               ],
               "display": [
-                "2.56e-9",
-                "2.56e-13",
-                "2.56e-17",
-                "2.56e-21"
+                "7.80e-10",
+                "7.80e-14",
+                "7.80e-18",
+                "7.80e-22"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 2.46875,
-              "cellsPerWord": 158,
+              "cellsPerDataBit": 2.875,
+              "cellsPerWord": 92,
+              "userBitShare": 0.347826,
               "wordFailure": [
-                7.90744926322e-14,
-                7.9078954925e-20,
-                7.90789995492e-26,
-                7.90789999955e-32
+                1.51795104532e-14,
+                1.51799951045e-20,
+                1.5179999951e-26,
+                1.51799999995e-32
               ],
               "guaranteedFlagged": [
-                7.90729902214e-14,
-                7.90789399e-20,
-                7.9078999399e-26,
-                7.9078999994e-32
+                1.51793472737e-14,
+                1.51799934726e-20,
+                1.51799999347e-26,
+                1.51799999993e-32
               ],
               "beyondGuarantee": [
-                1.50241085272e-18,
-                1.5025000985e-26,
-                1.50250099098e-34,
-                1.50250099991e-42
+                1.63179517078e-19,
+                1.6318494517e-27,
+                1.63184999452e-35,
+                1.63184999995e-43
               ],
               "display": [
-                "7.91e-14",
-                "7.91e-20",
-                "7.91e-26",
-                "7.91e-32"
+                "1.52e-14",
+                "1.52e-20",
+                "1.52e-26",
+                "1.52e-32"
               ]
             }
           ]
@@ -359,12 +386,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 2,
-              "cellsPerWord": 128,
+              "cellsPerWord": 64,
+              "userBitShare": 0.5,
               "wordFailure": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "guaranteedFlagged": [
                 0,
@@ -373,74 +401,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "display": [
-                "6.20e-2",
-                "6.38e-3",
-                "6.40e-4",
-                "6.40e-5"
+                "3.15e-2",
+                "3.20e-3",
+                "3.20e-4",
+                "3.20e-5"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 2.25,
-              "cellsPerWord": 144,
+              "cellsPerDataBit": 2.5,
+              "cellsPerWord": 80,
+              "userBitShare": 0.4,
               "wordFailure": [
-                0.00243975117626,
-                0.0000254410280781,
-                2.55480750858e-7,
-                2.55588072309e-9
+                0.000760511557049,
+                0.0000077802673907,
+                7.79802427414e-8,
+                7.79980240274e-10
               ],
               "guaranteedFlagged": [
-                0.00238311513754,
-                0.0000253816958772,
-                2.55421141713e-7,
-                2.55582108617e-9
+                0.000750901817106,
+                0.00000777041476826,
+                7.79703654827e-8,
+                7.79970360548e-10
               ],
               "beyondGuarantee": [
-                0.0000566360387226,
-                5.93322009325e-8,
-                5.96091446934e-11,
-                5.96369137139e-14
+                0.00000960973994225,
+                9.85262244212e-9,
+                9.87725869477e-12,
+                9.87972583395e-15
               ],
               "display": [
-                "2.44e-3",
-                "2.54e-5",
-                "2.55e-7",
-                "2.56e-9"
+                "7.61e-4",
+                "7.78e-6",
+                "7.80e-8",
+                "7.80e-10"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 2.46875,
-              "cellsPerWord": 158,
+              "cellsPerDataBit": 2.875,
+              "cellsPerWord": 92,
+              "userBitShare": 0.347826,
               "wordFailure": [
-                0.0000747039854023,
-                7.86295991756e-8,
-                7.90339384897e-11,
-                7.90744926322e-14
+                0.0000146985766532,
+                1.51311266517e-8,
+                1.51751052724e-11,
+                1.51795104532e-14
               ],
               "guaranteedFlagged": [
-                0.0000732889119088,
-                7.84802478024e-8,
-                7.9018922492e-11,
-                7.90729902214e-14
+                0.0000145407820625,
+                1.51148628883e-8,
+                1.51734739706e-11,
+                1.51793472737e-14
               ],
               "beyondGuarantee": [
-                0.00000141507349348,
-                1.49351373238e-10,
-                1.5015997773e-14,
-                1.50241085272e-18
+                1.57794590768e-7,
+                1.62637634012e-11,
+                1.63130179206e-15,
+                1.63179517078e-19
               ],
               "display": [
-                "7.47e-5",
-                "7.86e-8",
-                "7.90e-11",
-                "7.91e-14"
+                "1.47e-5",
+                "1.51e-8",
+                "1.52e-11",
+                "1.52e-14"
               ]
             }
           ]
@@ -479,12 +509,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 4,
-              "cellsPerWord": 256,
+              "cellsPerWord": 128,
+              "userBitShare": 0.25,
               "wordFailure": [
-                0.0000639979840417,
-                6.399997984e-7,
-                6.39999997984e-9,
-                6.3999999998e-11
+                0.000031999504005,
+                3.199999504e-7,
+                3.19999999504e-9,
+                3.19999999995e-11
               ],
               "guaranteedFlagged": [
                 0,
@@ -493,80 +524,82 @@
                 0
               ],
               "beyondGuarantee": [
-                0.0000639979840417,
-                6.399997984e-7,
-                6.39999997984e-9,
-                6.3999999998e-11
+                0.000031999504005,
+                3.199999504e-7,
+                3.19999999504e-9,
+                3.19999999995e-11
               ],
               "display": [
-                "6.40e-5",
-                "6.40e-7",
-                "6.40e-9",
-                "6.40e-11"
+                "3.20e-5",
+                "3.20e-7",
+                "3.20e-9",
+                "3.20e-11"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 4.5,
-              "cellsPerWord": 288,
+              "cellsPerDataBit": 5,
+              "cellsPerWord": 160,
+              "userBitShare": 0.2,
               "wordFailure": [
-                2.55588072309e-9,
-                2.5559988072e-13,
-                2.55599998807e-17,
-                2.55599999988e-21
+                7.79980240274e-10,
+                7.799998024e-14,
+                7.79999998024e-18,
+                7.7999999998e-22
               ],
               "guaranteedFlagged": [
-                2.55582108617e-9,
-                2.5559982108e-13,
-                2.55599998211e-17,
-                2.55599999982e-21
+                7.79970360548e-10,
+                7.799997036e-14,
+                7.79999997036e-18,
+                7.7999999997e-22
               ],
               "beyondGuarantee": [
-                5.96369137139e-14,
-                5.96399691363e-20,
-                5.96399996914e-26,
-                5.96399999969e-32
+                9.87972583395e-15,
+                9.8799972583e-21,
+                9.87999997258e-27,
+                9.87999999973e-33
               ],
               "display": [
-                "2.56e-9",
-                "2.56e-13",
-                "2.56e-17",
-                "2.56e-21"
+                "7.80e-10",
+                "7.80e-14",
+                "7.80e-18",
+                "7.80e-22"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 4.9375,
-              "cellsPerWord": 316,
+              "cellsPerDataBit": 5.75,
+              "cellsPerWord": 184,
+              "userBitShare": 0.173913,
               "wordFailure": [
-                7.90744926322e-14,
-                7.9078954925e-20,
-                7.90789995492e-26,
-                7.90789999955e-32
+                1.51795104532e-14,
+                1.51799951045e-20,
+                1.5179999951e-26,
+                1.51799999995e-32
               ],
               "guaranteedFlagged": [
-                7.90729902214e-14,
-                7.90789399e-20,
-                7.9078999399e-26,
-                7.9078999994e-32
+                1.51793472737e-14,
+                1.51799934726e-20,
+                1.51799999347e-26,
+                1.51799999993e-32
               ],
               "beyondGuarantee": [
-                1.50241085272e-18,
-                1.5025000985e-26,
-                1.50250099098e-34,
-                1.50250099991e-42
+                1.63179517078e-19,
+                1.6318494517e-27,
+                1.63184999452e-35,
+                1.63184999995e-43
               ],
               "display": [
-                "7.91e-14",
-                "7.91e-20",
-                "7.91e-26",
-                "7.91e-32"
+                "1.52e-14",
+                "1.52e-20",
+                "1.52e-26",
+                "1.52e-32"
               ]
             }
           ]
         },
         {
-          "scheme": "map",
+          "scheme": "tmr",
           "cellsPerBit": 3,
           "worstCaseBitFormula": "3p^2 - 2p^3",
           "bitFailure": {
@@ -599,12 +632,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 3,
-              "cellsPerWord": 192,
+              "cellsPerWord": 96,
+              "userBitShare": 0.333333,
               "wordFailure": [
-                0.000191853881307,
-                0.00000191987018584,
-                1.91998718186e-8,
-                1.91999871982e-10
+                0.0000959315420837,
+                9.5993555366e-7,
+                9.59993595536e-9,
+                9.59999359955e-11
               ],
               "guaranteedFlagged": [
                 0,
@@ -613,74 +647,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.000191853881307,
-                0.00000191987018584,
-                1.91998718186e-8,
-                1.91999871982e-10
+                0.0000959315420837,
+                9.5993555366e-7,
+                9.59993595536e-9,
+                9.59999359955e-11
               ],
               "display": [
-                "1.92e-4",
-                "1.92e-6",
-                "1.92e-8",
-                "1.92e-10"
+                "9.59e-5",
+                "9.60e-7",
+                "9.60e-9",
+                "9.60e-11"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 3.375,
-              "cellsPerWord": 216,
+              "cellsPerDataBit": 3.75,
+              "cellsPerWord": 120,
+              "userBitShare": 0.266667,
               "wordFailure": [
-                2.29701243501e-8,
-                2.30009007031e-12,
-                2.3003692959e-16,
-                2.30039693248e-20
+                7.01011068848e-9,
+                7.01905869707e-13,
+                7.01990634696e-17,
+                7.01999063947e-21
               ],
               "guaranteedFlagged": [
-                2.29685175379e-8,
-                2.30008846036e-12,
-                2.30036927979e-16,
-                2.30039693232e-20
+                7.00984448379e-9,
+                7.01905603e-13,
+                7.01990632029e-17,
+                7.0199906392e-21
               ],
               "beyondGuarantee": [
-                1.60681227691e-12,
-                1.60995546618e-18,
-                1.61024776962e-24,
-                1.61027677919e-30
+                2.66204687949e-13,
+                2.66706429538e-19,
+                2.66754662615e-25,
+                2.66759466458e-31
               ],
               "display": [
-                "2.30e-8",
-                "2.30e-12",
-                "2.30e-16",
-                "2.30e-20"
+                "7.01e-9",
+                "7.02e-13",
+                "7.02e-17",
+                "7.02e-21"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 3.703125,
-              "cellsPerWord": 237,
+              "cellsPerDataBit": 4.3125,
+              "cellsPerWord": 138,
+              "userBitShare": 0.231884,
               "wordFailure": [
-                2.13050147786e-12,
-                2.13470235177e-18,
-                2.13509026111e-24,
-                2.13512872937e-30
+                4.09001280034e-13,
+                4.09777637031e-19,
+                4.09851798889e-25,
+                4.09859180241e-31
               ],
               "guaranteedFlagged": [
-                2.13038012133e-12,
-                2.13470113507e-18,
-                2.13509024894e-24,
-                2.13512872925e-30
+                4.08988098589e-13,
+                4.09777504887e-19,
+                4.09851797568e-25,
+                4.09859180228e-31
               ],
               "beyondGuarantee": [
-                1.21356533658e-16,
-                1.21669911232e-24,
-                1.2169933344e-32,
-                1.21702256438e-40
+                1.31814444027e-17,
+                1.32144472372e-25,
+                1.32176323907e-33,
+                1.32179497507e-41
               ],
               "display": [
-                "2.13e-12",
-                "2.13e-18",
-                "2.14e-24",
-                "2.14e-30"
+                "4.09e-13",
+                "4.10e-19",
+                "4.10e-25",
+                "4.10e-31"
               ]
             }
           ]
@@ -725,12 +761,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 1,
-              "cellsPerWord": 64,
+              "cellsPerWord": 32,
+              "userBitShare": 1,
               "wordFailure": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "guaranteedFlagged": [
                 0,
@@ -739,74 +776,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.0620250361742,
-                0.00637988160054,
-                0.000639798441658,
-                0.0000639979840417
+                0.0315089242405,
+                0.00319504495641,
+                0.00031995040496,
+                0.000031999504005
               ],
               "display": [
-                "6.20e-2",
-                "6.38e-3",
-                "6.40e-4",
-                "6.40e-5"
+                "3.15e-2",
+                "3.20e-3",
+                "3.20e-4",
+                "3.20e-5"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 1.125,
-              "cellsPerWord": 72,
+              "cellsPerDataBit": 1.25,
+              "cellsPerWord": 40,
+              "userBitShare": 0.8,
               "wordFailure": [
-                0.00243975117626,
-                0.0000254410280781,
-                2.55480750858e-7,
-                2.55588072309e-9
+                0.000760511557049,
+                0.0000077802673907,
+                7.79802427414e-8,
+                7.79980240274e-10
               ],
               "guaranteedFlagged": [
-                0.00238311513754,
-                0.0000253816958772,
-                2.55421141713e-7,
-                2.55582108617e-9
+                0.000750901817106,
+                0.00000777041476826,
+                7.79703654827e-8,
+                7.79970360548e-10
               ],
               "beyondGuarantee": [
-                0.0000566360387226,
-                5.93322009325e-8,
-                5.96091446934e-11,
-                5.96369137139e-14
+                0.00000960973994225,
+                9.85262244212e-9,
+                9.87725869477e-12,
+                9.87972583395e-15
               ],
               "display": [
-                "2.44e-3",
-                "2.54e-5",
-                "2.55e-7",
-                "2.56e-9"
+                "7.61e-4",
+                "7.78e-6",
+                "7.80e-8",
+                "7.80e-10"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 1.234375,
-              "cellsPerWord": 79,
+              "cellsPerDataBit": 1.4375,
+              "cellsPerWord": 46,
+              "userBitShare": 0.695652,
               "wordFailure": [
-                0.0000747039854023,
-                7.86295991756e-8,
-                7.90339384897e-11,
-                7.90744926322e-14
+                0.0000146985766532,
+                1.51311266517e-8,
+                1.51751052724e-11,
+                1.51795104532e-14
               ],
               "guaranteedFlagged": [
-                0.0000732889119088,
-                7.84802478024e-8,
-                7.9018922492e-11,
-                7.90729902214e-14
+                0.0000145407820625,
+                1.51148628883e-8,
+                1.51734739706e-11,
+                1.51793472737e-14
               ],
               "beyondGuarantee": [
-                0.00000141507349348,
-                1.49351373238e-10,
-                1.5015997773e-14,
-                1.50241085272e-18
+                1.57794590768e-7,
+                1.62637634012e-11,
+                1.63130179206e-15,
+                1.63179517078e-19
               ],
               "display": [
-                "7.47e-5",
-                "7.86e-8",
-                "7.90e-11",
-                "7.91e-14"
+                "1.47e-5",
+                "1.51e-8",
+                "1.52e-11",
+                "1.52e-14"
               ]
             }
           ]
@@ -845,12 +884,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 2,
-              "cellsPerWord": 128,
+              "cellsPerWord": 64,
+              "userBitShare": 0.5,
               "wordFailure": [
-                0.120202967236,
-                0.0127190603118,
-                0.00127918754127,
-                0.000127991872341
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
               ],
               "guaranteedFlagged": [
                 0,
@@ -859,74 +899,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.120202967236,
-                0.0127190603118,
-                0.00127918754127,
-                0.000127991872341
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
               ],
               "display": [
-                "1.20e-1",
-                "1.27e-2",
-                "1.28e-3",
-                "1.28e-4"
+                "6.20e-2",
+                "6.38e-3",
+                "6.40e-4",
+                "6.40e-5"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 2.25,
-              "cellsPerWord": 144,
+              "cellsPerDataBit": 2.5,
+              "cellsPerWord": 80,
+              "userBitShare": 0.4,
               "wordFailure": [
-                0.00930851472611,
-                0.000101280598734,
-                0.00000102143604397,
-                1.02230355868e-8
+                0.0029633329304,
+                0.0000310392615323,
+                3.11838846237e-7,
+                3.11983880462e-9
               ],
               "guaranteedFlagged": [
-                0.00887881054902,
-                0.000100808460746,
-                0.00000102095942467,
-                1.02225585169e-8
+                0.0028886657762,
+                0.0000309606707113,
+                3.11759851276e-7,
+                3.11975976913e-9
               ],
               "beyondGuarantee": [
-                0.000429704177087,
-                4.72137988511e-7,
-                4.76619302443e-10,
-                4.77069905185e-13
+                0.0000746671542,
+                7.85908209279e-8,
+                7.89949607142e-11,
+                7.90354948552e-14
               ],
               "display": [
-                "9.31e-3",
-                "1.01e-4",
-                "1.02e-6",
-                "1.02e-8"
+                "2.96e-3",
+                "3.10e-5",
+                "3.12e-7",
+                "3.12e-9"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 2.46875,
-              "cellsPerWord": 158,
+              "cellsPerDataBit": 2.875,
+              "cellsPerWord": 92,
+              "userBitShare": 0.347826,
               "wordFailure": [
-                0.000563852052284,
-                6.25369631362e-7,
-                6.31901757043e-10,
-                6.32558935476e-13
+                0.000113697356767,
+                1.20641278764e-7,
+                1.21359877487e-10,
+                1.21431985239e-13
               ],
               "guaranteedFlagged": [
-                0.000542567482102,
-                6.2299477423e-7,
-                6.31661649986e-10,
-                6.32534898392e-13
+                0.000111260790526,
+                1.20381983126e-7,
+                1.21333785949e-10,
+                1.2142937446e-13
               ],
               "beyondGuarantee": [
-                0.0000212845701822,
-                2.37485713109e-9,
-                2.40107056869e-13,
-                2.40370833032e-17
+                0.00000243656624153,
+                2.59295637485e-10,
+                2.60915385926e-14,
+                2.61077932801e-18
               ],
               "display": [
-                "5.64e-4",
-                "6.25e-7",
-                "6.32e-10",
-                "6.33e-13"
+                "1.14e-4",
+                "1.21e-7",
+                "1.21e-10",
+                "1.21e-13"
               ]
             }
           ]
@@ -965,12 +1007,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 2,
-              "cellsPerWord": 128,
+              "cellsPerWord": 64,
+              "userBitShare": 0.5,
               "wordFailure": [
-                0.120202967236,
-                0.0127190603118,
-                0.00127918754127,
-                0.000127991872341
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
               ],
               "guaranteedFlagged": [
                 0,
@@ -979,74 +1022,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.120202967236,
-                0.0127190603118,
-                0.00127918754127,
-                0.000127991872341
+                0.0620250361742,
+                0.00637988160054,
+                0.000639798441658,
+                0.0000639979840417
               ],
               "display": [
-                "1.20e-1",
-                "1.27e-2",
-                "1.28e-3",
-                "1.28e-4"
+                "6.20e-2",
+                "6.38e-3",
+                "6.40e-4",
+                "6.40e-5"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 2.25,
-              "cellsPerWord": 144,
+              "cellsPerDataBit": 2.5,
+              "cellsPerWord": 80,
+              "userBitShare": 0.4,
               "wordFailure": [
-                0.00930851472611,
-                0.000101280598734,
-                0.00000102143604397,
-                1.02230355868e-8
+                0.0029633329304,
+                0.0000310392615323,
+                3.11838846237e-7,
+                3.11983880462e-9
               ],
               "guaranteedFlagged": [
-                0.00887881054902,
-                0.000100808460746,
-                0.00000102095942467,
-                1.02225585169e-8
+                0.0028886657762,
+                0.0000309606707113,
+                3.11759851276e-7,
+                3.11975976913e-9
               ],
               "beyondGuarantee": [
-                0.000429704177087,
-                4.72137988511e-7,
-                4.76619302443e-10,
-                4.77069905185e-13
+                0.0000746671542,
+                7.85908209279e-8,
+                7.89949607142e-11,
+                7.90354948552e-14
               ],
               "display": [
-                "9.31e-3",
-                "1.01e-4",
-                "1.02e-6",
-                "1.02e-8"
+                "2.96e-3",
+                "3.10e-5",
+                "3.12e-7",
+                "3.12e-9"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 2.46875,
-              "cellsPerWord": 158,
+              "cellsPerDataBit": 2.875,
+              "cellsPerWord": 92,
+              "userBitShare": 0.347826,
               "wordFailure": [
-                0.000563852052284,
-                6.25369631362e-7,
-                6.31901757043e-10,
-                6.32558935476e-13
+                0.000113697356767,
+                1.20641278764e-7,
+                1.21359877487e-10,
+                1.21431985239e-13
               ],
               "guaranteedFlagged": [
-                0.000542567482102,
-                6.2299477423e-7,
-                6.31661649986e-10,
-                6.32534898392e-13
+                0.000111260790526,
+                1.20381983126e-7,
+                1.21333785949e-10,
+                1.2142937446e-13
               ],
               "beyondGuarantee": [
-                0.0000212845701822,
-                2.37485713109e-9,
-                2.40107056869e-13,
-                2.40370833032e-17
+                0.00000243656624153,
+                2.59295637485e-10,
+                2.60915385926e-14,
+                2.61077932801e-18
               ],
               "display": [
-                "5.64e-4",
-                "6.25e-7",
-                "6.32e-10",
-                "6.33e-13"
+                "1.14e-4",
+                "1.21e-7",
+                "1.21e-10",
+                "1.21e-13"
               ]
             }
           ]
@@ -1085,12 +1130,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 4,
-              "cellsPerWord": 256,
+              "cellsPerWord": 128,
+              "userBitShare": 0.25,
               "wordFailure": [
-                0.000383415818297,
-                0.00000383948076354,
-                3.83994872762e-8,
-                3.83999487928e-10
+                0.000191726288633,
+                0.00000191974222448,
+                1.91997438224e-8,
+                1.91999743982e-10
               ],
               "guaranteedFlagged": [
                 0,
@@ -1099,80 +1145,82 @@
                 0
               ],
               "beyondGuarantee": [
-                0.000383415818297,
-                0.00000383948076354,
-                3.83994872762e-8,
-                3.83999487928e-10
+                0.000191726288633,
+                0.00000191974222448,
+                1.91997438224e-8,
+                1.91999743982e-10
               ],
               "display": [
-                "3.83e-4",
-                "3.84e-6",
-                "3.84e-8",
-                "3.84e-10"
+                "1.92e-4",
+                "1.92e-6",
+                "1.92e-8",
+                "1.92e-10"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 4.5,
-              "cellsPerWord": 288,
+              "cellsPerDataBit": 5,
+              "cellsPerWord": 160,
+              "userBitShare": 0.2,
               "wordFailure": [
-                9.17452218576e-8,
-                9.19912074145e-12,
-                9.20135436892e-16,
-                9.20157545985e-20
+                2.80009471995e-8,
+                2.80724701155e-12,
+                2.8079250781e-16,
+                2.80799251158e-20
               ],
               "guaranteedFlagged": [
-                9.17323950366e-8,
-                9.1991078644e-12,
-                9.2013542401e-16,
-                9.20157545856e-20
+                2.79988219946e-8,
+                2.80724487832e-12,
+                2.80792505676e-16,
+                2.80799251137e-20
               ],
               "beyondGuarantee": [
-                1.28268209819e-11,
-                1.28770480062e-17,
-                1.28817243192e-23,
-                1.28821884671e-29
+                2.12520484604e-12,
+                2.13322296247e-18,
+                2.13399460273e-24,
+                2.13407146334e-30
               ],
               "display": [
-                "9.17e-8",
-                "9.20e-12",
-                "9.20e-16",
-                "9.20e-20"
+                "2.80e-8",
+                "2.81e-12",
+                "2.81e-16",
+                "2.81e-20"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 4.9375,
-              "cellsPerWord": 316,
+              "cellsPerDataBit": 5.75,
+              "cellsPerWord": 184,
+              "userBitShare": 0.173913,
               "wordFailure": [
-                1.70070467583e-11,
-                1.70741743555e-17,
-                1.7080380185e-23,
-                1.708099567e-29
+                3.26515584083e-12,
+                3.27756233079e-18,
+                3.2787487836e-24,
+                3.27886688387e-30
               ],
               "guaranteedFlagged": [
-                1.70051105739e-11,
-                1.70741548936e-17,
-                1.70803799903e-23,
-                1.70809956681e-29
+                3.26494552067e-12,
+                3.27756021705e-18,
+                3.27874876245e-24,
+                3.27886688366e-30
               ],
               "beyondGuarantee": [
-                1.93618442109e-15,
-                1.94619600854e-23,
-                1.9471373755e-31,
-                1.94723091004e-39
+                2.1032015221e-16,
+                2.11374567238e-24,
+                2.11476476657e-32,
+                2.11486632025e-40
               ],
               "display": [
-                "1.70e-11",
-                "1.71e-17",
-                "1.71e-23",
-                "1.71e-29"
+                "3.27e-12",
+                "3.28e-18",
+                "3.28e-24",
+                "3.28e-30"
               ]
             }
           ]
         },
         {
-          "scheme": "map",
+          "scheme": "tmr",
           "cellsPerBit": 3,
           "worstCaseBitFormula": "3p^2 - 2p^3",
           "bitFailure": {
@@ -1205,12 +1253,13 @@
             {
               "id": "none",
               "cellsPerDataBit": 3,
-              "cellsPerWord": 192,
+              "cellsPerWord": 96,
+              "userBitShare": 0.333333,
               "wordFailure": [
-                0.000191853881307,
-                0.00000191987018584,
-                1.91998718186e-8,
-                1.91999871982e-10
+                0.0000959315420837,
+                9.5993555366e-7,
+                9.59993595536e-9,
+                9.59999359955e-11
               ],
               "guaranteedFlagged": [
                 0,
@@ -1219,74 +1268,76 @@
                 0
               ],
               "beyondGuarantee": [
-                0.000191853881307,
-                0.00000191987018584,
-                1.91998718186e-8,
-                1.91999871982e-10
+                0.0000959315420837,
+                9.5993555366e-7,
+                9.59993595536e-9,
+                9.59999359955e-11
               ],
               "display": [
-                "1.92e-4",
-                "1.92e-6",
-                "1.92e-8",
-                "1.92e-10"
+                "9.59e-5",
+                "9.60e-7",
+                "9.60e-9",
+                "9.60e-11"
               ]
             },
             {
               "id": "secded",
-              "cellsPerDataBit": 3.375,
-              "cellsPerWord": 216,
+              "cellsPerDataBit": 3.75,
+              "cellsPerWord": 120,
+              "userBitShare": 0.266667,
               "wordFailure": [
-                2.29701243501e-8,
-                2.30009007031e-12,
-                2.3003692959e-16,
-                2.30039693248e-20
+                7.01011068848e-9,
+                7.01905869707e-13,
+                7.01990634696e-17,
+                7.01999063947e-21
               ],
               "guaranteedFlagged": [
-                2.29685175379e-8,
-                2.30008846036e-12,
-                2.30036927979e-16,
-                2.30039693232e-20
+                7.00984448379e-9,
+                7.01905603e-13,
+                7.01990632029e-17,
+                7.0199906392e-21
               ],
               "beyondGuarantee": [
-                1.60681227691e-12,
-                1.60995546618e-18,
-                1.61024776962e-24,
-                1.61027677919e-30
+                2.66204687949e-13,
+                2.66706429538e-19,
+                2.66754662615e-25,
+                2.66759466458e-31
               ],
               "display": [
-                "2.30e-8",
-                "2.30e-12",
-                "2.30e-16",
-                "2.30e-20"
+                "7.01e-9",
+                "7.02e-13",
+                "7.02e-17",
+                "7.02e-21"
               ]
             },
             {
               "id": "dected",
-              "cellsPerDataBit": 3.703125,
-              "cellsPerWord": 237,
+              "cellsPerDataBit": 4.3125,
+              "cellsPerWord": 138,
+              "userBitShare": 0.231884,
               "wordFailure": [
-                2.13050147786e-12,
-                2.13470235177e-18,
-                2.13509026111e-24,
-                2.13512872937e-30
+                4.09001280034e-13,
+                4.09777637031e-19,
+                4.09851798889e-25,
+                4.09859180241e-31
               ],
               "guaranteedFlagged": [
-                2.13038012133e-12,
-                2.13470113507e-18,
-                2.13509024894e-24,
-                2.13512872925e-30
+                4.08988098589e-13,
+                4.09777504887e-19,
+                4.09851797568e-25,
+                4.09859180228e-31
               ],
               "beyondGuarantee": [
-                1.21356533658e-16,
-                1.21669911232e-24,
-                1.2169933344e-32,
-                1.21702256438e-40
+                1.31814444027e-17,
+                1.32144472372e-25,
+                1.32176323907e-33,
+                1.32179497507e-41
               ],
               "display": [
-                "2.13e-12",
-                "2.13e-18",
-                "2.14e-24",
-                "2.14e-30"
+                "4.09e-13",
+                "4.10e-19",
+                "4.10e-25",
+                "4.10e-31"
               ]
             }
           ]
@@ -1294,8 +1345,8 @@
       ]
     }
   ],
-  "mapWeightingExamples": {
-    "note": "Three cells per bit. A weight of null is infinite (q = 0). average assumes equal priors for a stored 1 and a stored 0.",
+  "voteWeightingExamples": {
+    "note": "TMR, three cells per bit. A weight of null is infinite (q = 0). average assumes equal priors for a stored 1 and a stored 0.",
     "p": 0.0001,
     "rows": [
       {
@@ -1395,6 +1446,12 @@
   "verification": {
     "method": "Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.",
     "relativeTolerance": 1e-10,
-    "valuesChecked": 496
+    "valuesChecked": 496,
+    "codeMethod": "The SECDED and DEC-TED codes are built as parity-check columns, one per I/O of the word. Every pattern of up to `corrects` bit errors has its own nonzero syndrome, and no pattern of up to `detects` bit errors has syndrome zero or the syndrome of a correctable pattern.",
+    "codesChecked": [
+      "secded",
+      "dected"
+    ],
+    "codeErrorPatternsChecked": 17081
   }
 }

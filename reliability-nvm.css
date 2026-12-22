@@ -240,6 +240,24 @@
   min-width: 56rem;
 }
 
+/* Word layout of the ECC options: seven columns, the last one is a sentence. */
+.reliability-page .rel-table-codes {
+  min-width: 62rem;
+}
+
+.reliability-page .rel-table-codes tbody th {
+  white-space: nowrap;
+}
+
+.reliability-page .rel-table-codes td:last-child {
+  min-width: 18rem;
+}
+
+/* The I/O that ECC adds, written out per code: keep it to two lines. */
+.reliability-page .rel-table-codes td:nth-child(3) {
+  min-width: 17rem;
+}
+
 .reliability-page .rel-table-classes,
 .reliability-page .rel-table-compare {
   min-width: 36rem;
@@ -706,7 +724,7 @@ html body.reliability-page .source-content > p:not(.source-meta) {
 }
 
 /* Row labels of the generated tables keep a readable width instead of collapsing to one character per line. */
-.reliability-page .rel-table-map tbody th[scope="row"] {
+.reliability-page .rel-table-vote tbody th[scope="row"] {
   min-width: 6.5rem;
 }
 
@@ -726,7 +744,7 @@ html body.reliability-page .source-content > p:not(.source-meta) {
 }
 
 /* One-column calculator on tablets: the two numeric inputs sit side by side. On wide screens the
-   input panel stays the taller one, so showing or hiding the MAP threshold row does not move the page. */
+   input panel stays the taller one, so showing or hiding the TMR threshold row does not move the page. */
 @media (min-width: 75rem) {
   .reliability-page .rel-calc-list > div {
     padding: 0.55rem 0;
@@ -809,12 +827,12 @@ body.reliability-page {
     min-width: 50rem;
   }
 
-  .reliability-page .rel-table-map tbody th[scope="row"],
+  .reliability-page .rel-table-vote tbody th[scope="row"],
   .reliability-page .rel-table-word tbody th[scope="row"] {
     white-space: nowrap;
   }
 
-  .reliability-page .rel-table-map tbody td:not(.num) {
+  .reliability-page .rel-table-vote tbody td:not(.num) {
     min-width: 10.5rem;
   }
 
@@ -894,4 +912,484 @@ body.reliability-page {
 html body.reliability-page .paper-conclusion p {
   margin-left: 0;
   margin-right: 0;
+}
+
+/* ==========================================================================
+   Array and I/O figures (section 02): scheme cards, ECC I/O strips and the array-cost table.
+   The generator writes the markup. Lines and text follow currentColor; fills are
+   the light and mid tones of the shared engineering palette.
+   ========================================================================== */
+
+body.reliability-page {
+  --rel-fill-user: #7d9fbb;
+  --rel-fill-cell: #bed1e2;
+  --rel-fill-complement: #f3e2af;
+  --rel-fill-check: #d98762;
+  --rel-fill-correction: #e9cb6b;
+  --rel-fill-flag: #8cc5b3;
+  --rel-io-ink: #17212b;
+  --rel-level: #087766;
+  --rel-ok: #087766;
+  --rel-corrected: #075f9d;
+}
+
+/* ---------- Keys and legends ---------- */
+
+.reliability-page .rel-key,
+.reliability-page .rel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.reliability-page .rel-key b {
+  margin-right: 0.3rem;
+  font-weight: 700;
+}
+
+.reliability-page .rel-overline {
+  text-decoration: overline;
+}
+
+.reliability-page .rel-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reliability-page .rel-legend i {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 2px;
+}
+
+.reliability-page .rel-key-user,
+.reliability-page .rel-seg-user {
+  background: var(--rel-fill-user);
+}
+
+.reliability-page .rel-seg-extra {
+  background: var(--rel-fill-cell);
+  box-shadow: inset 0 0 0 1px var(--rel-fill-user);
+}
+
+.reliability-page .rel-key-ecc,
+.reliability-page .rel-seg-check {
+  background: var(--rel-fill-check);
+}
+
+.reliability-page .rel-key-correction {
+  background: var(--rel-fill-correction);
+}
+
+.reliability-page .rel-key-flag {
+  background: var(--rel-fill-flag);
+}
+
+/* ---------- Scheme cards: one I/O slice per scheme ---------- */
+
+.reliability-page .rel-scheme-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.reliability-page .rel-scheme-card,
+.reliability-page .rel-io-card {
+  min-width: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1px solid var(--rel-line);
+  border-radius: 12px;
+}
+
+/* Each card spans five shared rows so the drawings and figures line up
+   across a row of cards even when one heading wraps. */
+.reliability-page .rel-scheme-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  row-gap: 0.8rem;
+}
+
+.reliability-page .rel-scheme-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+}
+
+.reliability-page .rel-code {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.reliability-page .rel-scheme-card h4,
+.reliability-page .rel-io-card h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.reliability-page .rel-slice {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* Shared sheets put a stroke on every svg of a paper section; the labels are filled only. */
+.reliability-page .rel-slice text {
+  fill: currentColor;
+  stroke: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.reliability-page .rel-slice .rel-small {
+  font-size: 12px;
+}
+
+.reliability-page .rel-slice .rel-start {
+  text-anchor: start;
+}
+
+.reliability-page .rel-slice .rel-strong {
+  font-weight: 700;
+}
+
+.reliability-page .rel-wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.reliability-page .rel-node {
+  fill: currentColor;
+}
+
+.reliability-page .rel-block,
+.reliability-page .rel-reference,
+.reliability-page .rel-cell,
+.reliability-page .rel-userbit {
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.reliability-page .rel-block,
+.reliability-page .rel-reference {
+  fill: var(--rel-surface);
+}
+
+.reliability-page .rel-cell-true {
+  fill: var(--rel-fill-cell);
+}
+
+.reliability-page .rel-cell-complement {
+  fill: var(--rel-fill-complement);
+}
+
+.reliability-page .rel-userbit {
+  fill: var(--rel-fill-user);
+}
+
+.reliability-page .rel-scheme-read,
+.reliability-page .rel-scheme-take {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.reliability-page .rel-scheme-take {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rel-line-soft);
+}
+
+.reliability-page .rel-scheme-stats,
+.reliability-page .rel-io-stats {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.reliability-page .rel-scheme-stats {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.reliability-page .rel-scheme-stats > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 0.75rem;
+}
+
+.reliability-page .rel-scheme-stats dt,
+.reliability-page .rel-io-stats dt {
+  opacity: 0.82;
+}
+
+.reliability-page .rel-scheme-stats dd,
+.reliability-page .rel-io-stats dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+.reliability-page .rel-scheme-stats dd {
+  white-space: nowrap;
+}
+
+.reliability-page .rel-scheme-stats sup,
+.reliability-page .rel-io-stats sup,
+.reliability-page .rel-scheme-stats sub,
+.reliability-page .rel-io-stats sub {
+  line-height: 0;
+}
+
+.reliability-page .rel-meter {
+  display: inline-block;
+  width: 4.5rem;
+  height: 0.6rem;
+  margin-right: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+
+.reliability-page .rel-meter > i {
+  display: block;
+  height: 100%;
+  background: var(--rel-fill-user);
+}
+
+/* ---------- ECC cards: the word as a row of I/O ---------- */
+
+.reliability-page .rel-io-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.reliability-page .rel-io-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.reliability-page .rel-io-card h4 small {
+  margin-left: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.reliability-page .rel-io-card header p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.reliability-page .rel-io-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reliability-page .rel-io-user {
+  fill: var(--rel-fill-user);
+  stroke: none;
+}
+
+.reliability-page .rel-io-ecc {
+  fill: var(--rel-fill-check);
+  stroke: none;
+}
+
+.reliability-page .rel-io-correction {
+  fill: var(--rel-fill-correction);
+  stroke: none;
+}
+
+.reliability-page .rel-io-flag {
+  fill: var(--rel-fill-flag);
+  stroke: none;
+}
+
+/* The fills are the same in the day and night themes, so the marks use a fixed dark ink. */
+.reliability-page .rel-io-mark {
+  fill: none;
+  stroke: var(--rel-io-ink);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reliability-page .rel-io-legend {
+  margin: 0.6rem 0 0;
+}
+
+.reliability-page .rel-io-legend b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.reliability-page .rel-io-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.95rem;
+}
+
+.reliability-page .rel-ladder {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.reliability-page .rel-ladder li {
+  padding: 0.5rem 0.7rem 0.6rem;
+  border: 1px solid var(--rel-line);
+  border-top: 4px solid var(--rel-line);
+  border-radius: 8px;
+}
+
+.reliability-page .rel-ladder li span,
+.reliability-page .rel-ladder li strong {
+  display: block;
+}
+
+.reliability-page .rel-ladder li > span {
+  opacity: 0.85;
+}
+
+.reliability-page .rel-ladder [data-outcome="ok"] {
+  border-top-color: var(--rel-ok);
+}
+
+.reliability-page .rel-ladder [data-outcome="corrected"] {
+  border-top-color: var(--rel-corrected);
+}
+
+.reliability-page .rel-ladder [data-outcome="detected"] {
+  border-top-color: var(--rel-warn);
+}
+
+.reliability-page .rel-ladder [data-outcome="beyond"],
+.reliability-page .rel-ladder [data-outcome="silent"] {
+  border-top-color: var(--rel-error);
+}
+
+/* ---------- Array-cost table ---------- */
+
+.reliability-page .rel-table-cost {
+  min-width: 60rem;
+}
+
+.reliability-page .rel-table-cost tbody th,
+.reliability-page .rel-table-cost tbody td {
+  vertical-align: middle;
+}
+
+.reliability-page .rel-table-cost tbody th[scope="row"] {
+  white-space: nowrap;
+}
+
+.reliability-page .rel-table-cost .rel-group strong {
+  font-size: 1.1rem;
+}
+
+.reliability-page .rel-cost {
+  min-width: 17rem;
+  white-space: nowrap;
+}
+
+.reliability-page .rel-stack {
+  display: inline-flex;
+  width: calc(100% - 4rem);
+  height: 0.85rem;
+  vertical-align: middle;
+}
+
+.reliability-page .rel-stack > i {
+  display: block;
+  flex: none;
+  height: 100%;
+}
+
+.reliability-page .rel-stack > i + i {
+  margin-left: 1px;
+}
+
+.reliability-page .rel-cost-value {
+  display: inline-block;
+  width: 4rem;
+  text-align: right;
+  vertical-align: middle;
+  font-weight: 600;
+}
+
+.reliability-page .rel-level {
+  min-width: 8.5rem;
+}
+
+.reliability-page .rel-level-bar {
+  display: block;
+  height: 0.3rem;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+  background: var(--rel-tint-strong);
+}
+
+.reliability-page .rel-level-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--rel-level);
+}
+
+/* Five columns only where each drawing stays wide enough for 13px labels. */
+@media (max-width: 88rem) {
+  .reliability-page .rel-scheme-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .reliability-page .rel-scheme-grid,
+  .reliability-page .rel-io-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reliability-page .rel-ladder {
+    grid-auto-flow: row;
+  }
+}
+
+@media (max-width: 34rem) {
+  .reliability-page .rel-scheme-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

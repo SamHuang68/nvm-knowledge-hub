@@ -2,9 +2,159 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "ace099b323eb099d9fdbbadbdfbc55499c921a11",
-  "documentation": [],
+  "baseCommit": "797452da96c85f31dd2cd0160101938b047e1560",
+  "documentation": [
+    "docs/網站分階段優化紀錄-20261008.md"
+  ],
   "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/check-site-ia.mjs",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-site-ia.mjs",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "reason": "確認模型、計算器腳本、產生器、資訊架構檢查與重建後的離線清單都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "Reliability 表格、圖示與編碼驗證",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/compute-reliability-ecc.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "changes": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "inputs": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "reason": "頁面中的方案圖、ECC I/O 圖、陣列占用表與計算表必須與產生器輸出一致；封閉式數值須與精確枚舉相符，32 個使用者位元的 SECDED（40 個 I/O）與 DEC-TED（46 個 I/O）編碼須通過錯誤樣式逐一測試。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "資訊架構與動態錨點",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "llms.txt",
+        "reliability-nvm.html",
+        "scripts/check-site-ia.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "data/public-routes.json",
+        "index.html",
+        "llms.txt",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/check-site-ia.mjs",
+        "scripts/public-routes.mjs"
+      ],
+      "reason": "頁面新增章節與錨點、首頁目錄與 llms.txt 描述更新後，本機路徑、錨點與中英頁面連結仍須有效；檢查本身改為把無副檔名的公開網址對應到同名 .html 檔。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "雙語靜態投影",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "index.html",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "新增章節與更名後，英文靜態投影不得殘留中文，雙語屬性須成對。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "首頁目錄生成同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-knowledge-hub-home.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "reason": "知識目錄中 Reliability 頁的描述改為 xCyB 與 TMR 後，首頁須由同一份目錄重建且一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
     {
       "id": "離線清單一致性",
       "kind": "command",
@@ -18,86 +168,102 @@
       ],
       "changes": [
         "data/offline-manifest.js",
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
-        "儲存狀態導讀.css"
+        "index.html",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
       ],
       "inputs": [
         "data/offline-manifest.js",
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
+        "index.html",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
         "scripts/build-offline-manifest.mjs",
-        "儲存狀態導讀.css"
+        "sw.js"
       ],
-      "reason": "確認版面樣式表調整後，離線資源清單雜湊與公開檔案一致。",
+      "reason": "頁面、樣式、腳本與首頁內容變更後，離線資源清單的雜湊須與公開檔案一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "圖解與章節導覽驗證",
+      "id": "AI 媒體說明同步",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證圖解與章節導覽.mjs"
+        "scripts/build-ai-media-notes.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/驗證圖解與章節導覽.mjs"
+        "scripts/build-ai-media-notes.mjs"
       ],
       "changes": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "儲存狀態導讀.css"
+        "reliability-nvm.html"
       ],
       "inputs": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "index.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證圖解與章節導覽.mjs",
-        "儲存狀態導讀.css"
+        "reliability-nvm.html",
+        "scripts/ai-media-notes.mjs",
+        "scripts/build-ai-media-notes.mjs"
       ],
-      "reason": "於實際 Chromium 瀏覽器驗證首頁 Four Ways to Read a Stored State 改置於標題區下方全寬呈現後，圖解與章節導覽於桌面與手機皆正常無溢出。",
+      "reason": "頁面標頭描述與內文改寫後，AI 媒體說明區塊須仍與清單同步。",
       "prepare": [
-        "node",
-        "browser"
+        "node"
       ],
-      "timeoutSeconds": 300
+      "timeoutSeconds": 180
     },
     {
-      "id": "導讀分享與焦點驗證",
+      "id": "共用樣式區塊同步",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證導讀分享與焦點.mjs"
+        "scripts/build-shared-styles.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/驗證導讀分享與焦點.mjs"
+        "scripts/build-shared-styles.mjs"
       ],
       "changes": [
-        "editorial-reading-ui.css",
-        "儲存狀態導讀.css"
+        "reliability-nvm.html"
       ],
       "inputs": [
-        "editorial-reading-ui.css",
-        "index.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.css"
+        "reliability-nvm.html",
+        "scripts/build-shared-styles.mjs",
+        "scripts/hub-shared-styles.mjs"
       ],
-      "reason": "驗證儲存狀態導讀 01/02/03 互動切換、深連結分享與鍵盤焦點於全寬改版後全部通過。",
+      "reason": "頁面改寫後，共用樣式區塊須仍與產生器輸出一致。",
       "prepare": [
-        "node",
-        "browser"
+        "node"
       ],
-      "timeoutSeconds": 300
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布閘門檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "index.html",
+        "reliability-nvm.html",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "頁面與首頁內容變更後，來源權限、擁有者註記、標題與主張邊界須仍通過發布閘門。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
     },
     {
       "id": "無障礙靜態檢查",
@@ -110,40 +276,187 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css"
+        "index.html",
+        "reliability-nvm.html"
       ],
       "inputs": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
+        "index.html",
+        "reliability-nvm.html",
         "scripts/quick-a11y-check.mjs"
       ],
-      "reason": "驗證調整首頁與研究子頁樣式表後無障礙靜態檢查持續通過。",
+      "reason": "新增的行內 SVG 圖示、表格與計算器輸出列須通過無障礙靜態檢查。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "發布譜系與閘門檢查",
+      "id": "sitemap 與安全標頭",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-release-gates.mjs"
+        "scripts/check-sitemap-headers.mjs"
       ],
       "targets": [
-        "scripts/check-release-gates.mjs"
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html",
+        "sitemap.xml"
+      ],
+      "inputs": [
+        "404.html",
+        "_headers",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-sitemap-headers.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "sitemap.xml",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tools/whitepaper-studio/index.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "頁面修改日期更新後，sitemap 網址須仍與 canonical 一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "Reliability 頁淡色主題渲染",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.css",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "data/public-routes.json",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "reason": "於實際瀏覽器確認新增的圖示、卡片與表格在 1440 與 390 寬都維持淡色底。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁日夜模式與跨寬度版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-theme-toggle.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "changes": [
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "reason": "於實際瀏覽器確認新增章節在日／夜模式、中英文與 7 種寬度下沒有版面溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁文獻樣式範圍",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-literature-paper-scope.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-literature-paper-scope.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.css",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-literature-paper-scope.mjs"
+      ],
+      "reason": "新增的行內 SVG 以 data-engineering-palette 保留圖示配色，須確認文獻頁的樣式巡檢範圍仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
       ],
       "changes": [
         "data/release-lineage.json"
       ],
       "inputs": [
         "data/release-lineage.json",
-        "scripts/check-release-gates.mjs"
+        "scripts/build-release-lineage.mjs"
       ],
-      "reason": "驗證 release-lineage.json 符合發布閘門規格。",
+      "reason": "內容提交後重新產生的發布來源紀錄，須與目前提交的檔案樹與治理資料雜湊一致。",
       "prepare": [
         "node"
       ],
