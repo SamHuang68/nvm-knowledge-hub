@@ -2,9 +2,74 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "ace099b323eb099d9fdbbadbdfbc55499c921a11",
+  "baseCommit": "797452da96c85f31dd2cd0160101938b047e1560",
   "documentation": [],
   "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js"
+      ],
+      "inputs": [
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "reason": "確認搜尋索引與離線清單更新後之 JS 模組語法正確。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "技術全景生成同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html"
+      ],
+      "inputs": [
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "reason": "確認 NSCore TwinBit 來源與卡片更正（Gen-2 熱電洞寫入、熱電子抹除；移除側壁間隙壁描述）後，雙語技術全景頁與衍生資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
     {
       "id": "離線清單一致性",
       "kind": "command",
@@ -17,114 +82,55 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "data/offline-manifest.js",
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
-        "儲存狀態導讀.css"
+        "data/offline-manifest.js"
       ],
       "inputs": [
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
         "data/offline-manifest.js",
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
-        "scripts/build-offline-manifest.mjs",
-        "儲存狀態導讀.css"
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-offline-manifest.mjs"
       ],
-      "reason": "確認版面樣式表調整後，離線資源清單雜湊與公開檔案一致。",
+      "reason": "確認離線資源清單雜湊與重建後公開檔案一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 180
     },
     {
-      "id": "圖解與章節導覽驗證",
+      "id": "全球產業與研究地圖驗證",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證圖解與章節導覽.mjs"
+        "scripts/verify-industry-research-map.mjs"
       ],
       "targets": [
-        "scripts/驗證圖解與章節導覽.mjs"
+        "scripts/verify-industry-research-map.mjs"
       ],
       "changes": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "儲存狀態導讀.css"
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html"
       ],
       "inputs": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "index.html",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
         "package-lock.json",
         "package.json",
+        "scripts/nvm-industry-research-ui.mjs",
         "scripts/test-server.mjs",
-        "scripts/驗證圖解與章節導覽.mjs",
-        "儲存狀態導讀.css"
+        "scripts/verify-industry-research-map.mjs"
       ],
-      "reason": "於實際 Chromium 瀏覽器驗證首頁 Four Ways to Read a Stored State 改置於標題區下方全寬呈現後，圖解與章節導覽於桌面與手機皆正常無溢出。",
+      "reason": "於實際 Chromium 瀏覽器驗證更正後的 NSCore TwinBit 路線於雙語桌面／手機之搜尋、篩選、深連結與零溢出表現。",
       "prepare": [
         "node",
         "browser"
       ],
       "timeoutSeconds": 300
-    },
-    {
-      "id": "導讀分享與焦點驗證",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證導讀分享與焦點.mjs"
-      ],
-      "targets": [
-        "scripts/驗證導讀分享與焦點.mjs"
-      ],
-      "changes": [
-        "editorial-reading-ui.css",
-        "儲存狀態導讀.css"
-      ],
-      "inputs": [
-        "editorial-reading-ui.css",
-        "index.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證導讀分享與焦點.mjs",
-        "儲存狀態導讀.css"
-      ],
-      "reason": "驗證儲存狀態導讀 01/02/03 互動切換、深連結分享與鍵盤焦點於全寬改版後全部通過。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "無障礙靜態檢查",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "targets": [
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "changes": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css"
-      ],
-      "inputs": [
-        "editorial-reading-ui.css",
-        "home-glass-renaissance.css",
-        "research.css",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "reason": "驗證調整首頁與研究子頁樣式表後無障礙靜態檢查持續通過。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
     },
     {
       "id": "發布譜系與閘門檢查",
