@@ -151,7 +151,8 @@ self.addEventListener('install', event => {
       const verified = await verifyResponse(key, response);
       await cache.put(key, verified);
     }));
-    if (outcomes.some(outcome => outcome.status === 'rejected')) {
+    // 下載途中若有另一個等待中的舊版啟用，它會清掉這份快取；快取不在就不算完整安裝。
+    if (outcomes.some(outcome => outcome.status === 'rejected') || !await caches.has(CACHE_NAME)) {
       // 清單若仍是舊版，名稱會與使用中的快取相同；刪掉它會讓舊版頁面打不開。
       if (!inUse) await caches.delete(CACHE_NAME);
       throw new Error('必要離線資源未完整安裝');
