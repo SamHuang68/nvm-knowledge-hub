@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "bfee9f785c0aecaf08fc",
+  "version": "eeffb0f162ffa9646a62",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -320,7 +320,7 @@ self.NVMOfflineManifest = {
     "reliability-nvm.css": "47a9c154d22ce06d4206268bc5e10d231de342b3667a9a8d830ee81470a76474",
     "reliability-nvm.html": "70c9c5b3d2b67f5317c438547778c9e74530a6b4ef9e58fff9be11a53e02cd12",
     "reliability-nvm.js": "61b0bbc705e26e42b31b2fb425cd35dd5d04414f6698e8b601fd2ae5624de64b",
-    "research.css": "b9037698b892b3f226e5c42ccfcfb7ea4e5f8621c00787ed8239c6c4450a97b1",
+    "research.css": "3da8333e9d6082d20102e80cce64581442d602cab1be4aeaaf1698a71175776b",
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
     "search-controller.js": "3ca25db9f029cfacaff55af34153ae861c2277ea29de4e2fa08263b412db69fb",
     "secure-storage.html": "50fd0ff4df79d7ea3be95c2c304b4ef7165084e7bbacf9d3f8afdb600657fab2",
