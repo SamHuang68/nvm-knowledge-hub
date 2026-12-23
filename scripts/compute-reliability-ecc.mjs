@@ -18,6 +18,7 @@ import {
   bitFailure, cellCode, cellsPerDataBit, decFieldDegree, secCheckBits, userBitShare,
   voteThreshold, voteWeights, wordFailure,
 } from '../reliability-nvm-model.js';
+import { storyFigures } from './reliability-story-figures.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
@@ -1391,7 +1392,25 @@ ${rows}
   );
 }
 
+// The plain-language story at the top of the page draws on the same model.
+const symmetricCase = cases.find(entry => entry.id === 'symmetric');
+const story = storyFigures({
+  schemes: SCHEMES,
+  eccOptions: ECC_OPTIONS,
+  coverage: schemeId => failureCoverage(SCHEMES.find(scheme => scheme.id === schemeId)),
+  roles: cellRoles,
+  usesReference,
+  outcomeSteps,
+  cellCode,
+  schemeLabels: SCHEME_LABELS,
+  eccLabels: ECC_LABELS,
+  symmetricWord: (schemeId, eccId) => caseRow(symmetricCase, schemeId).ecc.find(entry => entry.id === eccId).wordFailure[FIGURE_P_INDEX],
+  cellOdds: 10 ** FIGURE_P_EXPONENT,
+  percent: percentShort,
+});
+
 const regions = {
+  ...story,
   'FIGURE-CELL-FAILURES': renderFailureFigure(),
   'FIGURE-WORD-ERRORS': renderEccFigure(),
   'FIGURE-ARRAY-SCALE': renderArrayFigure(),
