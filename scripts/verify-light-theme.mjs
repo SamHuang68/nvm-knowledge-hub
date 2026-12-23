@@ -4,7 +4,7 @@ import { loadPublicRoutes } from "./public-routes.mjs";
 import { startTestServer } from "./test-server.mjs";
 
 // 規則 0003 的渲染門禁：頁首、頁尾、麵包屑、可見的大型容器與 canvas 都不得是深色底，
-// 語言切換鈕的文字對比至少 4.5:1。以實際渲染結果判定，避免只改外框或覆寫不完整。
+// 語言切換鈕與頁首、麵包屑、頁尾的文字對比至少 4.5:1（大字 3:1）。以實際渲染結果判定，避免只改外框或覆寫不完整。
 const root = path.resolve(import.meta.dirname, "..");
 // --source-only（或 NVM_QA_SOURCE_ONLY=1）擋下執行期的淡色轉換，確認原始碼本身就是淡色。
 const sourceOnly = process.argv.includes("--source-only") || process.env.NVM_QA_SOURCE_ONLY === "1";
@@ -191,12 +191,15 @@ for (const pageName of pages) {
         const ratio = contrast(blend(colors(getComputedStyle(option).color)[0], background, alpha), background);
         if (ratio < 4.5) toggles.push(`${option.textContent.trim()} ${ratio.toFixed(2)}:1`);
       }
-      const footerContrast = [];
-      for (const container of document.querySelectorAll("footer, .hub-footer, .site-footer, .knowledge-footer, .nvm-footer, .control-matrix")) {
+      const textContrast = [];
+      const header = ".site-header, .knowledge-header, .nvm-header, header[role=banner], .site-breadcrumb";
+      for (const container of document.querySelectorAll(`${header}, footer, .hub-footer, .site-footer, .knowledge-footer, .nvm-footer, .control-matrix`)) {
         if (!visible(container)) continue;
+        // 頁首與麵包屑的「/」「›」只是分隔符號，只量含文字或數字的項目。
+        const content = container.matches(header) ? /[\p{L}\p{N}]/u : /\S/;
         for (const element of [container, ...container.querySelectorAll("*")]) {
           if (!visible(element) || element.closest("svg")) continue;
-          const hasDirectText = Array.from(element.childNodes).some(node => node.nodeType === 3 && node.textContent.trim());
+          const hasDirectText = Array.from(element.childNodes).some(node => node.nodeType === 3 && content.test(node.textContent));
           if (!hasDirectText) continue;
           const style = getComputedStyle(element);
           const fg = colors(style.color)[0];
@@ -209,16 +212,16 @@ for (const pageName of pages) {
           const weight = parseFloat(style.fontWeight) || 400;
           const threshold = (size >= 24 || (size >= 18.66 && weight >= 700)) ? 3.0 : 4.5;
           if (ratio < threshold) {
-            footerContrast.push(`${label(element)} "${element.textContent.trim().slice(0, 28)}" ${ratio.toFixed(2)}:1`);
+            textContrast.push(`${label(element)} "${element.textContent.trim().slice(0, 28)}" ${ratio.toFixed(2)}:1`);
           }
         }
       }
-      return { dark: [...new Set(dark)], toggles, footerContrast: [...new Set(footerContrast)] };
+      return { dark: [...new Set(dark)], toggles, textContrast: [...new Set(textContrast)] };
     }, { DARK_LUMINANCE, MIN_AREA });
 
     if (audit.dark.length) failures.push(`${pageName}@${width}: dark background ${audit.dark.slice(0, 12).join(" | ")}${audit.dark.length > 12 ? ` (+${audit.dark.length - 12})` : ""}`);
     if (audit.toggles.length) failures.push(`${pageName}@${width}: language toggle contrast ${audit.toggles.join(" | ")}`);
-    if (audit.footerContrast.length) failures.push(`${pageName}@${width}: footer/matrix text contrast ${audit.footerContrast.slice(0, 12).join(" | ")}${audit.footerContrast.length > 12 ? ` (+${audit.footerContrast.length - 12})` : ""}`);
+    if (audit.textContrast.length) failures.push(`${pageName}@${width}: header/footer/matrix text contrast ${audit.textContrast.slice(0, 12).join(" | ")}${audit.textContrast.length > 12 ? ` (+${audit.textContrast.length - 12})` : ""}`);
     phase = "close";
     await page.close();
     clearTimeout(watchdog);
