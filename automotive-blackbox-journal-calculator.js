@@ -568,7 +568,7 @@ export function initAutomotiveBlackboxCalculator() {
     }
   });
 
-  window.addEventListener("languagechange", update);
+  window.addEventListener("hub:language-change", update);
   window.addEventListener("resize", () => {
     if (canvas) update();
   });
