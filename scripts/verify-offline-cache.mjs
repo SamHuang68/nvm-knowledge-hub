@@ -121,7 +121,7 @@ try {
       await (await caches.open(name)).put('/快取保留證據', new Response('保留內容'));
     }
   });
-  // 保留 scope 外的種子頁；升版時仍會關閉全部受本站 SW 控制的分頁。
+  // 保留 scope 外的種子頁。
   page = await controlledPage();
   const keys = await page.evaluate(() => caches.keys());
   check(keys.includes('其他專案離線資料') && keys.includes('nvm-hub-未確認舊版'), '啟用保留同來源其他專案與未確認舊快取');
@@ -185,21 +185,28 @@ try {
   }
   await context.setOffline(false);
 
+  // 回訪者常同時開著多個本站分頁；新版不能等到全部關閉才生效。
+  await page.goto(base+'index.html', { waitUntil:'domcontentloaded' });
+  const otherTab = await controlledPage();
+  const tabs = [page, otherTab];
+  for (const tab of tabs) await tab.evaluate(() => { window.__發布前已開啟 = true; });
+  const shows = async (tab, label) => await tab.evaluate(() => window.__offlineFixtureVersion) === label
+    && await tab.locator('meta[name="離線測試版本"]').getAttribute('content') === label;
   current = second;
-  check(await requestUpdate() === 'installed', '新版資源完整安裝並進入等待');
+  check(await requestUpdate() === 'installed', '新版資源完整安裝');
+  await waitUntil(() => page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return registration?.active?.state === 'activated' && !registration.waiting && !registration.installing;
+  }), '本站分頁仍開著時，新版未於期限內啟用', 15000);
+  check((await Promise.all(tabs.map(tab => tab.evaluate(() => window.__發布前已開啟 === true)))).every(Boolean), '啟用新版時不重新載入已開啟的分頁');
   await page.reload({ waitUntil:'domcontentloaded' });
-  check(await page.evaluate(() => window.__offlineFixtureVersion) === '第一版' && await page.locator('meta[name="離線測試版本"]').getAttribute('content') === '第一版', '舊分頁重新載入仍保持 HTML 與腳本同版');
-  check(await page.evaluate(async () => Boolean((await navigator.serviceWorker.ready).waiting)), '不以強制接管切換使用中的控制器');
-  await page.close();
-  page = await context.newPage();
-  await page.goto(origin+'/隔離種子.html');
-  await waitUntil(() => page.evaluate(async base => {
-    const registration = await navigator.serviceWorker.getRegistration(base);
-    return registration?.active?.state === 'activated' && !registration.waiting;
-  }, base), '關閉舊分頁後新版未於期限內啟用');
-  await page.goto(base+'index.html', {waitUntil:'domcontentloaded'});
-  await page.waitForFunction(() => window.__offlineFixtureVersion === '第二版');
-  check(await page.locator('meta[name="離線測試版本"]').getAttribute('content') === '第二版', '關閉舊分頁後新版 HTML 與腳本一併啟用');
+  check(await shows(page, '第二版'), '另一個舊分頁仍開著，重新整理後 HTML 與腳本同為新版');
+  await page.reload({ waitUntil:'domcontentloaded' });
+  check(await shows(page, '第二版'), '再次重新整理仍為新版');
+  check(await shows(otherTab, '第一版'), '未重新整理的分頁維持原本內容');
+  await otherTab.reload({ waitUntil:'domcontentloaded' });
+  check(await shows(otherTab, '第二版'), '另一個分頁重新整理後也是新版');
+  await otherTab.close();
   const upgradedKeys = await page.evaluate(() => caches.keys());
   check(upgradedKeys.includes(cacheName(second.manifest.version)) && !upgradedKeys.includes(cacheName(first.manifest.version)) && upgradedKeys.includes('其他專案離線資料'), '升版只移除本站舊版快取');
 
@@ -207,6 +214,10 @@ try {
   check(await requestUpdate() === 'redundant', '部署中途任一資源雜湊不符即拒絕安裝');
   const failedKeys = await page.evaluate(() => caches.keys());
   check(!failedKeys.includes(cacheName(broken.manifest.version)) && failedKeys.includes(cacheName(second.manifest.version)), '失敗的新快取移除且保留可用舊版本');
+  // sw.js 已更新而離線清單仍是舊版（HTTP 快取或部署中途）時，新安裝的快取名稱與使用中的相同。
+  current = { ...second, files:new Map([...second.files, ['sw.js', Buffer.from(worker+'\n// 內容不同的 sw.js\n')], ['site-language.js', first.files.get('site-language.js')]]) };
+  check(await requestUpdate() === 'redundant', '新 sw.js 搭配舊清單時拒絕安裝');
+  check(await page.evaluate(async name => (await (await caches.open(name)).keys()).length, cacheName(second.manifest.version)) === second.manifest.assets.length, '安裝失敗時保留使用中的快取');
   await context.setOffline(true);
   await page.reload({ waitUntil:'domcontentloaded' });
   check(await page.evaluate(() => window.__offlineFixtureVersion) === '第二版', '升版失敗後仍可離線使用已驗證版本');

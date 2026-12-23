@@ -1,5 +1,6 @@
 /* 本站快取由建置清單綁定；不清除同來源其他專案的資料。 */
-importScripts('./data/offline-manifest.js');
+// v2.9.1 以前註冊的瀏覽器會從 HTTP 快取讀取匯入檔，最長四小時；帶查詢字串的新位址讓它們取得與本檔同版的清單。
+importScripts('./data/offline-manifest.js?v=2');
 const CACHE_PREFIX = 'nvm-knowledge-hub-';
 const CACHE_NAME = CACHE_PREFIX + self.NVMOfflineManifest.version;
 const ROOT = new URL('./', self.location.href);
@@ -139,8 +140,10 @@ function navigationRedirect(request, fetched) {
 }
 self.addEventListener('install', event => {
   // 每個 HTML、程式與資料都須符合本版本雜湊；部署中途混版則整次安裝失敗。
-  // 新版本等待舊分頁關閉，不強制切換仍在使用舊文件的控制器。
+  // 完整安裝後立即啟用，不等舊分頁關閉：只要還有一個本站分頁開著，等待中的新版就不會生效，
+  // 回訪者會一直看到舊頁面。已開啟的分頁不會被重新載入，下一次載入起使用新版。
   event.waitUntil((async () => {
+    const inUse = await caches.has(CACHE_NAME);
     const cache = await caches.open(CACHE_NAME);
     const outcomes = await Promise.allSettled([...assetURLs].map(async key => {
       const fetched = await followForBody(new Request(key, {cache:'reload', redirect:'follow'}));
@@ -149,9 +152,11 @@ self.addEventListener('install', event => {
       await cache.put(key, verified);
     }));
     if (outcomes.some(outcome => outcome.status === 'rejected')) {
-      await caches.delete(CACHE_NAME);
+      // 清單若仍是舊版，名稱會與使用中的快取相同；刪掉它會讓舊版頁面打不開。
+      if (!inUse) await caches.delete(CACHE_NAME);
       throw new Error('必要離線資源未完整安裝');
     }
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {

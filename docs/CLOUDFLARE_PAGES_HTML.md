@@ -45,7 +45,7 @@ Cloudflare Web Analytics／Insights 會在**看起來像瀏覽器文件**的 HTM
 ## 合併後如何查
 
 1. 確認 Cloudflare Pages 專案 `hub-samhuang68` 已從 `main` 重新部署（儀表板沒有額外開關）。Pages 可能有短暫快取。
-2. 若這個瀏覽器已經註冊過舊的 `sw.js`，新的 worker 會先進入等待，不會強制換掉使用中的分頁。請硬重新載入，或到 DevTools → Application → Service Workers 按 Unregister，關掉本站分頁再打開。
+2. 若這個瀏覽器已經註冊過舊的 `sw.js`，新的 worker 會在背景下載並驗證整批資源，完成後立即啟用；已開啟的分頁不會被重新載入。請開啟本站頁面等下載完成（約半分鐘），再重新整理。若仍是舊版，到 DevTools → Application → Service Workers 按 Unregister 後重新整理。
 3. 開啟 `https://hub.samhuang68.org/memory-physics.html`。頁面應出現內容，而不是空白或 `ERR_FAILED`。網址可以留在 `.html`，也可以是 `/memory-physics`。DevTools 應看到 `memory-physics-contrast.css`，或 `document.querySelector('link[href*="memory-physics-contrast"]')`。
 4. 開啟 `https://hub.samhuang68.org/memory-physics`。同樣應顯示該頁。
 5. 開啟 `https://hub.samhuang68.org/nvm-technology-atlas.html`。頁面應正常顯示。語言切換仍指向 `nvm-technology-atlas.html`／`nvm-technology-atlas-zh.html`。
