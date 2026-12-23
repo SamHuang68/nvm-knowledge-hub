@@ -327,6 +327,111 @@ for (const mode of ['成功', '拒絕', '缺少API']) {
   });
 }
 
+// 返回頁面時，瀏覽器會放回讀者先前的輸入；顯示的結果必須與放回的輸入一致，正常開啟時不得補發事件。
+// Firefox 與 WebKit 不放回由腳本建立的欄位，無法逐項比對，因此只在 Chromium 系列執行。
+function installRestoredInputProbe() {
+  Math.random = () => 0.5; // 雜訊固定，前後畫面才能逐項比較
+  const key = field => (field.type === 'checkbox' || field.type === 'radio' ? 'checked' : 'value');
+  const fields = () => [...document.querySelectorAll(':is(select, [type="range"], [type="number"], [type="checkbox"], [type="radio"]):enabled')]
+    .filter(field => !field.closest('nav, .reading-controls'));
+  const values = () => fields().map(field => `${field.id || field.name}=${field[key(field)]}`);
+  const tell = field => { for (const type of ['input', 'change']) field.dispatchEvent(new Event(type, { bubbles: true })); };
+  const move = field => {
+    if (field.options) field.selectedIndex = field.selectedIndex === field.options.length - 1 ? 0 : field.options.length - 1;
+    else if (key(field) === 'checked') field.checked = !field.checked;
+    else {
+      const [low, high] = [Number(field.min), Number(field.max) || 100];
+      field.value = Math.round(low + (Number(field.value) > (low + high) / 2 ? 0.3 : 0.7) * (high - low));
+    }
+    tell(field);
+  };
+  // 包含收合區塊與另一種語言的文字；選單的選項清單、已關閉的錯誤提示與切換語言的播報不是結果。
+  const texts = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const found = [];
+    while (walker.nextNode()) if (walker.currentNode.data.trim() && !walker.currentNode.parentElement.closest('script, style, select, [role="alert"][hidden], #hubLanguageAnnouncer')) found.push(walker.currentNode.data.trim());
+    return found;
+  };
+  let events = 0;
+  for (const type of ['input', 'change']) document.addEventListener(type, () => { events += 1; }, true);
+  // 合成到白底後取出像素；透明邊緣的顏色值才不會放大差異。
+  const pixels = async url => {
+    const image = new Image(); image.src = url; await image.decode();
+    const brush = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d', { willReadFrequently: true });
+    brush.fillStyle = '#fff'; brush.fillRect(0, 0, image.width, image.height); brush.drawImage(image, 0, 0);
+    return brush.getImageData(0, 0, image.width, image.height).data;
+  };
+  window.__restoredInputs = {
+    events: () => events,
+    snapshot: () => ({
+      inputs: values(),
+      texts: texts(),
+      // canvasCapsule 每次重畫都會移動粒子，不能逐點比較。
+      canvases: [...document.querySelectorAll('canvas:not(#canvasCapsule)')].map(canvas => [canvas.id, canvas.toDataURL()]),
+    }),
+    // Edge 重畫同一張圖時，部分像素的顏色會差幾階（實測最多 5 階）；沒有更新的圖則差 179 階以上。相差 16 階以內視為相同。
+    async differentCanvases(before, after) {
+      const different = [];
+      for (const [index, [id, url]] of before.entries()) {
+        if (url === after[index][1]) continue;
+        const [left, right] = await Promise.all([pixels(url), pixels(after[index][1])]);
+        if (left.length !== right.length || left.some((value, at) => Math.abs(value - right[at]) > 16)) different.push(id);
+      }
+      return different;
+    },
+    // 改變選單後若其他欄位跟著變，就是預設組合選單；其餘欄位再逐一調回初始值。
+    選預設組合後調回() {
+      const first = fields().map(field => [field, field[key(field)]]);
+      const presets = first.filter(([field]) => field.options).filter(([field]) => {
+        const others = () => first.filter(([other]) => other !== field).map(([other]) => other[key(other)]).join();
+        const before = others(); move(field); return others() !== before;
+      }).map(([field]) => field);
+      for (const [field, value] of first) if (!presets.includes(field) && field[key(field)] !== value) { field[key(field)] = value; tell(field); }
+    },
+    改變全部欄位() {
+      const groups = new Set();
+      for (const field of fields().sort((a, b) => Boolean(b.options) - Boolean(a.options))) {
+        if (field.type !== 'radio') move(field);
+        else if (!groups.has(field.name)) { groups.add(field.name); move(fields().filter(other => other.name === field.name && !other.checked).pop()); }
+      }
+    },
+    切換語言: () => window.HubLanguage.toggle(),
+  };
+}
+const calculatorPages = ['reliability-nvm.html', 'ai-nvm-opportunities.html', 'automotive-nvm.html', 'iot-mcu-envm.html', 'memory-physics.html', 'oip-secure-storage.html',
+  'secure-storage.html', 'security-assurance.html', 'specialty-nvm.html', 'sram-repair.html', 'technology-comparison.html', 'whitepaper/'];
+if (engine === 'chromium') for (const file of calculatorPages) {
+  await check(`返回後結果符合輸入_${file}`, async (page, context) => {
+    await context.route(url => url.hostname !== base.hostname, route => route.abort());
+    await page.addInitScript(installRestoredInputProbe);
+    // 搜尋按鈕由腳本稍後加入；圖的大小要到下一次畫面更新才固定。
+    const settled = async () => {
+      await page.locator('#searchTrigger').waitFor({ state: 'attached' });
+      await page.evaluate(() => new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); }));
+      await page.waitForTimeout(300);
+    };
+    await page.goto(new URL(file, base).href, { waitUntil: 'networkidle' }); // 部分選單的選項由資料檔產生
+    await settled();
+    assert.equal(await page.evaluate(() => window.__restoredInputs.events()), 0, '正常開啟時不補發事件');
+    const initial = await page.evaluate(() => window.__restoredInputs.snapshot().inputs);
+    for (const action of ['選預設組合後調回', '改變全部欄位', '切換語言']) {
+      await page.evaluate(name => window.__restoredInputs[name](), action);
+      await settled();
+      const before = await page.evaluate(() => window.__restoredInputs.snapshot());
+      if (action === '改變全部欄位') assert.notDeepEqual(before.inputs, initial, '測試必須真的改變輸入');
+      await page.goto(new URL('404.html', base).href);
+      await page.goBack({ waitUntil: 'networkidle' });
+      await settled();
+      const after = await page.evaluate(() => window.__restoredInputs.snapshot());
+      const changed = part => before[part].flatMap((item, index) => (item === after[part][index] ? [] : [`${item} → ${after[part][index]}`]));
+      assert.deepEqual(changed('inputs'), [], `${action}：保留讀者的輸入`);
+      assert.deepEqual(changed('texts').slice(0, 5), [], `${action}：文字結果符合輸入與語言`);
+      // 圖上英數字的備援字型隨語言不同，切換語言後不逐點比較。
+      if (action !== '切換語言') assert.deepEqual(await page.evaluate(images => window.__restoredInputs.differentCanvases(...images), [before.canvases, after.canvases]), [], `${action}：圖形符合輸入`);
+    }
+  });
+}
+
 await browser.close();
 if (server) await server.close();
 fs.writeFileSync(path.join(output, 'verification-results.json'), JSON.stringify({ base: base.href, results }, null, 2));

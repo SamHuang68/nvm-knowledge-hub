@@ -941,7 +941,7 @@ export function initTddbWeibullSimulator(rootId = 'tddb-weibull-root') {
     if (canvas) update();
   });
 
-  window.addEventListener('hub:language-change', () => update());
+  window.addEventListener('hub:language-change', handleControlInput);
   window.addEventListener('languagechange', () => update());
   update();
 }

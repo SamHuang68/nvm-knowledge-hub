@@ -255,7 +255,7 @@ export function initCimEfficiencyCalculator() {
   });
 
   // Re-run upon language change
-  window.addEventListener("languagechange", update);
+  window.addEventListener("hub:language-change", update);
 
   // Initial calculation
   update();

@@ -801,7 +801,7 @@ export function initSubthresholdSimulator(containerId) {
   }
 
   // Language, mutation and responsive ResizeObserver listeners
-  window.addEventListener('hub:language-change', update);
+  window.addEventListener('hub:language-change', handleSliderInput);
   window.addEventListener('languagechange', update);
   window.addEventListener('resize', update);
 

@@ -175,6 +175,26 @@
   });
   if (routeToLanguage(initial)) return;
   html.lang = initial === 'zh' ? 'zh-Hant' : 'en'; html.dataset.language = initial;
+  // 按「上一頁」或重新開啟分頁時，瀏覽器會放回讀者先前的輸入，但不發出事件；Chromium 還晚於各頁腳本，計算結果因此停在預設值。
+  // 載入完成後，替不是預設值的欄位補發 input／change，各頁便像讀者剛輸入一樣重算。跳轉選單會換位置，不處理。
+  window.addEventListener('pageshow', () => {
+    // 全新開啟時沒有放回的輸入；分享連結帶入的條件與讀者搶先的操作，各頁已自行處理。
+    if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return;
+    const key = field => (field.type === 'checkbox' || field.type === 'radio' ? 'checked' : 'value');
+    // 用同一段 HTML 造一個全新欄位，讀出瀏覽器認定的預設值（滑桿會把預設值對齊刻度，不能直接比屬性）。
+    const original = field => { const copy = document.createElement('template'); copy.innerHTML = field.outerHTML; return copy.content.firstChild[key(field)]; };
+    const inputs = [...document.querySelectorAll('input:not([type="file"], [readonly]), select, textarea')]
+      .filter(field => !field.closest('nav, .reading-controls')).map(field => [field, key(field), field[key(field)]]);
+    const restored = inputs.filter(([field, , value]) => value !== original(field) && !(field.type === 'radio' && !value));
+    if (!restored.length) return;
+    for (const [field] of restored) {
+      for (const type of ['input', 'change']) field.dispatchEvent(new Event(type, { bubbles: true }));
+      // 有些選單會帶入整組預設值，每次都放回讀者的輸入。
+      for (const [other, name, value] of inputs) if (other[name] !== value) other[name] = value;
+    }
+    // 最後依放回後的輸入重算一次。
+    window.dispatchEvent(new CustomEvent('hub:language-change', { detail: { language: html.dataset.language } }));
+  }, { once: true });
   const appsPages = /secure-storage\.html|security-assurance\.html|ai-nvm-opportunities\.html|iot-mcu-envm\.html|automotive-nvm\.html|specialty-nvm\.html|oip-secure-storage\.html|sram-repair\.html/i.test(hubPagePath(location.pathname));
   const sheets = [
     ['surface-radius.css?v=20260929-v5', true],
