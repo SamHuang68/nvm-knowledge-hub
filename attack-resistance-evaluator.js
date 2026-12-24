@@ -138,7 +138,7 @@ export function calculateAttackPotential(inputs = {}) {
   if (safeInputs.activeMesh) defenseBonus += 4;   // Breaching active mesh requires sub-micron cryogenic microprobing
   if (safeInputs.zeroization) defenseBonus += 3;  // Single-cycle zeroization eliminates key before readout
   if (safeInputs.scrambling) defenseBonus += 2;   // Physical address/data scrambling renders raw bits unintelligible
-  if (safeInputs.antifuse) defenseBonus += 3;     // 3-8nm filament invisible under optical/TEM without FIB-PVC
+  if (safeInputs.antifuse) defenseBonus += 3;     // illustrative weight; filament has low optical contrast but is readable by TEM sectioning and FIB voltage contrast
   if (safeInputs.puf) defenseBonus += 4;          // Absent at rest; no charge stored when powered off
   if (safeInputs.diffRead) defenseBonus += 2;     // Complementary differential read attenuates DPA/CPA traces
 
@@ -254,7 +254,7 @@ export function initAttackResistanceEvaluator(rootSelector = '#attack-resistance
 
     if (levelBadge) {
       levelBadge.className = `cc-badge ${res.ratingLevel.toLowerCase().replace('.', '-')}`;
-      levelBadge.textContent = T(res.levelTitleEn, res.levelTitleZh);
+      levelBadge.textContent = T(`Teaching score range: ${res.ratingLevel}`, `教學分數區間：${res.ratingLevel}`);
       levelBadge.style.color = res.effectivePotential >= 31 ? '#065f46' : res.effectivePotential >= 21 ? '#0369a1' : '#b45309';
       levelBadge.style.background = res.effectivePotential >= 31 ? 'rgba(16, 185, 129, 0.15)' : res.effectivePotential >= 21 ? 'rgba(2, 132, 199, 0.12)' : 'rgba(217, 119, 6, 0.12)';
     }
@@ -262,18 +262,18 @@ export function initAttackResistanceEvaluator(rootSelector = '#attack-resistance
     if (verdictBanner) {
       if (res.effectivePotential >= 31) {
         verdictBanner.innerHTML = T(
-          `<strong>Evaluation Audit Verdict (AVA_VAN.5):</strong> Attack Potential score <strong>${res.effectivePotential} pts</strong> comfortably surpasses the 31-point threshold. The combination of <em>Logic AntiFuse + SRAM PUF + Active Top-Metal PRBS Mesh + Single-Cycle Zeroization</em> resists high-attack-potential state-level adversaries armed with bespoke dual-beam FIBs.`,
-          `<strong>安全評估審查結論 (AVA_VAN.5)：</strong> 攻擊潛力總分達 <strong>${res.effectivePotential} 分</strong>，穩固跨越 31 分最高門檻。結合 <em>Logic AntiFuse + SRAM PUF + 頂層主動 PRBS 網格 + 單週期急毀銷毀迴路</em> 的縱深防禦鏈，具備抵抗國家級攻擊者動用雙束 FIB 侵入微探針之實體防護能力。`
+          `<strong>Teaching score, not an evaluation result:</strong> <strong>${res.effectivePotential} pts</strong> falls in this tool's AVA_VAN.5 score range (31 or more). It does not mean a product passed an evaluation or resists a given attacker. A real evaluation rates each attack path separately and tests samples in an accredited laboratory.`,
+          `<strong>教學示意分數，不代表通過評估：</strong> <strong>${res.effectivePotential} 分</strong> 落在本工具的 AVA_VAN.5 分數區間（31 分以上）。這不表示產品通過評估，也不表示擋得住某一類攻擊者。正式評估由認可實驗室對每一條攻擊路徑分開評分，並實測樣品。`
         );
       } else if (res.effectivePotential >= 21) {
         verdictBanner.innerHTML = T(
-          `<strong>Evaluation Audit Verdict (${res.ratingLevel}):</strong> Attack Potential score <strong>${res.effectivePotential} pts</strong> meets commercial / automotive standards, but lacks full active mesh or ephemeral PUF zeroization required for banking-grade AVA_VAN.5 certification.`,
-          `<strong>安全評估審查結論 (${res.ratingLevel})：</strong> 攻擊潛力得分 <strong>${res.effectivePotential} 分</strong> 符合商用 / 車規安全標準，但在缺少主動屏蔽網格或 PUF 開關機銷毀機制的情境下，無法達成金融級 AVA_VAN.5 認證。`
+          `<strong>Teaching score, not an evaluation result:</strong> <strong>${res.effectivePotential} pts</strong> falls in this tool's ${res.ratingLevel} score range. It does not mean the design meets a commercial or automotive security standard. Adding countermeasures raises the score here, but a certification body does not award such bonus points.`,
+          `<strong>教學示意分數，不代表通過評估：</strong> <strong>${res.effectivePotential} 分</strong> 落在本工具的 ${res.ratingLevel} 分數區間。這不表示設計符合商用或車規安全標準。勾選防護措施會讓這裡的分數上升，但認證機構沒有這種加分。`
         );
       } else {
         verdictBanner.innerHTML = T(
-          `<strong>Vulnerability Warning (${res.ratingLevel}):</strong> Attack Potential score <strong>${res.effectivePotential} pts</strong> is vulnerable. An adversary with standard lab gear or optical delayering can successfully extract static memory contents.`,
-          `<strong>弱點警示 (${res.ratingLevel})：</strong> 攻擊潛力僅 <strong>${res.effectivePotential} 分</strong>，防禦邊界薄弱。具備一般實驗室設備或光學去層化能力的攻擊者即可輕易還原靜態記憶體內容。`
+          `<strong>Teaching score, not an evaluation result:</strong> <strong>${res.effectivePotential} pts</strong> is in this tool's low range (${res.ratingLevel}). The selected attack needs little time, skill or equipment in this model. It does not prove that a specific product can be read out.`,
+          `<strong>教學示意分數，不代表通過評估：</strong> <strong>${res.effectivePotential} 分</strong> 在本工具的低分區間（${res.ratingLevel}）。以目前的選項，這種攻擊在模型裡需要的時間、技術與設備都不多。這不能證明某一款產品真的讀得出來。`
         );
       }
     }

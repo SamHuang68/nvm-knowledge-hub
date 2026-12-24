@@ -1707,6 +1707,13 @@
       min-width: 280px;
       max-width: 280px;
     }
+    /* On phones the 280px frozen column covered every value; let it scroll away. */
+    @media (max-width: 640px) {
+      .ip-master-table thead th.th-dimension-header,
+      .ip-master-table tbody th.td-dim-meta {
+        position: static;
+      }
+    }
     .dim-num-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -2437,7 +2444,7 @@
 <div class="matrix-cell" data-category="foundry" data-row="5" data-tech="maskrom"><b><span data-lang="zh">永久級</span><span data-lang="en">Permanent class</span></b><span class="cell-note"><span data-lang="zh">光罩固定</span><span data-lang="en">Mask-fixed</span></span></div>
 <div class="matrix-cell" data-category="foundry" data-row="5" data-tech="eeprom"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
 <div class="matrix-cell" data-category="otp" data-row="5" data-tech="fgotp"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
-<div class="matrix-cell focus-tech" data-category="otp" data-row="5" data-tech="antifuse"><b style="color:#785021;"><span data-lang="zh">高溫級</span><span data-lang="en">High-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 175°C（架構級，非認證；<a href="https://www.synopsys.com/articles/non-volatile-memory.html" target="_blank" rel="noopener noreferrer">Synopsys public</a>）量級</span><span data-lang="en">~10 yr @ 175°C (architecture class, not cert; <a href="https://www.synopsys.com/articles/non-volatile-memory.html" target="_blank" rel="noopener noreferrer">Synopsys public</a>)</span></span></div>
+<div class="matrix-cell focus-tech" data-category="otp" data-row="5" data-tech="antifuse"><b style="color:#785021;"><span data-lang="zh">高溫級</span><span data-lang="en">High-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 175°C（架構級，非認證；年數來源待查，溫度見 <a href="https://www.synopsys.com/articles/non-volatile-memory.html" target="_blank" rel="noopener noreferrer">Synopsys public</a>）量級</span><span data-lang="en">~10 yr @ 175°C (architecture class, not cert; years: source pending, temperature per <a href="https://www.synopsys.com/articles/non-volatile-memory.html" target="_blank" rel="noopener noreferrer">Synopsys public</a>)</span></span></div>
 <div class="matrix-cell" data-category="mtp" data-row="5" data-tech="ldmtp"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
 <div class="matrix-cell" data-category="mtp" data-row="5" data-tech="hdmtp"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="5" data-tech="sst"><b><span data-lang="zh">高溫車規級</span><span data-lang="en">Auto Grade 0</span></b><span class="cell-note"><span data-lang="zh">10 yr @ 150°C / 20 yr @ 125°C</span><span data-lang="en">10 yr @ 150°C / 20 yr @ 125°C</span></span></div>
@@ -2475,7 +2482,7 @@
 <div class="matrix-cell" data-category="eflash" data-row="7" data-tech="sst"><b>10<sup>4</sup>–10<sup>5</sup></b><span class="cell-note"><span data-lang="zh">氧化層磨耗</span><span data-lang="en">Oxide wear</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="7" data-tech="sonos"><b>10<sup>4</sup>–10<sup>5</sup></b><span class="cell-note"><span data-lang="zh">捕捉層磨耗；G2 開發中，非量產保證</span><span data-lang="en">Trap-layer wear; G2 in development, not a production guarantee</span></span></div>
 <div class="matrix-cell" data-category="emerging" data-row="7" data-tech="reram"><b>10<sup>5</sup>–10<sup>6</sup></b><span class="cell-note"><span data-lang="zh">細絲磨耗</span><span data-lang="en">Filament wear</span></span></div>
-<div class="matrix-cell" data-category="emerging" data-row="7" data-tech="mram"><b>10<sup>6</sup>–10<sup>10</sup></b><span class="cell-note"><span data-lang="zh">受限於 ~1nm MgO TDDB（例：<a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>）</span><span data-lang="en">Bounded by MgO TDDB (e.g. <a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>)</span></span></div>
+<div class="matrix-cell" data-category="emerging" data-row="7" data-tech="mram"><b>10<sup>5</sup>–10<sup>10</sup></b><span class="cell-note"><span data-lang="zh">受限於 ~1nm MgO TDDB（例：<a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>）</span><span data-lang="en">Bounded by MgO TDDB (e.g. <a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>)</span></span></div>
 <!-- Row 8: Scaling -->
 <div class="matrix-row-header" data-row="8">
 <span data-lang="zh">製程微縮</span><span data-lang="en">Scaling</span>
@@ -2786,7 +2793,7 @@
 
   <p id="ip-master-help" class="ip-table-help-note">
     <span class="help-icon">💡</span>
-    <span data-lang="zh">提示：表格支援水平滾動與按鈕篩選。點選上方視圖可快速聚焦特定技術族群。所有數據均基於量產代工廠 PDK、JEDEC / AEC-Q100 測試規範與量產實測。</span><span data-lang="en">Tip: Table supports horizontal scrolling and view filtering. Click the views above to isolate specific technology groups. All metrics are grounded in production foundry PDKs, JEDEC / AEC-Q100 standards, and verified silicon.</span>
+    <span data-lang="zh">提示：表格支援水平滾動與按鈕篩選。點選上方視圖可快速聚焦特定技術族群。表內為架構量級，不是具名巨集規格書或出貨保證；多數格子的來源仍待查，引用前請核對具名規格書。</span><span data-lang="en">Tip: Table supports horizontal scrolling and view filtering. Click the views above to isolate specific technology groups. Figures are architecture-class ranges, not named-macro datasheets or shipment guarantees; the source of most cells is still pending, so check a named datasheet before citing.</span>
   </p>
 
   <!-- Master Table Wrapper -->
@@ -2799,7 +2806,7 @@
         <tr>
           <th scope="col" class="th-dimension-header">
             <span class="th-main-title"><span data-lang="zh">系統級評估維度</span><span data-lang="en">System-Level Dimension</span></span>
-            <span class="th-sub-context"><span data-lang="zh">學術對照與架構權衡</span><span data-lang="en">Academic Context &amp;amp; Tradeoff</span></span>
+            <span class="th-sub-context"><span data-lang="zh">學術對照與架構權衡</span><span data-lang="en">Academic Context &amp; Tradeoff</span></span>
           </th>
           <th scope="col" class="th-tech-header" data-tech-id="efuse" data-tech-cat="foundry">
             <div class="tech-col-badge"><span data-lang="zh">晶圓廠 eFuse</span><span data-lang="en">Foundry eFuse</span></div>
@@ -2919,7 +2926,7 @@
               </div>
               <div class="dim-architectural-tradeoff">
                 <span class="tradeoff-label"><span data-lang="zh">架構權衡實務：</span><span data-lang="en">Architectural Tradeoff: </span></span>
-                <span class="tradeoff-text"><span data-lang="zh">0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 增加 8~12 道光罩導致晶圓加價 25~40%，小晶粒極不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。</span><span data-lang="en">0-Mask logic CMOS compatibility eliminates wafer cost adder (0%); eFlash requires 8-12 front-end masks (+25~40% wafer adder), highly uneconomic on small dies; BEOL emerging NVMs (ReRAM/MRAM) add 2-5 back-end masks (+8~18% wafer cost).</span></span>
+                <span class="tradeoff-text"><span data-lang="zh">0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 需要專用前段光罩（公開例 +4 與 +10 道；晶圓加價 25~40% 來源待查），小晶粒較不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。</span><span data-lang="en">0-Mask logic CMOS compatibility eliminates wafer cost adder (0%); eFlash needs dedicated front-end masks (public examples: +4 and +10; the +25~40% wafer adder has no source yet), less economic on small dies; BEOL emerging NVMs (ReRAM/MRAM) add 2-5 back-end masks (+8~18% wafer cost).</span></span>
               </div>
             </div>
           </th>
@@ -2948,8 +2955,8 @@
             <div class="cell-val-note"><span data-lang="zh">依供應商與 PDK 分流（基線 +0，高密度版 +2 道井注入）</span><span data-lang="en">Vendor-split: baseline +0, Gen2 +2 well-implants</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="sst" data-tech-cat="eflash">
-            <div class="cell-val-primary"><span data-lang="zh">+8 ~ +12 道（FEOL）</span><span data-lang="en">+8 ~ +12 (FEOL)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">前段專用高溫/浮閘光罩，晶圓加價 25%~40%，28nm 以下停滯</span><span data-lang="en">Front-end dedicated masks, +25~40% cost, stalls &lt;28nm</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">+4／待查驗／+10 道（FEOL）</span><span data-lang="en">+4 / VERIFY / +10 (FEOL)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">ESF1／ESF2／ESF3，同矩陣 01；晶圓加價 25%~40% 來源待查</span><span data-lang="en">ESF1 / ESF2 / ESF3, as in Matrix 01; +25~40% wafer cost: source pending</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="sonos" data-tech-cat="eflash">
             <div class="cell-val-primary"><span data-lang="zh">+2 ~ +4 道（FEOL）</span><span data-lang="en">+2 ~ +4 (FEOL)</span></div>
@@ -3219,7 +3226,7 @@
               </div>
               <div class="dim-architectural-tradeoff">
                 <span class="tradeoff-label"><span data-lang="zh">架構權衡實務：</span><span data-lang="en">Architectural Tradeoff: </span></span>
-                <span class="tradeoff-text"><span data-lang="zh">能否承受引擎室、車載底盤或工業高溫環境？AntiFuse 的金屬-矽微絲具極高活化能；浮閘/電荷捕捉受限於高溫熱去捕捉；MRAM 受限於高溫熱擾動退磁。</span><span data-lang="en">Arrhenius thermal acceleration activation energy (Ea); AntiFuse ohmic filaments exhibit high Ea (&gt;1.8eV) surviving 175°C Grade 0+, while charge-trap and magnetic cells face thermal leakage at extreme junctions.</span></span>
+                <span class="tradeoff-text"><span data-lang="zh">能否承受引擎室、車載底盤或工業高溫環境？AntiFuse 的金屬-矽微絲具極高活化能；浮閘/電荷捕捉受限於高溫熱去捕捉；MRAM 受限於高溫熱擾動退磁。</span><span data-lang="en">Arrhenius thermal acceleration activation energy (Ea); AntiFuse ohmic filaments exhibit high Ea (&gt;1.8eV), with 175°C operation to be confirmed in a named datasheet, while charge-trap and magnetic cells face thermal leakage at extreme junctions.</span></span>
               </div>
             </div>
           </th>
@@ -3232,8 +3239,8 @@
             <div class="cell-val-note"><span data-lang="zh">實體光罩接線，不隨溫度或時間衰退，無極限問題</span><span data-lang="en">Hardwired mask layers, zero thermal degradation over time</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
-            <div class="cell-val-primary"><span data-lang="zh">175°C 10 年（車規 Grade 0+）</span><span data-lang="en">175°C 10yr (Auto Grade 0+)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">Ea ~1.8-2.1 eV，永久導通，耐受引擎室極端高溫</span><span data-lang="en">Ea ~1.8-2.1 eV, irreversible filament, AEC-Q100 Grade 0+</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">~10 年 @ 175°C（架構級）</span><span data-lang="en">~10 yr @ 175°C (Architecture Class)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">Ea ~1.8-2.1 eV，永久導通；年數來源待查，非認證，依具名規格書</span><span data-lang="en">Ea ~1.8-2.1 eV, irreversible filament; years: source pending, not a certification, per named datasheet</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">125°C 10 年（車規 Grade 1）</span><span data-lang="en">125°C 10yr (Auto Grade 1)</span></div>
@@ -3339,7 +3346,7 @@
               </div>
               <div class="dim-architectural-tradeoff">
                 <span class="tradeoff-label"><span data-lang="zh">架構權衡實務：</span><span data-lang="en">Architectural Tradeoff: </span></span>
-                <span class="tradeoff-text"><span data-lang="zh">能否直接取代 SRAM/BRAM？若是 eFlash/ReRAM，SoC 是否必須耗費寶貴的 CPU 與記憶體執行耗損平均（Wear-Leveling）演算法與垃圾回收？</span><span data-lang="en">From 1-time OTP to 10^5 eFlash and 10^12 MRAM; dictates whether the host SoC CPU and RTOS must implement complex wear-leveling algorithms, bad-block management, and journaled filesystems.</span></span>
+                <span class="tradeoff-text"><span data-lang="zh">能否直接取代 SRAM/BRAM？若是 eFlash/ReRAM，SoC 是否必須耗費寶貴的 CPU 與記憶體執行耗損平均（Wear-Leveling）演算法與垃圾回收？</span><span data-lang="en">From 1-time OTP to 10^5 eFlash and up to 10^10 cache-class MRAM; dictates whether the host SoC CPU and RTOS must implement complex wear-leveling algorithms, bad-block management, and journaled filesystems.</span></span>
               </div>
             </div>
           </th>
@@ -3376,8 +3383,8 @@
             <div class="cell-val-note"><span data-lang="zh">捕捉層介電質疲勞磨損，需配合擦寫計數與 ECC 校驗</span><span data-lang="en">Trapping layer fatigue; requires wear-counting &amp; ECC</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="mram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">10¹⁰ ~ 10¹² 次（近無限）</span><span data-lang="en">10¹⁰ ~ 10¹² (Near-Infinite)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">自旋翻轉無物理磨損，可直接作為 Working RAM，零磨損演算法負擔</span><span data-lang="en">Spin flip has no wearout; direct SRAM replacement, 0 software</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">10⁵–10⁶ 次（取代 eFlash）／10⁸–10¹⁰ 次（快取）</span><span data-lang="en">10⁵–10⁶ (eFlash Class) / 10⁸–10¹⁰ (Cache Class)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">受約 1 nm MgO 的 TDDB 限制，並非無磨損；次數依具名巨集規格書</span><span data-lang="en">Bounded by TDDB of the ~1 nm MgO, not wear-free; cycle count per named macro datasheet</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">10⁵ ~ 10⁶ 次抹寫</span><span data-lang="en">10⁵ ~ 10⁶ P/E Cycles</span></div>
@@ -3459,7 +3466,7 @@
               </div>
               <div class="dim-architectural-tradeoff">
                 <span class="tradeoff-label"><span data-lang="zh">架構權衡實務：</span><span data-lang="en">Architectural Tradeoff: </span></span>
-                <span class="tradeoff-text"><span data-lang="zh">能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 在 28nm 平面停滯；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。</span><span data-lang="en">Portability to FinFET, GAA nanosheets, and backside power delivery (BSPDN); eFlash strictly stalls at planar 28nm, while AntiFuse scales natively to 2nm GAA, and MRAM/ReRAM stack in low-temp BEOL.</span></span>
+                <span class="tradeoff-text"><span data-lang="zh">能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 的公開量產組合多停在平面 28nm；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。</span><span data-lang="en">Portability to FinFET, GAA nanosheets, and backside power delivery (BSPDN); public eFlash portfolios mostly stop at planar 28nm, while AntiFuse scales natively to 2nm GAA, and MRAM/ReRAM stack in low-temp BEOL.</span></span>
               </div>
             </div>
           </th>
@@ -3488,8 +3495,8 @@
             <div class="cell-val-note"><span data-lang="zh">熱電洞注入依賴平面基板特性，先進 FinFET 難以相容</span><span data-lang="en">Hot-carrier injection physics incompatible with FinFET fins</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="sst" data-tech-cat="eflash">
-            <div class="cell-val-primary"><span data-lang="zh">平面 28nm 嚴格止步</span><span data-lang="en">Strict Stop at Planar 28nm</span></div>
-            <div class="cell-val-note"><span data-lang="zh">分裂閘三維高溫熱氧化層無法在 FinFET 3D 鰭片上成形</span><span data-lang="en">Split-gate 3D thermal budget incompatible with FinFET</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">平面 ~28nm（公開量產組合）</span><span data-lang="en">Planar ~28nm (Public Portfolio)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">28nm 是產品組合查核點，不是通用物理截止線；移植 FinFET 須核對具名 PDK</span><span data-lang="en">28nm is a portfolio checkpoint, not a universal physical cutoff; check FinFET ports against a named PDK</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="sonos" data-tech-cat="eflash">
             <div class="cell-val-primary"><span data-lang="zh">平面 28nm / 40nm BCD</span><span data-lang="en">Planar 28nm / 40nm BCD</span></div>
@@ -3532,8 +3539,8 @@
             <div class="cell-val-note"><span data-lang="zh">接觸窗與通孔圖樣去層後透過光學顯微鏡即可全盤逆向</span><span data-lang="en">Contact/via patterns easily reverse-engineered via delayering</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
-            <div class="cell-val-primary"><span data-lang="zh">極致安全（無實體痕跡，PUF 原生）</span><span data-lang="en">Top Security (Invisible, PUF)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">奈米級介電質崩潰微絲，TEM 無可辨特徵，FIB 無法探測，原生 PUF</span><span data-lang="en">Nano-scale filament invisible in TEM; FIB immune; native PUF</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">較難逆向，並非免疫（可衍生 PUF）</span><span data-lang="en">Harder to Reverse, Not Immune (PUF Capable)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">SEM 看不出；TEM 看得到但成本高；FIB 電壓對比已讀出 40 nm 樣品相鄰兩位元的 OR（證據 <a href="memory-evidence.html#evidence-P09">P09</a>）</span><span data-lang="en">Not visible in SEM; TEM can show it at high cost; FIB voltage contrast has read the OR of adjacent bit pairs on a 40 nm part (evidence <a href="memory-evidence.html#evidence-P09">P09</a>)</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">中等（存在電荷感測洩漏）</span><span data-lang="en">Moderate (Charge Emiss. Risk)</span></div>
@@ -3553,15 +3560,15 @@
           </td>
           <td class="td-tech-val" data-tech-id="sonos" data-tech-cat="eflash">
             <div class="cell-val-primary"><span data-lang="zh">優良（絕緣捕捉層不聚電荷）</span><span data-lang="en">Very Good (Localized Traps)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">電子分散於氮化矽奈米捕捉位點，探針極難局部讀出</span><span data-lang="en">Electrons trapped locally in SiN; immune to single-probe drain</span></div>
+            <div class="cell-val-note"><span data-lang="zh">電子分散於氮化矽奈米捕捉位點，探針極難局部讀出</span><span data-lang="en">Electrons trapped locally in SiN; hard to read out locally with a probe</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="mram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">優良（防電氣探針，但懼強磁）</span><span data-lang="en">Very Good (V-probe immune)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">TEM 無法分辨磁矩，FIB 無法直接探測，但需防強外部磁場竄改</span><span data-lang="en">Magnetic state invisible in TEM; requires magnetic shielding</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">良好（非電荷儲存，但懼強磁）</span><span data-lang="en">Good (Not Charge-Based, Magnet-Sensitive)</span></div>
+            <div class="cell-val-note"><span data-lang="zh">TEM 無法分辨磁矩，但 MFM 可探測磁化；需防強外部磁場竄改</span><span data-lang="en">Magnetic state not resolved in TEM but probeable by MFM; requires magnetic shielding</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">優良（奈米導電絲難以觀測）</span><span data-lang="en">Very Good (Nano Filament)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">氧空缺細絲極細微，常規顯微鏡無特徵，抗逆向工程佳</span><span data-lang="en">Sub-nm vacancy filament undetectable by standard microscopy</span></div>
+            <div class="cell-val-note"><span data-lang="zh">氧空缺細絲極細微，一般顯微鏡難以辨識，但 STEM 可觀測</span><span data-lang="en">Nanoscale vacancy filament: hard to see in standard microscopy, observable in STEM</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="feram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">優良（晶格偶極無光學特徵）</span><span data-lang="en">Very Good (Lattice Dipole)</span></div>
@@ -3704,8 +3711,8 @@
         <span data-lang="zh">從經驗直覺走向數值推論：三大 SoC IP 商業整合量化試算器</span><span data-lang="en">From Intuition to Rigorous Modeling: Three Commercial SoC IP Calculators</span>
       </h3>
       <p class="workbench-desc">
-        <span data-lang="zh">透過晶圓代工廠 PDK 標定參數、ATE 機台時薪模型與 Arrhenius 活化能熱物理方程式，即時量化晶粒面積稀釋率、量產測試溢價與車規高溫壽命退化。</span>
-        <span data-lang="en">Real-time quantification of macro peripheral dilution, volume ATE test overhead, and automotive Arrhenius degradation using foundry PDK baselines, tester economics, and thermal physics equations.</span>
+        <span data-lang="zh">用教學假設值（不是任何晶圓廠 PDK 的標定參數）、ATE 機台時薪模型與 Arrhenius 方程式，試算晶粒面積稀釋率、量產測試成本與高溫加速倍率。</span>
+        <span data-lang="en">Estimates macro peripheral dilution, volume ATE test cost, and Arrhenius high-temperature acceleration from teaching assumptions (not calibrated to any foundry PDK), tester hourly rates, and the Arrhenius equation.</span>
       </p>
     </div>
 
@@ -3833,7 +3840,7 @@
           <span data-lang="zh">車規熱物理</span><span data-lang="en">Arrhenius Thermal Physics</span>
         </div>
         <h4 class="calc-card-title">
-          <span data-lang="zh">車規高溫 Arrhenius 活化能與壽命外插儀</span><span data-lang="en">Arrhenius AEC-Q100 High-Temp Extrapolator</span>
+          <span data-lang="zh">高溫 Arrhenius 加速倍率試算</span><span data-lang="en">Arrhenius High-Temp Acceleration Calculator</span>
         </h4>
         <div class="calc-form-row">
           <label for="arrheniusTechSelect" class="calc-label">
@@ -3862,23 +3869,23 @@
         </div>
         <div class="calc-form-row">
           <label for="arrheniusReflowCheck" class="calc-label calc-checkbox-label">
-            <input type="checkbox" id="arrheniusReflowCheck" checked disabled>
-            <span data-lang="zh">含 260°C 無鉛 SMT 迴焊耐受驗證 (J-STD-020)</span>
-            <span data-lang="en">Includes 260°C SMT Reflow Survival (J-STD-020)</span>
+            <input type="checkbox" id="arrheniusReflowCheck" disabled>
+            <span data-lang="zh">不含 260°C 無鉛 SMT 迴焊耐受驗證 (J-STD-020)，須另外驗證</span>
+            <span data-lang="en">260°C SMT reflow survival (J-STD-020) is not covered; verify it separately</span>
           </label>
         </div>
         <div class="calc-results-box" id="arrheniusResultsBox" aria-live="polite">
           <div class="res-item">
             <span class="res-label"><span data-lang="zh">Arrhenius 熱加速因子：</span><span data-lang="en">Thermal AF:</span></span>
-            <strong class="res-val" id="resArrheniusAf">1.25 × 10³</strong>
+            <strong class="res-val" id="resArrheniusAf"><span data-lang="zh">此公式不適用</span><span data-lang="en">Formula not applicable</span></strong>
           </div>
           <div class="res-item">
-            <span class="res-label"><span data-lang="zh">Tj 下推估保持壽命：</span><span data-lang="en">Projected Retention:</span></span>
-            <strong class="res-val text-green" id="resArrheniusYrs">&gt; 15.0 Years</strong>
+            <span class="res-label"><span data-lang="zh">大表列出的保持規格：</span><span data-lang="en">Retention listed in the table:</span></span>
+            <strong class="res-val" id="resArrheniusYrs"><span data-lang="zh">約 10 年 @ 175°C（年數來源待查）</span><span data-lang="en">~10 yr @ 175°C (source pending)</span></strong>
           </div>
           <div class="res-verdict" id="resArrheniusVerdict">
-            <span data-lang="zh">完整合規：超越 AEC-Q100 Grade 0（150°C/15年）並完全耐受 260°C SMT 迴焊。</span>
-            <span data-lang="en">Fully Compliant: Exceeds AEC-Q100 Grade 0 (150°C/15yr) with 260°C SMT reflow immunity.</span>
+            <span data-lang="zh">教學模型，不等於認證。</span>
+            <span data-lang="en">Teaching model, not a qualification result.</span>
           </div>
         </div>
       </div>
@@ -3906,7 +3913,7 @@
       </div>
       <div class="card-footer-metric">
         <span class="metric-tag"><span data-lang="zh">架構金律</span><span data-lang="en">Architectural Rule</span></span>
-        <span class="metric-desc"><span data-lang="zh">&amp;lt; 256Kb 選 0-Mask 邏輯 OTP/MTP；&amp;gt; 4MB 始具備 eFlash / MRAM 單元面積優勢</span><span data-lang="en">&amp;lt; 256Kb favors 0-Mask Logic OTP/MTP; &amp;gt; 4MB realizes eFlash / MRAM cell density benefits</span></span>
+        <span class="metric-desc"><span data-lang="zh">&lt; 256Kb 選 0-Mask 邏輯 OTP/MTP；&gt; 4MB 始具備 eFlash / MRAM 單元面積優勢</span><span data-lang="en">&lt; 256Kb favors 0-Mask Logic OTP/MTP; &gt; 4MB realizes eFlash / MRAM cell density benefits</span></span>
       </div>
     </div>
 
@@ -3975,11 +3982,11 @@
   <div class="ip-master-footer-note">
     <div class="footer-note-title">
       <span class="footer-icon">📋</span>
-      <span data-lang="zh">架構師選型驗證方法論與引用邊界</span><span data-lang="en">Architectural Selection Methodology &amp;amp; Reference Boundaries</span>
+      <span data-lang="zh">架構師選型驗證方法論與引用邊界</span><span data-lang="en">Architectural Selection Methodology &amp; Reference Boundaries</span>
     </div>
     <div class="footer-note-content">
       <p>
-        <span data-lang="zh">本矩陣數據嚴格依據主流晶圓代工廠（TSMC, UMC, GlobalFoundries, Samsung）公開技術路線圖、商用 IP 供應商產品規格書、IEEE ISSCC/IEDM 發布之量產論文，以及 JEDEC（JESD22, JESD47）與 AEC-Q100 可靠度試驗規範彙整。各項數值代表量產成熟節點之工程常態值；實際專案選型時，必須與代工廠指定節點 PDK 之 Memory Compiler 生成之 Datasheet 及 QA Report 交叉比對。</span><span data-lang="en">Matrix data is compiled from public foundry roadmaps (TSMC, UMC, GlobalFoundries, Samsung), commercial IP vendor datasheets, IEEE ISSCC/IEDM mass-production proceedings, and JEDEC (JESD22, JESD47) / AEC-Q100 qualification standards. Specific values represent typical production figures; project tape-outs require rigorous cross-referencing against the memory compiler datasheets and QA reports for the specific target PDK node.</span>
+        <span data-lang="zh">本矩陣是教學用的類別量級，參考主流晶圓代工廠（TSMC, UMC, GlobalFoundries, Samsung）公開技術路線圖、商用 IP 供應商產品規格書、IEEE ISSCC/IEDM 論文，以及 JEDEC（JESD22, JESD47）與 AEC-Q100 可靠度試驗規範；逐格來源尚未附齊，數值不代表量產規格或認證。實際專案選型時，必須與代工廠指定節點 PDK 之 Memory Compiler 生成之 Datasheet 及 QA Report 交叉比對。</span><span data-lang="en">This matrix gives teaching-level class ranges, drawn from public foundry roadmaps (TSMC, UMC, GlobalFoundries, Samsung), commercial IP vendor datasheets, IEEE ISSCC/IEDM proceedings, and JEDEC (JESD22, JESD47) / AEC-Q100 qualification standards. Cell-by-cell sources are not complete yet, and the values are not production specifications or certifications; project tape-outs require rigorous cross-referencing against the memory compiler datasheets and QA reports for the specific target PDK node.</span>
       </p>
     </div>
   </div>
@@ -6193,11 +6200,18 @@
               <td><span style="color:#6b21a8;"><strong><span data-lang="zh">極高衰減（對消 + 冗餘平滑）</span><span data-lang="en">Extreme attenuation (Cancellation + Smoothing)</span></strong></span></td>
             </tr>
             <tr>
-              <th scope="row"><span data-lang="zh">隨機缺陷與未擊穿容錯</span><span data-lang="en">Random Defect Tolerance</span></th>
-              <td><span data-lang="zh">無（單元軟失效即報廢）</span><span data-lang="en">None (Single point of failure)</span></td>
-              <td><span style="color:#047857;"><span data-lang="zh">高（任一單元導通即成立）</span><span data-lang="en">High (Tolerates single cell failure)</span></span></td>
-              <td><span data-lang="zh">中等（需確保兩單元均良好）</span><span data-lang="en">Moderate (Requires both cells functional)</span></td>
-              <td><span style="color:#047857;"><strong><span data-lang="zh">最高（容忍單側單元隨機失效）</span><span data-lang="en">Maximum (Tolerates single-side defects)</span></strong></span></td>
+              <th scope="row"><span data-lang="zh">一顆已燒錄胞流失</span><span data-lang="en">One programmed cell is lost</span></th>
+              <td><span data-lang="zh">不容忍（1C1B，該位元讀錯）</span><span data-lang="en">Not tolerated (1C1B, the bit fails)</span></td>
+              <td><span style="color:#047857;"><span data-lang="zh">容忍（2C1B，另一胞仍導通）</span><span data-lang="en">Tolerated (2C1B, the other cell still conducts)</span></span></td>
+              <td><span data-lang="zh">不容忍（2C1B，兩端都不導通，無法判定）</span><span data-lang="en">Not tolerated (2C1B, neither side conducts, indeterminate)</span></td>
+              <td><span style="color:#047857;"><strong><span data-lang="zh">容忍（4C1B）</span><span data-lang="en">Tolerated (4C1B)</span></strong></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-lang="zh">一顆未燒錄胞誤導通</span><span data-lang="en">One unprogrammed cell conducts</span></th>
+              <td><span data-lang="zh">不容忍（1C1B，該位元讀錯）</span><span data-lang="en">Not tolerated (1C1B, the bit fails)</span></td>
+              <td><span data-lang="zh">不容忍（2C1B，機率約為 1C1B 的 2 倍）</span><span data-lang="en">Not tolerated (2C1B, about 2× the 1C1B probability)</span></td>
+              <td><span data-lang="zh">不容忍（2C1B，兩端都導通，無法判定）</span><span data-lang="en">Not tolerated (2C1B, both sides conduct, indeterminate)</span></td>
+              <td><span style="color:#047857;"><strong><span data-lang="zh">容忍（4C1B）</span><span data-lang="en">Tolerated (4C1B)</span></strong></span></td>
             </tr>
             <tr>
               <th scope="row"><span data-lang="zh">適用架構等級</span><span data-lang="en">Recommended Tier</span></th>
@@ -6212,8 +6226,8 @@
 
       <div class="rm-footnote">
         <strong style="color:#805828;"><span data-lang="zh">架構工程註記與引證邊界：</span><span data-lang="en">Engineering Notes &amp; Claim Boundaries: </span></strong>
-        <span data-lang="zh">上述拓樸均為晶片系統架構級抽象模型，非特定單一具名商標 IP 之專屬資料手冊。差動讀取對 DPA/CPA 之衰減效能係基於雙軌對稱抽載的一階電流互補物理（參考 <a href="memory-evidence.html#evidence-V07" style="color:#0f172a;text-decoration:underline;">Synopsys 公開架構與本站一手證據總帳 V07 ↗</a>）。面對高階差分功耗（Higher-order DPA）與局域微探針電磁輻射（EMA），必須配合頂層主動金屬屏蔽網（Active Metal Mesh）與演算法遮罩（Algorithmic Masking）落實多層縱深防禦。</span>
-        <span data-lang="en">The four topologies represent system architecture-class abstract models rather than a proprietary datasheet from a specific IP vendor. Differential DPA/CPA attenuation stems from first-order complementary current draw physics (refer to <a href="memory-evidence.html#evidence-V07" style="color:#0f172a;text-decoration:underline;">Synopsys public disclosure &amp; Hub Primary Evidence Ledger V07 ↗</a>). Against higher-order DPA and localized EMA, silicon architects must deploy layered defenses incorporating active top metal shields and algorithmic masking.</span>
+        <span data-lang="zh">失效容忍的兩列只看單一位元胞的硬失效，機率、ECC 搭配與另一種多數決讀取（TMR 3C1B）見 <a href="reliability-nvm.html" style="color:#0f172a;text-decoration:underline;">讀取可靠度頁 ↗</a>。上述拓樸均為晶片系統架構級抽象模型，非特定單一具名商標 IP 之專屬資料手冊。差動讀取對 DPA/CPA 之衰減效能係基於雙軌對稱抽載的一階電流互補物理（參考 <a href="memory-evidence.html#evidence-V07" style="color:#0f172a;text-decoration:underline;">Synopsys 公開架構與本站一手證據總帳 V07 ↗</a>）。面對高階差分功耗（Higher-order DPA）與局域微探針電磁輻射（EMA），必須配合頂層主動金屬屏蔽網（Active Metal Mesh）與演算法遮罩（Algorithmic Masking）落實多層縱深防禦。</span>
+        <span data-lang="en">The two failure rows cover hard failures of a single cell only; for probabilities, ECC and the majority-vote option (TMR 3C1B), see the <a href="reliability-nvm.html" style="color:#0f172a;text-decoration:underline;">read reliability page ↗</a>. The four topologies represent system architecture-class abstract models rather than a proprietary datasheet from a specific IP vendor. Differential DPA/CPA attenuation stems from first-order complementary current draw physics (refer to <a href="memory-evidence.html#evidence-V07" style="color:#0f172a;text-decoration:underline;">Synopsys public disclosure &amp; Hub Primary Evidence Ledger V07 ↗</a>). Against higher-order DPA and localized EMA, silicon architects must deploy layered defenses incorporating active top metal shields and algorithmic masking.</span>
       </div>
     </section>
 

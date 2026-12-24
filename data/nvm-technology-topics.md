@@ -8459,7 +8459,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [RES-TOWER-YFLASH-2024：Tower Semiconductor：Y-Flash 0-Mask 嵌入式 Flash 技術規格](https://towersemi.com/technology/non-volatile-memory-nvm/)。晶圓代工官方製程文件；2024-11；查閱 2026-09-17；定位：Power Management & Embedded NVM 節；限制：單層多晶矽適合中低容量 PMIC/BMS 修調；機制依 Tower 一次來源為 CHE/BBT，非 FN/FN。
 - [RES-WEEBIT-RERAM-2025：Weebit Nano：DB HiTek 130nm BCD 已完成資格驗證的 ReRAM IP](https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：DB HiTek 產品頁資格聲明與規格表；限制：IP 資格不等於客戶產品量產；本頁不建立 GF 22FDX 實施或通用 CIM 規格。
 - [RES-EVERSPIN-PLP-2025：Everspin 2025 年度 10-K：STT-MRAM 商品與製造](https://www.sec.gov/Archives/edgar/data/1438423/000162828026014733/mram-20251231.htm)。公司監管申報；2026-03-04；查閱 2026-10-09；定位：產品概述、製造與 GlobalFoundries 合約段落；限制：介面、容量與製造條件須依產品分開；不能把 12nm 開發協議寫成商品量產，也不支持零延遲操作。
-- [RES-INFINEON-TC4X-2024：Infineon Technologies：AURIX™ TC4x 車用微控制器與 TSMC 28nm eRRAM 架構手冊](https://www.infineon.com/aurix-tc4x)。微控制器架構手冊；2024-11-20；定位：官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節；限制：證明 TC4x 採用台積電 28nm eRRAM 突破 eFlash 微縮限制，支援 10 萬次抹寫與零等待隨機存取；屬於車用旗艦 MCU 特定實作。
+- [RES-INFINEON-TC4X-2024：Infineon Technologies：AURIX™ TC4x 車用微控制器與 TSMC 28nm eRRAM 架構手冊](https://www.infineon.com/aurix-tc4x)。微控制器架構手冊；2024-11-20；定位：官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節；限制：說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。
 - [RES-ST-STELLAR-PCM-2024：STMicroelectronics：Stellar 系列 32 位元車用 MCU 嵌入式相變記憶體 (28nm FD-SOI ePCM) 技術白皮書](https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html)。車用晶片技術白皮書；2024-09-18；定位：官方車用微控制器與 28nm FD-SOI 嵌入式 PCM 架構發布；限制：證明 28nm FD-SOI 整合 ePCM 支援無停機 OTA (雙分區即時切換) 與 165°C 高溫保持；相變材料為 Ge2Sb2Te5 (GST)。
 - [RES-INTRINSICID-QUIDDIKEY-2025：Synopsys PUF 原廠產品頁（Quiddikey 舊入口導向）](https://www.synopsys.com/designware-ip/security-ip/cryptography-ip/puf.html)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：PUF 安全概述與 Secure Storage 段落；限制：公司層級部署與認證敘述不作 Quiddikey 個別版本證明；未由此頁核定 6T、BCH、金鑰長度或全面免除佈建成本與外洩風險。
 - [RES-SYNOPSYS-TROOT-2024：Synopsys：DesignWare tRoot™ 晶片硬體安全模組 (HSM) 與 1T AntiFuse 安全子系統架構手冊](https://www.synopsys.com/designware-ip/security-ip.html)。產品規格手冊；2024-11-20；定位：官方硬體安全模組與安全開機架構發布；限制：整合獨立安全 RISC-V/ARC 處理器核心、硬體密碼引擎、真隨機數產生器 (TRNG) 與 1T Split-Channel AntiFuse OTP，符合 PSA Certified Level 3。
@@ -8472,9 +8472,9 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [ECO-YMC-YFUSE-2026：億而得 YMC：YFUSE 反熔絲 OTP 與 1T Fuse 專利脈絡](https://www.ymc.com.tw/index_en.php)。官方一手資料／專利公報核對；2026-12-21；查閱 2026-12-21；定位：官網產品頁與本站專利地圖稽核檔；限制：22nm／16nm 僅見次級法說報導、公開官網未見規格實證；完整 Datasheet 位於會員專區，TWI940419B／TWI942617B 仍待 TIPO 全文核實。
 - [ECO-CFX-GOX-OTP-2026：珠海創飛芯 CFX：GOX AntiFuse OTP IP 與美國授權公報](https://www.chuangfeixin.com/otpip)。官方一手資料／專利公報核對；2026-12-21；查閱 2026-12-21；定位：官網 OTP IP 頁面與 6 件 US 公報 PDF；限制：官網未公布確切專利總數，且公開資料未見 14nm FinFET 揭露；完整電性規格須向原廠查核。
 - [ECO-ATTOPSEMI-IFUSE-2023：上峰科技 Attopsemi：I-fuse® 受控電遷移 OTP IP](https://www.attopsemi.com/)。官方一手資料；2023-04-01；查閱 2026-12-21；定位：官網技術說明與 12nm／7nm 公開公告；限制：5nm／3nm／GAA 屬技術藍圖與可擴展性目標，尚未驗證達量產狀態；僅支援一次可程式化（OTP）。
-- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP](https://www.nscore.com/)。官方一手資料；2026-12-21；查閱 2026-12-21；定位：官網產品介紹與 Design-Reuse；限制：定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。
+- [ECO-NSCORE-TWINBIT：NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP](https://www.nscore.com/)。官方一手資料；2026-12-21；查閱 2026-12-21；定位：官網 TwinBit Gen-1、Gen-2 產品頁與 Mechanism of Our Memories 頁；限制：定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；原廠機制頁沒有寫明是哪一代，對應 Gen-1 是本站依單元型式推得；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。
 - [ECO-FLOADIA-G1G2：Floadia：LEE Flash G1／G2 SONOS 嵌入式快閃記憶體](https://www.floadia.com/)。官方一手資料；2026-12-21；查閱 2026-12-21；定位：官網技術與產品頁面；限制：G1／G2 明確需增加額外光罩（非零光罩）；G1 40nm 與 G2 55BCD 之量產認證狀態未於公開摘要證實。
-- [ECO-ACTT-LOGICFLASH：成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM](https://www.design-reuse.com/)。公開技術簡報／IP 目錄；2026-12-21；查閱 2026-12-21；定位：Design-Reuse 與公開技術簡報；限制：主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；55nm／40nm 具體量產晶圓廠清單未於一手官網原頁直接核實。
+- [ECO-ACTT-LOGICFLASH：成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM](https://www.analogcircuit.cn/product/envm.html)。官方一手資料；2026-12-24；查閱 2026-12-24；定位：原廠 eNVM IP 產品頁；限制：主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；原廠頁沒有寫單元機制，也沒有列量產晶圓廠清單；40nm 未見於原廠頁。
 - [ECO-EMEMORY-NEOPUF：力旺 eMemory：NeoPUF 量子穿隧物理不可複製功能 IP](https://www.ememory.com.tw/Content/Upload/files/Product%20Brief/PUF2022.pdf)。官方一手資料；2022-01-01；查閱 2026-12-21；定位：Product Brief PUF2022.pdf 與官方技術文章；限制：NeoPUF 為硬體安全熵源／金鑰指紋 IP，非大容量資料儲存記憶體；安全儲存仍需搭配 NeoFuse OTP 等記憶體。
 - [ECO-NOVOCELL-SMARTBIT-2013：Microchip／SST 收購 Novocell Semiconductor（SmartBit™ OTP）](https://ir.microchip.com/news-events/press-releases/detail/767/microchip-technology-subsidiary-sst-and-novocell-semiconductor-announce-acquisition-of-novocell-by-sst)。官方併購新聞稿／歷史驗證紀錄；2013-06-03；查閱 2026-12-21；定位：Microchip IR 官方新聞稿與 Design-Reuse 歷史紀錄；限制：屬歷史併購技術脈絡（原獨立官網已停用）；2013 年收購後於 22nm 以下 FinFET 節點未見公開矽驗證紀錄。
 - [op-pat-nrom-hhi：Saifun：自對準 NROM 寫入與抹除區](https://patents.google.com/patent/US6664588B2/en)。公開專利；2003; 2026-09-10 查閱；定位：圖 4、8A、9、10–11；能帶間穿隧產生電洞及局部熱電洞注入；限制：本案的口袋植入與局部電洞路徑；不把 US5768192A 當成此抹除路徑的來源。
@@ -11497,7 +11497,7 @@ I-fuse® 以低於熱失控爆裂門檻的受控電遷移（EM）機制進行低
 
 - [ECO-ATTOPSEMI-IFUSE-2023：上峰科技 Attopsemi：I-fuse® 受控電遷移 OTP IP](https://www.attopsemi.com/)
 
-### NSCore · TwinBit™ Logic MTP · 零光罩側壁間隙壁電荷捕捉 MTP
+### NSCore · TwinBit™ Logic MTP · 零光罩邏輯 MTP（Gen-1 側壁捕捉／Gen-2 Pch Schottky）
 
 獨立邏輯 MTP IP 供應商 · 商用授權 IP（180nm–22nm）
 
@@ -11523,15 +11523,15 @@ G1／G2 屬少量額外光罩 eFlash（非零光罩）；40nm G1 與 55BCD G2 �
 
 ### 成都銳成芯微 Actt · LogicFlash® / SuperMTP® · 單層多晶矽 2T1C 浮閘 MTP / BCD eFlash
 
-中國大陸獨立 eNVM IP 供應商 · 商用 IP（180nm–40nm 宣稱覆蓋）
+中國大陸獨立 eNVM IP 供應商 · 商用 IP（180nm–55nm；SuperMTP® 開發中）
 
-成都銳成芯微（Chengdu Actt Microelectronics）提供標準邏輯零光罩 2T1C 浮閘 LogicFlash®（CHEI 寫入／FN 抹除，10K–100K P/E），以及 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm 至 40nm。
+成都銳成芯微（Chengdu Actt Microelectronics）的 LogicFlash® MTP 涵蓋 180nm–55nm，額外 0–1 道光罩，寫抹最多 10,000 次；另有 LogicEE® EEPROM（最多 100K 次）與 LogicFlash Pro® eFlash，車用 SuperMTP® 仍在開發中。單元機制（2T1C 浮閘、CHEI 寫入／FN 抹除）與 LogicFlash Pro® 的 +3 道光罩，原始出處待補。
 
-主體為中國大陸成都銳成芯微（非台灣公司）；55nm／40nm 個別晶圓廠量產認證紀錄未於一手官網原頁直接核實。
+主體為中國大陸成都銳成芯微（非台灣公司）；原廠頁沒有寫單元機制，也沒有列量產晶圓廠清單；40nm 與 OTP 未見於原廠頁。
 
-公開目錄查核 2026-12-21
+官網查核 2026-12-24
 
-- [ECO-ACTT-LOGICFLASH：成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM](https://www.design-reuse.com/)
+- [ECO-ACTT-LOGICFLASH：成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM](https://www.analogcircuit.cn/product/envm.html)
 
 ### 力旺 eMemory · NeoPUF · 零光罩量子穿隧 PUF（晶片指紋／熵源）
 
@@ -13034,7 +13034,7 @@ Google Patents Family ID plus its Family Applications and Country Status index g
 | **Sidense Corporation (2017 年併入 Synopsys)** (Sidense (Synopsys)) | 加拿大安大略省渥太華 &#40;Ottawa, Ontario, Canada&#41; | 標準 CMOS 單電晶體裂通道反熔絲 1T&#45;Fuse 專利 IP 授權 &#40;1T Split&#45;Channel Antifuse OTP IP&#41; | **33** | 1T-Fuse™ 對照主題：裂通道、井區與感測 (27); Sidense NVM 公報書目 (6) |
 | **億而得微電子 Yield Microelectronics Corp. (YMC)** (億而得 YMC) | 台灣新竹縣竹北市 &#40;Zhubei City, Hsinchu County, Taiwan&#41; | 標準邏輯製程嵌入式多次燒寫 MTP（ymtp™）與反熔絲／1T Fuse OTP（YFUSE）IP 授權與設計服務 | **28** | YMC 單浮閘、共用端與 EEPROM 陣列 (23); YMC 反熔絲（YFUSE）與新一代 1T Fuse OTP 脈絡 (5) |
 | **Impinj / Virage Logic / Synopsys (AEON®)** (AEON (Synopsys)) | 美國華盛頓州西雅圖 / 加州山景城 &#40;Seattle, WA / Mountain View, CA, USA&#41; | 標準 CMOS 超低功耗雙向全 FN 穿隧單層多晶矽 MTP IP &#40;Ultra&#45;Low&#45;Power FN/FN MTP IP&#41; | **15** | AEON® 沿革對照：Impinj、Virage 與 Synopsys NVM (11); NVM 公報書目 (4) |
-| **NSCore, Inc. (株式会社エヌエスコア)** (NSCore (TwinBit®)) | 日本神奈川縣川崎市 &#40;Kawasaki, Kanagawa, Japan&#41; | 標準 CMOS 邏輯製程原生側壁間隔層 &#40;Sidewall Spacer&#41; 電荷捕捉 1&#46;5T/2T MTP IP 授權 | **29** | NSCore／TwinBit® 對照：MIS 配對與熱載子記憶體 (29) |
+| **NSCore, Inc. (株式会社エヌエスコア)** (NSCore (TwinBit®)) | 日本神奈川縣川崎市 &#40;Kawasaki, Kanagawa, Japan&#41; | 標準 CMOS 邏輯製程原生側壁間隔層 &#40;Sidewall Spacer&#41; 電荷捕捉 1&#46;5T/2T MTP IP 授權（TwinBit Gen&#45;2 改用 Pch Schottky 單元） | **29** | NSCore／TwinBit® 對照：MIS 配對與熱載子記憶體 (29) |
 | **上峰科技股份有限公司（Attopsemi）** (上峰科技 Attopsemi) | 台灣新竹縣竹北市 &#40;Zhubei City, Hsinchu County, Taiwan&#41; | 熱輔助受控電遷移熔絲 &#40;I&#45;fuse®&#41; 邏輯 OTP IP 授權與設計服務 &#40;Electromigration I&#45;fuse OTP IP&#41; | **60** | I-fuse® 可靠燒錄與 OTP 可測試性技術組合 (53); 上峰 NVM 公報書目 (7) |
 | **Floadia Corporation (株式会社フローディア)** (Floadia (フローディア)) | 日本東京都小平市 &#40;Kodaira, Tokyo, Japan&#41; | 嵌入式快閃記憶體與超低功耗電荷陷阱 MTP/SONOS IP 授權 &#40;Embedded Charge&#45;Trap eFlash &amp; MTP IP&#41; | **25** | LEE Flash ZT 對照主題：單層閘極注入 (7); LEE Flash G1/G2 對照：儲存閘、SRAM 與製程整合 (17); Floadia NVM 公報書目 (1) |
 | **Silicon Storage Technology, Inc. (SST / Microchip Technology)** (SST (Microchip)) | 美國加州聖荷西 &#40;San Jose, California, USA&#41; | 分離閘極 &#40;Split&#45;Gate&#41; 嵌入式快閃記憶體 SuperFlash® IP 授權與技術轉讓 &#40;Embedded SuperFlash eFlash IP&#41; | **108** | SuperFlash® 對照：分離閘極與自對準結構 (55); SST 一般 NVM 公報書目 (53) |
@@ -21677,7 +21677,7 @@ Claim 1 是供運作電路使用的記憶電路裝置項：輸入節點依序接
 - **總部**: 日本神奈川縣川崎市 (Kawasaki, Kanagawa, Japan)
 - **創立年份**: 2001 年
 - **所選公報發明人**: 所選公報具名發明人包括 Tadahiko Horiuchi; Kenji Noda（完整名單見各案）。
-- **商業模式**: 標準 CMOS 邏輯製程原生側壁間隔層 (Sidewall Spacer) 電荷捕捉 1.5T/2T MTP IP 授權
+- **商業模式**: 標準 CMOS 邏輯製程原生側壁間隔層 (Sidewall Spacer) 電荷捕捉 1.5T/2T MTP IP 授權（TwinBit Gen-2 改用 Pch Schottky 單元）
 - **組合收錄狀態**: 資料標示有效 24 筆 · 資料標示屆滿 4 筆 · 待核對 1 筆
 
 #### 歷史公司統計・未重新核實

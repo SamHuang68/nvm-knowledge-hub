@@ -26,7 +26,9 @@
   }
   function locationLanguage() {
     const requested = new URL(location.href).searchParams.get('lang');
-    return requested === 'zh' || requested === 'en' ? requested : savedLanguage() === 'zh' ? 'zh' : 'en';
+    if (requested === 'zh' || requested === 'en') return requested;
+    // 中文網址沒有指定語言時就用中文，不因預設英文或舊的語言紀錄被轉走。
+    return html.dataset.contentLanguage === 'zh' || savedLanguage() === 'zh' ? 'zh' : 'en';
   }
   const initial = locationLanguage();
   try { localStorage.setItem(STORAGE_KEY, initial); } catch {}

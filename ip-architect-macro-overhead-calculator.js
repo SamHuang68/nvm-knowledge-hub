@@ -161,8 +161,8 @@ export function calculateMacroOverhead(params = {}) {
     }
   } else {
     if (capacityKb <= 256) {
-      crossoverVerdictZh = '不具效益：小容量下高達 70%+ 面積為周邊幫浦所佔據，加上 8~12 道額外光罩極不划算。';
-      crossoverVerdictEn = 'Inefficient: Under 256Kb, 70%+ of footprint is consumed by peripherals; 8~12 extra masks are uneconomic.';
+      crossoverVerdictZh = '不具效益：小容量下高達 70%+ 面積為周邊幫浦所佔據，再加上額外光罩（道數見本頁大表）並不划算。';
+      crossoverVerdictEn = 'Inefficient: Under 256Kb, 70%+ of footprint is consumed by peripherals; the extra masks (counts in the table on this page) are uneconomic.';
     } else {
       crossoverVerdictZh = '密度甜區：大容量（>4Mb）下微小單元 F² 顯現威力，陣列佔比主導晶片經濟性。';
       crossoverVerdictEn = 'Sweet Spot: At &gt;4Mb, ultra-compact cell F² dominates, realizing superior array density.';

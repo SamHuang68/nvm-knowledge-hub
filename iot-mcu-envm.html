@@ -868,7 +868,7 @@
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">01 · LOGIC IP</span><span data-lang="zh">01 · 邏輯 IP</span></span>
                 <h3><span data-lang="zh">零額外光罩</span><span data-lang="en">0-Mask Adder</span></h3>
-                <p><span data-lang="zh">100% 採用標準 CMOS 閘氧化層介電質擊穿，免除 8~12 道光罩。</span><span data-lang="en">100% standard CMOS gate dielectric breakdown; eliminates 8~12 extra masks.</span></p>
+                <p><span data-lang="zh">100% 採用標準 CMOS 閘氧化層介電質擊穿，免除 eFlash 的額外光罩（公開例 +4 至 +10 道）。</span><span data-lang="en">100% standard CMOS gate dielectric breakdown; eliminates the extra eFlash masks (public examples: +4 to +10).</span></p>
               </div>
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">02 · VOLTAGE</span><span data-lang="zh">02 · 電壓</span></span>
@@ -1747,12 +1747,13 @@
 
                 <div style="background: #f8fafc; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 14px;">
                   <h4 style="margin: 0 0 6px; color: #047857; font-size: 0.95rem; font-family: 'IBM Plex Mono';">
-                    <span data-lang="zh">Nordic &amp; Silicon Labs 分層儲存契約</span>
-                    <span data-lang="en">Nordic &amp; Silicon Labs Tiered Storage Contract</span>
+                    <span data-lang="zh">先進節點無線 SoC 分層儲存（本站示意）</span>
+                    <span data-lang="en">Tiered Storage for Advanced-Node Wireless SoCs (This Site's Illustration)</span>
                   </h4>
                   <p style="font-size: 0.82rem; line-height: 1.6; color: #334155; margin: 0;">
-                    <span data-lang="zh">在 22nm/16nm 先進節點擺脫單晶片大容量 eFlash 執念，採「L0: 0-Mask AntiFuse 金鑰與校準 + L1: 0.5V 近臨界電壓低漏電 Retention SRAM + L2: 外部/合封高頻寬 QSPI Flash」，兼顧奈安級待機與兆赫級運算。</span>
-                    <span data-lang="en">Below 22nm, modern wireless SoCs abandon monolithic eFlash for a tiered contract: L0 0-mask AntiFuse (crypto/trim) + L1 0.5V NTV retention SRAM (&lt;100nA standby) + L2 external/SiP QSPI Flash for scalable app code.</span>
+                    <span data-lang="zh">在 22nm/16nm 先進節點擺脫單晶片大容量 eFlash 執念，採「L0: 0-Mask AntiFuse 金鑰與校準 + L1: 0.5V 近臨界電壓低漏電 Retention SRAM + L2: 外部/合封高頻寬 QSPI Flash」，兼顧奈安級待機與兆赫級運算。這是本站的示意架構，不是某家公司的產品規格；也有不同做法，例如 Nordic nRF54L（22nm）用晶片內建 RRAM。</span>
+                    <span data-lang="en">At 22nm/16nm, a wireless SoC can replace large on-chip eFlash with a tiered contract: L0 0-mask AntiFuse (crypto/trim) + L1 0.5V NTV retention SRAM (&lt;100nA standby) + L2 external/SiP QSPI Flash for scalable app code. This is an illustrative architecture, not a vendor specification. Other approaches exist: Nordic nRF54L (22nm) uses on-chip RRAM.</span>
+                    <a href="https://academy.nordicsemi.com/courses/nrf54l-series-express-course/lessons/lesson-1-architecture-overview/topic/overview-and-key-features/" target="_blank" rel="noopener noreferrer" style="color: #785021; text-decoration: underline;"><span data-lang="zh">Nordic 課程頁 ↗</span><span data-lang="en">Nordic course page ↗</span></a>
                   </p>
                   <p style="margin-top: 8px; font-size: 0.78rem;">
                     <a href="technology-comparison.html#sec-matrix" style="color: #785021; text-decoration: underline;">

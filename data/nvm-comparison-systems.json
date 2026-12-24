@@ -1145,7 +1145,7 @@
             "category": "IP Vendor"
           },
           {
-            "vendor": "億天科技 (Actt)",
+            "vendor": "成都銳成芯微 (Actt)",
             "brandName": "LogicFlash™ MTP Macro",
             "category": "IP Vendor"
           },
@@ -1400,7 +1400,7 @@
         "number": "01",
         "name": "微影光罩道數與晶圓加價率",
         "academicMapping": "原圖無對應（原圖僅看 Cell F²，忽略製程光罩成本是 SoC 決定生死的第一道關卡）",
-        "architecturalTradeoff": "0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 增加 8~12 道光罩導致晶圓加價 25~40%，小晶粒極不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。",
+        "architecturalTradeoff": "0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 需要專用前段光罩（公開例 +4 與 +10 道；晶圓加價 25~40% 來源待查），小晶粒較不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。",
         "values": {
           "efuse": {
             "val": "+0 道（純邏輯）",
@@ -1427,8 +1427,8 @@
             "note": "依供應商與 PDK 分流（基線 +0，高密度版 +2 道井注入）"
           },
           "sst": {
-            "val": "+8 ~ +12 道（FEOL）",
-            "note": "前段專用高溫/浮閘光罩，晶圓加價 25%~40%，28nm 以下停滯"
+            "val": "+4／待查驗／+10 道（FEOL）",
+            "note": "ESF1／ESF2／ESF3，同矩陣 01；晶圓加價 25%~40% 來源待查"
           },
           "sonos": {
             "val": "+2 ~ +4 道（FEOL）",
@@ -1676,8 +1676,8 @@
             "note": "實體光罩接線，不隨溫度或時間衰退，無極限問題"
           },
           "antifuse": {
-            "val": "175°C 10 年（車規 Grade 0+）",
-            "note": "Ea ~1.8-2.1 eV，永久導通，耐受引擎室極端高溫"
+            "val": "~10 年 @ 175°C（架構級）",
+            "note": "Ea ~1.8-2.1 eV，永久導通；年數來源待查，非認證，依具名規格書"
           },
           "fgotp": {
             "val": "125°C 10 年（車規 Grade 1）",
@@ -1806,8 +1806,8 @@
             "note": "捕捉層介電質疲勞磨損，需配合擦寫計數與 ECC 校驗"
           },
           "mram": {
-            "val": "10¹⁰ ~ 10¹² 次（近無限）",
-            "note": "自旋翻轉無物理磨損，可直接作為 Working RAM，零磨損演算法負擔"
+            "val": "10⁵–10⁶ 次（取代 eFlash）／10⁸–10¹⁰ 次（快取）",
+            "note": "受約 1 nm MgO 的 TDDB 限制，並非無磨損；次數依具名巨集規格書"
           },
           "reram": {
             "val": "10⁵ ~ 10⁶ 次抹寫",
@@ -1877,7 +1877,7 @@
         "number": "10",
         "name": "製程微縮可攜性與先進架構支援",
         "academicMapping": "原圖無對應（原圖未分析 FinFET、GAA 奈米片與 BSPDN 背側供電的實體整合邊界）",
-        "architecturalTradeoff": "能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 在 28nm 平面停滯；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。",
+        "architecturalTradeoff": "能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 的公開量產組合多停在平面 28nm；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。",
         "values": {
           "efuse": {
             "val": "可移植至先進節點，面積大",
@@ -1904,8 +1904,8 @@
             "note": "熱電洞注入依賴平面基板特性，先進 FinFET 難以相容"
           },
           "sst": {
-            "val": "平面 28nm 嚴格止步",
-            "note": "分裂閘三維高溫熱氧化層無法在 FinFET 3D 鰭片上成形"
+            "val": "平面 ~28nm（公開量產組合）",
+            "note": "28nm 是產品組合查核點，不是通用物理截止線；移植 FinFET 須核對具名 PDK"
           },
           "sonos": {
             "val": "平面 28nm / 40nm BCD",
@@ -1941,8 +1941,8 @@
             "note": "接觸窗與通孔圖樣去層後透過光學顯微鏡即可全盤逆向"
           },
           "antifuse": {
-            "val": "極致安全（無實體痕跡，PUF 原生）",
-            "note": "奈米級介電質崩潰微絲，TEM 無可辨特徵，FIB 無法探測，原生 PUF"
+            "val": "較難逆向，並非免疫（可衍生 PUF）",
+            "note": "SEM 看不出；TEM 看得到但成本高；FIB 電壓對比已讀出 40 nm 樣品相鄰兩位元的 OR（證據 P09）"
           },
           "fgotp": {
             "val": "中等（存在電荷感測洩漏）",
@@ -1965,12 +1965,12 @@
             "note": "電子分散於氮化矽奈米捕捉位點，探針極難局部讀出"
           },
           "mram": {
-            "val": "優良（防電氣探針，但懼強磁）",
-            "note": "TEM 無法分辨磁矩，FIB 無法直接探測，但需防強外部磁場竄改"
+            "val": "良好（非電荷儲存，但懼強磁）",
+            "note": "TEM 無法分辨磁矩，但 MFM 可探測磁化；需防強外部磁場竄改"
           },
           "reram": {
             "val": "優良（奈米導電絲難以觀測）",
-            "note": "氧空缺細絲極細微，常規顯微鏡無特徵，抗逆向工程佳"
+            "note": "氧空缺細絲極細微，一般顯微鏡難以辨識，但 STEM 可觀測"
           },
           "feram": {
             "val": "優良（晶格偶極無光學特徵）",
@@ -1987,7 +1987,7 @@
           "maskrom": "【代表性商業產品】旺宏電子 Macronix XtraROM®（高密度平坦單元光罩唯讀記憶體）；【編譯器 IP】ARM Artisan® Embedded Via ROM Compiler、智原 Faraday Via ROM Compiler、台積電 TSMC Via-programmable ROM Compiler。特點為單一 Via/Contact 光罩客製，晶片出廠永久固化。",
           "antifuse": "【純邏輯閘氧擊穿標竿】力旺 eMemory NeoFuse®（涵蓋 0.35um 至 3nm 先進節點）與 NeoPUF® 量子穿隧密鑰；【新思旗下雙主力】Kilopass XPM®（2T 結構）與 Sidense 1T-Fuse™ / SLP™（單多晶矽分裂通道）；【微熔絲與信任根】上峰 Attopsemi I-fuse™、富提亞 Floadia LEE Fuse ZA™、熵碼科技 PUFiot® 硬體信任根模組。",
           "fgotp": "【全球單層多晶矽浮閘標竿】力旺 eMemory NeoBit®（累積出貨逾數百億顆，授權全球超過 30 家代工廠）；【設計服務相容巨集】智原 Faraday Single-Poly Logic OTP Compiler、台積電/聯電標準 NeoBit 代工庫。特點為 0 光罩成熟電荷儲存，開蓋紫外線可重置。",
-          "ldmtp": "【純對稱穿隧邏輯 EEPROM】力旺 eMemory NeoEE®（純 FN/FN 穿隧，寫入電流 pA 級，支援 1,000 次耐久度與 AEC-Q100 Grade 0 車規）；【歷史經典譜系】Synopsys AEON®（源自 Impinj / Virage Logic 譜系之 0-mask EEPROM）；【特色架構】億天 Actt LogicFlash™、日商 NSCore TwinBit™。",
+          "ldmtp": "【純對稱穿隧邏輯 EEPROM】力旺 eMemory NeoEE®（純 FN/FN 穿隧，寫入電流 pA 級，支援 1,000 次耐久度與 AEC-Q100 Grade 0 車規）；【歷史經典譜系】Synopsys AEON®（源自 Impinj / Virage Logic 譜系之 0-mask EEPROM）；【特色架構】銳成芯微 Actt LogicFlash™、日商 NSCore TwinBit™。",
           "hdmtp": "【快速寫入高密度 MTP】力旺 eMemory NeoMTP®（CHI 快速寫入 / FN 抹除，單元面積小於 NeoEE，廣泛應用於電源管理 PMIC、觸控 TDDI）；【顯示面板與 MCU 專精】億而得 YMC MTP® / Logic eFlash（熱電子寫入 / 帶間穿隧熱電洞抹除，具高度量產實績）；富提亞 Floadia LEE Flash ZT™。",
           "sst": "【全球車規 MCU 核心主流】微芯 Microchip / SST SuperFlash®（第三代 ESF3 採用自對齊分離閘，授權台積電、聯電、格羅方德、中芯國際等各大代工廠，AEC-Q100 Grade 0 標竿）；【車規 IDM 專有架構】瑞薩 Renesas SG-MONOS™（用於 RH850 / RX 車用 MCU）；常憶 Chingis pFusion®、智憶 IOTMemory SilvoFlash®。",
           "sonos": "【微縮氮化矽電荷捕捉旗艦】英飛凌 Infineon (Cypress) SONOS eFlash Macro 與 MirrorBit® 技術；【IDM 大廠專有陣列】瑞薩 Renesas MONOS™、恩智浦 NXP TFS™；【超低寫入功耗與耐溫】富提亞 Floadia LEE Flash G1™/G2™（夾層分散式電子陷阱，支援 200°C 高溫）；高塔半導體 Tower Y-Flash™。",

@@ -64,8 +64,8 @@ try {
         assert.match(await card.locator('.source-meta').textContent(), /\bE3\b/u);
         assert.match(await card.locator('.source-proof').textContent(), /DOES NOT PROVE/u);
       }
-      assert.ok((await page.locator('#evidence-V16 .source-content a').getAttribute('href')).endsWith('#page=8'));
-      assert.ok((await page.locator('#evidence-V17 .source-content a').getAttribute('href')).endsWith('#page=8'));
+      assert.ok((await page.locator('#evidence-V16 .source-content a').first().getAttribute('href')).endsWith('#page=8'));
+      assert.ok((await page.locator('#evidence-V17 .source-content a').first().getAttribute('href')).endsWith('#page=8'));
       await page.locator('#evidenceFilters [data-type="all"]').click();
       await page.locator('#evidenceSearch').fill('TC4x');
       assert.equal(await page.locator('.source-card:not([hidden])').count(), 1);

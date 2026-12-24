@@ -42,6 +42,16 @@ const CAPACITY_STEPS_KB = Object.freeze([
   1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536
 ]);
 
+/** 保持規格的中英文字，與同頁大表「06 高溫資料保持」同一組數值。 */
+const RETENTION_QUOTES = Object.freeze({
+  antifuse: ['約 10 年 @ 175°C（年數來源待查）', '~10 yr @ 175°C (source pending)'],
+  efuse: ['10 年 @ 125°C', '10 yr @ 125°C'],
+  fgotp: ['10 年 @ 125°C', '10 yr @ 125°C'],
+  sst: ['10 年 @ 150°C／20 年 @ 125°C', '10 yr @ 150°C / 20 yr @ 125°C'],
+  sonos: ['10 年 @ 125°C', '10 yr @ 125°C'],
+  mram: ['10 年 @ 125°C', '10 yr @ 125°C']
+});
+
 /**
  * Class representing the IP Master Matrix & Workbench Controller.
  */
@@ -363,7 +373,7 @@ export class IpMasterMatrixController {
   }
 
   /**
-   * Calculator 3: Arrhenius High-Temp Retention Extrapolator
+   * Calculator 3: Arrhenius thermal acceleration. Retention figures quote this page's master table (dimension 06).
    * @returns {void}
    */
   initArrheniusCalculator() {
@@ -384,14 +394,23 @@ export class IpMasterMatrixController {
       const yrsEl = document.getElementById('resArrheniusYrs');
       const verdictEl = document.getElementById('resArrheniusVerdict');
 
-      if (afEl) afEl.textContent = `${res.accelerationFactor.toExponential(2)}`;
-      if (yrsEl) {
-        const yrsText = res.projectedRetentionYrs > 30 ? '> 30.0 Years' : `${res.projectedRetentionYrs} Years`;
-        yrsEl.textContent = yrsText;
-        yrsEl.className = res.projectedRetentionYrs >= 10 ? 'res-val text-green' : 'res-val text-amber';
+      // 永久結構改變的技術不套用電荷流失的 Arrhenius 公式。
+      const applies = !['antifuse', 'efuse'].includes(res.tech);
+      const af = Number(res.accelerationFactor.toPrecision(3)).toLocaleString('en-US');
+      const [quoteZh, quoteEn] = RETENTION_QUOTES[res.tech];
+
+      if (afEl) {
+        afEl.innerHTML = applies
+          ? `<span data-lang="zh">${af} 倍（以 85°C 為 1）</span><span data-lang="en">${af}× (85°C = 1)</span>`
+          : '<span data-lang="zh">此公式不適用</span><span data-lang="en">Formula not applicable</span>';
       }
+      if (yrsEl) yrsEl.innerHTML = `<span data-lang="zh">${quoteZh}</span><span data-lang="en">${quoteEn}</span>`;
       if (verdictEl) {
-        verdictEl.innerHTML = `<span data-lang="zh">${res.aecGradeVerdictZh}</span><span data-lang="en">${res.aecGradeVerdictEn}</span>`;
+        verdictEl.innerHTML = applies
+          ? '<span data-lang="zh">教學模型，不等於認證。倍率只比較同一失效機制在兩個溫度下的快慢，不能直接換算成年限。保持規格引自本頁大表，是量級。AEC-Q100 等級以環境溫度定義，不是結溫。</span>' +
+            '<span data-lang="en">Teaching model, not a qualification result. The factor only compares how fast one failure mechanism runs at two temperatures; it does not convert into years. The retention figure quotes the table on this page as an order of magnitude. AEC-Q100 grades are defined by ambient temperature, not junction temperature.</span>'
+          : '<span data-lang="zh">教學模型，不等於認證。這類技術靠永久的結構改變存資料，不是儲存電荷，所以不用電荷流失的加速公式。保持規格引自本頁大表，是量級，仍要看具名規格書。AEC-Q100 等級以環境溫度定義，不是結溫。</span>' +
+            '<span data-lang="en">Teaching model, not a qualification result. These cells store data as a permanent structural change, not as charge, so the charge-loss acceleration formula does not apply. The retention figure quotes the table on this page as an order of magnitude; check a named datasheet. AEC-Q100 grades are defined by ambient temperature, not junction temperature.</span>';
       }
     };
 

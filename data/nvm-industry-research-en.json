@@ -1413,7 +1413,7 @@
       "locator": "Official product manual and automotive ASIL-D embedded memory roadmap chapter",
       "kind": "Microcontroller architecture manual",
       "date": "2024-11-20",
-      "limit": "Confirms TC4x adoption of TSMC 28nm eRRAM overcoming eFlash scaling limits with 100K cycles and zero-wait random access; specific to flagship automotive MCUs."
+      "limit": "Describes TC4x adoption of TSMC 28nm eRRAM; endurance, retention and access time depend on the named part. The TC48x datasheet (2026-03-24) lists up to 1,000 rewrites per page for program memory and up to 250,000 per page for data memory."
     },
     {
       "id": "RES-ST-STELLAR-PCM-2024",
@@ -1589,9 +1589,9 @@
       "url": "https://www.nscore.com/",
       "date": "2026-12-21",
       "label": "NSCore: TwinBit Zero-Mask Sidewall-Spacer Logic MTP",
-      "claim": "Zero-mask standard-CMOS charge-trapping MTP using hot-electron injection into the sidewall spacer and hot-hole erase; Gen-1 spans 180nm–55nm (>10,000 P/E cycles) and Gen-2 extends to 40nm–22nm HKMG across 64-bit to 512K-bit.",
-      "limit": "Targets low-to-medium density logic MTP rather than multi-MB eFlash; individual foundry qualification lists for Gen-2 are not publicly itemized.",
-      "locator": "Official product overview and Design-Reuse",
+      "claim": "Zero-mask standard-CMOS logic MTP with a different mechanism in each generation. Gen-1 (180nm–55nm, >10,000 program cycles, 64-bit to 512K-bit): the vendor mechanism page describes nMOS hot-electron injection into the sidewall spacer and hot-hole erase. Gen-2 (40nm–22nm): a P-channel Schottky cell with hot-hole program and hot-electron erase.",
+      "limit": "Targets low-to-medium density logic MTP rather than multi-MB eFlash; the vendor mechanism page does not name a generation, so its mapping to Gen-1 is inferred here from the cell type; individual foundry qualification lists for Gen-2 are not publicly itemized.",
+      "locator": "Official TwinBit Gen-1 and Gen-2 product pages and the Mechanism of Our Memories page",
       "kind": "Official primary disclosure",
       "evidence": "Verified official technical summary",
       "accessedAt": "2026-12-21"
@@ -1610,15 +1610,15 @@
     },
     {
       "id": "ECO-ACTT-LOGICFLASH",
-      "url": "https://www.design-reuse.com/",
-      "date": "2026-12-21",
+      "url": "https://www.analogcircuit.cn/product/envm.html",
+      "date": "2026-12-24",
       "label": "Chengdu Actt Microelectronics: LogicFlash and SuperMTP eNVM",
-      "claim": "Single-poly floating-gate (2T1C, CHEI program / FN erase) zero-mask LogicFlash MTP (10K–100K P/E) plus +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm–40nm.",
-      "limit": "Entity is Chengdu Actt Microelectronics (China); foundry-specific mass-production qualification lists at 55nm/40nm are not directly verified on primary pages.",
-      "locator": "Design-Reuse and public technical briefs",
-      "kind": "Public IP directory / technical brief",
-      "evidence": "Verified public technical summaries",
-      "accessedAt": "2026-12-21"
+      "claim": "Vendor product page: LogicFlash MTP covers 180nm–55nm with 0–1 extra mask and up to 10,000 P/E cycles; LogicEE EEPROM is single-poly with up to 100K cycles; automotive SuperMTP is still under development. The cell mechanism (2T1C, CHEI program / FN erase) and the LogicFlash Pro mask count still need an original source.",
+      "limit": "Entity is Chengdu Actt Microelectronics (China); the vendor page states neither the cell mechanism nor a foundry production list, and 40nm does not appear on it.",
+      "locator": "Vendor eNVM IP product page",
+      "kind": "Official primary disclosure",
+      "evidence": "Verified vendor product page, except the cell mechanism and the LogicFlash Pro mask count",
+      "accessedAt": "2026-12-24"
     },
     {
       "id": "ECO-EMEMORY-NEOPUF",
@@ -3117,7 +3117,7 @@
     {
       "id": "nscore-twinbit-mtp",
       "name": "NSCore · TwinBit Logic MTP",
-      "technology": "Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+      "technology": "Zero-Mask Logic MTP (Gen-1 Sidewall Trapping / Gen-2 Pch Schottky)",
       "family": "OTP / MTP",
       "role": "Independent logic MTP IP supplier",
       "maturity": "Commercial licensed IP (180nm–22nm)",
@@ -3152,10 +3152,10 @@
       "technology": "Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
       "family": "OTP / MTP",
       "role": "China-based independent eNVM IP supplier",
-      "maturity": "Commercial IP (180nm–40nm reported scope)",
-      "claim": "Chengdu Actt Microelectronics offers zero-mask single-poly 2T1C floating-gate LogicFlash MTP (CHEI program / FN erase, 10K–100K P/E) alongside +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm to 40nm.",
-      "limit": "Entity is Chengdu Actt Microelectronics (China); foundry-specific mass-production qualification at 55nm/40nm is not directly verified on primary pages.",
-      "dateLabel": "Public directory checked 2026-12-21",
+      "maturity": "Commercial IP (180nm–55nm; SuperMTP under development)",
+      "claim": "Chengdu Actt Microelectronics offers LogicFlash MTP from 180nm to 55nm with 0–1 extra mask and up to 10,000 P/E cycles, alongside LogicEE EEPROM (up to 100K cycles) and LogicFlash Pro eFlash; automotive SuperMTP is still under development. The cell mechanism (2T1C floating gate, CHEI program / FN erase) and the +3 masks for LogicFlash Pro still need an original source.",
+      "limit": "Entity is Chengdu Actt Microelectronics (China); the vendor page states neither the cell mechanism nor a foundry production list, and neither 40nm nor OTP appears on it.",
+      "dateLabel": "Website checked 2026-12-24",
       "sourceIds": [
         "ECO-ACTT-LOGICFLASH"
       ],

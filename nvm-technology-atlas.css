@@ -30,3 +30,5 @@
 @media print{
   .nvm-layout{padding:0}
 }
+/* 程式載入前就點章節連結時，先顯示被指到的章節；載入後由 nvm-technology-atlas.js 接手。 */
+html:not(.nvm-enhanced) [data-nvm-panel][hidden]:target{display:block!important}
