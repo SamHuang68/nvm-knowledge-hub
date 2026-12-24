@@ -326,7 +326,6 @@ function setLanguage(nextLanguage, persist = true) {
   document.querySelector(".stack-sources")?.setAttribute("aria-label", nextLanguage === "zh" ? "分層安全案例的主要來源" : "Primary sources for the layered security case study");
   document.querySelector("#languageToggle")?.setAttribute("aria-label", nextLanguage === "zh" ? "Switch to English" : "Switch to Traditional Chinese");
   document.querySelector("#searchInput")?.setAttribute("aria-label", nextLanguage === "zh" ? "搜尋學習內容" : "Search learning content");
-  document.querySelector("#themeToggle")?.setAttribute("aria-label", nextLanguage === "zh" ? "切換顯示主題" : "Toggle display theme");
   if (typeof syncMenuState === "function" && document.querySelector(".primary-nav")) {
     syncMenuState(document.querySelector(".primary-nav").classList.contains("open"));
   }
@@ -406,15 +405,6 @@ if (menuButton && nav && !menuButton._hubNavBound) {
   }
   window.addEventListener("resize", syncMenuToLayout, { passive: true });
 }
-
-const themeToggleBtn = document.querySelector("#themeToggle");
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener("click", event => {
-    const active = document.body.classList.toggle("light-mode");
-    event.currentTarget.setAttribute("aria-pressed", active ? "true" : "false");
-  });
-}
-
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {

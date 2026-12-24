@@ -2,115 +2,45 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "ccc10dc225c4a3c0cce8facd528758c91defd3dd",
+  "baseCommit": "bf027e2a4c4e3038dec7b03b3df33bbc53ff9c20",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
     {
-      "id": "IoT 頁觀點 06 表格與窄版閱讀",
+      "id": "日夜按鈕狀態與名稱",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-responsive-reading.mjs"
+        "scripts/verify-theme-toggle.mjs",
+        "iot-mcu-envm.html,secure-storage.html"
       ],
       "targets": [
-        "scripts/verify-responsive-reading.mjs"
+        "scripts/verify-theme-toggle.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html",
+        "app.js",
+        "iot-page-navigation.js",
         "package-lock.json",
         "package.json",
-        "scripts/verify-responsive-reading.mjs"
+        "scripts/verify-theme-toggle.mjs"
       ],
       "inputs": [
-        "briefing/index.html",
-        "chapter-lens.css",
+        "app.js",
         "global-reading-system.css",
         "iot-mcu-envm.html",
+        "iot-page-navigation.js",
+        "literature-paper.js",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/verify-responsive-reading.mjs",
+        "scripts/verify-theme-toggle.mjs",
         "secure-storage.html",
         "site-language.js",
         "site-shell.css",
-        "styles.css",
-        "technology-comparison.html"
-      ],
-      "reason": "寬螢幕每項指標一列五欄；窄螢幕每個值標出技術名稱，頁面沒有水平溢出。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "IoT 頁淡色主題渲染",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-light-theme.mjs",
-        "iot-mcu-envm.html"
-      ],
-      "targets": [
-        "scripts/verify-light-theme.mjs"
-      ],
-      "changes": [
-        "iot-mcu-envm.html",
-        "package-lock.json",
-        "package.json"
-      ],
-      "inputs": [
-        "chapter-lens.css",
-        "data/public-routes.json",
-        "global-reading-system.css",
-        "iot-mcu-envm.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-light-theme.mjs",
-        "site-language.js",
-        "site-shell.css",
         "styles.css"
       ],
-      "reason": "新的表頭與標籤顏色在 1440 與 390 寬維持淡色底與足夠對比。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "IoT 頁文獻樣式範圍",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-literature-paper-scope.mjs",
-        "iot-mcu-envm.html"
-      ],
-      "targets": [
-        "scripts/verify-literature-paper-scope.mjs"
-      ],
-      "changes": [
-        "iot-mcu-envm.html",
-        "package-lock.json",
-        "package.json"
-      ],
-      "inputs": [
-        "chapter-lens.css",
-        "global-reading-system.css",
-        "iot-mcu-envm.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-literature-paper-scope.mjs",
-        "site-language.js",
-        "site-shell.css",
-        "styles.css"
-      ],
-      "reason": "表格不得被文獻頁樣式誤套效果。",
+      "reason": "兩頁以日間或夜間開啟時，按鈕狀態須與畫面一致，名稱須與其他頁相同。",
       "prepare": [
         "node",
         "browser"
@@ -128,7 +58,6 @@
         "scripts/check-site-ia.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html",
         "package-lock.json",
         "package.json"
       ],
@@ -154,58 +83,12 @@
         "specialty-nvm.html",
         "technology-comparison.html"
       ],
-      "reason": "修改的頁面，本機路徑與錨點仍須有效。",
+      "reason": "版本更新後，各頁本機路徑與錨點仍須有效。",
       "prepare": [
         "node",
         "browser"
       ],
       "timeoutSeconds": 600
-    },
-    {
-      "id": "雙語靜態投影",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-bilingual-purity.mjs"
-      ],
-      "targets": [
-        "scripts/check-bilingual-purity.mjs"
-      ],
-      "changes": [
-        "iot-mcu-envm.html"
-      ],
-      "inputs": [
-        "iot-mcu-envm.html",
-        "scripts/check-bilingual-purity.mjs"
-      ],
-      "reason": "樣式中新增的中英標籤不得影響英文靜態投影。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "無障礙靜態檢查",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "targets": [
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "changes": [
-        "iot-mcu-envm.html"
-      ],
-      "inputs": [
-        "iot-mcu-envm.html",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "reason": "修改的頁面須通過無障礙靜態檢查。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
     },
     {
       "id": "發布閘門",
@@ -218,16 +101,17 @@
         "scripts/check-release-gates.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html"
+        "app.js"
       ],
       "inputs": [
+        "app.js",
         "data/nvm-knowledge-catalog.json",
         "data/public-routes.json",
-        "iot-mcu-envm.html",
         "scripts/check-release-gates.mjs",
-        "search-controller.js"
+        "search-controller.js",
+        "secure-storage.html"
       ],
-      "reason": "修改的公開頁仍須符合標題、來源權限與收錄條件。",
+      "reason": "安全儲存頁腳本修改後仍須符合發布條件。",
       "prepare": [
         "node"
       ],
@@ -244,15 +128,19 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
+        "app.js",
         "data/offline-manifest.js",
-        "scripts/verify-responsive-reading.mjs"
+        "iot-page-navigation.js",
+        "scripts/verify-theme-toggle.mjs"
       ],
       "inputs": [
+        "app.js",
         "data/offline-manifest.js",
+        "iot-page-navigation.js",
         "scripts/check-js-syntax.mjs",
-        "scripts/verify-responsive-reading.mjs"
+        "scripts/verify-theme-toggle.mjs"
       ],
-      "reason": "離線清單與檢查腳本能通過語法解析。",
+      "reason": "修改的腳本與離線清單能通過語法解析。",
       "prepare": [
         "node"
       ],
@@ -270,16 +158,18 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
+        "app.js",
         "data/offline-manifest.js",
-        "iot-mcu-envm.html"
+        "iot-page-navigation.js"
       ],
       "inputs": [
+        "app.js",
         "data/offline-manifest.js",
-        "iot-mcu-envm.html",
+        "iot-page-navigation.js",
         "scripts/build-offline-manifest.mjs",
         "sw.js"
       ],
-      "reason": "頁面修改後，離線資源清單的雜湊須與公開檔案一致。",
+      "reason": "腳本修改後，離線資源清單的雜湊須與公開檔案一致。",
       "prepare": [
         "node"
       ],
