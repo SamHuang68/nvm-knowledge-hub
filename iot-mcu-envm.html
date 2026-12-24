@@ -621,6 +621,23 @@
     @media (max-width: 620px) {
       #cam-patch-timing-model { padding: 12px !important; }
     }
+    /* Lens 06: one metric and four technologies. The shared matrix style has three columns. */
+    #compare .product-matrix > div { grid-template-columns: .7fr repeat(4, minmax(0, 1fr)); }
+    #compare .matrix-head b { color: var(--cyan-2); }
+    #compare .matrix-head span span, #compare .matrix-head b span { padding: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+    @media print { #compare .product-matrix > div > * { padding-inline: 8px; } }
+    @media screen and (max-width: 860px) {
+      #compare .product-matrix > div { grid-template-columns: minmax(0, 1fr); }
+      #compare .product-matrix p { display: flex; flex-wrap: wrap; gap: 0 12px; padding-block: 8px; }
+      #compare .product-matrix p::before { flex: 0 0 12em; font-size: 13px; font-weight: 600; color: #785021; }
+      #compare .product-matrix p > span { flex: 1 1 13em; }
+      #compare .product-matrix p:nth-child(2)::before { content: "Pure-logic antifuse"; }
+      #compare .product-matrix p:nth-child(3)::before { content: "eFlash (named process)"; }
+      #compare .product-matrix p:nth-child(4)::before { content: "STT-eMRAM"; }
+      #compare .product-matrix p:nth-child(5)::before { content: "eRRAM (OxRAM)"; }
+      body[data-language="zh"] #compare .product-matrix p:nth-child(2)::before { content: "純邏輯反熔絲"; }
+      body[data-language="zh"] #compare .product-matrix p:nth-child(3)::before { content: "eFlash（具名製程）"; }
+    }
   </style>
   <link rel="stylesheet" href="model-boundaries.css">
 <!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="hub-apps-chrome.css?v=20260929-v5" data-hub-shared-style="hub-apps-chrome.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>

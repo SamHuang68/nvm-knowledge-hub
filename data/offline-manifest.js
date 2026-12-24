@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "3f8047c8fef25ce7243b",
+  "version": "c8edf667062dfba5a87d",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -269,7 +269,7 @@ self.NVMOfflineManifest = {
     "hybrid-bonding-tsv-kgd-simulator.js": "4744a64a73d28a02a79be3ede4277a88a3275e962b9926ce58135c03aed488fe",
     "index.html": "eddcff752ce6f52ab6b5df6a138ad08a672ed71b4b05e65212f98ae28b62ae09",
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
-    "iot-mcu-envm.html": "80514f9b44a7a8cad05c7b0c052f8030037a22406645c1eff59919c6591d32ba",
+    "iot-mcu-envm.html": "5ac76fb173d31f0ebb635ed8a55024cd3b861b493ca65a1261a14ab9ea4735c5",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
     "iot-page-navigation.js": "e73be5032580e90e32ad6479a4a1563707c6e721d0574bcb9d8e36fc103230e2",
     "iot-subthreshold-ser-simulator.js": "087f721c2522facaefdc31d0ce74f04836d857663a4af2719448c0def59a28b7",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43528663
+  "totalBytes": 43530110
 };
