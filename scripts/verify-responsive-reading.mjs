@@ -44,6 +44,9 @@ try{
       assert.deepEqual(clipped,[],`${test.file}: content clipped instead of reflowed`);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'document horizontal overflow');
       if(test.file==='iot-mcu-envm.html'){
+        const matrix=await page.locator('#compare .product-matrix > div').evaluateAll(rows=>rows.map(row=>({lines:new Set([...row.children].map(cell=>Math.round(cell.getBoundingClientRect().top))).size,
+          unlabeled:[...row.querySelectorAll('p')].filter(cell=>getComputedStyle(cell,'::before').content==='none').length})));
+        assert.ok(matrix.length===6&&matrix.every(row=>width>860?row.lines===1:row.lines===5&&!row.unlabeled),`lens 06 matrix keeps one row per metric, or names the technology when stacked: ${JSON.stringify(matrix)}`);
         const buttons=page.locator('#hub-fail-closed .hub-story-step');
         for(let i=0;i<3;i++){
           await buttons.nth(i).focus();await buttons.nth(i).press('Enter');
