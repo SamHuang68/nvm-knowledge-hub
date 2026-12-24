@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "ba5e18319ad94071fccf",
+  "version": "3f8047c8fef25ce7243b",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -316,13 +316,13 @@ self.NVMOfflineManifest = {
     "rad-hard-nvm-simulator.js": "39b50505e1ea63e40713ed07115c51e492a8c03e7db99d00cb0f5b6563ac01d6",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
-    "reliability-nvm-model.js": "744c24938631fc821d8a83bf58908e7a94884c79530ec37372a267900c1deb09",
-    "reliability-nvm.css": "e60177ddc4e9dd273fd521fcffbbfdf7398d4884eff9021e98d0255451ee08b7",
-    "reliability-nvm.html": "70c9c5b3d2b67f5317c438547778c9e74530a6b4ef9e58fff9be11a53e02cd12",
-    "reliability-nvm.js": "61b0bbc705e26e42b31b2fb425cd35dd5d04414f6698e8b601fd2ae5624de64b",
+    "reliability-nvm-model.js": "9a3a0a6efaf84941fed7d88d1c7c42c8f33ba9dd92f5f0452cc43dcc2260aa03",
+    "reliability-nvm.css": "2c69bb9dadb120543e306628a686191f258dbe0fdaefed08bd42a4a5c4867342",
+    "reliability-nvm.html": "d72b85fc2059426bd2cdac9c0bd9e864748e552b2dfe82318088100558131f35",
+    "reliability-nvm.js": "ce7a5435f705cae953f3f9242dea4d829b73c3d9970847114252637a5384006d",
     "research.css": "3da8333e9d6082d20102e80cce64581442d602cab1be4aeaaf1698a71175776b",
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
-    "search-controller.js": "397adbf6ead6de35c647cbd0ecaedff950b983fd1aea37a115cfb5c20196a646",
+    "search-controller.js": "0f6dc06f587fe75cd9ab45228f0b6b9c6a88fe762fe063d9e3433d2d21d28bf6",
     "secure-storage.html": "50fd0ff4df79d7ea3be95c2c304b4ef7165084e7bbacf9d3f8afdb600657fab2",
     "security-assurance.html": "11baa38e953c4bf5d7f05860ced06545b2cbdc09027b17a5e1b4702ee4da359a",
     "security-rot-caliptra-opentitan.css": "35c5875f2e40f2d12e1ea9e300edd113e04e606b9bdb2facd1b87b12892038e2",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43466568
+  "totalBytes": 43528663
 };

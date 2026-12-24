@@ -13,6 +13,12 @@ export const MODEL_VERSION = 'reliability-nvm-v3';
 export const DATA_BITS = 32; // user bits per word
 export const P_MIN = 1e-12;
 export const P_MAX = 0.5;
+// Capacity in Kbit of user bits (1 Kbit = 1,024 bits) and the accepted failures per million memories.
+export const KBIT_MIN = 0.25;
+export const KBIT_MAX = 1048576;
+export const PER_MILLION = 1e6;
+export const ALLOWED_MIN = 1e-6;
+export const ALLOWED_MAX = 999999;
 
 export class InputError extends Error {
   constructor(field, message) {
@@ -203,6 +209,19 @@ export function wordFailure(pBit, eccId) {
   return { fail, flagged, beyond };
 }
 
+// Words that `kbit` Kbit of user bits take. A part of a word takes a whole word.
+export function wordsFor(kbit) {
+  return Math.ceil((kbit * 1024) / DATA_BITS);
+}
+
+// Probability that a memory of `words` independent words holds at least one word that is not read
+// right: 1 - (1 - pWord)^words. log1p and expm1 keep the result exact for a tiny pWord and for a
+// result near 1; binomialTail starts from the term with no error, which underflows to 0 for a
+// large memory.
+export function memoryFailure(pWord, words) {
+  return pWord >= 1 ? 1 : -Math.expm1(words * Math.log1p(-pWord));
+}
+
 export function cellsPerDataBit(schemeId, eccId) {
   const ecc = eccById(eccId);
   return (schemeById(schemeId).cells * ecc.n) / ecc.k;
@@ -249,4 +268,24 @@ export function evaluate(input) {
       userBitShare: eccDef.k / (schemeDef.cells * eccDef.n),
     },
   };
+}
+
+// Every scheme and code at the same inputs, each held against the accepted number of failures per
+// million memories. `fewest` marks the combinations with the fewest cells among those that meet it
+// (`best` is the one with the lower failure count when several take the same number of cells).
+export function whichIsEnough(input) {
+  const { kbit, allowed } = input;
+  requireFinite('kbit', kbit, KBIT_MIN, KBIT_MAX);
+  requireFinite('allowed', allowed, ALLOWED_MIN, ALLOWED_MAX);
+  const words = wordsFor(kbit);
+  const rows = SCHEMES.flatMap(scheme => ECC_OPTIONS.map(ecc => {
+    const result = evaluate({ ...input, scheme: scheme.id, ecc: ecc.id });
+    const perMillion = memoryFailure(result.word.fail, words) * PER_MILLION;
+    return { scheme: scheme.id, ecc: ecc.id, result, perMillion, cells: result.cells.perWord, io: ecc.n, meets: perMillion <= allowed };
+  }));
+  const enough = rows.filter(row => row.meets);
+  const fewestCells = Math.min(...enough.map(row => row.cells));
+  for (const row of rows) row.fewest = row.meets && row.cells === fewestCells;
+  const best = rows.filter(row => row.fewest).sort((a, b) => a.perMillion - b.perMillion)[0] ?? null;
+  return { words, rows, enough: enough.length, best };
 }

@@ -15,8 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   DATA_BITS, ECC_OPTIONS, MODEL_VERSION, SCHEMES,
-  bitFailure, cellCode, cellsPerDataBit, decFieldDegree, secCheckBits, userBitShare,
-  voteThreshold, voteWeights, wordFailure,
+  PER_MILLION, bitFailure, cellCode, cellsPerDataBit, decFieldDegree, memoryFailure, secCheckBits, userBitShare,
+  voteThreshold, voteWeights, whichIsEnough, wordFailure, wordsFor,
 } from '../reliability-nvm-model.js';
 import { storyFigures } from './reliability-story-figures.mjs';
 
@@ -308,8 +308,54 @@ function computeVoteExamples() {
   });
 }
 
+// One whole memory: every word is read once, and one word that is not read right fails the memory.
+// The exact value works on the enumerated word failure in fixed point; each of the `words` steps
+// rounds by less than one unit of MEMORY_UNIT, far below the digits kept.
+const MEMORY_EXAMPLE = { kbit: 64, pExponent: 4, words: wordsFor(64) };
+const MEMORY_UNIT = 10n ** 60n;
+function exactMemoryFailure(word, words) {
+  const survives = ((word.denominator - word.fail) * MEMORY_UNIT) / word.denominator;
+  let intact = MEMORY_UNIT;
+  for (let index = 0; index < words; index += 1) intact = (intact * survives) / MEMORY_UNIT;
+  return MEMORY_UNIT - intact;
+}
+
+const MEMORY_CASES = [
+  { id: 'symmetric', qExponent: MEMORY_EXAMPLE.pExponent, voteWeighting: 'equal' },
+  { id: 'programmed-loss', qExponent: null, voteWeighting: 'or' },
+];
+function computeMemoryExample({ id, qExponent, voteWeighting }) {
+  const p = toFloat(MEMORY_EXAMPLE.pExponent);
+  const q = toFloat(qExponent);
+  // Equal weights give the 2-of-3 majority; weights 3 and 1 let one programmed reading decide.
+  const weights = voteWeighting === 'or' ? { programmed: 3, unprogrammed: 1 } : { programmed: 1, unprogrammed: 1 };
+  const rows = SCHEMES.flatMap(scheme => ECC_OPTIONS.map(option => {
+    const exactBit = enumerateBitFailure(scheme.id, decimalFraction(MEMORY_EXAMPLE.pExponent), decimalFraction(qExponent), weights);
+    const failed = exactMemoryFailure(enumerateWordFailure(exactBit.worst, exactBit.denominator, option), MEMORY_EXAMPLE.words);
+    const closedWord = wordFailure(bitFailure(scheme.id, p, q, { voteWeighting }).worst, option.id);
+    assertAgreement(`memory/${id}/${scheme.id}/${option.id}`, memoryFailure(closedWord.fail, MEMORY_EXAMPLE.words), failed, MEMORY_UNIT);
+    return { scheme: scheme.id, ecc: option.id, perMillion: toNumber(failed * BigInt(PER_MILLION), MEMORY_UNIT) };
+  }));
+  return { id, q, tmrVote: voteWeighting === 'or' ? '1-of-3' : '2-of-3', rows };
+}
+
 const cases = CASES.map(computeCase);
 const voteExamples = computeVoteExamples();
+const memoryExamples = MEMORY_CASES.map(computeMemoryExample);
+
+// The calculator's verdict, held against the exact counts above: which combinations meet the
+// target, and which of those take the fewest cells.
+const comboName = row => `${row.scheme}/${row.ecc}`;
+const comboCells = row => SCHEMES.find(scheme => scheme.id === row.scheme).cells * ECC_OPTIONS.find(option => option.id === row.ecc).n;
+for (const allowed of [1, 100, 50000]) {
+  const verdict = whichIsEnough({ kbit: MEMORY_EXAMPLE.kbit, allowed, p: toFloat(MEMORY_EXAMPLE.pExponent) });
+  const meets = memoryExamples[0].rows.filter(row => row.perMillion <= allowed);
+  const fewest = meets.filter(row => meets.every(other => comboCells(row) <= comboCells(other)));
+  assert.deepEqual(verdict.rows.filter(row => row.meets).map(comboName), meets.map(comboName), `allowed ${allowed}: combinations that meet the target`);
+  assert.deepEqual(verdict.rows.filter(row => row.fewest).map(comboName), fewest.map(comboName), `allowed ${allowed}: fewest cells`);
+  assert.ok(fewest.map(comboName).includes(comboName(verdict.best)), `allowed ${allowed}: the answer is one of the fewest`);
+}
+assert.equal(whichIsEnough({ kbit: MEMORY_EXAMPLE.kbit, allowed: 1, p: 0.1 }).best, null, 'no combination meets the target');
 
 // The flagged / beyond-guarantee split is shown once, as a function of P_bit. Single-ended cells
 // have P_bit = p in both cases, so their rows must be identical in both.
@@ -475,6 +521,7 @@ const output = {
     correctionBits: 'The overall parity bit, which lets the code detect one error more than it corrects. The field keeps its earlier name.',
     flagBits: 'The ECC flag. The model treats it as a stored bit that the code protects like a user bit.',
     display: 'The value as printed on the page, rounded to 3 significant digits.',
+    perMillion: 'Average number of memories in one million that hold at least one word that is not read right: 1e6 * (1 - (1 - wordFailure)^words).',
   },
   assumptions: [
     'Cell failures are independent hard failures: a failed cell reads exactly like a cell in the other state.',
@@ -534,6 +581,13 @@ const output = {
         average: toNumber(rule.exact.stored1 + rule.exact.stored0, 2n * rule.exact.denominator),
       })),
     })),
+  },
+  memoryExample: {
+    note: 'Whole memories, every word read once. An example, not product data.',
+    kbit: MEMORY_EXAMPLE.kbit,
+    words: MEMORY_EXAMPLE.words,
+    p: toFloat(MEMORY_EXAMPLE.pExponent),
+    cases: memoryExamples,
   },
   verification: {
     method: 'Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.',
@@ -712,7 +766,7 @@ function renderSchemeCards() {
             <svg class="rel-slice" viewBox="8 0 204 172" ${SVG_ATTRIBUTES}>${sliceDrawing(figure)}</svg>
             <p class="rel-scheme-read">${bi(figure.read[0], figure.read[1])}</p>
             <dl class="rel-scheme-stats">
-              <div><dt>${bi('User bits in the same array', '同面積可存的使用者位元')}</dt><dd><span class="rel-meter" aria-hidden="true"><i ${barWidth(share)}></i></span>${percentShort(share)}</dd></div>
+              <div><dt>${bi('User bits in the same array area', '同樣陣列面積可存的使用者位元')}</dt><dd><span class="rel-meter" aria-hidden="true"><i ${barWidth(share)}></i></span>${percentShort(share)}</dd></div>
               ${bitValues}
             </dl>
             <p class="rel-scheme-take">${bi(figure.take[0], figure.take[1])}</p>
@@ -1122,7 +1176,7 @@ ${cells}${rowNote}
               <div class="rel-fm-cost">
                 <p class="rel-cell-label">${bi('Cost · cells per user bit', '代價 · 每使用者位元胞數')}</p>
                 <p class="rel-fm-squares" aria-hidden="true">${squares}</p>
-                <p class="rel-cost-line"><strong>${bi(plural(scheme.cells, 'cell'), `${scheme.cells} 胞`)}</strong><span>${bi(`User bits in the same array: ${percentShort(share)}`, `同面積可存的使用者位元 ${percentShort(share)}`)}</span></p>
+                <p class="rel-cost-line"><strong>${bi(plural(scheme.cells, 'cell'), `${scheme.cells} 胞`)}</strong><span>${bi(`User bits in the same array area: ${percentShort(share)}`, `同樣陣列面積可存的使用者位元 ${percentShort(share)}`)}</span></p>
               </div>
             </article>`;
   }).join('\n');
@@ -1394,6 +1448,8 @@ ${rows}
 
 // The plain-language story at the top of the page draws on the same model.
 const symmetricCase = cases.find(entry => entry.id === 'symmetric');
+assert.equal(MEMORY_EXAMPLE.pExponent, FIGURE_P_EXPONENT, 'the whole-memory example uses the cell probability of the figures');
+const memoriesNotRead = (caseId, schemeId, eccId) => memoryExamples.find(entry => entry.id === caseId).rows.find(row => row.scheme === schemeId && row.ecc === eccId).perMillion;
 const story = storyFigures({
   schemes: SCHEMES,
   eccOptions: ECC_OPTIONS,
@@ -1405,6 +1461,13 @@ const story = storyFigures({
   schemeLabels: SCHEME_LABELS,
   eccLabels: ECC_LABELS,
   symmetricWord: (schemeId, eccId) => caseRow(symmetricCase, schemeId).ecc.find(entry => entry.id === eccId).wordFailure[FIGURE_P_INDEX],
+  memory: {
+    kbit: MEMORY_EXAMPLE.kbit,
+    words: MEMORY_EXAMPLE.words,
+    memories: PER_MILLION,
+    notRead: (schemeId, eccId) => memoriesNotRead('symmetric', schemeId, eccId),
+    notReadLossOnly: (schemeId, eccId) => memoriesNotRead('programmed-loss', schemeId, eccId),
+  },
   cellOdds: 10 ** FIGURE_P_EXPONENT,
   percent: percentShort,
 });

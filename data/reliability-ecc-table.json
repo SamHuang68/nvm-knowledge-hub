@@ -24,7 +24,8 @@
     "eccCheckBits": "Check bits of the correcting code: 6 for the Hamming code of SECDED, 12 for the shortened BCH code of DEC-TED.",
     "correctionBits": "The overall parity bit, which lets the code detect one error more than it corrects. The field keeps its earlier name.",
     "flagBits": "The ECC flag. The model treats it as a stored bit that the code protects like a user bit.",
-    "display": "The value as printed on the page, rounded to 3 significant digits."
+    "display": "The value as printed on the page, rounded to 3 significant digits.",
+    "perMillion": "Average number of memories in one million that hold at least one word that is not read right: 1e6 * (1 - (1 - wordFailure)^words)."
   },
   "assumptions": [
     "Cell failures are independent hard failures: a failed cell reads exactly like a cell in the other state.",
@@ -1443,10 +1444,182 @@
       }
     ]
   },
+  "memoryExample": {
+    "note": "Whole memories, every word read once. An example, not product data.",
+    "kbit": 64,
+    "words": 2048,
+    "p": 0.0001,
+    "cases": [
+      {
+        "id": "symmetric",
+        "q": 0.0001,
+        "tmrVote": "2-of-3",
+        "rows": [
+          {
+            "scheme": "single",
+            "ecc": "none",
+            "perMillion": 998575.490453
+          },
+          {
+            "scheme": "single",
+            "ecc": "secded",
+            "perMillion": 15807.7742158
+          },
+          {
+            "scheme": "single",
+            "ecc": "dected",
+            "perMillion": 30.9880674769
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "none",
+            "perMillion": 999997.970773
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "secded",
+            "perMillion": 61591.0030974
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "dected",
+            "perMillion": 247.042833704
+          },
+          {
+            "scheme": "differential",
+            "ecc": "none",
+            "perMillion": 999997.970773
+          },
+          {
+            "scheme": "differential",
+            "ecc": "secded",
+            "perMillion": 61591.0030974
+          },
+          {
+            "scheme": "differential",
+            "ecc": "dected",
+            "perMillion": 247.042833704
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "none",
+            "perMillion": 3923.91708847
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "secded",
+            "perMillion": 0.00574924186313
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "dected",
+            "perMillion": 6.71244765346e-9
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "none",
+            "perMillion": 1964.0177456
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "secded",
+            "perMillion": 0.00143750322013
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "dected",
+            "perMillion": 8.3922460064e-10
+          }
+        ]
+      },
+      {
+        "id": "programmed-loss",
+        "q": 0,
+        "tmrVote": "1-of-3",
+        "rows": [
+          {
+            "scheme": "single",
+            "ecc": "none",
+            "perMillion": 998575.490453
+          },
+          {
+            "scheme": "single",
+            "ecc": "secded",
+            "perMillion": 15807.7742158
+          },
+          {
+            "scheme": "single",
+            "ecc": "dected",
+            "perMillion": 30.9880674769
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "none",
+            "perMillion": 655.145301815
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "secded",
+            "perMillion": 0.000159743959519
+          },
+          {
+            "scheme": "redundant",
+            "ecc": "dected",
+            "perMillion": 3.10886299739e-11
+          },
+          {
+            "scheme": "differential",
+            "ecc": "none",
+            "perMillion": 998575.490453
+          },
+          {
+            "scheme": "differential",
+            "ecc": "secded",
+            "perMillion": 15807.7742158
+          },
+          {
+            "scheme": "differential",
+            "ecc": "dected",
+            "perMillion": 30.9880674769
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "none",
+            "perMillion": 655.145301815
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "secded",
+            "perMillion": 0.000159743959519
+          },
+          {
+            "scheme": "differential-redundant",
+            "ecc": "dected",
+            "perMillion": 3.10886299739e-11
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "none",
+            "perMillion": 0.0655359978525
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "secded",
+            "perMillion": 1.59743999996e-12
+          },
+          {
+            "scheme": "tmr",
+            "ecc": "dected",
+            "perMillion": 3.1088639999e-23
+          }
+        ]
+      }
+    ]
+  },
   "verification": {
     "method": "Each probability is computed by the closed forms in reliability-nvm-model.js and by exact enumeration of all cell-fault patterns through a literal read circuit, followed by an exact convolution over the n stored bits of the word.",
     "relativeTolerance": 1e-10,
-    "valuesChecked": 496,
+    "valuesChecked": 526,
     "codeMethod": "The SECDED and DEC-TED codes are built as parity-check columns, one per I/O of the word. Every pattern of up to `corrects` bit errors has its own nonzero syndrome, and no pattern of up to `detects` bit errors has syndrome zero or the syndrome of a correctable pattern.",
     "codesChecked": [
       "secded",

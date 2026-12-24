@@ -2,9 +2,526 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "ed26450cf5a91b25ef0892dcd9a360c438bbf54a",
+  "baseCommit": "99a1e3990250fac935f5f95df0490436550744c5",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "Reliability 表格、第五張圖與判定",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/compute-reliability-ecc.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/compute-reliability-ecc.mjs"
+      ],
+      "changes": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs",
+        "scripts/reliability-story-figures.mjs"
+      ],
+      "inputs": [
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.html",
+        "scripts/compute-reliability-ecc.mjs",
+        "scripts/reliability-story-figures.mjs"
+      ],
+      "reason": "頁面表格、五張故事圖與數值檔須與模型一致；每百萬顆顆數與「哪一種夠用」的判定須與逐一列舉的精確值相同。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/compute-reliability-ecc.mjs",
+        "scripts/reliability-story-figures.mjs",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "data/offline-manifest.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/compute-reliability-ecc.mjs",
+        "scripts/reliability-story-figures.mjs",
+        "search-controller.js"
+      ],
+      "reason": "計算器、模型、搜尋目錄、產生器與離線清單都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "雙語靜態投影",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "reliability-nvm.html",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "新增的計算器欄位、第五張圖與來源說明有中英兩份，英文投影不得殘留中文。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "無障礙靜態檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "reliability-nvm.html",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "reason": "新增的輸入欄、按鈕與圖須通過無障礙靜態檢查。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布閘門與搜尋收錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "data/public-routes.json",
+        "reliability-nvm.html",
+        "scripts/check-release-gates.mjs",
+        "search-controller.js"
+      ],
+      "reason": "改過的公開頁與搜尋說明仍須符合標題、來源權限與收錄條件。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "全景產物同步",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-knowledge-data-en.json"
+      ],
+      "inputs": [
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-industry-research-ui.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "英文比較資料更正後，整合資料與兩語全景須與產生器輸出一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/offline-manifest.js",
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/offline-manifest.js",
+        "data/reliability-ecc-table.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "scripts/build-offline-manifest.mjs",
+        "search-controller.js",
+        "sw.js"
+      ],
+      "reason": "頁面、樣式與腳本修改後，離線資源清單的雜湊須與公開檔案一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "資訊架構與動態錨點",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "data/nvm-knowledge-catalog.json",
+        "data/public-routes.json",
+        "hub-story-maps.js",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/check-site-ia.mjs",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "site-language.js",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "新增的入口、出口與來源連結，本機路徑與錨點須有效。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "搜尋、返回與語言狀態",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "targets": [
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "advanced-finfet-gaa-simulator.js",
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-node.css",
+        "ai-nvm-opportunities.html",
+        "ai-nvm-tune.css",
+        "ai-nvm.css",
+        "ai-nvm.js",
+        "assurance.css",
+        "assurance.js",
+        "attack-resistance-evaluator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-ecc.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "automotive-thermal.js",
+        "chapter-lens.css",
+        "cim-analog-mac-simulator.js",
+        "cim-efficiency-calculator.js",
+        "cim-neuromorphic-mac-simulator.js",
+        "cim-nn-accuracy-degradation-simulator.js",
+        "command-palette-hud.js",
+        "cpo-siph-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "data/nvm-search-index.js",
+        "editorial-reading-ui.css",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "evidence-workbench.css",
+        "evidence-workbench.js",
+        "global-reading-system.css",
+        "global-search.css",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "home-glass-renaissance.css",
+        "home-navigation.js",
+        "hub-apps-chrome.css",
+        "hub-auto-tune.css",
+        "hub-pick.css",
+        "hub-pick.js",
+        "hub-story-maps.css",
+        "hub-story-maps.js",
+        "hub.js",
+        "index.html",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "iot-model-boundaries.js",
+        "iot-page-navigation.js",
+        "iot-subthreshold-ser-simulator.js",
+        "ip-architect-master-matrix.js",
+        "knowledge-hub-home.css",
+        "literature-editorial.css",
+        "matrix-interactive.js",
+        "mcu-vector-patch-simulator.js",
+        "memory-evidence.html",
+        "model-boundaries.css",
+        "named-comparison.css",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "puf-nist-randomness-evaluator.js",
+        "quick-probe.js",
+        "rad-hard-nvm-simulator.js",
+        "reading-controls.css",
+        "reading-controls.js",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.css",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-search-and-state.mjs",
+        "search-controller.js",
+        "security-assurance.html",
+        "site-language.js",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "styles.css",
+        "supply-chain-hardware-trojan-pem-simulator.js",
+        "surface-radius.css",
+        "technology-comparison.html",
+        "topic-menu-navigation.js",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js",
+        "儲存狀態導讀.css",
+        "儲存狀態導讀.js"
+      ],
+      "reason": "搜尋說明與 Reliability 頁修改後，搜尋、返回後的計算結果與語言狀態不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁淡色主題渲染",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "data/public-routes.json",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "reason": "新增的答案區、第五張圖與欄位在 1440 與 390 寬維持淡色底，文字對比不低於標準。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁日夜模式與跨寬度版面",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-theme-toggle.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-theme-toggle.mjs"
+      ],
+      "reason": "新增的內容在日夜模式、中英文與 7 種寬度下沒有版面溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "Reliability 頁文獻樣式範圍",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-literature-paper-scope.mjs",
+        "reliability-nvm.html"
+      ],
+      "targets": [
+        "scripts/verify-literature-paper-scope.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm-model.js",
+        "reliability-nvm.css",
+        "reliability-nvm.html",
+        "reliability-nvm.js",
+        "research.js",
+        "scripts/test-server.mjs",
+        "scripts/verify-literature-paper-scope.mjs"
+      ],
+      "reason": "新增的卡片與欄位不得被文獻頁樣式誤套效果。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "內容提交後重新產生的發布來源紀錄，須與目前提交的檔案樹與治理資料雜湊一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }
