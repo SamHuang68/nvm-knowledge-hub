@@ -62,14 +62,40 @@
 }
 
 /* The site shows anchors as plain text, so links inside running text and tables get an underline. */
+.reliability-page .rel-entry a,
+.reliability-page .rel-next a,
 .reliability-page .rel-prose a,
 .reliability-page .rel-reading a,
 .reliability-page .rel-table a,
 .reliability-page .claim-rung p a,
-.reliability-page .correction-card p a {
+.reliability-page .correction-card p a,
+.reliability-page .source-content p a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+}
+
+/* Two ways into the page, right under its title, and the ways on after the picture story. */
+.reliability-page .rel-entry {
+  max-width: 820px;
+  margin: 1.4rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.reliability-page .rel-entry + .research-hero-lede {
+  margin-top: 1rem;
+}
+
+.reliability-page .rel-next {
+  margin: 1.5rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.reliability-page .rel-entry a,
+.reliability-page .rel-next a {
+  font-weight: 700;
 }
 
 .reliability-page .rel-cite {
@@ -263,7 +289,8 @@
   min-width: 36rem;
 }
 
-.reliability-page .rel-table .rel-math {
+.reliability-page .rel-table .rel-math,
+.reliability-page .rel-prose .rel-math {
   white-space: nowrap;
 }
 
@@ -743,7 +770,7 @@ html body.reliability-page .source-content > p:not(.source-meta) {
   margin-bottom: 0;
 }
 
-/* One-column calculator on tablets: the two numeric inputs sit side by side. On wide screens the
+/* One-column calculator on tablets: capacity and target, then p and ρ, sit side by side. On wide screens the
    input panel stays the taller one, so showing or hiding the TMR threshold row does not move the page. */
 @media (min-width: 75rem) {
   .reliability-page .rel-calc-list > div {
@@ -763,13 +790,103 @@ html body.reliability-page .source-content > p:not(.source-meta) {
     grid-column: 1 / -1;
   }
 
-  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(1) {
+  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(-n + 4) {
     grid-column: 1;
   }
 
-  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(2) {
+  .reliability-page .rel-calc-inputs > div.rel-calc-field:nth-of-type(-n + 4):nth-of-type(even) {
     grid-column: 2;
   }
+}
+
+/* The answer: which combination is enough, and the link that keeps the conditions. */
+.reliability-page .rel-answer {
+  margin: 0 0 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: var(--rel-tint);
+}
+
+.reliability-page .rel-answer .rel-calc-title {
+  margin-bottom: 0.3rem;
+}
+
+.reliability-page .rel-answer p {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.reliability-page .rel-answer-name {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.reliability-page .rel-share {
+  margin: 0 0 1.5rem;
+}
+
+.reliability-page .rel-share .rel-calc-preset {
+  padding: 0.45rem 0.9rem;
+}
+
+.reliability-page .rel-share .rel-calc-preset:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reliability-page .rel-share label {
+  display: block;
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.85rem;
+}
+
+.reliability-page .rel-share input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rel-line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/* One box of the fifteen: probability, failures per million, cells, verdict. */
+.reliability-page .rel-table-compare td {
+  vertical-align: top;
+}
+
+.reliability-page .rel-cell-word,
+.reliability-page .rel-cell-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.reliability-page .rel-cell-line {
+  margin-top: 0.15rem;
+}
+
+.reliability-page .rel-cell-line small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.reliability-page .rel-cell-tag {
+  display: inline-block;
+  margin: 0.35rem 0 0 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.reliability-page .rel-cell-tag.is-fewest {
+  border-width: 2px;
+  font-weight: 700;
 }
 
 /* ---------- Wide screens ---------- */
@@ -3088,6 +3205,48 @@ html[lang="en"] .reliability-page .rel-lay-miles .is-minor {
   display: none;
 }
 
+/* ---------- Episode 5: one dot is a thousand memories ---------- */
+
+.reliability-page .rel-lay-5 .rel-lay-reach p {
+  margin-bottom: 0.35rem;
+}
+
+.reliability-page .rel-lay-5 .rel-lay-reach small {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.reliability-page .rel-lay-crowd {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+}
+
+/* A dash of length 0 with round caps draws a dot. */
+.reliability-page .rel-lay-dots {
+  fill: none;
+  stroke: #a9b4ba;
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10;
+}
+
+.reliability-page .rel-lay-dots.is-bad {
+  stroke: #b3261e;
+  stroke-width: 6.8;
+}
+
+.reliability-page .rel-lay-dot-part {
+  fill: #b3261e;
+  stroke: none;
+}
+
+.reliability-page .rel-lay-dot-ring {
+  fill: none;
+  stroke: #b3261e;
+  stroke-width: 1.8;
+}
+
 /* ---------- Medium screens: the bulbs sit above their verdict ---------- */
 
 @media (max-width: 84rem) {
@@ -3343,5 +3502,146 @@ html[lang="en"] .reliability-page .rel-lay-miles .is-minor {
 
   .reliability-page .rel-lay-step .rel-lay-nb {
     display: inline;
+  }
+}
+
+/* ---------- Print: every table column fits the page, and the colours that carry meaning stay ---------- */
+
+@media print {
+  .reliability-page .paper-section > * {
+    print-color-adjust: exact;
+  }
+
+  .reliability-page .rel-table-scroll {
+    overflow: visible;
+  }
+
+  .reliability-page .rel-table {
+    min-width: 0;
+    font-size: 7pt;
+    line-height: 1.35;
+  }
+
+  .reliability-page .rel-table.rel-table :is(thead, tbody) > tr > :is(th, td) {
+    position: static;
+    min-width: 0;
+    padding: 3px 4px !important;
+  }
+
+  .reliability-page .rel-table.rel-table :is(thead, tbody) > tr > th {
+    white-space: normal;
+  }
+
+  .reliability-page .rel-table small {
+    font-size: 6.5pt;
+  }
+
+  /* A figure may continue on the next page; one of its rows may not. */
+  .reliability-page .rel-figure {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .reliability-page :is(.rel-figure-head, .rel-lay-row, .rel-fm-row, .rel-em-row, .rel-am-row, .rel-lay-end, .paper-conclusion, .rel-scheme-card, .rel-io-card, .paper-heading, .formula-block, .correction-card, .claim-rung, .source-card, .rel-answer) {
+    break-inside: avoid;
+  }
+
+  .reliability-page :is(.paper-heading, .paper-kicker, .rel-figure-head, .rel-legend, .rel-lay-heads) {
+    break-after: avoid;
+  }
+
+  /* Rows shared across cards overlap where the page breaks; each card keeps its own rows instead. */
+  .reliability-page .rel-scheme-card {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  /* The wide margins between sections are for the screen. */
+  .reliability-page .research-hero {
+    min-height: 0;
+    padding-block: 1.5rem;
+  }
+
+  .reliability-page .paper-section.paper-section {
+    padding-block: 1.5rem !important;
+  }
+
+  /* Episode 5 puts each crowd beside its label, so that the four of them stand on one page. */
+  .reliability-page .rel-lay-5 .rel-lay-bill .rel-lay-row {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  }
+
+  .reliability-page .rel-lay-5 .rel-lay-bill .rel-lay-reach {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .reliability-page .rel-lay-crowd {
+    width: 16rem;
+  }
+
+  /* site-shell.css clears every background with !important when printing. */
+  .reliability-page :is(.rel-key-user, .rel-seg-user, .rel-meter > i, .rel-em-word i, .rel-lay-share i) {
+    background: var(--rel-fill-user) !important;
+  }
+
+  .reliability-page :is(.rel-seg-extra, .rel-fm-c, .rel-lay-done) {
+    background: var(--rel-fill-cell) !important;
+  }
+
+  .reliability-page .rel-fm-c.is-complement {
+    background: var(--rel-fill-complement) !important;
+  }
+
+  .reliability-page .rel-fm-c.is-on::before {
+    background: var(--rel-io-ink) !important;
+  }
+
+  .reliability-page :is(.rel-key-ecc, .rel-seg-check) {
+    background: var(--rel-fill-check) !important;
+  }
+
+  .reliability-page .rel-key-correction {
+    background: var(--rel-fill-correction) !important;
+  }
+
+  .reliability-page .rel-key-flag {
+    background: var(--rel-fill-flag) !important;
+  }
+
+  .reliability-page .rel-am-key-check {
+    background-image: linear-gradient(135deg, transparent 44%, var(--rel-io-ink) 44%, var(--rel-io-ink) 56%, transparent 56%) !important;
+  }
+
+  .reliability-page .rel-level-bar > i {
+    background: var(--rel-level) !important;
+  }
+
+  .reliability-page :is(.rel-fm-bolt, .rel-em-word .is-error, .rel-lay-pips i) {
+    background: var(--rel-error) !important;
+  }
+
+  .reliability-page .rel-lay-road {
+    background: #e3e7e7 !important;
+  }
+
+  .reliability-page .rel-lay-bit[data-state="in"] {
+    background: #a9c0d4 !important;
+  }
+
+  .reliability-page :is(.rel-fm-cell[data-verdict="tolerated"], .rel-fm-ref[data-reference="false"], .rel-lay-ending[data-state="good"]) {
+    background: var(--rel-good-tint) !important;
+  }
+
+  .reliability-page :is(.rel-em-cell[data-outcome="corrected"], .rel-lay-outcome[data-outcome="corrected"], .rel-lay-step[data-state="good"]) {
+    background: var(--rel-corrected-tint) !important;
+  }
+
+  .reliability-page :is(.rel-em-cell, .rel-lay-outcome)[data-outcome="detected"] {
+    background: var(--rel-warn-tint) !important;
+  }
+
+  .reliability-page :is(.rel-fm-rownote, .rel-fm-cell[data-verdict="worse"], .rel-em-cell[data-outcome="silent"], .rel-lay-outcome[data-outcome="silent"], .rel-lay-step[data-state="bad"], .rel-lay-ending[data-state="bad"]) {
+    background: var(--rel-bad-tint) !important;
   }
 }

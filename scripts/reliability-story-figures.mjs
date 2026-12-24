@@ -1,9 +1,9 @@
-// Plain-language picture story for reliability-nvm.html: four figures for readers without a chip
+// Plain-language picture story for reliability-nvm.html: five figures for readers without a chip
 // background, placed before the engineering material. compute-reliability-ecc.mjs passes in its
 // model. Every verdict, count, share and distance below is read off that model, and the sentences
 // that state a conclusion are asserted against it, so the story cannot drift from the tables.
 //
-// One bit cell is drawn as one light bulb: lit when read = 1, dark = 0. All four figures are read
+// One bit cell is drawn as one light bulb: lit when read = 1, dark = 0. All five figures are read
 // the same way, one choice per row: what you do, what you pay, what you get.
 
 import assert from 'node:assert/strict';
@@ -63,7 +63,7 @@ function plot({ user, extra = 0, check = 0 }, lifted = null) {
 }
 
 const shareBar = share => `<span class="rel-lay-share" aria-hidden="true"><i style="width:${(share * 100).toFixed(2)}%"></i></span>`;
-const holds = (share, percent) => say(share === 1 ? ['Same area holds 100%', '同樣面積|能存 100%'] : [`Same area holds only ${percent(share)}`, `同樣面積|只能存 ${percent(share)}`]);
+const holds = (share, percent) => say(share === 1 ? ['Same array area holds 100%', '同樣的陣列面積|能存 100%'] : [`Same array area holds only ${percent(share)}`, `同樣的陣列面積|只能存 ${percent(share)}`]);
 const growth = (share, percent) => say(share === 0 ? ['The starting point', '比較的起點'] : [`${percent(share)} more cells`, `要蓋的胞|多 ${percent(share)}`]);
 const SQUARE_KEYS = {
   user: ['A cell that holds a user bit', '存使用者位元的胞'],
@@ -174,6 +174,14 @@ const COMBINATIONS = [
   { scheme: 'differential-redundant', ecc: 'dected', name: (check, cells) => [`${cells} cells in opposite pairs + ${check} check bits`, `${cells} 顆兩正兩反|＋${check} 個檢查位元`] },
 ];
 
+// The four choices of the last figure: shared check bits against extra cells for every bit.
+const CROWD_CHOICES = [
+  { scheme: 'single', ecc: 'none', name: () => ['Nothing added', '什麼都不加'] },
+  { scheme: 'single', ecc: 'secded', name: check => [`${check} check bits only`, `只加 ${check} 個檢查位元`] },
+  { scheme: 'single', ecc: 'dected', name: check => [`${check} check bits only`, `只加 ${check} 個檢查位元`] },
+  { scheme: 'tmr', ecc: 'none', name: (check, cells) => [`${cells}-cell vote only`, `只用 ${cells} 顆投票`] },
+];
+
 // "About one word in N", to two significant digits.
 const twoDigits = value => Number(value.toPrecision(2));
 const NAMED = {
@@ -193,8 +201,24 @@ function countingTime(value) {
 }
 const groupsZh = value => spoken(value, 'zh').replace(/(\d)$/u, '$1 ') + '組';
 
+// A crowd of dots, one per `perDot` memories; the first ones are red. A red dot that stands for less
+// than `perDot` memories is smaller by area, and a crowd with less than one red dot gets a ring.
+const CROWD = { columns: 50, rows: 20, pitch: 10, red: 3.4 };
+function crowd(dots) {
+  const { columns, rows, pitch, red } = CROWD;
+  const centre = index => [pitch / 2 + (index % columns) * pitch, pitch / 2 + Math.floor(index / columns) * pitch];
+  // One dashed line per row: a dash of length 0 with round caps is a dot.
+  const line = (row, length) => `M${pitch / 2} ${pitch / 2 + row * pitch}h${(length - 1) * pitch + 0.1}`;
+  const whole = Math.floor(dots);
+  const lines = total => Array.from({ length: Math.ceil(total / columns) }, (_, row) => line(row, Math.min(columns, total - row * columns))).join('');
+  const [x, y] = centre(whole);
+  const part = `<circle class="rel-lay-dot-part" cx="${x}" cy="${y}" r="${(red * Math.sqrt(dots - whole)).toFixed(2)}"/>`;
+  const ring = whole === 0 ? `<circle class="rel-lay-dot-ring" cx="${x}" cy="${y}" r="7"/>` : '';
+  return `<svg class="rel-lay-crowd" viewBox="-4 -4 ${columns * pitch + 8} ${rows * pitch + 8}" ${SVG}><path class="rel-lay-dots" d="${lines(columns * rows)}"/>${whole ? `<path class="rel-lay-dots is-bad" d="${lines(whole)}"/>` : ''}${part}${ring}</svg>`;
+}
+
 export function storyFigures(model) {
-  const { schemes, eccOptions, coverage, roles, usesReference, outcomeSteps, cellCode, schemeLabels, eccLabels, symmetricWord, cellOdds, percent } = model;
+  const { schemes, eccOptions, coverage, roles, usesReference, outcomeSteps, cellCode, schemeLabels, eccLabels, symmetricWord, memory, cellOdds, percent } = model;
   const eccOf = id => eccOptions.find(option => option.id === id);
   const cellsOf = id => schemes.find(scheme => scheme.id === id).cells;
   const addedBy = option => option.n - option.k;
@@ -286,7 +310,7 @@ ${rows.join('\n')}
       number: 2,
       kicker: ['Trick one: more cells for each bit', '第一招：一個位元多放幾顆胞'],
       title: ['When one cell fails, only the 3-cell and 4-cell layouts read right in both mishaps', '壞一顆胞時，|只有 3 顆和 4 顆的放法，|兩種意外都讀得對'],
-      lede: ['More cells for the same bit can save the read, but the same area then holds less data.', '同一個位元多放幾顆，壞了一顆還有機會讀對；代價是同樣的面積，能存的資料變少。'],
+      lede: ['More cells for the same bit can save the read, but the same array area then holds less data.', '同一個位元多放幾顆，壞了一顆還有機會讀對；代價是同樣的陣列面積，能存的資料變少。'],
       body: `${squareLegend(['user', 'extra'])}
           <div class="rel-lay-table rel-lay-layouts">
             <div class="rel-lay-row rel-lay-heads" aria-hidden="true">${columnHead(bi('Five layouts', '五種放法'))}${columnHead(bi('You pay: cells', '付出：要蓋的胞'))}<div class="rel-lay-colhead rel-lay-twin"><span>${bi('You get: when one cell fails, does the bit still read right?', '換到：壞了 1 顆，還讀得對嗎')}</span>${when('loss')}${when('disturb')}</div></div>
@@ -295,6 +319,7 @@ ${rows.join('\n')}
       notes: [
         [`${BOLT} marks the failed cell; each box draws one case. "Right" holds for one failed cell. With two or more failed cells in the same bit, the read can still be wrong.`, `${BOLT} 是壞掉的那顆，每格只畫其中一種情形。「讀對」只保證到壞 1 顆；同一個位元壞 2 顆以上，仍可能讀錯。`],
         ['Layouts 1, 2 and 4 must first set how bright counts as lit. Engineers call it the reference level. If it drifts, reads can go wrong as well; the pictures leave that out.', '第 1、2、4 種要先訂好「多亮才算亮」，專業說法是「參考準位」。這個標準偏了，也會讀錯；圖中沒有算進這一項。'],
+        ['"Array area" is the part of the memory filled with cells. The circuits that read the cells, which engineers call sense amplifiers and decoders, are not counted.', '「陣列面積」是排滿位元胞的那一塊。把胞讀出來的電路不算在內，專業說法是感測放大器與解碼電路。'],
       ],
     });
   }
@@ -404,7 +429,7 @@ ${rows.join('\n')}
       number: 4,
       kicker: ['On the road: what you pay and how far you get', '上路：付出多少，換到多遠'],
       title: [`The same ${first.option.k} bits take ${first.total} to ${last.total} cells (${times}×), and you travel much farther before a group is not read right`, `同樣 ${first.option.k} 個位元，|從 ${first.total} 顆胞|蓋到 ${last.total} 顆（${times} 倍），|換到走很遠，|才有一組沒讀對`],
-      lede: ['Each group you read is one step forward. The red bolt marks where, on average, one group is not read right. The milestones look evenly spaced, but each one is really 1,000 times farther than the one before.', '每讀一組資料，就往前走一步。紅色閃電：平均走到這裡，才有一組沒讀對。路標看起來等距，其實每過一個，就遠 1,000 倍。'],
+      lede: ['Each group you read for the first time is one step forward. The red bolt marks where, on average, one group is not read right. The milestones look evenly spaced, but each one is really 1,000 times farther than the one before.', '每讀一組沒讀過的資料，就往前走一步。紅色閃電：平均走到這裡，才有一組沒讀對。路標看起來等距，其實每過一個，就遠 1,000 倍。'],
       body: `${squareLegend(['user', 'extra', 'check'], { check: ['A cell that holds a check bit (each one is also stored 1, 3 or 4 times)', '檢查位元用的胞（每個也放 1、3 或 4 顆）'] }, `
             <li>${bitToken(1, 'in')}${bi('The data on its way', '一路讀過來的資料')}</li>`)}
           <div class="rel-lay-table rel-lay-bill">
@@ -413,8 +438,8 @@ ${rows.join('\n')}
           </div>
 ${takeaway([
         [['More cells do not always get you farther.', '蓋得多，不一定走得遠。'], [
-          `Under the same assumptions, both 2-cell layouts without check bits get 1 in about ${spoken(pairs[0], 'en')} groups wrong, worse than the ${spoken(single, 'en')} for 1 cell. And a ${rival.cells}-cell vote with ${addedBy(rival.option)} check bits takes only ${rivalTotal} cells, yet gets farther than row ${bill.length}: about ${spoken(rivalDistance, 'en')} groups.`,
-          `同樣的假設下，2 顆的兩種放法若不帶檢查位元，約 ${groupsZh(pairs[0])}就有 1 組沒讀對，比 1 顆的 ${groupsZh(single)}還差；${rival.cells} 顆投票＋${addedBy(rival.option)} 個檢查位元只要 ${rivalTotal} 顆胞，卻能走約 ${groupsZh(rivalDistance)}，比第 ${bill.length} 種還遠。`,
+          `Here a tie counts as wrong, and the opposite pair is assumed to prevent neither mishap. Under these assumptions, both 2-cell layouts without check bits get 1 in about ${spoken(pairs[0], 'en')} groups wrong, worse than the ${spoken(single, 'en')} for 1 cell. And a ${rival.cells}-cell vote with ${addedBy(rival.option)} check bits takes only ${rivalTotal} cells, yet gets farther than row ${bill.length}: about ${spoken(rivalDistance, 'en')} groups.`,
+          `這裡把分不出來也算讀錯，並且假設「一正一反」的比法沒有讓任何一種意外變少。在這些假設下，2 顆的兩種放法若不帶檢查位元，約 ${groupsZh(pairs[0])}就有 1 組沒讀對，比 1 顆的 ${groupsZh(single)}還差；${rival.cells} 顆投票＋${addedBy(rival.option)} 個檢查位元只要 ${rivalTotal} 顆胞，卻能走約 ${groupsZh(rivalDistance)}，比第 ${bill.length} 種還遠。`,
         ]],
         [['How large are these numbers?', '這些數字有多大？'], [
           `Counting one group a second, rows 1 to ${bill.length} take about ${waits.slice(0, -1).map(wait => wait[0]).join(', ')} and ${waits.at(-1)[0]}. This only gives the numbers a size; it is not how long a chip lasts.`,
@@ -428,10 +453,88 @@ ${takeaway([
     });
   }
 
+  // ---- Episode 5: whole memories ----
+  function episodeFive() {
+    const { kbit, words, memories, notRead, notReadLossOnly } = memory;
+    const perDot = memories / (CROWD.columns * CROWD.rows);
+    const choices = CROWD_CHOICES.map(entry => {
+      const option = eccOf(entry.ecc);
+      const cells = cellsOf(entry.scheme);
+      return { ...entry, option, cells, added: addedBy(option), total: cells * option.n, wrong: notRead(entry.scheme, entry.ecc) };
+    });
+    const costs = choices.map(row => row.total);
+    assert.deepEqual(costs, [...costs].sort((a, b) => a - b), 'the rows run from the fewest cells to the most');
+    const shared = choices.find(row => row.ecc === 'dected');
+    const vote = choices.find(row => row.scheme === 'tmr');
+    assert.equal(shared, choices.reduce((low, row) => (row.wrong < low.wrong ? row : low)), 'the heading names the choice with the fewest failures');
+    assert.ok(shared.total < vote.total, 'the shared check bits also take fewer cells than the vote');
+    // The explanation: two failed cells in one bit defeat the vote, three wrong bits in a group defeat the code.
+    assert.equal(vote.cells - Math.floor(vote.cells / 2), 2, 'two failed cells in one bit defeat the vote');
+    assert.equal(shared.option.correct + 1, 3, 'three wrong bits in a group defeat the longer code');
+    const lossOnly = notReadLossOnly('tmr', 'none');
+    assert.equal(Math.round(notReadLossOnly('single', 'dected')), Math.round(shared.wrong), 'one mishap alone leaves the shared check bits where they are');
+    assert.ok(lossOnly < 0.1 && lossOnly < shared.wrong, 'with one mishap alone, any-lit-means-1 leaves fewer than 0.1');
+
+    const exact = value => Math.round(value).toLocaleString('en-US');
+    const oneIn = wrong => {
+      if (wrong / memories > 0.99) return ['Nearly every one', '幾乎每一顆都沒讀對'];
+      return [`1 in about ${spoken(memories / wrong, 'en')}`, `平均約每 ${groupsZh(memories / wrong).replace(/組$/u, '顆')}有 1 顆`];
+    };
+    const rows = choices.map((row, index) => {
+      const label = schemeLabels[row.scheme];
+      const ecc = eccLabels[row.ecc];
+      const code = cellCode(row.scheme);
+      const odds = oneIn(row.wrong);
+      const tiny = row.wrong < perDot ? [' Less than one dot: look inside the ring.', '，不到 1 點，在圈起來的地方'] : ['', ''];
+      return `            <div class="rel-lay-row">
+              ${rowLabel(index + 1, row.name(row.added, row.cells), [`${row.option.n} bits per group, ${count(row.cells, 'cell')} each`, `一組 ${row.option.n} 個位元，每個 ${row.cells} 顆胞`], [`${code} ${label.en} · ${ecc.en}`, `${code} ${label.zh}・${ecc.zh}`])}
+              <div class="rel-lay-cost">${plot({ user: row.option.k, extra: (row.cells - 1) * row.option.k, check: row.cells * row.added })}<b>${bi(count(row.total, 'cell'), `${row.total} 顆胞`)}</b><span>${bi(`${row.option.n} I/O`, `${row.option.n} 個 I/O`)}</span></div>
+              <div class="rel-lay-reach"><p>${bi(`<b>About ${exact(row.wrong)}</b> not read right`, `<b>約 ${exact(row.wrong)} 顆</b>沒讀對`)}<small>${bi(`${odds[0]}${tiny[0] && '.'}${tiny[0]}`, `${odds[1]}${tiny[1]}`)}</small></p>${crowd(row.wrong / perDot)}</div>
+            </div>`;
+    });
+    const dotKey = (name, text) => `
+            <li><svg class="rel-lay-key" viewBox="0 0 10 10" ${SVG}><path class="rel-lay-dots${name}" d="M5 5h0.1"/></svg>${bi(...text)}</li>`;
+    const million = { 1000000: ['one million', '一百萬'] }[memories];
+    const odds = { 10000: '萬分之一' }[cellOdds];
+    assert.ok(million && odds, 'the example numbers have names');
+    return frame({
+      number: 5,
+      kicker: [`Whole memories: how many in ${million[0]} are not read right`, `整顆記憶體：${million[1]}顆裡，幾顆沒讀對`],
+      title: [
+        `When both mishaps are equally likely, ${shared.added} check bits shared by the group beat ${vote.cells - 1} extra cells for every bit`,
+        `兩種意外一樣多時，|一組共用 ${shared.added} 個檢查位元，|勝過每個位元多放 ${vote.cells - 1} 顆胞`,
+      ],
+      lede: [
+        `Take ${million[0]} memories of ${kbit}&nbsp;Kbit. Each holds ${words.toLocaleString('en-US')} groups of ${shared.option.k} bits, and every group is read once. If even one group is not read right, the whole memory counts as not read right. Each cell has a 1-in-${cellOdds.toLocaleString('en-US')} chance of reading wrong.`,
+        `拿${million[1]}顆 ${kbit}&nbsp;Kbit 的記憶體，每顆有 ${words.toLocaleString('en-US')} 組、每組 ${shared.option.k} 個位元，全部讀一遍。只要有一組沒讀對，這顆記憶體就算沒讀對。每顆胞有${odds}的機率讀錯。`,
+      ],
+      body: `${squareLegend(['user', 'extra', 'check'], {}, `${dotKey(' is-bad', [`${perDot.toLocaleString('en-US')} memories not read right`, `${perDot.toLocaleString('en-US')} 顆記憶體，沒讀對`])}${dotKey('', [`${perDot.toLocaleString('en-US')} memories read right`, `${perDot.toLocaleString('en-US')} 顆記憶體，讀對`])}`)}
+          <div class="rel-lay-table rel-lay-bill">
+            <div class="rel-lay-row rel-lay-heads" aria-hidden="true">${columnHead(bi('Four choices', '四種做法'))}${columnHead(bi('You pay: cells to build, bits read at a time (I/O)', '付出：一組要蓋的胞、一次讀出的位元（I/O）'))}${columnHead(bi(`You get: how many of ${million[0]} memories are not read right`, `換到：${million[1]}顆記憶體裡，幾顆沒讀對`))}</div>
+${rows.join('\n')}
+          </div>
+${takeaway([
+        [['Why does sharing win?', '為什麼共用比較划算？'], [
+          `The vote is lost as soon as 2 of the ${vote.cells} cells of one bit fail, and a group has ${vote.option.n} bits where that can happen. Shared check bits fix any ${shared.option.correct} wrong bits of the group; ${shared.option.correct + 1} must be wrong at once before the group is lost, and that is much rarer. The price is I/O: ${shared.option.n} bits read at a time instead of ${vote.option.n}.`,
+          `${vote.cells} 顆投票，只要同一個位元壞 2 顆就沒救，而一組有 ${vote.option.n} 個位元都可能碰上。共用的檢查位元，一組裡任何 ${shared.option.correct} 個錯了都能改回來，要同時錯 ${shared.option.correct + 1} 個才沒救，這少見得多。代價是一次要讀出 ${shared.option.n} 個位元，而不是 ${vote.option.n} 個。`,
+        ]],
+        [['Change the assumption and the order changes.', '前提換了，名次會變。'], [
+          `If only mishap 1 can happen (a lit bulb goes dark), ${vote.cells} cells can switch to "any lit bulb means 1". On average fewer than 0.1 of ${million[0]} memories are then not read right, which beats the ${exact(shared.wrong)} of the ${shared.added} check bits.`,
+          `如果只會發生意外一（該亮的，暗了），${vote.cells} 顆可以改成「有一顆亮就算 1」，${million[1]}顆裡平均不到 0.1 顆沒讀對，反而勝過 ${shared.added} 個檢查位元的 ${exact(shared.wrong)} 顆。`,
+        ]],
+      ])}`,
+      notes: [
+        [`The numbers are averages calculated by the model, not measurements. As in episode 4, cells fail independently, and where a stored 0 and a stored 1 differ, the worse one is used. ${kbit}&nbsp;Kbit and 1 in ${cellOdds.toLocaleString('en-US')} are examples, not product data.`, `數字是模型算的平均值，不是量測值。和第 4 話一樣，每顆胞各自獨立出錯；存 0 和存 1 的結果不同時，取較差的那個。${kbit}&nbsp;Kbit 和${odds}都是例子，不是產品數據。`],
+        ['Only the cells are counted. The circuits that make and check the check bits, and those that read the cells, also take area. In a small memory they weigh more, and they can change which choice is smaller.', '這裡只算位元胞。產生和核對檢查位元的電路，以及把胞讀出來的電路，也要占面積。記憶體越小，這些電路的比重越大，哪一種比較小可能因此改變。'],
+      ],
+    });
+  }
+
   return {
     'STORY-ONE-CELL': episodeOne(),
     'STORY-MORE-CELLS': episodeTwo(),
     'STORY-CHECK-BITS': episodeThree(),
     'STORY-PAY-AND-GET': episodeFour(),
+    'STORY-ONE-MILLION': episodeFive(),
   };
 }
