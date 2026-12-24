@@ -333,8 +333,8 @@ export function initAutomotiveMissionProfile(rootSelector = '#automotive-mission
 
       if (h175 > 0 || h150 > 1500) {
         verdictBox.innerHTML = T(
-          `<strong>AEC-Q100 Grade 0 Mission Verdict:</strong> Under extreme thermal stress (150°C–175°C peak), Logic AntiFuse retains a robust <strong>${afMargin}× safety margin</strong> due to its high activation energy (Ea = 1.85 eV, permanent silicon filament). Conversely, Floating-Gate eFlash drops to a <strong>${fgMargin}× margin</strong> (${fgMargin < 1.0 ? 'FAIL: data corruption risk prior to 15 years' : 'tight margin requiring heavy ECC/derating'}). STT-MRAM requires certified high-temperature MTJ stacks to prevent magnetic domain relaxation.`,
-          `<strong>AEC-Q100 Grade 0 車規任務審查結論：</strong> 在極端熱應力（150°C~175°C 峰值）下，邏輯 AntiFuse 憑藉超高活化能（Ea = 1.85 eV 與永久矽微絲物理）保有高達 <strong>${afMargin} 倍的安全留存餘裕</strong>。相形之下，浮閘 eFlash 餘裕大幅壓縮至 <strong>${fgMargin} 倍</strong>（${fgMargin < 1.0 ? '未達標：15 年使用期內存在電荷流失導致位元毀損風險' : '邊際達標，需依賴高階 ECC 與頻繁刷新'}）。STT-MRAM 則需經過高溫熱穩定性優化的垂直 MTJ 材料方能抵禦熱翻轉。`
+          `<strong>AEC-Q100 Grade 0 Mission Verdict:</strong> Under extreme thermal stress (150°C–175°C peak), Logic AntiFuse retains a robust <strong>${afMargin}× safety margin</strong> due to its high activation energy (Ea = 1.80 eV, permanent silicon filament). Conversely, Floating-Gate eFlash drops to a <strong>${fgMargin}× margin</strong> (${fgMargin < 1.0 ? 'FAIL: data corruption risk prior to 15 years' : 'tight margin requiring heavy ECC/derating'}). STT-MRAM requires certified high-temperature MTJ stacks to prevent magnetic domain relaxation.`,
+          `<strong>AEC-Q100 Grade 0 車規任務審查結論：</strong> 在極端熱應力（150°C~175°C 峰值）下，邏輯 AntiFuse 憑藉超高活化能（Ea = 1.80 eV 與永久矽微絲物理）保有高達 <strong>${afMargin} 倍的安全留存餘裕</strong>。相形之下，浮閘 eFlash 餘裕大幅壓縮至 <strong>${fgMargin} 倍</strong>（${fgMargin < 1.0 ? '未達標：15 年使用期內存在電荷流失導致位元毀損風險' : '邊際達標，需依賴高階 ECC 與頻繁刷新'}）。STT-MRAM 則需經過高溫熱穩定性優化的垂直 MTJ 材料方能抵禦熱翻轉。`
         );
       } else {
         verdictBox.innerHTML = T(

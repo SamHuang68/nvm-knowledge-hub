@@ -234,6 +234,14 @@
           </span>
         </div>
 
+        <!-- Scope Notice -->
+        <div class="simulation-disclaimer-banner" style="background: #fffbeb; border: 1px solid #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; font-size: 12.5px; line-height: 1.5; color: #92400e;">
+          <strong><span data-lang="zh">⚠️ 教學示意，不代表通過評估：</span><span data-lang="en">⚠️ Teaching illustration, not an evaluation result:</span></strong>
+          <span data-lang="zh">這個試算把攻擊成本化成分數，方便比較不同情境。分數表是簡化版，不是 CEM 或 JIL 的原表；六項防護加分是本站的示意權重，官方方法沒有這種加分。正式評估會對每一條攻擊路徑分開評分，智慧卡另分識別與利用兩個階段。</span>
+          <span data-lang="en">This tool turns attack cost into points so that scenarios can be compared. The score table is simplified and is not the CEM or JIL table. The six countermeasure bonuses are this site's illustrative weights; the official methods have no such bonus. A real evaluation rates each attack path separately, and smartcard ratings add an identification and an exploitation phase.</span>
+          <span><a href="https://www.commoncriteriaportal.org/files/ccfiles/CEM2022R1.pdf" target="_blank" rel="noopener noreferrer">CEM:2022 R1</a> · <a href="https://www.sogis.eu/documents/cc/domains/sc/JIL-Application-of-Attack-Potential-to-Smartcards-v3.2.1.pdf" target="_blank" rel="noopener noreferrer">JIL v3.2.1</a></span>
+        </div>
+
         <!-- Presets Row -->
         <div style="margin-bottom: 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
           <label for="cc-preset-select" style="font: 700 11px 'IBM Plex Mono', monospace; color: #475569; text-transform: uppercase;">
@@ -315,7 +323,7 @@
         <!-- Countermeasures Checkboxes -->
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; margin-bottom: 1.25rem;">
           <div style="font: 700 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 8px; text-transform: uppercase;">
-            <span data-lang="zh">硬體縱深防禦措施 (Hardware Countermeasures):</span><span data-lang="en">HARDWARE COUNTERMEASURES:</span>
+            <span data-lang="zh">硬體縱深防禦措施（示意權重，非官方）:</span><span data-lang="en">HARDWARE COUNTERMEASURES (ILLUSTRATIVE WEIGHTS, NOT OFFICIAL):</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
             <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
@@ -504,8 +512,8 @@
           </h2>
         </div>
         <p>
-          <span data-lang="zh">以差分感測、電流偽裝與時脈抖動的教學假設，示意 Pearson 相關係數 ρmax、金鑰揭示採樣次數 (MTD) 與防護評分。MTD 及高／中／基本／低分級皆為啟發式，不是 FIPS、SESIP、PSA、EVITA 或 ASIL 的要求，也不能推導認證、實測攻擊抵抗力或儲存技術優劣。</span>
-          <span data-lang="en">Illustrates Pearson correlation ρmax, Measurements to Disclosure (MTD), and protection scores using teaching assumptions for differential sensing, current blinding, and clock jitter. MTD and high/medium/basic/low categories are heuristics, not FIPS, SESIP, PSA, EVITA, or ASIL requirements. They do not establish certification, measured attack resistance, or storage-technology superiority.</span>
+          <span data-lang="zh">以差分感測、電流偽裝與時脈抖動的教學假設，示意 Pearson 相關係數 ρmax、金鑰揭示採樣次數 (MTD) 與防護評分。MTD 及高／中／基本／低分級皆為啟發式，不是 FIPS、SESIP、PSA、EVITA 或 ASIL 的要求，也不能推導認證、實測攻擊抵抗力或儲存技術優劣。TEM 切片與 FIB 電壓對比這類侵入式讀取只以有無加分粗略計入，不等於實測難度；40 nm 反熔絲的公開讀出案例見 <a href="memory-evidence.html#evidence-P09">P09</a>。</span>
+          <span data-lang="en">Illustrates Pearson correlation ρmax, Measurements to Disclosure (MTD), and protection scores using teaching assumptions for differential sensing, current blinding, and clock jitter. MTD and high/medium/basic/low categories are heuristics, not FIPS, SESIP, PSA, EVITA, or ASIL requirements. They do not establish certification, measured attack resistance, or storage-technology superiority. Invasive reads such as TEM sectioning and FIB voltage contrast enter the score only as coarse yes/no bonuses, not as measured difficulty; see <a href="memory-evidence.html#evidence-P09">P09</a> for a published 40 nm antifuse extraction.</span>
         </p>
       </header>
 

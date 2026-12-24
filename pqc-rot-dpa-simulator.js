@@ -13,7 +13,7 @@ import { syncMetricCopy } from './模型數值複製.js';
  *    MTD ∝ 1 / ρ_max² ∝ (σ_noise² + σ_jitter²) / Δ_signal².
  * 4. Microscopic Physical Countermeasures:
  *    Differential complementary sensing, random current masking/blinding, clock jitter spreading,
- *    and nano-filament geometric invisibility (< 2nm breakdown path).
+ *    and low optical contrast of nano-filaments (not a guarantee against TEM or FIB readout).
  * 
  * @author SamHuang68
  * @license MIT
@@ -106,7 +106,7 @@ export const PQC_SECURITY_PRESETS = Object.freeze({
  * @property {boolean} isPuf Whether topology is a true PUF
  * @property {number} pufInterHdMean Inter-chip Hamming Distance Mean (%)
  * @property {number} pufIntraBerPpm Intra-chip Native BER in PPM (1 PPM = 10^-6)
- * @property {boolean} opticalInvisibility SEM/TEM Optical/Cross-section Invisibility
+ * @property {boolean} opticalInvisibility No bit contrast in planar optical/SEM view (does not cover TEM sectioning)
  * @property {boolean} fibPvcImmune Passive Voltage Contrast (PVC) Probing Immunity
  * @property {number} baseSignalDelta Raw Side-Channel Signal Difference (Arbitrary Units)
  * @property {{name: string, type: string, pros: string, cons: string}} zh Traditional Chinese metadata
@@ -119,19 +119,19 @@ export const PQC_STORAGE_TOPOLOGIES = Object.freeze({
     isPuf: true,
     pufInterHdMean: 50.02,
     pufIntraBerPpm: 0.15, // Native BER < 10^-6, requires virtually zero helper data
-    opticalInvisibility: true, // Filament < 2nm, indistinguishable under TEM
-    fibPvcImmune: true,
+    opticalInvisibility: true, // No contrast in planar SEM; TEM can resolve a filament at high cost per bit (not scored)
+    fibPvcImmune: false, // FIB voltage contrast read the OR of paired bitcells on a 40 nm part (memory-evidence P09)
     baseSignalDelta: 0.12,
     zh: {
       name: 'Logic AntiFuse 奈米微絲 PUF / RoT',
       type: '0-Mask 氧化層硬擊穿微絲 (歐姆導電態 vs 絕緣態)',
-      pros: '微絲直徑小於 2nm，TEM/FIB-PVC 零對比度完全隱形；原生 BER < 10^-6 無需輔助數據 (Helper Data)；抗 DPA 洩漏極低。',
+      pros: '俯視 SEM 看不出位元值；TEM 切片看得到微絲，但每一位元的成本很高。FIB 電壓對比已在一款 40 nm 產品上讀出相鄰兩位元的 OR，不能視為隱形。原生 BER < 10^-6 無需輔助數據 (Helper Data)；抗 DPA 洩漏極低。',
       cons: '為硬體物理單次燒寫 (OTP/PUF)，金鑰一旦綁定無法軟體覆寫。'
     },
     en: {
       name: 'Logic AntiFuse Nano-Filament PUF / RoT',
       type: '0-Mask Oxide Breakdown Filament (Ohmic vs Insulating)',
-      pros: 'Filament diameter < 2nm, zero optical/PVC contrast under TEM/FIB; native BER < 10^-6 requires zero helper data; ultralow DPA leakage.',
+      pros: 'Planar SEM shows no bit value; TEM sections can resolve the filament, at a high cost per bit. FIB voltage contrast has read the OR of paired bitcells on a 40 nm product, so the cell is not invisible. Native BER < 10^-6 requires zero helper data; ultralow DPA leakage.',
       cons: 'Hardware OTP/PUF state is permanent and cannot be reprogrammed in software.'
     }
   },

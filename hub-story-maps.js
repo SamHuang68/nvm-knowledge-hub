@@ -134,12 +134,19 @@
       box.appendChild(manualCopy);
       matrix.parentNode.insertBefore(box, matrix);
       // This section is inserted after native fragment resolution on some loads.
-      // Restore only the requested dynamic destination, after fonts/layout settle.
-      if (location.hash === '#hub-decision-flow') {
+      // Restore the requested destination after fonts/layout settle, unless the reader has already moved.
+      const wanted = location.hash;
+      let goal = null;
+      try { goal = wanted && document.getElementById(decodeURIComponent(wanted.slice(1))); } catch {}
+      if (goal) {
+        let moved = false;
+        for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+          window.addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+        }
         Promise.resolve(document.fonts?.ready).then(() => {
           requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (location.hash === '#hub-decision-flow' && box.isConnected) {
-              box.scrollIntoView({ behavior: 'instant', block: 'start' });
+            if (!moved && location.hash === wanted && goal.isConnected) {
+              goal.scrollIntoView({ behavior: 'instant', block: 'start' });
             }
           }));
         });

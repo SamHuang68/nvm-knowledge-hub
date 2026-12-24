@@ -1031,8 +1031,8 @@ def run_tests() -> None:
          "SSI / FN" in tc_text and "CHEI / None" in tc_text)
 
     # 3. 矩陣數據：MRAM 耐久度 TDDB 與延遲校準
-    test("technology-comparison.html 載明 MRAM 商業量產 10⁶–10¹⁰ 耐久度與 10–25 ns 陣列讀取延遲",
-         "10<sup>6</sup>–10<sup>10</sup>" in tc_text and "~10–25 ns" in tc_text)
+    test("technology-comparison.html 載明 MRAM 10⁵–10¹⁰ 耐久度（含取代 eFlash 用途）與 10–25 ns 陣列讀取延遲",
+         "10<sup>5</sup>–10<sup>10</sup>" in tc_text and "~10–25 ns" in tc_text)
 
     # 4. 物理方程式：FN 穿隧理論係數與 4 階段微觀崩潰
     test("technology-comparison.html 具備 FN 穿隧理論解 (270 MV/cm 理論 vs 250 MV/cm 經驗) 與 4 階段滲透崩潰微絲模型",
@@ -1786,8 +1786,8 @@ def run_tests() -> None:
     ai_html = (BASE / "ai-nvm-opportunities.html").read_text(encoding="utf-8")
     test("ai-nvm-opportunities.html 包含 HBM4 Base Die 邏輯製程與探針卡生態系轉移模組 (#hbm4-base-die-revolution)",
          'id="hbm4-base-die-revolution"' in ai_html and 'class="hbm4-evolution-module"' in ai_html)
-    test("ai-nvm-opportunities.html 詳述 Base Die DRAM 轉邏輯製程（三星 4nm、SK 海力士台積電 12nm/3nm、美光評估）與 2048-bit 超寬 PHY",
-         "三星自家代工 4nm" in ai_html and "SK 海力士委託台積電 12nm/3nm" in ai_html and "美光積極評估導入晶圓代工" in ai_html and "2048-bit" in ai_html)
+    test("ai-nvm-opportunities.html 詳述 Base Die DRAM 轉邏輯製程（三星 4nm、SK 海力士與台積電合作、美光自製）與 2048-bit 超寬 PHY",
+         "三星自家代工 4nm" in ai_html and "SK 海力士與台積電合作" in ai_html and "美光 HBM4 的底座邏輯晶粒由自家設計與製造" in ai_html and "2048-bit" in ai_html)
     test("ai-nvm-opportunities.html 包含邏輯相容 AntiFuse 0-Mask、260°C 封裝熱預算零回彈、晶片內幫浦與 TSV/DRAM 壞列修復",
          "零額外光罩 (0-Mask Adder)" in ai_html and "耐受 260°C 封裝熱預算" in ai_html and "Zero Grow-Back" in ai_html and "晶片內幫浦與多維重映射" in ai_html)
     test("ai-nvm-opportunities.html 包含晶圓測試採購權轉移與邏輯探針卡生態系（Micronics Japan 轉向旺矽 6223、精測 6510、Technoprobe、FormFactor）",

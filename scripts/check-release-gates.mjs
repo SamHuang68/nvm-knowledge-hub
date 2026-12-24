@@ -98,6 +98,13 @@ if (pov.sharePointOwnerMapping?.ContentOwnerUPN?.type !== "Person" || pov.shareP
 
 const htmlFiles = files.filter(file => file.endsWith(".html"));
 const routes = loadPublicRoutes(root);
+// 站內搜尋的清單是手寫的；新頁或首頁工具漏登時在這裡擋下。
+const searchUrls = [...fs.readFileSync(path.join(root, "search-controller.js"), "utf8").matchAll(/\burl:'([^']+)'/gu)].map(match => match[1]);
+const searchPages = new Set(searchUrls.map(url => url.split("#")[0].replace(/(^|\/)$/u, "$1index.html")));
+const catalog = JSON.parse(fs.readFileSync(path.join(dataDir, "nvm-knowledge-catalog.json"), "utf8"));
+for (const link of catalog.experiments.flatMap(group => group.links)) {
+  if (!searchUrls.includes(link.url)) failures.push(`${link.url}: home-page tool is missing from the site search catalog`);
+}
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).replaceAll("\\", "/");
   assertDeclaredHtml(routes, relative);
@@ -108,6 +115,8 @@ for (const file of htmlFiles) {
     if (!body.includes(`data-pov-scope-id="${pov.defaultScopeId}"`)) failures.push(`${relative}: body lacks neutral POV scope binding`);
     if (!body.includes('data-artifact-mode="neutral-editorial"')) failures.push(`${relative}: undeclared artifact mode`);
     if (!body.includes('data-accountable-owner-key="sam-huang"')) failures.push(`${relative}: accountable owner key missing`);
+    const searchPage = html.match(/<html\b[^>]*\bdata-language-en="([^"]+)"/iu)?.[1] ?? relative;
+    if (!/<meta\s+name="robots"\s+content="noindex/iu.test(html) && !searchPages.has(searchPage)) failures.push(`${relative}: public page is missing from the site search catalog`);
     if (!/<meta\s+name=["']color-scheme["']\s+content=["']light["']/iu.test(html)) failures.push(`${relative}: lacks light color-scheme meta`);
     for (const canonical of html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/giu)) {
       if (!canonical[1].startsWith("https://hub.samhuang68.org/")) failures.push(`${relative}: canonical URL must use https://hub.samhuang68.org/ (${canonical[1]})`);

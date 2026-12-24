@@ -42,7 +42,7 @@ function mechanism(p,en){
 export function renderResearch(data,language,cite){
   const en=language==='en';
   const labels=en?['Organization / Role','Technology and Integration','Public Maturity','Evidence Boundary']:['機構／角色','技術與整合','公開成熟度','證據邊界'];
-  return `<article id="research" class="nvm-panel nvm-research" data-nvm-panel>${editorialHeader(data,en)}
+  return `<article id="research" class="nvm-panel nvm-research" data-nvm-panel hidden>${editorialHeader(data,en)}
   <nav class="nvm-study-index" aria-label="${en?'Research studies':'產研專題'}">${data.profiles.map((p,i)=>`<a href="#research-${p.id}"><span class="nvm-index-number">0${i+1}</span><strong>${esc(p.name)}</strong><span class="nvm-index-topic">${esc(p.title)}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav><a class="nvm-roadmap-crosslink" href="#foundry">${en?'Continue to the TSMC / GF / UMC Timeline':'延伸查閱 TSMC／GF／UMC 年表'} <span aria-hidden="true">→</span></a>
   <section class="nvm-research-synthesis"><h3>${esc(data.thesisTitle)}</h3>${paragraphs(data.thesis)}</section>
   <section><h3>${en?'Compare the Delivery Level First':'先比較供應與驗證層級'}</h3><table class="nvm-table nvm-tech-table nvm-research-table"><caption class="nvm-small">${en?'Comparison of organization delivery and verification levels':'機構供應與驗證層級比較'}</caption><thead><tr>${labels.map(l=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>${data.profiles.map(p=>`<tr>${[ `<a href="#research-${p.id}"><strong>${esc(p.name)}</strong></a>${paragraphs(p.role)}`,paragraphs(p.integration),`<span class="nvm-research-stage">${esc(p.stage)}</span>`,paragraphs(p.boundary)].map((v,i)=>`<td data-label="${labels[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
@@ -59,7 +59,7 @@ export function researchMarkdown(data,sourceMarkdown){
 export function renderLandscape(data,language,cite){
  const en=language==='en',rows=data.landscape;
  const families=[...new Set(rows.map(r=>r.family))];
- return `<article id="ecosystem" class="nvm-panel nvm-landscape" data-nvm-panel>${editorialHeader(data,en,true)}
+ return `<article id="ecosystem" class="nvm-panel nvm-landscape" data-nvm-panel hidden>${editorialHeader(data,en,true)}
  <p class="nvm-landscape-coverage">${en?`${rows.length} named routes across ${families.length} families · Reviewed through ${data.asOf}`:`${rows.length} 條具名路線 · ${families.length} 個技術家族 · 查核截至 ${data.asOf}`}</p>
  <div class="nvm-family-shortcuts" role="group" aria-label="${en?'Quick family filter':'快速篩選技術家族'}"><button type="button" data-landscape-family-shortcut="" aria-pressed="true">${en?'All':'全部'}<span>${rows.length}</span></button>${families.map(f=>`<button type="button" data-landscape-family-shortcut="${esc(f)}" aria-pressed="false">${esc(f)}<span>${rows.filter(r=>r.family===f).length}</span></button>`).join('')}</div>
  <div class="nvm-filters nvm-landscape-filters"><label>${en?'Company or Technology':'公司或技術'}<input id="nvm-landscape-search" type="search" placeholder="${en?'Everspin, SONOS, SOT, PCM…':'Everspin、工研院、SONOS、PCM…'}" aria-label="${en?'Search by company or technology':'依公司或技術關鍵字搜尋'}"></label><label>${en?'Technology Family':'技術家族'}<select id="nvm-landscape-family" aria-label="${en?'Filter by technology family':'依技術家族篩選'}"><option value="">${en?'All Families':'全部家族'}</option>${families.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('')}</select></label><button id="nvm-landscape-reset" type="button">${en?'Clear Filters':'清除篩選'}</button></div><p id="nvm-landscape-count" role="status" aria-live="polite"></p>

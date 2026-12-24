@@ -3352,7 +3352,7 @@
               "category": "IP Vendor"
             },
             {
-              "vendor": "億天科技 (Actt)",
+              "vendor": "成都銳成芯微 (Actt)",
               "brandName": "LogicFlash™ MTP Macro",
               "category": "IP Vendor"
             },
@@ -3607,7 +3607,7 @@
           "number": "01",
           "name": "微影光罩道數與晶圓加價率",
           "academicMapping": "原圖無對應（原圖僅看 Cell F²，忽略製程光罩成本是 SoC 決定生死的第一道關卡）",
-          "architecturalTradeoff": "0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 增加 8~12 道光罩導致晶圓加價 25~40%，小晶粒極不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。",
+          "architecturalTradeoff": "0-Mask 完全相容標準邏輯製程（晶圓零加價）；eFlash 需要專用前段光罩（公開例 +4 與 +10 道；晶圓加價 25~40% 來源待查），小晶粒較不經濟；BEOL 新興技術（ReRAM/MRAM）增加 2~5 道後段光罩，增加 8~15% 晶圓成本。",
           "values": {
             "efuse": {
               "val": "+0 道（純邏輯）",
@@ -3634,8 +3634,8 @@
               "note": "依供應商與 PDK 分流（基線 +0，高密度版 +2 道井注入）"
             },
             "sst": {
-              "val": "+8 ~ +12 道（FEOL）",
-              "note": "前段專用高溫/浮閘光罩，晶圓加價 25%~40%，28nm 以下停滯"
+              "val": "+4／待查驗／+10 道（FEOL）",
+              "note": "ESF1／ESF2／ESF3，同矩陣 01；晶圓加價 25%~40% 來源待查"
             },
             "sonos": {
               "val": "+2 ~ +4 道（FEOL）",
@@ -3883,8 +3883,8 @@
               "note": "實體光罩接線，不隨溫度或時間衰退，無極限問題"
             },
             "antifuse": {
-              "val": "175°C 10 年（車規 Grade 0+）",
-              "note": "Ea ~1.8-2.1 eV，永久導通，耐受引擎室極端高溫"
+              "val": "~10 年 @ 175°C（架構級）",
+              "note": "Ea ~1.8-2.1 eV，永久導通；年數來源待查，非認證，依具名規格書"
             },
             "fgotp": {
               "val": "125°C 10 年（車規 Grade 1）",
@@ -4013,8 +4013,8 @@
               "note": "捕捉層介電質疲勞磨損，需配合擦寫計數與 ECC 校驗"
             },
             "mram": {
-              "val": "10¹⁰ ~ 10¹² 次（近無限）",
-              "note": "自旋翻轉無物理磨損，可直接作為 Working RAM，零磨損演算法負擔"
+              "val": "10⁵–10⁶ 次（取代 eFlash）／10⁸–10¹⁰ 次（快取）",
+              "note": "受約 1 nm MgO 的 TDDB 限制，並非無磨損；次數依具名巨集規格書"
             },
             "reram": {
               "val": "10⁵ ~ 10⁶ 次抹寫",
@@ -4084,7 +4084,7 @@
           "number": "10",
           "name": "製程微縮可攜性與先進架構支援",
           "academicMapping": "原圖無對應（原圖未分析 FinFET、GAA 奈米片與 BSPDN 背側供電的實體整合邊界）",
-          "architecturalTradeoff": "能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 在 28nm 平面停滯；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。",
+          "architecturalTradeoff": "能否跟隨主晶片微縮至 16nm/7nm/3nm/2nm GAA？eFlash 的公開量產組合多停在平面 28nm；AntiFuse 可原生縮放至 2nm；MRAM/ReRAM 在 BEOL 低溫堆疊不受前段限制。",
           "values": {
             "efuse": {
               "val": "可移植至先進節點，面積大",
@@ -4111,8 +4111,8 @@
               "note": "熱電洞注入依賴平面基板特性，先進 FinFET 難以相容"
             },
             "sst": {
-              "val": "平面 28nm 嚴格止步",
-              "note": "分裂閘三維高溫熱氧化層無法在 FinFET 3D 鰭片上成形"
+              "val": "平面 ~28nm（公開量產組合）",
+              "note": "28nm 是產品組合查核點，不是通用物理截止線；移植 FinFET 須核對具名 PDK"
             },
             "sonos": {
               "val": "平面 28nm / 40nm BCD",
@@ -4148,8 +4148,8 @@
               "note": "接觸窗與通孔圖樣去層後透過光學顯微鏡即可全盤逆向"
             },
             "antifuse": {
-              "val": "極致安全（無實體痕跡，PUF 原生）",
-              "note": "奈米級介電質崩潰微絲，TEM 無可辨特徵，FIB 無法探測，原生 PUF"
+              "val": "較難逆向，並非免疫（可衍生 PUF）",
+              "note": "SEM 看不出；TEM 看得到但成本高；FIB 電壓對比已讀出 40 nm 樣品相鄰兩位元的 OR（證據 P09）"
             },
             "fgotp": {
               "val": "中等（存在電荷感測洩漏）",
@@ -4172,12 +4172,12 @@
               "note": "電子分散於氮化矽奈米捕捉位點，探針極難局部讀出"
             },
             "mram": {
-              "val": "優良（防電氣探針，但懼強磁）",
-              "note": "TEM 無法分辨磁矩，FIB 無法直接探測，但需防強外部磁場竄改"
+              "val": "良好（非電荷儲存，但懼強磁）",
+              "note": "TEM 無法分辨磁矩，但 MFM 可探測磁化；需防強外部磁場竄改"
             },
             "reram": {
               "val": "優良（奈米導電絲難以觀測）",
-              "note": "氧空缺細絲極細微，常規顯微鏡無特徵，抗逆向工程佳"
+              "note": "氧空缺細絲極細微，一般顯微鏡難以辨識，但 STEM 可觀測"
             },
             "feram": {
               "val": "優良（晶格偶極無光學特徵）",
@@ -4194,7 +4194,7 @@
             "maskrom": "【代表性商業產品】旺宏電子 Macronix XtraROM®（高密度平坦單元光罩唯讀記憶體）；【編譯器 IP】ARM Artisan® Embedded Via ROM Compiler、智原 Faraday Via ROM Compiler、台積電 TSMC Via-programmable ROM Compiler。特點為單一 Via/Contact 光罩客製，晶片出廠永久固化。",
             "antifuse": "【純邏輯閘氧擊穿標竿】力旺 eMemory NeoFuse®（涵蓋 0.35um 至 3nm 先進節點）與 NeoPUF® 量子穿隧密鑰；【新思旗下雙主力】Kilopass XPM®（2T 結構）與 Sidense 1T-Fuse™ / SLP™（單多晶矽分裂通道）；【微熔絲與信任根】上峰 Attopsemi I-fuse™、富提亞 Floadia LEE Fuse ZA™、熵碼科技 PUFiot® 硬體信任根模組。",
             "fgotp": "【全球單層多晶矽浮閘標竿】力旺 eMemory NeoBit®（累積出貨逾數百億顆，授權全球超過 30 家代工廠）；【設計服務相容巨集】智原 Faraday Single-Poly Logic OTP Compiler、台積電/聯電標準 NeoBit 代工庫。特點為 0 光罩成熟電荷儲存，開蓋紫外線可重置。",
-            "ldmtp": "【純對稱穿隧邏輯 EEPROM】力旺 eMemory NeoEE®（純 FN/FN 穿隧，寫入電流 pA 級，支援 1,000 次耐久度與 AEC-Q100 Grade 0 車規）；【歷史經典譜系】Synopsys AEON®（源自 Impinj / Virage Logic 譜系之 0-mask EEPROM）；【特色架構】億天 Actt LogicFlash™、日商 NSCore TwinBit™。",
+            "ldmtp": "【純對稱穿隧邏輯 EEPROM】力旺 eMemory NeoEE®（純 FN/FN 穿隧，寫入電流 pA 級，支援 1,000 次耐久度與 AEC-Q100 Grade 0 車規）；【歷史經典譜系】Synopsys AEON®（源自 Impinj / Virage Logic 譜系之 0-mask EEPROM）；【特色架構】銳成芯微 Actt LogicFlash™、日商 NSCore TwinBit™。",
             "hdmtp": "【快速寫入高密度 MTP】力旺 eMemory NeoMTP®（CHI 快速寫入 / FN 抹除，單元面積小於 NeoEE，廣泛應用於電源管理 PMIC、觸控 TDDI）；【顯示面板與 MCU 專精】億而得 YMC MTP® / Logic eFlash（熱電子寫入 / 帶間穿隧熱電洞抹除，具高度量產實績）；富提亞 Floadia LEE Flash ZT™。",
             "sst": "【全球車規 MCU 核心主流】微芯 Microchip / SST SuperFlash®（第三代 ESF3 採用自對齊分離閘，授權台積電、聯電、格羅方德、中芯國際等各大代工廠，AEC-Q100 Grade 0 標竿）；【車規 IDM 專有架構】瑞薩 Renesas SG-MONOS™（用於 RH850 / RX 車用 MCU）；常憶 Chingis pFusion®、智憶 IOTMemory SilvoFlash®。",
             "sonos": "【微縮氮化矽電荷捕捉旗艦】英飛凌 Infineon (Cypress) SONOS eFlash Macro 與 MirrorBit® 技術；【IDM 大廠專有陣列】瑞薩 Renesas MONOS™、恩智浦 NXP TFS™；【超低寫入功耗與耐溫】富提亞 Floadia LEE Flash G1™/G2™（夾層分散式電子陷阱，支援 200°C 高溫）；高塔半導體 Tower Y-Flash™。",
@@ -6673,7 +6673,7 @@
         "locator": "官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節",
         "kind": "微控制器架構手冊",
         "date": "2024-11-20",
-        "limit": "證明 TC4x 採用台積電 28nm eRRAM 突破 eFlash 微縮限制，支援 10 萬次抹寫與零等待隨機存取；屬於車用旗艦 MCU 特定實作。"
+        "limit": "說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。"
       },
       {
         "id": "RES-ST-STELLAR-PCM-2024",
@@ -6849,9 +6849,9 @@
         "url": "https://www.nscore.com/",
         "date": "2026-12-21",
         "label": "NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP",
-        "claim": "標準邏輯 CMOS 零額外光罩電荷捕捉型 MTP：熱電子寫入側壁間隙壁（sidewall spacer）、熱電洞抹除；Gen-1 涵蓋 180nm–55nm（>10,000 次 P/E），Gen-2 延伸至 40nm–22nm HKMG，容量 64-bit 至 512K-bit。",
-        "limit": "定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。",
-        "locator": "官網產品介紹與 Design-Reuse",
+        "claim": "標準邏輯 CMOS 零額外光罩 MTP，兩代機制不同。Gen-1（180nm–55nm，>10,000 次燒錄，64-bit 至 512K-bit）：原廠機制頁說明 nMOS 熱電子寫入側壁間隙壁（sidewall spacer）、熱電洞抹除。Gen-2（40nm–22nm）：Pch Schottky 單元，熱電洞寫入、熱電子抹除。",
+        "limit": "定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；原廠機制頁沒有寫明是哪一代，對應 Gen-1 是本站依單元型式推得；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。",
+        "locator": "官網 TwinBit Gen-1、Gen-2 產品頁與 Mechanism of Our Memories 頁",
         "kind": "官方一手資料",
         "evidence": "已核讀官網公開技術摘要",
         "accessedAt": "2026-12-21"
@@ -6870,15 +6870,15 @@
       },
       {
         "id": "ECO-ACTT-LOGICFLASH",
-        "url": "https://www.design-reuse.com/",
-        "date": "2026-12-21",
+        "url": "https://www.analogcircuit.cn/product/envm.html",
+        "date": "2026-12-24",
         "label": "成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM",
-        "claim": "單層多晶矽浮動閘極（2T1C，CHEI 寫入／FN 抹除）標準邏輯零光罩 LogicFlash®（10K–100K P/E），另有 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm–40nm。",
-        "limit": "主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；55nm／40nm 具體量產晶圓廠清單未於一手官網原頁直接核實。",
-        "locator": "Design-Reuse 與公開技術簡報",
-        "kind": "公開技術簡報／IP 目錄",
-        "evidence": "已核讀公開摘要與技術簡報",
-        "accessedAt": "2026-12-21"
+        "claim": "原廠產品頁：LogicFlash® MTP 為 180nm–55nm、額外 0–1 道光罩、寫抹最多 10,000 次；LogicEE® EEPROM 為單層多晶矽、最多 100K 次；車用 SuperMTP® 仍在開發中。單元機制（2T1C、CHEI 寫入／FN 抹除）與 LogicFlash Pro® 的光罩數，原始出處待補。",
+        "limit": "主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；原廠頁沒有寫單元機制，也沒有列量產晶圓廠清單；40nm 未見於原廠頁。",
+        "locator": "原廠 eNVM IP 產品頁",
+        "kind": "官方一手資料",
+        "evidence": "已核讀原廠產品頁；單元機制與 LogicFlash Pro® 光罩數除外",
+        "accessedAt": "2026-12-24"
       },
       {
         "id": "ECO-EMEMORY-NEOPUF",
@@ -8377,7 +8377,7 @@
       {
         "id": "nscore-twinbit-mtp",
         "name": "NSCore · TwinBit™ Logic MTP",
-        "technology": "零光罩側壁間隙壁電荷捕捉 MTP",
+        "technology": "零光罩邏輯 MTP（Gen-1 側壁捕捉／Gen-2 Pch Schottky）",
         "family": "OTP / MTP",
         "role": "獨立邏輯 MTP IP 供應商",
         "maturity": "商用授權 IP（180nm–22nm）",
@@ -8412,10 +8412,10 @@
         "technology": "單層多晶矽 2T1C 浮閘 MTP / BCD eFlash",
         "family": "OTP / MTP",
         "role": "中國大陸獨立 eNVM IP 供應商",
-        "maturity": "商用 IP（180nm–40nm 宣稱覆蓋）",
-        "claim": "成都銳成芯微（Chengdu Actt Microelectronics）提供標準邏輯零光罩 2T1C 浮閘 LogicFlash®（CHEI 寫入／FN 抹除，10K–100K P/E），以及 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm 至 40nm。",
-        "limit": "主體為中國大陸成都銳成芯微（非台灣公司）；55nm／40nm 個別晶圓廠量產認證紀錄未於一手官網原頁直接核實。",
-        "dateLabel": "公開目錄查核 2026-12-21",
+        "maturity": "商用 IP（180nm–55nm；SuperMTP® 開發中）",
+        "claim": "成都銳成芯微（Chengdu Actt Microelectronics）的 LogicFlash® MTP 涵蓋 180nm–55nm，額外 0–1 道光罩，寫抹最多 10,000 次；另有 LogicEE® EEPROM（最多 100K 次）與 LogicFlash Pro® eFlash，車用 SuperMTP® 仍在開發中。單元機制（2T1C 浮閘、CHEI 寫入／FN 抹除）與 LogicFlash Pro® 的 +3 道光罩，原始出處待補。",
+        "limit": "主體為中國大陸成都銳成芯微（非台灣公司）；原廠頁沒有寫單元機制，也沒有列量產晶圓廠清單；40nm 與 OTP 未見於原廠頁。",
+        "dateLabel": "官網查核 2026-12-24",
         "sourceIds": [
           "ECO-ACTT-LOGICFLASH"
         ],
@@ -46810,7 +46810,7 @@
         "headquarters": "日本神奈川縣川崎市 (Kawasaki, Kanagawa, Japan)",
         "founded": "2001 年",
         "founders": "所選公報具名發明人包括 Tadahiko Horiuchi; Kenji Noda（完整名單見各案）。",
-        "businessModel": "標準 CMOS 邏輯製程原生側壁間隔層 (Sidewall Spacer) 電荷捕捉 1.5T/2T MTP IP 授權",
+        "businessModel": "標準 CMOS 邏輯製程原生側壁間隔層 (Sidewall Spacer) 電荷捕捉 1.5T/2T MTP IP 授權（TwinBit Gen-2 改用 Pch Schottky 單元）",
         "patentStats": {
           "totalGrantedWorldwide": "逾 30 件核准專利",
           "keyJurisdictions": "美國、日本、歐洲、中國",
@@ -125284,7 +125284,7 @@
         ]
       }
     ],
-    "totalPatents": 845,
+    "totalPatents": 851,
     "candidateRecords": [
       {
         "recordStatus": "unverified-candidate",
@@ -164839,7 +164839,7 @@
       "locator": "官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節",
       "kind": "微控制器架構手冊",
       "date": "2024-11-20",
-      "limit": "證明 TC4x 採用台積電 28nm eRRAM 突破 eFlash 微縮限制，支援 10 萬次抹寫與零等待隨機存取；屬於車用旗艦 MCU 特定實作。"
+      "limit": "說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。"
     },
     {
       "id": "RES-ST-STELLAR-PCM-2024",
@@ -164975,9 +164975,9 @@
       "url": "https://www.nscore.com/",
       "date": "2026-12-21",
       "label": "NSCore：TwinBit™ 零光罩側壁間隙壁邏輯 MTP",
-      "claim": "標準邏輯 CMOS 零額外光罩電荷捕捉型 MTP：熱電子寫入側壁間隙壁（sidewall spacer）、熱電洞抹除；Gen-1 涵蓋 180nm–55nm（>10,000 次 P/E），Gen-2 延伸至 40nm–22nm HKMG，容量 64-bit 至 512K-bit。",
-      "limit": "定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。",
-      "locator": "官網產品介紹與 Design-Reuse",
+      "claim": "標準邏輯 CMOS 零額外光罩 MTP，兩代機制不同。Gen-1（180nm–55nm，>10,000 次燒錄，64-bit 至 512K-bit）：原廠機制頁說明 nMOS 熱電子寫入側壁間隙壁（sidewall spacer）、熱電洞抹除。Gen-2（40nm–22nm）：Pch Schottky 單元，熱電洞寫入、熱電子抹除。",
+      "limit": "定位中小容量邏輯 MTP，非數 MB 級 eFlash 替代方案；原廠機制頁沒有寫明是哪一代，對應 Gen-1 是本站依單元型式推得；Gen-2 個別晶圓廠量產認證名單未於公開摘要揭露。",
+      "locator": "官網 TwinBit Gen-1、Gen-2 產品頁與 Mechanism of Our Memories 頁",
       "kind": "官方一手資料",
       "evidence": "已核讀官網公開技術摘要",
       "accessedAt": "2026-12-21"
@@ -164996,15 +164996,15 @@
     },
     {
       "id": "ECO-ACTT-LOGICFLASH",
-      "url": "https://www.design-reuse.com/",
-      "date": "2026-12-21",
+      "url": "https://www.analogcircuit.cn/product/envm.html",
+      "date": "2026-12-24",
       "label": "成都銳成芯微 Actt：LogicFlash® 與 SuperMTP® 嵌入式 NVM",
-      "claim": "單層多晶矽浮動閘極（2T1C，CHEI 寫入／FN 抹除）標準邏輯零光罩 LogicFlash®（10K–100K P/E），另有 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm–40nm。",
-      "limit": "主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；55nm／40nm 具體量產晶圓廠清單未於一手官網原頁直接核實。",
-      "locator": "Design-Reuse 與公開技術簡報",
-      "kind": "公開技術簡報／IP 目錄",
-      "evidence": "已核讀公開摘要與技術簡報",
-      "accessedAt": "2026-12-21"
+      "claim": "原廠產品頁：LogicFlash® MTP 為 180nm–55nm、額外 0–1 道光罩、寫抹最多 10,000 次；LogicEE® EEPROM 為單層多晶矽、最多 100K 次；車用 SuperMTP® 仍在開發中。單元機制（2T1C、CHEI 寫入／FN 抹除）與 LogicFlash Pro® 的光罩數，原始出處待補。",
+      "limit": "主體為中國成都銳成芯微（Chengdu Actt Microelectronics）；原廠頁沒有寫單元機制，也沒有列量產晶圓廠清單；40nm 未見於原廠頁。",
+      "locator": "原廠 eNVM IP 產品頁",
+      "kind": "官方一手資料",
+      "evidence": "已核讀原廠產品頁；單元機制與 LogicFlash Pro® 光罩數除外",
+      "accessedAt": "2026-12-24"
     },
     {
       "id": "ECO-EMEMORY-NEOPUF",

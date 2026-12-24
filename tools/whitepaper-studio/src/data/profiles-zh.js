@@ -218,7 +218,7 @@ export const profileZh = {
     "profile": "HBM4 邏輯 Base Die 0-Mask 反熔絲封裝後修復",
     "family": "0-Mask AntiFuse OTP＋先進封裝後修復 (PPR)",
     "contract": "Cu-Cu 混合鍵合後不可逆介電層擊穿導通路徑（電阻依堆疊與程式化條件而異，非固定 <100 Ω 常數）；避免 eFuse 型電遷移回長，260°C 迴焊穩定性須依具名巨集驗證；為失效微凸塊與 TSV 通道提供 BIRA／hPPR 候選架構",
-    "nodeLens": "邏輯 CMOS Base Die 製程節點：TSMC 12FFC+/N3P、Samsung 4nm FinFET (SF4)、Micron 邏輯基板評估架構",
+    "nodeLens": "邏輯 CMOS Base Die 製程節點：TSMC N12／N3 選項、Samsung 4nm FinFET (SF4)、Micron 自製底座邏輯晶粒",
     "updateModel": "晶圓排序 (KGD)＋Cu-Cu 鍵合後 hPPR＋任務剖面動態 sPPR 內部 FuseBox 熔絲燒錄",
     "strongestFit": "HBM4 4/8/12/16-Hi 2048-bit 超寬介面（依 JEDEC JESD270-4）、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
     "boundary": "探針卡接觸力嚴格受限 (<=0.35 gf/pin，針痕深度 <=2.0 nm) 以保護 CMP 鍵合墊；需驗證至 125°C-150°C Tj 熱裕量",

@@ -87,8 +87,8 @@ export const HBM4_SYSTEM_PRESETS = {
   },
   micron_advanced_eval_8hi: {
     id: 'micron_advanced_eval_8hi',
-    nameZh: '美光 8-Hi 評估代工邏輯 (12nm 先進邏輯, 2048-bit PHY)',
-    nameEn: 'Micron 8-Hi Logic Evaluation (12nm Advanced Logic, 2048-bit PHY)',
+    nameZh: '假設情境：8-Hi 交晶圓代工 (12nm 邏輯, 2048-bit PHY)',
+    nameEn: 'Hypothetical 8-Hi Foundry Base Die (12nm Logic, 2048-bit PHY)',
     baseDieTech: 'tsmc_12nm',
     baseDieYield: 0.940,
     defaultStackLayers: 8,
@@ -96,8 +96,8 @@ export const HBM4_SYSTEM_PRESETS = {
     defaultPinCount: 5120,
     foundryVendor: 'hybrid',
     probeCardVendor: 'formfactor',
-    descZh: '美光由自研 DRAM 製程評估轉向晶圓代工先進邏輯 Base Die，FormFactor/旺矽混合測試評估。',
-    descEn: 'Micron evaluating transition from proprietary DRAM base die to outsourced advanced logic foundry, FormFactor/MPI hybrid testing.'
+    descZh: '假設 8-Hi 堆疊的 Base Die 交晶圓代工，用 FormFactor/旺矽混合測試。這不是美光的實際做法：美光 HBM4 的底座邏輯晶粒由自家製造。',
+    descEn: 'Assumes an 8-Hi stack with a foundry-made base die and FormFactor/MPI hybrid testing. This is not what Micron does: Micron makes its HBM4 base logic die in-house.'
   },
   hbm3e_legacy_dram_base: {
     id: 'hbm3e_legacy_dram_base',

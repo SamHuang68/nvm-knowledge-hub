@@ -172,7 +172,7 @@ const draftProfiles = [
     profile: 'HBM4 Logic Base Die 0-Mask AntiFuse Post-Packaging Repair',
     family: '0-Mask AntiFuse OTP + Advanced Packaging Post-Package Repair (PPR)',
     contract: 'Post-hybrid-bonding irreversible dielectric-breakdown conduction path (resistance depends on stack and programming conditions, not a fixed <100 Ω constant); avoids eFuse electromigration grow-back with 260°C reflow stability verified per macro; BIRA/hPPR candidate for failed micro-bumps & TSV lanes',
-    nodeLens: 'Logic CMOS Base Die nodes: TSMC 12FFC+/N3P, Samsung 4nm FinFET (SF4), Micron Logic Evaluation',
+    nodeLens: 'Logic CMOS Base Die nodes: TSMC N12 / N3 options, Samsung 4nm FinFET (SF4), Micron in-house base logic die',
     updateModel: 'Wafer sort (KGD) + Post-Cu-Cu bonding hPPR + dynamic mission-profile sPPR repair via internal FuseBox',
     strongestFit: 'HBM4 4/8/12/16-Hi 2048-bit Wide-IO (per JEDEC JESD270-4), 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair',
     boundary: 'Probe card contact force strictly bounded (<=0.35 gf/pin, scrub depth <=2.0 nm) to protect CMP pads; thermal margin verified up to 125°C-150°C Tj',

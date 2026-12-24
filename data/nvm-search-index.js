@@ -1206,10 +1206,10 @@ window.NVMTopicIndex = [
     "tags": "Attopsemi · I-fuse OTP Controlled-Electromigration (EM) Metal Fuse OTP I-fuse programs via controlled electromigration below the thermal-runaway rupture point at low voltage (1.7V–2.5V) with zero extra masks and no charge pumps; silicon-proven across 180nm, 22nm FDX, 12nm FinFET (Apr 2023, 4Kb < 0.02 mm2), and 7nm FinFET validation. Attopsemi I-fuse electromigration EM OTP 22FDX 12nm 7nm FinFET I-fuse® 以低於熱失控爆裂門檻的受控電遷移（EM）機制進行低壓編程（1.7V–2.5V），零額外光罩且免高壓電荷泵；已於 180nm、22nm FDX、12nm FinFET（2023 年 4 月，4Kb < 0.02 mm²）與 7nm FinFET 完成矽驗證。"
   },
   {
-    "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
-    "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Sidewall-Spacer Charge-Trapping MTP",
+    "title_zh": "NSCore · TwinBit™ Logic MTP · Zero-Mask Logic MTP (Gen-1 Sidewall Trapping / Gen-2 Pch Schottky)",
+    "title_en": "NSCore · TwinBit Logic MTP · Zero-Mask Logic MTP (Gen-1 Sidewall Trapping / Gen-2 Pch Schottky)",
     "url": "nvm-technology-atlas.html#company-nscore-twinbit-mtp",
-    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Sidewall-Spacer Charge-Trapping MTP TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。"
+    "tags": "NSCore · TwinBit Logic MTP Zero-Mask Logic MTP (Gen-1 Sidewall Trapping / Gen-2 Pch Schottky) TwinBit delivers zero-mask logic MTP in standard CMOS across 64-bit to 512K-bit: Gen-1 (180nm–55nm, >10,000 P/E cycles) uses sidewall-spacer charge trapping, while Gen-2 (40nm–22nm HKMG) uses a P-channel Schottky hot-carrier-injection (HCI) cell. NSCore TwinBit logic MTP sidewall spacer charge trapping 180nm 55nm 40nm 22nm HKMG TwinBit™ 在標準邏輯 CMOS 免加光罩下實現邏輯 MTP：Gen-1（180nm–55nm，>10,000 次 P/E）以側壁間隙壁（sidewall spacer）捕捉電荷進行熱載子寫抹，Gen-2（40nm–22nm HKMG）改採 P-channel Schottky 熱載子注入（HCI）單元；容量 64-bit 至 512K-bit。"
   },
   {
     "title_zh": "Floadia · LEE Flash G1 / G2 eFlash · Single-Poly SONOS FN-Tunneling Embedded Flash",
@@ -1221,7 +1221,7 @@ window.NVMTopicIndex = [
     "title_zh": "成都銳成芯微 Actt · LogicFlash® / SuperMTP® · Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
     "title_en": "Chengdu Actt · LogicFlash / SuperMTP · Single-Poly 2T1C Floating-Gate MTP / BCD eFlash",
     "url": "nvm-technology-atlas.html#company-actt-logicflash-mtp",
-    "tags": "Chengdu Actt · LogicFlash / SuperMTP Single-Poly 2T1C Floating-Gate MTP / BCD eFlash Chengdu Actt Microelectronics offers zero-mask single-poly 2T1C floating-gate LogicFlash MTP (CHEI program / FN erase, 10K–100K P/E) alongside +3-mask BCD LogicFlash Pro, automotive SuperMTP, and OTP spanning 180nm to 40nm. Actt Chengdu LogicFlash SuperMTP LogicEE single-poly 2T1C CHEI FN MTP BCD 成都銳成芯微（Chengdu Actt Microelectronics）提供標準邏輯零光罩 2T1C 浮閘 LogicFlash®（CHEI 寫入／FN 抹除，10K–100K P/E），以及 BCD 平台 +3 層光罩 LogicFlash Pro®、車規 SuperMTP® 與 OTP，涵蓋 180nm 至 40nm。"
+    "tags": "Chengdu Actt · LogicFlash / SuperMTP Single-Poly 2T1C Floating-Gate MTP / BCD eFlash Chengdu Actt Microelectronics offers LogicFlash MTP from 180nm to 55nm with 0–1 extra mask and up to 10,000 P/E cycles, alongside LogicEE EEPROM (up to 100K cycles) and LogicFlash Pro eFlash; automotive SuperMTP is still under development. The cell mechanism (2T1C floating gate, CHEI program / FN erase) and the +3 masks for LogicFlash Pro still need an original source. Actt Chengdu LogicFlash SuperMTP LogicEE single-poly 2T1C CHEI FN MTP BCD 成都銳成芯微（Chengdu Actt Microelectronics）的 LogicFlash® MTP 涵蓋 180nm–55nm，額外 0–1 道光罩，寫抹最多 10,000 次；另有 LogicEE® EEPROM（最多 100K 次）與 LogicFlash Pro® eFlash，車用 SuperMTP® 仍在開發中。單元機制（2T1C 浮閘、CHEI 寫入／FN 抹除）與 LogicFlash Pro® 的 +3 道光罩，原始出處待補。"
   },
   {
     "title_zh": "力旺 eMemory · NeoPUF · Zero-Mask Quantum-Tunneling PUF (Root of Entropy)",

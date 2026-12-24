@@ -2432,8 +2432,8 @@
                   </p>
                   <p style="margin: 0 0 8px;">
                     <strong style="color: #785021;"><span data-lang="zh">[性能與保持]</span><span data-lang="en">[Performance &amp; Retention]</span></strong>
-                    <span data-lang="zh">支援 10 萬次抹寫循環、-40°C ~ 150°C Tj 車規 Grade 1 認證；具備位元/字組級覆寫能力 (Bit-alterable)，擺脫傳統 Flash 大區塊抹除 (Block Erase) 的超長延遲。</span>
-                    <span data-lang="en">Supports 100K endurance cycles, AEC-Q100 Grade 1 (-40°C to +150°C Tj); offers bit/word-alterable writes, eliminating massive block-erase latency in legacy Flash.</span>
+                    <span data-lang="zh">TC48x 規格書（v1.0，2026-03-24）列出：程式記憶體每頁最多改寫 1,000 次，資料記憶體每頁最多 250,000 次；程式記憶體保持 20 年（Tj 110°C）；接面溫度 -40°C ~ 160°C，AEC-Q100 Grade 1。這些數字只適用這顆，其他 TC4x 型號要看各自的規格書。Infineon 2022 年公告說明 RRAM 支援逐位元寫入，不必先抹除整個區塊。</span>
+                    <span data-lang="en">The TC48x datasheet (v1.0, 2026-03-24) lists up to 1,000 rewrites per page for program memory and up to 250,000 per page for data memory; 20-year program-memory retention (Tj 110°C); junction temperature -40°C to 160°C; AEC-Q100 Grade 1. These figures apply to this part only; other TC4x parts need their own datasheets. Infineon's 2022 announcement says the RRAM supports bit-wise writes without a prior block erase.</span>
                   </p>
                   <p style="margin: 0;">
                     <strong style="color: #785021;"><span data-lang="zh">[下游系統]</span><span data-lang="en">[Downstream Systems]</span></strong>
@@ -2443,7 +2443,7 @@
                   <p style="margin: 8px 0 0; font-size: 0.78rem;">
                     <a href="memory-evidence.html#evidence-V16" style="color: #785021; text-decoration: underline;">
                       <span data-lang="zh">檢視 Infineon TC4x 28nm eRRAM 一手官方規格證據 (V16) ↗</span>
-                      <span data-lang="en">Review Infineon TC4x 28nm eRRAM Primary Datasheet (V16) ↗</span>
+                      <span data-lang="en">Review Infineon TC4x 28nm eRRAM Primary Evidence (V16) ↗</span>
                     </a>
                   </p>
                 </div>
@@ -2614,7 +2614,7 @@
         <span class="hub-footer-badge"><span data-lang="zh">Grade 0（Ta −40~+150°C）· Tj 175°C 依特定規格書</span><span data-lang="en">Grade 0 (Ta −40~+150°C) · Tj 175°C per named datasheet</span></span>
         <span class="hub-footer-badge"><span data-lang="en">ISO 26262 ASIL context (SEooC) · not certified Ready</span><span data-lang="zh">ISO 26262 ASIL 範圍（SEooC）· 未取得 Ready 認證</span></span>
         <span class="hub-footer-badge"><span data-lang="en">Vector Patch CAM</span><span data-lang="zh">向量修補 CAM</span></span>
-        <span class="hub-footer-badge"><span data-lang="en">TEM Invisibility</span><span data-lang="zh">TEM 不可見性</span></span>
+        <span class="hub-footer-badge"><span data-lang="en">Physical Read: High Cost, Not Invisible</span><span data-lang="zh">實體讀取：成本高，並非看不到</span></span>
         <span class="hub-footer-badge"><span data-lang="en">Differential Current Read (DPA Attenuation)</span><span data-lang="zh">差動電流讀取（降低 DPA 訊號）</span></span>
       </div>
 

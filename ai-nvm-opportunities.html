@@ -1201,8 +1201,8 @@
               <span data-lang="en">HBM4 Base Die Migration to Advanced Logic<br><em>The eNVM Repair Revolution &amp; Probe Card Value Chain Shift</em></span>
             </h3>
             <p class="hbm4-evolution-lede">
-              <span data-lang="zh">到 HBM3E 為止，堆疊最底層的 Base Die（底座晶粒）均採用 DRAM 製程，由記憶體 IDM 原廠（SK 海力士、三星、美光）內部自行生產。HBM4 迎來半導體架構顛覆：Base Die 全面改採先進邏輯製程（三星自家代工 4nm、SK 海力士委託台積電 12nm/3nm、美光積極評估導入晶圓代工），實質蛻變為一顆具備 2048-bit 超寬 PHY 的小型邏輯晶片 (Mini-SoC)。這不僅重塑了晶粒內嵌 NVM 的修復 (Repair) 物理與良率防禦鏈，更引發晶圓測試 (Wafer Sort) 採購權力大移轉，帶動探針卡需求從傳統記憶體探針卡廠流向先進邏輯探針卡生態系。</span>
-              <span data-lang="en">Up to HBM3E, the bottom Base Die (buffer die) utilized DRAM process technologies manufactured in-house by memory IDMs (SK Hynix, Samsung, Micron). HBM4 introduces a structural paradigm shift: the Base Die transitions completely to advanced logic processes (Samsung in-house 4nm foundry, SK Hynix partnering with TSMC 12nm/3nm, Micron evaluating logic foundries), effectively evolving into a high-performance mini-logic SoC with a 2048-bit ultra-wide PHY. This revolutionizes embedded NVM redundancy repair physics and triggers a massive wafer test procurement shift, transferring probe card demand from memory suppliers to advanced logic testing leaders.</span>
+              <span data-lang="zh">到 HBM3E 為止，堆疊最底層的 Base Die（底座晶粒）均採用 DRAM 製程，由記憶體 IDM 原廠（SK 海力士、三星、美光）內部自行生產。到 HBM4，三家的做法開始分開：三星自家代工 4nm；SK 海力士與台積電合作，採台積電先進邏輯製程；美光 HBM4 的底座邏輯晶粒由自家設計與製造，並已在 2026 年量產，到 HBM4E 才改用晶圓代工。Base Die 因此成為具備 2048-bit 超寬 PHY 的小型邏輯晶片 (Mini-SoC)。這不僅重塑了晶粒內嵌 NVM 的修復 (Repair) 物理與良率防禦鏈，更引發晶圓測試 (Wafer Sort) 採購權力大移轉，帶動探針卡需求從傳統記憶體探針卡廠流向先進邏輯探針卡生態系。</span>
+              <span data-lang="en">Up to HBM3E, the bottom Base Die (buffer die) utilized DRAM process technologies manufactured in-house by memory IDMs (SK Hynix, Samsung, Micron). At HBM4 the three suppliers take different routes: Samsung uses its own 4nm foundry; SK Hynix partners with TSMC on an advanced logic process; Micron designs and manufactures its HBM4 base logic die in-house, in volume production since 2026, and moves to a foundry base die only at HBM4E. The Base Die thereby becomes a mini-logic SoC with a 2048-bit ultra-wide PHY. This revolutionizes embedded NVM redundancy repair physics and triggers a massive wafer test procurement shift, transferring probe card demand from memory suppliers to advanced logic testing leaders.</span>
             </p>
           </header>
 
@@ -1217,8 +1217,8 @@
                 <span data-lang="en">From DRAM Buffer Die to Mini-Logic SoC</span>
               </h4>
               <p>
-                <span data-lang="zh">HBM4 匯流排寬度自 1024-bit 倍增至 2048-bit，為克服巨量 I/O 能耗、信號偏斜與散熱挑戰，Base Die 正式脫離 DRAM 產線，全面導入先進邏輯代工製程。</span>
-                <span data-lang="en">HBM4 doubles the interface from 1024-bit to 2048-bit. To overcome interconnect energy, signal skew, and thermal dissipation limits, the Base Die departs DRAM fabs and adopts advanced logic foundry processes.</span>
+                <span data-lang="zh">HBM4 匯流排寬度自 1024-bit 倍增至 2048-bit，為克服巨量 I/O 能耗、信號偏斜與散熱挑戰，Base Die 改用邏輯製程；由自家製造還是交給晶圓代工，三家做法不同。</span>
+                <span data-lang="en">HBM4 doubles the interface from 1024-bit to 2048-bit. To overcome interconnect energy, signal skew, and thermal dissipation limits, the Base Die moves to a logic process; whether it is made in-house or at a foundry differs by supplier.</span>
               </p>
               <ul class="hbm4-pillar-bullets">
                 <li>
@@ -1228,13 +1228,13 @@
                 </li>
                 <li>
                   <strong><span data-lang="zh">SK 海力士 (SK Hynix)：</span><span data-lang="en">SK Hynix:</span></strong>
-                  <span data-lang="zh">策略結盟台積電 (TSMC)，第一代採 12nm (N12FFC+)，下一代邁入 3nm (N3E/N3P) 級極致能效節點。</span>
-                  <span data-lang="en">Partners with TSMC, starting on 12nm (N12FFC+) and advancing to 3nm class (N3E/N3P) nodes.</span>
+                  <span data-lang="zh">自 HBM4 起與台積電 (TSMC) 合作，Base Die 採先進邏輯製程。台積電公開的 HBM4 Base Die 選項有 <a href="https://pr.tsmc.com/english/news/3228" target="_blank" rel="noopener noreferrer">N12 與 N3 ↗</a>；SK 海力士用哪一個，未找到第一方說法。</span>
+                  <span data-lang="en">Partners with TSMC from HBM4 onward, using an advanced logic process for the Base Die. TSMC publicly offers <a href="https://pr.tsmc.com/english/news/3228" target="_blank" rel="noopener noreferrer">N12 and N3 ↗</a> for HBM4 base dies; no first-party statement was found on which one SK Hynix uses.</span>
                 </li>
                 <li>
                   <strong><span data-lang="zh">美光 (Micron)：</span><span data-lang="en">Micron:</span></strong>
-                  <span data-lang="zh">延續自研製程評估，並積極對接外部先進邏輯代工生態系。</span>
-                  <span data-lang="en">Evaluates in-house DRAM baselines while actively qualifying external logic foundries.</span>
+                  <span data-lang="zh">HBM4 的底座邏輯晶粒由自家設計與製造，2026 年已量產（<a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm" target="_blank" rel="noopener noreferrer">FY2026 年報 ↗</a>）；HBM4E 改用晶圓代工的底座晶粒。</span>
+                  <span data-lang="en">Designs and manufactures its HBM4 base logic die in-house, in volume production in 2026 (<a href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm" target="_blank" rel="noopener noreferrer">FY2026 annual report ↗</a>); HBM4E moves to a foundry base die.</span>
                 </li>
               </ul>
             </article>
@@ -1343,8 +1343,8 @@
               <thead>
                 <tr>
                   <th scope="col"><span data-lang="zh">比較架構維度</span><span data-lang="en">Comparison Dimension</span></th>
-                  <th scope="col"><span data-lang="zh">HBM3E 世代 (現行量產標準)</span><span data-lang="en">HBM3E Generation (Current Volume)</span></th>
-                  <th scope="col"><span data-lang="zh">HBM4 世代 (先進邏輯顛覆)</span><span data-lang="en">HBM4 Generation (Advanced Logic Shift)</span></th>
+                  <th scope="col"><span data-lang="zh">HBM3E 世代 (量產中)</span><span data-lang="en">HBM3E Generation (In Volume)</span></th>
+                  <th scope="col"><span data-lang="zh">HBM4 世代 (2026 年起量產)</span><span data-lang="en">HBM4 Generation (In Volume From 2026)</span></th>
                   <th scope="col"><span data-lang="zh">半導體產業鏈與測試意涵</span><span data-lang="en">Supply Chain &amp; Testing Implications</span></th>
                 </tr>
               </thead>
@@ -1352,14 +1352,14 @@
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">Base Die 製程技術</span><span data-lang="en">Base Die Process Node</span></strong></th>
                   <td><span data-lang="zh">DRAM 專用製程 (1-alpha / 1-beta DRAM)</span><span data-lang="en">DRAM Process (1-alpha / 1-beta DRAM)</span></td>
-                  <td><span data-lang="zh">先進邏輯代工製程 (4nm / 12nm / 3nm FinFET/GAA)</span><span data-lang="en">Advanced Logic Foundry (4nm / 12nm / 3nm FinFET/GAA)</span></td>
+                  <td><span data-lang="zh">邏輯製程：三星 4nm；台積電提供 N12／N3（各客戶用哪個，未找到第一方說法）；美光自製，節點未揭露</span><span data-lang="en">Logic process: Samsung 4nm; TSMC offers N12 / N3 (no first-party statement on each customer's choice); Micron in-house, node not disclosed</span></td>
                   <td><span data-lang="zh">Base Die 實質升級為小型邏輯 SoC，具備高速計算能力</span><span data-lang="en">Base die evolves into a mini-SoC with logic compute capability</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">晶圓代工與製造方</span><span data-lang="en">Wafer Manufacturing Source</span></strong></th>
                   <td><span data-lang="zh">記憶體 IDM 原廠內部晶圓廠 (In-house Memory Fabs)</span><span data-lang="en">In-house Memory IDM Fabs (SK Hynix, Samsung, Micron)</span></td>
-                  <td><span data-lang="zh">純晶圓代工廠與代工部門 (TSMC、Samsung Foundry)</span><span data-lang="en">Pure-play Foundries (TSMC for SK Hynix, Samsung Foundry)</span></td>
-                  <td><span data-lang="zh">晶圓生產權力自記憶體部門轉移至全球代工雙雄</span><span data-lang="en">Manufacturing shifts from memory divisions to top foundries</span></td>
+                  <td><span data-lang="zh">依供應商不同：SK 海力士交台積電、三星交自家代工、美光自製（HBM4E 改代工）</span><span data-lang="en">Differs by supplier: TSMC for SK Hynix, Samsung Foundry for Samsung, in-house for Micron (foundry from HBM4E)</span></td>
+                  <td><span data-lang="zh">部分底座晶粒的生產由記憶體部門轉到晶圓代工，不是全部</span><span data-lang="en">Part of base-die manufacturing moves from memory divisions to foundries, not all of it</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">匯流排介面寬度</span><span data-lang="en">Interface Bus Width</span></strong></th>
@@ -1376,8 +1376,8 @@
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">晶圓測試 (Wafer Sort) 採購方</span><span data-lang="en">Wafer Sort Procurement</span></strong></th>
                   <td><span data-lang="zh">記憶體廠採購部門 (SK 海力士、三星、美光)</span><span data-lang="en">Memory IDM Procurement Divisions</span></td>
-                  <td><span data-lang="zh">晶圓代工廠與高階 Fabless 客戶 (TSMC、Samsung Foundry、CSP)</span><span data-lang="en">Logic Foundries (TSMC, Samsung Foundry) &amp; Hyperscale Fabless</span></td>
-                  <td><span data-lang="zh">採購決策方轉向邏輯生態系，資格認證由台積電/三星主導</span><span data-lang="en">Procurement moves to logic ecosystem under TSMC/Samsung qualification</span></td>
+                  <td><span data-lang="zh">交代工的底座晶粒：晶圓代工廠與客戶 (TSMC、Samsung Foundry)；自製者仍由記憶體廠採購</span><span data-lang="en">Foundry-made base dies: foundries and customers (TSMC, Samsung Foundry); in-house base dies stay with the memory maker</span></td>
+                  <td><span data-lang="zh">採購方可能轉向邏輯生態系；是否全面移轉，公開資料不能證明（V11）</span><span data-lang="en">Procurement may move toward the logic ecosystem; public sources do not prove a universal shift (V11)</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><strong><span data-lang="zh">測試探針卡類型</span><span data-lang="en">Probe Card Technology Class</span></strong></th>
@@ -1454,7 +1454,7 @@
                   <option value="sk_hynix_tsmc_12nm_16hi" selected>SK Hynix 16-Hi (TSMC 12nm, 2048-bit PHY)</option>
                   <option value="samsung_foundry_4nm_12hi">Samsung 12-Hi (In-house 4nm FinFET / SF4, 2048-bit)</option>
                   <option value="sk_hynix_tsmc_3nm_nextgen">Next-Gen HBM4E 16-Hi (TSMC 3nm N3P, 2048-bit)</option>
-                  <option value="micron_advanced_eval_8hi">Micron 8-Hi Logic Evaluation (12nm Advanced Logic)</option>
+                  <option value="micron_advanced_eval_8hi">Hypothetical 8-Hi Foundry Base Die (12nm; not Micron's actual HBM4)</option>
                   <option value="hbm3e_legacy_dram_base">Legacy HBM3E 8-Hi (DRAM Process Base Die Baseline)</option>
                 </select>
               </div>
