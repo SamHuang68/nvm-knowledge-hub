@@ -3,7 +3,7 @@
 // 1. 預設跟隨系統：prefers-color-scheme 為 light 時是日間，dark 時是夜間；按鈕 aria-pressed 一致。
 // 2. 點擊切換後記住選擇（重新載入仍是同一模式），且選擇優先於系統偏好。
 // 3. 夜間只多覆蓋層：body 與頁首計算底色、文字色與日間相同；覆蓋層不攔截點擊（pointer-events:none）。
-// 4. 按鈕標籤隨語言切換；文獻頁切換日／夜不觸發整頁巡檢（HubLiteraturePaper.stats.full 不變）。
+// 4. 按鈕標籤隨語言切換，且不被其他腳本覆寫（與 title 相同）；文獻頁切換日／夜不觸發整頁巡檢（HubLiteraturePaper.stats.full 不變）。
 // 5. 版面：17 頁 × 中英 × 7 種寬度，按鈕可見、不超出視窗、不與頁首其他控制項重疊。
 import path from 'node:path';
 import {chromium} from 'playwright';
@@ -11,7 +11,7 @@ import {startTestServer} from './test-server.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pages = process.argv[2] ? process.argv[2].split(',') : ['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html',
-  'whitepaper/index.html', 'briefing/index.html', 'technology-comparison.html', 'memory-physics.html', 'sram-repair.html', '404.html'];
+  'whitepaper/index.html', 'briefing/index.html', 'technology-comparison.html', 'memory-physics.html', 'sram-repair.html', '404.html', 'iot-mcu-envm.html', 'secure-storage.html'];
 const server = await startTestServer(root);
 const browser = await chromium.launch({headless: true});
 const failures = [];
@@ -20,7 +20,7 @@ const state = page => page.evaluate(() => {
   const header = b?.closest('header');
   const colors = el => el && [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join(' ');
   const overlay = getComputedStyle(document.documentElement, '::after');
-  return {theme: document.documentElement.dataset.theme, pressed: b?.getAttribute('aria-pressed'), label: b?.getAttribute('aria-label'),
+  return {theme: document.documentElement.dataset.theme, pressed: b?.getAttribute('aria-pressed'), label: b?.getAttribute('aria-label'), title: b?.title,
     body: colors(document.body), header: colors(header), overlay: overlay.content !== 'none' && overlay.display !== 'none',
     overlayPointer: overlay.pointerEvents, fullScans: window.HubLiteraturePaper?.stats.full ?? null};
 });
@@ -37,6 +37,7 @@ for (const file of pages) {
     const expected = scheme === 'dark' ? 'night' : 'day';
     if (first.theme !== expected) fail(`系統偏好 ${scheme} 時應為 ${expected}，實際 ${first.theme}`);
     if (first.pressed !== String(expected === 'night')) fail(`系統偏好 ${scheme} 時 aria-pressed=${first.pressed}`);
+    if (first.label !== first.title) fail(`按鈕標籤被覆寫：${first.label}（應為 ${first.title}）`);
     if (first.overlay !== (expected === 'night')) fail(`${expected} 覆蓋層狀態錯誤`);
     if (scheme === 'light') {
       await page.click('#themeToggle');
@@ -62,6 +63,8 @@ for (const file of pages) {
     } else {
       // 系統為深色但使用者選了日間：選擇優先。
       await page.click('#themeToggle');
+      const chosen = await state(page);
+      if (chosen.theme !== 'day' || chosen.pressed !== 'false') fail(`系統深色時點擊後按鈕狀態不符：${chosen.theme}／aria-pressed=${chosen.pressed}`);
       await page.reload({waitUntil: 'load'});
       await page.waitForTimeout(300);
       const kept = await state(page);
@@ -73,7 +76,7 @@ for (const file of pages) {
 }
 // 5. 版面：所有含按鈕的頁面 × 中英 × 常見寬度，按鈕在視窗內、可見，且不與頁首其他按鈕或連結重疊。
 const layoutPages = process.argv[2] ? pages : [...new Set([...pages, 'ai-nvm-opportunities.html', 'automotive-nvm.html',
-  'iot-mcu-envm.html', 'memory-evidence.html', 'oip-secure-storage.html', 'secure-storage.html', 'security-assurance.html', 'specialty-nvm.html'])];
+  'memory-evidence.html', 'oip-secure-storage.html', 'security-assurance.html', 'specialty-nvm.html'])];
 for (const file of layoutPages) for (const language of ['en', 'zh']) for (const width of [320, 360, 390, 768, 1024, 1280, 1440]) {
   const context = await browser.newContext({serviceWorkers: 'block', viewport: {width, height: 800}});
   await context.addInitScript(value => { try { localStorage.setItem('nvm-hub-language', value); } catch {} }, language);

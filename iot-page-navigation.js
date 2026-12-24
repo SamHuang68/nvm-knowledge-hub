@@ -1,8 +1,7 @@
-// IoT 專題只初始化本頁導覽、主題與閱讀進度；語言狀態由 HubLanguage 管理。
+// IoT 專題只初始化本頁導覽與閱讀進度；語言與日夜模式由 site-language.js 管理。
 document.addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('#menuToggle');
   const nav = document.querySelector('#primaryNav');
-  const theme = document.querySelector('#themeToggle');
   const language = () => window.HubLanguage?.get() || 'en';
   const setMenu = (open, restoreFocus = false) => {
     nav?.classList.toggle('open', open);
@@ -45,10 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  theme?.addEventListener('click', () => theme.setAttribute('aria-pressed', String(document.body.classList.toggle('light-mode'))));
   const syncLanguage = () => {
     setMenu(nav?.classList.contains('open') || false);
-    theme?.setAttribute('aria-label', language() === 'zh' ? '切換顯示主題' : 'Toggle display theme');
   };
   window.addEventListener('hub:language-change', syncLanguage);
   const progress = document.querySelector('#readingProgress');

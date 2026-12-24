@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "c8edf667062dfba5a87d",
+  "version": "0efb363f2d88522c8cd4",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -194,7 +194,7 @@ self.NVMOfflineManifest = {
     "ai-nvm.css": "f8830e9ff78f84e4810cbe9de70bf331c3659cb013c9adaf2a114b3fecba35aa",
     "ai-nvm.js": "a51a6ab74b0e708b54b5d3af200575f275efe0d14e435b02332a300d99cc4654",
     "antifuse-puf-entropy-health-monitor.js": "25ac19e2c35b64198d813a0a71f4d6b5ed05d40cb12b4be9d71361dc422c3b09",
-    "app.js": "82e6242975b5018218d4dba0aac0c5f5054bd288ab05248903bb8d0249d334cd",
+    "app.js": "1e35bb3ff87703ee8095ff17f8c5bcdd9c1a155a2598995ebcb5ce0452ea29ac",
     "assets/apple-touch-icon.png": "ff5ad64c71b4c26eae7c4ca4b8f293401cd1771e1d94e53e6b2176e7add13d24",
     "assets/favicon.svg": "46d82af3536edb9db30affcc8140a53fd0f4a2bde9f73e08bd40d438951560ab",
     "assets/icon-192.png": "73c9f6c56e99f3e9095a322bba24629efdffae147307cc629a6d0c93f1859ae8",
@@ -271,7 +271,7 @@ self.NVMOfflineManifest = {
     "iot-energy-tradeoff-calculator.js": "119f50db9902d76550b6914fb5252367d38d5308870ae944e65d308cda4196fa",
     "iot-mcu-envm.html": "5ac76fb173d31f0ebb635ed8a55024cd3b861b493ca65a1261a14ab9ea4735c5",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
-    "iot-page-navigation.js": "e73be5032580e90e32ad6479a4a1563707c6e721d0574bcb9d8e36fc103230e2",
+    "iot-page-navigation.js": "4f267fc1e9a9721109aa9e3b60a1443666815da8956dd4698a371abf91ac64fa",
     "iot-subthreshold-ser-simulator.js": "087f721c2522facaefdc31d0ce74f04836d857663a4af2719448c0def59a28b7",
     "ip-architect-arrhenius-auto-extrapolator.js": "ceb3e0a4726a8555f5d761f7421871a861172b34e3e218589fbe08052f4cea81",
     "ip-architect-ate-test-cost-calculator.js": "63b8c19984d37f0dc788fc4cf6b24f141c8dbb81d635d992d88170d60bfe0c2c",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43530110
+  "totalBytes": 43529383
 };
