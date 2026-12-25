@@ -23,7 +23,7 @@
 .nvm-entity-nav .nvm-vendor-nav-title {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
   color: #17425e;
   text-transform: uppercase;
 }
@@ -86,7 +86,7 @@
   font-size: 12px;
   font-weight: 700;
   color: #087f86;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   text-transform: uppercase;
 }
 
@@ -348,7 +348,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 13px;
   font-weight: 700;
   color: #087f86;
@@ -435,7 +435,7 @@
 }
 
 .nvm-patent-badge-pill {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 3px;
@@ -535,7 +535,7 @@
 }
 
 .nvm-legend-dot {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .nvm-legend-active {
@@ -653,7 +653,7 @@
   font-size: 12px;
   font-weight: 800;
   color: #94651a;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -760,7 +760,7 @@
 }
 
 .nvm-timeline-period span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 14px;
   font-weight: 800;
   color: #087f86;
@@ -899,7 +899,7 @@
   justify-content: center;
   min-width: 24px;
   min-height: 24px;
-  font-size: 11px;
+  font-size: 12px;
   color: #087f86;
   background: #f5fafb;
   border: 1px solid #c8dbe6;
@@ -949,7 +949,7 @@
 }
 
 .nvm-landscape-source-state {
-  font-size: 11px;
+  font-size: 12px;
   color: #456171;
   font-weight: 600;
 }
@@ -961,8 +961,8 @@
 }
 
 .nvm-landscape-vendor-no {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
   color: #087f86;
   background: #e3f1f3;
@@ -1005,8 +1005,8 @@
 
 .nvm-landscape-patent-badge {
   display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 600;
   color: #087f86;
   background: #edf6f8;
@@ -1181,7 +1181,7 @@
 .nvm-tier-legacy-front-verified { background: #f3f7f2; color: #26532c; border: 1px solid #bed6bd; }
 .nvm-tier-legacy-unverified { background: #fbf4e7; color: #765218; border: 1px solid #e4cca0; }
 .nvm-reread-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 3px; line-height: 1.4; background: #fff8eb; color: #7a5315; border: 1px solid #e0be83; max-width: 100%; overflow-wrap: anywhere; }
-[data-map-source-counts] dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 16px; margin: 12px 0; }
+[data-map-source-counts] dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px 16px; margin: 12px 0; }
 [data-map-source-counts] dt { font-size: .8rem; color: #456171; }
 [data-map-source-counts] dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 700; color: #0f4c5c; }
 .nvm-map-results-summary { font-size: .88rem; font-weight: 600; color: #315a69; margin: 6px 0 10px; }
@@ -1260,7 +1260,7 @@
 @media (max-width: 700px) {
   .nvm-map-header { display: block; padding: 20px; }
   .nvm-map-stats { grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; margin-top: 20px; }
-  .nvm-map-stats dt { font-size: .65rem; min-height: 2.8em; }
+  .nvm-map-stats dt { font-size: .75rem; min-height: 2.8em; }
   .nvm-map-stats dd { font-size: 1.6rem; }
   .nvm-map-controls { padding: 14px; gap: 12px; }
   #patent-maps .nvm-map-controls { grid-template-columns: minmax(0, 1fr); }

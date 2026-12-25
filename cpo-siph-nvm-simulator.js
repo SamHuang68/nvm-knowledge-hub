@@ -557,7 +557,7 @@ export function initCpoSiphSimulator(rootSelector = '#cpo-siph-simulator-root') 
     const exportBtn = document.createElement('button');
     exportBtn.id = 'cpo-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.dataset.language || document.documentElement.lang || 'zh').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出 CPO 微環調諧 CSV' : '📥 Export CPO SiPh CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '匯出 CPO 光學微環調諧數值資料集為 CSV 檔案' : 'Export CPO optical micro-ring tuning metrics dataset as CSV file');

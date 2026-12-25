@@ -139,8 +139,8 @@ html body .lens-vertical-rail:is(:hover, :focus-within, .is-open) .rail-header {
 html body .lens-vertical-rail .rail-title {
   opacity: 0.94 !important;
   color: #334155 !important;
-  font: 700 10px/1.2 'IBM Plex Mono', Inter, 'Noto Sans TC', sans-serif !important;
-  letter-spacing: 0.06em !important;
+  font: 700 12px/1.2 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em)) !important;
   white-space: nowrap !important;
 }
 html body .lens-vertical-rail .rail-tag {
@@ -151,7 +151,7 @@ html body .lens-vertical-rail .rail-tag {
   border: 1px solid rgba(13, 148, 136, 0.28) !important;
   border-radius: 999px !important;
   padding: 1px 6px !important;
-  font: 700 9.5px/1.2 'IBM Plex Mono', monospace !important;
+  font: 700 12px/1.2 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
   white-space: nowrap !important;
 }
 html body .lens-vertical-rail .rail-tag::after,
@@ -223,14 +223,27 @@ html body .lens-vertical-rail :is(.lens-node-item, .nav-pill) .lens-info {
 
 html body .lens-vertical-rail :is(.lens-node-item, .nav-pill) .lens-name,
 html body .studio-layout aside.lens-vertical-rail .hub-nav-pills .lens-node-item .lens-name {
-  font-size: 11px !important;
-  line-height: 1.2 !important;
+  font-size: 12px !important;
+  line-height: 1.08 !important;
   font-weight: 500 !important;
   color: inherit !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-  display: block !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-wrap: balance;
+}
+
+/* 章名裡寫了 <wbr> 分詞提示的，寬螢幕上只在提示處換行，不把一個詞拆成兩行。
+   窄於 1280px 時每格只放得下三個字，照提示斷反而要三行，所以不套用。 */
+@media (min-width: 1280px) {
+  html[data-language="zh"] body .lens-vertical-rail :is(.lens-node-item, .nav-pill) .lens-name:has(wbr) {
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
 }
 
 html body .lens-vertical-rail :is(.lens-node-item, .nav-pill) .lens-badge {
@@ -241,7 +254,7 @@ html body .lens-vertical-rail :is(.lens-node-item, .nav-pill) .lens-badge {
   border-radius: 4px !important;
   min-width: 20px !important;
   padding: 1px 4px !important;
-  font: 700 9.5px/1.2 'IBM Plex Mono', monospace !important;
+  font: 700 12px/1.2 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
   text-align: center !important;
   flex-shrink: 0 !important;
 }

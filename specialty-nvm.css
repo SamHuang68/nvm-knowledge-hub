@@ -21,7 +21,7 @@
   --spec-text-main: #0f172a;
   --spec-text-muted: #334155;
   --spec-text-dim: #475569;
-  --spec-mono: 'IBM Plex Mono', Consolas, monospace;
+  --spec-mono: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   --spec-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
   --spec-glow: 0 4px 16px rgba(248, 250, 252, 0.96);
 }
@@ -59,9 +59,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
-  letter-spacing: 0.18em;
+  letter-spacing: min(0.18em,var(--hub-track-cap,1em));
   color: var(--spec-amber);
   background: rgba(196, 165, 116, 0.1);
   border: 1px solid rgba(196, 165, 116, 0.35);
@@ -135,7 +135,7 @@
 
 .pill-number {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--spec-amber);
   background: rgba(248, 250, 252, 0.96);
@@ -171,8 +171,8 @@
   left: 12px;
   z-index: 2;
   font-family: var(--spec-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: #785021;
   background: rgba(248, 250, 252, 0.96);
   padding: 3px 8px;
@@ -201,9 +201,9 @@
   background: rgba(248, 250, 252, 0.96);
   border-top: 1px solid var(--spec-line);
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--spec-aqua);
-  letter-spacing: 0.09em;
+  letter-spacing: min(0.09em,var(--hub-track-cap,1em));
   text-align: center;
 }
 
@@ -262,9 +262,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: var(--spec-cyan);
   background: rgba(176, 138, 91, 0.08);
   border: 1px solid rgba(176, 138, 91, 0.28);
@@ -296,7 +296,7 @@
 /* Metric Callout Tiles Bar */
 .metric-tiles-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 10px;
   margin: 34px 0 46px;
 }
@@ -332,9 +332,9 @@
 
 .metric-tile-label {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: #475569;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -369,14 +369,14 @@
 
 .tag-accent {
   font-family: var(--spec-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--spec-amber);
   background: rgba(255, 157, 92, 0.12);
   border: 1px solid rgba(255, 157, 92, 0.35);
   padding: 4px 10px;
   border-radius: 3px;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 /* Silicon Cards Grid */
@@ -462,7 +462,7 @@
 
 .spec-chip-k {
   font-family: var(--spec-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--spec-cyan);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -481,7 +481,7 @@
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--spec-aqua);
   letter-spacing: 0.03em;
 }
@@ -509,9 +509,9 @@
 
 .callout-badge {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: var(--spec-amber);
   background: rgba(255, 157, 92, 0.15);
   border: 1px solid rgba(255, 157, 92, 0.4);
@@ -576,9 +576,9 @@
 .evo-phase {
   display: inline-block;
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   padding: 3px 8px;
   border-radius: 3px;
   margin-bottom: 12px;
@@ -677,9 +677,9 @@
 
 .stat-label {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: #475569;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   text-transform: uppercase;
 }
 
@@ -767,7 +767,7 @@
   border: 1px solid rgba(196, 165, 116, 0.2);
   border-radius: 0 0 4px 4px;
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--spec-aqua);
   padding: 12px 14px;
   height: 90px;
@@ -801,14 +801,14 @@
 
 .card-grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 24px;
   align-items: stretch;
 }
 
 .card-grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 22px;
   align-items: stretch;
 }
@@ -876,9 +876,9 @@
 
 .comparison-header .kicker-tag {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
-  letter-spacing: 0.14em;
+  letter-spacing: min(0.14em,var(--hub-track-cap,1em));
   color: var(--spec-aqua);
   text-transform: uppercase;
 }
@@ -933,10 +933,10 @@
   background: #f8fafc;
   color: var(--spec-aqua);
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.03em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   padding: 12px 14px;
   text-align: left;
@@ -953,7 +953,7 @@
 /* 繁體中文表頭字體平衡微調 */
 html[data-language="zh"] .data-table thead th {
   font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -1090,7 +1090,7 @@ html[data-language="zh"] .data-table thead th {
   }
   .card-grid-2,
   .card-grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 10px;
   }
   .foundry-grid {
@@ -1104,7 +1104,7 @@ html[data-language="zh"] .data-table thead th {
   }
   .data-table thead th {
     padding: 11px 12px;
-    font-size: 9.5px;
+    font-size: 12px;
   }
   .data-table tbody td {
     padding: 10px 12px;
@@ -1114,7 +1114,7 @@ html[data-language="zh"] .data-table thead th {
     font-size: 12px;
   }
   .data-table tbody td:last-child {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }
 
@@ -1271,10 +1271,10 @@ html[data-language="zh"] .data-table thead th {
 
 .specialty-research-meta .meta-item span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   color: #8faab0;
   line-height: 1.45;
 }
@@ -1302,9 +1302,9 @@ html[data-language="zh"] .data-table thead th {
 
 .formula-badge {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   padding: 3px 8px;
   background: rgba(196, 165, 116, 0.15);
   color: var(--spec-aqua);
@@ -1341,7 +1341,7 @@ html[data-language="zh"] .data-table thead th {
   display: block;
   margin-top: 6px;
   color: #475569;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1353,10 +1353,10 @@ html[data-language="zh"] .data-table thead th {
 
 .contract-tag {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--spec-amber);
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   margin-bottom: 8px;
 }
 
@@ -1440,11 +1440,11 @@ html[data-language="zh"] .data-table thead th {
 
 .stepper-sub {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #8faab0;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
 }
 
 .stepper-node-card {
@@ -1457,10 +1457,10 @@ html[data-language="zh"] .data-table thead th {
 .stepper-node-card .node-tag {
   display: inline-block;
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--spec-amber);
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   margin-bottom: 4px;
 }
 
@@ -1473,7 +1473,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .stepper-node-card p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: #334155;
   margin: 0;
@@ -1539,7 +1539,7 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 4px 10px;
   border-radius: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 /* =========================================================
@@ -1598,7 +1598,7 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid rgba(196, 165, 116, 0.35);
   color: var(--spec-aqua);
   padding: 6px 12px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .lab-btn.btn-toggle:hover {
@@ -1618,9 +1618,9 @@ html[data-language="zh"] .data-table thead th {
 .terminal-title {
   margin-left: 8px;
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   color: #785021;
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
 }
 
 .fusebox-register-map {
@@ -1642,7 +1642,7 @@ html[data-language="zh"] .data-table thead th {
 
 .fusebox-title {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #c9f5e7;
   letter-spacing: 0.04em;
@@ -1650,7 +1650,7 @@ html[data-language="zh"] .data-table thead th {
 
 .fusebox-status {
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.08);
@@ -1684,7 +1684,7 @@ html[data-language="zh"] .data-table thead th {
   border-radius: 3px;
   border: 1px solid rgba(196, 165, 116, 0.08);
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .fuse-idx {
@@ -1697,7 +1697,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .fuse-state {
-  font-size: 8.5px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 2px;
   font-weight: 700;
@@ -1727,9 +1727,7 @@ html[data-language="zh"] .data-table thead th {
    ========================================================= */
 
 .text-gradient-cyan {
-  background: linear-gradient(90deg, #8a6a42, #8a6a42, #c4a574);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #785021;
   display: inline;
 }
 
@@ -1738,9 +1736,9 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   gap: 10px;
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: min(0.14em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   color: #8a6a42;
   background: rgba(6, 182, 212, 0.08);
@@ -1813,15 +1811,15 @@ html[data-language="zh"] .data-table thead th {
 
 .stat-strip-card .stat-label {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #475569;
   margin-top: 4px;
 }
 
 .stat-strip-card .stat-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   margin-top: 6px;
   font-weight: 500;
 }
@@ -1841,10 +1839,10 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   gap: 8px;
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   padding: 4px 12px;
   border-radius: 4px;
   background: rgba(6, 182, 212, 0.12);
@@ -1854,13 +1852,13 @@ html[data-language="zh"] .data-table thead th {
 
 .status-verified {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #785021;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
 }
 
 .status-verified::before {
@@ -1919,10 +1917,10 @@ html[data-language="zh"] .data-table thead th {
 
 .spec-card-title {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #cbd5e1;
   margin-top: 6px;
 }
@@ -1949,10 +1947,10 @@ html[data-language="zh"] .data-table thead th {
 
 .state-contract-header {
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: #8a6a42;
   display: flex;
   align-items: center;
@@ -1995,9 +1993,9 @@ html[data-language="zh"] .data-table thead th {
 .state-contract-list li strong {
   color: #0f172a;
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
 }
 
 /* Governing Physics Box */
@@ -2012,10 +2010,10 @@ html[data-language="zh"] .data-table thead th {
 
 .governing-physics-header {
   font-family: var(--spec-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
   color: #785021;
   display: flex;
   align-items: center;
@@ -2050,7 +2048,7 @@ html[data-language="zh"] .data-table thead th {
 
 .physics-desc-title {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #0f172a;
   margin-bottom: 4px;
@@ -2083,14 +2081,24 @@ html[data-language="zh"] .data-table thead th {
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: #8a6a42;
 }
 
 .decision-matrix-subtitle {
   font-family: var(--spec-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: #475569;
+}
+
+/* 表格外層原本只有類別名稱、沒有樣式，手機上最後一欄會被卡片切掉；補上橫向捲動。 */
+.decision-matrix-card .overflow-x-auto {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.decision-matrix-card .overflow-x-auto > table {
+  min-width: 560px;
 }
 
 .decision-table-modern {
@@ -2109,10 +2117,10 @@ html[data-language="zh"] .data-table thead th {
 .decision-table-modern th {
   padding: 8px 12px;
   font-family: var(--spec-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #1e293b;
 }
 
@@ -2218,12 +2226,12 @@ html[data-language="zh"] .data-table thead th {
 
 .spec-chip-item {
   padding: 5px 10px !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
 }
 
 .card-footer-metric {
   padding-top: 10px !important;
-  font-size: 10.5px !important;
+  font-size: 12px !important;
 }
 
 .pipeline-flow {
@@ -2287,8 +2295,8 @@ html[data-language="zh"] .data-table thead th {
 
 .flowchart-title-tag {
   font-family: var(--spec-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: min(0.14em,var(--hub-track-cap,1em));
   color: #785021;
   background: rgba(0, 240, 255, 0.12);
   border: 1px solid rgba(0, 240, 255, 0.35);
@@ -2351,7 +2359,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .flow-legend-col p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: #334155;
   margin: 0;
@@ -2389,11 +2397,11 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid #c4a574;
   color: #785021;
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 3px;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 .qual-chip-verified {
@@ -2401,11 +2409,11 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid #c4a574;
   color: #d4b896;
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 3px;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 .pipeline-stepper-grid {
@@ -2445,15 +2453,15 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid #c4a574;
   color: #a7f3d0;
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 .step-visual-box {
-  height: 64px;
+  min-height: 78px;
   background: #f8fafc;
   border: 1px solid #1e293b;
   border-radius: 6px;
@@ -2488,38 +2496,38 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   gap: 2px;
 }
-.shmoo-lbl { font-size: 8px; font-family: var(--spec-mono); color: #64748b; }
+.shmoo-lbl { font-size: 12px; line-height: 1.2; font-family: var(--spec-mono); color: #64748b; }
 .shmoo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 10px);
+  grid-template-columns: repeat(3, 15px);
   gap: 2px;
 }
 .shmoo-grid span {
-  width: 10px; height: 10px; font-size: 7px; font-weight: 700;
+  width: 15px; height: 15px; font-size: 12px; line-height: 1; font-weight: 700;
   display: grid; place-items: center; border-radius: 2px;
 }
-.shmoo-grid .p { background: #6f5536; color: #fff; }
-.shmoo-grid .f { background: #dc2626; color: #fff; }
+.shmoo-grid .p { background: #efe3cf; color: #5b3d17; }
+.shmoo-grid .f { background: #fee2e2; color: #991b1b; }
 
 /* 脈衝與老煉視覺 */
 .pulse-noise-mini { display: flex; flex-direction: column; align-items: center; }
 .mini-svg { width: 55px; height: 26px; }
-.pulse-lbl { font-size: 8px; font-family: var(--spec-mono); color: #785021; }
+.pulse-lbl { font-size: 12px; font-family: var(--spec-mono); color: #785021; }
 .chamber-box-mini {
   display: flex; flex-direction: column; align-items: center;
   background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444;
   padding: 3px 6px; border-radius: 4px;
 }
-.chamber-temp { font-size: 10px; font-weight: 700; color: #fca5a5; font-family: var(--spec-mono); }
-.chamber-time { font-size: 8px; color: #f87171; font-family: var(--spec-mono); }
+.chamber-temp { font-size: 12px; font-weight: 700; color: #fca5a5; font-family: var(--spec-mono); }
+.chamber-time { font-size: 12px; color: #f87171; font-family: var(--spec-mono); }
 
 /* 窄條 Die 與金凸塊視覺 */
-.slim-die-mini { width: 56px; }
+.slim-die-mini { width: 76px; }
 .die-bar {
-  height: 16px; border: 1px solid #eab308; background: #1c1917;
+  min-height: 24px; padding: 2px 0 3px; border: 1px solid #eab308; background: #1c1917;
   border-radius: 2px; position: relative; display: flex; flex-direction: column; justify-content: space-between;
 }
-.die-height { font-size: 7px; color: #fef08a; font-family: var(--spec-mono); text-align: center; }
+.die-height { font-size: 12px; line-height: 1.2; color: #fef08a; font-family: var(--spec-mono); text-align: center; }
 .gold-bumps { display: flex; justify-content: space-around; padding: 0 2px; }
 .gold-bumps i { width: 3px; height: 3px; background: #eab308; border-radius: 50%; }
 .reflow-curve-mini {
@@ -2527,14 +2535,14 @@ html[data-language="zh"] .data-table thead th {
   background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b;
   padding: 3px 6px; border-radius: 4px;
 }
-.reflow-temp { font-size: 10px; font-weight: 700; color: #fde68a; font-family: var(--spec-mono); }
-.reflow-lbl { font-size: 8px; color: #fbbf24; font-family: var(--spec-mono); }
+.reflow-temp { font-size: 12px; font-weight: 700; color: #fde68a; font-family: var(--spec-mono); }
+.reflow-lbl { font-size: 12px; color: #fbbf24; font-family: var(--spec-mono); }
 
 .step-phase-tag {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: #785021;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 .step-content h4 {
@@ -2548,7 +2556,7 @@ html[data-language="zh"] .data-table thead th {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: #94a3b8;
   line-height: 1.55;
 }
@@ -2570,7 +2578,7 @@ html[data-language="zh"] .data-table thead th {
 
 .connector-arrow {
   color: #785021;
-  font-size: 11px;
+  font-size: 12px;
   margin-left: -3px;
 }
 
@@ -2636,7 +2644,7 @@ html[data-language="zh"] .data-table thead th {
 
 .compact-proto-badge {
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #785021;
   background: rgba(0, 240, 255, 0.1);
@@ -2652,7 +2660,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .compact-proto-card p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: #94a3b8;
   margin: 0 0 10px;
@@ -2664,7 +2672,7 @@ html[data-language="zh"] .data-table thead th {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 6px;
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: #67e8f9;
 }
 
@@ -2714,9 +2722,9 @@ html[data-language="zh"] .data-table thead th {
 
 .meta-code {
   font-family: var(--spec-mono);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em));
   color: #64748b;
   text-transform: uppercase;
 }
@@ -2732,14 +2740,14 @@ html[data-language="zh"] .data-table thead th {
 
 .compact-ate-strip .stat-label {
   font-family: var(--spec-mono);
-  font-size: 9.5px !important;
-  letter-spacing: 0.08em;
+  font-size: 12px !important;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #334155 !important;
   margin-bottom: 4px;
 }
 
 .compact-ate-strip .stat-sub {
-  font-size: 11px !important;
+  font-size: 12px !important;
   line-height: 1.35;
 }
 
@@ -2783,7 +2791,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .lab-header p {
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   line-height: 1.45 !important;
   color: #334155 !important;
   margin: 0 !important;
@@ -2803,7 +2811,7 @@ html[data-language="zh"] .data-table thead th {
 
 .subpanel-title {
   font-family: var(--spec-mono) !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   margin-bottom: 8px !important;
 }
 
@@ -2828,9 +2836,22 @@ html[data-language="zh"] .data-table thead th {
 /* ATE Stat Readouts (Digital Instrument Boxes) */
 .lab-stat-row {
   display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 6px !important;
   margin-top: 8px !important;
+}
+
+/* 前面寫好的手機欄數（640px 以下兩欄、390px 以下一欄）被上面這條蓋掉了，這裡讓它重新生效。 */
+@media (max-width: 640px) {
+  .lab-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .lab-stat-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
 
 .stat-box {
@@ -2845,8 +2866,8 @@ html[data-language="zh"] .data-table thead th {
 
 .stat-box .stat-label {
   font-family: var(--spec-mono) !important;
-  font-size: 8px !important;
-  letter-spacing: 0.08em !important;
+  font-size: 12px !important;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em)) !important;
   color: #64748b !important;
   text-transform: uppercase !important;
 }
@@ -2856,6 +2877,11 @@ html[data-language="zh"] .data-table thead th {
   font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: 0.03em !important;
+}
+
+.stat-box .stat-label,
+.stat-box .stat-val {
+  overflow-wrap: anywhere;
 }
 
 /* ATE Control Rows & Sliders */
@@ -2872,7 +2898,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .control-row label {
-  font-size: 11px !important;
+  font-size: 12px !important;
   color: #334155 !important;
   font-weight: 600 !important;
   margin: 0 !important;
@@ -2880,7 +2906,7 @@ html[data-language="zh"] .data-table thead th {
 
 .lab-btn {
   padding: 5px 10px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   border-radius: 4px !important;
   letter-spacing: 0.04em !important;
 }
@@ -2900,8 +2926,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .result-card .res-label {
-  font-size: 8.5px !important;
-  letter-spacing: 0.07em !important;
+  font-size: 12px !important;
+  letter-spacing: min(0.07em,var(--hub-track-cap,1em)) !important;
 }
 
 .result-card .res-num {
@@ -2911,7 +2937,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .result-card small {
-  font-size: 9.5px !important;
+  font-size: 12px !important;
   line-height: 1.3 !important;
 }
 
@@ -2941,21 +2967,21 @@ html[data-language="zh"] .data-table thead th {
 
 .contract-card-code {
   font-family: var(--spec-mono) !important;
-  font-size: 8.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em)) !important;
   color: #785021 !important;
   margin-bottom: 3px !important;
 }
 
 .contract-truth-card strong {
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   color: #0f172a !important;
   margin-bottom: 2px !important;
 }
 
 .contract-truth-card p {
-  font-size: 11px !important;
+  font-size: 12px !important;
   line-height: 1.4 !important;
   color: #334155 !important;
   margin: 0 !important;
@@ -2970,18 +2996,18 @@ html[data-language="zh"] .data-table thead th {
 /* --- 4. High-Density Decision Tables (Compact EDA Matrix) --- */
 .decision-table-modern th {
   padding: 6px 10px !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.08em !important;
+  font-size: 12px !important;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em)) !important;
 }
 
 .decision-table-modern td {
   padding: 6px 10px !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   line-height: 1.35 !important;
 }
 
 .decision-table-modern td.metric-col {
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
 }
 
@@ -3019,9 +3045,9 @@ html[data-language="zh"] .data-table thead th {
 
 .deck-slide-badge {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
   padding: 2px 8px;
   border-radius: 3px;
   background: rgba(0, 240, 255, 0.12);
@@ -3041,7 +3067,7 @@ html[data-language="zh"] .data-table thead th {
 
 .deck-header-right {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -3064,10 +3090,10 @@ html[data-language="zh"] .data-table thead th {
 
 .deck-bus-label {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #785021;
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
 }
 
 .deck-signals {
@@ -3075,7 +3101,7 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   gap: 12px;
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   color: #94a3b8;
   flex-wrap: wrap;
 }
@@ -3139,9 +3165,9 @@ html[data-language="zh"] .data-table thead th {
 
 .deck-step-num {
   font-family: var(--spec-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #785021;
 }
 .deck-step-card.border-amber .deck-step-num { color: #f59e0b; }
@@ -3150,7 +3176,7 @@ html[data-language="zh"] .data-table thead th {
 
 .deck-step-status {
   font-family: var(--spec-mono);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 2px;
@@ -3207,7 +3233,7 @@ html[data-language="zh"] .data-table thead th {
 .deck-step-card.border-purple .deck-metric-val { color: #785021; }
 
 .deck-metric-lbl {
-  font-size: 8.5px;
+  font-size: 12px;
   color: #94a3b8;
   font-family: var(--spec-mono);
   text-transform: uppercase;
@@ -3218,7 +3244,7 @@ html[data-language="zh"] .data-table thead th {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: #94a3b8;
   display: flex;
@@ -3245,13 +3271,12 @@ html[data-language="zh"] .data-table thead th {
 }
 .deck-connector-arrow {
   color: #785021;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: -5px;
-  text-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
 }
 .deck-connector-tag {
   font-family: var(--spec-mono);
-  font-size: 7.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #785021;
   background: #f8fafc;
@@ -3315,9 +3340,9 @@ html[data-language="zh"] .data-table thead th {
 
 .stage-tag-badge {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
   padding: 2px 8px;
   border-radius: 3px;
   margin-bottom: 10px;
@@ -3363,7 +3388,7 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   justify-content: center;
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
 }
 .chip-dot.pass { background: #f8fafc; color: #a7f3d0; }
@@ -3381,14 +3406,14 @@ html[data-language="zh"] .data-table thead th {
   font-weight: 800;
   line-height: 1;
 }
-.fail-color .yield-number { color: #f87171; text-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
-.pass-color .yield-number { color: #785021; text-shadow: 0 0 12px rgba(196, 165, 116, 0.4); }
+.fail-color .yield-number { color: #b91c1c; }
+.pass-color .yield-number { color: #785021; }
 
 .yield-label {
   font-family: var(--spec-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: #475569;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
 }
 
 /* 中間轉換軌道 */
@@ -3406,7 +3431,7 @@ html[data-language="zh"] .data-table thead th {
 }
 .spare-badge {
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   color: #785021;
   background: rgba(0, 240, 255, 0.12);
@@ -3421,7 +3446,6 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   color: #785021;
   font-size: 16px;
-  text-shadow: 0 0 8px #c4a574;
 }
 .arrow-shaft {
   width: 45px;
@@ -3437,9 +3461,9 @@ html[data-language="zh"] .data-table thead th {
 
 .transform-micro-label {
   font-family: var(--spec-mono);
-  font-size: 8.5px;
+  font-size: 12px;
   color: #334155;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   text-align: center;
 }
 
@@ -3448,7 +3472,7 @@ html[data-language="zh"] .data-table thead th {
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-family: var(--spec-mono);
-  font-size: 9px;
+  font-size: 12px;
   color: #64748b;
   display: flex;
   justify-content: space-between;
@@ -3495,11 +3519,11 @@ html[data-language="zh"] .data-table thead th {
 
 /* 舞台子區塊通用標題標籤 */
 .plot-title-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #94a3b8;
   margin-bottom: 8px;
   display: flex;
@@ -3542,8 +3566,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .trim-code-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 800;
   color: #785021;
   background: rgba(0, 240, 255, 0.12);
@@ -3554,7 +3578,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .transform-micro-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #334155;
   line-height: 1.3;
@@ -3583,8 +3607,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .spread-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   color: #64748b;
   font-weight: 700;
 }
@@ -3612,7 +3636,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .spread-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 12px;
   font-weight: 800;
   text-align: right;
@@ -3627,8 +3651,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .spread-chip-action {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   color: #785021;
   background: rgba(56, 189, 248, 0.1);
   padding: 2px 6px;
@@ -3647,14 +3671,14 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .rate-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 20px;
   font-weight: 900;
   color: #785021;
 }
 
 .rate-text {
-  font-size: 11px;
+  font-size: 12px;
   color: #cbd5e1;
   font-weight: 600;
 }
@@ -3674,9 +3698,9 @@ html[data-language="zh"] .data-table thead th {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 900;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
 }
 
 .chip-die.pass {
@@ -3716,8 +3740,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .screen-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
   margin-bottom: 6px;
 }
@@ -3746,8 +3770,8 @@ html[data-language="zh"] .data-table thead th {
 .m-pixel.p-clean { background: #c4a574; box-shadow: 0 0 4px #c4a574; }
 
 .screen-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3771,8 +3795,8 @@ html[data-language="zh"] .data-table thead th {
 .speed-meta {
   display: flex;
   justify-content: space-between;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3798,8 +3822,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .speed-delay {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3814,8 +3838,37 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .capsule-visual-sphere {
-  width: 100px;
-  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.capsule-electrode {
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.top-electrode {
+  background: rgba(248, 250, 252, 0.96);
+  color: #0f172a;
+  border-bottom: 1px solid #64748b;
+}
+
+.bottom-electrode {
+  background: rgba(248, 250, 252, 0.96);
+  color: #475569;
+  border-top: 1px solid #64748b;
+}
+
+.capsule-interior {
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   border: 2px solid #c4a574;
   background: radial-gradient(circle, rgba(0, 240, 255, 0.15), rgba(248, 250, 252, 0.96));
@@ -3823,35 +3876,8 @@ html[data-language="zh"] .data-table thead th {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 6px;
-}
-
-.capsule-electrode {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 7px;
-  font-weight: 800;
-  padding: 1px 4px;
-  border-radius: 2px;
-}
-
-.top-electrode {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  border-bottom: 1px solid #fff;
-}
-
-.bottom-electrode {
-  background: rgba(248, 250, 252, 0.96);
-  color: #94a3b8;
-  border-top: 1px solid #64748b;
-}
-
-.capsule-interior {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  justify-content: center;
+  gap: 7px;
 }
 
 .particle-cluster {
@@ -3860,39 +3886,50 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .p-dot {
-  width: 10px;
-  height: 10px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 8px;
+  font-size: 12px;
+  line-height: 1;
   font-weight: 900;
 }
 
 .p-dot.w-dot {
-  background: #f8fafc;
+  background: #ffffff;
   color: #0f172a;
-  box-shadow: 0 0 6px #fff;
+  border: 1px solid #94a3b8;
 }
 
 .p-dot.b-dot {
-  background: #f8fafc;
-  color: #94a3b8;
-  border: 1px solid #475569;
+  background: #94a3b8;
+  color: #0f172a;
+  border: 1px solid #64748b;
 }
 
 .viscous-fluid-arrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 8px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
   color: #785021;
 }
 
 .capsule-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   color: #475569;
   font-weight: 700;
+  text-align: center;
+}
+
+/* 微膠囊這一欄放的是 12px 的極板標示，比其他兩張圖的中欄寬一點。 */
+@media (min-width: 901px) {
+  .abstract-figure-stage.eink-stage {
+    grid-template-columns: 1fr 156px 1fr;
+  }
 }
 
 .bistable-kpi-display {
@@ -3909,7 +3946,7 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .meter-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 24px;
   font-weight: 900;
   color: #785021;
@@ -3919,8 +3956,8 @@ html[data-language="zh"] .data-table thead th {
 .meter-val small { font-size: 12px; }
 
 .meter-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3929,8 +3966,8 @@ html[data-language="zh"] .data-table thead th {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   color: #785021;
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.3);
@@ -3962,16 +3999,16 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .pill-k {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
   color: #64748b;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
 }
 
 .pill-v {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 800;
   color: #785021;
 }
@@ -3980,7 +4017,7 @@ html[data-language="zh"] .data-table thead th {
    STATE CONTRACT TRUTH GRID & SLIDE CARD CHIPS (NO PROSE ESSAYS)
    ========================================================================== */
 .contract-kpi {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 13px;
   font-weight: 800;
   color: #785021;
@@ -3994,8 +4031,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .contract-spec-tags span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 700;
   color: #94a3b8;
   background: rgba(255, 255, 255, 0.05);
@@ -4022,17 +4059,17 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .chip-k {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   color: #94a3b8;
   font-weight: 600;
 }
 
 .chip-v {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 800;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
 }
 
 .chip-v.cyan { color: #785021; }
@@ -4049,7 +4086,7 @@ html[data-language="zh"] .data-table thead th {
   border: 1px dashed #cbd5e1;
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: #334155;
   display: flex;
   align-items: center;
@@ -4057,8 +4094,8 @@ html[data-language="zh"] .data-table thead th {
 }
 
 .figure-topology-note .note-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   font-weight: 800;
   color: #785021;
   background: rgba(0, 240, 255, 0.12);
@@ -4078,8 +4115,7 @@ html[data-language="zh"] .data-table thead th {
 .fuse-state.state-burned {
   background: rgba(245, 158, 11, 0.25) !important;
   border: 1px solid #f59e0b !important;
-  color: #fbbf24 !important;
-  text-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+  color: #92400e !important;
   font-weight: 800;
 }
 
@@ -4090,9 +4126,9 @@ html[data-language="zh"] .data-table thead th {
   border: 1px solid #c4a574;
   border-radius: 3px;
   color: #785021;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 800;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   margin-left: 6px;
   box-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
 }
@@ -4107,8 +4143,8 @@ html[data-language="zh"] .data-table thead th {
   border-radius: 6px;
   padding: 6px 10px;
   margin: 10px 0 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
   flex-wrap: wrap;
   gap: 6px;
 }

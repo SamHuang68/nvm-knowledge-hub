@@ -778,7 +778,7 @@ export function initSubthresholdSimulator(containerId) {
     const exportBtn = document.createElement('button');
     exportBtn.id = 'subvt-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-left: auto; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0369a1; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-left: auto; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0369a1; cursor: pointer;';
     const lang = (window.HubLanguage?.get() || document.documentElement.dataset.language || 'en') === 'zh' ? 'zh' : 'en';
     exportBtn.textContent = lang === 'zh' ? '📥 匯出 CSV' : '📥 Export CSV';
     exportBtn.addEventListener('click', () => {

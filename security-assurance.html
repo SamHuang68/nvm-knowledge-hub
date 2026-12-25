@@ -79,20 +79,20 @@
     }
     .invasive-physics-card span.card-badge {
       display: inline-block;
-      font: 700 10px/1 'IBM Plex Mono', monospace;
+      font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
       color: #785021;
       background: rgba(196, 165, 116, 0.12);
       border: 1px solid rgba(196, 165, 116, 0.3);
       padding: 3px 8px;
       border-radius: 4px;
       width: fit-content;
-      letter-spacing: 0.05em;
+      letter-spacing: min(0.05em,var(--hub-track-cap,1em));
     }
     .invasive-physics-card h3 {
       color: #0f172a;
       margin: 0;
       font-size: 1.05rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
     }
     .invasive-physics-card p {
       margin: 0;
@@ -220,7 +220,7 @@
       <div id="attack-resistance-evaluator-root" class="panel cc-evaluator-container" style="margin-top: 1.5rem; background: #ffffff; border: 1px solid rgba(196, 165, 116, 0.4); border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; border-bottom: 1px solid rgba(226, 232, 240, 0.8); padding-bottom: 0.75rem;">
           <div>
-            <span style="font: 700 11px/1 'IBM Plex Mono', monospace; color: #785021; letter-spacing: 0.08em; text-transform: uppercase;">
+            <span style="font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase;">
               <span data-lang="zh">互動認證實驗室 · 實體攻擊潛力評估</span>
               <span data-lang="en">SECURITY LAB · PHYSICAL ATTACK POTENTIAL EVALUATOR</span>
             </span>
@@ -229,7 +229,7 @@
               <span data-lang="en">Common Criteria (ISO/IEC 15408 / AVA_VAN.5) Attack Potential Evaluator</span>
             </h3>
           </div>
-          <span id="cc-level-badge" class="cc-badge ava-van-5" style="font: 700 11px 'IBM Plex Mono', monospace; padding: 4px 10px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.3);">
+          <span id="cc-level-badge" class="cc-badge ava-van-5" style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; padding: 4px 10px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #065f46; border: 1px solid rgba(16, 185, 129, 0.3);">
             Beyond High (AVA_VAN.5)
           </span>
         </div>
@@ -244,10 +244,10 @@
 
         <!-- Presets Row -->
         <div style="margin-bottom: 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-          <label for="cc-preset-select" style="font: 700 11px 'IBM Plex Mono', monospace; color: #475569; text-transform: uppercase;">
+          <label for="cc-preset-select" style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; text-transform: uppercase;">
             <span data-lang="zh">認證目標評估情境 (Target Preset):</span><span data-lang="en">EVALUATION TARGET PRESET:</span>
           </label>
-          <select id="cc-preset-select" aria-label="Common Criteria Evaluation Target Preset" data-aria-en="Common Criteria Evaluation Target Preset" data-aria-zh="共同準則評估目標情境預設" style="flex: 1; min-width: 260px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+          <select id="cc-preset-select" aria-label="Common Criteria Evaluation Target Preset" data-aria-en="Common Criteria Evaluation Target Preset" data-aria-zh="共同準則評估目標情境預設" style="flex: 1; min-width: 260px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
             <option value="banking_secure_element" selected>Smartcard / Banking Secure Element (AVA_VAN.5 Target)</option>
             <option value="automotive_hsm">Automotive Domain Gateway / Secure HSM (AVA_VAN.4 Target)</option>
             <option value="iot_platform_sesip">Connected IoT MCU / SESIP Level 3 (AVA_VAN.3 Target)</option>
@@ -256,12 +256,12 @@
         </div>
 
         <!-- CEM Factors Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; margin-bottom: 1.25rem;">
           <div>
-            <label for="cc-time-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="cc-time-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">耗費時間 (Elapsed Time):</span><span data-lang="en">ELAPSED TIME:</span>
             </label>
-            <select id="cc-time-select" aria-label="Elapsed Time" data-aria-en="Elapsed Time" data-aria-zh="耗費時間" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+            <select id="cc-time-select" aria-label="Elapsed Time" data-aria-en="Elapsed Time" data-aria-zh="耗費時間" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
               <option value="d1">≤ 1 day (0 pts)</option>
               <option value="w1">≤ 1 week (1 pt)</option>
               <option value="w2">≤ 2 weeks (2 pts)</option>
@@ -272,10 +272,10 @@
           </div>
 
           <div>
-            <label for="cc-exp-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="cc-exp-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">專業知識 (Expertise):</span><span data-lang="en">EXPERTISE:</span>
             </label>
-            <select id="cc-exp-select" aria-label="Attacker Expertise" data-aria-en="Attacker Expertise" data-aria-zh="攻擊者專業知識" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+            <select id="cc-exp-select" aria-label="Attacker Expertise" data-aria-en="Attacker Expertise" data-aria-zh="攻擊者專業知識" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
               <option value="layman">Layman (0 pts)</option>
               <option value="proficient">Proficient (2 pts)</option>
               <option value="expert">Expert (4 pts)</option>
@@ -284,10 +284,10 @@
           </div>
 
           <div>
-            <label for="cc-know-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="cc-know-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">受測品資訊 (Knowledge):</span><span data-lang="en">KNOWLEDGE OF TOE:</span>
             </label>
-            <select id="cc-know-select" aria-label="Knowledge of TOE" data-aria-en="Knowledge of TOE" data-aria-zh="受測品內部資訊" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+            <select id="cc-know-select" aria-label="Knowledge of TOE" data-aria-en="Knowledge of TOE" data-aria-zh="受測品內部資訊" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
               <option value="public">Public (0 pts)</option>
               <option value="restricted">Restricted (2 pts)</option>
               <option value="sensitive">Sensitive (4 pts)</option>
@@ -296,10 +296,10 @@
           </div>
 
           <div>
-            <label for="cc-acc-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="cc-acc-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">晶片存取樣本 (Access):</span><span data-lang="en">ACCESS TO TOE:</span>
             </label>
-            <select id="cc-acc-select" aria-label="Access to TOE" data-aria-en="Access to TOE" data-aria-zh="晶片存取樣本數" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+            <select id="cc-acc-select" aria-label="Access to TOE" data-aria-en="Access to TOE" data-aria-zh="晶片存取樣本數" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
               <option value="under10">&lt; 10 samples (0 pts)</option>
               <option value="under30">≤ 30 samples (2 pts)</option>
               <option value="under100">≤ 100 samples (4 pts)</option>
@@ -308,10 +308,10 @@
           </div>
 
           <div>
-            <label for="cc-eq-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="cc-eq-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">實驗室儀器 (Equipment):</span><span data-lang="en">EQUIPMENT REQUIRED:</span>
             </label>
-            <select id="cc-eq-select" aria-label="Laboratory Equipment" data-aria-en="Laboratory Equipment" data-aria-zh="實驗室分析儀器" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+            <select id="cc-eq-select" aria-label="Laboratory Equipment" data-aria-en="Laboratory Equipment" data-aria-zh="實驗室分析儀器" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
               <option value="standard">Standard (0 pts)</option>
               <option value="specialized">Specialized (3 pts)</option>
               <option value="bespoke">Bespoke FIB/Laser (5 pts)</option>
@@ -322,31 +322,31 @@
 
         <!-- Countermeasures Checkboxes -->
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; margin-bottom: 1.25rem;">
-          <div style="font: 700 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 8px; text-transform: uppercase;">
+          <div style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 8px; text-transform: uppercase;">
             <span data-lang="zh">硬體縱深防禦措施（示意權重，非官方）:</span><span data-lang="en">HARDWARE COUNTERMEASURES (ILLUSTRATIVE WEIGHTS, NOT OFFICIAL):</span>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-mesh" aria-label="Active Top Mesh defense (+4 points)" data-aria-en="Active Top Mesh defense (+4 points)" data-aria-zh="頂層主動 PRBS 網格防禦 (+4 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">頂層主動 PRBS 網格 (+4 pts)</span><span data-lang="en">Active Top Mesh (+4 pts)</span></span>
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-zero" aria-label="Single-Cycle Zeroize circuit (+3 points)" data-aria-en="Single-Cycle Zeroize circuit (+3 points)" data-aria-zh="單週期電容急毀迴路 (+3 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">單週期電容急毀迴路 (+3 pts)</span><span data-lang="en">Single-Cycle Zeroize (+3 pts)</span></span>
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-scramble" aria-label="Address/Data Scrambling (+2 points)" data-aria-en="Address/Data Scrambling (+2 points)" data-aria-zh="位址／資料密碼學擾碼 (+2 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">位址／資料密碼學擾碼 (+2 pts)</span><span data-lang="en">Address/Data Scrambling (+2 pts)</span></span>
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-antifuse" aria-label="AntiFuse 3–8nm Filament (+3 points)" data-aria-en="AntiFuse 3–8nm Filament (+3 points)" data-aria-zh="AntiFuse 3–8nm 隨機微絲 (+3 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">AntiFuse 3–8nm 隨機微絲 (+3 pts)</span><span data-lang="en">AntiFuse 3–8nm Filament (+3 pts)</span></span>
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-puf" aria-label="SRAM PUF Absent-at-Rest (+4 points)" data-aria-en="SRAM PUF Absent-at-Rest (+4 points)" data-aria-zh="SRAM PUF 斷電無電荷 (+4 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">SRAM PUF 斷電無電荷 (+4 pts)</span><span data-lang="en">SRAM PUF Absent-at-Rest (+4 pts)</span></span>
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font: 600 11px 'IBM Plex Mono', monospace; color: #334155; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 6px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #334155; cursor: pointer;">
               <input type="checkbox" id="cc-chk-diff" aria-label="Differential Read DPA Filter (+2 points)" data-aria-en="Differential Read DPA Filter (+2 points)" data-aria-zh="互補差分讀取衰減 DPA (+2 分)" checked style="accent-color: #785021;">
               <span><span data-lang="zh">互補差分讀取衰減 DPA (+2 pts)</span><span data-lang="en">Differential Read DPA Filter (+2 pts)</span></span>
             </label>
@@ -354,34 +354,34 @@
         </div>
 
         <!-- Score Strip & Progress Bar -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 10px; margin-bottom: 1rem;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">攻擊者基準潛力分</span><span data-lang="en">RAW ATTACK POTENTIAL</span>
             </div>
-            <div id="cc-raw-score" style="font: 700 18px 'IBM Plex Mono', monospace; color: #0f172a; margin-top: 4px;">—</div>
+            <div id="cc-raw-score" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; margin-top: 4px;">—</div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">硬體防禦增益加分</span><span data-lang="en">DEFENSE BONUS</span>
             </div>
-            <div id="cc-bonus-score" style="font: 700 18px 'IBM Plex Mono', monospace; color: #0369a1; margin-top: 4px;">—</div>
+            <div id="cc-bonus-score" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; margin-top: 4px;">—</div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">有效抗攻擊總潛力</span><span data-lang="en">EFFECTIVE POTENTIAL</span>
             </div>
-            <div id="cc-eff-score" style="font: 700 18px 'IBM Plex Mono', monospace; color: #047857; margin-top: 4px;">—</div>
+            <div id="cc-eff-score" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857; margin-top: 4px;">—</div>
           </div>
         </div>
 
         <!-- Score Progress Bar -->
         <div style="margin-bottom: 1.25rem;">
-          <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
             <span><span data-lang="zh">Common Criteria 評估門檻進度條 (AVA_VAN.1 至 AVA_VAN.5):</span><span data-lang="en">COMMON CRITERIA RATING BAR:</span></span>
-            <span style="font-size: 10px; color: #64748b;">VAN.1 (0) | VAN.2 (16) | VAN.3 (21) | VAN.4 (26) | <strong>VAN.5 (31+)</strong></span>
+            <span style="font-size: 12px; color: #64748b;">VAN.1 (0) | VAN.2 (16) | VAN.3 (21) | VAN.4 (26) | <strong>VAN.5 (31+)</strong></span>
           </div>
           <div style="height: 14px; border-radius: 4px; overflow: hidden; background: #e2e8f0;" role="img" aria-label="Common Criteria Attack Potential Score Progress" data-aria-en="Common Criteria Attack Potential Score Progress" data-aria-zh="共同準則攻擊潛力得分進度條">
             <div id="cc-score-bar" style="height: 100%; width: 50%; background: #059669; transition: width 0.3s ease, background 0.3s ease;"></div>
@@ -389,7 +389,7 @@
         </div>
 
         <!-- Audit Verdict Callout -->
-        <div id="cc-audit-verdict" style="background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; padding: 10px 14px; font-size: 11.5px; line-height: 1.5; color: #0f172a;" role="status" aria-live="polite">
+        <div id="cc-audit-verdict" style="background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; padding: 10px 14px; font-size: 12px; line-height: 1.5; color: #0f172a;" role="status" aria-live="polite">
           —
         </div>
       </div>
@@ -398,7 +398,7 @@
       <article id="puf-nist-evaluator-root" class="panel puf-evaluator-container" style="margin-top: 1.5rem; background: #ffffff; border: 1px solid rgba(15, 118, 110, 0.4); border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);" aria-labelledby="puf-sim-title">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; border-bottom: 1px solid rgba(226, 232, 240, 0.8); padding-bottom: 0.75rem;">
           <div>
-            <span style="font: 700 11px/1 'IBM Plex Mono', monospace; color: #0f766e; letter-spacing: 0.08em; text-transform: uppercase;">
+            <span style="font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f766e; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase;">
               <span data-lang="zh">密碼學隨機性 · 原生熵源與統計檢定</span>
               <span data-lang="en">CRYPTOGRAPHIC RANDOMNESS · HARDWARE ENTROPY &amp; STATISTICAL TESTING</span>
             </span>
@@ -407,7 +407,7 @@
               <span data-lang="en">Physical Unclonable Function (PUF) Spatial Randomness &amp; NIST SP 800-22 Evaluator</span>
             </h3>
           </div>
-          <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; background: rgba(15, 118, 110, 0.12); color: #0f766e; font-weight: 600;">
+          <span style="font-size: 12px; padding: 3px 8px; border-radius: 4px; background: rgba(15, 118, 110, 0.12); color: #0f766e; font-weight: 600;">
             <span data-lang="zh">SP 800-22 檢定示意 · 頻率法簡化熵</span>
             <span data-lang="en">SP 800-22 Test Illustration · Frequency-Only Entropy Estimate</span>
           </span>
@@ -427,12 +427,12 @@
         </div>
 
         <!-- CONTROL PANEL -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 1.25rem; background: #f8fafc; padding: 12px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-bottom: 1.25rem; background: #f8fafc; padding: 12px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
           <div>
-            <label for="puf-preset-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="puf-preset-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">硬體原生熵源拓撲：</span><span data-lang="en">Hardware Entropy Topology:</span>
             </label>
-            <select id="puf-preset-select" aria-label="Hardware Entropy Topology selection" data-aria-en="Hardware Entropy Topology selection" data-aria-zh="硬體原生熵源拓撲選擇" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #ffffff;">
+            <select id="puf-preset-select" aria-label="Hardware Entropy Topology selection" data-aria-en="Hardware Entropy Topology selection" data-aria-zh="硬體原生熵源拓撲選擇" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
               <option value="antifuse_neopuf_quantum" selected>AntiFuse Quantum Tunneling (NeoPUF)</option>
               <option value="sram_startup_uncompensated">6T SRAM Startup State (Uncompensated)</option>
               <option value="otp_differential_mismatch">Twin-Cell Differential OTP Mismatch</option>
@@ -441,7 +441,7 @@
           </div>
 
           <div style="display: flex; align-items: flex-end;">
-            <button type="button" id="puf-resample-btn" style="width: 100%; padding: 7px 14px; border-radius: 4px; border: 1px solid #0f766e; background: #0f766e; color: #ffffff; font: 700 11px 'IBM Plex Mono', monospace; cursor: pointer; transition: background 0.2s ease;">
+            <button type="button" id="puf-resample-btn" style="width: 100%; padding: 7px 14px; border-radius: 4px; border: 1px solid #0f766e; background: #0f766e; color: #ffffff; font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; cursor: pointer; transition: background 0.2s ease;">
               <span data-lang="zh">⚡ 重新採樣晶片位元陣列</span>
               <span data-lang="en">⚡ Resample Chip Bitstream</span>
             </button>
@@ -449,37 +449,37 @@
         </div>
 
         <!-- KPI METRIC CARDS -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 1.25rem;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; border-left: 3px solid #0f766e;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">漢明權重 (1-比例)</span><span data-lang="en">HAMMING WEIGHT</span>
             </div>
-            <div id="puf-hw-val" style="font: 700 16px 'IBM Plex Mono', monospace; color: #0f172a; margin-top: 4px;">50.02 %</div>
-            <span style="font-size: 10px; color: #64748b;"><span data-lang="zh">目標 50% &plusmn;1%</span><span data-lang="en">Target 50% &plusmn;1%</span></span>
+            <div id="puf-hw-val" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; margin-top: 4px;">50.02 %</div>
+            <span style="font-size: 12px; color: #64748b;"><span data-lang="zh">目標 50% &plusmn;1%</span><span data-lang="en">Target 50% &plusmn;1%</span></span>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; border-left: 3px solid #0284c7;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">頻率法簡化熵 H<sub>&infin;</sub></span><span data-lang="en">FREQUENCY-ONLY ENTROPY</span>
             </div>
-            <div id="puf-entropy-val" style="font: 700 16px 'IBM Plex Mono', monospace; color: #0369a1; margin-top: 4px;">0.985 bit</div>
-            <span style="font-size: 10px; color: #64748b;"><span data-lang="zh">教學參考值 &ge;0.9；非 90B 門檻</span><span data-lang="en">Illustrative reference &ge;0.9; not a 90B threshold</span></span>
+            <div id="puf-entropy-val" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; margin-top: 4px;">0.985 bit</div>
+            <span style="font-size: 12px; color: #64748b;"><span data-lang="zh">教學參考值 &ge;0.9；非 90B 門檻</span><span data-lang="en">Illustrative reference &ge;0.9; not a 90B threshold</span></span>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; border-left: 3px solid #059669;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">所選檢定通過數</span><span data-lang="en">SELECTED TESTS PASSED</span>
             </div>
-            <div id="puf-passed-tests-val" style="font: 700 16px 'IBM Plex Mono', monospace; color: #047857; margin-top: 4px;">4 / 4</div>
-            <span style="font-size: 10px; color: #64748b;"><span data-lang="zh">&alpha; = 0.01 門檻</span><span data-lang="en">&alpha; = 0.01 threshold</span></span>
+            <div id="puf-passed-tests-val" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857; margin-top: 4px;">4 / 4</div>
+            <span style="font-size: 12px; color: #64748b;"><span data-lang="zh">&alpha; = 0.01 門檻</span><span data-lang="en">&alpha; = 0.01 threshold</span></span>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; border-left: 3px solid #d97706;">
-            <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+            <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
               <span data-lang="zh">累計和偏離 Z</span><span data-lang="en">CUSUM EXCURSION</span>
             </div>
-            <div id="puf-cusum-val" style="font: 700 16px 'IBM Plex Mono', monospace; color: #b45309; margin-top: 4px;">Z = 12</div>
-            <span style="font-size: 10px; color: #64748b;"><span data-lang="zh">漫步軌跡極值</span><span data-lang="en">Random walk max</span></span>
+            <div id="puf-cusum-val" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309; margin-top: 4px;">Z = 12</div>
+            <span style="font-size: 12px; color: #64748b;"><span data-lang="zh">漫步軌跡極值</span><span data-lang="en">Random walk max</span></span>
           </div>
         </div>
 
@@ -518,10 +518,10 @@
       </header>
 
       <div id="pqc-dpa-simulator-root" style="background: #ffffff; border: 1px solid rgba(196, 165, 116, 0.3); border-radius: 8px; padding: 20px; color: #0f172a; margin-top: 16px;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; margin-bottom: 16px;">
           <!-- Security Preset Selection -->
           <div>
-            <label for="pqc-preset-select" style="display: block; font: 600 11px/1.4 'IBM Plex Mono', monospace; color: #785021; margin-bottom: 6px;">
+            <label for="pqc-preset-select" style="display: block; font: 600 12px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; margin-bottom: 6px;">
               <span data-lang="zh">教學模型防護目標：</span>
               <span data-lang="en">Illustrative Protection Target:</span>
             </label>
@@ -535,7 +535,7 @@
 
           <!-- Key Storage & PUF Topology -->
           <div>
-            <label for="pqc-topology-select" style="display: block; font: 600 11px/1.4 'IBM Plex Mono', monospace; color: #785021; margin-bottom: 6px;">
+            <label for="pqc-topology-select" style="display: block; font: 600 12px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; margin-bottom: 6px;">
               <span data-lang="zh">底層金鑰儲存 / PUF 拓撲 (Key Storage &amp; PUF Topology):</span>
               <span data-lang="en">Key Storage &amp; PUF Topology:</span>
             </label>
@@ -566,7 +566,7 @@
           </div>
 
           <div>
-            <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span><span data-lang="zh">電路雜訊擾動標準差 (Circuit Noise Sigma)</span><span data-lang="en">Circuit Noise Sigma (σ)</span></span>
               <span id="pqc-noise-val" style="color: #785021;">σ = 4.8</span>
             </div>
@@ -575,38 +575,38 @@
         </div>
 
         <!-- Real-time Metric Badges -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 16px;">
           <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">揭示量測次數 MTD</span><span data-lang="en">Trace MTD</span></div>
-            <div id="pqc-metric-mtd" style="font: 700 14px 'IBM Plex Mono', monospace; color: #047857;">> 10,000,000</div>
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">揭示量測次數 MTD</span><span data-lang="en">Trace MTD</span></div>
+            <div id="pqc-metric-mtd" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">> 10,000,000</div>
           </div>
           <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">峰值相關係數 ρmax</span><span data-lang="en">Peak Correlation</span></div>
-            <div id="pqc-metric-rho" style="font: 700 14px 'IBM Plex Mono', monospace; color: #0369a1;">0.003</div>
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">峰值相關係數 ρmax</span><span data-lang="en">Peak Correlation</span></div>
+            <div id="pqc-metric-rho" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">0.003</div>
           </div>
           <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">晶片內原生錯誤率</span><span data-lang="en">Native Intra-BER</span></div>
-            <div id="pqc-metric-ber" style="font: 700 14px 'IBM Plex Mono', monospace; color: #b45309;">0.0000%</div>
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">晶片內原生錯誤率</span><span data-lang="en">Native Intra-BER</span></div>
+            <div id="pqc-metric-ber" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;">0.0000%</div>
           </div>
           <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">安全韌性總評分</span><span data-lang="en">Security Score</span></div>
-            <div id="pqc-metric-score" style="font: 700 14px 'IBM Plex Mono', monospace; color: #047857;">95 / 100</div>
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">安全韌性總評分</span><span data-lang="en">Security Score</span></div>
+            <div id="pqc-metric-score" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">95 / 100</div>
           </div>
         </div>
 
         <!-- Canvas Visualizer with Dual Mode Switcher -->
         <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; margin-bottom: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-            <h3 style="font: 600 12px 'IBM Plex Mono', monospace; color: #785021; margin: 0;">
+            <h3 style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; margin: 0;">
               <span data-lang="zh">側信道相關性與 PUF 熵分佈視覺化</span>
               <span data-lang="en">Side-Channel Correlation &amp; PUF Entropy Visualization</span>
             </h3>
             <div style="display: flex; gap: 6px;">
-              <button type="button" id="pqc-mode-cpa-btn" class="active" aria-label="Switch to CPA Correlation Traces chart" data-aria-en="Switch to CPA Correlation Traces chart" data-aria-zh="切換為 CPA 相關係數軌跡圖表" style="padding: 4px 8px; background: rgba(196, 165, 116, 0.2); color: #785021; border: 1px solid #c4a574; border-radius: 4px; font: 600 11px sans-serif; cursor: pointer;">
+              <button type="button" id="pqc-mode-cpa-btn" class="active" aria-label="Switch to CPA Correlation Traces chart" data-aria-en="Switch to CPA Correlation Traces chart" data-aria-zh="切換為 CPA 相關係數軌跡圖表" style="padding: 4px 8px; background: rgba(196, 165, 116, 0.2); color: #785021; border: 1px solid #c4a574; border-radius: 4px; font: 600 12px sans-serif; cursor: pointer;">
                 <span data-lang="zh">CPA 相關係數軌跡</span>
                 <span data-lang="en">CPA Correlation Traces</span>
               </button>
-              <button type="button" id="pqc-mode-puf-btn" aria-label="Switch to PUF Inter-Chip Hamming Distance chart" data-aria-en="Switch to PUF Inter-Chip Hamming Distance chart" data-aria-zh="切換為 PUF 晶片間漢明距離分佈圖表" style="padding: 4px 8px; background: rgba(255, 255, 255, 0.06); color: #475569; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; font: 600 11px sans-serif; cursor: pointer;">
+              <button type="button" id="pqc-mode-puf-btn" aria-label="Switch to PUF Inter-Chip Hamming Distance chart" data-aria-en="Switch to PUF Inter-Chip Hamming Distance chart" data-aria-zh="切換為 PUF 晶片間漢明距離分佈圖表" style="padding: 4px 8px; background: rgba(255, 255, 255, 0.06); color: #475569; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; font: 600 12px sans-serif; cursor: pointer;">
                 <span data-lang="zh">PUF 晶片間漢明距離</span>
                 <span data-lang="en">PUF Inter-Chip Hamming</span>
               </button>
@@ -646,7 +646,7 @@
 
       <!-- 6-Dimension Rad-Hard Comparison Matrix -->
       <div style="overflow-x: auto; margin-bottom: 20px;">
-        <table class="paper-table" style="width: 100%; font-size: 11.5px; border-collapse: collapse;" aria-label="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-en="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-zh="航太級抗輻射 NVM 技術對比矩陣">
+        <table class="paper-table" style="width: 100%; font-size: 12px; border-collapse: collapse;" aria-label="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-en="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-zh="航太級抗輻射 NVM 技術對比矩陣">
           <caption class="sr-only"><span data-lang="zh">航太與國防極限輻照環境下 NVM 技術之耐受度特性對比（區分位元胞機制與 RHBD／SOI 模組級實測前提）</span><span data-lang="en">Aerospace and Defense Radiation Hardness NVM Technology Comparison (distinguishing bitcell physics from RHBD/SOI module-level test requirements)</span></caption>
           <thead>
             <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
@@ -662,33 +662,33 @@
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">0-Mask AntiFuse OTP</th>
               <td style="padding: 8px 10px;"><span data-lang="zh">永久歐姆導通路徑</span><span data-lang="en">Permanent Ohmic Conduction Path</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #047857; font-weight: 600;">&gt; 2.5 Mrad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（位元胞／RHBD 目標；標準 CMOS 周邊低得多）</span><span data-lang="en">(bitcell/RHBD target; unhardened CMOS much lower)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857; font-weight: 600;">&gt; 2.5 Mrad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（位元胞／RHBD 目標；標準 CMOS 周邊低得多）</span><span data-lang="en">(bitcell/RHBD target; unhardened CMOS much lower)</span></span></td>
               <td style="padding: 8px 10px; color: #047857; font-weight: 600;"><span data-lang="zh">位元胞無電荷（周邊仍須防 SET／SEU）</span><span data-lang="en">Charge-free bitcell (Periphery needs SET/SEU protection)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 55 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（須 RHBD／SOI 實測）</span><span data-lang="en">(RHBD/SOI test req.)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&gt; 55 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（須 RHBD／SOI 實測）</span><span data-lang="en">(RHBD/SOI test req.)</span></span></td>
               <td style="padding: 8px 10px;"><span data-lang="zh">深空與高軌候選（須具 RHBD／SOI 周邊與模組實測）</span><span data-lang="en">Deep-Space / High-Orbit Candidate (Requires RHBD/SOI &amp; Test)</span></td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">STT-eMRAM</th>
               <td style="padding: 8px 10px;"><span data-lang="zh">磁性穿隧接面 (MTJ)</span><span data-lang="en">Magnetic Tunnel Junction</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 500 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依 RHBD／SOI 周邊，NASA NEPP 商規約 ≥75 krad、SOI 可 &gt;1 Mrad）</span><span data-lang="en">(RHBD/SOI-dep.; NASA NEPP notes COTS ≥75 krad, SOI &gt;1 Mrad)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">~ 500 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依 RHBD／SOI 周邊，NASA NEPP 商規約 ≥75 krad、SOI 可 &gt;1 Mrad）</span><span data-lang="en">(RHBD/SOI-dep.; NASA NEPP notes COTS ≥75 krad, SOI &gt;1 Mrad)</span></span></td>
               <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 28（教學參考；需 EDAC 加固）</span><span data-lang="en">LETth ≈ 28 (Illustrative; Needs EDAC)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 75 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&gt; 75 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
               <td style="padding: 8px 10px;"><span data-lang="zh">LEO / GEO 候選（依具名抗輻產品實測）</span><span data-lang="en">LEO / GEO Candidate (Per Named Rad-Hard Product)</span></td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">ReRAM (OxRAM)</th>
               <td style="padding: 8px 10px;"><span data-lang="zh">金屬氧化物氧空缺微絲</span><span data-lang="en">Oxygen-Vacancy Filament</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">~ 300 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（教學參考；待具名模組實測）</span><span data-lang="en">(Illustrative; named module test req.)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">~ 300 krad(Si) <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（教學參考；待具名模組實測）</span><span data-lang="en">(Illustrative; named module test req.)</span></span></td>
               <td style="padding: 8px 10px;"><span data-lang="zh">LETth ≈ 22（高阻態易擾動；教學參考）</span><span data-lang="en">LETth ≈ 22 (HRS Drift; illustrative)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 60 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&gt; 60 MeV·cm²/mg <span style="font-family: inherit; color: #475569;"><span data-lang="zh">（依周邊製程實測）</span><span data-lang="en">(Periphery-dep.)</span></span></td>
               <td style="padding: 8px 10px;"><span data-lang="zh">低軌衛星評估中（須模組實測）</span><span data-lang="en">LEO Evaluation (Module Test Req.)</span></td>
             </tr>
             <tr style="background: #fffbeb;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #b45309;"><span data-lang="zh">商用浮閘 eFlash 基準</span><span data-lang="en">Commercial eFlash Baseline</span></th>
               <td style="padding: 8px 10px;"><span data-lang="zh">浮閘俘獲靜電荷</span><span data-lang="en">Trapped Gate Charge</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #dc2626; font-weight: 600;">15–25 krad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（未加固基準參考）</span><span data-lang="en">(Unhardened baseline ref.)</span></span></td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #dc2626; font-weight: 600;">15–25 krad(Si) <span style="font-family: inherit; font-weight: 400; color: #475569;"><span data-lang="zh">（未加固基準參考）</span><span data-lang="en">(Unhardened baseline ref.)</span></span></td>
               <td style="padding: 8px 10px; color: #dc2626; font-weight: 600;"><span data-lang="zh">極度敏感 (LETth &lt; 6.5；易伴隨 SEFI)</span><span data-lang="en">Sensitive (LETth &lt; 6.5; prone to SEFI)</span></td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&lt; 35 MeV·cm²/mg</td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&lt; 35 MeV·cm²/mg</td>
               <td style="padding: 8px 10px;"><span data-lang="zh">未抗輻加固之商規標準（高輻射環境易早期失效）</span><span data-lang="en">Standard Terrestrial Grade (Early failure under radiation)</span></td>
             </tr>
           </tbody>
@@ -706,7 +706,7 @@
 
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
           <div>
-            <span style="font: 700 11px/1 'IBM Plex Mono', monospace; color: #0369a1; letter-spacing: 0.08em; text-transform: uppercase;">
+            <span style="font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase;">
               <span data-lang="zh">抗輻射架構評估 · 歐姆微絲抗電離模擬器</span>
               <span data-lang="en">RAD-HARD ARCHITECTURE EVALUATION · OHMIC FILAMENT SIMULATOR</span>
             </span>
@@ -715,7 +715,7 @@
               <span data-lang="en">Extreme Radiation Hardness (TID/SEE) &amp; Ohmic Filament Simulator</span>
             </h3>
           </div>
-          <span style="font: 600 11px 'IBM Plex Mono', monospace; background: rgba(2, 132, 199, 0.1); color: #0369a1; padding: 4px 8px; border-radius: 4px;">
+          <span style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; background: rgba(2, 132, 199, 0.1); color: #0369a1; padding: 4px 8px; border-radius: 4px;">
             <span data-lang="zh">MIL-STD-883 / ESA 規範參考模型</span>
             <span data-lang="en">MIL-STD-883 / ESA Reference Model</span>
           </span>
@@ -727,9 +727,9 @@
         </p>
 
         <!-- Controls Section -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; margin-bottom: 16px; background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
           <div>
-            <label for="rad-preset-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="rad-preset-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">航太任務剖面預設：</span><span data-lang="en">Mission Profile Preset:</span>
             </label>
             <select id="rad-preset-select" aria-label="Mission Profile Preset" data-aria-en="Mission Profile Preset" data-aria-zh="航太任務剖面預設" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
@@ -741,7 +741,7 @@
           </div>
 
           <div>
-            <label for="rad-tech-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="rad-tech-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">記憶體候選技術：</span><span data-lang="en">NVM Technology:</span>
             </label>
             <select id="rad-tech-select" aria-label="NVM Technology" data-aria-en="NVM Technology" data-aria-zh="記憶體候選技術" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
@@ -753,7 +753,7 @@
           </div>
 
           <div>
-            <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span><span data-lang="zh">總電離劑量 TID:</span><span data-lang="en">TID DOSE:</span></span>
               <span id="rad-tid-val" style="color: #0369a1; font-weight: 700;">150 krad</span>
             </div>
@@ -761,7 +761,7 @@
           </div>
 
           <div>
-            <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span><span data-lang="zh">重離子 LET:</span><span data-lang="en">HEAVY-ION LET:</span></span>
               <span id="rad-let-val" style="color: #0369a1; font-weight: 700;">65 MeV</span>
             </div>
@@ -770,63 +770,63 @@
         </div>
 
         <!-- KPI Metric Cards (6 KPIs) -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 16px;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">閾值電壓漂移 ΔVth</span><span data-lang="en">DELTA VTH SHIFT</span>
             </div>
-            <div id="rad-out-deltavth" style="font: 700 16px 'IBM Plex Mono', monospace; color: #0369a1;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-deltavth" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">陷阱電洞電荷累積</span><span data-lang="en">Trapped hole accumulation</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">剩餘感測電壓裕度</span><span data-lang="en">REMAINING MARGIN</span>
             </div>
-            <div id="rad-out-margin" style="font: 700 16px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-margin" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">讀取訊號窗 (下限 50mV)</span><span data-lang="en">Sense window (>50mV)</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">感測裕度留存比率</span><span data-lang="en">MARGIN RETENTION</span>
             </div>
-            <div id="rad-out-retention" style="font: 700 16px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-retention" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">相對於照射前初值</span><span data-lang="en">Relative to pre-rad</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">SEU 翻轉截面積 σ</span><span data-lang="en">SEU CROSS SECTION</span>
             </div>
-            <div id="rad-out-cross" style="font: 700 14px 'IBM Plex Mono', monospace; color: #0369a1;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-cross" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">重離子單一事件翻轉</span><span data-lang="en">Heavy-ion upset prob</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">太空軌道 FIT 率</span><span data-lang="en">ORBITAL FIT RATE</span>
             </div>
-            <div id="rad-out-fit" style="font: 700 16px 'IBM Plex Mono', monospace; color: #7e22ce;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-fit" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #7e22ce;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">FIT / Mbit 任務失效率</span><span data-lang="en">FIT / Mbit failures</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">宇航認證耐受評級</span><span data-lang="en">RAD-HARD RATING</span>
             </div>
-            <div id="rad-out-rating" style="font: 700 11px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="rad-out-rating" style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">ESA / NASA 級別</span><span data-lang="en">ESA / NASA Level</span>
             </div>
           </div>
@@ -836,14 +836,14 @@
         <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
             <div style="display: inline-flex; gap: 6px;" role="group" aria-label="Rad Visualization Mode" data-aria-en="Rad Visualization Mode" data-aria-zh="輻照視覺化模式">
-              <button id="rad-mode-tid" type="button" class="active" aria-pressed="true" style="padding: 4px 10px; font: 600 10.5px 'IBM Plex Mono', monospace; border-radius: 4px; border: 1px solid #38bdf8; background: #0284c7; color: #ffffff; cursor: pointer;">
+              <button id="rad-mode-tid" type="button" class="active" aria-pressed="true" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #38bdf8; background: #0284c7; color: #ffffff; cursor: pointer;">
                 <span data-lang="zh">TID 累積劑量 vs 感測電壓裕度退化曲線 (0-1000 krad)</span><span data-lang="en">TID Dose vs Sense Margin</span>
               </button>
-              <button id="rad-mode-let" type="button" aria-pressed="false" style="padding: 4px 10px; font: 600 10.5px 'IBM Plex Mono', monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
+              <button id="rad-mode-let" type="button" aria-pressed="false" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
                 <span data-lang="zh">重離子 LET vs Weibull 單一事件翻轉截面積 (0-100 LET)</span><span data-lang="en">LET vs Weibull SEU Cross-Section</span>
               </button>
             </div>
-            <span style="font: 500 10px 'IBM Plex Mono', monospace; color: #64748b;">Aerospace Radiation Physics Solver</span>
+            <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">Aerospace Radiation Physics Solver</span>
           </div>
           <div style="width: 100%; height: 180px; position: relative;">
             <canvas id="rad-canvas" width="420" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="Aerospace Radiation Hardness Simulation Canvas" data-aria-en="Aerospace Radiation Hardness Simulation Canvas" data-aria-zh="航太抗輻射模擬畫布"></canvas>
@@ -881,7 +881,7 @@
 
       <!-- 6-Dimension PQC Storage Comparison Matrix -->
       <div style="overflow-x: auto; margin-bottom: 20px;">
-        <table class="paper-table" style="width: 100%; font-size: 11.5px; border-collapse: collapse;" aria-label="PQC Key Storage Architecture Comparison Matrix" data-aria-en="PQC Key Storage Architecture Comparison Matrix" data-aria-zh="後量子密碼金鑰儲存架構對比矩陣">
+        <table class="paper-table" style="width: 100%; font-size: 12px; border-collapse: collapse;" aria-label="PQC Key Storage Architecture Comparison Matrix" data-aria-en="PQC Key Storage Architecture Comparison Matrix" data-aria-zh="後量子密碼金鑰儲存架構對比矩陣">
           <caption class="sr-only"><span data-lang="zh">PQC 原生私鑰全儲存與分層 AntiFuse 種子展開架構特性對比</span><span data-lang="en">PQC Raw Key Storage vs Tiered AntiFuse Seed Derivation Architecture Comparison</span></caption>
           <thead>
             <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
@@ -896,17 +896,17 @@
           <tbody>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;"><span data-lang="zh">0-Mask AntiFuse 根種子衍生</span><span data-lang="en">0-Mask AntiFuse Seed Derivation</span></th>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #047857; font-weight: 600;">32–64 Bytes (256/512-bit)</td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857; font-weight: 600;">32–64 Bytes (256/512-bit)</td>
               <td style="padding: 8px 10px; color: #047857; font-weight: 600;">50x–126x (98%–99%)</td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&lt; 15 ms / die (<span data-lang="zh">32B 燒錄</span><span data-lang="en">32B prog</span>)</td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&lt; 15 ms / die (<span data-lang="zh">32B 燒錄</span><span data-lang="en">32B prog</span>)</td>
               <td style="padding: 8px 10px; color: #047857; font-weight: 600;">&gt; 2.5e7 traces (<span data-lang="zh">高階遮罩估算</span><span data-lang="en">Higher-order masking est.</span>)</td>
               <td style="padding: 8px 10px;"><span data-lang="zh">支援高抗 DPA 架構設計（可協助達成 FIPS 140-3 / SESIP 評估）</span><span data-lang="en">Supports high-DPA resistance architectures (assists FIPS 140-3 / SESIP evaluations)</span></td>
             </tr>
             <tr style="background: #fffbeb;">
               <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #b45309;"><span data-lang="zh">原生多項式矩陣全容量儲存</span><span data-lang="en">Raw Polynomial Direct Storage</span></th>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; color: #dc2626; font-weight: 600;">1,632–4,896 Bytes</td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #dc2626; font-weight: 600;">1,632–4,896 Bytes</td>
               <td style="padding: 8px 10px; color: #dc2626;">1.0x (<span data-lang="zh">基準，面積龐大</span><span data-lang="en">Baseline, high area</span>)</td>
-              <td style="padding: 8px 10px; font-family: 'IBM Plex Mono', monospace;">&gt; 850 ms / die (<span data-lang="zh">全密鑰燒錄</span><span data-lang="en">Full key prog</span>)</td>
+              <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">&gt; 850 ms / die (<span data-lang="zh">全密鑰燒錄</span><span data-lang="en">Full key prog</span>)</td>
               <td style="padding: 8px 10px; color: #dc2626;">&lt; 1.0e4 traces (<span data-lang="zh">讀出軌跡暴露</span><span data-lang="en">Exposed trace</span>)</td>
               <td style="padding: 8px 10px;"><span data-lang="zh">常規防護（需外部電路補強以抗 DPA）</span><span data-lang="en">Standard baseline (requires external logic hardening against DPA)</span></td>
             </tr>
@@ -925,7 +925,7 @@
 
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
           <div>
-            <span style="font: 700 11px/1 'IBM Plex Mono', monospace; color: #0369a1; letter-spacing: 0.08em; text-transform: uppercase;">
+            <span style="font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase;">
               <span data-lang="zh">PQC 密碼工程架構評估 · 信任根金鑰儲存試算器</span>
               <span data-lang="en">PQC CRYPTO ARCHITECTURE EVALUATION · HARDWARE ROT SIMULATOR</span>
             </span>
@@ -934,7 +934,7 @@
               <span data-lang="en">Post-Quantum (ML-KEM/ML-DSA) Key Storage &amp; Side-Channel Simulator</span>
             </h3>
           </div>
-          <span style="font: 600 11px 'IBM Plex Mono', monospace; background: rgba(2, 132, 199, 0.1); color: #0369a1; padding: 4px 8px; border-radius: 4px;">
+          <span style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; background: rgba(2, 132, 199, 0.1); color: #0369a1; padding: 4px 8px; border-radius: 4px;">
             <span data-lang="zh">NIST FIPS 203 / 204 標準</span>
             <span data-lang="en">NIST FIPS 203 / 204 Standards</span>
           </span>
@@ -946,9 +946,9 @@
         </p>
 
         <!-- Controls Section -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 14px; margin-bottom: 16px; background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
           <div>
-            <label for="pqc-algo-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="pqc-algo-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">PQC 密碼演算法：</span><span data-lang="en">PQC Algorithm:</span>
             </label>
             <select id="pqc-algo-select" aria-label="PQC Algorithm" data-aria-en="PQC Algorithm" data-aria-zh="PQC 密碼演算法" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
@@ -961,7 +961,7 @@
           </div>
 
           <div>
-            <label for="pqc-arch-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="pqc-arch-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">非揮發性儲存策略：</span><span data-lang="en">NVM Storage Strategy:</span>
             </label>
             <select id="pqc-arch-select" aria-label="NVM Storage Strategy" data-aria-en="NVM Storage Strategy" data-aria-zh="非揮發性儲存策略" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
@@ -971,7 +971,7 @@
           </div>
 
           <div>
-            <label for="pqc-mask-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+            <label for="pqc-mask-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span data-lang="zh">側信道防護遮罩階數：</span><span data-lang="en">Side-Channel Masking Order:</span>
             </label>
             <select id="pqc-mask-select" aria-label="Side-Channel Masking Order" data-aria-en="Side-Channel Masking Order" data-aria-zh="側信道防護遮罩階數" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
@@ -983,53 +983,53 @@
         </div>
 
         <!-- KPI Metric Cards (5 KPIs) -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 16px;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">原生私鑰容量</span><span data-lang="en">RAW KEY SIZE</span>
             </div>
-            <div id="pqc-out-rawsize" style="font: 700 16px 'IBM Plex Mono', monospace; color: #0369a1;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="pqc-out-rawsize" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">完整多項式向量</span><span data-lang="en">Full poly vector</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">實體種子儲存預算</span><span data-lang="en">SEED BUDGET</span>
             </div>
-            <div id="pqc-out-seedsize" style="font: 700 16px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="pqc-out-seedsize" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">AntiFuse 根金鑰</span><span data-lang="en">AntiFuse root key</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">面積縮減與節省比</span><span data-lang="en">AREA REDUCTION</span>
             </div>
-            <div id="pqc-out-savings" style="font: 700 16px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="pqc-out-savings" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">矽面積開銷節約</span><span data-lang="en">Silicon area saved</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">DPA 破解採樣門檻</span><span data-lang="en">DPA MTD TRACES</span>
             </div>
-            <div id="pqc-out-mtd" style="font: 700 14px 'IBM Plex Mono', monospace; color: #7e22ce;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="pqc-out-mtd" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #7e22ce;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">側信道抗攻擊防護</span><span data-lang="en">Side-channel metric</span>
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
-            <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #64748b; margin-bottom: 2px;">
+            <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
               <span data-lang="zh">FIPS 信任根評級</span><span data-lang="en">FIPS ROT RATING</span>
             </div>
-            <div id="pqc-out-rating" style="font: 700 11px 'IBM Plex Mono', monospace; color: #047857;">—</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
+            <div id="pqc-out-rating" style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
               <span data-lang="zh">硬體安全保證</span><span data-lang="en">Hardware assurance</span>
             </div>
           </div>
@@ -1039,14 +1039,14 @@
         <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
             <div style="display: inline-flex; gap: 6px;" role="group" aria-label="PQC Storage Visualization Mode" data-aria-en="PQC Storage Visualization Mode" data-aria-zh="PQC 儲存視覺化模式">
-              <button id="pqc-mode-footprint" type="button" class="active" aria-pressed="true" style="padding: 4px 10px; font: 600 10.5px 'IBM Plex Mono', monospace; border-radius: 4px; border: 1px solid #38bdf8; background: #0284c7; color: #ffffff; cursor: pointer;">
+              <button id="pqc-mode-footprint" type="button" class="active" aria-pressed="true" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #38bdf8; background: #0284c7; color: #ffffff; cursor: pointer;">
                 <span data-lang="zh">原生私鑰 vs AntiFuse 種子儲存預算對比 (Bytes)</span><span data-lang="en">Raw Key vs Seed Budget</span>
               </button>
-              <button id="pqc-mode-mtd" type="button" aria-pressed="false" style="padding: 4px 10px; font: 600 10.5px 'IBM Plex Mono', monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
+              <button id="pqc-mode-mtd" type="button" aria-pressed="false" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
                 <span data-lang="zh">側信道遮罩階數 vs DPA 採樣痕跡 MTD 曲線</span><span data-lang="en">Masking Order vs DPA MTD</span>
               </button>
             </div>
-            <span style="font: 500 10px 'IBM Plex Mono', monospace; color: #64748b;">Post-Quantum Hardware Security Solver</span>
+            <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">Post-Quantum Hardware Security Solver</span>
           </div>
           <div style="width: 100%; height: 180px; position: relative;">
             <canvas id="pqc-storage-canvas" width="420" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="PQC Key Storage and Side-Channel Simulation Canvas" data-aria-en="PQC Key Storage and Side-Channel Simulation Canvas" data-aria-zh="PQC 金鑰儲存與側信道模擬畫布"></canvas>
@@ -1124,7 +1124,7 @@
       <!-- Comparative Supply Chain Security Table -->
       <div class="table-responsive-wrapper" style="overflow-x: auto; margin-top: 18px;">
         <table class="data-table" aria-label="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-en="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-zh="供應鏈硬體木馬防禦與光學發射衰減對比矩陣" style="width: 100%; border-collapse: collapse; font-size: 13px;">
-          <caption style="text-align:left;font-size:11px;color:#475569;padding-bottom:6px;">
+          <caption style="text-align:left;font-size:12px;color:#475569;padding-bottom:6px;">
             <span data-lang="zh">*註：數值為文獻典型值與工程模型估算假設（參考 Becker 2013 與 Schlösser 2012），非產品保證。認證等級屬完整 TOE 評估範疇。</span>
             <span data-lang="en">*Note: Values represent academic typical figures and engineering assumptions (per Becker 2013 &amp; Schlösser 2012). Certification tiers apply to complete TOE evaluations.</span>
           </caption>
@@ -1280,7 +1280,7 @@
                 <span data-lang="en">Post-Quantum Cryptography (PQC) private keys are vulnerable to 1064nm near-IR Laser Fault Injection (LFI). Focused pulses create photocurrent transients that induce bit flips. This tool evaluates active top-metal mesh shielding and rapid tamper zeroization defenses.</span>
               </p>
 
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin:16px 0; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0;">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap:12px; margin:16px 0; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0;">
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">晶片防護架構</span><span data-lang="en">Protection Architecture</span></label>
                   <select id="sim-lfi-shield" aria-label="Protection Architecture selection" data-aria-zh="防護架構選擇" data-aria-en="Protection Architecture selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
@@ -1299,21 +1299,21 @@
                 </div>
               </div>
 
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:12px;">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap:10px; margin-bottom:12px;">
                 <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:10px; text-align:center;">
-                  <div style="font-size:0.72rem; color:#64748b; font-weight:600;"><span data-lang="zh">透射有效能量</span><span data-lang="en">Effective Energy</span></div>
+                  <div style="font-size:0.75rem; color:#64748b; font-weight:600;"><span data-lang="zh">透射有效能量</span><span data-lang="en">Effective Energy</span></div>
                   <div id="sim-lfi-out-energy" style="font-size:1.15rem; font-weight:800; color:#0f766e; margin-top:2px;">0.0003 nJ</div>
                 </div>
                 <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:10px; text-align:center;">
-                  <div style="font-size:0.72rem; color:#64748b; font-weight:600;"><span data-lang="zh">金鑰翻轉竄改機率</span><span data-lang="en">Upset Probability</span></div>
+                  <div style="font-size:0.75rem; color:#64748b; font-weight:600;"><span data-lang="zh">金鑰翻轉竄改機率</span><span data-lang="en">Upset Probability</span></div>
                   <div id="sim-lfi-out-upset" style="font-size:1.15rem; font-weight:800; color:#15803d; margin-top:2px;">0.0%</div>
                 </div>
                 <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:10px; text-align:center;">
-                  <div style="font-size:0.72rem; color:#64748b; font-weight:600;"><span data-lang="zh">安全防禦裕度</span><span data-lang="en">Security Margin</span></div>
+                  <div style="font-size:0.75rem; color:#64748b; font-weight:600;"><span data-lang="zh">安全防禦裕度</span><span data-lang="en">Security Margin</span></div>
                   <div id="sim-lfi-out-margin" style="font-size:1.15rem; font-weight:800; color:#0369a1; margin-top:2px;">+36.2 dB</div>
                 </div>
                 <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:10px; text-align:center;">
-                  <div style="font-size:0.72rem; color:#64748b; font-weight:600;"><span data-lang="zh">主動安全清零延遲</span><span data-lang="en">Zeroization Delay</span></div>
+                  <div style="font-size:0.75rem; color:#64748b; font-weight:600;"><span data-lang="zh">主動安全清零延遲</span><span data-lang="en">Zeroization Delay</span></div>
                   <div id="sim-lfi-out-zero" style="font-size:1.15rem; font-weight:800; color:#7c3aed; margin-top:2px;">4.5 ns</div>
                 </div>
               </div>

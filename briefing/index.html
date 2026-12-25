@@ -72,7 +72,7 @@
     .briefing-page .site-header .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
     .briefing-page .brand-copy { display: grid; gap: 2px; }
     .briefing-page .brand-copy strong { font-size: 18px; font-weight: 800; }
-    .briefing-page .brand-copy small { font-size: 10px; }
+    .briefing-page .brand-copy small { font-size: 12px; }
     .briefing-page .language-toggle { flex-shrink: 0; white-space: nowrap; }
     .briefing-page .language-toggle b { white-space: nowrap; }
     .briefing-page .menu-button {
@@ -109,8 +109,8 @@
     .briefing-page footer.hub-footer > div a {
       color: #334155;
       text-decoration: none;
-      font: 600 10px/1.4 "IBM Plex Mono", monospace;
-      letter-spacing: 0.08em;
+      font: 600 12px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+      letter-spacing: min(0.08em,var(--hub-track-cap,1em));
     }
     .briefing-page footer.hub-footer > p:nth-of-type(2) {
       margin: 0;
@@ -171,9 +171,9 @@
     }
     .briefing-badge {
       display: inline-block;
-      font-family: var(--font-mono, monospace);
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
+      letter-spacing: min(0.18em,var(--hub-track-cap,1em));
       color: #785021;
       background: rgba(196, 165, 116, 0.1);
       border: 1px solid rgba(196, 165, 116, 0.25);
@@ -213,10 +213,10 @@
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      font-family: var(--font-mono, monospace);
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: min(0.06em,var(--hub-track-cap,1em));
       text-transform: uppercase;
       border-radius: 4px;
       cursor: pointer;
@@ -245,9 +245,9 @@
     .filter-btn {
       padding: 8px 12px;
       white-space: nowrap;
-      font-family: var(--font-mono, monospace);
-      font-size: 11px;
-      letter-spacing: 0.05em;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
+      letter-spacing: min(0.05em,var(--hub-track-cap,1em));
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
@@ -320,11 +320,11 @@
       gap: 6px;
     }
     .slide-badge {
-      font-family: var(--font-mono, monospace);
-      font-size: 11px;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
       font-weight: 700;
       color: #805828;
-      letter-spacing: 0.12em;
+      letter-spacing: min(0.12em,var(--hub-track-cap,1em));
     }
     .slide-card-header h3 {
       font-size: clamp(18px, 1.8vw, 24px);
@@ -334,9 +334,9 @@
       text-wrap: balance;
     }
     .slide-kicker {
-      font-family: var(--font-mono, monospace);
-      font-size: 10px;
-      letter-spacing: 0.1em;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
+      letter-spacing: min(0.1em,var(--hub-track-cap,1em));
       color: #785021;
       opacity: 0.85;
       text-transform: uppercase;
@@ -362,9 +362,9 @@
     }
     .slide-bullets h4 {
       margin: 0 0 12px;
-      font-family: var(--font-mono, monospace);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
+      letter-spacing: min(0.12em,var(--hub-track-cap,1em));
       color: #785021;
       text-transform: uppercase;
     }
@@ -389,9 +389,9 @@
     }
     .slide-notes h4 {
       margin: 0 0 10px;
-      font-family: var(--font-mono, monospace);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-family: var(--font-mono, IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace);
+      font-size: 12px;
+      letter-spacing: min(0.12em,var(--hub-track-cap,1em));
       color: #805828;
       text-transform: uppercase;
     }

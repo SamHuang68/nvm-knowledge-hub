@@ -19,12 +19,12 @@
 .sr-desc{font-size:12px;color:#475569;margin-top:4px;line-height:1.6}
 .search-trigger{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:0;background:transparent;color:#173b49;font:400 13px/1 Inter,"Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
 .search-trigger svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;flex-shrink:0}
-.search-trigger kbd{font:10px Inter,sans-serif;background:#f1f5f9;padding:3px 5px;border:1px solid #cbd5e1;border-radius:3px;color:#334155}
+.search-trigger kbd{font:12px Inter,sans-serif;background:#f1f5f9;padding:3px 5px;border:1px solid #cbd5e1;border-radius:3px;color:#334155}
 .knowledge-header .search-trigger{color:#173b49}
 .knowledge-header .search-trigger kbd{background:#eef3f0;border-color:#b8cbc5;color:#284853}
 .nvm-header .search-trigger{color:#173b49}
 @media(max-width:1180px){.search-trigger kbd{display:none}}
-@media(max-width:500px){.search-trigger>span{display:none}.search-overlay{padding:9vh 12px 20px}.search-input-row{padding:16px 14px}.search-input-row input{font-size:15px}.search-status{font-size:11px;padding:11px 14px}.sr-title{font-size:14px}.sr-desc{font-size:11px}}
+@media(max-width:500px){.search-trigger>span{display:none}.search-overlay{padding:9vh 12px 20px}.search-input-row{padding:16px 14px}.search-input-row input{font-size:15px}.search-status{font-size:12px;padding:11px 14px}.sr-title{font-size:14px}.sr-desc{font-size:12px}}
 /* 首頁既有 HUD 樣式仍沿用；保留分類觸控範圍及減少動態偏好。 */
 #searchHudPills .search-hud-pill{min-height:44px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.search-result-item,.search-hud-pill{transition:none!important;transform:none!important}}

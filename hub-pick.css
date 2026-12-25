@@ -8,7 +8,7 @@ html.hub-pick-js [data-hub-pick]:not(.hub-pick-ready) > [data-pick-item] ~ [data
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
   margin: 0 0 0.6rem;
 }
-.hub-pick-prompt { margin: 0 !important; font: 600 0.82rem/1.5 'IBM Plex Mono', 'Noto Sans TC', monospace; letter-spacing: 0.02em; color: #587084; }
+.hub-pick-prompt { margin: 0 !important; font: 600 0.82rem/1.5 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; letter-spacing: 0.02em; color: #587084; }
 .hub-pick-all {
   appearance: none; cursor: pointer; min-height: 32px; padding: 4px 12px; border-radius: 5px;
   border: 1px solid #c9d5de; background: transparent; color: #275f82;
@@ -30,12 +30,12 @@ html.hub-pick-js [data-hub-pick]:not(.hub-pick-ready) > [data-pick-item] ~ [data
 .hub-pick-tab:hover { border-color: #275f82; background: #f3f7fa; }
 .hub-pick-tab[aria-selected="true"] { border-color: #275f82; border-left-color: #9d6d3b; background: #ffffff; box-shadow: 0 2px 10px rgba(24, 53, 74, 0.1); }
 .hub-pick-tab:focus-visible, .hub-pick-all:focus-visible { outline: 2px solid #275f82; outline-offset: 2px; }
-.hub-pick-num, .hub-pick-kicker { font: 700 0.7rem/1.4 'IBM Plex Mono', 'Noto Sans TC', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #9d6d3b; }
+.hub-pick-num, .hub-pick-kicker { font: 700 0.75rem/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase; color: #9d6d3b; }
 .hub-pick-title { font: 700 0.98rem/1.35 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; color: #18354a; overflow-wrap: anywhere; }
 .hub-pick-note { font: 500 0.84rem/1.5 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif; color: #587084; overflow-wrap: anywhere; }
 .hub-pick-preview {
   display: block; margin-top: 2px; padding: 8px 10px; border-radius: 4px; background: #f1f5f8;
-  font: 500 0.8rem/1.6 'IBM Plex Mono', monospace; color: #18354a; overflow-wrap: anywhere;
+  font: 500 0.8rem/1.6 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #18354a; overflow-wrap: anywhere;
 }
 .hub-pick-tab[aria-selected="true"]::after {
   content: "▾"; align-self: flex-end; margin-top: auto; font-size: 0.8rem; line-height: 1; color: #9d6d3b;

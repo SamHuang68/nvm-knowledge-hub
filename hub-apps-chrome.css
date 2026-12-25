@@ -62,9 +62,9 @@
   .chapter-rail span
 ) {
   color: var(--hub-kicker) !important;
-  font-family: "IBM Plex Mono", Consolas, ui-monospace, monospace !important;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
   font-weight: 650 !important;
-  letter-spacing: 0.12em !important;
+  letter-spacing: min(0.12em,var(--hub-track-cap,1em)) !important;
   text-transform: uppercase;
 }
 

@@ -117,7 +117,7 @@
   border-radius: 4px;
   color: var(--rel-warn);
   font-size: 0.8em;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 /* ---------- Formula rows ---------- */
@@ -478,7 +478,7 @@
   margin: 0;
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   line-height: 1.4;
   opacity: 0.8;
 }
@@ -603,7 +603,7 @@ html body.reliability-page .research-hero-meta span,
 html body.reliability-page .paper-kicker,
 html body.reliability-page .claim-rung > span,
 html body.reliability-page .paper-conclusion small {
-  letter-spacing: 0.1em;
+  letter-spacing: min(0.1em,var(--hub-track-cap,1em));
 }
 
 .reliability-page .rel-cite {
@@ -629,7 +629,7 @@ html body.reliability-page .rel-formula-row .formula-block {
 
 html body.reliability-page .rel-formula-row .formula-block small {
   margin-top: 0.6rem;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   line-height: 1.45;
   text-align: center;
 }
@@ -717,7 +717,7 @@ html body.reliability-page .source-card {
 
 html body.reliability-page .source-index span {
   font-size: var(--rel-label-size);
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
 }
 
 html body.reliability-page .source-content h3 {

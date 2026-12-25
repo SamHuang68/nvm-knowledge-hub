@@ -38,7 +38,7 @@ html[data-language="zh"] .ai-nvm-page [data-lang="en"] { display: none !importan
 .ai-nvm-page .evidence-ladder article > b {
   color: #0f172a !important;
   font-size: 12px !important;
-  letter-spacing: .05em !important;
+  letter-spacing: min(.05em,var(--hub-track-cap,1em)) !important;
 }
 .ai-nvm-page .evidence-ladder article p,
 .ai-nvm-page .evidence-ladder article p span {
@@ -78,7 +78,7 @@ html[data-language="zh"] .ai-nvm-page [data-lang="en"] { display: none !importan
   color: #785021 !important;
   font-family: inherit !important;
   font-size: 12px !important;
-  letter-spacing: .08em !important;
+  letter-spacing: min(.08em,var(--hub-track-cap,1em)) !important;
 }
 .ai-nvm-page .node-path-copy footer > span {
   display: block !important;

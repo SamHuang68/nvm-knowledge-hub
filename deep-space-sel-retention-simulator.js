@@ -572,7 +572,7 @@ export function initDeepSpaceSimulator(rootSelector = '#deep-space-simulator-roo
     const exportBtn = document.createElement('button');
     exportBtn.id = 'deep-space-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.dataset.language || document.documentElement.lang || 'zh').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出深空輻照與存活率 CSV' : '📥 Export Deep Space CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '匯出深空單一事件閂鎖 (SEL) 門檻與數據留存率資料集為 CSV 檔案' : 'Export deep space SEL threshold and retention dataset as CSV file');

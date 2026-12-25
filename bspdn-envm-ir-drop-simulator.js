@@ -608,7 +608,7 @@ export function initBspdnSimulator() {
     const exportBtn = document.createElement('button');
     exportBtn.id = 'bspdn-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.dataset.language || document.documentElement.lang || 'zh').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出 BSPDN 壓降與熱阻 CSV' : '📥 Export BSPDN CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '匯出背面供電網路 (BSPDN) 壓降與熱阻分析資料集為 CSV 檔案' : 'Export BSPDN IR-drop and thermal resistance dataset as CSV file');

@@ -181,9 +181,9 @@ body.hub-reading-home {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   color: #785021;
 }
 
@@ -256,7 +256,7 @@ body.hub-reading-home {
 }
 
 .probe-badge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -291,9 +291,9 @@ body.hub-reading-home {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   color: #006667;
   text-transform: uppercase;
 }
@@ -325,7 +325,7 @@ body.hub-reading-home {
 }
 
 .probe-stat-label {
-  font-size: 11px;
+  font-size: 12px;
   color: #5c747d;
   font-weight: 500;
   display: block;
@@ -406,7 +406,7 @@ body.hub-reading-home {
   color: #35525c;
   padding: 4px 10px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;

@@ -661,7 +661,7 @@ export function initPqcDpaSimulator(containerId) {
     const exportBtn = document.createElement('button');
     exportBtn.id = 'pqc-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
     const initialLang = getLang();
     exportBtn.textContent = initialLang === 'zh' ? '📥 匯出目前防護的全部拓撲 CSV' : '📥 Export All Topologies with Current Defenses CSV';
     exportBtn.setAttribute('aria-label', initialLang === 'zh' ? '依目前預設與自訂防護條件，匯出全部儲存拓撲的 MTD 掃描 CSV' : 'Export an MTD sweep of all storage topologies using the current preset and custom defenses');

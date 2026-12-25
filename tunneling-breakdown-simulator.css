@@ -55,7 +55,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
   color: var(--editorial-body-muted, #5a737d);
 }
 
@@ -127,7 +127,7 @@
 }
 
 .control-value-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 0.875rem;
   font-weight: 700;
   color: #0369a1;
@@ -179,7 +179,7 @@
 /* Dynamic Status Panel */
 .tunneling-status-deck {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -215,12 +215,12 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: min(0.05em,var(--hub-track-cap,1em));
   color: #64748b;
 }
 
 .status-metric-card .metric-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   font-size: 1.25rem;
   font-weight: 700;
   color: #0f172a;

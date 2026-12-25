@@ -329,10 +329,10 @@ export class CuCuHybridBondingSimulator {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-              <span style="background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
+              <span style="background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
                 <span data-lang="zh">3D 先進封裝物理引擎</span><span data-lang="en">3D Packaging Physics Engine</span>
               </span>
-              <span style="color: #047857; font-size: 11px; font-weight: 600;"><span data-lang="zh">工程示意模型</span><span data-lang="en">Engineering Teaching Model</span></span>
+              <span style="color: #047857; font-size: 12px; font-weight: 600;"><span data-lang="zh">工程示意模型</span><span data-lang="en">Engineering Teaching Model</span></span>
             </div>
             <h3 style="margin: 0; font-size: 20px; font-weight: 700;">
               <span data-lang="zh">Cu-Cu 混合鍵合熱應變與位錯漏電模擬工作台</span>
@@ -359,10 +359,10 @@ export class CuCuHybridBondingSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">鍵合退火溫度 (T_anneal)</span><span data-lang="en">Anneal Temp (T_anneal)</span></span>
-              <span id="cu-val-anneal" style="color: #1d4ed8; font-family: monospace; font-weight: 700;">300 °C</span>
+              <span id="cu-val-anneal" style="color: #1d4ed8; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">300 °C</span>
             </div>
             <input type="range" id="cu-slide-anneal" min="150" max="380" step="5" value="${this.state.annealTemp}" aria-label="Annealing Temperature" data-aria-en="Annealing Temperature" data-aria-zh="鍵合退火溫度" style="width: 100%; accent-color: #2563eb;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">150°C (低溫活化)</span><span data-lang="en">150°C (Low-T)</span></span>
               <span><span data-lang="zh">380°C (極限高溫)</span><span data-lang="en">380°C (High-T)</span></span>
             </div>
@@ -372,10 +372,10 @@ export class CuCuHybridBondingSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">CMP 銅微凹陷深度 (d_dish)</span><span data-lang="en">CMP Cu Dishing (d_dish)</span></span>
-              <span id="cu-val-dishing" style="color: #1d4ed8; font-family: monospace; font-weight: 700;">3.0 nm</span>
+              <span id="cu-val-dishing" style="color: #1d4ed8; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">3.0 nm</span>
             </div>
             <input type="range" id="cu-slide-dishing" min="0.5" max="8.0" step="0.1" value="${this.state.cmpDishing}" aria-label="CMP Dishing" data-aria-en="CMP Dishing" data-aria-zh="CMP 銅微凹陷深度" style="width: 100%; accent-color: #2563eb;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">0.5 nm (完美研磨)</span><span data-lang="en">0.5 nm (Flat)</span></span>
               <span><span data-lang="zh">8.0 nm (重度凹陷)</span><span data-lang="en">8.0 nm (Deep)</span></span>
             </div>
@@ -385,10 +385,10 @@ export class CuCuHybridBondingSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">鍵合銅柱厚度 (h_pad)</span><span data-lang="en">Cu Pad Height (h_pad)</span></span>
-              <span id="cu-val-height" style="color: #1d4ed8; font-family: monospace; font-weight: 700;">1.2 μm</span>
+              <span id="cu-val-height" style="color: #1d4ed8; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">1.2 μm</span>
             </div>
             <input type="range" id="cu-slide-height" min="0.4" max="3.0" step="0.1" value="${this.state.padHeight}" aria-label="Pad Height" data-aria-en="Pad Height" data-aria-zh="鍵合銅柱厚度" style="width: 100%; accent-color: #2563eb;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">0.4 μm (超薄)</span><span data-lang="en">0.4 μm (Thin)</span></span>
               <span><span data-lang="zh">3.0 μm (厚銅)</span><span data-lang="en">3.0 μm (Thick)</span></span>
             </div>
@@ -398,10 +398,10 @@ export class CuCuHybridBondingSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">運作環境結溫 (T_op)</span><span data-lang="en">Operating Temp (T_op)</span></span>
-              <span id="cu-val-optemp" style="color: #1d4ed8; font-family: monospace; font-weight: 700;">85 °C</span>
+              <span id="cu-val-optemp" style="color: #1d4ed8; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">85 °C</span>
             </div>
             <input type="range" id="cu-slide-optemp" min="25" max="150" step="5" value="${this.state.opTemp}" aria-label="Operating Junction Temp" data-aria-en="Operating Junction Temp" data-aria-zh="運作環境結溫" style="width: 100%; accent-color: #2563eb;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">25°C (室溫)</span><span data-lang="en">25°C (Room)</span></span>
               <span><span data-lang="zh">150°C (高溫車規)</span><span data-lang="en">150°C (Auto Grade)</span></span>
             </div>
@@ -437,40 +437,40 @@ export class CuCuHybridBondingSimulator {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 20px;">
           <!-- Metric 1: Closure Margin -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">退火熱膨脹突出 / 間隙裕度</span><span data-lang="en">Thermal Expansion / Gap Margin</span>
             </div>
-            <div id="cu-out-margin" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: monospace;">+1.42 nm</div>
-            <div id="cu-out-void-status" style="font-size: 11px; margin-top: 4px; font-weight: 600;"></div>
+            <div id="cu-out-margin" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">+1.42 nm</div>
+            <div id="cu-out-void-status" style="font-size: 12px; margin-top: 4px; font-weight: 600;"></div>
           </div>
 
           <!-- Metric 2: Peak Thermal Stress -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">室溫殘留界面峰值應力 (σ_peak)</span><span data-lang="en">Residual Peak Stress (σ_peak)</span>
             </div>
-            <div id="cu-out-stress" style="font-size: 18px; font-weight: 700; color: #b45309; font-family: monospace;">342 MPa</div>
-            <div id="cu-out-stress-class" style="font-size: 11px; margin-top: 4px; color: #475569;">
+            <div id="cu-out-stress" style="font-size: 18px; font-weight: 700; color: #b45309; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">342 MPa</div>
+            <div id="cu-out-stress-class" style="font-size: 12px; margin-top: 4px; color: #475569;">
               <span data-lang="zh">雙軸張應力 (Tensile)</span><span data-lang="en">Biaxial Tensile</span>
             </div>
           </div>
 
           <!-- Metric 3: Piezoresistive Vth Shift -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">壓電效應通道電壓偏移 (ΔV_th)</span><span data-lang="en">Piezoresistive ΔV_th Shift</span>
             </div>
-            <div id="cu-out-vth" style="font-size: 18px; font-weight: 700; color: #be185d; font-family: monospace;">41.0 mV</div>
-            <div id="cu-out-mobility" style="font-size: 11px; margin-top: 4px; color: #475569;">Δμ / μ = -6.8%</div>
+            <div id="cu-out-vth" style="font-size: 18px; font-weight: 700; color: #be185d; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">41.0 mV</div>
+            <div id="cu-out-mobility" style="font-size: 12px; margin-top: 4px; color: #475569;">Δμ / μ = -6.8%</div>
           </div>
 
           <!-- Metric 4: KOZ Safe Radius -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">陣列禁制保留區半徑 (KOZ)</span><span data-lang="en">Safe Keep-Out Zone (KOZ)</span>
             </div>
-            <div id="cu-out-koz" style="font-size: 18px; font-weight: 700; color: #047857; font-family: monospace;">1.15 μm</div>
-            <div id="cu-out-rating" style="font-size: 11px; margin-top: 4px;"></div>
+            <div id="cu-out-koz" style="font-size: 18px; font-weight: 700; color: #047857; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">1.15 μm</div>
+            <div id="cu-out-rating" style="font-size: 12px; margin-top: 4px;"></div>
           </div>
         </div>
 
@@ -483,12 +483,12 @@ export class CuCuHybridBondingSimulator {
                 <span data-lang="zh">圖 1：Cu 焊盤退火微觀界面形變與微空洞閉合剖面</span>
                 <span data-lang="en">Fig 1: Cu Pad Interface Deformation &amp; Void Closure Profile</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Cross-Sectional FEA</span>
+              <span style="font-size: 12px; color: #475569;">Cross-Sectional FEA</span>
             </div>
             <div style="overflow-x: auto;" tabindex="0" role="region" aria-label="${window.HubLanguage?.get() === 'zh' ? '銅焊盤剖面圖，可橫向捲動' : 'Copper pad cross-section, horizontally scrollable'}" data-aria-zh="銅焊盤剖面圖，可橫向捲動" data-aria-en="Copper pad cross-section, horizontally scrollable">
               <canvas id="cu-canvas-cross" width="460" height="240" style="width: 100%; min-width: 460px; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
             </div>
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 10px; color: #475569; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #475569; margin-top: 6px;">
               <span><span data-lang="zh">藍色：未閉合奈米間隙</span><span data-lang="en">Blue: Unclosed Nanogap</span></span>
               <span><span data-lang="zh">金黃/綠：金屬原子擴散接合面</span><span data-lang="en">Gold/Green: Atomic Diffusion Joint</span></span>
             </div>
@@ -501,12 +501,12 @@ export class CuCuHybridBondingSimulator {
                 <span data-lang="zh">圖 2：徑向應力衰減曲線 σ(r) 與 eNVM 耐受邊界</span>
                 <span data-lang="en">Fig 2: Radial Stress Decay σ(r) vs eNVM Tolerance Threshold</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Decay ~ (r0/r)^2.2</span>
+              <span style="font-size: 12px; color: #475569;">Decay ~ (r0/r)^2.2</span>
             </div>
             <div style="overflow-x: auto;" tabindex="0" role="region" aria-label="${window.HubLanguage?.get() === 'zh' ? '徑向應力圖，可橫向捲動' : 'Radial stress chart, horizontally scrollable'}" data-aria-zh="徑向應力圖，可橫向捲動" data-aria-en="Radial stress chart, horizontally scrollable">
               <canvas id="cu-canvas-stress" width="460" height="240" style="width: 100%; min-width: 460px; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
             </div>
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 10px; color: #64748b; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #64748b; margin-top: 6px;">
               <span><span data-lang="zh">紅線：機械應力衰減</span><span data-lang="en">Red: Mechanical Stress Decay</span></span>
               <span><span data-lang="zh">綠虛線：eNVM 安全閾值與 KOZ</span><span data-lang="en">Green Dash: Safe Threshold &amp; KOZ</span></span>
             </div>

@@ -54,7 +54,7 @@ html body.hub-literature-paper .primary-nav a {
 html body.hub-literature-paper .brand-section,
 html body.hub-literature-paper .research-label {
   color: #006f70 !important;
-  letter-spacing: .08em !important;
+  letter-spacing: min(.08em,var(--hub-track-cap,1em)) !important;
 }
 html body.hub-literature-paper .site-breadcrumb,
 html body.hub-literature-paper .topic-switch {
