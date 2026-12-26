@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "b3ee72cd9da998604c1d-106e6f34",
+  "version": "2d727cbd212ee5c17d00-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -298,11 +298,11 @@ self.NVMOfflineManifest = {
     "nvm-ip-cells.css": "14d95a9a58057523fba839e50310247451c6cf9f76a34a638cc29f59f029ce7f",
     "nvm-patent-discovery.js": "a072345c5e210c6e4710a6a55fe42850c2dd35c31ed682726fb3a9c1a2ac60d6",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "02f3c0db3f68435a71d0137b9594430e1c6f8ef31b70552dc5aab8adc970136b",
+    "nvm-technology-atlas-zh.html": "aa74d0d6a14a81ed69f808454db02f230d7575af4d709548685aa62027db83da",
     "nvm-technology-atlas.css": "a24c593669d066ac5863de7c6313a0e926798ab33da0c5b4a159ba3ec0ed85a1",
-    "nvm-technology-atlas.html": "fc18ba30b70ffa13d99100e6288debf8849dfddc71136188bb498e2b5b077298",
-    "nvm-technology-atlas.js": "0c241f7c1733eb0c202da38f2bfc69fbf5173cfa58c6fa21d0750f0a1e305036",
-    "nvm-vendor-patent-maps.css": "3fce6b3218c0a93c1ec23aa14ebd08515199efe504364812f83e9e69f79722bf",
+    "nvm-technology-atlas.html": "cc58785e60133fb069a07a9ef7e522a0d3bdcb6daa4127515aae5f714efaa686",
+    "nvm-technology-atlas.js": "c5854075bb14389702a1882243d5ada4672ea9d558e5723efdd425628de5c69f",
+    "nvm-vendor-patent-maps.css": "f570ac3116e4be2e693bc37cf058efa0ae204bf7fef33a963f49f3892bd6f5f8",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
     "oip-secure-storage.html": "5adb48ce4c859046f56e4f0379066ee75124a6ff00e58c4dfe94ddbce3b623a5",
     "pqc-hardware-rot-ledger-simulator.js": "c8f8cac4efa34774688d6ee46fe19eafdda578097ce6bd607d4950eaec1a50a3",
@@ -366,5 +366,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 43685656
+  "totalBytes": 43976048
 };

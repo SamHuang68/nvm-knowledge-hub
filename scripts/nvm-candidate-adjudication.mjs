@@ -1,5 +1,6 @@
 // Pure projection and presentation. No ledger files, raw records, source paths,
 // hashes, arbitrary review notes or source links enter the public projection.
+import { mapFold } from './nvm-map-fold.mjs';
 const legacyOutcomes = ['promoted-corrected','audited-mismatch/not-attributable','retrieval-unresolved','not-yet-reviewed'];
 const outcomes = [
   'promoted-corrected',
@@ -165,7 +166,7 @@ export function renderCandidateAdjudication(data,language='zh') {
     const records = snapshot.records.filter(record=>record.outcome===outcome);
     return `<details><summary>${labels[outcome][en?1:0]} (${records.length})</summary><ul>${records.map(record=>`<li>${esc(record.candidateId)} · ${esc(record.originalVendorId)} / ${esc(record.originalFamilyId)} · ${labels[outcome][en?1:0]}</li>`).join('')}</ul></details>`;
   }).join('');
-  return `<section id="nvm-map-candidates" class="nvm-map-evidence" aria-labelledby="nvm-candidate-adjudication-heading"><h3 id="nvm-candidate-adjudication-heading">${en?'Original Candidate Adjudication':'原候選逐案判定對帳'}</h3><p>${esc(explanation(summary,en))}</p><p>${boundary(en)}</p><p>${en?'Ledger generated':'對帳產生時間'}: ${esc(snapshot.generatedAt)}</p><div class="nvm-map-matrix-wrap"><table class="nvm-map-matrix"><caption>${en?`${outcomes.length} mutually exclusive outcomes; counts reconciled with actual resolutions`:`${outcomes.length} 種互斥結果，數字與實際 resolution 對帳`}</caption><thead><tr><th scope="col">${en?'Outcome':'判定結果'}</th><th scope="col">${en?'Original candidates':'原候選筆數'}</th><th scope="col">${en?'Meaning':'意義'}</th></tr></thead><tbody>${rows}</tbody></table></div>${groups}</section>`;
+  return `<section id="nvm-map-candidates" class="nvm-map-evidence" aria-labelledby="nvm-candidate-adjudication-heading"><h3 id="nvm-candidate-adjudication-heading">${en?'Original Candidate Adjudication':'原候選逐案判定對帳'}</h3><p>${boundary(en)}</p>${mapFold('reference',en?`Outcomes and candidate lists: ${summary.preservedOriginalCandidates} candidates`:`判定結果與逐案清單：${summary.preservedOriginalCandidates} 筆候選`,`<p>${esc(explanation(summary,en))}</p><p>${en?'Ledger generated':'對帳產生時間'}: ${esc(snapshot.generatedAt)}</p><div class="nvm-map-matrix-wrap"><table class="nvm-map-matrix"><caption>${en?`${outcomes.length} mutually exclusive outcomes; counts reconciled with actual resolutions`:`${outcomes.length} 種互斥結果，數字與實際 resolution 對帳`}</caption><thead><tr><th scope="col">${en?'Outcome':'判定結果'}</th><th scope="col">${en?'Original candidates':'原候選筆數'}</th><th scope="col">${en?'Meaning':'意義'}</th></tr></thead><tbody>${rows}</tbody></table></div>${groups}`)}</section>`;
 }
 export function candidateAdjudicationMarkdown(data,language='zh') {
   if (data.candidateAdjudication == null) return '';

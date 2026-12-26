@@ -294,6 +294,43 @@ for (const [locale,value] of Object.entries(data)) {
 }
 // 篩選後的預期筆數由同語言資料推算（頁面同樣以 patentMapTechnology 判斷技術），Stage 3 案卷是否保留由上方 recordIDs 對照負責。
 const technologyRecords=(locale,technology)=>data[locale].vendors.flatMap(v=>v.families.filter(f=>patentMapTechnology(f)===technology).flatMap(f=>f.patents)).length;
+// v2.15.0 預設收合：連結、篩選、列印與上一頁都要能帶讀者看到收合的內容，且不留下多餘的展開。
+async function checkFolds(page,url){
+  const opened=()=>page.locator('#patent-maps [data-map-fold][open]').evaluateAll(folds=>folds.map(fold=>fold.parentElement.id));
+  const record='vendor-patent-neobit-family-US10803931B2';
+  await page.goto('about:blank');
+  await page.goto(`${url}#${record}`);
+  await page.waitForFunction(id=>document.getElementById(id)?.querySelector(':scope > [data-map-fold]')?.open,record);
+  assert.deepEqual(await opened(),['vendor-ememory',record],'直接連結只展開該公報與所屬廠商');
+  await page.waitForTimeout(500); // 閱讀位置於捲動停止後才寫入瀏覽紀錄
+  // 點擊本身會捲動頁面，因此以程式觸發既有的頁內連結，才能比對離開前的位置。
+  const y=await page.evaluate(()=>Math.round(scrollY));
+  await page.locator('#patent-maps a[href="#nvm-map-heading"]').first().evaluate(link=>link.click());
+  await page.waitForFunction(()=>location.hash==='#nvm-map-heading');
+  await page.locator('#patent-maps [data-map-fold="vendor"]').evaluateAll(folds=>folds.forEach(fold=>{fold.open=false;}));
+  await page.goBack();
+  await page.waitForFunction(({id,top})=>document.getElementById(id)?.querySelector(':scope > [data-map-fold]')?.open&&Math.abs(scrollY-top)<=2,{id:record,top:y});
+  assert.deepEqual(await opened(),['vendor-ememory',record],'上一頁還原展開狀態與閱讀位置');
+  const printing=await page.evaluate(()=>{
+    dispatchEvent(new Event('beforeprint'));
+    const closed=document.querySelectorAll('#patent-maps [data-map-fold]:not([open])').length;
+    dispatchEvent(new Event('afterprint'));
+    return closed;
+  });
+  assert.equal(printing,0,'列印時全部展開');
+  assert.deepEqual(await opened(),['vendor-ememory',record],'列印後還原展開狀態');
+  await page.goto('about:blank');
+  await page.goto(`${url}#patent-maps`);
+  const query=page.locator('#nvm-map-query');
+  await query.fill('US6678190B2');
+  assert.deepEqual(await opened(),['vendor-ememory'],'篩選只展開有符合公報的廠商');
+  await query.fill('');
+  assert.deepEqual(await opened(),[],'清除篩選後收回自動展開的廠商');
+  const summary=page.locator('#vendor-ymc > [data-map-fold] > summary');
+  assert.ok((await summary.boundingBox()).height>=44,'展開列的點按高度至少 44px');
+  await summary.focus(); await page.keyboard.press('Enter');
+  assert.deepEqual(await opened(),['vendor-ymc'],'鍵盤可以展開');
+}
 const server=await startTestServer(root);
 const browser=await ({chromium,webkit}[engine]).launch();
 const observations=[];
@@ -309,14 +346,22 @@ try {
     await map.locator('[data-map-controls]').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),locale==='en'?'en':'zh-Hant');
     const visible=()=>map.locator('[data-map-record]:visible').count();
+    // v2.15.0 起案卷預設收合；未篩選時先展開各廠商，才核對全部案卷都讀得到。篩選時由頁面自行展開，不在此代勞。
+    const openVendors=()=>map.locator('[data-map-fold="vendor"]').evaluateAll(folds=>folds.forEach(fold=>{fold.open=true;}));
+    assert.equal(await map.locator('[data-map-fold][open]').count(),0,'案卷預設收合');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'收合時整頁不得橫向溢位');
+    await openVendors();
     assert.equal(await visible(),totalRecords);
     // 廠商與技術族數以同語言資料為準，與上方 totalRecords、recordIDs 同一來源；擴充廠商時不必改這裡。
     assert.equal(await map.locator('[data-map-vendor]:visible').count(),data[locale].vendors.length);
     assert.equal(await map.locator('[data-map-family]:visible').count(),data[locale].vendors.reduce((sum,vendor)=>sum+vendor.families.length,0));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'整頁不得橫向溢位');
     await page.screenshot({path:path.join(out,`${locale}-${width}-總覽.png`)});
+    await map.locator('[data-map-fold]').evaluateAll(folds=>folds.forEach(fold=>{fold.open=true;}));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'全部展開後整頁不得橫向溢位');
     assert.deepEqual(await map.locator('[data-map-record]').evaluateAll(nodes=>nodes.map(n=>n.id)),recordIDs(data[locale]));
     fs.writeFileSync(path.join(out,`${locale}-${width}-可見文字.txt`),await map.innerText());
+    await map.locator('[data-map-fold]').evaluateAll(folds=>folds.forEach(fold=>{fold.open=false;}));
     // 閱讀案卷後改篩選，分享／重整必須保留新的結果，不能被舊錨點清空。
     await map.locator('#nvm-map-technology').selectOption('mram');
     await map.locator('#nvm-map-results li:visible a').first().click();
@@ -410,6 +455,7 @@ try {
     assert.equal(await visible(),0);
     assert.ok(await map.locator('#nvm-map-empty').isVisible());
     await map.locator('button[type=reset]').click();
+    await openVendors();
     assert.equal(await visible(),totalRecords);
     await search.focus(); await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'nvm-map-company','鍵盤順序可達廠商篩選');
@@ -432,6 +478,7 @@ try {
     fs.writeFileSync(path.join(out,`${locale}-${width}-語意.txt`),aria);
     await page.evaluate(()=>document.documentElement.style.fontSize='200%');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'200% 文字放大沒有整頁橫向溢位');
+    await checkFolds(page,`${server.base}${pathname}?lang=${locale}`);
     assert.deepEqual(errors,[],'專利地圖流程無瀏覽器例外');
     observations.push({locale,width,engine,records:totalRecords,uniquePublications,search:true,filters:true,companyFilter:true,returnToResults:true,filterReload:true,deepLinks:true,history:true,language:true,keyboard:true,semantics:true,textZoom:true});
     await context.close();
@@ -441,6 +488,9 @@ try {
   await page.goto(`${server.base}nvm-technology-atlas.html#${recordIDs(data.en)[0]}`);
   assert.equal(await page.locator('#patent-maps [data-map-record]').count(),totalRecords,'未啟用 JS 仍保留全案卷');
   assert.ok(await page.locator('[data-map-controls]').isHidden(),'無 JS 不顯示不可操作的搜尋');
+  // 未啟用 JS 時，瀏覽器依錨點展開所屬廠商；案卷內容由讀者按標題列展開。
+  await page.locator('#patent-maps [data-map-fold="vendor"][open]').first().waitFor();
+  await page.locator('#patent-maps [data-map-fold="record"]>summary').first().click();
   await page.locator('[data-map-return]').first().click();
   assert.equal(new URL(page.url()).hash,'#nvm-map-heading','無 JS 的返回入口仍指向可見總覽');
   assert.ok(await page.locator('#nvm-map-heading').isVisible());
