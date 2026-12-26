@@ -125,6 +125,7 @@
 
 .nvm-vendor-meta-strip span {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -305,7 +306,15 @@
   border-bottom: 2px solid #e2edf2;
 }
 
-/* 核心專利分析卡片 (Patent Card - 扁平直呈，不搞多層 details/summary 隱藏) */
+/* 預設收合區塊：公報、廠商案卷與參考區塊共用（v2.15.0）。 */
+.nvm-map-fold > summary { box-sizing: border-box; min-height: 44px; padding: 9px 0; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 26px; color: #00696d; }
+.nvm-map-fold > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nvm-map-fold > summary:focus-visible { outline: 3px solid #087f86; outline-offset: 2px; }
+.nvm-map-fold-vendor > summary { font-size: 16px; }
+.nvm-map-fold[open] > summary { margin-bottom: 8px; }
+@media print { .nvm-map-fold > summary { display: none; } }
+
+/* 核心專利分析卡片：先列公報號、標題與狀態，導讀與來源收在 .nvm-map-fold */
 .nvm-patent-cards-stack {
   display: flex;
   flex-direction: column;

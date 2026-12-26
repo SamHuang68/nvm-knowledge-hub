@@ -82,7 +82,9 @@ function recordReadingPosition() {
   if (!panel) return;
   writingReadingState = true;
   try {
-    history.replaceState({...state, [readingStateKey]:{version:1, route:readingRoute(), panelId:panel.id, x:Math.round(scrollX), y:Math.round(scrollY)}}, '');
+    // 專利地圖展開的區塊會改變頁高；座標須與當時的展開狀態一起保存。
+    const folds = panel.id === 'patent-maps' ? patentMapController?.openFolds() : undefined;
+    history.replaceState({...state, [readingStateKey]:{version:1, route:readingRoute(), panelId:panel.id, x:Math.round(scrollX), y:Math.round(scrollY), ...(folds && {folds})}}, '');
   } finally { writingReadingState = false; }
 }
 function savedReadingPosition(state) {
@@ -102,6 +104,7 @@ function routeReadingPosition(position = null) {
   const heading = showRoute({focus:true, scroll:!position, readingPanel:position?.panelId});
   routedReadingRoute = readingRoute();
   if (!position) { recordReadingPosition(); return; }
+  if (Array.isArray(position.folds)) patentMapController?.restoreFolds(position.folds);
   const route = readingRoute();
   // 等原生歷史還原與 panel 顯示完成，再套用該項目座標，不讓 hash 定位蓋掉閱讀位置。
   restoreFrame = requestAnimationFrame(() => {
@@ -122,6 +125,9 @@ window.addEventListener('scroll', () => {
   if (!restoreFrame && !readingTimer) readingTimer = setTimeout(recordReadingPosition, 120);
 }, {passive:true});
 window.addEventListener('scrollend', recordReadingPosition);
+document.getElementById('patent-maps')?.addEventListener('toggle', () => {
+  if (!restoreFrame && !readingTimer) readingTimer = setTimeout(recordReadingPosition, 120);
+}, {capture:true});
 window.addEventListener('pagehide', recordReadingPosition);
 window.addEventListener('pageshow', event => {
   if (event.persisted) routeReadingPosition(savedReadingPosition(history.state));
@@ -183,6 +189,7 @@ function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
   };
   syncContentsToggle(false);
   for (let disclosure = anchor?.closest('details'); disclosure; disclosure = disclosure.parentElement?.closest('details')) disclosure.open = true;
+  patentMapController?.openAnchor(anchor);
   if (focus) {
     const destination = target === 'main-content' ? next : anchor || next;
     const heading = destination.matches('[data-map-record]') ? destination.querySelector('h6') : destination.matches('[data-map-family]') ? destination.querySelector('h4') : destination.matches('[data-map-vendor]') ? destination.querySelector('h3') : destination.matches('[data-nvm-panel]') ? destination.querySelector('h2') : destination.matches('.nvm-research-study,.nvm-benchmark-study,.nvm-topic-section,.nvm-ip-group,.nvm-system-section,.nvm-system-end,.nvm-history-editorial,.nvm-corrections,.nvm-lineage-entry,[data-foundry-year]') ? destination.querySelector('h3') : destination.matches('[data-foundry],.nvm-correction,.nvm-lineage-events-block,.nvm-lineage-current,.nvm-lineage-boundary') ? destination.querySelector('h4') : destination.matches('.nvm-lineage-event') ? destination.querySelector('h5') : destination.matches('.nvm-system-index,.nvm-lineage-index') ? destination.querySelector('a') : destination.matches('[data-source-record],[data-patent-record],.nvm-history-disclosure') ? destination.querySelector('summary') : destination.matches('[data-glossary-record]') ? destination.querySelector('dt') : destination;
@@ -494,6 +501,7 @@ function initializePatentMap() {
     showMore: remaining => `Show ${remaining} more`,
     timelineDotLabel: (id, priority) => `Inspect patent ${id}, priority date ${priority}`,
     timelineFilterStatus: (matched, total) => `Timeline filter: ${matched} of ${total} plotted records match.`,
+    foldMatch: matched => ` · matching the filters: ${matched}`,
     linkCopied: 'Link copied',
     linkFallback: id => `Link ready: #${id}`
   } : {
@@ -507,6 +515,7 @@ function initializePatentMap() {
     showMore: remaining => `再顯示 ${remaining} 筆`,
     timelineDotLabel: (id, priority) => `查看專利 ${id}，優先權日 ${priority}`,
     timelineFilterStatus: (matched, total) => `時間軸篩選：${matched}／${total} 筆已繪製紀錄符合目前條件。`,
+    foldMatch: matched => `・符合篩選 ${matched} 筆`,
     linkCopied: '已複製連結',
     linkFallback: id => `連結已備妥：#${id}`
   };
@@ -531,6 +540,31 @@ function initializePatentMap() {
   let resultsLimit = RESULT_BATCH_SIZE;
   let activeMatchingItems = [];
   let activeNonMatchingItems = [];
+  // 公報、廠商案卷與參考區塊預設收合。
+  const folds = [...root.querySelectorAll('[data-map-fold]')];
+  const openFolds = () => folds.flatMap((fold, index) => fold.open ? [index] : []);
+  const restoreFolds = indexes => {
+    const open = new Set(indexes);
+    folds.forEach((fold, index) => { fold.open = open.has(index); });
+  };
+  // 連結指到公報、廠商或參考區塊時，展開它自己的內容；讀者正在看的案卷不隨清除篩選收合。
+  function openAnchor(anchor) {
+    if (!anchor || !root.contains(anchor)) return;
+    const own = anchor.querySelector(':scope > [data-map-fold]');
+    if (own) own.open = true;
+    delete (own || anchor).closest('[data-map-fold="vendor"]')?.dataset.mapAutoOpen;
+  }
+  // 有篩選條件時展開符合的廠商；清除後只收合由篩選展開的案卷。
+  function syncVendorFold(vendor, matched, filtered) {
+    const fold = vendor.querySelector(':scope > [data-map-fold]');
+    fold.querySelector('[data-map-fold-match]').textContent = filtered && matched ? copy.foldMatch(matched) : '';
+    if (filtered && matched && !fold.open) { fold.open = true; fold.dataset.mapAutoOpen = ''; }
+    else if (!filtered && 'mapAutoOpen' in fold.dataset) { fold.open = false; delete fold.dataset.mapAutoOpen; }
+  }
+  // 列印完整內容，結束後還原讀者原本的展開狀態。
+  let foldsBeforePrint = null;
+  window.addEventListener('beforeprint', () => { foldsBeforePrint ??= openFolds(); folds.forEach(fold => { fold.open = true; }); });
+  window.addEventListener('afterprint', () => { if (foldsBeforePrint) restoreFolds(foldsBeforePrint); foldsBeforePrint = null; });
   const normalized = value => value.normalize('NFKC').toLocaleLowerCase().trim();
   const controls = [
     [query, 'pm_q'],
@@ -675,9 +709,11 @@ function initializePatentMap() {
         || Boolean(pubType?.value && pubType.value !== record.dataset.mapPubtype);
     }
     for (const family of families) family.hidden = ![...family.querySelectorAll('[data-map-record]')].some(record => !record.hidden);
+    const filtered = [query, company, technology, status, tier, pubType].some(control => control?.value.trim());
     for (const vendor of vendors) {
       const visible = [...vendor.querySelectorAll('[data-map-record]')].filter(record => !record.hidden);
       vendor.hidden = visible.length === 0;
+      syncVendorFold(vendor, visible.length, filtered);
       const row = root.querySelector(`[data-map-vendor-row="${vendor.dataset.mapVendor}"]`);
       row.hidden = vendor.hidden;
       row.querySelector('[data-map-row-total]').textContent = visible.length;
@@ -702,8 +738,7 @@ function initializePatentMap() {
     const unique = new Set(visible.map(record => record.dataset.mapId || record.id.split('-').at(-1))).size;
     count.textContent = copy.countSummary(visible.length, records.length, unique, vendors.filter(v => !v.hidden).length);
     root.querySelector('#nvm-map-empty').hidden = visible.length > 0;
-    const filtered = controls.some(([control]) => control.value.trim());
-    results.hidden = !filtered || !visible.length;
+    results.hidden = !controls.some(([control]) => control.value.trim()) || !visible.length;
 
     resultsLimit = RESULT_BATCH_SIZE;
     activeMatchingItems = [];
@@ -801,5 +836,5 @@ function initializePatentMap() {
   });
   window.addEventListener('popstate', () => { readURL(); apply(); });
   readURL(); apply();
-  return { reveal, syncTimeline };
+  return { reveal, syncTimeline, openAnchor, openFolds, restoreFolds };
 }

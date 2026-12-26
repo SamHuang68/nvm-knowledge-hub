@@ -440,6 +440,12 @@ try {
     { lang: 'en', file: 'nvm-technology-atlas.html', data: enData }
   ];
 
+  const openFolds = folds => folds.evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+  // 案卷卡：先展開所屬廠商，再展開卡片本身，等同讀者依序點開。
+  const openCard = card => card.evaluate(node => {
+    for (const fold of [node.closest('[data-map-fold="vendor"]'), node.querySelector(':scope > [data-map-fold]')]) fold.open = true;
+  });
+
   // B1. Multi-viewport layout, overflow, clipping, console/pageerror, and bilingual purity
   for (const { lang, file } of locales) {
     for (const width of [1440, 390, 312]) {
@@ -467,7 +473,9 @@ try {
         await page.goto(`${server.base}${file}?lang=${lang}#patent-maps`, { waitUntil: 'networkidle' });
         await page.locator('#nvm-map-controls, [data-map-controls]').first().waitFor({ state: 'visible' });
 
-        const layoutAudit = await page.evaluate(() => {
+        // v2.15.0 起案卷預設收合：收合狀態與全部展開各量一次，展開後才核對全部文字的語系。
+        assert.equal(await page.locator('#patent-maps [data-map-fold][open]').count(), 0, `Folds must start closed on ${lang} ${width}px`);
+        const auditLayout = () => page.evaluate(() => {
           const doc = document.documentElement;
           const overflow = Math.max(doc.scrollWidth - window.innerWidth, document.body.scrollWidth - window.innerWidth);
           const clipped = [...document.querySelectorAll('#patent-maps input, #patent-maps select, #patent-maps button')]
@@ -480,10 +488,14 @@ try {
           return { overflow, clipped };
         });
 
+        for (const state of ['closed', 'open']) {
+          if (state === 'open') await openFolds(page.locator('#patent-maps [data-map-fold]'));
+          const layoutAudit = await auditLayout();
+          assert.ok(layoutAudit.overflow <= 1, `Horizontal overflow ${layoutAudit.overflow}px on ${lang} ${width}px (${state})`);
+          assert.deepEqual(layoutAudit.clipped, [], `Clipped controls on ${lang} ${width}px (${state}): ${layoutAudit.clipped.join(', ')}`);
+        }
         assert.deepEqual(pageErrors, [], `pageerror on ${lang} ${width}px`);
         assert.deepEqual(consoleErrors, [], `console.error on ${lang} ${width}px`);
-        assert.ok(layoutAudit.overflow <= 1, `Horizontal overflow ${layoutAudit.overflow}px on ${lang} ${width}px`);
-        assert.deepEqual(layoutAudit.clipped, [], `Clipped controls on ${lang} ${width}px: ${layoutAudit.clipped.join(', ')}`);
 
         if (width === 1440) {
           const surface = await page.evaluate(captureLanguageSurface);
@@ -526,12 +538,14 @@ try {
     // B2. Badges (legacy front-page verified, Claim 1 reviewed, summaryReviewStatus === 'needs-reread', US10910561B1)
     try {
       const legacyCard = map.locator('#vendor-patent-attopsemi-ifuse-family-US9431127B2');
+      await openCard(legacyCard);
       const legacyText = await legacyCard.innerText();
       assert.equal(/not reverified|未重新核實/iu.test(legacyText), false, `Legacy card ${lang} must not say not reverified`);
       assert.ok(/front-page verified|首頁書目已核對/iu.test(legacyText), `Legacy card ${lang} must display front-page verified badge`);
 
       if (svWithClaim) {
         const claimCard = map.locator(`#vendor-patent-${svWithClaim.family.id}-${svWithClaim.patent.id}`);
+        await openCard(claimCard);
         const claimText = await claimCard.innerText();
         assert.ok(/Claim 1.*reviewed|Claim 1 原文已導讀/iu.test(claimText), `Claim-reviewed card ${lang} must display Claim-1-reviewed badge`);
       }
@@ -539,6 +553,7 @@ try {
       if (needsRereadIds.length > 0) {
         const [famId, patId] = needsRereadIds[0].split('/');
         const rereadCard = map.locator(`#vendor-patent-${famId}-${patId}`);
+        await openCard(rereadCard);
         const rereadText = await rereadCard.innerText();
         assert.ok(/awaits re-read|待重讀/iu.test(rereadText), `needs-reread card ${lang} must display summary-reread badge`);
       }
@@ -547,6 +562,7 @@ try {
       if (us10910561Mode === 'claim-reviewed') {
         assert.equal(await crossbarCard.locator('[data-claim-review]').count(), 1, `US10910561B1 ${lang} must render Claim 1 review`);
       } else {
+        await openCard(crossbarCard);
         const cbText = await crossbarCard.innerText();
         assert.ok(/glyph|unresolved|字形|未解/iu.test(cbText), `US10910561B1 ${lang} must render explicit unresolved glyph notice`);
       }
@@ -646,6 +662,7 @@ try {
       await map.locator('#nvm-map-results li:visible a').first().click();
       await page.waitForFunction(() => location.hash.startsWith('#vendor-patent-'));
       await map.locator('[data-map-controls] button[type=reset]').click();
+      await openFolds(map.locator('[data-map-fold="vendor"]'));
       assert.equal(await map.locator('[data-map-record]:visible').count(), zhPatents.length);
       await page.goBack();
       await page.waitForFunction(
@@ -662,6 +679,7 @@ try {
         document.querySelector('#nvm-map-pubtype')?.value === '' &&
         document.querySelector('#nvm-map-sort')?.value === ''
       );
+      await openFolds(map.locator('[data-map-fold="vendor"]'));
       assert.equal(await map.locator('[data-map-record]:visible').count(), zhPatents.length, 'popstate goForward must restore cleared filters');
       await page.goto(`${server.base}${file}?lang=${lang}#patent-maps`, { waitUntil: 'load' });
       await map.locator('[data-map-controls]').waitFor({ state: 'visible' });
@@ -734,6 +752,7 @@ try {
     // B5. Discovery Search: previously-null Everspin/Nantero titles, Kind filter, Reset, Formal cross-link
     try {
       const discovery = map.locator('#nvm-discovery-search');
+      await discovery.evaluate(node => { node.closest('[data-map-fold]').open = true; });
       await discovery.scrollIntoViewIfNeeded();
       const dInput = discovery.locator('[data-discovery-input]');
       const dKind = discovery.locator('select:not([data-discovery-company])').first();
@@ -818,6 +837,7 @@ try {
 
       const copyBtn = map.locator('[data-map-record] button').filter({ hasText: /copy link|複製連結/iu }).first();
       assert.equal(await copyBtn.count(), 1, 'Copy link button missing on formal patent card');
+      await openCard(map.locator('[data-map-record]').filter({ has: page.locator('button') }).first());
       await copyBtn.click();
       const copyStatus = await copyBtn.evaluate(btn => {
         const card = btn.closest('[data-map-record]');
@@ -827,7 +847,8 @@ try {
       assert.ok(/copied|複製/iu.test(copyStatus), `Copy link click should update accessible confirmation status, got: ${copyStatus}`);
 
       if (lang === 'zh') {
-        const topoDetails = map.locator('#nvm-map-family-topology details').first();
+        await openFolds(map.locator('#nvm-map-family-topology > [data-map-fold]'));
+        const topoDetails = map.locator('#nvm-map-family-topology details:not([data-map-fold])').first();
         if (await topoDetails.count()) {
           await topoDetails.locator('summary').click();
         }
@@ -839,6 +860,7 @@ try {
 
       // Competitive Matrix Column 4: badge strip with in-page links, bounded source list, and source.note visible in innerText
       const matrix = map.locator('#vendor-patent-landscape-overview');
+      await openFolds(matrix.locator('[data-map-fold]'));
       assert.ok((await matrix.locator('.nvm-landscape-badge-strip a[href^="#vendor-patent-"]').count()) >= 1, 'Competitive matrix Column 4 must render .nvm-landscape-badge-strip with in-page #vendor-patent-... links');
       assert.ok((await matrix.locator('.nvm-landscape-source-list').count()) >= 1, 'Competitive matrix Column 4 must render .nvm-landscape-source-list');
       const sampleSourceNote = data.vendors[0].families[0].patents[0].researchSources?.[0]?.note;
