@@ -25,14 +25,17 @@ function replaced(text, pattern, value) {
   assert.match(text, pattern, `測試版本必須能改寫 ${pattern}`);
   return text.replace(pattern, value);
 }
-function fixture(label, legacy = false) {
+const reuseTag = sourceManifest.version.match(/-[0-9a-f]{8}$/)?.[0];
+assert.ok(reuseTag, '離線版本必須帶有可沿用快取的尾段標記');
+function fixture(label, { legacy = false, tag = reuseTag } = {}) {
   const files = new Map(snapshot);
   files.set('index.html', Buffer.from(files.get('index.html').toString().replace('</head>', `<meta name="離線測試版本" content="${label}"></head>`)));
   const language = files.get('site-language.js').toString();
   files.set('site-language.js', Buffer.from((legacy ? replaced(language, /, \{ updateViaCache: 'none' \}/, '') : language)+`\nwindow.__offlineFixtureVersion = ${JSON.stringify(label)};\n`));
   const manifest = structuredClone(sourceManifest);
   for (const file of ['index.html', 'site-language.js']) manifest.digests[file] = digest(canonical(file, files.get(file)));
-  manifest.version = digest(Buffer.from(JSON.stringify(manifest.digests))).slice(0,20);
+  // 早期版本的版本字串沒有尾段標記。
+  manifest.version = digest(Buffer.from(JSON.stringify(manifest.digests))).slice(0,20)+(legacy ? '' : tag);
   files.set('data/offline-manifest.js', Buffer.from('self.NVMOfflineManifest = '+JSON.stringify(manifest)+';\n'));
   // 與多數發布相同：各版本的 sw.js 位元組一致，版本只寫在它匯入的 data/offline-manifest.js。
   // legacy 還原 v2.9.1 以前的註冊與 sw.js：匯入檔走 HTTP 快取，新版安裝後只會等待。
@@ -42,10 +45,14 @@ function fixture(label, legacy = false) {
 const first = fixture('第一版');
 const second = fixture('第二版');
 const third = fixture('第三版');
-const legacy = fixture('早期版本', true);
+const legacy = fixture('早期版本', { legacy:true });
+const retagged = fixture('標頭或 sw.js 已變更', { tag:'-00000000' });
 const broken = fixture('不完整第三版');
 broken.files.set('site-language.js', second.files.get('site-language.js'));
 let current = first;
+// 每次升版實際向伺服器要的離線資源。
+const downloaded = new Set();
+const assetSet = new Set(sourceManifest.assets);
 const scope = '/nvm-knowledge-hub/';
 const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png', '.webmanifest':'application/manifest+json' };
 const server = http.createServer((request, response) => {
@@ -57,6 +64,7 @@ const server = http.createServer((request, response) => {
   }
   let file = pathname.startsWith(scope) ? pathname.slice(scope.length) : '';
   if (!file || file.endsWith('/')) file += 'index.html';
+  if (assetSet.has(file)) downloaded.add(file);
   const bytes = pathname.startsWith(scope) ? current.files.get(file) : undefined;
   // 與正式主機相同：HTML 每次重新驗證，其餘資源（含 sw.js 與離線清單）可由瀏覽器快取四小時。
   const cacheControl = path.extname(file) === '.html' ? 'public, max-age=0, must-revalidate' : 'public, max-age=14400, must-revalidate';
@@ -204,8 +212,24 @@ try {
   const otherTab = await controlledPage();
   const tabs = [page, otherTab];
   for (const tab of tabs) await tab.evaluate(() => { window.__發布前已開啟 = true; });
+  // 內容未變但舊快取已損壞的檔案不能沿用。
+  await page.evaluate(async ({ name, url }) => (await caches.open(name)).put(url, new Response('損壞的內容')), { name:cacheName(first.manifest.version), url:base+'app.js' });
   current = second;
+  downloaded.clear();
   check(await requestUpdate() === 'installed', '新版資源完整安裝');
+  check([...downloaded].sort().join() === 'app.js,index.html,site-language.js', '升版只下載有變動或舊快取損壞的檔案', { downloaded:[...downloaded] });
+  const mismatched = await page.evaluate(async ({ name, base, digests }) => {
+    const cache = await caches.open(name), wrong = [];
+    for (const [file, expected] of Object.entries(digests)) {
+      const response = await cache.match(base+file);
+      if (!response) { wrong.push(file); continue; }
+      const bytes = /\.(?:html|css|js|json|svg|webmanifest)$/.test(file) ? new TextEncoder().encode((await response.text()).replaceAll('\r\n','\n')) : await response.arrayBuffer();
+      const actual = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2,'0')).join('');
+      if (actual !== expected) wrong.push(file);
+    }
+    return wrong;
+  }, { name:cacheName(second.manifest.version), base, digests:second.manifest.digests });
+  check(mismatched.length === 0, '沿用與新下載的檔案都符合新版清單', { mismatched });
   await newVersionActive(page);
   check((await Promise.all(tabs.map(tab => tab.evaluate(() => window.__發布前已開啟 === true)))).every(Boolean), '啟用新版時不重新載入已開啟的分頁');
   await page.reload({ waitUntil:'domcontentloaded' });
@@ -244,10 +268,15 @@ try {
   await controlledPage();
   check(await shows(page, '早期版本') && await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).updateViaCache) === 'imports', '早期版本以預設方式註冊');
   current = second;
+  downloaded.clear();
   check(await requestUpdate() === 'installed', '早期版本可完整安裝新版');
+  check(downloaded.size === sourceManifest.assets.length, '沒有標記的早期快取不沿用，整批重新下載', { downloaded:downloaded.size });
   await newVersionActive(page);
   await page.reload({ waitUntil:'domcontentloaded' });
   check(await shows(page, '第二版'), '早期版本的分頁重新整理後為新版');
+  current = retagged;
+  downloaded.clear();
+  check(await requestUpdate() === 'installed' && downloaded.size === sourceManifest.assets.length, '標頭或 sw.js 變更後整批重新下載', { downloaded:downloaded.size });
 } catch (error) {
   results.push({ name:'離線驗證中斷',passed:false,error:error.message,stack:error.stack });
   console.error(error.stack);

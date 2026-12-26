@@ -26,7 +26,11 @@ for (const file of [...assets,'sw.js']) {
     totalBytes += bytes.length;
   }
 }
-const content = 'self.NVMOfflineManifest = '+JSON.stringify({version:hash.digest('hex').slice(0,20),assets,digests,totalBytes},null,2)+';\n';
+// 尾段標記快取的寫入方式與安全標頭；sw.js 或 _headers 有變時，回訪者會整批重新下載。
+const reuseTag = crypto.createHash('sha256');
+for (const file of ['sw.js','_headers']) reuseTag.update(file+'\0').update(fs.readFileSync(path.join(root,file),'utf8').replaceAll('\r\n','\n'));
+const version = hash.digest('hex').slice(0,20)+'-'+reuseTag.digest('hex').slice(0,8);
+const content = 'self.NVMOfflineManifest = '+JSON.stringify({version,assets,digests,totalBytes},null,2)+';\n';
 const output=path.join(root,'data/offline-manifest.js');
 if(process.argv.includes('--check')) {
   if(!fs.existsSync(output)||fs.readFileSync(output,'utf8').replaceAll('\r\n','\n')!==content)throw new Error('離線資源清單與目前原始碼不同步');
