@@ -780,9 +780,9 @@
   <!-- Breadcrumb -->
   <nav class="site-breadcrumb" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-zh="麵包屑導覽">
     <a href="index.html"><span data-lang="zh">知識中心</span><span data-lang="en">NVM Knowledge Hub</span></a>
-    <i>›</i>
+    <i></i>
     <span><span data-lang="zh">市場應用</span><span data-lang="en">Applications</span></span>
-    <i>›</i>
+    <i></i>
     <strong><span data-lang="zh">車規級高可靠 NVM 架構</span><span data-lang="en">Automotive-Grade eNVM Architecture</span></strong>
     <span class="topic-switch"><a href="iot-mcu-envm.html"><span data-lang="en">IoT and MCU</span><span data-lang="zh">IoT 與 MCU</span></a><a href="specialty-nvm.html"><span data-lang="en">Specialty Applications</span><span data-lang="zh">特種製程應用</span></a></span>
   </nav>
@@ -1049,10 +1049,10 @@
                   <span data-lang="zh">活化能 Ea：</span><span data-lang="en">ACTIVATION EA:</span>
                 </label>
                 <select id="eaSelect" aria-label="Activation Energy (Ea)" data-aria-en="Activation Energy (Ea)" data-aria-zh="活化能 (Ea)" style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; padding: 3px 6px; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 4px; background: #ffffff; color: #0f172a; cursor: pointer;">
-                  <option value="0.84" selected>0.84 eV (JEDEC JESD22 Teaching Baseline)</option>
-                  <option value="1.10">1.10 eV (Floating-Gate eFlash · Teaching Assump.)</option>
-                  <option value="1.25">1.25 eV (SONOS Charge Trap · Teaching Assump.)</option>
-                  <option value="1.80">1.80 eV (Logic AntiFuse · Teaching Assump.)</option>
+                  <option value="0.84" selected data-zh="0.84 eV（JEDEC JESD22 教學基準）">0.84 eV (JEDEC JESD22 Teaching Baseline)</option>
+                  <option value="1.10" data-zh="1.10 eV（浮閘 eFlash · 教學假設）">1.10 eV (Floating-Gate eFlash · Teaching Assump.)</option>
+                  <option value="1.25" data-zh="1.25 eV（SONOS 電荷捕捉 · 教學假設）">1.25 eV (SONOS Charge Trap · Teaching Assump.)</option>
+                  <option value="1.80" data-zh="1.80 eV（邏輯 AntiFuse · 教學假設）">1.80 eV (Logic AntiFuse · Teaching Assump.)</option>
                 </select>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
@@ -1108,10 +1108,10 @@
                     <span data-lang="en">MISSION PROFILE PRESET:</span>
                   </label>
                   <select id="auto-preset-select" aria-label="Automotive Mission Profile Preset" data-aria-en="Automotive Mission Profile Preset" data-aria-zh="車規應用任務情境" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="powertrain_grade0" selected>Powertrain / Engine ECU (AEC-Q100 Grade 0, 175°C peak)</option>
-                    <option value="braking_chassis_grade1">Braking / Chassis ESC (ISO 26262 ASIL-D, Grade 1)</option>
-                    <option value="adas_domain_grade1">ADAS Central Compute / Domain Controller (Grade 1 / High TDP)</option>
-                    <option value="ev_bms_grade2">EV Battery Management System (BMS / Grade 2)</option>
+                    <option value="powertrain_grade0" selected data-zh="動力總成／引擎 ECU（AEC-Q100 Grade 0，峰值 175°C）">Powertrain / Engine ECU (AEC-Q100 Grade 0, 175°C peak)</option>
+                    <option value="braking_chassis_grade1" data-zh="煞車／底盤 ESC（ISO 26262 ASIL-D，Grade 1）">Braking / Chassis ESC (ISO 26262 ASIL-D, Grade 1)</option>
+                    <option value="adas_domain_grade1" data-zh="ADAS 中央運算／網域控制器（Grade 1／高 TDP）">ADAS Central Compute / Domain Controller (Grade 1 / High TDP)</option>
+                    <option value="ev_bms_grade2" data-zh="電動車電池管理系統（BMS／Grade 2）">EV Battery Management System (BMS / Grade 2)</option>
                   </select>
                 </div>
 
@@ -1272,10 +1272,10 @@
                     <span data-lang="zh">車載瞬態過電壓脈衝：</span><span data-lang="en">TRANSIENT SURGE PULSE:</span>
                   </label>
                   <select id="auto-ld-pulse-select" aria-label="Transient Surge Pulse" data-aria-en="Transient Surge Pulse" data-aria-zh="車載瞬態過電壓脈衝" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="iso16750_pulse5a_unsuppressed" selected>ISO 16750-2 Pulse 5a (Unsuppressed, 87V / 400ms)</option>
-                    <option value="iso16750_pulse5b_suppressed">ISO 16750-2 Pulse 5b (Centrally Suppressed, 35V / 200ms)</option>
-                    <option value="mhev_48v_pulse">48V MHEV Powertrain Inverter Surge (70V / 100ms)</option>
-                    <option value="inductive_kick_pulse2a">ISO 7637-2 Pulse 2a (Inductive Kick, +55V / 0.05ms)</option>
+                    <option value="iso16750_pulse5a_unsuppressed" selected data-zh="ISO 16750-2 脈衝 5a（未抑制，87V／400ms）">ISO 16750-2 Pulse 5a (Unsuppressed, 87V / 400ms)</option>
+                    <option value="iso16750_pulse5b_suppressed" data-zh="ISO 16750-2 脈衝 5b（集中抑制，35V／200ms）">ISO 16750-2 Pulse 5b (Centrally Suppressed, 35V / 200ms)</option>
+                    <option value="mhev_48v_pulse" data-zh="48V 輕油電動力逆變器突波（70V／100ms）">48V MHEV Powertrain Inverter Surge (70V / 100ms)</option>
+                    <option value="inductive_kick_pulse2a" data-zh="ISO 7637-2 脈衝 2a（電感反衝，+55V／0.05ms）">ISO 7637-2 Pulse 2a (Inductive Kick, +55V / 0.05ms)</option>
                   </select>
                 </div>
 
@@ -1284,10 +1284,10 @@
                     <span data-lang="zh">高壓箝位與電荷泵防護拓撲：</span><span data-lang="en">CLAMP &amp; PUMP PROTECTION:</span>
                   </label>
                   <select id="auto-ld-topology-select" aria-label="Clamp and Pump Protection Topology" data-aria-en="Clamp and Pump Protection Topology" data-aria-zh="高壓箝位與電荷泵防護拓撲" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="active_fet_surge_stopper" selected>Active MOSFET Surge Stopper (&lt;50ns Response)</option>
-                    <option value="external_tvs_sm8s">External Automotive TVS Diode (SM8S36A 6600W)</option>
-                    <option value="internal_zener_cap">On-Die Internal Zener Clamp + Decoupling Cap</option>
-                    <option value="hybrid_multistage">Dual-Stage Hybrid (External TVS + On-Die LDO Active Clamp)</option>
+                    <option value="active_fet_surge_stopper" selected data-zh="主動式 MOSFET 突波抑制器（&lt;50ns 反應）">Active MOSFET Surge Stopper (&lt;50ns Response)</option>
+                    <option value="external_tvs_sm8s" data-zh="外接車用 TVS 二極體（SM8S36A 6600W）">External Automotive TVS Diode (SM8S36A 6600W)</option>
+                    <option value="internal_zener_cap" data-zh="晶片內齊納箝位＋去耦電容">On-Die Internal Zener Clamp + Decoupling Cap</option>
+                    <option value="hybrid_multistage" data-zh="雙級混合（外接 TVS＋晶片內 LDO 主動箝位）">Dual-Stage Hybrid (External TVS + On-Die LDO Active Clamp)</option>
                   </select>
                 </div>
 
@@ -1462,10 +1462,10 @@
                     <span data-lang="zh">車載安全任務情境:</span><span data-lang="en">SAFETY MISSION PROFILE:</span>
                   </label>
                   <select id="asild-mission-select" aria-label="Automotive Safety Mission Profile" data-aria-en="Automotive Safety Mission Profile" data-aria-zh="車載安全任務情境" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                    <option value="powertrain_inverter_asild" selected>EV Inverter (ASIL-D / 125°C / 1500m)</option>
-                    <option value="adas_domain_controller">ADAS Controller (ASIL-D / 3000m Pass)</option>
-                    <option value="battery_management_asild">BMS Controller (ASIL-D / 500m)</option>
-                    <option value="gateway_telematics_asilb">Gateway V2X (ASIL-B Baseline)</option>
+                    <option value="powertrain_inverter_asild" selected data-zh="電動車逆變器（ASIL-D／125°C／1500m）">EV Inverter (ASIL-D / 125°C / 1500m)</option>
+                    <option value="adas_domain_controller" data-zh="ADAS 控制器（ASIL-D／3000m 山路）">ADAS Controller (ASIL-D / 3000m Pass)</option>
+                    <option value="battery_management_asild" data-zh="BMS 控制器（ASIL-D／500m）">BMS Controller (ASIL-D / 500m)</option>
+                    <option value="gateway_telematics_asilb" data-zh="V2X 閘道器（ASIL-B 基準）">Gateway V2X (ASIL-B Baseline)</option>
                   </select>
                 </div>
 
@@ -1474,10 +1474,10 @@
                     <span data-lang="zh">記憶體單元抗翻轉架構:</span><span data-lang="en">MEMORY SER HARDENING:</span>
                   </label>
                   <select id="asild-nvm-select" aria-label="Memory SER Hardening Architecture" data-aria-en="Memory SER Hardening Architecture" data-aria-zh="記憶體單元抗翻轉架構" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                    <option value="antifuse_charge_free" selected>AntiFuse OTP (Zero-Charge / High Soft-Error Immunity)</option>
-                    <option value="radhard_stt_mram">Automotive STT-MRAM (MTJ / Low SER)</option>
-                    <option value="embedded_flash_sg">Split-Gate eFlash (Moderate SER)</option>
-                    <option value="embedded_sram_sub20nm">Advanced eSRAM (Sub-20nm / High SER)</option>
+                    <option value="antifuse_charge_free" selected data-zh="AntiFuse OTP（不靠電荷儲存／軟錯誤耐受度高）">AntiFuse OTP (Zero-Charge / High Soft-Error Immunity)</option>
+                    <option value="radhard_stt_mram" data-zh="車用 STT-MRAM（MTJ／低軟錯誤率）">Automotive STT-MRAM (MTJ / Low SER)</option>
+                    <option value="embedded_flash_sg" data-zh="分離閘 eFlash（中度軟錯誤率）">Split-Gate eFlash (Moderate SER)</option>
+                    <option value="embedded_sram_sub20nm" data-zh="先進 eSRAM（20nm 以下／高軟錯誤率）">Advanced eSRAM (Sub-20nm / High SER)</option>
                   </select>
                 </div>
 
@@ -1486,10 +1486,10 @@
                     <span data-lang="zh">硬體 ECC 診斷架構:</span><span data-lang="en">ECC DIAGNOSTIC ARCHITECTURE:</span>
                   </label>
                   <select id="asild-ecc-select" aria-label="ECC Diagnostic Architecture" data-aria-en="ECC Diagnostic Architecture" data-aria-zh="硬體 ECC 診斷架構" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                    <option value="secded_72_64" selected>SEC-DED (72, 64) Hamming (1-Correct / 2-Trap)</option>
-                    <option value="chipkill_reed_solomon">Chipkill Reed-Solomon (Burst Multi-Symbol)</option>
-                    <option value="parity_only">Parity Only (Detection Only / No Correction)</option>
-                    <option value="none">No Hardware ECC (Unprotected)</option>
+                    <option value="secded_72_64" selected data-zh="SEC-DED (72, 64) 漢明碼（修正 1 位元／偵測 2 位元）">SEC-DED (72, 64) Hamming (1-Correct / 2-Trap)</option>
+                    <option value="chipkill_reed_solomon" data-zh="Chipkill Reed-Solomon（連續多符號錯誤）">Chipkill Reed-Solomon (Burst Multi-Symbol)</option>
+                    <option value="parity_only" data-zh="只有同位檢查（只偵測／不修正）">Parity Only (Detection Only / No Correction)</option>
+                    <option value="none" data-zh="無硬體 ECC（未保護）">No Hardware ECC (Unprotected)</option>
                   </select>
                 </div>
 
@@ -1604,10 +1604,10 @@
                     <span data-lang="zh">技術類別：</span><span data-lang="en">Technology:</span>
                   </label>
                   <select id="bms-tech-select" style="width:100%; padding:6px; font-size:0.82rem; border:1px solid #cbd5e1; border-radius:4px; background:#ffffff;" aria-label="Select BMS Memory Technology" data-aria-en="Select BMS Memory Technology" data-aria-zh="選擇電池管理記憶體技術">
-                    <option value="antifuse" selected>Logic AntiFuse OTP (0.15ms Fast Write, 200 kV/µs CMTI)</option>
-                    <option value="ldmtp">Logic LD-MTP (FN Tunneling Low Current, Multi-write)</option>
-                    <option value="sst">Split-Gate eFlash (Sector Erase Risk, 80 kV/µs)</option>
-                    <option value="mram">Embedded STT-MRAM (Nanosecond Spin Switch, 150 kV/µs)</option>
+                    <option value="antifuse" selected data-zh="邏輯 AntiFuse OTP（0.15ms 快速寫入，200 kV/µs CMTI）">Logic AntiFuse OTP (0.15ms Fast Write, 200 kV/µs CMTI)</option>
+                    <option value="ldmtp" data-zh="邏輯 LD-MTP（FN 穿隧低電流，可多次寫入）">Logic LD-MTP (FN Tunneling Low Current, Multi-write)</option>
+                    <option value="sst" data-zh="分離閘 eFlash（磁區抹除風險，80 kV/µs）">Split-Gate eFlash (Sector Erase Risk, 80 kV/µs)</option>
+                    <option value="mram" data-zh="嵌入式 STT-MRAM（奈秒級自旋翻轉，150 kV/µs）">Embedded STT-MRAM (Nanosecond Spin Switch, 150 kV/µs)</option>
                   </select>
                 </div>
                 <div>
@@ -1615,9 +1615,9 @@
                     <span data-lang="zh">電池包系統電壓：</span><span data-lang="en">Pack Voltage:</span>
                   </label>
                   <select id="bms-pack-select" style="width:100%; padding:6px; font-size:0.82rem; border:1px solid #cbd5e1; border-radius:4px; background:#ffffff;" aria-label="Select Battery Pack Voltage" data-aria-en="Select Battery Pack Voltage" data-aria-zh="選擇電池包電壓">
-                    <option value="400">400V Architecture (Legacy Passenger EV)</option>
-                    <option value="800" selected>800V Architecture (Fast Charging / SiC Powertrain)</option>
-                    <option value="1000">1000V Architecture (Heavy Commercial / Megawatt Truck)</option>
+                    <option value="400" data-zh="400V 架構（早期電動乘用車）">400V Architecture (Legacy Passenger EV)</option>
+                    <option value="800" selected data-zh="800V 架構（快充／SiC 動力系統）">800V Architecture (Fast Charging / SiC Powertrain)</option>
+                    <option value="1000" data-zh="1000V 架構（重型商用車／兆瓦級卡車）">1000V Architecture (Heavy Commercial / Megawatt Truck)</option>
                   </select>
                 </div>
                 <div>
@@ -1631,9 +1631,9 @@
                     <span data-lang="zh">崩潰快照日誌大小：</span><span data-lang="en">Crash Snapshot Size:</span>
                   </label>
                   <select id="bms-snap-select" style="width:100%; padding:6px; font-size:0.82rem; border:1px solid #cbd5e1; border-radius:4px; background:#ffffff;" aria-label="Crash Snapshot Log Size" data-aria-en="Crash Snapshot Log Size" data-aria-zh="崩潰快照大小選擇">
-                    <option value="64">64 Bytes (Essential Pack Fault Status)</option>
-                    <option value="128" selected>128 Bytes (Full 96s Cell Voltages &amp; Temps)</option>
-                    <option value="256">256 Bytes (Comprehensive 192s SOH Array)</option>
+                    <option value="64" data-zh="64 位元組（基本電池包故障狀態）">64 Bytes (Essential Pack Fault Status)</option>
+                    <option value="128" selected data-zh="128 位元組（完整 96s 電芯電壓與溫度）">128 Bytes (Full 96s Cell Voltages &amp; Temps)</option>
+                    <option value="256" data-zh="256 位元組（完整 192s SOH 陣列）">256 Bytes (Comprehensive 192s SOH Array)</option>
                   </select>
                 </div>
               </div>
@@ -1827,10 +1827,10 @@
                     <span data-lang="en">Extreme Environment Preset:</span>
                   </label>
                   <select id="cryo-preset-select" aria-label="Extreme environment preset" data-aria-zh="極限環境預設情境" data-aria-en="Extreme environment preset" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                    <option value="quantum_cryo_4k">4.2K Liquid-Helium Quantum Cryo-CMOS</option>
-                    <option value="leo_satellite">LEO Commercial Satellite (50 krad TID)</option>
-                    <option value="deep_space_jupiter">Jupiter Deep Space Probe (500 krad TID)</option>
-                    <option value="geothermal_underhood">Automotive &amp; Geothermal (175°C Grade 0+)</option>
+                    <option value="quantum_cryo_4k" data-zh="4.2K 液氦量子低溫 CMOS">4.2K Liquid-Helium Quantum Cryo-CMOS</option>
+                    <option value="leo_satellite" data-zh="低軌商用衛星（50 krad TID）">LEO Commercial Satellite (50 krad TID)</option>
+                    <option value="deep_space_jupiter" data-zh="木星深空探測器（500 krad TID）">Jupiter Deep Space Probe (500 krad TID)</option>
+                    <option value="geothermal_underhood" data-zh="車用與地熱（175°C Grade 0+）">Automotive &amp; Geothermal (175°C Grade 0+)</option>
                   </select>
                 </div>
 
@@ -1841,11 +1841,11 @@
                     <span data-lang="en">Candidate eNVM Topology:</span>
                   </label>
                   <select id="cryo-topology-select" aria-label="Candidate eNVM topology" data-aria-zh="候選記憶體拓撲架構" data-aria-en="Candidate eNVM topology" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                    <option value="antifuse_radhard">Logic AntiFuse OTP (0-Mask Hardened Filament)</option>
-                    <option value="stt_mram_hardened">BEOL STT-MRAM (Spin-Torque Hardened MTJ)</option>
-                    <option value="feram_radhard">FeRAM (Ferroelectric Polarization Dipole)</option>
-                    <option value="eflash_split_gate">Floating-Gate eFlash (Legacy Charge Trap)</option>
-                    <option value="radhard_sram_ecc">12T DICE SRAM + ECC (Control Baseline)</option>
+                    <option value="antifuse_radhard" data-zh="邏輯 AntiFuse OTP（0 光罩強化導電絲）">Logic AntiFuse OTP (0-Mask Hardened Filament)</option>
+                    <option value="stt_mram_hardened" data-zh="BEOL STT-MRAM（自旋力矩強化 MTJ）">BEOL STT-MRAM (Spin-Torque Hardened MTJ)</option>
+                    <option value="feram_radhard" data-zh="FeRAM（鐵電極化偶極）">FeRAM (Ferroelectric Polarization Dipole)</option>
+                    <option value="eflash_split_gate" data-zh="浮閘 eFlash（傳統電荷儲存）">Floating-Gate eFlash (Legacy Charge Trap)</option>
+                    <option value="radhard_sram_ecc" data-zh="12T DICE SRAM＋ECC（對照基準）">12T DICE SRAM + ECC (Control Baseline)</option>
                   </select>
                 </div>
               </div>
@@ -2183,10 +2183,10 @@
                     <span data-lang="zh">車載關鍵故障場景:</span><span data-lang="en">CRITICAL FAULT SCENARIO:</span>
                   </label>
                   <select id="auto-bb-fault-select" aria-label="Critical Automotive Fault Scenario" data-aria-en="Critical Automotive Fault Scenario" data-aria-zh="車載關鍵故障場景" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="powertrain_inverter" selected>EV Inverter Short (64B × 4, &lt;5ms)</option>
-                    <option value="adas_radar_fail">ADAS Radar Desync (128B × 2, &lt;8ms)</option>
-                    <option value="bms_thermal_runaway">BMS Thermal Runaway (256B × 3, &lt;15ms)</option>
-                    <option value="chassis_steer_by_wire">Steer-by-Wire Fail (32B × 6, &lt;3.5ms)</option>
+                    <option value="powertrain_inverter" selected data-zh="電動車逆變器短路（64B × 4，&lt;5ms）">EV Inverter Short (64B × 4, &lt;5ms)</option>
+                    <option value="adas_radar_fail" data-zh="ADAS 雷達失去同步（128B × 2，&lt;8ms）">ADAS Radar Desync (128B × 2, &lt;8ms)</option>
+                    <option value="bms_thermal_runaway" data-zh="BMS 熱失控（256B × 3，&lt;15ms）">BMS Thermal Runaway (256B × 3, &lt;15ms)</option>
+                    <option value="chassis_steer_by_wire" data-zh="線控轉向失效（32B × 6，&lt;3.5ms）">Steer-by-Wire Fail (32B × 6, &lt;3.5ms)</option>
                   </select>
                 </div>
 
@@ -2195,10 +2195,10 @@
                     <span data-lang="zh">日誌非揮發記憶體技術:</span><span data-lang="en">LOGGING NVM TECH:</span>
                   </label>
                   <select id="auto-bb-tech-select" aria-label="Logging NVM Technology" data-aria-en="Logging NVM Technology" data-aria-zh="日誌非揮發記憶體技術" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="logic_mtp_ee" selected>0-Mask Logic MTP (100k Cycles, 1.8ms/pg)</option>
-                    <option value="antifuse_dense">AntiFuse OTP (Append-Only, 0.35ms/pg)</option>
-                    <option value="emram_stt">Embedded STT-MRAM (10^9 Cycles, 5µs/pg)</option>
-                    <option value="legacy_eflash">Legacy eFlash (Erase-before-write, 18.5ms)</option>
+                    <option value="logic_mtp_ee" selected data-zh="0 光罩邏輯 MTP（100k 次，1.8ms／頁）">0-Mask Logic MTP (100k Cycles, 1.8ms/pg)</option>
+                    <option value="antifuse_dense" data-zh="AntiFuse OTP（只能附加，0.35ms／頁）">AntiFuse OTP (Append-Only, 0.35ms/pg)</option>
+                    <option value="emram_stt" data-zh="嵌入式 STT-MRAM（10^9 次，5µs／頁）">Embedded STT-MRAM (10^9 Cycles, 5µs/pg)</option>
+                    <option value="legacy_eflash" data-zh="傳統 eFlash（先抹除再寫入，18.5ms）">Legacy eFlash (Erase-before-write, 18.5ms)</option>
                   </select>
                 </div>
 
@@ -2207,10 +2207,10 @@
                     <span data-lang="zh">日誌環形緩衝區容量:</span><span data-lang="en">JOURNAL BUFFER SIZE:</span>
                   </label>
                   <select id="auto-bb-buffer-select" aria-label="Journal Circular Buffer Size" data-aria-en="Journal Circular Buffer Size" data-aria-zh="日誌環形緩衝區容量" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="64">64 Kb (8 KB - Compact)</option>
-                    <option value="128">128 Kb (16 KB - Standard)</option>
-                    <option value="256" selected>256 Kb (32 KB - Extended)</option>
-                    <option value="512">512 Kb (64 KB - High Depth)</option>
+                    <option value="64" data-zh="64 Kb（8 KB，精簡）">64 Kb (8 KB - Compact)</option>
+                    <option value="128" data-zh="128 Kb（16 KB，標準）">128 Kb (16 KB - Standard)</option>
+                    <option value="256" selected data-zh="256 Kb（32 KB，加大）">256 Kb (32 KB - Extended)</option>
+                    <option value="512" data-zh="512 Kb（64 KB，高深度）">512 Kb (64 KB - High Depth)</option>
                   </select>
                 </div>
 
@@ -2297,7 +2297,7 @@
                   </div>
                   <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">ASIL-D Fail-Safe Energy Scope</span>
                 </div>
-                <div style="width: 100%; height: 180px; position: relative;">
+                <div class="hub-swipe" style="--swipe-w: 300px; --swipe-h: 180px; width: 100%; height: 180px; position: relative;">
                   <canvas id="auto-bb-canvas" width="420" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="Automotive Blackbox Discharge and Journaling Simulation Canvas" data-aria-en="Automotive Blackbox Discharge and Journaling Simulation Canvas" data-aria-zh="車規黑盒子放電與日誌模擬畫布"></canvas>
                 </div>
               </div>

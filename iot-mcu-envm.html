@@ -923,7 +923,7 @@
                 <span class="meta-code" style="color:#785021;"><span data-lang="en">REALTIME SAMPLING</span><span data-lang="zh">即時取樣</span></span>
               </div>
               <div class="scope-canvas-frame">
-                <p id="iotPowerResult" class="model-boundary" aria-live="polite"></p><canvas id="ntvCanvas" role="img" aria-label="Near-Threshold Voltage 0.5V Boot Power Oscilloscope Canvas" data-aria-en="Near-Threshold Voltage 0.5V Boot Power Oscilloscope Canvas" data-aria-zh="近臨界電壓 0.5V 快速開機功耗示波器模擬畫布" tabindex="0" aria-describedby="iotPowerResult" width="560" height="260"></canvas>
+                <p id="iotPowerResult" class="model-boundary" aria-live="polite"></p><div class="hub-swipe" style="--swipe-w:560px"><canvas id="ntvCanvas" role="img" aria-label="Near-Threshold Voltage 0.5V Boot Power Oscilloscope Canvas" data-aria-en="Near-Threshold Voltage 0.5V Boot Power Oscilloscope Canvas" data-aria-zh="近臨界電壓 0.5V 快速開機功耗示波器模擬畫布" tabindex="0" aria-describedby="iotPowerResult" width="560" height="260"></canvas></div>
               </div>
               <div class="scope-controls">
                 <div class="slider-group">
@@ -968,10 +968,10 @@
                     <span data-lang="en">MCU MEMORY ARCHITECTURE:</span>
                   </label>
                   <select id="iot-profile-select" aria-label="MCU Memory Architecture" data-aria-en="MCU Memory Architecture" data-aria-zh="MCU 記憶體架構模型" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="tiered_antifuse" selected>Tiered 0-Mask AntiFuse + 0.5V NTV SRAM (&lt;10nA sleep)</option>
-                    <option value="embedded_mram">Embedded STT-MRAM (22ULL / 16FFC, &lt;10nA sleep, instant-on)</option>
-                    <option value="monolithic_eflash">Monolithic Floating-Gate eFlash (40/28nm, 120nA sleep, 15µs pump)</option>
-                    <option value="sram_retention">Continuous SRAM Retention (Baseline CMOS, 480nA leakage)</option>
+                    <option value="tiered_antifuse" selected data-zh="分層式 0 光罩 AntiFuse＋0.5V 近閾值 SRAM（睡眠 &lt;10nA）">Tiered 0-Mask AntiFuse + 0.5V NTV SRAM (&lt;10nA sleep)</option>
+                    <option value="embedded_mram" data-zh="嵌入式 STT-MRAM（22ULL／16FFC，睡眠 &lt;10nA，立即喚醒）">Embedded STT-MRAM (22ULL / 16FFC, &lt;10nA sleep, instant-on)</option>
+                    <option value="monolithic_eflash" data-zh="單晶片浮閘 eFlash（40/28nm，睡眠 120nA，電荷泵 15µs）">Monolithic Floating-Gate eFlash (40/28nm, 120nA sleep, 15µs pump)</option>
+                    <option value="sram_retention" data-zh="SRAM 持續保存（CMOS 基準，漏電 480nA）">Continuous SRAM Retention (Baseline CMOS, 480nA leakage)</option>
                   </select>
                 </div>
 
@@ -981,10 +981,10 @@
                     <span data-lang="en">POWER SOURCE / BATTERY PRESET:</span>
                   </label>
                   <select id="iot-battery-select" aria-label="Battery Model Preset" data-aria-en="Battery Model Preset" data-aria-zh="供電來源與電池型號" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="cr2032" selected>CR2032 Coin Cell (220 mAh, 3.0V, 1%/yr self-discharge)</option>
-                    <option value="cr2450">CR2450 Coin Cell (600 mAh, 3.0V, 1%/yr self-discharge)</option>
-                    <option value="lipo45">Rechargeable LiPo (45 mAh, 3.7V, 5%/yr self-discharge)</option>
-                    <option value="supercap">Solar Supercapacitor (1.5 mAh, 3.3V, 15%/yr self-discharge)</option>
+                    <option value="cr2032" selected data-zh="CR2032 鈕扣電池（220 mAh，3.0V，每年自放電 1%）">CR2032 Coin Cell (220 mAh, 3.0V, 1%/yr self-discharge)</option>
+                    <option value="cr2450" data-zh="CR2450 鈕扣電池（600 mAh，3.0V，每年自放電 1%）">CR2450 Coin Cell (600 mAh, 3.0V, 1%/yr self-discharge)</option>
+                    <option value="lipo45" data-zh="可充電鋰聚合物電池（45 mAh，3.7V，每年自放電 5%）">Rechargeable LiPo (45 mAh, 3.7V, 5%/yr self-discharge)</option>
+                    <option value="supercap" data-zh="太陽能超級電容（1.5 mAh，3.3V，每年自放電 15%）">Solar Supercapacitor (1.5 mAh, 3.3V, 15%/yr self-discharge)</option>
                   </select>
                 </div>
               </div>
@@ -1096,10 +1096,10 @@
                     <span data-lang="en">Low-Voltage Supply Preset:</span>
                   </label>
                   <select id="subvt-preset-select" aria-label="Low-voltage supply preset" data-aria-zh="超低壓供電場景預設" data-aria-en="Low-voltage supply preset" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                    <option value="nearthreshold_0_50v" selected>0.50V Near-Threshold Bio-Implantable Capsule (MEP Optimal)</option>
-                    <option value="subthreshold_0_35v">0.35V Sub-Threshold Indoor Solar Harvesting (Extreme)</option>
-                    <option value="ultralow_0_70v">0.70V Ultra-Low-Voltage Tire Pressure (TPMS 85°C)</option>
-                    <option value="nominal_1_00v">1.00V Nominal Low-Power Control Baseline</option>
+                    <option value="nearthreshold_0_50v" selected data-zh="0.50V 近閾值植入式醫療膠囊（MEP 最佳點）">0.50V Near-Threshold Bio-Implantable Capsule (MEP Optimal)</option>
+                    <option value="subthreshold_0_35v" data-zh="0.35V 次閾值室內太陽能採集（極端）">0.35V Sub-Threshold Indoor Solar Harvesting (Extreme)</option>
+                    <option value="ultralow_0_70v" data-zh="0.70V 超低電壓胎壓監測（TPMS 85°C）">0.70V Ultra-Low-Voltage Tire Pressure (TPMS 85°C)</option>
+                    <option value="nominal_1_00v" data-zh="1.00V 標準低功耗控制基準">1.00V Nominal Low-Power Control Baseline</option>
                   </select>
                 </div>
 
@@ -1110,10 +1110,10 @@
                     <span data-lang="en">Low-Voltage eNVM Topology:</span>
                   </label>
                   <select id="subvt-topology-select" aria-label="Low-voltage eNVM topology" data-aria-zh="候選超低壓 eNVM 拓撲" data-aria-en="Low-voltage eNVM topology" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                    <option value="antifuse_lowvoltage" selected>Logic AntiFuse OTP (0-Mask Ohmic Breakdown / Low MEP)</option>
-                    <option value="reram_lowcurrent">BEOL OxRAM ReRAM (Low-Current Multi-Cycle)</option>
-                    <option value="eflash_charge_sensing">Floating-Gate eFlash (Legacy Charge Sensing)</option>
-                    <option value="sram_subvt_10t">10T Sub-Threshold SRAM (Buffered Read Baseline)</option>
+                    <option value="antifuse_lowvoltage" selected data-zh="邏輯 AntiFuse OTP（0 光罩歐姆崩潰／低 MEP）">Logic AntiFuse OTP (0-Mask Ohmic Breakdown / Low MEP)</option>
+                    <option value="reram_lowcurrent" data-zh="BEOL OxRAM ReRAM（低電流，可多次寫入）">BEOL OxRAM ReRAM (Low-Current Multi-Cycle)</option>
+                    <option value="eflash_charge_sensing" data-zh="浮閘 eFlash（傳統電荷感測）">Floating-Gate eFlash (Legacy Charge Sensing)</option>
+                    <option value="sram_subvt_10t" data-zh="10T 次閾值 SRAM（緩衝讀取基準）">10T Sub-Threshold SRAM (Buffered Read Baseline)</option>
                   </select>
                 </div>
               </div>
@@ -1218,12 +1218,12 @@
                     <span data-lang="zh">技術類別：</span><span data-lang="en">Technology:</span>
                   </label>
                   <select id="iot-tech-select" style="width:100%; padding:6px; font-size:0.82rem; border:1px solid #cbd5e1; border-radius:4px; background:#ffffff;" aria-label="Select IoT Technology" data-aria-en="Select IoT Technology" data-aria-zh="選擇物聯網技術">
-                    <option value="antifuse" selected>Logic AntiFuse OTP (Filament, Zero Floating Node)</option>
-                    <option value="efuse">Foundry eFuse (Metal Void, SER Immune)</option>
-                    <option value="fgotp">Logic FG-OTP (Charge-Storage Floating Gate)</option>
-                    <option value="ldmtp">Logic LD-MTP (FN-Tunneling Floating Poly)</option>
-                    <option value="sst">Split-Gate eFlash (Thick Oxide Charge Trap)</option>
-                    <option value="mram">Embedded STT-MRAM (Magnetic Tunnel Junction)</option>
+                    <option value="antifuse" selected data-zh="邏輯 AntiFuse OTP（導電絲，無浮接節點）">Logic AntiFuse OTP (Filament, Zero Floating Node)</option>
+                    <option value="efuse" data-zh="代工廠 eFuse（金屬空洞，不受軟錯誤影響）">Foundry eFuse (Metal Void, SER Immune)</option>
+                    <option value="fgotp" data-zh="邏輯浮閘 OTP（浮閘儲存電荷）">Logic FG-OTP (Charge-Storage Floating Gate)</option>
+                    <option value="ldmtp" data-zh="邏輯 LD-MTP（FN 穿隧浮接多晶矽）">Logic LD-MTP (FN-Tunneling Floating Poly)</option>
+                    <option value="sst" data-zh="分離閘 eFlash（厚氧化層電荷儲存）">Split-Gate eFlash (Thick Oxide Charge Trap)</option>
+                    <option value="mram" data-zh="嵌入式 STT-MRAM（磁性穿隧接面）">Embedded STT-MRAM (Magnetic Tunnel Junction)</option>
                   </select>
                 </div>
                 <div>
@@ -1477,7 +1477,7 @@
                   <span class="meta-code" style="color: #334155;"><span data-lang="en">STATE:</span><span data-lang="zh">狀態：</span> <b id="camOtpState" style="color:#785021;"><span data-lang="en">IDLE / MONITORING</span><span data-lang="zh">閒置／監控中</span></b></span>
                 </div>
               </div>
-              <p id="iotCamResult" class="model-boundary" aria-live="polite"></p><canvas id="camCanvas" role="img" aria-label="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-en="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-zh="向量修補 CAM 硬體重定向模擬畫布" tabindex="0" aria-describedby="iotCamResult" width="560" height="170" style="width: 100%; height: auto; background: #f8fafc; border-radius: 4px; border: 1px solid #f1f5f9; display: block;"></canvas>
+              <p id="iotCamResult" class="model-boundary" aria-live="polite"></p><div class="hub-swipe" style="--swipe-w:560px"><canvas id="camCanvas" role="img" aria-label="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-en="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-zh="向量修補 CAM 硬體重定向模擬畫布" tabindex="0" aria-describedby="iotCamResult" width="560" height="170" style="width: 100%; height: auto; background: #f8fafc; border-radius: 4px; border: 1px solid #f1f5f9; display: block;"></canvas></div>
               <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
                 <button id="camTriggerBtn" class="button primary" type="button" aria-label="Inject bug vector to trigger CAM hardware redirection" data-aria-en="Inject bug vector to trigger CAM hardware redirection" data-aria-zh="注入缺陷指令以觸發 CAM 硬體重定向" style="padding: 6px 14px; font-size: 0.8125rem;">
                   <span data-lang="zh">注入缺陷指令 (Trigger Bug)</span><span data-lang="en">Inject Bug Vector</span>
@@ -1530,10 +1530,10 @@
                     <span data-lang="zh">CAM 硬體比對槽位數：</span><span data-lang="en">CAM ENTRY SLOTS:</span>
                   </label>
                   <select id="patch-cam-select" aria-label="CAM Entry Slots" data-aria-en="CAM Entry Slots" data-aria-zh="CAM 硬體比對槽位數" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="8">8 Entries (Ultra-Low Area)</option>
-                    <option value="16" selected>16 Entries (Standard MCU)</option>
-                    <option value="32">32 Entries (Extended Gateway)</option>
-                    <option value="64">64 Entries (Automotive Grade)</option>
+                    <option value="8" data-zh="8 筆（面積極小）">8 Entries (Ultra-Low Area)</option>
+                    <option value="16" selected data-zh="16 筆（標準 MCU）">16 Entries (Standard MCU)</option>
+                    <option value="32" data-zh="32 筆（加大型閘道器）">32 Entries (Extended Gateway)</option>
+                    <option value="64" data-zh="64 筆（車用級）">64 Entries (Automotive Grade)</option>
                   </select>
                 </div>
                 <div>
@@ -1856,10 +1856,10 @@
                     <span data-lang="zh">環境能量採集源:</span><span data-lang="en">HARVESTING SOURCE:</span>
                   </label>
                   <select id="norm-source-select" aria-label="Energy Harvesting Source Preset" data-aria-en="Energy Harvesting Source Preset" data-aria-zh="能量採集來源預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="indoor_solar_100lux" selected>Indoor Solar PV (100 lux / 25 µW)</option>
-                    <option value="piezo_vibration_industrial">Industrial Piezo Vibration (65 µW)</option>
-                    <option value="rf_ambient_sub1g">Ambient Sub-GHz RF (10 µW)</option>
-                    <option value="thermoelectric_teg_human">Human Skin TEG (ΔT=3°C / 40 µW)</option>
+                    <option value="indoor_solar_100lux" selected data-zh="室內太陽能（100 lux／25 µW）">Indoor Solar PV (100 lux / 25 µW)</option>
+                    <option value="piezo_vibration_industrial" data-zh="工業壓電振動（65 µW）">Industrial Piezo Vibration (65 µW)</option>
+                    <option value="rf_ambient_sub1g" data-zh="環境 Sub-GHz 射頻（10 µW）">Ambient Sub-GHz RF (10 µW)</option>
+                    <option value="thermoelectric_teg_human" data-zh="人體皮膚溫差發電 TEG（ΔT=3°C／40 µW）">Human Skin TEG (ΔT=3°C / 40 µW)</option>
                   </select>
                 </div>
 
@@ -1868,10 +1868,10 @@
                     <span data-lang="zh">MCU 狀態保留架構:</span><span data-lang="en">STATE RETENTION TECH:</span>
                   </label>
                   <select id="norm-memory-select" aria-label="MCU State Retention Architecture" data-aria-en="MCU State Retention Architecture" data-aria-zh="MCU 狀態保留架構" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="antifuse_normally_off" selected>AntiFuse Zero-Standby Retention (0.75V Boot)</option>
-                    <option value="eflash_charge_pump">Conventional eFlash Macro (1.6V Boot)</option>
-                    <option value="sram_dvs_sleep">SRAM DVS Retention Mode (0.6V Keep-Alive)</option>
-                    <option value="fram_ferroelectric">FeRAM Ferroelectric (1.2V Boot)</option>
+                    <option value="antifuse_normally_off" selected data-zh="AntiFuse 零待機保存（0.75V 開機）">AntiFuse Zero-Standby Retention (0.75V Boot)</option>
+                    <option value="eflash_charge_pump" data-zh="傳統 eFlash 巨集（1.6V 開機）">Conventional eFlash Macro (1.6V Boot)</option>
+                    <option value="sram_dvs_sleep" data-zh="SRAM 降壓保存模式（0.6V 維持供電）">SRAM DVS Retention Mode (0.6V Keep-Alive)</option>
+                    <option value="fram_ferroelectric" data-zh="鐵電 FeRAM（1.2V 開機）">FeRAM Ferroelectric (1.2V Boot)</option>
                   </select>
                 </div>
 
@@ -1968,7 +1968,7 @@
                   </div>
                   <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">Intermittent Energy Harvester Monitor</span>
                 </div>
-                <div style="width: 100%; height: 180px; position: relative;">
+                <div class="hub-swipe" style="--swipe-w: 320px; --swipe-h: 180px; width: 100%; height: 180px; position: relative;">
                   <canvas id="norm-canvas" width="480" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="Normally-Off Energy Harvesting Simulation Canvas" data-aria-en="Normally-Off Energy Harvesting Simulation Canvas" data-aria-zh="常時關閉能量採集模擬畫布"></canvas>
                 </div>
               </div>
@@ -2239,7 +2239,7 @@
           }
           ctx.stroke();
 
-          ctx.font = '11px IBM Plex Mono, monospace';
+          ctx.font = '11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
           ctx.fillStyle = '#b45309';
           ctx.fillText(`CH1: VDD = ${vdd.toFixed(2)}V`, 25, 22);
           ctx.fillStyle = '#785021';
@@ -2328,7 +2328,7 @@
             ctx2.fill();
             ctx2.stroke();
 
-            ctx2.font = '10px IBM Plex Mono, monospace';
+            ctx2.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
             ctx2.fillStyle = triggered && idx >= 1 ? '#785021' : '#475569';
             ctx2.textAlign = 'center';
             ctx2.fillText(n.label, n.x, h * 0.35 - 16);
@@ -2347,7 +2347,7 @@
           }
           ctx2.stroke();
 
-          ctx2.font = '10px IBM Plex Mono, monospace';
+          ctx2.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
           ctx2.fillStyle = triggered ? '#b45309' : '#475569';
           ctx2.textAlign = 'left';
           ctx2.fillText(

@@ -1285,7 +1285,7 @@
 </button>
 </div>
 </div>
-<div class="canvas-wrapper">
+<div class="canvas-wrapper hub-swipe" style="--swipe-w:480px">
 <canvas id="canvasVref" role="img" tabindex="0" aria-label="Bandgap Vref Gaussian distribution curve" data-aria-en="Bandgap Vref Gaussian distribution curve" data-aria-zh="能隙基準電壓高斯分佈曲線" height="220" width="480"></canvas>
 </div>
 <div class="lab-stat-row">
@@ -1595,10 +1595,10 @@
         <span data-lang="en">TARGET TRIM PRESET:</span>
       </label>
       <select id="trim-preset-select" aria-label="Target Trim Preset" data-aria-en="Target Trim Preset" data-aria-zh="修調目標應用" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-        <option value="pmic_bandgap" selected>Precision 1.200V Bandgap Reference (±0.5% Spec)</option>
-        <option value="buck_oscillator">DC-DC 2.0 MHz Switching Oscillator (±1.5% Spec)</option>
-        <option value="gate_driver_ocp">SiC Gate Driver DESAT / OCP Threshold (8.0V ±2.0%)</option>
-        <option value="ldo_quiescent">Automotive LDO 3.300V Rail (±0.8% Spec)</option>
+        <option value="pmic_bandgap" selected data-zh="精密 1.200V 能隙參考電壓（規格 ±0.5%）">Precision 1.200V Bandgap Reference (±0.5% Spec)</option>
+        <option value="buck_oscillator" data-zh="DC-DC 2.0 MHz 切換振盪器（規格 ±1.5%）">DC-DC 2.0 MHz Switching Oscillator (±1.5% Spec)</option>
+        <option value="gate_driver_ocp" data-zh="SiC 閘極驅動器 DESAT／OCP 門檻（8.0V ±2.0%）">SiC Gate Driver DESAT / OCP Threshold (8.0V ±2.0%)</option>
+        <option value="ldo_quiescent" data-zh="車用 LDO 3.300V 電源軌（規格 ±0.8%）">Automotive LDO 3.300V Rail (±0.8% Spec)</option>
       </select>
     </div>
 
@@ -1608,11 +1608,11 @@
         <span data-lang="en">TRIM DAC RESOLUTION:</span>
       </label>
       <select id="trim-bits-select" aria-label="Trim DAC Resolution" data-aria-en="Trim DAC Resolution" data-aria-zh="修調 DAC 解析度" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-        <option value="4">4-bit DAC (16 Steps)</option>
-        <option value="5">5-bit DAC (32 Steps)</option>
-        <option value="6" selected>6-bit DAC (64 Steps)</option>
-        <option value="7">7-bit DAC (128 Steps)</option>
-        <option value="8">8-bit DAC (256 Steps)</option>
+        <option value="4" data-zh="4 位元 DAC（16 階）">4-bit DAC (16 Steps)</option>
+        <option value="5" data-zh="5 位元 DAC（32 階）">5-bit DAC (32 Steps)</option>
+        <option value="6" selected data-zh="6 位元 DAC（64 階）">6-bit DAC (64 Steps)</option>
+        <option value="7" data-zh="7 位元 DAC（128 階）">7-bit DAC (128 Steps)</option>
+        <option value="8" data-zh="8 位元 DAC（256 階）">8-bit DAC (256 Steps)</option>
       </select>
     </div>
 
@@ -1872,8 +1872,8 @@
 </div>
 </div>
 <div class="deck-metric-callout">
-<span class="deck-metric-val">R_FIL &lt; 100 Ω</span>
-<span class="deck-metric-lbl"><span data-lang="zh">無再生長漏電</span><span data-lang="en">ZERO GROW-BACK LEAKAGE</span></span>
+<span class="deck-metric-val"><span data-lang="zh">R_FIL 依設計而異</span><span data-lang="en">R_FIL: design-dependent</span></span>
+<span class="deck-metric-lbl"><span data-lang="zh">再生長風險須實測</span><span data-lang="en">GROW-BACK RISK: MEASURE</span></span>
 </div>
 <div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">延遲</span><span data-lang="en">LATENCY</span></span><span class="chip-v cyan"><span data-lang="zh">0-Cycle 硬體 CAM 攔截</span><span data-lang="en">0-CYCLE CAM MATCH</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">留存</span><span data-lang="en">RETENTION</span></span><span class="chip-v green"><span data-lang="zh">AntiFuse 資料保存選型目標：15 年以上 @ 175°C Tj，依特定 IP 規格書驗證</span><span data-lang="en">AntiFuse retention target: 15+ yrs @ 175°C Tj; verify named IP datasheet</span></span></div></div>
 </div>
@@ -1992,7 +1992,7 @@
                 <div class="contract-card-code"><span data-lang="zh">設計約定 #04 · 通道</span><span data-lang="en">CONTRACT #04 · CHANNEL</span></div>
                 <div class="contract-kpi"><span data-lang="zh">不可逆物理閘極介電質擊穿微絲通道</span><span data-lang="en">IRREVERSIBLE BREAKDOWN FILAMENT</span></div>
                 <div class="contract-spec-tags">
-                  <span><span data-lang="zh">擊穿阻抗 &lt; 100Ω</span><span data-lang="en">R_FIL &lt; 100Ω</span></span>
+                  <span><span data-lang="zh">擊穿阻抗依設計而異</span><span data-lang="en">R_FIL: design-dependent</span></span>
                   <span><span data-lang="zh">耐受高溫回跳</span><span data-lang="en">ANTI-GROWBACK</span></span>
                 </div>
               </div>
@@ -2249,7 +2249,7 @@
 </h5>
 <div class="deck-visual-stage">
 <div style="font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-size: 12px; color: #785021; text-align: center;">
-<span>R_FIL &lt; 100 Ω</span><br/>
+<span><span data-lang="zh">R_FIL 依設計而異</span><span data-lang="en">R_FIL: design-dependent</span></span><br/>
 <span style="color: #785021; font-size: 12px;"><span data-lang="zh">永久擊穿導電通路</span><span data-lang="en">PERMANENT BREAKDOWN PLUG</span></span>
 </div>
 </div>
@@ -2512,10 +2512,10 @@
           <span data-lang="zh">異質整合封裝拓撲:</span><span data-lang="en">PACKAGING TOPOLOGY:</span>
         </label>
         <select id="chiplet-top-select" aria-label="Chiplet Packaging Topology" data-aria-en="Chiplet Packaging Topology" data-aria-zh="異質整合封裝拓撲" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-          <option value="monolithic_envm">Monolithic (On-Die eNVM, 0-mask)</option>
-          <option value="chiplet_ucie_standard">2.5D Standard UCIe-S (Organic Substrate)</option>
-          <option value="chiplet_ucie_advanced" selected>2.5D Advanced UCIe-A (Silicon Interposer)</option>
-          <option value="stacked_3d_hybrid">3D Direct Hybrid Bonding (Cu-Cu SoIC)</option>
+          <option value="monolithic_envm" data-zh="單晶片整合（晶片內 eNVM，0 光罩）">Monolithic (On-Die eNVM, 0-mask)</option>
+          <option value="chiplet_ucie_standard" data-zh="2.5D 標準 UCIe-S（有機基板）">2.5D Standard UCIe-S (Organic Substrate)</option>
+          <option value="chiplet_ucie_advanced" selected data-zh="2.5D 先進 UCIe-A（矽中介層）">2.5D Advanced UCIe-A (Silicon Interposer)</option>
+          <option value="stacked_3d_hybrid" data-zh="3D 直接混合鍵合（銅對銅 SoIC）">3D Direct Hybrid Bonding (Cu-Cu SoIC)</option>
         </select>
       </div>
 
@@ -2524,10 +2524,10 @@
           <span data-lang="zh">NVM 儲存應用工作負載:</span><span data-lang="en">NVM STORAGE ROLE:</span>
         </label>
         <select id="chiplet-role-select" aria-label="NVM Storage Role and Workload" data-aria-en="NVM Storage Role and Workload" data-aria-zh="NVM 儲存應用工作負載" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-          <option value="secure_boot_rot" selected>Secure Boot RoT (512 Kb, High Security)</option>
-          <option value="firmware_xip">Firmware XiP (16 MB, High Speed)</option>
-          <option value="cache_repair_hbm">HBM3e / LLC Repair Map (4 Mb hPPR)</option>
-          <option value="ai_weight_table">Edge AI Weight Table (8 MB Streaming)</option>
+          <option value="secure_boot_rot" selected data-zh="安全開機信任根（512 Kb，高安全性）">Secure Boot RoT (512 Kb, High Security)</option>
+          <option value="firmware_xip" data-zh="韌體就地執行 XiP（16 MB，高速）">Firmware XiP (16 MB, High Speed)</option>
+          <option value="cache_repair_hbm" data-zh="HBM3e／LLC 修補對照表（4 Mb hPPR）">HBM3e / LLC Repair Map (4 Mb hPPR)</option>
+          <option value="ai_weight_table" data-zh="邊緣 AI 權重表（8 MB 串流）">Edge AI Weight Table (8 MB Streaming)</option>
         </select>
       </div>
 
@@ -2536,11 +2536,11 @@
           <span data-lang="zh">D2D 總線通道寬度:</span><span data-lang="en">D2D BUS LANES:</span>
         </label>
         <select id="chiplet-lanes-select" aria-label="D2D Interconnect Bus Lanes" data-aria-en="D2D Interconnect Bus Lanes" data-aria-zh="D2D 總線通道寬度" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-          <option value="4">x4 Lanes (Low Pin-count)</option>
-          <option value="8">x8 Lanes (Standard)</option>
-          <option value="16" selected>x16 Lanes (High Bandwidth)</option>
-          <option value="32">x32 Lanes (Ultra-Dense)</option>
-          <option value="64">x64 Lanes (Wide 3D Bus)</option>
+          <option value="4" data-zh="x4 通道（接腳少）">x4 Lanes (Low Pin-count)</option>
+          <option value="8" data-zh="x8 通道（標準）">x8 Lanes (Standard)</option>
+          <option value="16" selected data-zh="x16 通道（高頻寬）">x16 Lanes (High Bandwidth)</option>
+          <option value="32" data-zh="x32 通道（超高密度）">x32 Lanes (Ultra-Dense)</option>
+          <option value="64" data-zh="x64 通道（寬 3D 匯流排）">x64 Lanes (Wide 3D Bus)</option>
         </select>
       </div>
 
@@ -2960,7 +2960,7 @@
 </button>
 </div>
 </div>
-<div class="mura-screen-wrapper">
+<div class="mura-screen-wrapper hub-swipe" style="--swipe-w:480px">
 <canvas id="canvasMura" role="img" tabindex="0" aria-label="OLED Mura simulation canvas" data-aria-en="OLED Mura simulation canvas" data-aria-zh="OLED Mura 補償模擬畫布" height="200" width="480"></canvas>
 </div>
 <div class="lab-stat-row">
@@ -3046,7 +3046,7 @@
 <li><strong><span data-lang="zh">晶圓批次：</span><span data-lang="en">Wafer Lots:</span></strong> <span data-lang="zh">專屬測試晶片跨 3 批次 (3-Lot)</span><span data-lang="en">Dedicated 3-Lot test vehicles</span></li>
 <li><strong><span data-lang="zh">溫度跨度：</span><span data-lang="en">Temp Range:</span></strong> Ta −40°C ~ +150°C</li>
 <li><strong><span data-lang="zh">電壓裕度：</span><span data-lang="en">Voltage:</span></strong> ±10% VDD Core / IO Shmoo</li>
-<li><strong><span data-lang="zh">物理指標：</span><span data-lang="en">Physical:</span></strong> <span data-lang="zh">細絲電阻 &lt;100Ω 4σ 分佈</span><span data-lang="en">Filament R &lt; 100Ω 4σ fit</span></li>
+<li><strong><span data-lang="zh">物理指標：</span><span data-lang="en">Physical:</span></strong> <span data-lang="zh">細絲電阻 4σ 分佈（上限依設計）</span><span data-lang="en">Filament R 4σ fit (limit set by design)</span></li>
 </ul>
 </div>
 </div>
@@ -3194,10 +3194,10 @@
         <span data-lang="en">Display Application Preset:</span>
       </label>
       <select id="demura-preset-select" aria-label="Display Application Preset" data-aria-zh="顯示應用場景預設" data-aria-en="Display Application Preset" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-        <option value="smartphone_wqhd" selected>Flagship Smartphone AMOLED (WQHD+ 3200 × 1440)</option>
-        <option value="smartphone_fhd">Mainstream Smartphone AMOLED (FHD+ 2400 × 1080)</option>
-        <option value="wearable_microled">Smartwatch Ultra-Bright MicroLED (480 × 480)</option>
-        <option value="automotive_curved">Automotive Curved Cockpit (3840 × 1080)</option>
+        <option value="smartphone_wqhd" selected data-zh="旗艦手機 AMOLED（WQHD+ 3200 × 1440）">Flagship Smartphone AMOLED (WQHD+ 3200 × 1440)</option>
+        <option value="smartphone_fhd" data-zh="主流手機 AMOLED（FHD+ 2400 × 1080）">Mainstream Smartphone AMOLED (FHD+ 2400 × 1080)</option>
+        <option value="wearable_microled" data-zh="智慧手錶超高亮度 MicroLED（480 × 480）">Smartwatch Ultra-Bright MicroLED (480 × 480)</option>
+        <option value="automotive_curved" data-zh="車用曲面座艙螢幕（3840 × 1080）">Automotive Curved Cockpit (3840 × 1080)</option>
       </select>
     </div>
 
@@ -3207,9 +3207,9 @@
         <span data-lang="en">Spatial Binning Block:</span>
       </label>
       <select id="demura-bin-select" aria-label="Spatial Binning Block" data-aria-zh="空間區塊壓縮" data-aria-en="Spatial Binning Block" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-        <option value="1">1×1 Full Pixel (No Binning)</option>
-        <option value="2" selected>2×2 Subpixel Block (4:1 Binning)</option>
-        <option value="4">4×4 Subpixel Block (16:1 Binning)</option>
+        <option value="1" data-zh="1×1 全像素（不合併）">1×1 Full Pixel (No Binning)</option>
+        <option value="2" selected data-zh="2×2 子像素區塊（4:1 合併）">2×2 Subpixel Block (4:1 Binning)</option>
+        <option value="4" data-zh="4×4 子像素區塊（16:1 合併）">4×4 Subpixel Block (16:1 Binning)</option>
       </select>
     </div>
 
@@ -3219,10 +3219,10 @@
         <span data-lang="en">Grayscale Interpolation Planes:</span>
       </label>
       <select id="demura-planes-select" aria-label="Grayscale Interpolation Planes" data-aria-zh="灰階插值平面數" data-aria-en="Grayscale Interpolation Planes" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-        <option value="2">2 Planes (Low / High)</option>
-        <option value="3">3 Planes (Low / Mid / High)</option>
-        <option value="4" selected>4 Planes (Standard 4-Grayscale 3D Mapping)</option>
-        <option value="5">5 Planes (Ultra-Fine HDR Calibration)</option>
+        <option value="2" data-zh="2 層灰階（低／高）">2 Planes (Low / High)</option>
+        <option value="3" data-zh="3 層灰階（低／中／高）">3 Planes (Low / Mid / High)</option>
+        <option value="4" selected data-zh="4 層灰階（標準 4 灰階 3D 對映）">4 Planes (Standard 4-Grayscale 3D Mapping)</option>
+        <option value="5" data-zh="5 層灰階（超精細 HDR 校正）">5 Planes (Ultra-Fine HDR Calibration)</option>
       </select>
     </div>
 
@@ -3232,9 +3232,9 @@
         <span data-lang="en">Color Channel Depth:</span>
       </label>
       <select id="demura-bits-select" aria-label="Color Channel Depth" data-aria-zh="色彩通道精度" data-aria-en="Color Channel Depth" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-        <option value="8">8-bit DAC Precision (Standard)</option>
-        <option value="10" selected>10-bit DAC Precision (Flagship HDR)</option>
-        <option value="12">12-bit DAC Precision (Ultra-HDR)</option>
+        <option value="8" data-zh="8 位元 DAC 精度（標準）">8-bit DAC Precision (Standard)</option>
+        <option value="10" selected data-zh="10 位元 DAC 精度（旗艦 HDR）">10-bit DAC Precision (Flagship HDR)</option>
+        <option value="12" data-zh="12 位元 DAC 精度（Ultra-HDR）">12-bit DAC Precision (Ultra-HDR)</option>
       </select>
     </div>
 
@@ -3752,7 +3752,7 @@
 <span><span data-lang="zh">1. 微膠囊粒子電泳斷面模擬</span><span data-lang="en">1. Microcapsule Particle Migration</span></span>
 <span class="badge-accent" id="lblEinkMode"><span data-lang="zh">黑白快速更新</span><span data-lang="en">MONO FAST REFRESH</span></span>
 </div>
-<div class="canvas-wrapper">
+<div class="canvas-wrapper hub-swipe" style="--swipe-w:480px">
 <canvas id="canvasCapsule" role="img" tabindex="0" aria-label="E-Ink microcapsule electrophoretic particle movement canvas" data-aria-en="E-Ink microcapsule electrophoretic particle movement canvas" data-aria-zh="電子紙微膠囊電泳粒子運動畫布" height="220" width="480"></canvas>
 </div>
 <div class="eink-mode-buttons">
@@ -3901,10 +3901,10 @@
 <span data-lang="zh">航太任務軌道環境:</span><span data-lang="en">MISSION ORBIT PROFILE:</span>
 </label>
 <select id="space-rad-mission-select" aria-label="Space Mission Orbit Profile" data-aria-en="Space Mission Orbit Profile" data-aria-zh="航太任務軌道環境" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-<option value="leo_polar_orbit">LEO Polar Orbit (800 km / 98° / Sun-Sync)</option>
-<option value="geo_telecom_sat" selected>GEO Telecom Sat (35,786 km / 15-Year)</option>
-<option value="lunar_deep_space_artemis">Artemis Lunar Deep Space (Unshielded 10-Yr)</option>
-<option value="jupiter_europa_clipper">Jupiter Europa Radiation Belt (1 Mrad Jovian)</option>
+<option value="leo_polar_orbit" data-zh="低軌極軌道（800 km／98°／太陽同步）">LEO Polar Orbit (800 km / 98° / Sun-Sync)</option>
+<option value="geo_telecom_sat" selected data-zh="同步軌道通訊衛星（35,786 km／15 年）">GEO Telecom Sat (35,786 km / 15-Year)</option>
+<option value="lunar_deep_space_artemis" data-zh="Artemis 月球深空任務（無屏蔽 10 年）">Artemis Lunar Deep Space (Unshielded 10-Yr)</option>
+<option value="jupiter_europa_clipper" data-zh="木衛二輻射帶（1 Mrad 木星環境）">Jupiter Europa Radiation Belt (1 Mrad Jovian)</option>
 </select>
 </div>
 
@@ -3913,10 +3913,10 @@
 <span data-lang="zh">記憶體輻射硬化技術:</span><span data-lang="en">RAD-HARD MEMORY TECH:</span>
 </label>
 <select id="space-rad-tech-select" aria-label="Radiation-Hardened Memory Technology" data-aria-en="Radiation-Hardened Memory Technology" data-aria-zh="記憶體輻射硬化技術" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-<option value="antifuse_rad_hard" selected>AntiFuse Rad-Hard Filament (Charge-Free)</option>
-<option value="rad_hard_stt_mram">Aerospace Rad-Hard STT-MRAM (MTJ)</option>
-<option value="sonos_charge_trap">Silicon-Oxide-Nitride SONOS (Charge Trap)</option>
-<option value="legacy_fg_eflash">Legacy Floating-Gate eFlash (High Risk)</option>
+<option value="antifuse_rad_hard" selected data-zh="AntiFuse 抗輻射導電絲（不靠電荷儲存）">AntiFuse Rad-Hard Filament (Charge-Free)</option>
+<option value="rad_hard_stt_mram" data-zh="航太抗輻射 STT-MRAM（MTJ）">Aerospace Rad-Hard STT-MRAM (MTJ)</option>
+<option value="sonos_charge_trap" data-zh="矽-氧化物-氮化物 SONOS（電荷捕捉）">Silicon-Oxide-Nitride SONOS (Charge Trap)</option>
+<option value="legacy_fg_eflash" data-zh="傳統浮閘 eFlash（高風險）">Legacy Floating-Gate eFlash (High Risk)</option>
 </select>
 </div>
 
@@ -4013,7 +4013,7 @@
 </div>
 <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">Aerospace Radiation Effects Analyzer</span>
 </div>
-<div style="width: 100%; height: 180px; position: relative;">
+<div class="hub-swipe" style="--swipe-w: 320px; --swipe-h: 180px; width: 100%; height: 180px; position: relative;">
 <canvas id="space-rad-canvas" width="480" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="Space Radiation Hardening Simulation Canvas" data-aria-en="Space Radiation Hardening Simulation Canvas" data-aria-zh="航太太空輻射硬化模擬畫布"></canvas>
 </div>
 </div>
@@ -4057,10 +4057,10 @@
 <span data-lang="zh">深空任務環境預設:</span><span data-lang="en">DEEP SPACE MISSION PROFILE:</span>
 </label>
 <select id="deep-space-preset-select" aria-label="Deep Space Mission Profile Preset" data-aria-en="Deep Space Mission Profile Preset" data-aria-zh="深空任務環境預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-<option value="venus_lander_460c" selected>Venus Surface Lander (460°C Extreme)</option>
-<option value="jupiter_europa_belt">Europa Radiation Belt (85 MeV LET)</option>
-<option value="artemis_lunar_20yr">Artemis Lunar Base (20-Year Life)</option>
-<option value="downhole_geothermal_300c">Geothermal Core Drill (300°C)</option>
+<option value="venus_lander_460c" selected data-zh="金星地表登陸器（460°C 極端）">Venus Surface Lander (460°C Extreme)</option>
+<option value="jupiter_europa_belt" data-zh="木衛二輻射帶（85 MeV LET）">Europa Radiation Belt (85 MeV LET)</option>
+<option value="artemis_lunar_20yr" data-zh="Artemis 月球基地（20 年壽命）">Artemis Lunar Base (20-Year Life)</option>
+<option value="downhole_geothermal_300c" data-zh="地熱岩心鑽探（300°C）">Geothermal Core Drill (300°C)</option>
 </select>
 </div>
 
@@ -4069,10 +4069,10 @@
 <span data-lang="zh">記憶體技術耐受拓撲:</span><span data-lang="en">HARDENED MEMORY TOPOLOGY:</span>
 </label>
 <select id="deep-space-tech-select" aria-label="Hardened Memory Topology" data-aria-en="Hardened Memory Topology" data-aria-zh="記憶體技術耐受拓撲" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-<option value="antifuse_soi_radhard" selected>AntiFuse on SOI (Assumed Zero SEL / 450°C Scenario)</option>
-<option value="sic_widebandgap_envm">SiC Wide-Bandgap eNVM (500°C Teaching Scenario)</option>
-<option value="radhard_stt_mram">STT-MRAM (Magnetic Retention / SEL Teaching Scenario)</option>
-<option value="bulk_cmos_eflash">Bulk CMOS eFlash (Charge Retention / SEL Teaching Scenario)</option>
+<option value="antifuse_soi_radhard" selected data-zh="SOI 上的 AntiFuse（假設零 SEL／450°C 情境）">AntiFuse on SOI (Assumed Zero SEL / 450°C Scenario)</option>
+<option value="sic_widebandgap_envm" data-zh="SiC 寬能隙 eNVM（500°C 教學情境）">SiC Wide-Bandgap eNVM (500°C Teaching Scenario)</option>
+<option value="radhard_stt_mram" data-zh="STT-MRAM（磁性保存／SEL 教學情境）">STT-MRAM (Magnetic Retention / SEL Teaching Scenario)</option>
+<option value="bulk_cmos_eflash" data-zh="塊材 CMOS eFlash（電荷保存／SEL 教學情境）">Bulk CMOS eFlash (Charge Retention / SEL Teaching Scenario)</option>
 </select>
 </div>
 
@@ -4333,10 +4333,10 @@
             <span data-lang="zh">光引擎架構預設:</span><span data-lang="en">OPTICAL ENGINE PRESET:</span>
           </label>
           <select id="cpo-trim-preset-select" aria-label="Optical Engine Architecture Preset" data-aria-en="Optical Engine Architecture Preset" data-aria-zh="光引擎架構預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-            <option value="cpo_switch_51t_coupe" selected>51.2T Switch 3D COUPE Optical Engine (TSMC COUPE 3D)</option>
-            <option value="oci_chiplet_ai_cluster">AI Cluster Optical I/O Chiplet (2.5D CoWoS/EMIB OCI)</option>
-            <option value="neuromorphic_mzi_mesh">Photonic Neuromorphic GEMM Mesh (High-Density MZI)</option>
-            <option value="els_fp_external_laser">External Laser Source Decoupled (ELS-FP Blind-Mate)</option>
+            <option value="cpo_switch_51t_coupe" selected data-zh="51.2T 交換器 3D COUPE 光引擎（TSMC COUPE 3D）">51.2T Switch 3D COUPE Optical Engine (TSMC COUPE 3D)</option>
+            <option value="oci_chiplet_ai_cluster" data-zh="AI 叢集光學 I/O 小晶片（2.5D CoWoS/EMIB OCI）">AI Cluster Optical I/O Chiplet (2.5D CoWoS/EMIB OCI)</option>
+            <option value="neuromorphic_mzi_mesh" data-zh="光子神經形態 GEMM 網格（高密度 MZI）">Photonic Neuromorphic GEMM Mesh (High-Density MZI)</option>
+            <option value="els_fp_external_laser" data-zh="外部雷射光源分離式（ELS-FP 盲插）">External Laser Source Decoupled (ELS-FP Blind-Mate)</option>
           </select>
         </div>
 
@@ -4345,9 +4345,9 @@
             <span data-lang="zh">調諧與 NVM 補償策略:</span><span data-lang="en">TRIM &amp; NVM COMPENSATION:</span>
           </label>
           <select id="cpo-trim-policy-select" aria-label="Trim and NVM Compensation Policy" data-aria-en="Trim and NVM Compensation Policy" data-aria-zh="調諧與 NVM 補償策略" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-            <option value="ld_mtp_closed_loop" selected>Low-Disturbance MTP (LD-MTP 10K~100K Dynamic)</option>
-            <option value="antifuse_factory_lock">0-Mask AntiFuse OTP (Single-Write Factory Lock)</option>
-            <option value="active_heater_continuous">Active Thermal Micro-Heater (Continuous Power, No NVM)</option>
+            <option value="ld_mtp_closed_loop" selected data-zh="低擾動 MTP（LD-MTP 10K~100K 動態調整）">Low-Disturbance MTP (LD-MTP 10K~100K Dynamic)</option>
+            <option value="antifuse_factory_lock" data-zh="0 光罩 AntiFuse OTP（出廠單次寫入鎖定）">0-Mask AntiFuse OTP (Single-Write Factory Lock)</option>
+            <option value="active_heater_continuous" data-zh="主動式微加熱器（持續耗電，無 NVM）">Active Thermal Micro-Heater (Continuous Power, No NVM)</option>
           </select>
         </div>
 
@@ -4569,10 +4569,10 @@
             <span data-lang="zh">冷凍機系統預設 (Cryo System):</span><span data-lang="en">CRYO SYSTEM PRESET:</span>
           </label>
           <select id="cryo-preset-select" aria-label="Cryogenic System Preset" data-aria-en="Cryogenic System Preset" data-aria-zh="極低溫系統預設" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-            <option value="cryo_dilution_fridge_4k" selected>4K Dilution Refrigerator Stage (50mW Cooling Budget)</option>
-            <option value="liquid_nitrogen_77k_hpc">77K Liquid Nitrogen HPC Tank (5W+ Cooling Capacity)</option>
-            <option value="sub_kelvin_100mk_readout">100mK Sub-Kelvin Qubit Cold Finger (20uW Limit)</option>
-            <option value="room_temp_300k_baseline">300K Room Temperature Reference Baseline</option>
+            <option value="cryo_dilution_fridge_4k" selected data-zh="4K 稀釋冷凍機級（50mW 冷卻預算）">4K Dilution Refrigerator Stage (50mW Cooling Budget)</option>
+            <option value="liquid_nitrogen_77k_hpc" data-zh="77K 液氮 HPC 冷卻槽（5W+ 冷卻能力）">77K Liquid Nitrogen HPC Tank (5W+ Cooling Capacity)</option>
+            <option value="sub_kelvin_100mk_readout" data-zh="100mK 次克耳文量子位元冷指（上限 20uW）">100mK Sub-Kelvin Qubit Cold Finger (20uW Limit)</option>
+            <option value="room_temp_300k_baseline" data-zh="300K 室溫參考基準">300K Room Temperature Reference Baseline</option>
           </select>
         </div>
 
@@ -4581,10 +4581,10 @@
             <span data-lang="zh">記憶體候選技術 (eNVM Tech):</span><span data-lang="en">eNVM CANDIDATE TECH:</span>
           </label>
           <select id="cryo-tech-select" aria-label="Cryogenic eNVM Technology" data-aria-en="Cryogenic eNVM Technology" data-aria-zh="極低溫 eNVM 技術" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-            <option value="antifuse_ohmic_filament" selected>0-Mask AntiFuse Ohmic Metallic Filament (Filament Unfrozen / CMOS Affected)</option>
-            <option value="stt_mram_spintronic">Spintronic STT-MRAM (TMR 220% at 4K, 2.5x Ic)</option>
-            <option value="floating_gate_charge_trap">Floating Gate / Charge Trap eFlash (Severe Freeze-Out)</option>
-            <option value="reram_oxide_filament">Oxide ReRAM (Valence Change, High 4K Barrier)</option>
+            <option value="antifuse_ohmic_filament" selected data-zh="0 光罩 AntiFuse 歐姆金屬導電絲（導電絲不凍結／CMOS 仍受影響）">0-Mask AntiFuse Ohmic Metallic Filament (Filament Unfrozen / CMOS Affected)</option>
+            <option value="stt_mram_spintronic" data-zh="自旋 STT-MRAM（4K 時 TMR 220%，2.5x Ic）">Spintronic STT-MRAM (TMR 220% at 4K, 2.5x Ic)</option>
+            <option value="floating_gate_charge_trap" data-zh="浮閘／電荷捕捉 eFlash（嚴重載子凍結）">Floating Gate / Charge Trap eFlash (Severe Freeze-Out)</option>
+            <option value="reram_oxide_filament" data-zh="氧化物 ReRAM（價態變化，4K 能障高）">Oxide ReRAM (Valence Change, High 4K Barrier)</option>
           </select>
         </div>
 
@@ -4708,9 +4708,9 @@
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">超導接面系統</span><span data-lang="en">Superconducting System</span></label>
                   <select id="sim-cryo-mat" aria-label="Superconducting System selection" data-aria-zh="超導體系選擇" data-aria-en="Superconducting System selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
-                    <option value="nb_alox_fjj">Nb-based Ferromagnetic Junction (Nb/AlOx/PdNi FJJ)</option>
-                    <option value="nbn_magnetic_spin">NbN High-Tc Spin Valve (NbN/GdN/NbN)</option>
-                    <option value="al_transmon_coupled">Al-based Transmon Microwave Cavity (Al/AlOx)</option>
+                    <option value="nb_alox_fjj" data-zh="鈮系鐵磁接面（Nb/AlOx/PdNi FJJ）">Nb-based Ferromagnetic Junction (Nb/AlOx/PdNi FJJ)</option>
+                    <option value="nbn_magnetic_spin" data-zh="NbN 高 Tc 自旋閥（NbN/GdN/NbN）">NbN High-Tc Spin Valve (NbN/GdN/NbN)</option>
+                    <option value="al_transmon_coupled" data-zh="鋁系 Transmon 微波腔（Al/AlOx）">Al-based Transmon Microwave Cavity (Al/AlOx)</option>
                   </select>
                 </div>
                 <div>

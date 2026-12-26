@@ -125,6 +125,12 @@
       const title = element.dataset[language === 'zh' ? 'titleZh' : 'titleEn'];
       if (title) element.setAttribute('title', title);
     });
+    // 選項的英文就是 HTML 原文，中文寫在 data-zh；只換文字，選項的值不變。
+    document.querySelectorAll('option[data-zh]').forEach(option => {
+      option.dataset.optionEn ??= option.textContent.trim();
+      const label = language === 'zh' ? option.dataset.zh : option.dataset.optionEn;
+      if (option.textContent !== label) option.textContent = label;
+    });
     document.querySelectorAll('.language-toggle, #languageToggle').forEach(button => {
       button.setAttribute('aria-label', language === 'en' ? 'Switch to Traditional Chinese' : '切換為英文');
       button.setAttribute('title', language === 'en' ? 'Switch to Traditional Chinese' : '切換為英文');
@@ -216,6 +222,21 @@
     const script = document.createElement('script'); script.src = new URL('f1-card-align.js?v=20260929-v5', rootURL).href;
     script.async = false; document.head.append(script);
   }
+  // 滑桿的報讀文字原本寫死在 HTML；旁邊看得到的數值（X-slider 對應 X-val）一變，就同步過去。
+  // 已經自行更新報讀文字的模擬器，偵測到後就不再介入。
+  function syncSliderText() {
+    document.querySelectorAll('input[type="range"][id$="-slider"][aria-valuetext]').forEach(slider => {
+      const output = document.getElementById(slider.id.replace(/-slider$/, '-val'));
+      if (!output) return;
+      let last = slider.getAttribute('aria-valuetext');
+      const observer = new MutationObserver(() => {
+        if (slider.getAttribute('aria-valuetext') !== last) { observer.disconnect(); return; }
+        last = output.innerText.trim() || last;
+        slider.setAttribute('aria-valuetext', last);
+      });
+      observer.observe(output, { childList: true, characterData: true, subtree: true });
+    });
+  }
   function ready() {
     // A head redirect can stop parsing before body exists (notably in WebKit).
     // The destination document initializes its own controls and announcements.
@@ -227,6 +248,7 @@
       button.addEventListener('click', event => { event.preventDefault(); window.HubLanguage.toggle(); });
     });
     window.HubLanguage.set(initial, false);
+    syncSliderText();
     const menuBtn = document.querySelector('#menuToggle');
     const nav = document.querySelector('#primaryNav, #globalNav, .primary-nav');
     if (menuBtn && nav && !menuBtn._hubNavBound) {

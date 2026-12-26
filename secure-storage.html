@@ -1755,10 +1755,10 @@
             <span data-lang="zh">標準架構預設情境 (Presets):</span><span data-lang="en">STANDARD PRESETS:</span>
           </label>
           <select id="pqc-preset-select" aria-label="Standard PQC RoT Preset" data-aria-en="Standard PQC RoT Preset" data-aria-zh="標準後量子信任根情境預設" style="flex: 1; min-width: 260px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-            <option value="cnsa2_top_secret" selected>CNSA 2.0 Top Secret (ML-KEM-1024 + ML-DSA-87, 4 Slots, LMS)</option>
-            <option value="fips_commercial_l3">NIST Level 3 Commercial (ML-KEM-768 + ML-DSA-65, 2 Slots)</option>
-            <option value="hybrid_transition">Hybrid Classical + PQC Transition (P-256 + ML-DSA-65 Dual-Sign)</option>
-            <option value="classical_baseline">Legacy Classical Baseline (ECDSA P-256 Only)</option>
+            <option value="cnsa2_top_secret" selected data-zh="CNSA 2.0 最高機密（ML-KEM-1024＋ML-DSA-87，4 個金鑰槽，LMS）">CNSA 2.0 Top Secret (ML-KEM-1024 + ML-DSA-87, 4 Slots, LMS)</option>
+            <option value="fips_commercial_l3" data-zh="NIST 等級 3 商用（ML-KEM-768＋ML-DSA-65，2 個金鑰槽）">NIST Level 3 Commercial (ML-KEM-768 + ML-DSA-65, 2 Slots)</option>
+            <option value="hybrid_transition" data-zh="傳統＋PQC 過渡混合（P-256＋ML-DSA-65 雙重簽章）">Hybrid Classical + PQC Transition (P-256 + ML-DSA-65 Dual-Sign)</option>
+            <option value="classical_baseline" data-zh="傳統密碼基準（僅 ECDSA P-256）">Legacy Classical Baseline (ECDSA P-256 Only)</option>
           </select>
         </div>
 
@@ -1769,9 +1769,9 @@
               <span data-lang="zh">數位簽章演算法 (DSA):</span><span data-lang="en">DIGITAL SIGNATURE (DSA):</span>
             </label>
             <select id="pqc-dsa-select" aria-label="Digital Signature Algorithm" data-aria-en="Digital Signature Algorithm" data-aria-zh="數位簽章演算法" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="ml_dsa_65">ML-DSA-65 (FIPS 204 Level 3)</option>
-              <option value="ml_dsa_87" selected>ML-DSA-87 (FIPS 204 Level 5 / CNSA 2.0)</option>
-              <option value="ecdsa_p256">ECDSA P-256 (Classical Baseline)</option>
+              <option value="ml_dsa_65" data-zh="ML-DSA-65（FIPS 204 等級 3）">ML-DSA-65 (FIPS 204 Level 3)</option>
+              <option value="ml_dsa_87" selected data-zh="ML-DSA-87（FIPS 204 等級 5／CNSA 2.0）">ML-DSA-87 (FIPS 204 Level 5 / CNSA 2.0)</option>
+              <option value="ecdsa_p256" data-zh="ECDSA P-256（傳統基準）">ECDSA P-256 (Classical Baseline)</option>
             </select>
           </div>
 
@@ -1780,9 +1780,9 @@
               <span data-lang="zh">金鑰封裝機制 (KEM):</span><span data-lang="en">KEY ENCAPSULATION (KEM):</span>
             </label>
             <select id="pqc-kem-select" aria-label="Key Encapsulation Mechanism" data-aria-en="Key Encapsulation Mechanism" data-aria-zh="金鑰封裝機制" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="none">None (Signature Verification Only)</option>
-              <option value="ml_kem_768">ML-KEM-768 (FIPS 203 Level 3)</option>
-              <option value="ml_kem_1024" selected>ML-KEM-1024 (FIPS 203 Level 5 / CNSA 2.0)</option>
+              <option value="none" data-zh="無（只做簽章驗證）">None (Signature Verification Only)</option>
+              <option value="ml_kem_768" data-zh="ML-KEM-768（FIPS 203 等級 3）">ML-KEM-768 (FIPS 203 Level 3)</option>
+              <option value="ml_kem_1024" selected data-zh="ML-KEM-1024（FIPS 203 等級 5／CNSA 2.0）">ML-KEM-1024 (FIPS 203 Level 5 / CNSA 2.0)</option>
             </select>
           </div>
 
@@ -1791,8 +1791,8 @@
               <span data-lang="zh">公鑰儲存形式 (Root Key Mode):</span><span data-lang="en">ROOT KEY STORAGE MODE:</span>
             </label>
             <select id="pqc-pubkey-mode" aria-label="Root Key Storage Mode" data-aria-en="Root Key Storage Mode" data-aria-zh="公鑰儲存形式" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="raw" selected>Raw Full Public Key (Direct Hardware Boot)</option>
-              <option value="hash">SHA3-384 Digest (Hash-only Boot)</option>
+              <option value="raw" selected data-zh="完整公鑰原文（硬體直接開機）">Raw Full Public Key (Direct Hardware Boot)</option>
+              <option value="hash" data-zh="SHA3-384 摘要（只存雜湊的開機）">SHA3-384 Digest (Hash-only Boot)</option>
             </select>
           </div>
 
@@ -1801,9 +1801,9 @@
               <span data-lang="zh">SRAM PUF 輔助資料開銷:</span><span data-lang="en">SRAM PUF HELPER DATA:</span>
             </label>
             <select id="pqc-puf-helper" aria-label="SRAM PUF Helper Data Overhead" data-aria-en="SRAM PUF Helper Data Overhead" data-aria-zh="SRAM PUF 輔助資料開銷" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="0">0 Bytes (External / Disabled)</option>
-              <option value="512">512 Bytes (128-bit Key BCH Syndrome)</option>
-              <option value="1024" selected>1,024 Bytes (256-bit Key BCH Syndrome)</option>
+              <option value="0" data-zh="0 位元組（外部存放／停用）">0 Bytes (External / Disabled)</option>
+              <option value="512" data-zh="512 位元組（128 位元金鑰的 BCH 徵狀）">512 Bytes (128-bit Key BCH Syndrome)</option>
+              <option value="1024" selected data-zh="1,024 位元組（256 位元金鑰的 BCH 徵狀）">1,024 Bytes (256-bit Key BCH Syndrome)</option>
             </select>
           </div>
         </div>
@@ -2034,10 +2034,10 @@
               <span data-lang="zh">後量子演算法:</span><span data-lang="en">PQC ALGORITHM:</span>
             </label>
             <select id="pqc-algo-select" aria-label="PQC Algorithm Preset" data-aria-en="PQC Algorithm Preset" data-aria-zh="後量子演算法預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="ml_kem_512">ML-KEM-512 (Kyber-512 / 3.2KB Total)</option>
-              <option value="ml_kem_768" selected>ML-KEM-768 (Kyber-768 / 4.67KB Total)</option>
-              <option value="ml_kem_1024">ML-KEM-1024 (Kyber-1024 / 6.3KB Total)</option>
-              <option value="ml_dsa_65">ML-DSA-65 (Dilithium3 / 9.29KB Total)</option>
+              <option value="ml_kem_512" data-zh="ML-KEM-512（Kyber-512／共 3.2KB）">ML-KEM-512 (Kyber-512 / 3.2KB Total)</option>
+              <option value="ml_kem_768" selected data-zh="ML-KEM-768（Kyber-768／共 4.67KB）">ML-KEM-768 (Kyber-768 / 4.67KB Total)</option>
+              <option value="ml_kem_1024" data-zh="ML-KEM-1024（Kyber-1024／共 6.3KB）">ML-KEM-1024 (Kyber-1024 / 6.3KB Total)</option>
+              <option value="ml_dsa_65" data-zh="ML-DSA-65（Dilithium3／共 9.29KB）">ML-DSA-65 (Dilithium3 / 9.29KB Total)</option>
             </select>
           </div>
 
@@ -2046,10 +2046,10 @@
               <span data-lang="zh">安全儲存介質:</span><span data-lang="en">STORAGE MEDIUM:</span>
             </label>
             <select id="pqc-media-select" aria-label="Secure Storage Medium" data-aria-en="Secure Storage Medium" data-aria-zh="安全儲存介質" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="antifuse_append_log" selected>AntiFuse Virtual Append Log (12ns Zeroize)</option>
-              <option value="embedded_flash_sector">Conventional eFlash Sector (8.5ms Erase)</option>
-              <option value="spintronic_mram">Spintronic STT-MRAM Array (350ns Overwrite)</option>
-              <option value="battery_backed_sram">Battery-Backed BBRAM (Volatile 25ns)</option>
+              <option value="antifuse_append_log" selected data-zh="AntiFuse 虛擬附加日誌（12ns 歸零）">AntiFuse Virtual Append Log (12ns Zeroize)</option>
+              <option value="embedded_flash_sector" data-zh="傳統 eFlash 磁區（8.5ms 抹除）">Conventional eFlash Sector (8.5ms Erase)</option>
+              <option value="spintronic_mram" data-zh="自旋 STT-MRAM 陣列（350ns 覆寫）">Spintronic STT-MRAM Array (350ns Overwrite)</option>
+              <option value="battery_backed_sram" data-zh="電池供電 BBRAM（揮發性，25ns）">Battery-Backed BBRAM (Volatile 25ns)</option>
             </select>
           </div>
 
@@ -2146,7 +2146,7 @@
             </div>
             <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">Post-Quantum Storage Lifecycle Monitor</span>
           </div>
-          <div style="width: 100%; height: 180px; position: relative;">
+          <div class="hub-swipe" style="--swipe-w: 320px; --swipe-h: 180px; width: 100%; height: 180px; position: relative;">
             <canvas id="pqc-key-canvas" width="480" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="PQC Key Storage and Zeroization Simulation Canvas" data-aria-en="PQC Key Storage and Zeroization Simulation Canvas" data-aria-zh="PQC 金鑰儲存與零化模擬畫布"></canvas>
           </div>
         </div>

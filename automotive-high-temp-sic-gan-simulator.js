@@ -335,10 +335,10 @@ export class AutomotiveHighTempSicGanSimulator {
               <span data-lang="zh">受測高溫 eNVM 架構</span><span data-lang="en">Evaluated High-Tj eNVM</span>
             </label>
             <select id="sic-sel-tech" aria-label="High-Tj eNVM Technology" data-aria-en="High-Tj eNVM Technology" data-aria-zh="受測高溫 eNVM 架構" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 6px 10px; border-radius: 6px; font-size: 12px;">
-              <option value="antifuse">AntiFuse OTP (0-Mask 微絲)</option>
-              <option value="mram">STT-MRAM (垂直 MTJ)</option>
-              <option value="reram">Oxide ReRAM (BEOL 微絲)</option>
-              <option value="eflash">eFlash (浮閘/電荷陷阱)</option>
+              <option value="antifuse" data-zh="AntiFuse OTP (0-Mask 微絲)">AntiFuse OTP (0-Mask Filament)</option>
+              <option value="mram" data-zh="STT-MRAM (垂直 MTJ)">STT-MRAM (Perpendicular MTJ)</option>
+              <option value="reram" data-zh="Oxide ReRAM (BEOL 微絲)">Oxide ReRAM (BEOL Filament)</option>
+              <option value="eflash" data-zh="eFlash (浮閘/電荷陷阱)">eFlash (Floating Gate / Charge Trap)</option>
             </select>
           </div>
         </div>

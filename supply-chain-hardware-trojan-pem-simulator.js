@@ -302,10 +302,10 @@ export class SupplyChainTrojanPemSimulator {
               <span data-lang="zh">硬體信任根 / 儲存架構</span><span data-lang="en">Hardware Root-of-Trust</span>
             </label>
             <select id="trojan-sel-tech" aria-label="Root of Trust Architecture" data-aria-en="Root of Trust Architecture" data-aria-zh="硬體信任根儲存架構" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 6px 10px; border-radius: 6px; font-size: 12px;">
-              <option value="antifuse_puf">0-Mask AntiFuse 原生 PUF</option>
-              <option value="sram_puf">SRAM 啟動狀態 PUF</option>
-              <option value="mram">STT-MRAM 磁阻隨機數</option>
-              <option value="eflash">傳統 eFlash 儲存金鑰</option>
+              <option value="antifuse_puf" data-zh="0-Mask AntiFuse 原生 PUF">0-Mask AntiFuse Native PUF</option>
+              <option value="sram_puf" data-zh="SRAM 啟動狀態 PUF">SRAM Start-Up PUF</option>
+              <option value="mram" data-zh="STT-MRAM 磁阻隨機數">STT-MRAM Magnetoresistive RNG</option>
+              <option value="eflash" data-zh="傳統 eFlash 儲存金鑰">Legacy eFlash Stored Key</option>
             </select>
           </div>
         </div>

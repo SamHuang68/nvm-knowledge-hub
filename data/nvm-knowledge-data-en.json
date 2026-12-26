@@ -5968,7 +5968,7 @@
       {
         "id": "nxp-s32k5",
         "label": "NXP S32K5 · Embedded MRAM",
-        "url": "https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371",
+        "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
         "date": "2025-10-30",
         "accessedAt": "2026-09-10",
         "kind": "Official primary source",
@@ -6822,12 +6822,12 @@
       },
       {
         "id": "ECO-CFX-GOX-OTP-2026",
-        "url": "https://www.chuangfeixin.com/otpip",
+        "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
         "date": "2026-12-21",
         "label": "CFX (Chuangfeixin): GOX AntiFuse OTP IP and US Grants",
-        "claim": "Official chuangfeixin.com pages list zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP from 0.18um to 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse OTP grants (US11296096B2–US11690218B2) are PDF-verified.",
-        "limit": "Official site states multiple CN/US patents qualitatively without an exact total; no 14nm FinFET disclosure was found.",
-        "locator": "Official OTP IP page and 6 US grant PDFs",
+        "claim": "Official cfx-tech.com pages list zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP from 0.18um to 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse OTP grants (US11296096B2–US11690218B2) are PDF-verified.",
+        "limit": "Official site states multiple domestic and foreign patents qualitatively without an exact total; the vendor says its OTP IP is validated down to 14/12nm but does not state the transistor architecture. 28/22nm has customer tape-outs and is not yet in volume production.",
+        "locator": "Official 2026-02-02 press release, OTP IP page and 6 US grant PDFs",
         "kind": "Official primary disclosure / patent audit",
         "evidence": "Verified official listings and 6 US grant PDFs",
         "accessedAt": "2026-12-21"
@@ -8348,9 +8348,9 @@
         "technology": "Zero-Mask GOX Antifuse OTP (Hybrid Device / Junction)",
         "family": "OTP / MTP",
         "role": "Independent eNVM IP supplier",
-        "maturity": "Production IP (0.18um–22nm)",
+        "maturity": "Production IP; 28/22nm taped out, volume production pending",
         "claim": "Zhuhai Chuangfeixin (CFX) licenses zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP spanning 0.18um BCD, 130nm CIS, 90nm, 55nm HV/LL, 40nm Logic/HV, 28nm HV, and 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse grants (US11296096B2–US11690218B2) are PDF-verified.",
-        "limit": "Official site does not disclose an exact total patent count and shows no 14nm FinFET offering; electrical specs require foundry-specific datasheets.",
+        "limit": "Official site does not disclose an exact total patent count; the vendor says its OTP IP is validated down to 14/12nm but does not state the transistor architecture; electrical specs require foundry-specific datasheets.",
         "dateLabel": "Website & patent audit 2026-12-21",
         "sourceIds": [
           "ECO-CFX-GOX-OTP-2026"
@@ -124292,7 +124292,7 @@
         "shortName": "CFX (Chuangfeixin)",
         "headquarters": "Zhuhai, Guangdong, China",
         "businessModel": "Standard-CMOS Gate-Oxide Antifuse (GOX) OTP, eFuse, MTP and eNVM IP Licensing",
-        "attributionNote": "Publication-metadata vendor dossier anchored by 6 source-verified US antifuse OTP grants (2021–2023). Official cfx-tech.com / chuangfeixin.com disclosures list GOX AntiFuse OTP across 0.18µm–22nm Logic; 7 additional CN grants (CN110459257B, CN112687692B, CN112768452B, CN112234061B–063B, CN112635468B) and 1 US charge-trap grant (US12598755B2) are tracked in docs/research/patent-map/cfx-antifuse-otp-audit.json.",
+        "attributionNote": "Publication-metadata vendor dossier anchored by 6 source-verified US antifuse OTP grants (2021–2023). Official cfx-tech.com disclosures list GOX AntiFuse OTP across 0.18µm–22nm Logic; 7 additional CN grants (CN110459257B, CN112687692B, CN112768452B, CN112234061B–063B, CN112635468B) and 1 US charge-trap grant (US12598755B2) are tracked in docs/research/patent-map/cfx-antifuse-otp-audit.json.",
         "families": [
           {
             "id": "cfx-gox-otp-family",
@@ -155155,7 +155155,7 @@
         {
           "companyId": "cfx",
           "name": "Zhuhai Chuangfeixin Technology Co., Ltd. (CFX)",
-          "sourceUrl": "https://www.chuangfeixin.com/otpip",
+          "sourceUrl": "https://www.cfx-tech.com/index/index/info",
           "sourceTitle": "Chuangfeixin (CFX) official OTP IP & company disclosure pages",
           "asOf": null,
           "sourcePublishedOn": null,
@@ -155165,15 +155165,15 @@
           "pending": null,
           "combined": null,
           "jurisdiction": "domestic_and_foreign",
-          "countBasis": "Official website qualitatively states multiple Chinese and US invention patents without an exact total; third-party Tianyancha/Qichacha counts are not treated as official company disclosures.",
+          "countBasis": "Official website qualitatively states multiple domestic and foreign invention patents without an exact total; third-party Tianyancha/Qichacha counts are not treated as official company disclosures.",
           "status": "company-reported-qualitative",
           "historical": false,
           "qualification": {
-            "zh": "官網僅作定性敘述（擁有多項中國與美國發明專利），未發布精確總數；第三方工商平台（天眼查／企查查）收錄件數不作為官方正式揭露口徑。",
-            "en": "Official pages provide a qualitative statement (multiple Chinese and US invention patents) without an exact total; third-party aggregator counts (Tianyancha/Qichacha) are not treated as official company disclosures."
+            "zh": "官網僅作定性敘述（擁有多項國內外發明專利），未發布精確總數；第三方工商平台（天眼查／企查查）收錄件數不作為官方正式揭露口徑。",
+            "en": "Official pages provide a qualitative statement (multiple domestic and foreign invention patents) without an exact total; third-party aggregator counts (Tianyancha/Qichacha) are not treated as official company disclosures."
           },
-          "textZh": "官網揭露擁有多項中國及美國發明專利，未公布精確件數；本專利地圖先行收錄 6 件已下載原件核對之美國反熔絲 OTP 授權公報。",
-          "textEn": "Official pages describe multiple Chinese and US invention patents without an exact count; this patent map curates 6 source-verified US antifuse OTP grants."
+          "textZh": "官網揭露擁有多項國內外發明專利，未公布精確件數；本專利地圖先行收錄 6 件已下載原件核對之美國反熔絲 OTP 授權公報。",
+          "textEn": "Official pages describe multiple domestic and foreign invention patents without an exact count; this patent map curates 6 source-verified US antifuse OTP grants."
         }
       ]
     },
@@ -163278,27 +163278,27 @@
     {
       "id": "ip-cfx-otpip",
       "label": "Chuangfeixin OTP IP",
-      "url": "https://www.chuangfeixin.com/otpip",
+      "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
       "kind": "e",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "CMOS-compatible OTP IP product line.",
       "limit": "The page does not lock a single physics mechanism."
     },
     {
       "id": "ip-cfx-news-routes",
       "label": "CFX: Three OTP Routes",
-      "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+      "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
       "kind": "e",
-      "date": "2026-04-09",
+      "date": "2026-02-02",
       "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
       "limit": "Do not collapse the three routes into one bit cell."
     },
     {
       "id": "ip-cfx-semiiphub",
       "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-      "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+      "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
       "kind": "a",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
       "limit": "The catalog description does not cover every CFX OTP SKU."
     },
@@ -163314,9 +163314,9 @@
     {
       "id": "ip-attop-ifuse",
       "label": "Attopsemi I-fuse Technology",
-      "url": "https://www.attopsemi.com/ifuse-technology/",
+      "url": "https://www.attopsemi.com/technology/i-fuse/",
       "kind": "e",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
       "limit": "No public fuse cross-section dimensions or program current table."
     },
@@ -163458,9 +163458,9 @@
     {
       "id": "ip-actt-andes-cmt",
       "label": "Andes: Actt Acquired CMT",
-      "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+      "url": "https://www.andestech.com/en/partners/ip_platform/",
       "kind": "e",
-      "date": "2016-08-30",
+      "date": "2026-12-26",
       "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
       "limit": "CMT is a lineage name, not a current public SKU."
     },
@@ -164134,7 +164134,7 @@
     {
       "id": "nxp-s32k5",
       "label": "NXP S32K5 · Embedded MRAM",
-      "url": "https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
       "date": "2025-10-30",
       "accessedAt": "2026-09-10",
       "kind": "Official primary source",
@@ -164948,12 +164948,12 @@
     },
     {
       "id": "ECO-CFX-GOX-OTP-2026",
-      "url": "https://www.chuangfeixin.com/otpip",
+      "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
       "date": "2026-12-21",
       "label": "CFX (Chuangfeixin): GOX AntiFuse OTP IP and US Grants",
-      "claim": "Official chuangfeixin.com pages list zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP from 0.18um to 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse OTP grants (US11296096B2–US11690218B2) are PDF-verified.",
-      "limit": "Official site states multiple CN/US patents qualitatively without an exact total; no 14nm FinFET disclosure was found.",
-      "locator": "Official OTP IP page and 6 US grant PDFs",
+      "claim": "Official cfx-tech.com pages list zero-mask standard-CMOS gate-oxide breakdown (GOX AntiFuse) and eFuse OTP IP from 0.18um to 22nm Logic, reporting over 1 million cumulative production wafers as of Feb 2026; 6 US antifuse OTP grants (US11296096B2–US11690218B2) are PDF-verified.",
+      "limit": "Official site states multiple domestic and foreign patents qualitatively without an exact total; the vendor says its OTP IP is validated down to 14/12nm but does not state the transistor architecture. 28/22nm has customer tape-outs and is not yet in volume production.",
+      "locator": "Official 2026-02-02 press release, OTP IP page and 6 US grant PDFs",
       "kind": "Official primary disclosure / patent audit",
       "evidence": "Verified official listings and 6 US grant PDFs",
       "accessedAt": "2026-12-21"
@@ -176125,27 +176125,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "Chuangfeixin OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS-compatible OTP IP product line.",
                 "limit": "The page does not lock a single physics mechanism."
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "CFX: Three OTP Routes",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "e",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                 "limit": "Do not collapse the three routes into one bit cell."
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "a",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                 "limit": "The catalog description does not cover every CFX OTP SKU."
               }
@@ -176219,27 +176219,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "Chuangfeixin OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS-compatible OTP IP product line.",
                     "limit": "The page does not lock a single physics mechanism."
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "CFX: Three OTP Routes",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "e",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                     "limit": "Do not collapse the three routes into one bit cell."
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "a",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                     "limit": "The catalog description does not cover every CFX OTP SKU."
                   }
@@ -176257,27 +176257,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "Chuangfeixin OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS-compatible OTP IP product line.",
                 "limit": "The page does not lock a single physics mechanism."
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "CFX: Three OTP Routes",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "e",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                 "limit": "Do not collapse the three routes into one bit cell."
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "a",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                 "limit": "The catalog description does not cover every CFX OTP SKU."
               }
@@ -176351,27 +176351,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "Chuangfeixin OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS-compatible OTP IP product line.",
                     "limit": "The page does not lock a single physics mechanism."
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "CFX: Three OTP Routes",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "e",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                     "limit": "Do not collapse the three routes into one bit cell."
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "a",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                     "limit": "The catalog description does not cover every CFX OTP SKU."
                   }
@@ -176389,27 +176389,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "Chuangfeixin OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS-compatible OTP IP product line.",
                 "limit": "The page does not lock a single physics mechanism."
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "CFX: Three OTP Routes",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "e",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                 "limit": "Do not collapse the three routes into one bit cell."
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "a",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                 "limit": "The catalog description does not cover every CFX OTP SKU."
               }
@@ -176483,27 +176483,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "Chuangfeixin OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS-compatible OTP IP product line.",
                     "limit": "The page does not lock a single physics mechanism."
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "CFX: Three OTP Routes",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "e",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
                     "limit": "Do not collapse the three routes into one bit cell."
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "a",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
                     "limit": "The catalog description does not cover every CFX OTP SKU."
                   }
@@ -176572,9 +176572,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse Technology",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                 "limit": "No public fuse cross-section dimensions or program current table."
               }
@@ -176654,9 +176654,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse Technology",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                     "limit": "No public fuse cross-section dimensions or program current table."
                   }
@@ -176683,9 +176683,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse Technology",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                 "limit": "No public fuse cross-section dimensions or program current table."
               }
@@ -176765,9 +176765,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse Technology",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                     "limit": "No public fuse cross-section dimensions or program current table."
                   }
@@ -176794,9 +176794,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse Technology",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "e",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                 "limit": "No public fuse cross-section dimensions or program current table."
               }
@@ -176876,9 +176876,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse Technology",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "e",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
                     "limit": "No public fuse cross-section dimensions or program current table."
                   }
@@ -179352,9 +179352,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes: Actt Acquired CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
                 "kind": "e",
-                "date": "2016-08-30",
+                "date": "2026-12-26",
                 "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                 "limit": "CMT is a lineage name, not a current public SKU."
               }
@@ -179434,9 +179434,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes: Actt Acquired CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
                     "kind": "e",
-                    "date": "2016-08-30",
+                    "date": "2026-12-26",
                     "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                     "limit": "CMT is a lineage name, not a current public SKU."
                   }
@@ -179463,9 +179463,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes: Actt Acquired CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
                 "kind": "e",
-                "date": "2016-08-30",
+                "date": "2026-12-26",
                 "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                 "limit": "CMT is a lineage name, not a current public SKU."
               }
@@ -179545,9 +179545,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes: Actt Acquired CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
                     "kind": "e",
-                    "date": "2016-08-30",
+                    "date": "2026-12-26",
                     "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                     "limit": "CMT is a lineage name, not a current public SKU."
                   }
@@ -179574,9 +179574,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes: Actt Acquired CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
                 "kind": "e",
-                "date": "2016-08-30",
+                "date": "2026-12-26",
                 "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                 "limit": "CMT is a lineage name, not a current public SKU."
               }
@@ -179656,9 +179656,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes: Actt Acquired CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
                     "kind": "e",
-                    "date": "2016-08-30",
+                    "date": "2026-12-26",
                     "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
                     "limit": "CMT is a lineage name, not a current public SKU."
                   }
@@ -187625,27 +187625,27 @@
       {
         "id": "ip-cfx-otpip",
         "label": "Chuangfeixin OTP IP",
-        "url": "https://www.chuangfeixin.com/otpip",
+        "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
         "kind": "e",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "CMOS-compatible OTP IP product line.",
         "limit": "The page does not lock a single physics mechanism."
       },
       {
         "id": "ip-cfx-news-routes",
         "label": "CFX: Three OTP Routes",
-        "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+        "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
         "kind": "e",
-        "date": "2026-04-09",
+        "date": "2026-02-02",
         "locator": "Public narrative lists Anti-fuse, eFuse, and Floating Gate OTP routes.",
         "limit": "Do not collapse the three routes into one bit cell."
       },
       {
         "id": "ip-cfx-semiiphub",
         "label": "Semi IP Hub: CFX Gate-Oxide Breakdown",
-        "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+        "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
         "kind": "a",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "Some named HV macros use a high-voltage pulse for gate-to-substrate oxide breakdown.",
         "limit": "The catalog description does not cover every CFX OTP SKU."
       },
@@ -187661,9 +187661,9 @@
       {
         "id": "ip-attop-ifuse",
         "label": "Attopsemi I-fuse Technology",
-        "url": "https://www.attopsemi.com/ifuse-technology/",
+        "url": "https://www.attopsemi.com/technology/i-fuse/",
         "kind": "e",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "Heat-assisted electromigration below thermal runaway; poly / metal-gate / metal fuse, not MOS.",
         "limit": "No public fuse cross-section dimensions or program current table."
       },
@@ -187805,9 +187805,9 @@
       {
         "id": "ip-actt-andes-cmt",
         "label": "Andes: Actt Acquired CMT",
-        "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
+        "url": "https://www.andestech.com/en/partners/ip_platform/",
         "kind": "e",
-        "date": "2016-08-30",
+        "date": "2026-12-26",
         "locator": "Actt acquired Chip Memory Technology (CMT) in 2016.",
         "limit": "CMT is a lineage name, not a current public SKU."
       },

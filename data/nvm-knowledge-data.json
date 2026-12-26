@@ -5968,7 +5968,7 @@
       {
         "id": "nxp-s32k5",
         "label": "NXP S32K5 · Embedded MRAM",
-        "url": "https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371",
+        "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
         "date": "2025-10-30",
         "accessedAt": "2026-09-10",
         "kind": "官方一手資料",
@@ -6822,12 +6822,12 @@
       },
       {
         "id": "ECO-CFX-GOX-OTP-2026",
-        "url": "https://www.chuangfeixin.com/otpip",
+        "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
         "date": "2026-12-21",
         "label": "珠海創飛芯 CFX：GOX AntiFuse OTP IP 與美國授權公報",
         "claim": "官網揭露零光罩標準 CMOS 閘極氧化層擊穿（GOX AntiFuse）與 eFuse OTP IP 涵蓋 0.18µm 至 22nm Logic，2026 年 2 月累計晶圓量產突破 100 萬片；本站已核對 6 件美國授權反熔絲 OTP 公報（US11296096B2–US11690218B2）。",
-        "limit": "官網未公布確切專利總數，且公開資料未見 14nm FinFET 揭露；完整電性規格須向原廠查核。",
-        "locator": "官網 OTP IP 頁面與 6 件 US 公報 PDF",
+        "limit": "官網未公布確切專利總數；原廠稱 OTP IP 已驗證到 14／12nm，未說明電晶體架構；28／22nm 已有客戶流片，尚待規模量產；完整電性規格須向原廠查核。",
+        "locator": "官網 2026-02-02 新聞稿、OTP IP 頁面與 6 件 US 公報 PDF",
         "kind": "官方一手資料／專利公報核對",
         "evidence": "已核讀官網公開資訊與 6 件 US 公報 PDF",
         "accessedAt": "2026-12-21"
@@ -8348,9 +8348,9 @@
         "technology": "零光罩 GOX 反熔絲 OTP（混合元件／混合接面）",
         "family": "OTP / MTP",
         "role": "獨立 eNVM IP 供應商",
-        "maturity": "量產商用 IP（0.18µm–22nm）",
+        "maturity": "量產商用 IP；28／22nm 已流片，尚待規模量產",
         "claim": "珠海創飛芯（CFX）提供 100% 標準 CMOS 相容之閘極氧化層擊穿（GOX AntiFuse）與 eFuse OTP IP，涵蓋 0.18µm BCD、130nm CIS、90nm、55nm HV／LL、40nm Logic／HV、28nm HV 至 22nm Logic，2026 年 2 月累計量產突破百萬片晶圓；本站已核對 6 件美國授權反熔絲 OTP 公報（US11296096B2–US11690218B2）。",
-        "limit": "官網未公布確切專利總數，且未見 14nm FinFET 公開揭露；電性與良率規格需以各代工廠 PDK／Datasheet 為準。",
+        "limit": "官網未公布確切專利總數；原廠稱 OTP IP 已驗證到 14／12nm，未說明電晶體架構；電性與良率規格需以各代工廠 PDK／Datasheet 為準。",
         "dateLabel": "官網與專利核對 2026-12-21",
         "sourceIds": [
           "ECO-CFX-GOX-OTP-2026"
@@ -124292,7 +124292,7 @@
         "shortName": "創飛芯 CFX",
         "headquarters": "中國廣東省珠海市 (Zhuhai, Guangdong, China)",
         "businessModel": "標準 CMOS 閘極氧化層反熔絲（GOX）OTP、eFuse、MTP 與嵌入式非揮發性記憶體 IP 授權",
-        "attributionNote": "以 6 件已完成 PDF 原件 SHA-256 與 Claim 1 核對之美國反熔絲 OTP 授權公報（2021–2023）建檔。官網 cfx-tech.com／chuangfeixin.com 揭露 GOX AntiFuse OTP 涵蓋 0.18µm–22nm 邏輯製程；另有 7 件已驗證中國授權反熔絲專利（CN110459257B、CN112687692B、CN112768452B、CN112234061B–063B、CN112635468B）與 1 件美國電荷捕捉專利（US12598755B2）紀錄於 docs/research/patent-map/cfx-antifuse-otp-audit.json。",
+        "attributionNote": "以 6 件已完成 PDF 原件 SHA-256 與 Claim 1 核對之美國反熔絲 OTP 授權公報（2021–2023）建檔。官網 cfx-tech.com 揭露 GOX AntiFuse OTP 涵蓋 0.18µm–22nm 邏輯製程；另有 7 件已驗證中國授權反熔絲專利（CN110459257B、CN112687692B、CN112768452B、CN112234061B–063B、CN112635468B）與 1 件美國電荷捕捉專利（US12598755B2）紀錄於 docs/research/patent-map/cfx-antifuse-otp-audit.json。",
         "families": [
           {
             "id": "cfx-gox-otp-family",
@@ -155155,7 +155155,7 @@
         {
           "companyId": "cfx",
           "name": "Zhuhai Chuangfeixin Technology Co., Ltd. (CFX)",
-          "sourceUrl": "https://www.chuangfeixin.com/otpip",
+          "sourceUrl": "https://www.cfx-tech.com/index/index/info",
           "sourceTitle": "Chuangfeixin (CFX) official OTP IP & company disclosure pages",
           "asOf": null,
           "sourcePublishedOn": null,
@@ -155165,15 +155165,15 @@
           "pending": null,
           "combined": null,
           "jurisdiction": "domestic_and_foreign",
-          "countBasis": "Official website qualitatively states multiple Chinese and US invention patents without an exact total; third-party Tianyancha/Qichacha counts are not treated as official company disclosures.",
+          "countBasis": "Official website qualitatively states multiple domestic and foreign invention patents without an exact total; third-party Tianyancha/Qichacha counts are not treated as official company disclosures.",
           "status": "company-reported-qualitative",
           "historical": false,
           "qualification": {
-            "zh": "官網僅作定性敘述（擁有多項中國與美國發明專利），未發布精確總數；第三方工商平台（天眼查／企查查）收錄件數不作為官方正式揭露口徑。",
-            "en": "Official pages provide a qualitative statement (multiple Chinese and US invention patents) without an exact total; third-party aggregator counts (Tianyancha/Qichacha) are not treated as official company disclosures."
+            "zh": "官網僅作定性敘述（擁有多項國內外發明專利），未發布精確總數；第三方工商平台（天眼查／企查查）收錄件數不作為官方正式揭露口徑。",
+            "en": "Official pages provide a qualitative statement (multiple domestic and foreign invention patents) without an exact total; third-party aggregator counts (Tianyancha/Qichacha) are not treated as official company disclosures."
           },
-          "textZh": "官網揭露擁有多項中國及美國發明專利，未公布精確件數；本專利地圖先行收錄 6 件已下載原件核對之美國反熔絲 OTP 授權公報。",
-          "textEn": "Official pages describe multiple Chinese and US invention patents without an exact count; this patent map curates 6 source-verified US antifuse OTP grants."
+          "textZh": "官網揭露擁有多項國內外發明專利，未公布精確件數；本專利地圖先行收錄 6 件已下載原件核對之美國反熔絲 OTP 授權公報。",
+          "textEn": "Official pages describe multiple domestic and foreign invention patents without an exact count; this patent map curates 6 source-verified US antifuse OTP grants."
         }
       ]
     },
@@ -163278,27 +163278,27 @@
     {
       "id": "ip-cfx-otpip",
       "label": "創飛芯 OTP IP",
-      "url": "https://www.chuangfeixin.com/otpip",
+      "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
       "kind": "v",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "CMOS 相容 OTP IP 產品線。",
       "limit": "該頁未固定單一物理機制。"
     },
     {
       "id": "ip-cfx-news-routes",
       "label": "創飛芯：三種 OTP 路線",
-      "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+      "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
       "kind": "v",
-      "date": "2026-04-09",
+      "date": "2026-02-02",
       "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
       "limit": "不可把三條路線壓成同一個位元單元。"
     },
     {
       "id": "ip-cfx-semiiphub",
       "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-      "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+      "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
       "kind": "c",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
       "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
     },
@@ -163314,9 +163314,9 @@
     {
       "id": "ip-attop-ifuse",
       "label": "Attopsemi I-fuse 技術",
-      "url": "https://www.attopsemi.com/ifuse-technology/",
+      "url": "https://www.attopsemi.com/technology/i-fuse/",
       "kind": "v",
-      "date": "2026-09-16",
+      "date": "2026-12-26",
       "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
       "limit": "未公開熔絲截面尺寸或程式電流表。"
     },
@@ -163458,9 +163458,9 @@
     {
       "id": "ip-actt-andes-cmt",
       "label": "Andes：Actt 併購 CMT",
-      "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-      "kind": "n",
-      "date": "2016-08-30",
+      "url": "https://www.andestech.com/en/partners/ip_platform/",
+      "kind": "v",
+      "date": "2026-12-26",
       "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
       "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
     },
@@ -164134,7 +164134,7 @@
     {
       "id": "nxp-s32k5",
       "label": "NXP S32K5 · Embedded MRAM",
-      "url": "https://www.nxp.com/company/news-room/new-s32k5-microcontroller-family-advances-zonal-sdv-architectures-and-extends-the-nxp-coreride-platform:N1371",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER",
       "date": "2025-10-30",
       "accessedAt": "2026-09-10",
       "kind": "官方一手資料",
@@ -164948,12 +164948,12 @@
     },
     {
       "id": "ECO-CFX-GOX-OTP-2026",
-      "url": "https://www.chuangfeixin.com/otpip",
+      "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
       "date": "2026-12-21",
       "label": "珠海創飛芯 CFX：GOX AntiFuse OTP IP 與美國授權公報",
       "claim": "官網揭露零光罩標準 CMOS 閘極氧化層擊穿（GOX AntiFuse）與 eFuse OTP IP 涵蓋 0.18µm 至 22nm Logic，2026 年 2 月累計晶圓量產突破 100 萬片；本站已核對 6 件美國授權反熔絲 OTP 公報（US11296096B2–US11690218B2）。",
-      "limit": "官網未公布確切專利總數，且公開資料未見 14nm FinFET 揭露；完整電性規格須向原廠查核。",
-      "locator": "官網 OTP IP 頁面與 6 件 US 公報 PDF",
+      "limit": "官網未公布確切專利總數；原廠稱 OTP IP 已驗證到 14／12nm，未說明電晶體架構；28／22nm 已有客戶流片，尚待規模量產；完整電性規格須向原廠查核。",
+      "locator": "官網 2026-02-02 新聞稿、OTP IP 頁面與 6 件 US 公報 PDF",
       "kind": "官方一手資料／專利公報核對",
       "evidence": "已核讀官網公開資訊與 6 件 US 公報 PDF",
       "accessedAt": "2026-12-21"
@@ -176125,27 +176125,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "創飛芯 OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS 相容 OTP IP 產品線。",
                 "limit": "該頁未固定單一物理機制。"
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "創飛芯：三種 OTP 路線",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "v",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                 "limit": "不可把三條路線壓成同一個位元單元。"
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "c",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                 "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
               }
@@ -176219,27 +176219,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "創飛芯 OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS 相容 OTP IP 產品線。",
                     "limit": "該頁未固定單一物理機制。"
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "創飛芯：三種 OTP 路線",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "v",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                     "limit": "不可把三條路線壓成同一個位元單元。"
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "c",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                     "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
                   }
@@ -176257,27 +176257,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "創飛芯 OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS 相容 OTP IP 產品線。",
                 "limit": "該頁未固定單一物理機制。"
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "創飛芯：三種 OTP 路線",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "v",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                 "limit": "不可把三條路線壓成同一個位元單元。"
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "c",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                 "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
               }
@@ -176351,27 +176351,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "創飛芯 OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS 相容 OTP IP 產品線。",
                     "limit": "該頁未固定單一物理機制。"
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "創飛芯：三種 OTP 路線",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "v",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                     "limit": "不可把三條路線壓成同一個位元單元。"
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "c",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                     "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
                   }
@@ -176389,27 +176389,27 @@
               {
                 "id": "ip-cfx-otpip",
                 "label": "創飛芯 OTP IP",
-                "url": "https://www.chuangfeixin.com/otpip",
+                "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "CMOS 相容 OTP IP 產品線。",
                 "limit": "該頁未固定單一物理機制。"
               },
               {
                 "id": "ip-cfx-news-routes",
                 "label": "創飛芯：三種 OTP 路線",
-                "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                 "kind": "v",
-                "date": "2026-04-09",
+                "date": "2026-02-02",
                 "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                 "limit": "不可把三條路線壓成同一個位元單元。"
               },
               {
                 "id": "ip-cfx-semiiphub",
                 "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                 "kind": "c",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                 "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
               }
@@ -176483,27 +176483,27 @@
                   {
                     "id": "ip-cfx-otpip",
                     "label": "創飛芯 OTP IP",
-                    "url": "https://www.chuangfeixin.com/otpip",
+                    "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "CMOS 相容 OTP IP 產品線。",
                     "limit": "該頁未固定單一物理機制。"
                   },
                   {
                     "id": "ip-cfx-news-routes",
                     "label": "創飛芯：三種 OTP 路線",
-                    "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+                    "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
                     "kind": "v",
-                    "date": "2026-04-09",
+                    "date": "2026-02-02",
                     "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
                     "limit": "不可把三條路線壓成同一個位元單元。"
                   },
                   {
                     "id": "ip-cfx-semiiphub",
                     "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-                    "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+                    "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
                     "kind": "c",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
                     "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
                   }
@@ -176572,9 +176572,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse 技術",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                 "limit": "未公開熔絲截面尺寸或程式電流表。"
               }
@@ -176654,9 +176654,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse 技術",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                     "limit": "未公開熔絲截面尺寸或程式電流表。"
                   }
@@ -176683,9 +176683,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse 技術",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                 "limit": "未公開熔絲截面尺寸或程式電流表。"
               }
@@ -176765,9 +176765,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse 技術",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                     "limit": "未公開熔絲截面尺寸或程式電流表。"
                   }
@@ -176794,9 +176794,9 @@
               {
                 "id": "ip-attop-ifuse",
                 "label": "Attopsemi I-fuse 技術",
-                "url": "https://www.attopsemi.com/ifuse-technology/",
+                "url": "https://www.attopsemi.com/technology/i-fuse/",
                 "kind": "v",
-                "date": "2026-09-16",
+                "date": "2026-12-26",
                 "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                 "limit": "未公開熔絲截面尺寸或程式電流表。"
               }
@@ -176876,9 +176876,9 @@
                   {
                     "id": "ip-attop-ifuse",
                     "label": "Attopsemi I-fuse 技術",
-                    "url": "https://www.attopsemi.com/ifuse-technology/",
+                    "url": "https://www.attopsemi.com/technology/i-fuse/",
                     "kind": "v",
-                    "date": "2026-09-16",
+                    "date": "2026-12-26",
                     "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
                     "limit": "未公開熔絲截面尺寸或程式電流表。"
                   }
@@ -179352,9 +179352,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes：Actt 併購 CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                "kind": "n",
-                "date": "2016-08-30",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
+                "kind": "v",
+                "date": "2026-12-26",
                 "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                 "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
               }
@@ -179434,9 +179434,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes：Actt 併購 CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                    "kind": "n",
-                    "date": "2016-08-30",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
+                    "kind": "v",
+                    "date": "2026-12-26",
                     "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                     "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
                   }
@@ -179463,9 +179463,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes：Actt 併購 CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                "kind": "n",
-                "date": "2016-08-30",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
+                "kind": "v",
+                "date": "2026-12-26",
                 "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                 "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
               }
@@ -179545,9 +179545,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes：Actt 併購 CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                    "kind": "n",
-                    "date": "2016-08-30",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
+                    "kind": "v",
+                    "date": "2026-12-26",
                     "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                     "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
                   }
@@ -179574,9 +179574,9 @@
               {
                 "id": "ip-actt-andes-cmt",
                 "label": "Andes：Actt 併購 CMT",
-                "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                "kind": "n",
-                "date": "2016-08-30",
+                "url": "https://www.andestech.com/en/partners/ip_platform/",
+                "kind": "v",
+                "date": "2026-12-26",
                 "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                 "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
               }
@@ -179656,9 +179656,9 @@
                   {
                     "id": "ip-actt-andes-cmt",
                     "label": "Andes：Actt 併購 CMT",
-                    "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-                    "kind": "n",
-                    "date": "2016-08-30",
+                    "url": "https://www.andestech.com/en/partners/ip_platform/",
+                    "kind": "v",
+                    "date": "2026-12-26",
                     "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
                     "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
                   }
@@ -187625,27 +187625,27 @@
       {
         "id": "ip-cfx-otpip",
         "label": "創飛芯 OTP IP",
-        "url": "https://www.chuangfeixin.com/otpip",
+        "url": "https://www.cfx-tech.com/index/index/articlelist/category_id/11.html",
         "kind": "v",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "CMOS 相容 OTP IP 產品線。",
         "limit": "該頁未固定單一物理機制。"
       },
       {
         "id": "ip-cfx-news-routes",
         "label": "創飛芯：三種 OTP 路線",
-        "url": "https://www.chuangfeixin.com/newsinfo/8119214.html",
+        "url": "https://www.cfx-tech.com/index/index/articleinfo/id/44",
         "kind": "v",
-        "date": "2026-04-09",
+        "date": "2026-02-02",
         "locator": "公開敘述並列 Anti-fuse、eFuse、Floating Gate 三條 OTP 路線。",
         "limit": "不可把三條路線壓成同一個位元單元。"
       },
       {
         "id": "ip-cfx-semiiphub",
         "label": "Semi IP Hub：創飛芯閘極氧化層擊穿",
-        "url": "https://semiiphub.com/vendor/cfx-semiconductor/",
+        "url": "https://semiiphub.com/ip/otp-one-time-programmable-ip-smic-55hv-ip-18717",
         "kind": "c",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "部分具名 HV 巨集以高電壓脈衝在閘極對基板造成氧化層擊穿。",
         "limit": "目錄敘述不能覆蓋全部 CFX OTP SKU。"
       },
@@ -187661,9 +187661,9 @@
       {
         "id": "ip-attop-ifuse",
         "label": "Attopsemi I-fuse 技術",
-        "url": "https://www.attopsemi.com/ifuse-technology/",
+        "url": "https://www.attopsemi.com/technology/i-fuse/",
         "kind": "v",
-        "date": "2026-09-16",
+        "date": "2026-12-26",
         "locator": "熱輔助電遷移，低於熱失控；poly／金屬閘／金屬熔絲，不是 MOS。",
         "limit": "未公開熔絲截面尺寸或程式電流表。"
       },
@@ -187805,9 +187805,9 @@
       {
         "id": "ip-actt-andes-cmt",
         "label": "Andes：Actt 併購 CMT",
-        "url": "https://www.andestech.com/en/2016/08/30/andes-technology-and-actt-announce-strategic-partnership/",
-        "kind": "n",
-        "date": "2016-08-30",
+        "url": "https://www.andestech.com/en/partners/ip_platform/",
+        "kind": "v",
+        "date": "2026-12-26",
         "locator": "2016 年 Actt 併購 Chip Memory Technology (CMT)。",
         "limit": "CMT 是譜系名稱，不是現行公開 SKU。"
       },
