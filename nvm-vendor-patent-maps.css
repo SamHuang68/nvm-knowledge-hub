@@ -1177,6 +1177,8 @@
 .nvm-map-controls button { justify-self: start; max-width: 15rem; }
 .nvm-map-controls label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; font-weight: 650; min-width: 0; }
 .nvm-map-controls input, .nvm-map-controls select, .nvm-map-controls button { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid #91adb8; border-radius: 3px; background: white; color: #163f53; font: inherit; padding: 9px 10px; }
+/* WebKit 會把選單內過長的選項文字算進頁寬，字型較寬或文字放大時整頁左右溢出。 */
+.nvm-map-controls select { contain: paint; }
 .nvm-map-controls button { cursor: pointer; font-size: .85rem; }
 .nvm-map-record-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 16px; margin: 8px 0 12px; }
 .nvm-map-record-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; color: #00696d; text-underline-offset: 4px; }
@@ -1292,6 +1294,7 @@
     display: block;
     position: relative;
     min-width: 0;
+    overflow-wrap: anywhere;
     width: 100%;
     border-collapse: separate;
   }
