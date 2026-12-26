@@ -239,8 +239,8 @@
                 <span data-lang="zh">根金鑰長度 (Root Key Bits):</span><span data-lang="en">ROOT KEY LENGTH:</span>
               </label>
               <select id="puf-keybits-select" aria-label="Root Key Length" data-aria-en="Root Key Length" data-aria-zh="根金鑰長度" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                <option value="128">128-bit AES Root Key</option>
-                <option value="256" selected>256-bit AES / ECC Root Key</option>
+                <option value="128" data-zh="128 位元 AES 根金鑰">128-bit AES Root Key</option>
+                <option value="256" selected data-zh="256 位元 AES／ECC 根金鑰">256-bit AES / ECC Root Key</option>
               </select>
             </div>
           </div>
@@ -338,10 +338,10 @@
                 <span data-lang="en">Packaging Architecture Preset:</span>
               </label>
               <select id="chiplet-preset-select" aria-label="Packaging architecture preset" data-aria-zh="先進封裝異質整合架構" data-aria-en="Packaging architecture preset" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                <option value="tsmc_soic_hybrid">TSMC SoIC 3D Cu-Cu Hybrid Bonding (Pitch &lt; 3um)</option>
-                <option value="tsmc_cowos_s">TSMC CoWoS-S 2.5D Silicon Interposer (40um Micro-bump)</option>
-                <option value="intel_foveros_3d">Intel Foveros 3D Direct Stacking (25um Bump)</option>
-                <option value="organic_substrate_mcm">Conventional Organic Substrate MCM (110um BGA)</option>
+                <option value="tsmc_soic_hybrid" data-zh="TSMC SoIC 3D 銅對銅混合鍵合（間距 &lt; 3um）">TSMC SoIC 3D Cu-Cu Hybrid Bonding (Pitch &lt; 3um)</option>
+                <option value="tsmc_cowos_s" data-zh="TSMC CoWoS-S 2.5D 矽中介層（40um 微凸塊）">TSMC CoWoS-S 2.5D Silicon Interposer (40um Micro-bump)</option>
+                <option value="intel_foveros_3d" data-zh="Intel Foveros 3D 直接堆疊（25um 凸塊）">Intel Foveros 3D Direct Stacking (25um Bump)</option>
+                <option value="organic_substrate_mcm" data-zh="傳統有機基板 MCM（110um BGA）">Conventional Organic Substrate MCM (110um BGA)</option>
               </select>
             </div>
 
@@ -352,10 +352,10 @@
                 <span data-lang="en">Chiplet eNVM Topology:</span>
               </label>
               <select id="chiplet-topology-select" aria-label="Chiplet eNVM topology" data-aria-zh="小晶粒 eNVM 拓撲層級" data-aria-en="Chiplet eNVM topology" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-                <option value="antifuse_base_die">AntiFuse RoT Base Die (Active Interposer / 0-Mask)</option>
-                <option value="beol_mram_top_cache">BEOL STT-MRAM Top Cache Chiplet (Near-SRAM)</option>
-                <option value="embedded_flash_sidecar">Discrete eFlash Companion Chiplet (28nm Sidecar)</option>
-                <option value="sram_cache_stack">3D Stacked SRAM Cache Tile (V-Cache Control)</option>
+                <option value="antifuse_base_die" data-zh="AntiFuse 信任根基底晶粒（主動中介層／0 光罩）">AntiFuse RoT Base Die (Active Interposer / 0-Mask)</option>
+                <option value="beol_mram_top_cache" data-zh="BEOL STT-MRAM 上層快取小晶片（接近 SRAM）">BEOL STT-MRAM Top Cache Chiplet (Near-SRAM)</option>
+                <option value="embedded_flash_sidecar" data-zh="獨立 eFlash 搭配小晶片（28nm 側掛）">Discrete eFlash Companion Chiplet (28nm Sidecar)</option>
+                <option value="sram_cache_stack" data-zh="3D 堆疊 SRAM 快取（V-Cache 對照）">3D Stacked SRAM Cache Tile (V-Cache Control)</option>
               </select>
             </div>
           </div>

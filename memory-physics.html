@@ -2265,10 +2265,10 @@
                 <span data-lang="zh">快速情境預設</span><span data-lang="en">Preset Scenario</span>
               </label>
               <select id="tddb-preset-select" style="width: 100%; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff; color: #0f172a;" aria-label="Preset scenario selection" data-aria-en="Preset scenario selection" data-aria-zh="快速情境預設選擇">
-                <option value="automotive_read_disturb_28nm" selected>Automotive Read-Stress Scenario (28nm target, 150°C Tj, 0.75V)</option>
-                <option value="antifuse_hard_breakdown_write">AntiFuse Transient Hard Breakdown Write (28nm, 125°C, 7.2V)</option>
-                <option value="iot_lowpower_retention_55nm">IoT Low-Power Standby Retention (55nm, 85°C, 1.2V)</option>
-                <option value="advanced_gaa_thin_dielectric_3nm">Advanced 3nm GAA Ultrathin Dielectric (1.5nm, 105°C, 0.75V)</option>
+                <option value="automotive_read_disturb_28nm" selected data-zh="車用讀取應力試算（28nm 目標，150°C Tj，0.75V）">Automotive Read-Stress Scenario (28nm target, 150°C Tj, 0.75V)</option>
+                <option value="antifuse_hard_breakdown_write" data-zh="AntiFuse 瞬態硬崩潰寫入（28nm，125°C，7.2V）">AntiFuse Transient Hard Breakdown Write (28nm, 125°C, 7.2V)</option>
+                <option value="iot_lowpower_retention_55nm" data-zh="物聯網低功耗待機保存（55nm，85°C，1.2V）">IoT Low-Power Standby Retention (55nm, 85°C, 1.2V)</option>
+                <option value="advanced_gaa_thin_dielectric_3nm" data-zh="先進 3nm GAA 超薄介電層（1.5nm，105°C，0.75V）">Advanced 3nm GAA Ultrathin Dielectric (1.5nm, 105°C, 0.75V)</option>
               </select>
             </div>
 
@@ -2278,9 +2278,9 @@
                 <span data-lang="zh">外推加速模型</span><span data-lang="en">Acceleration Model</span>
               </label>
               <select id="tddb-model-select" style="width: 100%; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff; color: #0f172a;" aria-label="Acceleration model selection" data-aria-en="Acceleration model selection" data-aria-zh="外推加速模型選擇">
-                <option value="e_model" selected>E-Model (Thermochemical Bond Breakage)</option>
-                <option value="inv_e_model">1/E-Model (Anode Hole Injection)</option>
-                <option value="power_law">Power-Law (Ultrathin Dielectric)</option>
+                <option value="e_model" selected data-zh="E 模型（熱化學鍵斷裂）">E-Model (Thermochemical Bond Breakage)</option>
+                <option value="inv_e_model" data-zh="1/E 模型（陽極電洞注入）">1/E-Model (Anode Hole Injection)</option>
+                <option value="power_law" data-zh="冪次律模型（超薄介電層）">Power-Law (Ultrathin Dielectric)</option>
               </select>
             </div>
 
@@ -2290,11 +2290,11 @@
                 <span data-lang="zh">陣列容量 (面積縮放)</span><span data-lang="en">Array Size (Area Scaling)</span>
               </label>
               <select id="tddb-array-select" style="width: 100%; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff; color: #0f172a;" aria-label="Array capacity selection" data-aria-en="Array capacity selection" data-aria-zh="陣列容量選擇">
-                <option value="1_bit">Single Test Device (1 Cell)</option>
-                <option value="1_kb">1 Kbit (Security Key / Trimming)</option>
-                <option value="64_kb" selected>64 Kbit (Secure Boot / HSM Code)</option>
-                <option value="1_mb">1 Mbit (Standard eNVM Macro)</option>
-                <option value="32_mb">32 Mbit (High-Density Storage)</option>
+                <option value="1_bit" data-zh="單一測試元件（1 Cell）">Single Test Device (1 Cell)</option>
+                <option value="1_kb" data-zh="1 Kbit（安全金鑰／修調）">1 Kbit (Security Key / Trimming)</option>
+                <option value="64_kb" selected data-zh="64 Kbit（安全開機／HSM 程式碼）">64 Kbit (Secure Boot / HSM Code)</option>
+                <option value="1_mb" data-zh="1 Mbit（標準 eNVM 巨集）">1 Mbit (Standard eNVM Macro)</option>
+                <option value="32_mb" data-zh="32 Mbit（高密度儲存）">32 Mbit (High-Density Storage)</option>
               </select>
             </div>
 
@@ -2304,9 +2304,9 @@
                 <span data-lang="zh">應力模式 (多工佔空比)</span><span data-lang="en">Stress Duty Cycle</span>
               </label>
               <select id="tddb-duty-select" style="width: 100%; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff; color: #0f172a;" aria-label="Stress duty cycle selection" data-aria-en="Stress duty cycle selection" data-aria-zh="應力多工模式選擇">
-                <option value="array_multiplexed" selected>0.5% Array Multiplexed Read (200:1 Mux)</option>
-                <option value="dc_continuous">100% Continuous DC Stress (Accelerated Test)</option>
-                <option value="standby_retention">0.01% Low-Power Standby (IoT Duty Cycle)</option>
+                <option value="array_multiplexed" selected data-zh="0.5% 陣列多工讀取（200:1 多工）">0.5% Array Multiplexed Read (200:1 Mux)</option>
+                <option value="dc_continuous" data-zh="100% 連續直流應力（加速測試）">100% Continuous DC Stress (Accelerated Test)</option>
+                <option value="standby_retention" data-zh="0.01% 低功耗待機（物聯網工作週期）">0.01% Low-Power Standby (IoT Duty Cycle)</option>
               </select>
             </div>
 
@@ -2469,10 +2469,10 @@
                 <span data-lang="zh">運作溫度環境:</span><span data-lang="en">OPERATING ENVIRONMENT:</span>
               </label>
               <select id="cryo-env-select" aria-label="Cryogenic Temperature Environment" data-aria-en="Cryogenic Temperature Environment" data-aria-zh="運作溫度環境" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                <option value="cryo_4k" selected>4.2 K Liquid Helium (Quantum 4K Stage)</option>
-                <option value="cryo_77k">77 K Liquid Nitrogen (High-Tc Superconducting)</option>
-                <option value="cryo_200k">200 K Deep Cold (-73°C Space/Auto)</option>
-                <option value="ambient_300k">300 K Room Temp (+27°C Baseline)</option>
+                <option value="cryo_4k" selected data-zh="4.2 K 液氦（量子 4K 級）">4.2 K Liquid Helium (Quantum 4K Stage)</option>
+                <option value="cryo_77k" data-zh="77 K 液氮（高溫超導）">77 K Liquid Nitrogen (High-Tc Superconducting)</option>
+                <option value="cryo_200k" data-zh="200 K 深低溫（-73°C 太空／車用）">200 K Deep Cold (-73°C Space/Auto)</option>
+                <option value="ambient_300k" data-zh="300 K 室溫（+27°C 基準）">300 K Room Temp (+27°C Baseline)</option>
               </select>
             </div>
 
@@ -2481,10 +2481,10 @@
                 <span data-lang="zh">NVM 單元物理架構:</span><span data-lang="en">NVM CELL ARCHITECTURE:</span>
               </label>
               <select id="cryo-tech-select" aria-label="NVM Cell Architecture" data-aria-en="NVM Cell Architecture" data-aria-zh="NVM 單元物理架構" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                <option value="antifuse_cryo" selected>AntiFuse Ohmic Filament (High Freeze-out Resistance)</option>
-                <option value="mram_stt_cryo">STT-MRAM pMTJ (TMR Expansion >220%)</option>
-                <option value="eflash_cryo">Floating-Gate eFlash (Severe Freeze-out)</option>
-                <option value="reram_cryo">OxRAM / ReRAM (Vacancy Hopping Freeze)</option>
+                <option value="antifuse_cryo" selected data-zh="AntiFuse 歐姆導電絲（抗凍結能力高）">AntiFuse Ohmic Filament (High Freeze-out Resistance)</option>
+                <option value="mram_stt_cryo" data-zh="STT-MRAM pMTJ（TMR 增加 &gt;220%）">STT-MRAM pMTJ (TMR Expansion >220%)</option>
+                <option value="eflash_cryo" data-zh="浮閘 eFlash（嚴重載子凍結）">Floating-Gate eFlash (Severe Freeze-out)</option>
+                <option value="reram_cryo" data-zh="OxRAM／ReRAM（空缺跳躍凍結）">OxRAM / ReRAM (Vacancy Hopping Freeze)</option>
               </select>
             </div>
 
@@ -2614,10 +2614,10 @@
                 <span data-lang="zh">量子控制場景:</span><span data-lang="en">QUANTUM CONTROL STAGE:</span>
               </label>
               <select id="cryo-qubit-preset-select" aria-label="Quantum Control Stage Preset" data-aria-en="Quantum Control Stage Preset" data-aria-zh="量子控制場景預設" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                <option value="superconducting_transmon_4k" selected>Superconducting Transmon 4.2K Stage</option>
-                <option value="silicon_spin_qubit_1k">Silicon Spin Qubit 1.2K</option>
-                <option value="nv_center_diamond_77k">Diamond NV Center 77K</option>
-                <option value="trapped_ion_magnetic_4k">Trapped Ion Cryo Solenoid 4.2K</option>
+                <option value="superconducting_transmon_4k" selected data-zh="超導 Transmon 4.2K 級">Superconducting Transmon 4.2K Stage</option>
+                <option value="silicon_spin_qubit_1k" data-zh="矽自旋量子位元 1.2K">Silicon Spin Qubit 1.2K</option>
+                <option value="nv_center_diamond_77k" data-zh="鑽石 NV 色心 77K">Diamond NV Center 77K</option>
+                <option value="trapped_ion_magnetic_4k" data-zh="離子阱低溫螺線管 4.2K">Trapped Ion Cryo Solenoid 4.2K</option>
               </select>
             </div>
 
@@ -2626,10 +2626,10 @@
                 <span data-lang="zh">記憶體單元架構:</span><span data-lang="en">MEMORY TOPOLOGY:</span>
               </label>
               <select id="cryo-qubit-tech-select" aria-label="Memory Cell Topology" data-aria-en="Memory Cell Topology" data-aria-zh="記憶體單元架構" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                <option value="antifuse_cryo_filament" selected>AntiFuse Ohmic Filament (Zero MR)</option>
-                <option value="perpendicular_stt_mram">Perpendicular p-STT-MRAM (Bcrit 1.2T)</option>
-                <option value="inplane_stt_mram">In-Plane STT-MRAM (Bcrit 0.35T)</option>
-                <option value="cryo_cmos_8t_sram">Cryo-CMOS 8T SRAM (Volatile)</option>
+                <option value="antifuse_cryo_filament" selected data-zh="AntiFuse 歐姆導電絲（零磁阻）">AntiFuse Ohmic Filament (Zero MR)</option>
+                <option value="perpendicular_stt_mram" data-zh="垂直式 p-STT-MRAM（臨界磁場 1.2T）">Perpendicular p-STT-MRAM (Bcrit 1.2T)</option>
+                <option value="inplane_stt_mram" data-zh="面內式 STT-MRAM（臨界磁場 0.35T）">In-Plane STT-MRAM (Bcrit 0.35T)</option>
+                <option value="cryo_cmos_8t_sram" data-zh="低溫 CMOS 8T SRAM（揮發性）">Cryo-CMOS 8T SRAM (Volatile)</option>
               </select>
             </div>
 
@@ -2824,7 +2824,7 @@
                 <option value="tsmc_a16_spr" selected>TSMC A16 NanoFlex SPR (1.6nm)</option>
                 <option value="intel_14a_powervia">Intel 14A PowerVia (1.4nm RibbonFET)</option>
                 <option value="samsung_sf14_bspdn">Samsung SF1.4 BS-PDN (MBCFET GAA)</option>
-                <option value="fspdn_3nm_baseline">Conventional 3nm FSPDN (Baseline)</option>
+                <option value="fspdn_3nm_baseline" data-zh="傳統 3nm 正面供電（基準）">Conventional 3nm FSPDN (Baseline)</option>
               </select>
             </div>
 
@@ -3172,10 +3172,10 @@
                 <span data-lang="en">Application Preset:</span>
               </label>
               <select id="diff-preset-select" aria-label="Application Preset" data-aria-zh="晶片應用場景預設" data-aria-en="Application Preset" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-                <option value="automotive_grade0_28nm" selected>Automotive Grade 0 Secure MCU (28nm, 150°C Tj)</option>
-                <option value="banking_smartcard_40nm">Banking Smartcard Secure Element (40nm, CC EAL6+)</option>
-                <option value="iot_ultralow_55nm">IoT Ultra-Low Power eNVM (55nm, 85°C)</option>
-                <option value="industrial_extreme_175c">Extreme Industrial / Geothermal (0.18µm, 175°C)</option>
+                <option value="automotive_grade0_28nm" selected data-zh="車用 Grade 0 安全微控制器（28nm，150°C Tj）">Automotive Grade 0 Secure MCU (28nm, 150°C Tj)</option>
+                <option value="banking_smartcard_40nm" data-zh="金融智慧卡安全元件（40nm，CC EAL6+）">Banking Smartcard Secure Element (40nm, CC EAL6+)</option>
+                <option value="iot_ultralow_55nm" data-zh="物聯網超低功耗 eNVM（55nm，85°C）">IoT Ultra-Low Power eNVM (55nm, 85°C)</option>
+                <option value="industrial_extreme_175c" data-zh="極端工業／地熱（0.18µm，175°C）">Extreme Industrial / Geothermal (0.18µm, 175°C)</option>
               </select>
             </div>
 
@@ -3185,9 +3185,9 @@
                 <span data-lang="en">Bitcell Sensing Topology:</span>
               </label>
               <select id="diff-arch-select" aria-label="Bitcell Sensing Topology" data-aria-zh="位元胞感測拓撲" data-aria-en="Bitcell Sensing Topology" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-                <option value="single_ended">Single-Ended 1T (Fixed Reference Iref)</option>
-                <option value="pseudo_diff">Pseudo-Differential (Reference Array)</option>
-                <option value="true_twin_cell" selected>True Twin-Cell Complementary (1T True + 1T Comp)</option>
+                <option value="single_ended" data-zh="單端 1T（固定參考電流 Iref）">Single-Ended 1T (Fixed Reference Iref)</option>
+                <option value="pseudo_diff" data-zh="擬差動（參考陣列）">Pseudo-Differential (Reference Array)</option>
+                <option value="true_twin_cell" selected data-zh="真互補雙胞（1T 正相＋1T 反相）">True Twin-Cell Complementary (1T True + 1T Comp)</option>
               </select>
             </div>
 

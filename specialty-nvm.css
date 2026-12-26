@@ -2202,6 +2202,11 @@ html[data-language="zh"] .data-table thead th {
 .canvas-wrapper canvas {
   max-height: 150px;
 }
+/* 這兩張原圖高 220px，限高會把字與圖形壓扁。 */
+.canvas-wrapper :is(#canvasVref, #canvasCapsule) {
+  max-height: none;
+  margin-inline: auto;
+}
 
 /* Compact EDA Card Styling */
 .tech-card {

@@ -1767,10 +1767,10 @@
                   <span data-lang="zh">系統拓樸預設 (System Preset):</span><span data-lang="en">SYSTEM PRESET:</span>
                 </label>
                 <select id="cxl-preset-select" aria-label="CXL System Preset" data-aria-en="CXL System Preset" data-aria-zh="CXL 系統拓樸預設" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                  <option value="llm_shared_inference_8host" selected>8-Host LLM KV-Cache Pool (CXL 3.1 Multi-Headed)</option>
-                  <option value="hpc_matrix_fabric_direct">HPC Supercomputing Direct Fabric (CXL 3.1 P2P Direct)</option>
-                  <option value="dynamic_capacity_dcd_cloud">Cloud Datacenter Dynamic Capacity Device (CXL 3.1 DCD Switched)</option>
-                  <option value="legacy_cxl2_pcie5_comparison">Legacy CXL 2.0 / PCIe 5.0 NRZ Baseline (Single-Switch Host Tree)</option>
+                  <option value="llm_shared_inference_8host" selected data-zh="8 主機 LLM KV 快取共享池（CXL 3.1 多主機埠）">8-Host LLM KV-Cache Pool (CXL 3.1 Multi-Headed)</option>
+                  <option value="hpc_matrix_fabric_direct" data-zh="HPC 超級運算直連網路（CXL 3.1 P2P 直連）">HPC Supercomputing Direct Fabric (CXL 3.1 P2P Direct)</option>
+                  <option value="dynamic_capacity_dcd_cloud" data-zh="雲端資料中心動態容量裝置（CXL 3.1 DCD 經交換器）">Cloud Datacenter Dynamic Capacity Device (CXL 3.1 DCD Switched)</option>
+                  <option value="legacy_cxl2_pcie5_comparison" data-zh="舊式 CXL 2.0／PCIe 5.0 NRZ 基準（單一交換器主機樹）">Legacy CXL 2.0 / PCIe 5.0 NRZ Baseline (Single-Switch Host Tree)</option>
                 </select>
               </div>
 
@@ -1779,9 +1779,9 @@
                   <span data-lang="zh">快取與隔離策略 (Cache Policy):</span><span data-lang="en">CACHE &amp; ISOLATION POLICY:</span>
                 </label>
                 <select id="cxl-policy-select" aria-label="CXL Cache Policy" data-aria-en="CXL Cache Policy" data-aria-zh="CXL 快取與隔離策略" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                  <option value="antifuse_hardware_tag" selected>On-Die HW CAM Tag Cache with AntiFuse RoT (Sub-10ns Filter)</option>
-                  <option value="pure_software_kernel">Pure Software OS Kernel Interrupt Table (Legacy Trap)</option>
-                  <option value="broadcast_snooping_nop">Broadcast Cache Invalidation (No Tag Cache, Full Bus Walk)</option>
+                  <option value="antifuse_hardware_tag" selected data-zh="晶片內硬體 CAM 標籤快取＋AntiFuse 信任根（10ns 內過濾）">On-Die HW CAM Tag Cache with AntiFuse RoT (Sub-10ns Filter)</option>
+                  <option value="pure_software_kernel" data-zh="純軟體作業系統核心中斷表（傳統陷阱）">Pure Software OS Kernel Interrupt Table (Legacy Trap)</option>
+                  <option value="broadcast_snooping_nop" data-zh="廣播式快取失效（無標籤快取，走訪整條匯流排）">Broadcast Cache Invalidation (No Tag Cache, Full Bus Walk)</option>
                 </select>
               </div>
 
@@ -1971,10 +1971,10 @@
                 <span data-lang="zh">CPO 系統架構預設:</span><span data-lang="en">CPO SYSTEM ARCHITECTURE:</span>
               </label>
               <select id="cpo-preset-select" aria-label="CPO System Architecture Preset" data-aria-en="CPO System Architecture Preset" data-aria-zh="CPO 系統架構預設" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                <option value="hyperscale_cpo_51t" selected>51.2T Switch CPO (TSMC COUPE 3D)</option>
-                <option value="ai_accelerator_oio">AI Optical I/O Chiplet (2.5D CPO)</option>
-                <option value="external_laser_els">External Laser Source (ELS-FP Fiber)</option>
-                <option value="neuromorphic_photonic_gemm">Neuromorphic Photonic GEMM</option>
+                <option value="hyperscale_cpo_51t" selected data-zh="51.2T 交換器 CPO（TSMC COUPE 3D）">51.2T Switch CPO (TSMC COUPE 3D)</option>
+                <option value="ai_accelerator_oio" data-zh="AI 光學 I/O 小晶片（2.5D CPO）">AI Optical I/O Chiplet (2.5D CPO)</option>
+                <option value="external_laser_els" data-zh="外部雷射光源（ELS-FP 光纖）">External Laser Source (ELS-FP Fiber)</option>
+                <option value="neuromorphic_photonic_gemm" data-zh="神經形態光子矩陣運算（GEMM）">Neuromorphic Photonic GEMM</option>
               </select>
             </div>
 
@@ -1983,10 +1983,10 @@
                 <span data-lang="zh">光學微調 / NVM 技術拓撲:</span><span data-lang="en">OPTICAL TRIM &amp; NVM TOPOLOGY:</span>
               </label>
               <select id="cpo-tech-select" aria-label="Optical Trim and NVM Topology" data-aria-en="Optical Trim and NVM Topology" data-aria-zh="光學微調與 NVM 技術拓撲" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                <option value="antifuse_zero_static" selected>AntiFuse OTP (Zero-Static Laser Trim)</option>
-                <option value="optical_pcm_gst">Optical PCM (GSST Waveguide Weight)</option>
-                <option value="active_thermal_heater">Active Micro-Heater (Resistive Tuning)</option>
-                <option value="reram_analog_trim">BEOL ReRAM OxRAM (Analog Conductance)</option>
+                <option value="antifuse_zero_static" selected data-zh="AntiFuse OTP（零靜態功耗雷射修調）">AntiFuse OTP (Zero-Static Laser Trim)</option>
+                <option value="optical_pcm_gst" data-zh="光學 PCM（GSST 波導權重）">Optical PCM (GSST Waveguide Weight)</option>
+                <option value="active_thermal_heater" data-zh="主動式微加熱器（電阻調諧）">Active Micro-Heater (Resistive Tuning)</option>
+                <option value="reram_analog_trim" data-zh="BEOL ReRAM OxRAM（類比電導）">BEOL ReRAM OxRAM (Analog Conductance)</option>
               </select>
             </div>
 
@@ -2315,10 +2315,10 @@
                   <span data-lang="zh">陣列尺寸 (Array Size):</span><span data-lang="en">ARRAY SIZE:</span>
                 </label>
                 <select id="cim-array-size" aria-label="CIM Array Dimensions" data-aria-en="CIM Array Dimensions" data-aria-zh="CIM 陣列尺寸" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="64">64 × 64 (8 kMACs / cycle)</option>
-                  <option value="128">128 × 128 (32 kMACs / cycle)</option>
-                  <option value="256" selected>256 × 256 (131 kMACs / cycle)</option>
-                  <option value="512">512 × 512 (524 kMACs / cycle)</option>
+                  <option value="64" data-zh="64 × 64（每週期 8 kMAC）">64 × 64 (8 kMACs / cycle)</option>
+                  <option value="128" data-zh="128 × 128（每週期 32 kMAC）">128 × 128 (32 kMACs / cycle)</option>
+                  <option value="256" selected data-zh="256 × 256（每週期 131 kMAC）">256 × 256 (131 kMACs / cycle)</option>
+                  <option value="512" data-zh="512 × 512（每週期 524 kMAC）">512 × 512 (524 kMACs / cycle)</option>
                 </select>
               </div>
 
@@ -2327,10 +2327,10 @@
                   <span data-lang="zh">記憶體單元技術 (Device Tech):</span><span data-lang="en">DEVICE TECHNOLOGY:</span>
                 </label>
                 <select id="cim-device-select" aria-label="CIM Memory Device Technology" data-aria-en="CIM Memory Device Technology" data-aria-zh="CIM 記憶體單元技術" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="reram" selected>ReRAM / OxRAM (25 µS, MLC 4b)</option>
-                  <option value="mram">STT-MRAM (100 µS, Binary 1b)</option>
-                  <option value="nor_flash">Embedded NOR Flash (15 µS, MLC 4b)</option>
-                  <option value="sram_cim">SRAM CIM (40 µS, Charge 1b)</option>
+                  <option value="reram" selected data-zh="阻變記憶體 ReRAM／OxRAM（25 µS，MLC 4b）">ReRAM / OxRAM (25 µS, MLC 4b)</option>
+                  <option value="mram" data-zh="STT-MRAM（100 µS，二元 1b）">STT-MRAM (100 µS, Binary 1b)</option>
+                  <option value="nor_flash" data-zh="嵌入式 NOR Flash（15 µS，MLC 4b）">Embedded NOR Flash (15 µS, MLC 4b)</option>
+                  <option value="sram_cim" data-zh="SRAM 記憶體內運算（40 µS，電荷域 1b）">SRAM CIM (40 µS, Charge 1b)</option>
                 </select>
               </div>
 
@@ -2339,9 +2339,9 @@
                   <span data-lang="zh">ADC 量化精度 (ADC Resolution):</span><span data-lang="en">ADC RESOLUTION:</span>
                 </label>
                 <select id="cim-adc-bits" aria-label="CIM ADC Resolution" data-aria-en="CIM ADC Resolution" data-aria-zh="CIM ADC 量化精度" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="4">4-bit SAR (0.06 pJ / conv - Low)</option>
-                  <option value="6" selected>6-bit SAR (0.28 pJ / conv - Med)</option>
-                  <option value="8">8-bit Flash/SAR (1.35 pJ / conv - High)</option>
+                  <option value="4" data-zh="4 位元 SAR（每次轉換 0.06 pJ，低）">4-bit SAR (0.06 pJ / conv - Low)</option>
+                  <option value="6" selected data-zh="6 位元 SAR（每次轉換 0.28 pJ，中）">6-bit SAR (0.28 pJ / conv - Med)</option>
+                  <option value="8" data-zh="8 位元 Flash/SAR（每次轉換 1.35 pJ，高）">8-bit Flash/SAR (1.35 pJ / conv - High)</option>
                 </select>
               </div>
 
@@ -2474,10 +2474,10 @@
                   <span data-lang="zh">神經網絡層工作負載:</span><span data-lang="en">NN LAYER WORKLOAD:</span>
                 </label>
                 <select id="cim-mac-workload-select" aria-label="Neural Network Layer Workload" data-aria-en="Neural Network Layer Workload" data-aria-zh="神經網絡層工作負載" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="transformer_attn" selected>Transformer Attention (INT8, 768×768)</option>
-                  <option value="resnet_conv">ResNet-50 Conv (INT8, 576×256)</option>
-                  <option value="mobilenet_dw">MobileNetV2 Depthwise (INT4, 128×128)</option>
-                  <option value="bnn_xnor">Edge TinyML Keyword (1b BNN, 512×64)</option>
+                  <option value="transformer_attn" selected data-zh="Transformer 注意力層（INT8，768×768）">Transformer Attention (INT8, 768×768)</option>
+                  <option value="resnet_conv" data-zh="ResNet-50 卷積層（INT8，576×256）">ResNet-50 Conv (INT8, 576×256)</option>
+                  <option value="mobilenet_dw" data-zh="MobileNetV2 逐深度卷積（INT4，128×128）">MobileNetV2 Depthwise (INT4, 128×128)</option>
+                  <option value="bnn_xnor" data-zh="邊緣 TinyML 關鍵詞辨識（1b BNN，512×64）">Edge TinyML Keyword (1b BNN, 512×64)</option>
                 </select>
               </div>
 
@@ -2486,10 +2486,10 @@
                   <span data-lang="zh">存算單元元件技術:</span><span data-lang="en">DEVICE TECHNOLOGY:</span>
                 </label>
                 <select id="cim-mac-device-select" aria-label="CiM Device Architecture" data-aria-en="CiM Device Architecture" data-aria-zh="CiM 存算單元元件技術" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="reram_oxram" selected>ReRAM / OxRAM (4-bit MLC, Drift ν=0.08)</option>
-                  <option value="mram_stt">STT-MRAM (1-bit Binary, Low Drift)</option>
-                  <option value="nor_flash">Embedded Flash (4-bit MLC, Drift ν=0.025)</option>
-                  <option value="sram_charge">8T SRAM Charge (1-bit, Zero Drift)</option>
+                  <option value="reram_oxram" selected data-zh="阻變記憶體 ReRAM／OxRAM（4 位元 MLC，漂移 ν=0.08）">ReRAM / OxRAM (4-bit MLC, Drift ν=0.08)</option>
+                  <option value="mram_stt" data-zh="STT-MRAM（1 位元二元，低漂移）">STT-MRAM (1-bit Binary, Low Drift)</option>
+                  <option value="nor_flash" data-zh="嵌入式 Flash（4 位元 MLC，漂移 ν=0.025）">Embedded Flash (4-bit MLC, Drift ν=0.025)</option>
+                  <option value="sram_charge" data-zh="8T SRAM 電荷域（1 位元，零漂移）">8T SRAM Charge (1-bit, Zero Drift)</option>
                 </select>
               </div>
 
@@ -2498,11 +2498,11 @@
                   <span data-lang="zh">ADC 標稱量化精度:</span><span data-lang="en">NOMINAL ADC BITS:</span>
                 </label>
                 <select id="cim-mac-adc-select" aria-label="Nominal ADC Resolution" data-aria-en="Nominal ADC Resolution" data-aria-zh="ADC 標稱量化精度" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="4">4-bit SAR (0.05 pJ / conv)</option>
-                  <option value="6" selected>6-bit SAR (0.22 pJ / conv)</option>
-                  <option value="7">7-bit SAR (0.55 pJ / conv)</option>
-                  <option value="8">8-bit Flash/SAR (1.45 pJ / conv)</option>
-                  <option value="9">9-bit Flash/SAR (3.80 pJ / conv)</option>
+                  <option value="4" data-zh="4 位元 SAR（每次轉換 0.05 pJ）">4-bit SAR (0.05 pJ / conv)</option>
+                  <option value="6" selected data-zh="6 位元 SAR（每次轉換 0.22 pJ）">6-bit SAR (0.22 pJ / conv)</option>
+                  <option value="7" data-zh="7 位元 SAR（每次轉換 0.55 pJ）">7-bit SAR (0.55 pJ / conv)</option>
+                  <option value="8" data-zh="8 位元 Flash/SAR（每次轉換 1.45 pJ）">8-bit Flash/SAR (1.45 pJ / conv)</option>
+                  <option value="9" data-zh="9 位元 Flash/SAR（每次轉換 3.80 pJ）">9-bit Flash/SAR (3.80 pJ / conv)</option>
                 </select>
               </div>
 
@@ -2589,7 +2589,7 @@
                 </div>
                 <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">High-DPI Mixed-Signal Monitor</span>
               </div>
-              <div style="width: 100%; height: 180px; position: relative;">
+              <div class="hub-swipe" style="--swipe-w: 300px; --swipe-h: 180px; width: 100%; height: 180px; position: relative;">
                 <canvas id="cim-mac-canvas" width="420" height="180" style="width: 100%; height: 100%; display: block;" role="img" aria-label="CiM Analog MAC and ENOB Simulation Canvas" data-aria-en="CiM Analog MAC and ENOB Simulation Canvas" data-aria-zh="CiM 類比 MAC 與 ENOB 模擬畫布"></canvas>
               </div>
             </div>
@@ -2643,10 +2643,10 @@
                   <span data-lang="zh">神經網路架構工作負載：</span><span data-lang="en">NEURAL NETWORK WORKLOAD:</span>
                 </label>
                 <select id="cim-nn-workload-select" aria-label="Neural Network Workload" data-aria-en="Neural Network Workload" data-aria-zh="神經網路架構工作負載" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="resnet50_imagenet" selected>ResNet-50 CNN (ImageNet-1K, 50 Layers)</option>
-                  <option value="mobilenet_v2">MobileNetV2 Edge Vision (Depthwise Separable)</option>
-                  <option value="vit_base_patch16">Vision Transformer ViT-Base (Self-Attention)</option>
-                  <option value="kws_tinyml_bnn">TinyML Keyword Spotting (1-bit XNOR BNN)</option>
+                  <option value="resnet50_imagenet" selected data-zh="ResNet-50 卷積神經網路（ImageNet-1K，50 層）">ResNet-50 CNN (ImageNet-1K, 50 Layers)</option>
+                  <option value="mobilenet_v2" data-zh="MobileNetV2 邊緣視覺（深度可分離卷積）">MobileNetV2 Edge Vision (Depthwise Separable)</option>
+                  <option value="vit_base_patch16" data-zh="視覺 Transformer ViT-Base（自注意力）">Vision Transformer ViT-Base (Self-Attention)</option>
+                  <option value="kws_tinyml_bnn" data-zh="TinyML 關鍵詞辨識（1 位元 XNOR BNN）">TinyML Keyword Spotting (1-bit XNOR BNN)</option>
                 </select>
               </div>
 
@@ -2655,10 +2655,10 @@
                   <span data-lang="zh">存算單元元件拓撲：</span><span data-lang="en">DEVICE TECHNOLOGY:</span>
                 </label>
                 <select id="cim-nn-device-select" aria-label="CiM Device Technology" data-aria-en="CiM Device Technology" data-aria-zh="存算單元元件拓撲" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="reram_oxram_mlc" selected>Oxide ReRAM (4-bit MLC, Drift ν=0.075)</option>
-                  <option value="pcm_analog_synapse">Analog PCM Synapse (Phase Change, High Drift ν=0.12)</option>
-                  <option value="nor_flash_embedded">Embedded NOR Flash (4-bit MLC, Low Drift ν=0.018)</option>
-                  <option value="sram_charge_domain">8T SRAM Charge-Domain (Zero Drift, Volatile)</option>
+                  <option value="reram_oxram_mlc" selected data-zh="氧化物 ReRAM（4 位元 MLC，漂移 ν=0.075）">Oxide ReRAM (4-bit MLC, Drift ν=0.075)</option>
+                  <option value="pcm_analog_synapse" data-zh="類比 PCM 突觸（相變，高漂移 ν=0.12）">Analog PCM Synapse (Phase Change, High Drift ν=0.12)</option>
+                  <option value="nor_flash_embedded" data-zh="嵌入式 NOR Flash（4 位元 MLC，低漂移 ν=0.018）">Embedded NOR Flash (4-bit MLC, Low Drift ν=0.018)</option>
+                  <option value="sram_charge_domain" data-zh="8T SRAM 電荷域（零漂移，揮發性）">8T SRAM Charge-Domain (Zero Drift, Volatile)</option>
                 </select>
               </div>
 
@@ -2667,10 +2667,10 @@
                   <span data-lang="zh">ADC 量化解析度：</span><span data-lang="en">ADC RESOLUTION:</span>
                 </label>
                 <select id="cim-nn-adc-select" aria-label="ADC Resolution Bits" data-aria-en="ADC Resolution Bits" data-aria-zh="ADC 量化解析度" style="width: 100%; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                  <option value="4">4-bit SAR (Ultra-Low Power)</option>
-                  <option value="6" selected>6-bit SAR (Balanced Performance)</option>
-                  <option value="7">7-bit SAR (High Fidelity)</option>
-                  <option value="8">8-bit Flash/SAR (Near-Lossless)</option>
+                  <option value="4" data-zh="4 位元 SAR（超低功耗）">4-bit SAR (Ultra-Low Power)</option>
+                  <option value="6" selected data-zh="6 位元 SAR（效能均衡）">6-bit SAR (Balanced Performance)</option>
+                  <option value="7" data-zh="7 位元 SAR（高保真）">7-bit SAR (High Fidelity)</option>
+                  <option value="8" data-zh="8 位元 Flash/SAR（接近無損）">8-bit Flash/SAR (Near-Lossless)</option>
                 </select>
               </div>
 
@@ -2894,10 +2894,10 @@
                   <span data-lang="zh">工作負載預設 (Workload Preset):</span><span data-lang="en">WORKLOAD PRESET:</span>
                 </label>
                 <select id="cim-preset-select" aria-label="CiM Workload Preset" data-aria-en="CiM Workload Preset" data-aria-zh="CiM 工作負載預設" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                  <option value="edge_keyword_spotting_kws" selected>Edge Keyword Spotting (128x64, 50MHz, ULP)</option>
-                  <option value="vision_transformer_vit_patch">Vision Transformer (256x128, 200MHz, ViT-Patch)</option>
-                  <option value="neuromorphic_spiking_snn">Spiking Neural Network (512x256, 100MHz, Event SNN)</option>
-                  <option value="deep_learning_llm_quantized">Quantized Edge LLM (512x512, 400MHz, W4A4 Matrix)</option>
+                  <option value="edge_keyword_spotting_kws" selected data-zh="邊緣關鍵詞辨識（128x64，50MHz，超低功耗）">Edge Keyword Spotting (128x64, 50MHz, ULP)</option>
+                  <option value="vision_transformer_vit_patch" data-zh="視覺 Transformer（256x128，200MHz，ViT-Patch）">Vision Transformer (256x128, 200MHz, ViT-Patch)</option>
+                  <option value="neuromorphic_spiking_snn" data-zh="脈衝神經網路（512x256，100MHz，事件驅動 SNN）">Spiking Neural Network (512x256, 100MHz, Event SNN)</option>
+                  <option value="deep_learning_llm_quantized" data-zh="量化邊緣 LLM（512x512，400MHz，W4A4 矩陣）">Quantized Edge LLM (512x512, 400MHz, W4A4 Matrix)</option>
                 </select>
               </div>
 
@@ -2906,10 +2906,10 @@
                   <span data-lang="zh">突觸儲存介質 (Synaptic Media):</span><span data-lang="en">SYNAPTIC MEDIA:</span>
                 </label>
                 <select id="cim-media-select" aria-label="CiM Synaptic Media" data-aria-en="CiM Synaptic Media" data-aria-zh="CiM 突觸儲存介質" style="width: 100%; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                  <option value="analog_reram_crossbar" selected>Analog ReRAM (OxRAM Multi-Level, 4-bit)</option>
-                  <option value="stt_mram_binary_xbar">Spintronic STT-MRAM (Differential Pair, TMR 2.5x)</option>
-                  <option value="antifuse_stochastic_puf">0-Mask AntiFuse Stochastic Synapse (Zero Drift)</option>
-                  <option value="sram_standard_digital_mac">Conventional SRAM CiM Baseline (8T/10T Array)</option>
+                  <option value="analog_reram_crossbar" selected data-zh="類比 ReRAM（OxRAM 多階，4 位元）">Analog ReRAM (OxRAM Multi-Level, 4-bit)</option>
+                  <option value="stt_mram_binary_xbar" data-zh="自旋 STT-MRAM（差動對，TMR 2.5x）">Spintronic STT-MRAM (Differential Pair, TMR 2.5x)</option>
+                  <option value="antifuse_stochastic_puf" data-zh="0 光罩 AntiFuse 隨機突觸（零漂移）">0-Mask AntiFuse Stochastic Synapse (Zero Drift)</option>
+                  <option value="sram_standard_digital_mac" data-zh="傳統 SRAM 記憶體內運算基準（8T/10T 陣列）">Conventional SRAM CiM Baseline (8T/10T Array)</option>
                 </select>
               </div>
 
@@ -3104,10 +3104,10 @@
                 <span data-lang="zh">先進代工節點架構:</span><span data-lang="en">ADVANCED FOUNDRY NODE:</span>
               </label>
               <select id="bspdn-node-select" aria-label="Advanced Foundry Process Node" data-aria-en="Advanced Foundry Process Node" data-aria-zh="先進代工節點架構" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                <option value="tsmc_a16_spr" selected>TSMC A16 SPR (GAA + BSPDN Nano-TSV)</option>
-                <option value="tsmc_n2_nanosheet">TSMC N2 Nanosheet (Conventional FSPDN Baseline)</option>
-                <option value="intel_18a_powervia">Intel 18A RibbonFET (PowerVia BSPDN)</option>
-                <option value="foundry_14a_advanced">Next-Gen 1.4nm (Dual-Side Micro-Cooling)</option>
+                <option value="tsmc_a16_spr" selected data-zh="TSMC A16 SPR（GAA＋背面供電 Nano-TSV）">TSMC A16 SPR (GAA + BSPDN Nano-TSV)</option>
+                <option value="tsmc_n2_nanosheet" data-zh="TSMC N2 奈米片（傳統正面供電基準）">TSMC N2 Nanosheet (Conventional FSPDN Baseline)</option>
+                <option value="intel_18a_powervia" data-zh="Intel 18A RibbonFET（PowerVia 背面供電）">Intel 18A RibbonFET (PowerVia BSPDN)</option>
+                <option value="foundry_14a_advanced" data-zh="次世代 1.4nm（雙面微冷卻）">Next-Gen 1.4nm (Dual-Side Micro-Cooling)</option>
               </select>
             </div>
 
@@ -3116,10 +3116,10 @@
                 <span data-lang="zh">奈米片 eNVM 技術拓撲:</span><span data-lang="en">NANOSHEET eNVM TOPOLOGY:</span>
               </label>
               <select id="bspdn-tech-select" aria-label="Nanosheet eNVM Topology" data-aria-en="Nanosheet eNVM Topology" data-aria-zh="奈米片 eNVM 技術拓撲" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-                <option value="antifuse_nanosheet_logic" selected>Nanosheet AntiFuse (0-Mask / Zero Thermal Load)</option>
-                <option value="embedded_stt_mram_beol">BEOL STT-MRAM (4-6 Masks / Write Hotspot)</option>
-                <option value="embedded_reram_oxram">BEOL ReRAM OxRAM (2-3 Masks / Filament Stress)</option>
-                <option value="nanosheet_sram_macro">6T/8T SRAM Cache (Zero-Mask / Area Bottleneck)</option>
+                <option value="antifuse_nanosheet_logic" selected data-zh="奈米片 AntiFuse（0 光罩／零熱負載）">Nanosheet AntiFuse (0-Mask / Zero Thermal Load)</option>
+                <option value="embedded_stt_mram_beol" data-zh="BEOL STT-MRAM（4-6 道光罩／寫入熱點）">BEOL STT-MRAM (4-6 Masks / Write Hotspot)</option>
+                <option value="embedded_reram_oxram" data-zh="BEOL ReRAM OxRAM（2-3 道光罩／導電絲應力）">BEOL ReRAM OxRAM (2-3 Masks / Filament Stress)</option>
+                <option value="nanosheet_sram_macro" data-zh="6T/8T SRAM 快取（零光罩／面積瓶頸）">6T/8T SRAM Cache (Zero-Mask / Area Bottleneck)</option>
               </select>
             </div>
 
@@ -3216,7 +3216,7 @@
               </div>
               <span style="font: 500 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b;">High-DPI BSPDN Physics Engine</span>
             </div>
-            <div style="width: 100%; height: 200px; position: relative;">
+            <div class="hub-swipe" style="--swipe-w: 320px; --swipe-h: 200px; width: 100%; height: 200px; position: relative;">
               <canvas id="bspdn-canvas" width="560" height="200" style="width: 100%; height: 100%; display: block;" role="img" aria-label="2nm A16 BSPDN Simulation Canvas" data-aria-en="2nm A16 BSPDN Simulation Canvas" data-aria-zh="2nm A16 背面供電模擬畫布"></canvas>
             </div>
           </div>
@@ -3450,9 +3450,9 @@
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">封裝工藝類型</span><span data-lang="en">Packaging Technology</span></label>
                   <select id="sim-ucie-pkg" aria-label="Packaging Technology selection" data-aria-zh="封裝工藝類型選擇" data-aria-en="Packaging Technology selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
-                    <option value="advanced_cowos">CoWoS / SoIC Advanced Packaging (&lt;3mm)</option>
-                    <option value="standard_substrate">Standard Organic Substrate (25mm)</option>
-                    <option value="hybrid_bonding_3d">Cu-Cu Direct Hybrid Bonding (0.1mm)</option>
+                    <option value="advanced_cowos" data-zh="CoWoS／SoIC 先進封裝（&lt;3mm）">CoWoS / SoIC Advanced Packaging (&lt;3mm)</option>
+                    <option value="standard_substrate" data-zh="標準有機基板（25mm）">Standard Organic Substrate (25mm)</option>
+                    <option value="hybrid_bonding_3d" data-zh="銅對銅直接混合鍵合（0.1mm）">Cu-Cu Direct Hybrid Bonding (0.1mm)</option>
                   </select>
                 </div>
                 <div>
@@ -3516,9 +3516,9 @@
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">光學波分平台</span><span data-lang="en">Photonic Platform</span></label>
                   <select id="sim-cpo-platform" aria-label="Photonic Platform selection" data-aria-zh="光學波分平台選擇" data-aria-en="Photonic Platform selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
-                    <option value="dwdm_o_band">O-Band 1310nm Dense WDM (DWDM)</option>
-                    <option value="cwdm_c_band">C-Band 1550nm Coarse WDM (CWDM)</option>
-                    <option value="ultra_compact_mrr">Ultra-compact Silicon MRR (TiN Heaters)</option>
+                    <option value="dwdm_o_band" data-zh="O 波段 1310nm 高密度分波多工（DWDM）">O-Band 1310nm Dense WDM (DWDM)</option>
+                    <option value="cwdm_c_band" data-zh="C 波段 1550nm 粗式分波多工（CWDM）">C-Band 1550nm Coarse WDM (CWDM)</option>
+                    <option value="ultra_compact_mrr" data-zh="超小型矽微環共振器 MRR（TiN 加熱器）">Ultra-compact Silicon MRR (TiN Heaters)</option>
                   </select>
                 </div>
                 <div>
@@ -3528,9 +3528,9 @@
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">NVM DAC 解析度</span><span data-lang="en">NVM DAC Resolution</span></label>
                   <select id="sim-cpo-dac" aria-label="NVM DAC Resolution selection" data-aria-zh="NVM DAC 解析度選擇" data-aria-en="NVM DAC Resolution selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
-                    <option value="8">8-bit LUT Precision</option>
-                    <option value="10" selected>10-bit High Precision LUT</option>
-                    <option value="12">12-bit Ultra Precision</option>
+                    <option value="8" data-zh="8 位元查找表精度">8-bit LUT Precision</option>
+                    <option value="10" selected data-zh="10 位元高精度查找表">10-bit High Precision LUT</option>
+                    <option value="12" data-zh="12 位元超高精度">12-bit Ultra Precision</option>
                   </select>
                 </div>
               </div>

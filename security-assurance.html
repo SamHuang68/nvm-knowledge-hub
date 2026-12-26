@@ -186,7 +186,7 @@
           <p data-zh="在去層化 (Delayering) 研磨至接觸孔/金屬層後，聚焦鎵離子束 (Ga⁺) 掃描斷電晶粒表面時引發電荷流動差異：" data-en="Following delayering to contacts/metal, a focused Ga⁺ ion beam scans the unpowered die surface, inducing state-dependent charge dissipation:">Following delayering to contacts/metal, a focused Ga⁺ ion beam scans the unpowered die surface, inducing state-dependent charge dissipation:</p>
           <ul>
             <li><span data-lang="zh"><b>未編程單元 (高阻 &gt;10¹¹ Ω)：</b>閘極介電質完整，離子束沉積正電荷無法洩放，表面電位升高壓制二次電子 (SE) 逸出，在探測器呈<b>暗態 (Dark)</b>。</span><span data-lang="en"><b>Unprogrammed Cell (&gt;10¹¹ Ω):</b> Intact gate oxide traps positive charge, creating a surface retarding field that suppresses secondary electrons (Dark Contrast).</span></li>
-            <li><span data-lang="zh"><b>已編程 AntiFuse (&lt;100 Ω)：</b>介電質滲透擊穿形成的矽微絲提供歐姆通路，正電荷瞬間排入基板接地，二次電子產額極高，呈<b>亮態 (Bright)</b>。</span><span data-lang="en"><b>Programmed AntiFuse (&lt;100 Ω):</b> Ohmic breakdown filament discharges positive charge to substrate ground; high secondary electron yield produces Bright Contrast.</span></li>
+            <li><span data-lang="zh"><b>已編程 AntiFuse（低阻，依設計而異）：</b>介電質滲透擊穿形成的矽微絲提供歐姆通路，正電荷瞬間排入基板接地，二次電子產額極高，呈<b>亮態 (Bright)</b>。</span><span data-lang="en"><b>Programmed AntiFuse (low resistance, design-dependent):</b> Ohmic breakdown filament discharges positive charge to substrate ground; high secondary electron yield produces Bright Contrast.</span></li>
             <li><span data-lang="zh"><b>防禦因果：</b>斷電狀態物理可讀；安全依賴陣列位址擾碼、密文存儲與 PUF 短暫根金鑰保護。</span><span data-lang="en"><b>Defense Implication:</b> Physical readout is viable at rest; security relies on address scrambling, ciphertext, and ephemeral PUF root keys.</span></li>
           </ul>
         </article>
@@ -248,10 +248,10 @@
             <span data-lang="zh">認證目標評估情境 (Target Preset):</span><span data-lang="en">EVALUATION TARGET PRESET:</span>
           </label>
           <select id="cc-preset-select" aria-label="Common Criteria Evaluation Target Preset" data-aria-en="Common Criteria Evaluation Target Preset" data-aria-zh="共同準則評估目標情境預設" style="flex: 1; min-width: 260px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-            <option value="banking_secure_element" selected>Smartcard / Banking Secure Element (AVA_VAN.5 Target)</option>
-            <option value="automotive_hsm">Automotive Domain Gateway / Secure HSM (AVA_VAN.4 Target)</option>
-            <option value="iot_platform_sesip">Connected IoT MCU / SESIP Level 3 (AVA_VAN.3 Target)</option>
-            <option value="unprotected_baseline">Unprotected Microcontroller Baseline (AVA_VAN.1)</option>
+            <option value="banking_secure_element" selected data-zh="智慧卡／金融安全元件（目標 AVA_VAN.5）">Smartcard / Banking Secure Element (AVA_VAN.5 Target)</option>
+            <option value="automotive_hsm" data-zh="車用網域閘道器／安全 HSM（目標 AVA_VAN.4）">Automotive Domain Gateway / Secure HSM (AVA_VAN.4 Target)</option>
+            <option value="iot_platform_sesip" data-zh="連網物聯網 MCU／SESIP 等級 3（目標 AVA_VAN.3）">Connected IoT MCU / SESIP Level 3 (AVA_VAN.3 Target)</option>
+            <option value="unprotected_baseline" data-zh="無防護微控制器基準（AVA_VAN.1）">Unprotected Microcontroller Baseline (AVA_VAN.1)</option>
           </select>
         </div>
 
@@ -262,12 +262,12 @@
               <span data-lang="zh">耗費時間 (Elapsed Time):</span><span data-lang="en">ELAPSED TIME:</span>
             </label>
             <select id="cc-time-select" aria-label="Elapsed Time" data-aria-en="Elapsed Time" data-aria-zh="耗費時間" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="d1">≤ 1 day (0 pts)</option>
-              <option value="w1">≤ 1 week (1 pt)</option>
-              <option value="w2">≤ 2 weeks (2 pts)</option>
-              <option value="m1">≤ 1 month (4 pts)</option>
-              <option value="m6">≤ 6 months (7 pts)</option>
-              <option value="ext" selected>> 6 months (10 pts)</option>
+              <option value="d1" data-zh="≤ 1 天（0 分）">≤ 1 day (0 pts)</option>
+              <option value="w1" data-zh="≤ 1 週（1 分）">≤ 1 week (1 pt)</option>
+              <option value="w2" data-zh="≤ 2 週（2 分）">≤ 2 weeks (2 pts)</option>
+              <option value="m1" data-zh="≤ 1 個月（4 分）">≤ 1 month (4 pts)</option>
+              <option value="m6" data-zh="≤ 6 個月（7 分）">≤ 6 months (7 pts)</option>
+              <option value="ext" selected data-zh="&gt; 6 個月（10 分）">> 6 months (10 pts)</option>
             </select>
           </div>
 
@@ -276,10 +276,10 @@
               <span data-lang="zh">專業知識 (Expertise):</span><span data-lang="en">EXPERTISE:</span>
             </label>
             <select id="cc-exp-select" aria-label="Attacker Expertise" data-aria-en="Attacker Expertise" data-aria-zh="攻擊者專業知識" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="layman">Layman (0 pts)</option>
-              <option value="proficient">Proficient (2 pts)</option>
-              <option value="expert">Expert (4 pts)</option>
-              <option value="multiple" selected>Multiple Experts (6 pts)</option>
+              <option value="layman" data-zh="一般人（0 分）">Layman (0 pts)</option>
+              <option value="proficient" data-zh="熟練人員（2 分）">Proficient (2 pts)</option>
+              <option value="expert" data-zh="專家（4 分）">Expert (4 pts)</option>
+              <option value="multiple" selected data-zh="多位專家（6 分）">Multiple Experts (6 pts)</option>
             </select>
           </div>
 
@@ -288,10 +288,10 @@
               <span data-lang="zh">受測品資訊 (Knowledge):</span><span data-lang="en">KNOWLEDGE OF TOE:</span>
             </label>
             <select id="cc-know-select" aria-label="Knowledge of TOE" data-aria-en="Knowledge of TOE" data-aria-zh="受測品內部資訊" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="public">Public (0 pts)</option>
-              <option value="restricted">Restricted (2 pts)</option>
-              <option value="sensitive">Sensitive (4 pts)</option>
-              <option value="critical" selected>Critical Layout/Netlist (7 pts)</option>
+              <option value="public" data-zh="公開資料（0 分）">Public (0 pts)</option>
+              <option value="restricted" data-zh="限制資料（2 分）">Restricted (2 pts)</option>
+              <option value="sensitive" data-zh="敏感資料（4 分）">Sensitive (4 pts)</option>
+              <option value="critical" selected data-zh="關鍵佈局／網表（7 分）">Critical Layout/Netlist (7 pts)</option>
             </select>
           </div>
 
@@ -300,10 +300,10 @@
               <span data-lang="zh">晶片存取樣本 (Access):</span><span data-lang="en">ACCESS TO TOE:</span>
             </label>
             <select id="cc-acc-select" aria-label="Access to TOE" data-aria-en="Access to TOE" data-aria-zh="晶片存取樣本數" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="under10">&lt; 10 samples (0 pts)</option>
-              <option value="under30">≤ 30 samples (2 pts)</option>
-              <option value="under100">≤ 100 samples (4 pts)</option>
-              <option value="unlimited" selected>Unlimited Foundry (6 pts)</option>
+              <option value="under10" data-zh="&lt; 10 個樣品（0 分）">&lt; 10 samples (0 pts)</option>
+              <option value="under30" data-zh="≤ 30 個樣品（2 分）">≤ 30 samples (2 pts)</option>
+              <option value="under100" data-zh="≤ 100 個樣品（4 分）">≤ 100 samples (4 pts)</option>
+              <option value="unlimited" selected data-zh="可向代工廠無限取得（6 分）">Unlimited Foundry (6 pts)</option>
             </select>
           </div>
 
@@ -312,10 +312,10 @@
               <span data-lang="zh">實驗室儀器 (Equipment):</span><span data-lang="en">EQUIPMENT REQUIRED:</span>
             </label>
             <select id="cc-eq-select" aria-label="Laboratory Equipment" data-aria-en="Laboratory Equipment" data-aria-zh="實驗室分析儀器" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-              <option value="standard">Standard (0 pts)</option>
-              <option value="specialized">Specialized (3 pts)</option>
-              <option value="bespoke">Bespoke FIB/Laser (5 pts)</option>
-              <option value="multibespoke" selected>Cryo + FIB + Synchrotron (7 pts)</option>
+              <option value="standard" data-zh="標準設備（0 分）">Standard (0 pts)</option>
+              <option value="specialized" data-zh="專業設備（3 分）">Specialized (3 pts)</option>
+              <option value="bespoke" data-zh="特製 FIB／雷射（5 分）">Bespoke FIB/Laser (5 pts)</option>
+              <option value="multibespoke" selected data-zh="低溫＋FIB＋同步輻射（7 分）">Cryo + FIB + Synchrotron (7 pts)</option>
             </select>
           </div>
         </div>
@@ -433,10 +433,10 @@
               <span data-lang="zh">硬體原生熵源拓撲：</span><span data-lang="en">Hardware Entropy Topology:</span>
             </label>
             <select id="puf-preset-select" aria-label="Hardware Entropy Topology selection" data-aria-en="Hardware Entropy Topology selection" data-aria-zh="硬體原生熵源拓撲選擇" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #ffffff;">
-              <option value="antifuse_neopuf_quantum" selected>AntiFuse Quantum Tunneling (NeoPUF)</option>
-              <option value="sram_startup_uncompensated">6T SRAM Startup State (Uncompensated)</option>
-              <option value="otp_differential_mismatch">Twin-Cell Differential OTP Mismatch</option>
-              <option value="degraded_biased_source">Degraded / Biased Test Source (Alarm)</option>
+              <option value="antifuse_neopuf_quantum" selected data-zh="AntiFuse 量子穿隧（NeoPUF）">AntiFuse Quantum Tunneling (NeoPUF)</option>
+              <option value="sram_startup_uncompensated" data-zh="6T SRAM 上電狀態（未補償）">6T SRAM Startup State (Uncompensated)</option>
+              <option value="otp_differential_mismatch" data-zh="雙胞差動 OTP 失配">Twin-Cell Differential OTP Mismatch</option>
+              <option value="degraded_biased_source" data-zh="劣化／偏差測試熵源（警報）">Degraded / Biased Test Source (Alarm)</option>
             </select>
           </div>
 
@@ -540,10 +540,10 @@
               <span data-lang="en">Key Storage &amp; PUF Topology:</span>
             </label>
             <select id="pqc-topology-select" aria-label="Key storage and PUF topology" data-aria-zh="底層金鑰儲存與 PUF 拓撲" data-aria-en="Key storage and PUF topology" style="width: 100%; padding: 8px 10px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px;">
-              <option value="antifuse_rot_puf">Logic AntiFuse Nano-Filament PUF / RoT (0-Mask)</option>
-              <option value="sram_puf_helper">SRAM Startup PUF (Requires External BCH Helper Data)</option>
-              <option value="efuse_metal_poly">Poly-Si / Metal eFuse (Melt Link / SEM Visible)</option>
-              <option value="eflash_tunnel_trap">Floating-Gate / CT eFlash (PVC Probing Measurable)</option>
+              <option value="antifuse_rot_puf" data-zh="邏輯 AntiFuse 奈米導電絲 PUF／信任根（0 光罩）">Logic AntiFuse Nano-Filament PUF / RoT (0-Mask)</option>
+              <option value="sram_puf_helper" data-zh="SRAM 上電 PUF（需要外部 BCH 輔助資料）">SRAM Startup PUF (Requires External BCH Helper Data)</option>
+              <option value="efuse_metal_poly" data-zh="多晶矽／金屬 eFuse（熔斷連線／SEM 可見）">Poly-Si / Metal eFuse (Melt Link / SEM Visible)</option>
+              <option value="eflash_tunnel_trap" data-zh="浮閘／電荷捕捉 eFlash（PVC 探測可量測）">Floating-Gate / CT eFlash (PVC Probing Measurable)</option>
             </select>
           </div>
         </div>
@@ -733,10 +733,10 @@
               <span data-lang="zh">航太任務剖面預設：</span><span data-lang="en">Mission Profile Preset:</span>
             </label>
             <select id="rad-preset-select" aria-label="Mission Profile Preset" data-aria-en="Mission Profile Preset" data-aria-zh="航太任務剖面預設" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-              <option value="deep_space_jupiter" selected>Jupiter Europa Deep Space (2.5 Mrad)</option>
-              <option value="geo_defense_commsat">GEO Defense Commsat 15-Yr (150 krad)</option>
-              <option value="leo_constellation_smallsat">LEO Mega-Constellation SmallSat (30 krad)</option>
-              <option value="commercial_cots_eflash">Commercial COTS Baseline (15 krad)</option>
+              <option value="deep_space_jupiter" selected data-zh="木衛二深空任務（2.5 Mrad）">Jupiter Europa Deep Space (2.5 Mrad)</option>
+              <option value="geo_defense_commsat" data-zh="同步軌道國防通訊衛星 15 年（150 krad）">GEO Defense Commsat 15-Yr (150 krad)</option>
+              <option value="leo_constellation_smallsat" data-zh="低軌大型星系小衛星（30 krad）">LEO Mega-Constellation SmallSat (30 krad)</option>
+              <option value="commercial_cots_eflash" data-zh="商用現成品基準（15 krad）">Commercial COTS Baseline (15 krad)</option>
             </select>
           </div>
 
@@ -745,10 +745,10 @@
               <span data-lang="zh">記憶體候選技術：</span><span data-lang="en">NVM Technology:</span>
             </label>
             <select id="rad-tech-select" aria-label="NVM Technology" data-aria-en="NVM Technology" data-aria-zh="記憶體候選技術" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-              <option value="antifuse_ohmic" selected>0-Mask AntiFuse (Ohmic Filament)</option>
-              <option value="stt_emram">STT-MRAM (Magnetic Tunnel Junction)</option>
-              <option value="reram_oxram">ReRAM (Oxide Vacancy Filament)</option>
-              <option value="commercial_eflash">Floating Gate eFlash (COTS)</option>
+              <option value="antifuse_ohmic" selected data-zh="0 光罩 AntiFuse（歐姆導電絲）">0-Mask AntiFuse (Ohmic Filament)</option>
+              <option value="stt_emram" data-zh="STT-MRAM（磁性穿隧接面）">STT-MRAM (Magnetic Tunnel Junction)</option>
+              <option value="reram_oxram" data-zh="ReRAM（氧空缺導電絲）">ReRAM (Oxide Vacancy Filament)</option>
+              <option value="commercial_eflash" data-zh="浮閘 eFlash（商用現成品）">Floating Gate eFlash (COTS)</option>
             </select>
           </div>
 
@@ -952,11 +952,11 @@
               <span data-lang="zh">PQC 密碼演算法：</span><span data-lang="en">PQC Algorithm:</span>
             </label>
             <select id="pqc-algo-select" aria-label="PQC Algorithm" data-aria-en="PQC Algorithm" data-aria-zh="PQC 密碼演算法" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-              <option value="ml_kem_512">ML-KEM-512 (FIPS 203, Cat 1)</option>
-              <option value="ml_kem_768" selected>ML-KEM-768 (FIPS 203, Cat 3, Mainstream)</option>
-              <option value="ml_kem_1024">ML-KEM-1024 (FIPS 203, Cat 5, Military)</option>
-              <option value="ml_dsa_65">ML-DSA-65 (FIPS 204, Cat 3 Signature)</option>
-              <option value="ml_dsa_87">ML-DSA-87 (FIPS 204, Cat 5 Signature)</option>
+              <option value="ml_kem_512" data-zh="ML-KEM-512（FIPS 203，類別 1）">ML-KEM-512 (FIPS 203, Cat 1)</option>
+              <option value="ml_kem_768" selected data-zh="ML-KEM-768（FIPS 203，類別 3，主流）">ML-KEM-768 (FIPS 203, Cat 3, Mainstream)</option>
+              <option value="ml_kem_1024" data-zh="ML-KEM-1024（FIPS 203，類別 5，軍用）">ML-KEM-1024 (FIPS 203, Cat 5, Military)</option>
+              <option value="ml_dsa_65" data-zh="ML-DSA-65（FIPS 204，類別 3 簽章）">ML-DSA-65 (FIPS 204, Cat 3 Signature)</option>
+              <option value="ml_dsa_87" data-zh="ML-DSA-87（FIPS 204，類別 5 簽章）">ML-DSA-87 (FIPS 204, Cat 5 Signature)</option>
             </select>
           </div>
 
@@ -965,8 +965,8 @@
               <span data-lang="zh">非揮發性儲存策略：</span><span data-lang="en">NVM Storage Strategy:</span>
             </label>
             <select id="pqc-arch-select" aria-label="NVM Storage Strategy" data-aria-en="NVM Storage Strategy" data-aria-zh="非揮發性儲存策略" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-              <option value="antifuse_seed_expansion" selected>0-Mask AntiFuse Seed Expansion (32/64B)</option>
-              <option value="pure_raw_storage">Pure Raw Key Storage (1.6KB - 4.9KB)</option>
+              <option value="antifuse_seed_expansion" selected data-zh="0 光罩 AntiFuse 種子展開（32/64B）">0-Mask AntiFuse Seed Expansion (32/64B)</option>
+              <option value="pure_raw_storage" data-zh="直接存放完整金鑰（1.6KB - 4.9KB）">Pure Raw Key Storage (1.6KB - 4.9KB)</option>
             </select>
           </div>
 
@@ -975,9 +975,9 @@
               <span data-lang="zh">側信道防護遮罩階數：</span><span data-lang="en">Side-Channel Masking Order:</span>
             </label>
             <select id="pqc-mask-select" aria-label="Side-Channel Masking Order" data-aria-en="Side-Channel Masking Order" data-aria-zh="側信道防護遮罩階數" style="width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; color: #0f172a;">
-              <option value="0">Order 0 (Unmasked Baseline)</option>
-              <option value="1" selected>Order 1 (Boolean Masking + Twin-Cell)</option>
-              <option value="2">Order 2 (Higher-Order Arithmetic Masking)</option>
+              <option value="0" data-zh="0 階（無遮罩基準）">Order 0 (Unmasked Baseline)</option>
+              <option value="1" selected data-zh="1 階（布林遮罩＋雙胞）">Order 1 (Boolean Masking + Twin-Cell)</option>
+              <option value="2" data-zh="2 階（高階算術遮罩）">Order 2 (Higher-Order Arithmetic Masking)</option>
             </select>
           </div>
         </div>
@@ -1284,9 +1284,9 @@
                 <div>
                   <label style="display:block; font-size:0.78rem; font-weight:700; color:#1e293b; margin-bottom:4px;"><span data-lang="zh">晶片防護架構</span><span data-lang="en">Protection Architecture</span></label>
                   <select id="sim-lfi-shield" aria-label="Protection Architecture selection" data-aria-zh="防護架構選擇" data-aria-en="Protection Architecture selection" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; background:#ffffff;">
-                    <option value="hardened_antifuse_shield">Active Metal Mesh Hardened Anti-fuse OTP</option>
-                    <option value="differential_puf_sensing">Differential Sensing Quantum Tunneling PUF Array</option>
-                    <option value="standard_unshielded_nvm">Standard Unshielded Conventional Charge NVM</option>
+                    <option value="hardened_antifuse_shield" data-zh="主動金屬網強化 AntiFuse OTP">Active Metal Mesh Hardened Anti-fuse OTP</option>
+                    <option value="differential_puf_sensing" data-zh="差動感測量子穿隧 PUF 陣列">Differential Sensing Quantum Tunneling PUF Array</option>
+                    <option value="standard_unshielded_nvm" data-zh="無屏蔽的傳統電荷型 NVM">Standard Unshielded Conventional Charge NVM</option>
                   </select>
                 </div>
                 <div>

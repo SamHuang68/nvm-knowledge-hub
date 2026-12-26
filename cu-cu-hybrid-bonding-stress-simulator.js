@@ -415,7 +415,7 @@ export class CuCuHybridBondingSimulator {
             <select id="cu-sel-tech" aria-label="eNVM Technology" data-aria-en="eNVM Technology" data-aria-zh="受測堆疊 eNVM 技術" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 6px 10px; border-radius: 6px; font-size: 12px;">
               <option value="antifuse">AntiFuse OTP</option>
               <option value="mram">STT-MRAM</option>
-              <option value="reram">Oxide ReRAM</option>
+              <option value="reram" data-zh="氧化物 ReRAM">Oxide ReRAM</option>
               <option value="eflash">eFlash</option>
             </select>
           </div>
@@ -426,9 +426,9 @@ export class CuCuHybridBondingSimulator {
               <span data-lang="zh">周圍微觀介電質襯層</span><span data-lang="en">Surrounding Dielectric Liner</span>
             </label>
             <select id="cu-sel-diel" aria-label="Dielectric Liner" data-aria-en="Dielectric Liner" data-aria-zh="周圍微觀介電質襯層" style="width: 100%; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 6px 10px; border-radius: 6px; font-size: 12px;">
-              <option value="sicn">SiCN (High-Density Cap)</option>
+              <option value="sicn" data-zh="SiCN（高密度覆蓋層）">SiCN (High-Density Cap)</option>
               <option value="sio2">SiO2 (PECVD)</option>
-              <option value="sio2-lowt">SiO2 (Low-T Plasma)</option>
+              <option value="sio2-lowt" data-zh="SiO2（低溫電漿）">SiO2 (Low-T Plasma)</option>
             </select>
           </div>
         </div>

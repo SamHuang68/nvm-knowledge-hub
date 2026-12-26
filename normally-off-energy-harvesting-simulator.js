@@ -292,7 +292,7 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
 
     ctx.fillStyle = "#475569";
     ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("V_cap (V)", 6, plotY0 + 6);
+    ctx.fillText("V_cap (V)", 6, plotY0 - 10);
     ctx.fillText("0s", plotX0, plotY1 + 16);
     ctx.fillText("2.5s", plotX0 + plotW * 0.5 - 10, plotY1 + 16);
     ctx.fillText("5.0s", plotX1 - 25, plotY1 + 16);

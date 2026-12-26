@@ -9,7 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function setupHiDPICanvas(canvas, preferredW, preferredH) {
     if (!canvas) return null;
     const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : preferredW;
-    const cssWidth = Math.min(preferredW, parentW > 50 ? parentW : preferredW);
+    // 手機上圖框可左右滑時，照原尺寸繪製，避免縮小後放大而模糊。
+    const swipe = canvas.parentElement?.classList.contains('hub-swipe') && window.matchMedia('(max-width: 760px)').matches;
+    const cssWidth = swipe ? preferredW : Math.min(preferredW, parentW > 50 ? parentW : preferredW);
     const cssHeight = Math.round(preferredH * (cssWidth / preferredW));
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const targetW = Math.round(cssWidth * dpr);
@@ -182,11 +184,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.setLineDash([]);
 
     // 標籤文字
-    ctx.fillStyle = '#8faab0';
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.fillText(labText('-1.0% 規格', '-1.0% Spec'), specLeft - 30, h - 10);
-    ctx.fillText(labText('+1.0% 規格', '+1.0% Spec'), specRight - 10, h - 10);
-    ctx.fillText('Vref (1.200V)', center - 35, h - 10);
+    ctx.fillStyle = '#475569';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(labText('-1.0% 規格', '-1.0% Spec'), specLeft + 8, h - 10);
+    ctx.textAlign = 'left';
+    ctx.fillText(labText('+1.0% 規格', '+1.0% Spec'), specRight - 8, h - 10);
+    ctx.textAlign = 'center';
+    ctx.fillText('Vref (1.200V)', center, h - 10);
+    ctx.textAlign = 'left';
 
     // 計算當前高斯標準差 sigma
     // raw sigma = 45, trimmed sigma = 12
@@ -695,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnGenDefect.disabled = false;
         spareRows.forEach((r, idx) => {
           const rVal = [82, 78, 85, 76][idx % 4];
-          logTerminal(`[ATE_BURN] ⚡ Row-CAM[${r}] 閘極氧化層硬擊穿… R_fil = ${rVal}Ω（<100Ω 通過）。`, `[ATE_BURN] ⚡ Row-CAM[${r}] Gate Oxide Hard Rupture... R_fil = ${rVal}Ω (<100Ω PASS).`);
+          logTerminal(`[ATE_BURN] ⚡ Row-CAM[${r}] 閘極氧化層硬擊穿… R_fil = ${rVal}Ω（示範值，低於示範門檻 100Ω）。`, `[ATE_BURN] ⚡ Row-CAM[${r}] Gate Oxide Hard Rupture... R_fil = ${rVal}Ω (demo value, below the 100Ω demo limit).`);
         });
 
         defects.forEach(d => {
@@ -841,7 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.putImageData(imgData, 0, 0);
 
     // 水印提示
-    ctx.font = '12px "IBM Plex Mono", monospace';
+    ctx.font = '12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = isMuraCorrected ? '#14532d' : '#991b1b';
     ctx.fillText(isMuraCorrected
       ? labText('✓ 已套用 De-Mura LUT（亮度均勻）', '✓ DE-MURA LUT APPLIED (UNIFORM)')
@@ -946,12 +952,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const h = canvasCapsule.height;
     ctx.clearRect(0, 0, w, h);
 
-    // 微膠囊外壁
+    // 微膠囊外壁（上下各留一行給電極標籤，不讓文字壓在膠囊上）
+    const capsuleRy = 78;
     ctx.strokeStyle = 'rgba(196, 165, 116, 0.4)';
     ctx.lineWidth = 3;
     ctx.fillStyle = 'rgba(8, 36, 51, 0.75)';
     ctx.beginPath();
-    ctx.ellipse(w / 2, h / 2, 220, 95, 0, 0, Math.PI * 2);
+    ctx.ellipse(w / 2, h / 2, 220, capsuleRy, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
@@ -961,18 +968,20 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#ff9d5c';
     ctx.fillRect(w / 2 - 200, h - 12, 400, 4);
 
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#c4a574';
-    ctx.fillText(labText('頂部透明電極 (ITO)', 'TOP TRANSPARENT ELECTRODE (ITO)'), w / 2 - 90, 20);
-    ctx.fillStyle = '#ff9d5c';
-    ctx.fillText(labText('底部像素電極（+40V~50V 脈衝）', 'BOTTOM PIXEL ELECTRODE (+40V~50V PULSE)'), w / 2 - 110, h - 18);
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#7a5a22';
+    ctx.fillText(labText('頂部透明電極 (ITO)', 'TOP TRANSPARENT ELECTRODE (ITO)'), w / 2, 24);
+    ctx.fillStyle = '#9a4a12';
+    ctx.fillText(labText('底部像素電極（+40V~50V 脈衝）', 'BOTTOM PIXEL ELECTRODE (+40V~50V PULSE)'), w / 2, h - 18);
+    ctx.textAlign = 'left';
 
     updateEinkPhysics();
 
     // 繪製粒子
     particles.forEach(p => {
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.arc(p.x, h / 2 + (p.y - h / 2) * (capsuleRy / 95), p.radius, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.fill();
       ctx.strokeStyle = '#061925';

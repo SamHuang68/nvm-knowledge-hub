@@ -171,6 +171,37 @@ html[data-language=zh] body [data-lang=zh]{font-style:normal}
 html[data-language=zh] body :is(.roadmap-step-card,.cim-physics-boundary h3) em{font-style:normal}
 html[data-language=zh] body [id$="-verdict"] em{font-style:normal;font-weight:600}
 
+/* 頁首留在版面裡再吸頂。三頁先載入 site-shell.css、後載入 styles.css，頁首變成 fixed，蓋住麵包屑。 */
+html body .site-header{position:sticky}
+/* 手機上各項原本高低差 7px，改為同一條線。 */
+html body .site-breadcrumb{align-items:center}
+html body .site-breadcrumb>:is(a,span,strong){padding-top:0}
+html body .site-breadcrumb>i{margin-top:0}
+
+/* 手機上縮小後看不清、或被壓扁的圖：維持可讀寬度，在圖框內左右滑（沿用 IP 單元圖的做法）。
+   寬度寫在圖框的 --swipe-w；固定高度的畫布另寫 --swipe-h。 */
+.pipeline-phone{display:none}
+@media (max-width:760px){
+html body .hub-swipe{overflow-x:auto!important;overflow-y:hidden!important;height:auto!important;overscroll-behavior-x:contain}
+html body .hub-swipe>:is(svg,canvas){width:var(--swipe-w)!important;min-width:var(--swipe-w)!important;max-width:none!important;touch-action:pan-x pan-y}
+html body .hub-swipe>canvas[style*="height: 100%"]{height:var(--swipe-h)!important}
+html body .hub-swipe::before{content:"左右滑動可看完整圖面";display:block!important;position:sticky;left:0;width:max-content;max-width:100%;padding:4px 10px 8px;color:#3d6079;background:#f8fafc;font:500 12px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html[data-language=en] body .hub-swipe::before{content:"Swipe sideways to see the whole figure"}
+html body .pipeline-flow-wrap>.pipeline-flow-svg{display:none!important}
+html body .pipeline-flow-wrap{padding:12px!important}
+.pipeline-phone{display:grid!important;gap:8px;font-size:13px;line-height:1.55;color:#334155}
+.pipeline-phone>section{border:1px solid var(--gate-line);border-radius:7px;background:var(--gate-bg);padding:12px}
+.pipeline-phone h3{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--gate-ink)}
+.pipeline-phone h3 small{display:block;font-size:13px;font-weight:600;color:#334155}
+.pipeline-phone p{margin:0;padding:8px 10px;border:1px solid var(--gate-line);border-radius:5px;background:#ffffff;font-size:13px;line-height:1.55;color:#334155}
+.pipeline-phone p b{display:block;color:var(--gate-ink)}
+.pipeline-phone p+p{margin-top:8px}
+.pipeline-phone .route{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;gap:4px;margin-top:8px}
+.pipeline-phone .route p{margin:0;height:100%}
+.pipeline-phone :is(.route>i,.down){font-style:normal;font-weight:700;text-align:center;color:#475569}
+.pipeline-phone .rule{margin-top:10px;border:0;background:none;padding:0;font-weight:600;color:var(--gate-ink)}
+}
+
 /* hub-header-fit：字放大後英文頁名會壓到主選單。收掉選單多餘的外距；還是放不下時頁名排成兩行，不裁字。 */
 @media (min-width:1321px){
 html body .site-header .brand{min-width:0!important;max-width:100%!important}
