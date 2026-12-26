@@ -222,7 +222,7 @@ export class SupplyChainTrojanPemSimulator {
     this.container.innerHTML = `
       <div class="trojan-pem-card" style="background: var(--surface, #ffffff); border: 1px solid var(--border-color, #cbd5e1); border-radius: 12px; padding: 24px; color: var(--text-color, #0f172a); font-family: system-ui, -apple-system, sans-serif;">
         <!-- Academic Model Disclaimer Banner -->
-        <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #f59e0b; padding: 8px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; font-size: 11.5px; line-height: 1.5; color: #b45309;">
+        <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #f59e0b; padding: 8px 12px; margin-bottom: 16px; border-radius: 0 4px 4px 0; font-size: 12px; line-height: 1.5; color: #b45309;">
           <span data-lang="zh">⚠️ 示意模擬模型：本工作台參數依據學術文獻（Becker 2013 摻雜木馬、Schlösser 2012 光學發射）與工程假設估算，非量產晶片實測保證。CC EAL 與 NIST 認證屬系統級 TOE 產品評估範疇，不可由儲存介質直接推定。</span>
           <span data-lang="en">⚠️ Exploratory Simulation: Parameters are derived from literature (Becker 2013, Schlösser 2012) and engineering assumptions, not silicon guarantees. CC EAL and NIST certifications apply to system-level TOE products and cannot be inferred from bitcell medium alone.</span>
         </div>
@@ -231,10 +231,10 @@ export class SupplyChainTrojanPemSimulator {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-              <span style="background: #9333ea; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
+              <span style="background: #9333ea; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
                 <span data-lang="zh">零信任供應鏈與光學防禦</span><span data-lang="en">Zero-Trust &amp; Optical Defense</span>
               </span>
-              <span style="color: #047857; font-size: 11px; font-weight: 600;">TEST 91 &amp; EVIDENCE V22</span>
+              <span style="color: #047857; font-size: 12px; font-weight: 600;">TEST 91 &amp; EVIDENCE V22</span>
             </div>
             <h3 style="margin: 0; font-size: 20px; font-weight: 700;">
               <span data-lang="zh">供應鏈硬體木馬、光學側信道 (PEM) 與 PUF 認證模擬工作台</span>
@@ -256,15 +256,15 @@ export class SupplyChainTrojanPemSimulator {
         </div>
 
         <!-- Controls Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; background: #f1f5f9; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; background: #f1f5f9; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
           <!-- Slider 1: Substrate Thickness -->
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">背面薄化矽基板厚度 (d_Si)</span><span data-lang="en">Backside Si Thickness (d_Si)</span></span>
-              <span id="trojan-val-thick" style="color: #7e22ce; font-family: monospace; font-weight: 700;">8.0 μm</span>
+              <span id="trojan-val-thick" style="color: #7e22ce; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">8.0 μm</span>
             </div>
             <input type="range" id="trojan-slide-thick" min="3.0" max="60.0" step="1.0" value="${this.state.substrateThickUm}" aria-label="Substrate Thickness" data-aria-en="Substrate Thickness" data-aria-zh="背面薄化矽基板厚度" style="width: 100%; accent-color: #9333ea;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">3.0 μm (極端薄化)</span><span data-lang="en">3.0 μm (Thinned)</span></span>
               <span><span data-lang="zh">60.0 μm (厚基板)</span><span data-lang="en">60.0 μm (Thick)</span></span>
             </div>
@@ -274,10 +274,10 @@ export class SupplyChainTrojanPemSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">頂層/背面金屬主動遮蔽強度</span><span data-lang="en">Active Shield Attenuation</span></span>
-              <span id="trojan-val-shield" style="color: #7e22ce; font-family: monospace; font-weight: 700;">45 dB</span>
+              <span id="trojan-val-shield" style="color: #7e22ce; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">45 dB</span>
             </div>
             <input type="range" id="trojan-slide-shield" min="0" max="60" step="2" value="${this.state.opticalShieldDb}" aria-label="Shield Attenuation" data-aria-en="Shield Attenuation" data-aria-zh="金屬主動遮蔽強度" style="width: 100%; accent-color: #9333ea;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">0 dB (無屏蔽)</span><span data-lang="en">0 dB (None)</span></span>
               <span><span data-lang="zh">60 dB (軍規屏蔽網)</span><span data-lang="en">60 dB (Mil-Shield)</span></span>
             </div>
@@ -287,10 +287,10 @@ export class SupplyChainTrojanPemSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">硬體木馬植入比例 (PPM)</span><span data-lang="en">Trojan Payload Size (PPM)</span></span>
-              <span id="trojan-val-ppm" style="color: #7e22ce; font-family: monospace; font-weight: 700;">50 ppm</span>
+              <span id="trojan-val-ppm" style="color: #7e22ce; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">50 ppm</span>
             </div>
             <input type="range" id="trojan-slide-ppm" min="10" max="1000" step="10" value="${this.state.trojanPayloadPpm}" aria-label="Trojan Payload Size" data-aria-en="Trojan Payload Size" data-aria-zh="硬體木馬植入比例" style="width: 100%; accent-color: #9333ea;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">10 ppm (微小隱蔽木馬)</span><span data-lang="en">10 ppm (Stealth)</span></span>
               <span><span data-lang="zh">1000 ppm (大負載木馬)</span><span data-lang="en">1000 ppm (Large)</span></span>
             </div>
@@ -311,46 +311,46 @@ export class SupplyChainTrojanPemSimulator {
         </div>
 
         <!-- Metrics Dashboard -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-bottom: 20px;">
           <!-- Metric 1: Optical Emission Leakage (Photons/s) -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">背面光子發射通量 (PEM)</span><span data-lang="en">Backside Photon Flux (PEM)</span>
             </div>
-            <div id="trojan-out-photons" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: monospace;">0.04 ph/s</div>
-            <div id="trojan-out-snspd" style="font-size: 11px; margin-top: 4px; color: #475569;"><span data-lang="zh">SNR &lt; -18 dB (噪聲淹沒)</span><span data-lang="en">SNR &lt; -18 dB (Below Noise)</span></div>
+            <div id="trojan-out-photons" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">0.04 ph/s</div>
+            <div id="trojan-out-snspd" style="font-size: 12px; margin-top: 4px; color: #475569;"><span data-lang="zh">SNR &lt; -18 dB (噪聲淹沒)</span><span data-lang="en">SNR &lt; -18 dB (Below Noise)</span></div>
           </div>
 
           <!-- Metric 2: Trojan Detection Probability -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">硬體木馬偵測捕獲率</span><span data-lang="en">Trojan Detection Prob</span>
             </div>
-            <div id="trojan-out-detect" style="font-size: 18px; font-weight: 700; color: #047857; font-family: monospace;">99.98%</div>
-            <div id="trojan-out-fp" style="font-size: 11px; margin-top: 4px; color: #475569;">FPR &lt; 0.01%</div>
+            <div id="trojan-out-detect" style="font-size: 18px; font-weight: 700; color: #047857; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">99.98%</div>
+            <div id="trojan-out-fp" style="font-size: 12px; margin-top: 4px; color: #475569;">FPR &lt; 0.01%</div>
           </div>
 
           <!-- Metric 3: PUF Inter-Chip Hamming Distance -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">晶片間漢明距離 (Inter-HD)</span><span data-lang="en">Inter-Chip Hamming Distance</span>
             </div>
-            <div id="trojan-out-hd" style="font-size: 18px; font-weight: 700; color: #7e22ce; font-family: monospace;">50.02% (理想)</div>
-            <div id="trojan-out-intra" style="font-size: 11px; margin-top: 4px; color: #475569;">Intra-BER = 0.25%</div>
+            <div id="trojan-out-hd" style="font-size: 18px; font-weight: 700; color: #7e22ce; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">50.02% (理想)</div>
+            <div id="trojan-out-intra" style="font-size: 12px; margin-top: 4px; color: #475569;">Intra-BER = 0.25%</div>
           </div>
 
           <!-- Metric 4: Modeled Protection Margin -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">模型防護餘量評估</span><span data-lang="en">Modeled Protection Margin</span>
             </div>
-            <div id="trojan-out-tier" style="font-size: 18px; font-weight: 700; color: #047857; font-family: monospace;">高防護餘量</div>
-            <div id="trojan-out-rating" style="font-size: 11px; margin-top: 4px;"></div>
+            <div id="trojan-out-tier" style="font-size: 18px; font-weight: 700; color: #047857; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">高防護餘量</div>
+            <div id="trojan-out-rating" style="font-size: 12px; margin-top: 4px;"></div>
           </div>
         </div>
 
         <!-- Dual Canvas Visualizations -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; margin-bottom: 20px;">
           <!-- Canvas 1: TRE Photon Count vs Clock Phase -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -358,10 +358,10 @@ export class SupplyChainTrojanPemSimulator {
                 <span data-lang="zh">圖 1：時間分辨光子發射 (TRE) 時域波形與時鐘鎖相分佈</span>
                 <span data-lang="en">Fig 1: Time-Resolved Emission (TRE) Waveform &amp; Clock Profile</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Picosecond TRE</span>
+              <span style="font-size: 12px; color: #475569;">Picosecond TRE</span>
             </div>
             <canvas id="trojan-canvas-tre" width="460" height="240" style="width: 100%; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 6px;">
               <span><span data-lang="zh">紅峰值：電晶體開關發光</span><span data-lang="en">Red Peak: Switching Emission</span></span>
               <span><span data-lang="zh">紫線：遮蔽後探測噪訊底</span><span data-lang="en">Purple: Shielded Noise Floor</span></span>
             </div>
@@ -374,10 +374,10 @@ export class SupplyChainTrojanPemSimulator {
                 <span data-lang="zh">圖 2：PUF 指紋漢明距離分佈 (Inter vs Intra HD)</span>
                 <span data-lang="en">Fig 2: PUF Fingerprint Hamming Distribution (Inter vs Intra)</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Gaussian PDF</span>
+              <span style="font-size: 12px; color: #475569;">Gaussian PDF</span>
             </div>
             <canvas id="trojan-canvas-puf" width="460" height="240" style="width: 100%; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 6px;">
               <span><span data-lang="zh">綠峰：晶片間隨機性 (50%)</span><span data-lang="en">Green: Inter-Chip (50%)</span></span>
               <span><span data-lang="zh">藍峰：晶片內穩定度 (&lt;1%)</span><span data-lang="en">Blue: Intra-Chip (&lt;1%)</span></span>
             </div>

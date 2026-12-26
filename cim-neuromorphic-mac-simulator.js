@@ -584,7 +584,7 @@ export function initCimMacSimulator() {
     const exportBtn = document.createElement('button');
     exportBtn.id = 'cim-neuromorphic-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #0284c7; background: #f0f9ff; color: #0284c7; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.lang || 'en').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出線阻與 ADC 掃描 CSV' : '📥 Export Wire Resistance / ADC Sweep CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '依目前架構、介質與漂移時間，匯出四種線阻與三種 ADC 解析度的 CSV 掃描' : 'Export four wire resistances and three ADC resolutions using the current architecture, medium and drift time');

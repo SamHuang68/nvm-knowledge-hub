@@ -50,9 +50,9 @@ body.hub-apps-page.specialty-page .hub-auto-table td {
   vertical-align: top;
 }
 body.hub-apps-page.specialty-page .hub-auto-table th {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: .06em;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
+  letter-spacing: min(.06em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   color: #785021;
   background: rgba(248, 250, 252, 0.96);
@@ -66,9 +66,9 @@ body.hub-apps-page.specialty-page .hub-auto-table caption {
 }
 body.hub-apps-page.specialty-page .hub-auto-verify {
   color: #785021;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: .08em;
+  font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
+  font-size: 12px;
+  letter-spacing: min(.08em,var(--hub-track-cap,1em));
 }
 body.hub-apps-page.specialty-page .hub-auto-assume {
   max-width: 72ch;

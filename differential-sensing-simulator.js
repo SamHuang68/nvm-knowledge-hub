@@ -341,7 +341,7 @@ export function initDifferentialSensingSimulator(rootSelector = '#differential-s
     const exportBtn = document.createElement('button');
     exportBtn.id = 'diff-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
+    exportBtn.style.cssText = 'margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); background: #f8fafc; color: #0369a1; cursor: pointer;';
     const isZh = (window.HubLanguage?.get() || document.documentElement.dataset.language || 'zh') === 'zh';
     exportBtn.textContent = isZh ? '📥 匯出差分感測 CSV' : '📥 Export Diff-Sense CSV';
     exportBtn.addEventListener('click', () => {

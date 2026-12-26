@@ -661,7 +661,7 @@ export function initCimAnalogMacSimulator() {
     const exportBtn = document.createElement('button');
     exportBtn.id = 'cim-analog-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'max-width: 100%; min-height: 44px; white-space: normal; line-height: 1.5; margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(2, 132, 199, 0.4); background: #ffffff; color: #0369a1; cursor: pointer;';
+    exportBtn.style.cssText = 'max-width: 100%; min-height: 44px; white-space: normal; line-height: 1.5; margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid rgba(2, 132, 199, 0.4); background: #ffffff; color: #0369a1; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.lang || 'en').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出類比 CiM 參數掃描 CSV' : '📥 Export Analog CiM Parameter Sweep CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '保留目前工作負載與介質，匯出 ADC、溫度及留存時間掃描 CSV' : 'Export the ADC, temperature and retention-time sweep for the current workload and device as CSV');

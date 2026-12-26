@@ -19,7 +19,7 @@
   --rot-warn-line: #b7791f;
   --rot-warn-bg: #fdf1d3;
   --rot-focus: #267997; /* focus ring colour of global-reading-system.css */
-  --rot-mono: "IBM Plex Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+  --rot-mono: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
   --rot-accent: var(--editorial-teal, #006f70);
   --rot-accent-tint: #e6f1f1;
   --rot-accent-line: #99c5c6;
@@ -39,8 +39,8 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
 
 /* Kickers and other labels the shared sheets set at 8-12px. */
 .rot-page :is(.research-label, .research-label span, .research-hero-meta span, .paper-conclusion small, .rot-next .button) { font-size: var(--rot-small); }
-.rot-page .research-hero-meta span { letter-spacing: 0.06em; line-height: 1.5; }
-@media (min-width: 621px) { .rot-page .paper-kicker { font-size: var(--rot-small); letter-spacing: 0.14em; } }
+.rot-page .research-hero-meta span { letter-spacing: min(0.06em,var(--hub-track-cap,1em)); line-height: 1.5; }
+@media (min-width: 621px) { .rot-page .paper-kicker { font-size: var(--rot-small); letter-spacing: min(0.14em,var(--hub-track-cap,1em)); } }
 
 @media (min-width: 60rem) {
   /* heading and lede share the columns of the cards below, so the lede starts where the right card starts */
@@ -130,7 +130,7 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
   color: var(--rot-warn);
   font-size: var(--rot-small);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: min(0.06em,var(--hub-track-cap,1em));
   line-height: 1.5;
   text-transform: uppercase;
   vertical-align: 0.08em;
@@ -186,7 +186,7 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
   color: var(--rot-accent);
   font-size: var(--rot-small);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: min(0.08em,var(--hub-track-cap,1em));
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -490,7 +490,7 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
 .rot-page .source-content h3 a { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
 .rot-page .source-content > p a { font-size: inherit; font-weight: 600; letter-spacing: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .rot-page .source-meta { font-size: var(--rot-small); letter-spacing: 0.04em; line-height: 1.5; }
-.rot-page .source-index span { font-size: var(--rot-small); letter-spacing: 0.08em; }
+.rot-page .source-index span { font-size: var(--rot-small); letter-spacing: min(0.08em,var(--hub-track-cap,1em)); }
 
 /* the shared sheet stacks the cards up to 1180px; two columns fit from 62rem with a narrower index strip */
 @media (min-width: 62rem) and (max-width: 1180px) {

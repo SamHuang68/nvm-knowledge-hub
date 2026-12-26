@@ -18,8 +18,8 @@
 }
 .hub-story-kicker {
   margin: 0 0 8px;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: min(0.16em,var(--hub-track-cap,1em));
   text-transform: uppercase;
   color: var(--hs-copper);
 }
@@ -101,8 +101,8 @@ main > #hub-fail-closed {
 }
 .hub-story-step .n {
   display: block;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: min(0.14em,var(--hub-track-cap,1em));
   color: var(--hs-copper);
   margin-bottom: 6px;
 }
@@ -132,7 +132,7 @@ main > #hub-fail-closed {
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 12px;
-  letter-spacing: .06em;
+  letter-spacing: min(.06em,var(--hub-track-cap,1em));
 }
 .hub-verify-copy:hover { background: rgba(196,165,116,.12); }
 .matrix-row-header.is-dim-hot,
@@ -160,7 +160,7 @@ main > #hub-fail-closed {
   min-height: 140px;
   padding: 16px 18px;
 }
-.hub-life-stage b { color: var(--hs-copper); font-size: 11px; letter-spacing: .14em; display:block; margin-bottom:8px; }
+.hub-life-stage b { color: var(--hs-copper); font-size: 12px; letter-spacing: min(.14em,var(--hub-track-cap,1em)); display:block; margin-bottom:8px; }
 .topology-card.is-on {
   outline: 1px solid rgba(196,165,116,.7);
   box-shadow: 0 0 0 4px rgba(196,165,116,.08);

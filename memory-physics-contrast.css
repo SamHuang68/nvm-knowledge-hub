@@ -101,19 +101,19 @@ html body.memory-physics-page .stat-sub { font-size: 13px; line-height: 1.6; col
 html body.memory-physics-page .f1-stat-bridge .stat-val { overflow-wrap: anywhere; font-size: 1rem !important; }
 .memory-physics-page .f1-reading-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
 .memory-physics-page .f1-reading-routes a { display: flex; flex-direction: column; gap: 9px; padding: 20px; background: #ffffff; border: 1px solid #cddbdc; border-top: 2px solid #006f70; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
-.memory-physics-page .f1-reading-routes small { color: #805828; font: 600 12px/1.5 monospace; }
+.memory-physics-page .f1-reading-routes small { color: #805828; font: 600 12px/1.5 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; }
 .memory-physics-page .f1-reading-routes strong { color: #173b49; font-size: 17px; line-height: 1.4; }
 .memory-physics-page .f1-reading-routes a > span { color: #526a72; font-size: 14px; line-height: 1.7; }
 .memory-physics-page .f1-evidence-links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 18px 0 24px; padding: 12px 18px; border: 1px solid #cddbdc; border-left: 3px solid #006f70; background: #f0f4ef; border-radius: 6px; color: #284853; font-size: 13px; line-height: 1.6; }
-.memory-physics-page .f1-evidence-links b { color: #805828; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-.memory-physics-page .f1-evidence-links a { color: #006f70; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; text-decoration: none; }
+.memory-physics-page .f1-evidence-links b { color: #805828; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-size: 12px; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase; }
+.memory-physics-page .f1-evidence-links a { color: #006f70; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-size: 12px; font-weight: 600; text-decoration: none; }
 .memory-physics-page .f1-evidence-links a:hover { color: #08594f; text-decoration: underline; }
 html body.memory-physics-page :is(a, button, .table-scroll-container):focus-visible { outline: 3px solid #006f70; outline-offset: 4px; }
 html body.memory-physics-page .state-lab-controls button { min-height: 44px !important; }
 html body.memory-physics-page .memory-lane { padding-top: 30px !important; }
 html body.memory-physics-page .lane-title { position: static; width: 100%; margin-bottom: 48px; gap: 16px; align-items: start; }
 html body.memory-physics-page .lane-title b { font-size: 20px; line-height: 1.35; color: #173b49; }
-html body.memory-physics-page .lane-title span { font-size: 10px; line-height: 1.5; text-align: right; color: #805828; }
+html body.memory-physics-page .lane-title span { font-size: 12px; line-height: 1.5; text-align: right; color: #805828; }
 html body.memory-physics-page :is(.taxonomy-wrap, .attack-matrix) { overflow: hidden !important; }
 html body.memory-physics-page .table-scroll-container { overflow-x: auto !important; overscroll-behavior-inline: contain; }
 html body.memory-physics-page :is(.taxonomy-table, .attack-table) { display: table; min-width: 920px; width: 100%; }

@@ -2,14 +2,14 @@
 .nvm-op-reading-key{padding:14px 18px;border-left:4px solid #14777a;background:#eef7f6;font-size:15px;line-height:1.65}
 .nvm-op-variant{margin:30px 0 40px!important;padding:0!important;border-top:2px solid #143e5b}
 .nvm-op-variant>header{padding:18px 0 16px}
-.nvm-op-method{font-size:12px!important;font-weight:700;letter-spacing:.07em;color:#236979!important;margin:0 0 8px!important}
+.nvm-op-method{font-size:12px!important;font-weight:700;letter-spacing:min(.07em,var(--hub-track-cap,1em));color:#236979!important;margin:0 0 8px!important}
 .nvm-op-variant h5,.nvm-patent-guide h4{font-size:23px;line-height:1.4;color:#102f48;margin:0 0 10px}
 .nvm-op-variant>header>p:last-child{font-size:16px;line-height:1.7;max-width:100ch}
 .nvm-op-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .nvm-op-frames[data-frame-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nvm-op-frame{min-width:0;margin:0!important;background:#fff;border:1px solid #b8cbd7;border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
 .nvm-op-frame-heading{display:flex;align-items:flex-start;gap:11px;padding:14px 14px 11px!important;color:#102f48;background:#f0f5f8;border-bottom:1px solid #d3e0e8}
-.nvm-op-frame-heading>span{font:700 15px/1.4 ui-monospace,monospace;padding-top:3px;color:#19697b}
+.nvm-op-frame-heading>span{font:700 15px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;padding-top:3px;color:#19697b}
 .nvm-op-frame-heading h6{font-size:17px;line-height:1.45;font-weight:650;margin:0}
 .nvm-op-drawing{padding:8px 3px;background:white}
 .nvm-op-drawing>svg{display:block;width:100%;height:auto;color:#14334b}
@@ -26,7 +26,7 @@
 .nvm-figure-actions>button:focus-visible,.nvm-figure-actions>a:focus-visible{outline:3px solid #1977a8;outline-offset:3px}
 .nvm-op-legend{display:flex;flex-wrap:wrap;gap:14px 26px;padding:16px 0;margin:0;border-bottom:1px solid #d8e3eb;color:#1e293b}
 .nvm-op-legend>div{display:flex;gap:10px;flex:1 1 250px;align-items:baseline}
-.nvm-op-legend dt{font:700 15px/1.5 ui-monospace,monospace;min-width:25px;color:#0b5277;flex:0 0 auto;white-space:nowrap}
+.nvm-op-legend dt{font:700 15px/1.5 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;min-width:25px;color:#0b5277;flex:0 0 auto;white-space:nowrap}
 .nvm-op-legend dd{margin:0;font-size:14px;line-height:1.65;color:#334155}
 .nvm-op-caveat{font-size:14px!important;line-height:1.65!important;color:#1e293b!important}
 .nvm-op-sources{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:13px;line-height:1.7;padding:8px 0}
@@ -50,7 +50,7 @@
 .nvm-patent-reading p{font-size:16px;line-height:1.75}
 .nvm-patent-callouts{display:block!important;margin:0!important}
 .nvm-patent-callouts>div{padding:11px 0;border-bottom:1px solid #d5e1e9;display:grid;grid-template-columns:100px minmax(0,1fr);gap:15px}
-.nvm-patent-callouts dt{font:700 14px/1.7 ui-monospace,monospace;color:#095b82}
+.nvm-patent-callouts dt{font:700 14px/1.7 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;color:#095b82}
 .nvm-patent-callouts dd{font-size:15px;line-height:1.7;margin:0}
 .nvm-patent-teaser{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:start;border-top:2px solid #234f6b;padding:25px 0 32px;margin:25px 0}
 .nvm-patent-teaser h4{font-size:21px;line-height:1.45;margin:0 0 12px;color:#113e59}
@@ -91,7 +91,7 @@ body .nvm-figure-actions>button,body .nvm-figure-actions>a{min-height:44px}
 .nvm-step-demo{margin:4px 0 24px;padding:20px;border:1px solid #a8c2c8;border-left:4px solid #14777a;background:#f5f9f8;color:#163449;--motion-hold:1200ms}
 .nvm-step-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .nvm-step-head h6{margin:0;font-size:17px;font-weight:650;line-height:1.5;color:#155959}
-.nvm-step-count{font:600 14px/1.5 ui-monospace,monospace;color:#1d5360;white-space:nowrap}
+.nvm-step-count{font:600 14px/1.5 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;color:#1d5360;white-space:nowrap}
 .nvm-step-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .nvm-step-stage{min-width:0;width:100%;max-width:420px;background:#f8fbfd;border:1px solid #c6d9de;overflow:hidden}
 .nvm-step-stage>svg{display:block;width:100%;height:100%;max-height:none;animation:nvm-step-arrive 180ms ease-out}
@@ -104,7 +104,7 @@ body .nvm-figure-actions>button,body .nvm-figure-actions>a{min-height:44px}
 .nvm-step-timeline{display:flex;gap:0;list-style:none;margin:20px 0 16px!important;padding:0!important;border-top:1px solid #a5c0c7}
 .nvm-step-timeline>li{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0;padding:12px 10px 8px;border-top:3px solid transparent;font-size:13px;line-height:1.6;color:#4a6572}
 .nvm-step-timeline>li.is-current{border-top-color:#14777a;color:#163449;background:#e5f1ef;font-weight:600}
-.nvm-step-ordinal{flex-shrink:0;font:650 13px/1.6 ui-monospace,monospace;color:#155959}
+.nvm-step-ordinal{flex-shrink:0;font:650 13px/1.6 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;color:#155959}
 .nvm-step-label{overflow-wrap:anywhere}
 .nvm-step-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px}
 .nvm-step-controls button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.6;min-height:44px;padding:8px 10px;border:1px solid #7a9ca5;border-radius:4px;background:#fff;color:#174b59;cursor:pointer;touch-action:manipulation}
@@ -158,7 +158,7 @@ body .nvm-figure-actions>button,body .nvm-figure-actions>a{min-height:44px}
 .nvm-iso-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .nvm-iso-pivot,.nvm-iso-cuboid{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .nvm-iso-face{position:absolute;left:0;top:0;transform-origin:0 0;border:1px solid rgba(22,51,76,.55);box-sizing:border-box;backface-visibility:hidden}
-.nvm-iso-badge{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;border:1.4px solid #16334c;font:700 11px/1 system-ui,sans-serif;color:#16334c}
+.nvm-iso-badge{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;border:1.4px solid #16334c;font:700 12px/1 system-ui,sans-serif;color:#16334c}
 .nvm-iso-hint{margin:8px 0 0!important;font-size:13px!important;color:#475569!important}
 @media(max-width:600px){.nvm-iso{padding:16px 12px}.nvm-iso-stage{height:300px}}
 @media print{.nvm-iso-3d,.nvm-iso-3d-toggle{display:none!important}}

@@ -72,9 +72,9 @@
       position: fixed !important; top: -120px !important; left: 16px !important;
       z-index: 10000 !important; padding: 12px 20px !important;
       background: #b08a5b !important; color: #0f172a !important;
-      font-family: 'IBM Plex Mono', monospace !important;
+      font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
       font-size: 13px !important; font-weight: 800 !important;
-      letter-spacing: 0.05em !important; text-transform: uppercase !important;
+      letter-spacing: min(0.05em,var(--hub-track-cap,1em)) !important; text-transform: uppercase !important;
       text-decoration: none !important; border: 2px solid #c4a574 !important;
       border-radius: 4px !important;
       box-shadow: 0 10px 25px rgba(248, 250, 252, 0.96), 0 0 20px rgba(176,138,91,0.4) !important;
@@ -107,15 +107,15 @@
       display: flex; flex-direction: column; line-height: 1;
     }
     .site-header .brand-copy strong {
-      font: 800 16px/1 'IBM Plex Mono', monospace; color: #0f172a; letter-spacing: 0.05em;
+      font: 800 16px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; letter-spacing: min(0.05em,var(--hub-track-cap,1em));
     }
     .site-header .brand-copy small {
-      font: 700 8.5px/1 'IBM Plex Mono', monospace; color: #785021; letter-spacing: 0.12em;
+      font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; letter-spacing: min(0.12em,var(--hub-track-cap,1em));
     }
     .site-header .brand-section {
       padding: 3px 8px; border-radius: 4px;
       background: rgba(196, 165, 116, 0.1); border: 1px solid rgba(196, 165, 116, 0.25);
-      font: 700 10px/1 'IBM Plex Mono', monospace; color: #785021; letter-spacing: 0.06em;
+      font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; letter-spacing: min(0.06em,var(--hub-track-cap,1em));
     }
     @media (max-width: 640px) {
       html body .site-header a.brand { gap: 8px !important; min-width: 0; }
@@ -148,7 +148,7 @@
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
     .primary-nav a {
-      padding: 6px 12px; font: 600 11px/1.2 'IBM Plex Mono', monospace;
+      padding: 6px 12px; font: 600 12px/1.2 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;
       color: #334155; text-decoration: none; border-radius: 4px;
       transition: all 0.2s ease;
     }

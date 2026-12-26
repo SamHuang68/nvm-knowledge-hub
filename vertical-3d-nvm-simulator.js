@@ -553,7 +553,7 @@ export function initVertical3dSimulator(rootSelector = '#vertical-3d-simulator-r
     const exportBtn = document.createElement('button');
     exportBtn.id = 'vert3d-export-csv-btn';
     exportBtn.type = 'button';
-    exportBtn.style.cssText = 'max-width: 100%; min-height: 44px; white-space: normal; line-height: 1.5; margin-top: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; border: 1px solid #7c3aed; background: #f5f3ff; color: #7c3aed; cursor: pointer;';
+    exportBtn.style.cssText = 'max-width: 100%; min-height: 44px; white-space: normal; line-height: 1.5; margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #7c3aed; background: #f5f3ff; color: #7c3aed; cursor: pointer;';
     const isZhLang = (window.HubLanguage?.get() || document.documentElement.lang || 'en').startsWith('zh');
     exportBtn.textContent = isZhLang ? '📥 匯出 3D 層數掃描 CSV' : '📥 Export 3D Tier-Count Sweep CSV';
     exportBtn.setAttribute('aria-label', isZhLang ? '保留目前導體、厚度與陣列長度，匯出 32 至 256 層的 RC 延遲掃描 CSV' : 'Export the 32-to-256-tier RC delay sweep with the current conductor, thickness and array length as CSV');

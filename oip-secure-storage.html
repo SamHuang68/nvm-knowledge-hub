@@ -193,7 +193,7 @@
         <div id="puf-reconstruction-root" class="panel puf-simulator-container" style="margin: 1.5rem 0; background: #ffffff; border: 1px solid rgba(196, 165, 116, 0.4); border-radius: 8px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; border-bottom: 1px solid rgba(226, 232, 240, 0.8); padding-bottom: 0.75rem;">
             <div>
-              <span style="font: 700 11px/1 'IBM Plex Mono', monospace; color: #785021; letter-spacing: 0.08em; text-transform: uppercase;">
+              <span style="font: 700 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #785021; letter-spacing: min(0.08em,var(--hub-track-cap,1em)); text-transform: uppercase;">
                 <span data-lang="zh">互動晶片實驗室 · PUF 金鑰重建與誤碼極限</span>
                 <span data-lang="en">INTERACTIVE LAB · SRAM PUF RECONSTRUCTION BOUNDS</span>
               </span>
@@ -202,16 +202,16 @@
                 <span data-lang="en">SRAM PUF Native BER &amp; BCH Helper Data Syndrome Simulator</span>
               </h3>
             </div>
-            <span id="puf-grade-badge" class="puf-badge secure" style="font: 700 11px 'IBM Plex Mono', monospace; padding: 4px 10px; border-radius: 4px; background: rgba(21, 128, 61, 0.1); color: #15803d; border: 1px solid rgba(21, 128, 61, 0.2);">
+            <span id="puf-grade-badge" class="puf-badge secure" style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; padding: 4px 10px; border-radius: 4px; background: rgba(21, 128, 61, 0.1); color: #15803d; border: 1px solid rgba(21, 128, 61, 0.2);">
               <span data-lang="zh">教學試算 · 等待計算</span><span data-lang="en">Illustrative Estimate · Pending Calculation</span>
             </span>
           </div>
 
           <p class="model-boundary" id="puf-model-assumptions"><span data-lang="zh">教學模型 2026-10-08：BER 基準 3.8%、溫度係數 0.45、老化係數 0.012、每單元最小熵 0.82 bit 皆為既有假設，非產品規格或量測。BCH 以 n=128、k≈128−7t 及獨立誤碼近似；t≥19 超出此簡化模型，保留輸入並顯示無法試算。FER 比較門檻 10⁻⁶／10⁻³ 不是 AEC-Q100 或密碼安全認證；機率數值下限 10⁻¹⁵ 為顯示截斷。HKDF 不會增加原有熵，實際碼、誤碼相關性與洩漏須另驗證。</span><span data-lang="en">Illustrative model 2026-10-08: baseline BER 3.8%, temperature coefficient 0.45, aging coefficient 0.012 and 0.82 bit min-entropy per cell are existing assumptions, not product specifications or measurements. BCH uses n=128, k≈128−7t and independent errors; t≥19 is outside this approximation, so the input remains available with no estimate. FER thresholds 10⁻⁶/10⁻³ are not AEC-Q100 or cryptographic certification; 10⁻¹⁵ is a display floor. HKDF does not increase entropy; validate the actual code, error correlation and leakage.</span></p>
           <!-- Controls Grid -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; margin-bottom: 1.25rem;">
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">操作接面結溫 (Junction Temp):</span><span data-lang="en">JUNCTION TEMP (Tj):</span></span>
                 <span id="puf-temp-val" style="color: #785021; font-weight: 700;">25 °C</span>
               </div>
@@ -219,7 +219,7 @@
             </div>
 
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">NBTI/PBTI 老化時間 (Aging):</span><span data-lang="en">NBTI/PBTI AGING:</span></span>
                 <span id="puf-age-val" style="color: #785021; font-weight: 700;">0 Yrs</span>
               </div>
@@ -227,7 +227,7 @@
             </div>
 
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">BCH 容錯更正力 (Capability t):</span><span data-lang="en">BCH CAPACITY (t / 128b):</span></span>
                 <span id="puf-ecc-val" style="color: #785021; font-weight: 700;">12 bits / 128b</span>
               </div>
@@ -235,10 +235,10 @@
             </div>
 
             <div>
-              <label for="puf-keybits-select" style="display: block; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <label for="puf-keybits-select" style="display: block; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span data-lang="zh">根金鑰長度 (Root Key Bits):</span><span data-lang="en">ROOT KEY LENGTH:</span>
               </label>
-              <select id="puf-keybits-select" aria-label="Root Key Length" data-aria-en="Root Key Length" data-aria-zh="根金鑰長度" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 11px 'IBM Plex Mono', monospace; color: #0f172a; background: #f8fafc;">
+              <select id="puf-keybits-select" aria-label="Root Key Length" data-aria-en="Root Key Length" data-aria-zh="根金鑰長度" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
                 <option value="128">128-bit AES Root Key</option>
                 <option value="256" selected>256-bit AES / ECC Root Key</option>
               </select>
@@ -246,33 +246,33 @@
           </div>
 
           <!-- Telemetry KPI Strip -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 1.25rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-              <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+              <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
                 <span data-lang="zh">原生誤碼率 (BER)</span><span data-lang="en">NATIVE BER</span>
               </div>
-              <div id="puf-ber-display" style="font: 700 18px 'IBM Plex Mono', monospace; color: #b45309; margin-top: 4px;">—</div>
+              <div id="puf-ber-display" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309; margin-top: 4px;">—</div>
             </div>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-              <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+              <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
                 <span data-lang="zh">金鑰重建失敗率 (FER)</span><span data-lang="en">KEY FAILURE (FER)</span>
               </div>
-              <div id="puf-fer-display" style="font: 700 18px 'IBM Plex Mono', monospace; color: #15803d; margin-top: 4px;">—</div>
+              <div id="puf-fer-display" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #15803d; margin-top: 4px;">—</div>
             </div>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-              <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+              <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
                 <span data-lang="zh">輔助資料儲存需求</span><span data-lang="en">HELPER DATA SIZE</span>
               </div>
-              <div id="puf-helper-display" style="font: 700 18px 'IBM Plex Mono', monospace; color: #0f172a; margin-top: 4px;">—</div>
+              <div id="puf-helper-display" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; margin-top: 4px;">—</div>
             </div>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-              <div style="font: 600 10px/1 'IBM Plex Mono', monospace; color: #64748b; text-transform: uppercase;">
+              <div style="font: 600 12px/1 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; text-transform: uppercase;">
                 <span data-lang="zh">殘餘最小熵 (Min-Entropy)</span><span data-lang="en">RESIDUAL ENTROPY</span>
               </div>
-              <div id="puf-entropy-display" style="font: 700 18px 'IBM Plex Mono', monospace; color: #2563eb; margin-top: 4px;">—</div>
+              <div id="puf-entropy-display" style="font: 700 18px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #2563eb; margin-top: 4px;">—</div>
             </div>
           </div>
 
@@ -282,7 +282,7 @@
           </div>
 
           <!-- Verdict Callout -->
-          <div id="puf-verdict-summary" class="model-boundary" style="font-size: 11.5px; line-height: 1.5; color: #334155; margin: 0;" aria-live="polite">
+          <div id="puf-verdict-summary" class="model-boundary" style="font-size: 12px; line-height: 1.5; color: #334155; margin: 0;" aria-live="polite">
             <span data-lang="zh">待依所選條件試算；不代表產品規格或資格驗證。</span><span data-lang="en">Estimate pending for the selected assumptions; not product specifications or qualification.</span>
           </div>
         </div>
@@ -330,10 +330,10 @@
             <span data-lang="zh">本工作台之 CTE 熱失配剪切應力、微凸塊寄生 RC 讀取延遲與垂直熱阻估算為基於一階解析力學與熱流公式之數值示意模型，非代工廠或 OSAT 認證之簽核規範。真實 3D 封裝晶粒可靠度受底部填膠 (Underfill) 流動性、焊點共平面度及完整 3D 有限元素 (FEA) 模擬檢驗判定。</span>
             <span data-lang="en">The CTE mismatch shear stress, micro-bump parasitic RC delay, and vertical thermal resistance in this workbench are schematic numerical models based on first-order analytical mechanics, rather than official foundry or OSAT sign-off specifications. Physical 3D chiplet reliability depends on underfill flow integrity, bump coplanarity, and full 3D FEA thermomechanical simulation.</span>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; margin-bottom: 16px;">
             <!-- Packaging Preset Selection -->
             <div>
-              <label for="chiplet-preset-select" style="display: block; font: 600 11px/1.4 'IBM Plex Mono', monospace; color: #0369a1; margin-bottom: 6px;">
+              <label for="chiplet-preset-select" style="display: block; font: 600 12px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; margin-bottom: 6px;">
                 <span data-lang="zh">先進封裝異質整合架構 (Packaging Architecture Preset):</span>
                 <span data-lang="en">Packaging Architecture Preset:</span>
               </label>
@@ -347,7 +347,7 @@
 
             <!-- Topology Selection -->
             <div>
-              <label for="chiplet-topology-select" style="display: block; font: 600 11px/1.4 'IBM Plex Mono', monospace; color: #0369a1; margin-bottom: 6px;">
+              <label for="chiplet-topology-select" style="display: block; font: 600 12px/1.4 IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; margin-bottom: 6px;">
                 <span data-lang="zh">小晶粒 eNVM 拓撲層級 (Chiplet eNVM Topology):</span>
                 <span data-lang="en">Chiplet eNVM Topology:</span>
               </label>
@@ -361,9 +361,9 @@
           </div>
 
           <!-- Physical Sliders -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: #ffffff; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; background: #ffffff; padding: 14px; border-radius: 6px; margin-bottom: 16px;">
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">頂層算力晶粒熱功耗</span><span data-lang="en">Compute Die Power</span></span>
                 <span id="chiplet-power-val" style="color: #b45309;">120 W</span>
               </div>
@@ -371,7 +371,7 @@
             </div>
 
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">D2D 互連走線長度</span><span data-lang="en">D2D Trace Length</span></span>
                 <span id="chiplet-length-val" style="color: #0369a1;">3.5 mm</span>
               </div>
@@ -379,7 +379,7 @@
             </div>
 
             <div>
-              <div style="display: flex; justify-content: space-between; font: 600 11px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                 <span><span data-lang="zh">熱循環溫差 ΔT</span><span data-lang="en">Thermal Delta ΔT</span></span>
                 <span id="chiplet-deltat-val" style="color: #047857;">ΔT = 110°C</span>
               </div>
@@ -388,38 +388,38 @@
           </div>
 
           <!-- Real-time Metric Badges -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; margin-bottom: 16px;">
             <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-              <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">接面總溫升 Tj</span><span data-lang="en">Junction Temp Tj</span></div>
-              <div id="chiplet-metric-temp" style="font: 700 14px 'IBM Plex Mono', monospace; color: #047857;">68.2 °C</div>
+              <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">接面總溫升 Tj</span><span data-lang="en">Junction Temp Tj</span></div>
+              <div id="chiplet-metric-temp" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">68.2 °C</div>
             </div>
             <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-              <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">界面剪切應力 τ</span><span data-lang="en">Shear Stress τ</span></div>
-              <div id="chiplet-metric-stress" style="font: 700 14px 'IBM Plex Mono', monospace; color: #0369a1;">84.5 MPa</div>
+              <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">界面剪切應力 τ</span><span data-lang="en">Shear Stress τ</span></div>
+              <div id="chiplet-metric-stress" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">84.5 MPa</div>
             </div>
             <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-              <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">端到端讀取延遲</span><span data-lang="en">Read Latency</span></div>
-              <div id="chiplet-metric-latency" style="font: 700 14px 'IBM Plex Mono', monospace; color: #b45309;">5.12 ns</div>
+              <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">端到端讀取延遲</span><span data-lang="en">Read Latency</span></div>
+              <div id="chiplet-metric-latency" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;">5.12 ns</div>
             </div>
             <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
-              <div style="font: 600 10px 'IBM Plex Mono', monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">異質整合綜合評分</span><span data-lang="en">Packaging Score</span></div>
-              <div id="chiplet-metric-score" style="font: 700 14px 'IBM Plex Mono', monospace; color: #047857;">92 / 100</div>
+              <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">異質整合綜合評分</span><span data-lang="en">Packaging Score</span></div>
+              <div id="chiplet-metric-score" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">92 / 100</div>
             </div>
           </div>
 
           <!-- Canvas Visualizer with Dual Mode Switcher -->
           <div style="background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; margin-bottom: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-              <h3 style="font: 600 12px 'IBM Plex Mono', monospace; color: #0369a1; margin: 0;">
+              <h3 style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; margin: 0;">
                 <span data-lang="zh">3D 封裝第一性原理物理曲線 (Packaging Profile)</span>
                 <span data-lang="en">3D Packaging Physical Profiles</span>
               </h3>
               <div style="display: flex; gap: 6px;">
-                <button type="button" id="chiplet-mode-thermal-btn" class="active" aria-label="Switch to Power vs Junction Temp and Thermal Stress chart" data-aria-en="Switch to Power vs Junction Temp and Thermal Stress chart" data-aria-zh="切換為熱功耗與接面溫升及熱應力圖表" style="padding: 4px 8px; background: rgba(56, 189, 248, 0.15); color: #0369a1; border: 1px solid #38bdf8; border-radius: 4px; font: 600 11px sans-serif; cursor: pointer;">
+                <button type="button" id="chiplet-mode-thermal-btn" class="active" aria-label="Switch to Power vs Junction Temp and Thermal Stress chart" data-aria-en="Switch to Power vs Junction Temp and Thermal Stress chart" data-aria-zh="切換為熱功耗與接面溫升及熱應力圖表" style="padding: 4px 8px; background: rgba(56, 189, 248, 0.15); color: #0369a1; border: 1px solid #38bdf8; border-radius: 4px; font: 600 12px sans-serif; cursor: pointer;">
                   <span data-lang="zh">熱功耗 vs 接面溫升/應力</span>
                   <span data-lang="en">Power vs Temp/Stress</span>
                 </button>
-                <button type="button" id="chiplet-mode-latency-btn" aria-label="Switch to Trace Length vs Read Latency chart" data-aria-en="Switch to Trace Length vs Read Latency chart" data-aria-zh="切換為走線長度與讀取延遲圖表" style="padding: 4px 8px; background: rgba(255, 255, 255, 0.06); color: #475569; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; font: 600 11px sans-serif; cursor: pointer;">
+                <button type="button" id="chiplet-mode-latency-btn" aria-label="Switch to Trace Length vs Read Latency chart" data-aria-en="Switch to Trace Length vs Read Latency chart" data-aria-zh="切換為走線長度與讀取延遲圖表" style="padding: 4px 8px; background: rgba(255, 255, 255, 0.06); color: #475569; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px; font: 600 12px sans-serif; cursor: pointer;">
                   <span data-lang="zh">走線長度 vs 讀取延遲</span>
                   <span data-lang="en">Length vs Read Latency</span>
                 </button>

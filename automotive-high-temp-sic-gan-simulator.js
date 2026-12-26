@@ -264,10 +264,10 @@ export class AutomotiveHighTempSicGanSimulator {
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-              <span style="background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
+              <span style="background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
                 <span data-lang="zh">功率電子與高溫物理</span><span data-lang="en">Power Electronics &amp; High-Tj Physics</span>
               </span>
-              <span style="color: #047857; font-size: 11px; font-weight: 600;">TEST 90 COMPLIANT</span>
+              <span style="color: #047857; font-size: 12px; font-weight: 600;">TEST 90 COMPLIANT</span>
             </div>
             <h3 style="margin: 0; font-size: 20px; font-weight: 700;">
               <span data-lang="zh">車規極限高溫 (175°C~250°C) SiC / GaN 功率整合 eNVM 模擬工作台</span>
@@ -294,10 +294,10 @@ export class AutomotiveHighTempSicGanSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">功率開關常態結溫 (T_j)</span><span data-lang="en">Normal Junction Temp (T_j)</span></span>
-              <span id="sic-val-temp" style="color: #b91c1c; font-family: monospace; font-weight: 700;">175 °C</span>
+              <span id="sic-val-temp" style="color: #b91c1c; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">175 °C</span>
             </div>
             <input type="range" id="sic-slide-temp" min="125" max="250" step="5" value="${this.state.junctionTemp}" aria-label="Junction Temperature" data-aria-en="Junction Temperature" data-aria-zh="功率開關常態結溫" style="width: 100%; margin: 0; accent-color: #dc2626;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">125°C (車規 Grade 1)</span><span data-lang="en">125°C (Grade 1)</span></span>
               <span><span data-lang="zh">250°C (極限高溫)</span><span data-lang="en">250°C (Extreme Tj)</span></span>
             </div>
@@ -307,10 +307,10 @@ export class AutomotiveHighTempSicGanSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">短路/故障突波結溫 (T_surge)</span><span data-lang="en">Surge Peak Temp (T_surge)</span></span>
-              <span id="sic-val-surge" style="color: #b91c1c; font-family: monospace; font-weight: 700;">200 °C</span>
+              <span id="sic-val-surge" style="color: #b91c1c; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">200 °C</span>
             </div>
             <input type="range" id="sic-slide-surge" min="140" max="280" step="5" value="${this.state.surgeTemp}" aria-label="Surge Peak Temp" data-aria-en="Surge Peak Temp" data-aria-zh="短路故障突波結溫" style="width: 100%; margin: 0; accent-color: #dc2626;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">140°C (輕微突波)</span><span data-lang="en">140°C (Mild)</span></span>
               <span><span data-lang="zh">280°C (短路雪崩)</span><span data-lang="en">280°C (Severe)</span></span>
             </div>
@@ -320,10 +320,10 @@ export class AutomotiveHighTempSicGanSimulator {
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
               <span style="font-weight: 600;"><span data-lang="zh">高壓母線電壓 (V_bus)</span><span data-lang="en">DC Bus Voltage (V_bus)</span></span>
-              <span id="sic-val-vbus" style="color: #b91c1c; font-family: monospace; font-weight: 700;">800 V</span>
+              <span id="sic-val-vbus" style="color: #b91c1c; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">800 V</span>
             </div>
             <input type="range" id="sic-slide-vbus" min="300" max="1200" step="50" value="${this.state.busVoltage}" aria-label="DC Bus Voltage" data-aria-en="DC Bus Voltage" data-aria-zh="高壓母線電壓" style="width: 100%; margin: 0; accent-color: #dc2626;">
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #6b7280;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">300V (400V 系統)</span><span data-lang="en">300V (400V Sys)</span></span>
               <span><span data-lang="zh">1200V (超高壓 SiC)</span><span data-lang="en">1200V (High SiC)</span></span>
             </div>
@@ -344,41 +344,41 @@ export class AutomotiveHighTempSicGanSimulator {
         </div>
 
         <!-- Metrics Dashboard -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-bottom: 20px;">
           <!-- Metric 1: Retention Lifetime -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">常態結溫資料留存壽命</span><span data-lang="en">Retention Lifetime @ Tj</span>
             </div>
-            <div id="sic-out-lifetime" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: monospace;">> 20 年</div>
-            <div id="sic-out-arrhenius-af" style="font-size: 11px; margin-top: 4px; color: #475569;">AF = 1.0x</div>
+            <div id="sic-out-lifetime" style="font-size: 18px; font-weight: 700; color: #0369a1; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">> 20 年</div>
+            <div id="sic-out-arrhenius-af" style="font-size: 12px; margin-top: 4px; color: #475569;">AF = 1.0x</div>
           </div>
 
           <!-- Metric 2: Thermal Stability Factor / BER -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">熱能障穩定度 (Δ / BER)</span><span data-lang="en">Thermal Barrier (Δ / BER)</span>
             </div>
-            <div id="sic-out-barrier" style="font-size: 18px; font-weight: 700; color: #047857; font-family: monospace;">Δ > 65 (穩固)</div>
-            <div id="sic-out-ber" style="font-size: 11px; margin-top: 4px; color: #475569;">BER < 1e-15</div>
+            <div id="sic-out-barrier" style="font-size: 18px; font-weight: 700; color: #047857; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">Δ > 65 (穩固)</div>
+            <div id="sic-out-ber" style="font-size: 12px; margin-top: 4px; color: #475569;">BER < 1e-15</div>
           </div>
 
           <!-- Metric 3: Differential Sense Margin -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">高溫差動讀出感測裕度</span><span data-lang="en">Diff Sense Margin (ΔI_sense)</span>
             </div>
-            <div id="sic-out-margin" style="font-size: 18px; font-weight: 700; color: #b45309; font-family: monospace;">18.5 μA</div>
-            <div id="sic-out-snr" style="font-size: 11px; margin-top: 4px; color: #475569;">SNR = 28.4 dB</div>
+            <div id="sic-out-margin" style="font-size: 18px; font-weight: 700; color: #b45309; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">18.5 μA</div>
+            <div id="sic-out-snr" style="font-size: 12px; margin-top: 4px; color: #475569;">SNR = 28.4 dB</div>
           </div>
 
           <!-- Metric 4: DESAT Readout Fault Latency -->
           <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px;">
-            <div style="font-size: 11px; color: #475569; margin-bottom: 2px;">
+            <div style="font-size: 12px; color: #475569; margin-bottom: 2px;">
               <span data-lang="zh">DESAT 短路保護讀出延遲</span><span data-lang="en">DESAT Trip Readout Latency</span>
             </div>
-            <div id="sic-out-latency" style="font-size: 18px; font-weight: 700; color: #047857; font-family: monospace;">42 ns</div>
-            <div id="sic-out-rating" style="font-size: 11px; margin-top: 4px;"></div>
+            <div id="sic-out-latency" style="font-size: 18px; font-weight: 700; color: #047857; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">42 ns</div>
+            <div id="sic-out-rating" style="font-size: 12px; margin-top: 4px;"></div>
           </div>
         </div>
 
@@ -391,10 +391,10 @@ export class AutomotiveHighTempSicGanSimulator {
                 <span data-lang="zh">圖 1：高溫 Arrhenius 留存壽命對數衰減曲線 (125°C ~ 250°C)</span>
                 <span data-lang="en">Fig 1: Arrhenius Retention Log Lifetime vs Junction Temp</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Arrhenius Model</span>
+              <span style="font-size: 12px; color: #475569;">Arrhenius Model</span>
             </div>
             <canvas id="sic-canvas-arrhenius" width="460" height="240" style="width: 100%; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 6px;">
               <span><span data-lang="zh">紅虛線：車規 15 年門檻</span><span data-lang="en">Red Dash: 15-Year Baseline</span></span>
               <span><span data-lang="zh">彩線：eNVM 活化能推算壽命</span><span data-lang="en">Color: Simulated Ea Lifetime</span></span>
             </div>
@@ -407,10 +407,10 @@ export class AutomotiveHighTempSicGanSimulator {
                 <span data-lang="zh">圖 2：高溫讀出感測窗 ΔI_sense 與 DESAT 保護安全邊界</span>
                 <span data-lang="en">Fig 2: Diff Sense Margin &amp; DESAT Protection Safety Boundary</span>
               </span>
-              <span style="font-size: 10px; color: #475569;">Sense Window</span>
+              <span style="font-size: 12px; color: #475569;">Sense Window</span>
             </div>
             <canvas id="sic-canvas-sense" width="460" height="240" style="width: 100%; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 6px;">
               <span><span data-lang="zh">綠虛線：DESAT 判定閾值 (5μA)</span><span data-lang="en">Green Dash: DESAT Trip (5μA)</span></span>
               <span><span data-lang="zh">曲線：高溫讀取信號窗退化</span><span data-lang="en">Curve: High-T Window Decay</span></span>
             </div>
