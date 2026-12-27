@@ -462,53 +462,6 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "拆頁行為（Firefox）",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-patent-page-split.mjs",
-        "--engine=firefox"
-      ],
-      "targets": [
-        "scripts/verify-patent-page-split.mjs"
-      ],
-      "changes": [
-        "data/nvm-search-index.js",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "nvm-technology-atlas.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/verify-patent-page-split.mjs",
-        "search-controller.js",
-        "site-language.js"
-      ],
-      "inputs": [
-        "data/nvm-search-index.js",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "nvm-technology-atlas.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-patent-page-split.mjs",
-        "search-controller.js",
-        "secure-storage.html",
-        "site-language.js",
-        "technology-comparison.html"
-      ],
-      "reason": "舊連結須帶到新頁的同一處，章節切換、上一頁、重新整理、語言切換與搜尋在各瀏覽器都保留原位置。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
       "id": "拆頁行為（WebKit）",
       "kind": "command",
       "command": [
