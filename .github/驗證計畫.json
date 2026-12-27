@@ -2,9 +2,638 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "ce27e975b037f6ed253d9ef71a6d75db55c17c14",
+  "baseCommit": "94e3421bf1504af068fbf45457efa2cf23237800",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "demura-lut-calculator.js",
+        "iot-subthreshold-ser-simulator.js",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-retired-claims.mjs",
+        "space-radiation-hardening-simulator.js"
+      ],
+      "inputs": [
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "demura-lut-calculator.js",
+        "iot-subthreshold-ser-simulator.js",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-retired-claims.mjs",
+        "space-radiation-hardening-simulator.js"
+      ],
+      "reason": "確認修改的試算器、資料檔與新檢查腳本都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "demura-lut-calculator.js",
+        "iot-mcu-envm.html",
+        "iot-subthreshold-ser-simulator.js",
+        "memory-physics.html",
+        "package.json",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-retired-claims.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "demura-lut-calculator.js",
+        "iot-mcu-envm.html",
+        "iot-subthreshold-ser-simulator.js",
+        "memory-physics.html",
+        "package.json",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-retired-claims.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/index.html"
+      ],
+      "reason": "已查證不成立的說法、只指到首頁的來源與錯誤的中文代碼判斷都不得再出現。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "技術全景產物一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html"
+      ],
+      "inputs": [
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-industry-research-en.json",
+        "data/nvm-industry-research.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/ai-media-notes.mjs",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/hub-shared-styles.mjs",
+        "scripts/nvm-bitcell-figures.mjs",
+        "scripts/nvm-ememory-ip-diagrams.mjs",
+        "scripts/nvm-emerging-ip-diagrams.mjs",
+        "scripts/nvm-engineering-diagrams-ui.mjs",
+        "scripts/nvm-impinj-ip-diagrams.mjs",
+        "scripts/nvm-industry-research-ui.mjs",
+        "scripts/nvm-ip-curriculum-ui.mjs",
+        "scripts/nvm-isometric-diagrams.mjs",
+        "scripts/nvm-rewrite-cycle.mjs",
+        "scripts/nvm-supplement-ip-diagrams.mjs",
+        "scripts/nvm-synopsys-otp-diagrams.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/nvm-ymc-ip-diagrams.mjs",
+        "scripts/split-atlas-diagrams.mjs",
+        "scripts/跨章節引用同步.mjs"
+      ],
+      "reason": "來源卡與比較資料修改後，技術全景、知識資料與搜尋索引都由產生器重建且一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/offline-manifest.js",
+        "demura-lut-calculator.js",
+        "iot-mcu-envm.html",
+        "iot-subthreshold-ser-simulator.js",
+        "memory-physics.html",
+        "package-lock.json",
+        "package.json",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "data/offline-manifest.js",
+        "demura-lut-calculator.js",
+        "iot-mcu-envm.html",
+        "iot-subthreshold-ser-simulator.js",
+        "memory-physics.html",
+        "package-lock.json",
+        "package.json",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/build-offline-manifest.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的頁面與程式都已更新離線清單的內容版本。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-bilingual-purity.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "中英文句子一起修改後，兩種語言沒有混用。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "站內路由與連結",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/check-site-ia.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過文字的頁面，站內連結與錨點仍然有效。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package.json",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package.json",
+        "scripts/check-release-gates.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "版本與頁面仍符合發布條件。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "IoT 軟錯誤模型",
+      "kind": "command",
+      "command": [
+        "node",
+        "tests/test-iot-subthreshold-ser.test.mjs"
+      ],
+      "targets": [
+        "tests/test-iot-subthreshold-ser.test.mjs"
+      ],
+      "changes": [
+        "iot-subthreshold-ser-simulator.js"
+      ],
+      "inputs": [
+        "iot-subthreshold-ser-simulator.js",
+        "tests/test-iot-subthreshold-ser.test.mjs"
+      ],
+      "reason": "說明文字修改後，軟錯誤模型的計算結果不變。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "試算模型",
+      "kind": "command",
+      "command": [
+        "node",
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "targets": [
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "changes": [
+        "bcd-trimming-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "demura-lut-calculator.js",
+        "iot-subthreshold-ser-simulator.js",
+        "puf-nist-randomness-evaluator.js",
+        "rad-hard-nvm-simulator.js",
+        "space-radiation-hardening-simulator.js"
+      ],
+      "inputs": [
+        "advanced-finfet-gaa-simulator.js",
+        "advanced-packaging-pdks-simulator.js",
+        "ai-chiplet-ucie-interconnect-simulator.js",
+        "attack-resistance-evaluator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "bcd-trimming-simulator.js",
+        "bspdn-backside-power-thermal-simulator.js",
+        "bspdn-envm-ir-drop-simulator.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cim-analog-mac-simulator.js",
+        "cim-efficiency-calculator.js",
+        "cim-neuromorphic-mac-simulator.js",
+        "cim-nn-accuracy-degradation-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-photonic-thermal-tuning-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "cryogenic-nvm-physics-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "demura-lut-calculator.js",
+        "differential-sensing-simulator.js",
+        "dpa-cpa-leakage-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "gaa-nanosheet-tunneling-leakage-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-subthreshold-ser-simulator.js",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "ip-architect-ate-test-cost-calculator.js",
+        "ip-architect-macro-overhead-calculator.js",
+        "mcu-vector-patch-simulator.js",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "pqc-key-storage-simulator.js",
+        "pqc-lfi-laser-fault-injection-simulator.js",
+        "pqc-rot-budget-calculator.js",
+        "pqc-rot-dpa-simulator.js",
+        "puf-nist-randomness-evaluator.js",
+        "puf-reconstruction-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "space-radiation-hardening-simulator.js",
+        "sram-yield-bira-simulator.js",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "supply-chain-hardware-trojan-pem-simulator.js",
+        "tddb-weibull-simulator.js",
+        "tests/test-physics-robustness.test.mjs",
+        "tunneling-breakdown-simulator.js",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "說明文字修改後，各試算模型的計算結果不變。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "資料來源與模型判讀",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證資料來源與模型判讀.mjs"
+      ],
+      "targets": [
+        "scripts/驗證資料來源與模型判讀.mjs"
+      ],
+      "changes": [
+        "demura-lut-calculator.js",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "demura-lut-calculator.js",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證資料來源與模型判讀.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html"
+      ],
+      "reason": "在瀏覽器確認受影響頁面的來源說明與模型文字正常顯示。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "白皮書一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "targets": [
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "tools/whitepaper-studio/src/js/whitepaper-locale.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "scripts/verify-whitepaper-consistency.mjs",
+        "tools/whitepaper-studio/scripts/build-whitepaper.mjs",
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "tools/whitepaper-studio/src/js/whitepaper-locale.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/assets/whitepaper_i18n.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "reason": "白皮書來源、語系資料與產物一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "白皮書公開內容",
+      "kind": "command",
+      "command": [
+        "node",
+        "tools/whitepaper-studio/scripts/check-public.mjs"
+      ],
+      "targets": [
+        "tools/whitepaper-studio/scripts/check-public.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "tools/whitepaper-studio/src/js/whitepaper-locale.js"
+      ],
+      "inputs": [
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "tools/whitepaper-studio/src/js/modules/phase1_kb_view.js",
+        "tools/whitepaper-studio/src/js/modules/phase2_reader.js",
+        "tools/whitepaper-studio/src/js/modules/phase3_template_view.js",
+        "tools/whitepaper-studio/src/js/modules/phase4_meta_view.js",
+        "tools/whitepaper-studio/src/js/whitepaper-locale.js"
+      ],
+      "reason": "每筆來源都在登記名單內，並附適用範圍與限制。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "版本、來源提交與成品指紋一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

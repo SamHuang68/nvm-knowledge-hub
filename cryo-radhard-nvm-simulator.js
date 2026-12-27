@@ -123,13 +123,13 @@ export const CRYO_NVM_TOPOLOGIES = Object.freeze({
     zh: {
       name: 'Logic AntiFuse OTP (物理微絲硬化)',
       type: '0-Mask 氧化層硬擊穿導電微絲 (歐姆接觸)',
-      pros: '微絲無浮動節點電荷，先天免疫重離子 SEU；4.2K 低溫微絲導電不凍結；TID 耐受超過 1 Mrad。',
+      pros: '單元不存電荷，模型設為不發生 SEU，周邊電路另計；4.2K 低溫微絲導電不凍結；TID 耐受超過 1 Mrad。',
       cons: '為單次燒寫 (OTP)，不可於低溫環境下任意覆寫更新。'
     },
     en: {
       name: 'Logic AntiFuse OTP (Filament Hardened)',
       type: '0-Mask Oxide Breakdown Conductive Filament (Ohmic)',
-      pros: 'Zero floating-gate charge, intrinsically immune to heavy-ion SEU; filament conducts down to 4.2K; TID exceeds 1 Mrad.',
+      pros: 'No stored charge, so the model assumes no cell SEU (peripheral circuits excluded); filament conducts down to 4.2K; TID exceeds 1 Mrad.',
       cons: 'One-Time Programmable (OTP), runtime overwrite not supported at low temperatures.'
     }
   },
@@ -627,7 +627,7 @@ export function initCryoRadhardSimulator(containerId) {
   const modeSeuBtn = root.querySelector('#cryo-mode-seu-btn');
 
   function getLang() {
-    return document.documentElement.lang === 'zh-TW' || document.documentElement.lang === 'zh' ? 'zh' : 'en';
+    return document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
   }
 
   function update() {
@@ -659,7 +659,7 @@ export function initCryoRadhardSimulator(containerId) {
 
     const serEl = root.querySelector('#cryo-metric-ser');
     if (serEl) {
-      serEl.textContent = metrics.annualSerFitPerMbit === 0.0 ? '0 (Immune)' : `${metrics.annualSerFitPerMbit.toExponential(2)} FIT`;
+      serEl.textContent = metrics.annualSerFitPerMbit === 0.0 ? (lang === 'zh' ? '0（模型設定）' : '0 (model setting)') : `${metrics.annualSerFitPerMbit.toExponential(2)} FIT`;
     }
 
     const scoreEl = root.querySelector('#cryo-metric-score');
@@ -677,7 +677,7 @@ export function initCryoRadhardSimulator(containerId) {
 
       verdictEl.innerHTML = `
         <div style="font-weight: 700; margin-bottom: 4px; color: ${metrics.resilienceScore >= 80 ? '#047857' : (metrics.resilienceScore >= 55 ? '#b45309' : '#b91c1c')}">
-          ${metrics.status === 'OPTIMAL' ? (lang === 'zh' ? '✓ 極限環境驗證通過 (Optimal Qualification)' : '✓ Extreme Environment Qualified') :
+          ${metrics.status === 'OPTIMAL' ? (lang === 'zh' ? '✓ 模型內符合條件' : '✓ Meets This Model\'s Criteria') :
             (metrics.status === 'MARGINAL' ? (lang === 'zh' ? '⚠ 臨界工作裕度 (Marginal Window)' : '⚠ Marginal Operating Window') :
              (lang === 'zh' ? '✗ 高風險嚴重失效 (Critical Failure Risk)' : '✗ Critical Physical Failure Risk'))}
         </div>

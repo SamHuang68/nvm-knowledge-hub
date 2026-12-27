@@ -114,8 +114,8 @@ export function calculateSubthresholdSer(params = {}) {
   let recommendationEn = '';
 
   if (profile.alphaImmunity) {
-    recommendationZh = '零軟錯誤免疫：無電荷儲存節點，次閾值下抗 Alpha 粒子與中子翻轉率達 99.9% 以上，極致適用於長期部署之物聯網感測節點。';
-    recommendationEn = 'Soft Error Immune: Zero floating storage node; >99.9% alpha/neutron immunity under subthreshold, ideal for edge IoT sensors.';
+    recommendationZh = '模型假設：這種單元不靠電荷保存，軟錯誤率設為 0.05 FIT/Mb 的背景值。感測與控制電路仍可能出錯，要另外評估。';
+    recommendationEn = 'Model assumption: this cell stores no charge, so its soft error rate is set to a 0.05 FIT/Mb background value. Sensing and control circuits can still fail and need separate evaluation.';
   } else {
     recommendationZh = '需加強 ECC 保護：低壓下 Qcrit 減半使 SER 攀升，必須啟用 SECDED (單錯糾正雙錯檢測) 演算法以防資料損壞。';
     recommendationEn = 'Requires ECC: Reduced Qcrit under subthreshold elevates SER; mandates SECDED ECC algorithms to prevent bit corruption.';

@@ -3928,16 +3928,16 @@
           "architecturalTradeoff": "能否在晶圓或裸晶階段預先燒錄安全金鑰與 Bootloader，再送入 260°C 無鉛迴焊爐打件？還是必須在打件後透過 JTAG 板級燒錄？",
           "values": {
             "efuse": {
-              "val": "100% 免疫迴焊熱衝擊",
-              "note": "金屬或矽化物實體開路，耐受 260°C 迴焊，支援晶圓預燒"
+              "val": "不靠電荷保存，較耐迴焊",
+              "note": "金屬或矽化物實體開路；能否先燒錄再打件，看具名 IP 的資格報告"
             },
             "maskrom": {
-              "val": "100% 絕對免疫",
-              "note": "金屬佈線層，耐受任何封裝與迴焊熱處理"
+              "val": "內容寫在佈線裡，迴焊不會改變",
+              "note": "資料由金屬佈線決定，沒有可流失的儲存狀態"
             },
             "antifuse": {
-              "val": "100% 免疫迴焊熱衝擊",
-              "note": "歐姆導通微絲極端穩定，支援晶圓級預先燒錄安全金鑰"
+              "val": "不靠電荷保存，較耐迴焊",
+              "note": "介電層永久導通；能否先燒錄再打件，看具名 IP 的資格報告"
             },
             "fgotp": {
               "val": "具熱漏失風險，建議後燒",
@@ -4022,7 +4022,7 @@
             },
             "feram": {
               "val": "10¹² ~ 10¹⁴ 次（極高耐久）",
-              "note": "極化翻轉疲勞極低，可直接取代 SRAM 進行無限制即時日誌記錄"
+              "note": "耐久很高，適合頻繁寫日誌，但次數仍有上限"
             }
           }
         },
@@ -4042,7 +4042,7 @@
               "note": "僅靜態 1T 邏輯切換，斷電無漏電，開機 0 延遲"
             },
             "antifuse": {
-              "val": "極低功耗，完美常關閉",
+              "val": "極低功耗，適合常關閉設計",
               "note": "讀取 <0.5mW，斷電零漏電，喚醒僅數十納秒，最佳 IoT 金鑰"
             },
             "fgotp": {
@@ -4096,7 +4096,7 @@
             },
             "antifuse": {
               "val": "一路微縮至 2nm GAA / BSPDN",
-              "note": "利用核心薄閘氧電崩潰，Core 單元原生跟隨核心邏輯微縮，先進節點唯一 0-Mask*"
+              "note": "利用核心薄閘氧電崩潰，Core 單元原生跟隨核心邏輯微縮，先進節點常用的零光罩選項*"
             },
             "fgotp": {
               "val": "平面 28nm 止步（無法 scaling）",
@@ -4219,8 +4219,8 @@
               "note": "成熟製程標準選單，極低風險，全球代工廠通用"
             },
             "antifuse": {
-              "val": "全球量產標竿（數百億顆出貨）",
-              "note": "力旺 (eMemory)、Synopsys 全球各大廠 PDK 100% 覆蓋，量產實績第一"
+              "val": "已有多家代工平台量產",
+              "note": "力旺 NeoFuse、Synopsys 等在多個代工平台提供；節點與量產狀態依各廠公告。Synopsys 稱其反熔絲 OTP 累計出貨超過 100 億顆"
             },
             "fgotp": {
               "val": "成熟量產，多廠支援",
@@ -6492,9 +6492,9 @@
       {
         "id": "nxp-launch",
         "label": "S32K5發表與比較主張。",
-        "url": "https://www.nxp.com",
+        "url": "https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv",
         "date": "2025-03-11",
-        "accessedAt": "2026-09-10",
+        "accessedAt": "2026-12-27",
         "kind": "官方補充來源",
         "locator": "正文／對應規格",
         "limit": "只適用具名版本與所列條件。"
@@ -6668,21 +6668,23 @@
       },
       {
         "id": "RES-INFINEON-TC4X-2024",
-        "label": "Infineon Technologies：AURIX™ TC4x 車用微控制器與 TSMC 28nm eRRAM 架構手冊",
-        "url": "https://www.infineon.com/aurix-tc4x",
-        "locator": "官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節",
-        "kind": "微控制器架構手冊",
-        "date": "2024-11-20",
+        "label": "Infineon：AURIX™ TC4x 產品簡報（與台積電合作的 28nm RRAM）",
+        "url": "https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8",
+        "locator": "第 8 頁：28 nm 合作與 RRAM NVM",
+        "kind": "原廠產品簡報",
+        "date": "未標發布日期；查核 2026-12-27",
+        "accessedAt": "2026-12-27",
         "limit": "說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。"
       },
       {
         "id": "RES-ST-STELLAR-PCM-2024",
-        "label": "STMicroelectronics：Stellar 系列 32 位元車用 MCU 嵌入式相變記憶體 (28nm FD-SOI ePCM) 技術白皮書",
+        "label": "STMicroelectronics：嵌入式相變記憶體（PCM）與 FD-SOI 技術頁",
         "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html",
-        "locator": "官方車用微控制器與 28nm FD-SOI 嵌入式 PCM 架構發布",
-        "kind": "車用晶片技術白皮書",
-        "date": "2024-09-18",
-        "limit": "證明 28nm FD-SOI 整合 ePCM 支援無停機 OTA (雙分區即時切換) 與 165°C 高溫保持；相變材料為 Ge2Sb2Te5 (GST)。"
+        "locator": "GST 材料、FD-SOI 平台與操作溫度段落",
+        "kind": "原廠技術頁",
+        "date": "未標發布日期；查核 2026-12-27",
+        "accessedAt": "2026-12-27",
+        "limit": "ST 說明 28 nm 與 18 nm FD-SOI 平台整合 GST 相變記憶體，並宣稱最高可在 165°C 操作；操作溫度不能當成資料保持溫度。此頁沒有公開合金比例，也沒有證明更新時不停機。"
       },
       {
         "id": "RES-INTRINSICID-QUIDDIKEY-2025",
@@ -6698,12 +6700,13 @@
       },
       {
         "id": "RES-SYNOPSYS-TROOT-2024",
-        "label": "Synopsys：DesignWare tRoot™ 晶片硬體安全模組 (HSM) 與 1T AntiFuse 安全子系統架構手冊",
+        "label": "Synopsys：安全 IP 產品頁（含 tRoot™ 硬體安全模組系列）",
         "url": "https://www.synopsys.com/designware-ip/security-ip.html",
-        "locator": "官方硬體安全模組與安全開機架構發布",
-        "kind": "產品規格手冊",
-        "date": "2024-11-20",
-        "limit": "整合獨立安全 RISC-V/ARC 處理器核心、硬體密碼引擎、真隨機數產生器 (TRNG) 與 1T Split-Channel AntiFuse OTP，符合 PSA Certified Level 3。"
+        "locator": "安全 IP 概述、認證段落與 tRoot 產品清單",
+        "kind": "原廠產品頁",
+        "date": "未標發布日期；查核 2026-12-27",
+        "accessedAt": "2026-12-27",
+        "limit": "此頁支持 Synopsys 提供 tRoot 硬體安全模組系列。頁面只說「多種 IP」支援 FIPS 140-3、PSA Certified 與 Common Criteria，沒有指明 tRoot 的等級；處理器架構與 OTP 類型也不能由此頁確認。"
       },
       {
         "id": "RES-RAMBUS-CRYPTOMANAGER-2025",
@@ -8240,7 +8243,7 @@
         "claim": "獨立安全處理器與 AntiFuse OTP 整合的 HSM 子系統；公開功能含 Secure Boot、金鑰封裝與防回滾介面 — 具名 crypto mode、時序與 PSA/CC 組合須對應產品文件，不得由 portfolio 最高等級移植。",
         "limit": "為子系統級解決方案，需在 SoC 規劃專屬晶片面積、匯流排防火牆與安全除錯通道。",
         "dateLabel": "2024–2026 商業手冊",
-        "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot PSA Certified Level 3 安全子系統",
+        "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot 安全子系統",
         "sourceIds": [
           "RES-SYNOPSYS-TROOT-2024"
         ],
@@ -164658,9 +164661,9 @@
     {
       "id": "nxp-launch",
       "label": "S32K5發表與比較主張。",
-      "url": "https://www.nxp.com",
+      "url": "https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv",
       "date": "2025-03-11",
-      "accessedAt": "2026-09-10",
+      "accessedAt": "2026-12-27",
       "kind": "官方補充來源",
       "locator": "正文／對應規格",
       "limit": "只適用具名版本與所列條件。"
@@ -164834,21 +164837,23 @@
     },
     {
       "id": "RES-INFINEON-TC4X-2024",
-      "label": "Infineon Technologies：AURIX™ TC4x 車用微控制器與 TSMC 28nm eRRAM 架構手冊",
-      "url": "https://www.infineon.com/aurix-tc4x",
-      "locator": "官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節",
-      "kind": "微控制器架構手冊",
-      "date": "2024-11-20",
+      "label": "Infineon：AURIX™ TC4x 產品簡報（與台積電合作的 28nm RRAM）",
+      "url": "https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8",
+      "locator": "第 8 頁：28 nm 合作與 RRAM NVM",
+      "kind": "原廠產品簡報",
+      "date": "未標發布日期；查核 2026-12-27",
+      "accessedAt": "2026-12-27",
       "limit": "說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。"
     },
     {
       "id": "RES-ST-STELLAR-PCM-2024",
-      "label": "STMicroelectronics：Stellar 系列 32 位元車用 MCU 嵌入式相變記憶體 (28nm FD-SOI ePCM) 技術白皮書",
+      "label": "STMicroelectronics：嵌入式相變記憶體（PCM）與 FD-SOI 技術頁",
       "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html",
-      "locator": "官方車用微控制器與 28nm FD-SOI 嵌入式 PCM 架構發布",
-      "kind": "車用晶片技術白皮書",
-      "date": "2024-09-18",
-      "limit": "證明 28nm FD-SOI 整合 ePCM 支援無停機 OTA (雙分區即時切換) 與 165°C 高溫保持；相變材料為 Ge2Sb2Te5 (GST)。"
+      "locator": "GST 材料、FD-SOI 平台與操作溫度段落",
+      "kind": "原廠技術頁",
+      "date": "未標發布日期；查核 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "ST 說明 28 nm 與 18 nm FD-SOI 平台整合 GST 相變記憶體，並宣稱最高可在 165°C 操作；操作溫度不能當成資料保持溫度。此頁沒有公開合金比例，也沒有證明更新時不停機。"
     },
     {
       "id": "RES-INTRINSICID-QUIDDIKEY-2025",
@@ -164864,12 +164869,13 @@
     },
     {
       "id": "RES-SYNOPSYS-TROOT-2024",
-      "label": "Synopsys：DesignWare tRoot™ 晶片硬體安全模組 (HSM) 與 1T AntiFuse 安全子系統架構手冊",
+      "label": "Synopsys：安全 IP 產品頁（含 tRoot™ 硬體安全模組系列）",
       "url": "https://www.synopsys.com/designware-ip/security-ip.html",
-      "locator": "官方硬體安全模組與安全開機架構發布",
-      "kind": "產品規格手冊",
-      "date": "2024-11-20",
-      "limit": "整合獨立安全 RISC-V/ARC 處理器核心、硬體密碼引擎、真隨機數產生器 (TRNG) 與 1T Split-Channel AntiFuse OTP，符合 PSA Certified Level 3。"
+      "locator": "安全 IP 概述、認證段落與 tRoot 產品清單",
+      "kind": "原廠產品頁",
+      "date": "未標發布日期；查核 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "此頁支持 Synopsys 提供 tRoot 硬體安全模組系列。頁面只說「多種 IP」支援 FIPS 140-3、PSA Certified 與 Common Criteria，沒有指明 tRoot 的等級；處理器架構與 OTP 類型也不能由此頁確認。"
     },
     {
       "id": "RES-RAMBUS-CRYPTOMANAGER-2025",

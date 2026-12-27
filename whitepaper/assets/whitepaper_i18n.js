@@ -180,7 +180,7 @@
   "04 · SHAREPOINT TAXONOMY": "04 · SharePoint 分類體系",
   "05 · CONTENT TEMPLATES": "05 · 內容範本",
   "1.5B+ Devices · PSA L3 · SESIP L3 · AEC-Q100 G1": "超過 15 億顆裝置 · PSA L3 · SESIP L3 · AEC-Q100 G1",
-  "10B+ Units Shipped · Foundry Baseline": "累計出貨超過 100 億顆 · 晶圓代工基準",
+  "Synopsys reports 10B+ antifuse OTP units shipped (portfolio total) · Offered on several foundry platforms": "Synopsys 稱其反熔絲 OTP 累計出貨超過 100 億顆（產品組合合計）· 多家代工平台提供",
   "51.2T/102.4T CPO Switches, UCIe 2.0 D2D Links, Optical Compute Interconnect (OCI)": "51.2T/102.4T CPO 交換器、UCIe 2.0 晶粒間連結、光學運算互連 (OCI)",
   "800G/1.6T Foundry-Verified · OCP OIF · UCIe 2.0": "800G/1.6T 晶圓代工驗證 · OCP OIF · UCIe 2.0",
   "A categorical fit is not a qualification result": "類別上的適用性不等於資格驗證結果",

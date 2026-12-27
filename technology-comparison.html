@@ -3293,16 +3293,16 @@
             </div>
           </th>
           <td class="td-tech-val" data-tech-id="efuse" data-tech-cat="foundry">
-            <div class="cell-val-primary"><span data-lang="zh">100% 免疫迴焊熱衝擊</span><span data-lang="en">100% Immune to Reflow</span></div>
-            <div class="cell-val-note"><span data-lang="zh">金屬或矽化物實體開路，耐受 260°C 迴焊，支援晶圓預燒</span><span data-lang="en">Physical open-circuit, 100% safe through 260°C reflow</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">不靠電荷保存，較耐迴焊</span><span data-lang="en">No Stored Charge, Reflow-Tolerant</span></div>
+            <div class="cell-val-note"><span data-lang="zh">金屬或矽化物實體開路；能否先燒錄再打件，看具名 IP 的資格報告</span><span data-lang="en">Physical open circuit; program-before-assembly depends on the named IP qualification report</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="maskrom" data-tech-cat="foundry">
-            <div class="cell-val-primary"><span data-lang="zh">100% 絕對免疫</span><span data-lang="en">100% Absolute Immune</span></div>
-            <div class="cell-val-note"><span data-lang="zh">金屬佈線層，耐受任何封裝與迴焊熱處理</span><span data-lang="en">Hardwired interconnect, immune to all assembly heat</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">內容寫在佈線裡，迴焊不會改變</span><span data-lang="en">Data Is Wiring, Unchanged by Reflow</span></div>
+            <div class="cell-val-note"><span data-lang="zh">資料由金屬佈線決定，沒有可流失的儲存狀態</span><span data-lang="en">Data is set by metal wiring, with no stored state to lose</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
-            <div class="cell-val-primary"><span data-lang="zh">100% 免疫迴焊熱衝擊</span><span data-lang="en">100% Immune to Reflow</span></div>
-            <div class="cell-val-note"><span data-lang="zh">歐姆導通微絲極端穩定，支援晶圓級預先燒錄安全金鑰</span><span data-lang="en">Ohmic filament is ultra-stable; perfect for pre-program keys</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">不靠電荷保存，較耐迴焊</span><span data-lang="en">No Stored Charge, Reflow-Tolerant</span></div>
+            <div class="cell-val-note"><span data-lang="zh">介電層永久導通；能否先燒錄再打件，看具名 IP 的資格報告</span><span data-lang="en">Permanent dielectric breakdown; program-before-assembly depends on the named IP qualification report</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">具熱漏失風險，建議後燒</span><span data-lang="en">Thermal Risk, Post-Program</span></div>
@@ -3394,7 +3394,7 @@
           </td>
           <td class="td-tech-val" data-tech-id="feram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">10¹² ~ 10¹⁴ 次（極高耐久）</span><span data-lang="en">10¹² ~ 10¹⁴ Cycles</span></div>
-            <div class="cell-val-note"><span data-lang="zh">極化翻轉疲勞極低，可直接取代 SRAM 進行無限制即時日誌記錄</span><span data-lang="en">Negligible fatigue; directly replaces battery-backed SRAM</span></div>
+            <div class="cell-val-note"><span data-lang="zh">耐久很高，適合頻繁寫日誌，但次數仍有上限</span><span data-lang="en">High endurance suits frequent logging, but the cycle count is finite</span></div>
           </td>
         </tr>
         <tr data-dim-id="dim_power_normally_off">
@@ -3421,7 +3421,7 @@
             <div class="cell-val-note"><span data-lang="zh">僅靜態 1T 邏輯切換，斷電無漏電，開機 0 延遲</span><span data-lang="en">Static 1T switching, zero power-off leakage, 0-latency wake</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
-            <div class="cell-val-primary"><span data-lang="zh">極低功耗，完美常關閉</span><span data-lang="en">Ultra-Low / Perfect N-Off</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">極低功耗，適合常關閉設計</span><span data-lang="en">Ultra-Low / Suits Normally-Off</span></div>
             <div class="cell-val-note"><span data-lang="zh">讀取 &lt;0.5mW，斷電零漏電，喚醒僅數十納秒，最佳 IoT 金鑰</span><span data-lang="en">Read &lt;0.5mW, zero leakage, ns-level wakeup; ideal for IoT RoT</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
@@ -3482,7 +3482,7 @@
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">一路微縮至 2nm GAA / BSPDN</span><span data-lang="en">Scales to 2nm GAA / BSPDN</span></div>
-            <div class="cell-val-note"><span data-lang="zh">利用核心薄閘氧電崩潰，Core 單元原生跟隨核心邏輯微縮，先進節點唯一 0-Mask</span><span data-lang="en">Tracks core GOX breakdown; Core cell natively scales with logic; sole 0-mask NVM at 2nm/BSPDN</span></div>
+            <div class="cell-val-note"><span data-lang="zh">利用核心薄閘氧電崩潰，Core 單元原生跟隨核心邏輯微縮，先進節點常用的零光罩選項</span><span data-lang="en">Tracks core GOX breakdown; Core cell natively scales with logic; a common 0-mask option at advanced nodes</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">平面 28nm 止步（無法 scaling）</span><span data-lang="en">Stalls at Planar 28nm (No Scaling)</span></div>
@@ -3601,8 +3601,8 @@
             <div class="cell-val-note"><span data-lang="zh">成熟製程標準選單，極低風險，全球代工廠通用</span><span data-lang="en">Standard commodity offering across all global foundries</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
-            <div class="cell-val-primary"><span data-lang="zh">全球量產標竿（數百億顆出貨）</span><span data-lang="en">Global Benchmark (10B+ dies)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">力旺 (eMemory)、Synopsys 全球各大廠 PDK 100% 覆蓋，量產實績第一</span><span data-lang="en">eMemory &amp; Synopsys ported to TSMC/UMC/GF/SMIC/Samsung; 10B+ shipped</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">已有多家代工平台量產</span><span data-lang="en">In Production at Several Foundries</span></div>
+            <div class="cell-val-note"><span data-lang="zh">力旺 NeoFuse、Synopsys 等在多個代工平台提供；節點與量產狀態依各廠公告。Synopsys 稱其反熔絲 OTP 累計出貨超過 100 億顆</span><span data-lang="en">eMemory NeoFuse, Synopsys and others on several foundry platforms; nodes and production status per vendor notices. Synopsys reports 10B+ antifuse OTP units shipped</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="fgotp" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">成熟量產，多廠支援</span><span data-lang="en">Mature, Multi-Fab Support</span></div>
@@ -3950,7 +3950,7 @@
       </h3>
       <div class="card-body">
         <p>
-          <span data-lang="zh">規格書上的「10 年 @ 85°C 留存」對車規（AEC-Q100 Grade 0/1）是遠遠不夠的。車載發動機與底盤環境要求結溫 Tj 達 150°C~175°C 連續工作。根據 Arrhenius 關係式，浮閘技術在高溫下存在電子熱激發洩漏（活化能 Ea 約 1.1~1.5 eV）；而 AntiFuse 透過物理擊穿形成永久性低阻抗矽微絲導電通道，其活化能極高且不受電阻漂移影響，更可在經過 260°C 無鉛 SMT 迴焊後 100% 保持預燒資料，是車規與航太首選。</span><span data-lang="en">Data sheets claiming &quot;10-year retention @ 85°C&quot; are wholly insufficient for automotive qualification (AEC-Q100 Grade 0/1). Powertrain and chassis electronics require continuous operation at junction temperatures of 150°C~175°C. Governed by the Arrhenius equation, floating-gate charge carriers suffer thermal de-trapping (Ea ~ 1.1~1.5 eV). In contrast, AntiFuse relies on permanent dielectric breakdown forming conductive polysilicon filaments, exhibiting immense thermal stability and zero data loss through 260°C lead-free SMT reflow.</span>
+          <span data-lang="zh">規格書上的「10 年 @ 85°C 留存」對車規（AEC-Q100 Grade 0/1）是遠遠不夠的。車載發動機與底盤環境要求結溫 Tj 達 150°C~175°C 連續工作。根據 Arrhenius 關係式，浮閘技術在高溫下存在電子熱激發洩漏（活化能 Ea 約 1.1~1.5 eV）；而 AntiFuse 透過物理擊穿形成永久性低阻抗矽微絲導電通道，不會像浮閘那樣流失電荷，因此常用於高溫場合。迴焊後的資料保持與電阻變化，仍要看具名 IP 的測試報告。</span><span data-lang="en">Data sheets claiming &quot;10-year retention @ 85°C&quot; are wholly insufficient for automotive qualification (AEC-Q100 Grade 0/1). Powertrain and chassis electronics require continuous operation at junction temperatures of 150°C~175°C. Governed by the Arrhenius equation, floating-gate charge carriers suffer thermal de-trapping (Ea ~ 1.1~1.5 eV). In contrast, AntiFuse relies on permanent dielectric breakdown forming conductive polysilicon filaments, so it does not lose stored charge the way floating gates do and is often used at high temperature. Data retention and resistance change after reflow still need the named IP test report.</span>
         </p>
       </div>
       <div class="card-footer-metric">
@@ -4819,8 +4819,8 @@
                 <span class="status-pill status-rd"><span data-lang="zh">2026 前沿架構</span><span data-lang="en">2026 Frontier</span></span>
               </div>
               <div>
-                <span data-lang="zh">TSMC 規劃之 A16 (1.6nm) 節點結合 NanoFlex GAA 與 Super PowerRail 背面供電網路（BSPDN），將金屬走線 IR 壓降降低並釋放正面信號繞線密度。對於嵌入式記憶體而言，背面供電進一步壓低 BEOL 後段熱預算（&lt;350°C），使 0-mask 純邏輯 AntiFuse OTP 成為不可替代之硬體唯一識別根（RoT）與 SRAM 修復載體；而高密度 eMRAM 則需極低溫沉積之新型 MTJ 磁性材料堆疊。</span>
-                <span data-lang="en">TSMC A16 (1.6nm) integrates NanoFlex GAA with Super PowerRail Backside Power Delivery (BSPDN), mitigating IR drop and freeing front-side routing resources. For embedded memory, BSPDN tightens BEOL thermal budgets (&lt;350°C), cementing 0-mask logic AntiFuse OTP as the indispensable Hardware Root-of-Trust (RoT) and SRAM repair carrier, while dense eMRAM requires low-thermal-budget MTJ material stacks.</span>
+                <span data-lang="zh">TSMC 規劃之 A16 (1.6nm) 節點結合 NanoFlex GAA 與 Super PowerRail 背面供電網路（BSPDN），將金屬走線 IR 壓降降低並釋放正面信號繞線密度。對於嵌入式記憶體而言，背面供電進一步壓低 BEOL 後段熱預算（&lt;350°C），使 0-mask 純邏輯 AntiFuse OTP 適合存放硬體信任根資料與 SRAM 修復設定；而高密度 eMRAM 則需極低溫沉積之新型 MTJ 磁性材料堆疊。</span>
+                <span data-lang="en">TSMC A16 (1.6nm) integrates NanoFlex GAA with Super PowerRail Backside Power Delivery (BSPDN), mitigating IR drop and freeing front-side routing resources. For embedded memory, BSPDN tightens BEOL thermal budgets (&lt;350°C), which makes 0-mask logic AntiFuse OTP suitable for root-of-trust data and SRAM repair settings, while dense eMRAM requires low-thermal-budget MTJ material stacks.</span>
               </div>
             </div>
           </div>
@@ -4983,8 +4983,8 @@
                 <span class="status-pill status-prod"><span data-lang="zh">電源微調 MTP</span><span data-lang="en">PMIC Trim MTP</span></span>
               </div>
               <div>
-                <span data-lang="zh">全面整合億而得 (YMC) 純邏輯多次抹寫 (0-Mask / 1-Mask MTP)，內建專利微型電荷泵，為高壓 PMIC 基準電壓、馬達驅動器偏置與感測器提供出廠即時修調 (Trimming)。</span>
-                <span data-lang="en">Full integration of YMC 0-mask/1-mask logic MTP with on-chip charge pump, enabling precision trimming for PMIC Vout reference, motor driver offsets, and sensor calibration.</span>
+                <span data-lang="zh">可搭配億而得 (YMC) 邏輯製程 MTP（額外光罩 0～2 道，是否內建電荷泵依型號），為高壓 PMIC 基準電壓、馬達驅動器偏置與感測器提供出廠即時修調 (Trimming)。</span>
+                <span data-lang="en">Available with YMC logic-process MTP (0 to 2 added masks; on-chip charge pump depends on the part), enabling precision trimming for PMIC Vout reference, motor driver offsets, and sensor calibration.</span>
               </div>
             </div>
           </div>
@@ -5012,13 +5012,13 @@
               <span data-lang="en">PUFsecurity</span>
             </h4>
             <div class="vc-layer">
-              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">TSMC (5nm–55nm) 與 UMC 標準 CMOS 純邏輯製程，0 額外光罩 (0 Mask Adders)。</span><span data-lang="en">TSMC (5nm-55nm) &amp; UMC standard CMOS logic; 0 mask adders.</span>
+              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">標準 CMOS 邏輯製程，零額外光罩；可用的代工廠與節點依具名版本確認。</span><span data-lang="en">Standard CMOS logic with no added masks; confirm available foundries and nodes for the named version.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">利用閘極氧化層微觀隨機量子穿隧變異產生物理不可複製晶片指紋 (NeoPUF)；整合 AntiFuse OTP、NIST SP 800-90B TRNG 與 PUFcc 密碼處理器，天然具備 TEM/FIB 零實體電荷抗性。</span><span data-lang="en">Harnesses gate oxide quantum tunneling variations for hardware fingerprinting (NeoPUF); pairs with AntiFuse OTP, NIST SP 800-90B TRNG, and PUFcc crypto engine with static TEM immunity.</span>
+              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">利用閘極氧化層微觀隨機量子穿隧變異產生物理不可複製晶片指紋 (NeoPUF)；整合反熔絲 OTP、真亂數產生器與 PUFcc 密碼處理器。沒有儲存電荷，較難從外觀判讀，但不是免疫。</span><span data-lang="en">Harnesses gate oxide quantum tunneling variations for hardware fingerprinting (NeoPUF); combines AntiFuse OTP, a true random number generator and the PUFcc crypto engine. With no stored charge the state is harder to read by inspection, but it is not immune.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">AI 邊緣推論加速器模型權重與金鑰保護、車用 ISO 26262 ASIL-D / ISO 21434 安全開機 (Secure Boot)、PSA Certified Level 3 物聯網認證。</span><span data-lang="en">Edge AI model/key protection, automotive ASIL-D / ISO 21434 secure boot, and PSA Level 3 IoT device credentials.</span>
+              <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">AI 邊緣推論加速器模型權重與金鑰保護、車用 ISO 26262 ASIL-D / ISO 21434 安全開機 (Secure Boot)。其中 PUFcc 取得 PSA Certified Level 3 RoT Component 認證，不等於整顆晶片通過。</span><span data-lang="en">Edge AI model/key protection, and automotive ASIL-D / ISO 21434 secure boot. PUFcc holds a PSA Certified Level 3 RoT Component certificate, which does not certify a complete chip.</span>
             </div>
           </div>
 
@@ -5030,10 +5030,10 @@
               <span data-lang="en">YMC Microelectronics</span>
             </h4>
             <div class="vc-layer">
-              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">世界先進 (VIS 0.153um/0.18um/0.25um BCD)、力積電 (PSMC)、UMC 等標準邏輯與高壓製程，0-Mask 至 1-Mask。</span><span data-lang="en">Vanguard (VIS BCD), PSMC, UMC logic and BCD processes; 0-mask to 1-mask adders.</span>
+              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">世界先進 (VIS 0.153um/0.18um/0.25um BCD)、力積電 (PSMC)、UMC 等標準邏輯與高壓製程，額外光罩 0～2 道，依平台。</span><span data-lang="en">Vanguard (VIS BCD), PSMC, UMC logic and BCD processes; 0 to 2 added masks, depending on the platform.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">純邏輯 EEPROM / MTP，FN/FN 穿隧機制，1K~100K 抹寫次數；內建專利微型電荷泵，晶片在普通作業電壓下即可完成出廠程式化，免外部高壓測試腳位。</span><span data-lang="en">Logic EEPROM/MTP with FN/FN tunneling (1K-100K cycles); integrated on-chip charge pump eliminating external high-voltage programming pins.</span>
+              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">邏輯製程 EEPROM／MTP。抹寫次數與是否內建電荷泵依型號；內建的型號可免外部高壓腳位。寫入機制要向原廠確認。</span><span data-lang="en">Logic-process EEPROM/MTP. Endurance and an on-chip charge pump depend on the part; parts with the pump need no external high-voltage pin. Confirm the write mechanism with the vendor.</span>
             </div>
             <div class="vc-layer">
               <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">高壓電源管理 IC (PMIC) 基準電壓微調 (Vout Trim)、馬達驅動器偏置修正、Type-C PD 協議控制器、顯示器驅動 Gamma 校準。</span><span data-lang="en">PMIC Vout voltage trimming, motor driver offset calibration, Type-C PD controllers, and display driver Gamma calibration.</span>
@@ -5044,14 +5044,14 @@
           <div class="value-chain-card">
             <div class="value-chain-badge"><span data-lang="zh">03 · 無源物聯網與超低功耗</span><span data-lang="en">03 · PASSIVE IOT &amp; ULTRA-LOW POWER</span></div>
             <h4>
-              <span data-lang="zh">Impinj (AEON 邏輯 NVM)</span>
-              <span data-lang="en">Impinj (AEON Logic NVM)</span>
+              <span data-lang="zh">AEON 邏輯 NVM（源自 Impinj，現為 Synopsys）</span>
+              <span data-lang="en">AEON Logic NVM (from Impinj, now Synopsys)</span>
             </h4>
             <div class="vc-layer">
-              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">TSMC / UMC 純數位邏輯 CMOS 製程，完全不需要額外光罩或外加高壓退火 (0 Mask Adders)。</span><span data-lang="en">Standard digital CMOS foundry platforms (TSMC/UMC); zero additional mask adders.</span>
+              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">標準邏輯 CMOS，零額外光罩；可用代工廠依具名版本確認。</span><span data-lang="en">Standard logic CMOS with no added masks; confirm available foundries for the named version.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">單層多晶矽 (Single-Poly) 浮閘架構，極致優化之次微安級 (Sub-µA) 超低功耗感測放大器，兼顧超高感度與可靠保持。</span><span data-lang="en">Single-poly floating gate topology featuring sub-microampere read sensing current for extreme energy-harvesting budgets.</span>
+              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">單層多晶矽 (Single-Poly) 浮閘架構，用於 RFID 等低功耗產品；讀取電流依具名版本確認。</span><span data-lang="en">Single-poly floating-gate topology used in low-power products such as RFID; confirm read current for the named version.</span>
             </div>
             <div class="vc-layer">
               <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">被動式 UHF RFID Tag (Monza 系列)、無電池微弱 RF 能量採集 (Energy Harvesting) 無源物聯網節點與智慧物流防偽追蹤。</span><span data-lang="en">Passive UHF RFID tags (Monza family), battery-free RF energy-harvesting IoT nodes, and anti-counterfeiting supply chain trackers.</span>
@@ -5066,7 +5066,7 @@
               <span data-lang="en">Winbond &amp; Macronix</span>
             </h4>
             <div class="vc-layer">
-              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">專用車規與工規 NOR Flash 晶圓工藝 (45nm/28nm)，通過嚴苛之 AEC-Q100 Grade 0 (-40°C ~ +150°C) 認證。</span><span data-lang="en">Dedicated automotive/industrial NOR Flash processes (45nm/28nm) qualified to AEC-Q100 Grade 0 (-40°C to +150°C).</span>
+              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">專用 NOR Flash 製程。華邦公開到 45nm；車規等級依料號，查到的公開文件最高為 AEC-Q100 Grade 1（125°C）。</span><span data-lang="en">Dedicated NOR Flash processes. Winbond publishes down to 45nm; automotive grade depends on the part, and the highest found in public documents is AEC-Q100 Grade 1 (125°C).</span>
             </div>
             <div class="vc-layer">
               <b><span data-lang="zh">[中游封裝]</span><span data-lang="en">[Packaging]</span></b> <span data-lang="zh">KGD (Known Good Die) 裸晶堆疊、WLCSP/USON 超小型封裝，透過 Octal SPI / xSPI 介面提供高達 400MB/s 讀取頻寬與就地執行 (XiP)。</span><span data-lang="en">Known Good Die (KGD), WLCSP/USON packaging, and Octal SPI / xSPI yielding up to 400MB/s bandwidth with execute-in-place (XiP).</span>
@@ -5087,7 +5087,7 @@
               <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">SkyWater 130nm CMOS、DB HiTek 130nm BCD 與先進節點拓展評估代工平台，後段 (BEOL) 僅需 2 道額外光罩，熱預算相容標準 CMOS。</span><span data-lang="en">SkyWater 130nm CMOS, DB HiTek 130nm BCD, and advanced node expansion; requires only 2 BEOL mask adders with standard thermal budget.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">金屬氧化物（HfO2/TiN）阻變隨機微絲結構，支援多階電導 (MLC / Analog Conductance Tuning)，整合類比神經形態矩陣乘加運算 (Analog In-Memory Computing, CIM)。</span><span data-lang="en">Metal-oxide (HfO2/TiN) resistive filaments supporting multi-level analog conductance for analog Computing-in-Memory (CIM) matrix operations.</span>
+              <b><span data-lang="zh">[中游 IP]</span><span data-lang="en">[Midstream IP]</span></b> <span data-lang="zh">氧化矽（SiOx）阻變單元，靠缺陷路徑改變電阻。類比運算目前是研究展示，不是儲存 IP 的產品規格。</span><span data-lang="en">Silicon-oxide (SiOx) resistive cell that changes resistance through a defect path. Analog compute is a research demonstration, not a product specification of the storage IP.</span>
             </div>
             <div class="vc-layer">
               <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">超低功耗邊緣 AI 語音關鍵詞識別 (KWS)、智慧物聯網感測融合、抗輻射工控系統與醫療穿戴式常時在線 (Always-On) 監測。</span><span data-lang="en">Ultra-low-power edge AI keyword spotting (KWS), smart IoT sensor fusion, radiation-hardened industrial controls, and always-on wearables.</span>
@@ -5102,13 +5102,13 @@
               <span data-lang="en">Everspin (STT-MRAM &amp; PLP)</span>
             </h4>
             <div class="vc-layer">
-              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">GlobalFoundries (22FDX / 12LP FinFET) 與 TSMC 代工製造，後段堆疊垂直磁性穿隧接面 (pMTJ)，需 3~4 道額外光罩。</span><span data-lang="en">Foundry manufacturing at GF (22FDX / 12LP FinFET) and TSMC, stacking perpendicular MTJ (pMTJ) with 3-4 BEOL mask adders.</span>
+              <b><span data-lang="zh">[上游晶圓]</span><span data-lang="en">[Foundry]</span></b> <span data-lang="zh">STT-MRAM 由 GlobalFoundries 以 300mm 晶圓製造，採垂直磁性穿隧接面 (pMTJ)；12nm 是共同開發，不是量產。</span><span data-lang="en">STT-MRAM is made by GlobalFoundries on 300mm wafers with perpendicular MTJs (pMTJ); 12nm is joint development, not volume production.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[中游產品]</span><span data-lang="en">[Product]</span></b> <span data-lang="zh">獨立式晶片 (1Gb DDR4 / xSPI 介面) 與嵌入式 MRAM 巨集，具備無限次寫入耐久度 (10<sup>10</sup>~10<sup>12</sup> 次) 與奈秒級持久寫入速度。</span><span data-lang="en">Discrete 1Gb DDR4 / xSPI chips and embedded macros offering 10<sup>10</sup>-10<sup>12</sup> write endurance and nanosecond-speed persistence.</span>
+              <b><span data-lang="zh">[中游產品]</span><span data-lang="en">[Product]</span></b> <span data-lang="zh">獨立式晶片 (1Gb DDR4 / xSPI 介面) 與嵌入式 MRAM 巨集，寫入耐久度很高但有上限，次數與寫入速度依具名料號。</span><span data-lang="en">Discrete 1Gb DDR4 / xSPI chips and embedded macros with high but finite write endurance; cycle count and write speed depend on the named part.</span>
             </div>
             <div class="vc-layer">
-              <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">企業級 NVMe SSD 寫入日誌快取、零電容斷電保護 (Capacitor-Free PLP)、CXL 持久性記憶體緩衝區、工業自動化 PLC 與航太抗輻射防護。</span><span data-lang="en">Enterprise NVMe SSD write journaling, capacitor-free power loss protection (PLP), CXL persistent buffers, industrial PLCs, and rad-hard aerospace.</span>
+              <b><span data-lang="zh">[下游系統]</span><span data-lang="en">[Systems]</span></b> <span data-lang="zh">企業級 NVMe SSD 寫入日誌快取、斷電保護 (PLP)、CXL 持久性記憶體緩衝區、工業自動化 PLC 與航太抗輻射防護。</span><span data-lang="en">Enterprise NVMe SSD write journaling, power loss protection (PLP), CXL persistent buffers, industrial PLCs, and rad-hard aerospace.</span>
             </div>
           </div>
         </div>

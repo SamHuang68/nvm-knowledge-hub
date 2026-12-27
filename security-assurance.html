@@ -211,7 +211,7 @@
           <ul>
             <li><span data-lang="zh"><b>主動金屬屏蔽 (Active Top-Metal Mesh)：</b>頂層部署差分蛇形感測線，動態注入偽隨機碼 (PRBS)，監控互容抗與阻抗漂移。</span><span data-lang="en"><b>Active Top-Metal Mesh:</b> Top metal layers deploy differential serpentine lines energized with dynamic PRBS to monitor capacitive/impedance drift.</span></li>
             <li><span data-lang="zh"><b>單週期急毀迴路 (Zeroization Loop)：</b>偵測到探針侵入或網格切斷時，硬體比較器在單週期內觸發電容放電，清除揮發性工作金鑰。</span><span data-lang="en"><b>Single-Cycle Zeroization:</b> Breach detection triggers immediate capacitive discharge, zeroizing all ephemeral volatile working keys in a single clock cycle.</span></li>
-            <li><span data-lang="zh"><b>殘餘防線：</b>即使攻擊者完全逆向 OTP 陣列實體狀態，所獲數據僅為無主金鑰保護的高熵密文，無法還原任何明文資產。</span><span data-lang="en"><b>Residual Security:</b> Even full physical extraction of the OTP yields only high-entropy ciphertext unreadable without the erased PUF root.</span></li>
+            <li><span data-lang="zh"><b>殘餘防線：</b>即使攻擊者完全逆向 OTP 陣列實體狀態，只要 PUF 根金鑰沒有被取得，讀到的就只是密文，不能直接還原明文。</span><span data-lang="en"><b>Residual Security:</b> Even full physical extraction of the OTP yields only ciphertext, as long as the PUF root key has not been obtained.</span></li>
           </ul>
         </article>
       </div>

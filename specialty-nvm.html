@@ -1139,7 +1139,7 @@
           </div>
           <div>
             <strong style="color: #0f172a;"><span data-lang="zh">電路特點：</span><span data-lang="en">Circuit Highlights: </span></strong>
-            <span data-lang="zh">內建專利微型電荷泵 (Charge Pump)，免除晶圓測試與系統端高壓 VPP 腳位負擔</span><span data-lang="en">Integrated on-chip charge pump, eliminating external high-voltage VPP pin requirements during wafer test and in-system programming</span>
+            <span data-lang="zh">是否內建電荷泵 (Charge Pump) 依型號；內建的型號可免除晶圓測試與系統端的高壓 VPP 腳位</span><span data-lang="en">An on-chip charge pump depends on the part; parts that have one need no external high-voltage VPP pin during wafer test and in-system programming</span>
           </div>
           <div>
             <strong style="color: #0f172a;"><span data-lang="zh">典型應用：</span><span data-lang="en">Applications: </span></strong>
@@ -1538,8 +1538,8 @@
 <div style="background: rgba(248, 250, 252, 0.96); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 1rem;">
 <b style="color: #785021; font-size: 0.85rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; display: block; margin-bottom: 0.35rem;"><span data-lang="zh">01 · 死區時間微調</span><span data-lang="en">01 · DEAD-TIME TRIMMING</span></b>
 <p style="color: #334155; font-size: 0.82rem; line-height: 1.5; margin: 0;">
-<span data-lang="zh"><b>奈秒級死區微調：</b>在晶圓與成測時透過片上 AntiFuse OTP 燒錄 0.5ns 步進校準碼，壓縮傳遞延遲漂移，杜絕上下橋臂直通 (Short-Through)。</span>
-<span data-lang="en"><b>Sub-nanosecond Dead-Time Trim:</b> Calibrated via on-chip AntiFuse OTP in 0.5ns steps to eliminate propagation skew and prevent bridge cross-conduction.</span>
+<span data-lang="zh"><b>奈秒級死區微調：</b>在晶圓與成測時透過片上 AntiFuse OTP 燒錄 0.5ns 步進校準碼，縮小傳遞延遲差異，降低上下橋臂同時導通 (Shoot-Through) 的風險。</span>
+<span data-lang="en"><b>Sub-nanosecond Dead-Time Trim:</b> Calibrated via on-chip AntiFuse OTP in 0.5ns steps to reduce propagation skew and lower the risk of shoot-through.</span>
 </p>
 </div>
 <div style="background: rgba(248, 250, 252, 0.96); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 1rem;">
@@ -1846,7 +1846,7 @@
 <span class="deck-metric-val"><span data-lang="zh">1 列額外成本</span><span data-lang="en">1-ROW PENALTY</span></span>
 <span class="deck-metric-lbl"><span data-lang="zh">NP 完全頂點覆蓋近似解</span><span data-lang="en">NP-COMPLETE VERTEX COVER APPROX</span></span>
 </div>
-<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">算法</span><span data-lang="en">ALGORITHM</span></span><span class="chip-v cyan"><span data-lang="zh">啟發式貪婪最少覆蓋 (Heuristic)</span><span data-lang="en">HEURISTIC GREEDY MIN-COVER</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">挽救</span><span data-lang="en">RECOVERY</span></span><span class="chip-v green"><span data-lang="zh">晶粒良率復原至 100%</span><span data-lang="en">100% DIE RECOVERY</span></span></div></div>
+<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">算法</span><span data-lang="en">ALGORITHM</span></span><span class="chip-v cyan"><span data-lang="zh">啟發式貪婪最少覆蓋 (Heuristic)</span><span data-lang="en">HEURISTIC GREEDY MIN-COVER</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">挽救</span><span data-lang="en">RECOVERY</span></span><span class="chip-v green"><span data-lang="zh">示範晶粒通過</span><span data-lang="en">EXAMPLE DIE PASSES</span></span></div></div>
 </div>
 <!-- CONNECTOR 2 -->
 <div class="deck-rail-connector">
@@ -2013,8 +2013,8 @@
 <span data-lang="en">Autonomous Matrix Defect Repair Simulator (BIST / BIRA / AntiFuse)</span>
 </h3>
 <p>
-<span data-lang="zh">點擊下方按鈕，體驗高密度矽晶矩陣在檢測到微塵物理缺陷後，如何藉由 BIST 掃描、BIRA 解算並以反熔絲暫存器重新映射，將良率從 0% 瞬間復原至 100%。</span>
-<span data-lang="en">Click controls below to simulate real-time defect detection, March C- BIST scanning, BIRA spare row/column allocation, and AntiFuse OTP burning to restore die yield from 0% to 100%.</span>
+<span data-lang="zh">點擊下方按鈕，體驗高密度矽晶矩陣在檢測到微塵物理缺陷後，如何藉由 BIST 掃描、BIRA 解算並以反熔絲暫存器重新映射，讓這顆示範晶粒從不通過變成通過。</span>
+<span data-lang="en">Click controls below to simulate real-time defect detection, March C- BIST scanning, BIRA spare row/column allocation, and AntiFuse OTP burning to take this example die from fail to pass.</span>
 </p>
 </div>
 <div class="lab-body-grid">
@@ -3376,8 +3376,8 @@
         <span data-lang="en">Boot Shadowing &amp; Zero SPI BOM</span>
       </h4>
       <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #334155;">
-        <span data-lang="zh">頭戴式裝置對重量與散熱極度敏感。晶片內建 32 Kb ~ 128 Kb 0-Mask MTP / OTP 儲存 10-bit / 12-bit Gamma 與暗點遮蔽表，開機直接載入周邊驅動暫存器，徹底免除外掛 SPI NOR Flash，消除高頻 EMI 輻射。</span>
-        <span data-lang="en">Near-eye optics demand strict weight and thermal envelopes. On-chip 32&ndash;128 Kb 0-mask MTP/OTP eliminates external SPI NOR Flash, streaming 10/12-bit Gamma and bad-pixel tables into local registers at boot while removing high-frequency EMI.</span>
+        <span data-lang="zh">頭戴式裝置對重量與散熱極度敏感。晶片內建 32 Kb ~ 128 Kb 0-Mask MTP / OTP 儲存 10-bit / 12-bit Gamma 與暗點遮蔽表，開機直接載入周邊驅動暫存器。資料量放得下時，可省去外掛 SPI NOR Flash，也減少一組高速匯流排的 EMI 來源。</span>
+        <span data-lang="en">Near-eye optics demand strict weight and thermal envelopes. On-chip 32&ndash;128 Kb 0-mask MTP/OTP streams 10/12-bit Gamma and bad-pixel tables into local registers at boot. When the data fits, external SPI NOR Flash can be omitted, removing one high-speed bus as an EMI source.</span>
       </p>
     </div>
   </div>
