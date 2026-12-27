@@ -6,7 +6,7 @@ import {AI_MEDIA_NOTE_PAGES, aiMediaNote} from './ai-media-notes.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
-const GENERATED = new Set(['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html', 'whitepaper/index.html']);
+const GENERATED = new Set(['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html', 'nvm-patent-maps.html', 'nvm-patent-maps-zh.html', 'whitepaper/index.html']);
 const start = '<!-- ai-media-note:start -->', end = '<!-- ai-media-note:end -->';
 let stale = 0;
 const pages = Object.keys(AI_MEDIA_NOTE_PAGES).filter(page => !GENERATED.has(page));

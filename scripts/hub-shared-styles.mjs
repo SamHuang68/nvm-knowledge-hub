@@ -6,7 +6,7 @@
 
 const APPS = /secure-storage\.html|security-assurance\.html|ai-nvm-opportunities\.html|iot-mcu-envm\.html|automotive-nvm\.html|specialty-nvm\.html|oip-secure-storage\.html|sram-repair\.html/i;
 const STORY = /technology-comparison\.html|secure-storage\.html|memory-physics\.html|automotive-nvm\.html|iot-mcu-envm\.html|security-assurance\.html|specialty-nvm\.html|ai-nvm-opportunities\.html/i;
-const NOT_LITERATURE = /^(?:index\.html|nvm-technology-atlas(?:-zh)?\.html|sram-repair\.html)$/i;
+const NOT_LITERATURE = /^(?:index\.html|nvm-(?:technology-atlas|patent-maps)(?:-zh)?\.html|sram-repair\.html)$/i;
 // 白皮書工作室入口立即轉址到 whitepaper/，不加靜態樣式。
 export const SHARED_STYLE_EXCLUDED = new Set(['tools/whitepaper-studio/index.html']);
 export const MANAGED_BODY_CLASSES = ['hub-apps-page', 'hub-literature-paper'];

@@ -10,7 +10,7 @@ import {chromium} from 'playwright';
 import {startTestServer} from './test-server.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const pages = process.argv[2] ? process.argv[2].split(',') : ['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html',
+const pages = process.argv[2] ? process.argv[2].split(',') : ['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html', 'nvm-patent-maps.html', 'nvm-patent-maps-zh.html',
   'whitepaper/index.html', 'briefing/index.html', 'technology-comparison.html', 'memory-physics.html', 'sram-repair.html', '404.html', 'iot-mcu-envm.html', 'secure-storage.html'];
 const server = await startTestServer(root);
 const browser = await chromium.launch({headless: true});

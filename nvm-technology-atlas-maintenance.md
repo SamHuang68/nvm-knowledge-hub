@@ -1,8 +1,8 @@
 # NVM 技術全景維護說明
 
-此專題直接整合於 NVM Knowledge Hub 主站。網站依本次使用者要求預設英文，並提供完整臺灣繁體中文切換。`nvm-technology-atlas.html` 是英文入口，`nvm-technology-atlas-zh.html` 是中文入口。受眾為有半導體背景、尚未熟悉各類 NVM 元件的讀者，內容採中立教學觀點。
+此專題直接整合於 NVM Knowledge Hub 主站。網站依本次使用者要求預設英文，並提供完整臺灣繁體中文切換。`nvm-technology-atlas.html` 是英文入口，`nvm-technology-atlas-zh.html` 是中文入口；專利地圖自 v2.16.0 起獨立為 `nvm-patent-maps.html` 與 `nvm-patent-maps-zh.html`。受眾為有半導體背景、尚未熟悉各類 NVM 元件的讀者，內容採中立教學觀點。
 
-資料與簡報共用同一來源。`data` 內六組成對 JSON 分別保存導論、IP 單元導論、電荷專題、新興專題、比較與系統，以及晶圓代工路線圖；英文檔以「英文」結尾。兩種語言保留相同識別碼、資料結構、來源、數值條件及專利關聯。`scripts/build-nvm-atlas.mjs` 驗證來源與主題欄位，生成兩種靜態網頁、完整資料包、可下載的專題文字及雙語搜尋索引。`scripts/build-knowledge-hub-home.mjs` 產生首頁。編修時修改來源資料或產生程式，再重新產生。
+資料與簡報共用同一來源。`data` 內六組成對 JSON 分別保存導論、IP 單元導論、電荷專題、新興專題、比較與系統，以及晶圓代工路線圖；英文檔以「英文」結尾。兩種語言保留相同識別碼、資料結構、來源、數值條件及專利關聯。`scripts/build-nvm-atlas.mjs` 驗證來源與主題欄位，生成兩種語言的技術全景與專利地圖靜態網頁、完整資料包、可下載的專題文字及雙語搜尋索引。`scripts/build-knowledge-hub-home.mjs` 產生首頁。編修時修改來源資料或產生程式，再重新產生。
 
 首頁使用中性站名與四類目錄：技術基礎、IP 與製程、應用與系統、文獻與工具。`data/nvm-knowledge-catalog.json` 是分類、十六個主題入口及舊錨點對應的正式來源。IP 單元是第二類中的一個項目，技術全景預設為七項章節目錄；物理背景、IP 操作、技術沿革與路線圖有各自入口。
 
@@ -37,11 +37,11 @@ IP 單元圖由 `scripts/nvm-ememory-ip-diagrams.mjs`、`scripts/nvm-ymc-ip-diag
 
 每個技術紀錄保留儲存狀態、結構、操作前後、選擇條件、變異、優缺點、四層限制、成熟度、專利、來源與理解題。商用階段綁定具名實作；公開路線圖中的目標與完成事件分列。歷史課程表供對照，不當作現行規格。來源類別、商用成熟度與系統用途是獨立欄位。
 
-路由使用穩定錨點，例如 `#topic-stt`、`#topic-vcm`、`#foundry`、`#comparison`、`#system-scm`。全站 `site-language.js` 管理語言偏好；首次造訪預設英文，明確的 `?lang=en`／`?lang=zh` 可指定語言。兩種靜態專題頁切換時保留錨點，返回首頁及搜尋結果亦延續偏好。JavaScript 關閉時，兩個專題頁仍各自保有完整正文。
+路由使用穩定錨點，例如 `#topic-stt`、`#topic-vcm`、`#foundry`、`#comparison`、`#system-scm`。全站 `site-language.js` 管理語言偏好；首次造訪預設英文，明確的 `?lang=en`／`?lang=zh` 可指定語言。兩種靜態專題頁切換時保留錨點，返回首頁及搜尋結果亦延續偏好。JavaScript 關閉時，技術全景與專利地圖各頁仍各自保有完整正文；舊的專利地圖連結需多點一次頁首提示的新頁連結。
 
 公開入口為 `https://hub.samhuang68.org/nvm-technology-atlas.html`。GitHub Pages（`https://hub.samhuang68.org/`）仍同步提供同一內容。發布採主站既有的 GitHub Pages 流程：先提交內容，再產生並提交發行來源紀錄，推送至 `main` 後核對部署結果與公開檔案。`data/release-lineage.json` 提供內容提交與檔案樹的版本對應；實際上線需另以 GitHub Pages 成功部署及公開頁面驗證。自訂網域由 Cloudflare Pages 專案 `hub-samhuang68` 發布，合併到 `main` 後需等該專案重新部署。
 
-完整主站檢查使用 `npm.cmd run check`。導覽檢查涵蓋十七個公開 HTML 入口、巢狀目錄、真正存在的錨點與語言路由；動態章節使用 Chromium DOM 查證。新增專題另有雙語、手機與大圖操作檢查。無頭 Chromium 啟動需要依平台規則取得沙箱外執行核准；一般資料產生與字形查核仍在工作區執行。
+完整主站檢查使用 `npm.cmd run check`。導覽檢查涵蓋 `data/public-routes.json` 列出的全部公開 HTML 入口、巢狀目錄、真正存在的錨點與語言路由；動態章節使用 Chromium DOM 查證。新增專題另有雙語、手機與大圖操作檢查。無頭 Chromium 啟動需要依平台規則取得沙箱外執行核准；一般資料產生與字形查核仍在工作區執行。
 
 AI 資料的 JSON 來源使用固定 LF，以保持公開來源位元組雜湊一致；兩個 CSV 固定使用匯出器的 CRLF 格式，確保重新取出儲存庫後仍可重現匯出結果。既有兩個公開簡報附件保留原始位元組，發布政策依確切路徑、既有公開版本及 SHA-256 核對；不允許以相同檔名替換內容後沿用例外。其餘附件與敏感分類仍採原本禁止規則。
 

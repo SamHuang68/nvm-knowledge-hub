@@ -13,7 +13,7 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'nvm-knowledge-d
 const failures = [];
 const audits = [];
 const browser = await chromium.launch({ headless: true });
-const routes = ['panorama','ip-directory','ip-lineage','patent-maps','physics-library','comparison','foundry','ecosystem','research',...data.topics.map(topic=>'topic-'+topic.id),...data.comparison.systems.map(system=>'system-'+system.id),'patents','glossary','sources'];
+const routes = ['panorama','ip-directory','ip-lineage','physics-library','comparison','foundry','ecosystem','research',...data.topics.map(topic=>'topic-'+topic.id),...data.comparison.systems.map(system=>'system-'+system.id),'patents','glossary','sources'];
 const widths = [1440,1361,1360,1280,1101,1100,901,900,800,768,621,620,390,312];
 
 try {

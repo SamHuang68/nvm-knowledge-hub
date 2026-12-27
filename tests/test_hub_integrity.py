@@ -260,7 +260,8 @@ def run_tests() -> None:
     # ===== TEST 21: 全站 17 頁 HTML Head 元資料、Favicon 與無障礙雙語全域驗證 =====
     print("\n═══ TEST 21: 全站 17 頁 HTML Head 元資料、Favicon 與無障礙雙語全域驗證 ═══")
     ALL_SURFACES = [
-        "index.html", "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html", "secure-storage.html",
+        "index.html", "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html",
+        "nvm-patent-maps.html", "nvm-patent-maps-zh.html", "secure-storage.html",
         "security-assurance.html", "ai-nvm-opportunities.html", "iot-mcu-envm.html",
         "automotive-nvm.html", "specialty-nvm.html", "memory-physics.html",
         "memory-evidence.html", "technology-comparison.html", "oip-secure-storage.html",
@@ -346,7 +347,8 @@ def run_tests() -> None:
     # ===== TEST 24: 全站 SEO / Canonical / Open Graph / Twitter Cards 與圖片零 CLS 完整性驗證 =====
     print("\n═══ TEST 24: 全站 SEO / Canonical / Open Graph / Twitter Cards 與圖片零 CLS 完整性驗證 ═══")
     ALL_INDEXABLE_PAGES = [
-        "index.html", "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html", "secure-storage.html",
+        "index.html", "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html",
+        "nvm-patent-maps.html", "nvm-patent-maps-zh.html", "secure-storage.html",
         "security-assurance.html", "ai-nvm-opportunities.html", "iot-mcu-envm.html",
         "automotive-nvm.html", "specialty-nvm.html", "memory-physics.html",
         "memory-evidence.html", "technology-comparison.html", "oip-secure-storage.html",
@@ -603,7 +605,7 @@ def run_tests() -> None:
     # 3. 驗證 16 個公開頁面具備雙語 Open Graph og:locale 與 og:locale:alternate
     for p in public_surfaces:
         p_text = (BASE / p).read_text(encoding="utf-8")
-        if p == "nvm-technology-atlas-zh.html":
+        if p in {"nvm-technology-atlas-zh.html", "nvm-patent-maps-zh.html"}:
             has_og_locale = ('property="og:locale" content="zh_TW"' in p_text and
                              'property="og:locale:alternate" content="en_US"' in p_text)
             test(f"{p} 具備繁中主要 og:locale (zh_TW) 與備選 og:locale:alternate (en_US)", has_og_locale)
@@ -1082,7 +1084,8 @@ def run_tests() -> None:
         "secure-storage.html", "ai-nvm-opportunities.html", "memory-physics.html",
         "memory-evidence.html", "oip-secure-storage.html", "sram-repair.html",
         "404.html", "briefing/index.html", "whitepaper/index.html",
-        "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html"
+        "nvm-technology-atlas.html", "nvm-technology-atlas-zh.html",
+        "nvm-patent-maps.html", "nvm-patent-maps-zh.html"
     ]
     for p in PUBLIC_17_PAGES:
         content = (BASE / p).read_text(encoding="utf-8")

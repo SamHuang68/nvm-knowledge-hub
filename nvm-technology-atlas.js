@@ -1,13 +1,15 @@
+// 技術全景與專利地圖兩頁共用；專利地圖頁只有 #patent-maps 一章，沒有的區塊以是否存在判斷。
 import {ensureDiagrams} from './atlas-diagram-loader.js';
 const patentMapController = initializePatentMap();
 document.documentElement.classList.add('nvm-enhanced');
 const panels = [...document.querySelectorAll('[data-nvm-panel]')];
+const homePanel = document.getElementById('panorama') || panels[0];
 const contents = document.querySelector('.nvm-sidebar');
 const contentsButton = document.querySelector('#nvm-contents-toggle');
 const baseTitle = document.title;
 const isEnglish = () => (window.HubLanguage?.get() || document.documentElement.lang) === 'en';
 function updatePanelTitle(next) {
-  document.title = next.id === 'panorama' ? (isEnglish() ? baseTitle : (document.documentElement.dataset.titleZh || baseTitle.replace('NVM Knowledge Hub', 'NVM 知識中心'))) : `${next.querySelector('h2')?.textContent || (isEnglish() ? 'NVM Study' : 'NVM 專題')} · ${isEnglish() ? 'NVM Knowledge Hub' : 'NVM 知識中心'}`;
+  document.title = next === homePanel ? (isEnglish() ? baseTitle : (document.documentElement.dataset.titleZh || baseTitle.replace('NVM Knowledge Hub', 'NVM 知識中心'))) : `${next.querySelector('h2')?.textContent || (isEnglish() ? 'NVM Study' : 'NVM 專題')} · ${isEnglish() ? 'NVM Knowledge Hub' : 'NVM 知識中心'}`;
 }
 window.addEventListener('hub:language-change', () => {
   const active = panels.find(panel => !panel.hidden);
@@ -19,36 +21,34 @@ document.addEventListener('keydown', event => {
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('nvm-keyboard-navigation'));
 const pageHeader = document.querySelector('.nvm-header');
 // 章節位置與前後章由既有側欄／panel 契約產生，沒有第二份目錄。
-// 導覽列由 build-nvm-atlas.mjs 寫在頁首之後（避免載入後把內容往下推），這裡接手並填入選項；沒有時才建立。
-const staticChapterNav = document.querySelector('.nvm-reading-position');
-const chapterNav = staticChapterNav || document.createElement('nav');
-chapterNav.className = 'nvm-reading-position';
-const chapterSelect = staticChapterNav?.querySelector('select') || document.createElement('select');
-chapterSelect.id = 'nvm-current-chapter';
-const chapterLabel = staticChapterNav?.querySelector('label') || document.createElement('label');
-chapterLabel.htmlFor = chapterSelect.id;
-const chapterPrevious = staticChapterNav?.querySelector('[data-chapter-previous]') || document.createElement('button');
-const chapterNext = staticChapterNav?.querySelector('[data-chapter-next]') || document.createElement('button');
-chapterPrevious.type = chapterNext.type = 'button';
-chapterPrevious.textContent = '←'; chapterNext.textContent = '→';
-chapterPrevious.dataset.chapterPrevious = ''; chapterNext.dataset.chapterNext = '';
-const chapterLinks = panels.map(panel => [...contents.querySelectorAll('a[href^="#"]')].find(link => link.hash === `#${panel.id}`));
-panels.forEach((panel,index) => { const option = document.createElement('option'); option.value = panel.id; option.textContent = chapterLinks[index]?.textContent.trim() || panel.querySelector('h2')?.textContent.trim(); chapterSelect.append(option); });
-if (!staticChapterNav) {
-  chapterNav.append(chapterLabel, chapterSelect, chapterPrevious, chapterNext);
-  pageHeader?.insertAdjacentElement('afterend', chapterNav);
-}
+// 導覽列與章節選項由 build-nvm-atlas.mjs 寫在頁首之後（避免載入後把內容往下推），這裡接手操作；
+// 選項涵蓋兩頁的全部章節，另一頁的章節帶 data-page。
+const chapterNav = document.querySelector('.nvm-reading-position');
+const chapterSelect = chapterNav.querySelector('select');
+const chapterLabel = chapterNav.querySelector('label');
+const chapterPrevious = chapterNav.querySelector('[data-chapter-previous]');
+const chapterNext = chapterNav.querySelector('[data-chapter-next]');
+const chapters = [...chapterSelect.options];
 function updatePosition(panel) {
-  const index = panels.indexOf(panel);
+  const index = chapters.findIndex(option => option.value === panel.id);
   chapterSelect.value = panel.id;
-  chapterLabel.textContent = `${isEnglish() ? 'Chapter' : '章節'} ${index + 1}/${panels.length}`;
+  chapterLabel.textContent = `${isEnglish() ? 'Chapter' : '章節'} ${index + 1}/${chapters.length}`;
   chapterNav.setAttribute('aria-label', isEnglish() ? 'Current chapter and chapter navigation' : '目前章節與前後章導覽');
   chapterPrevious.setAttribute('aria-label', isEnglish() ? 'Previous chapter' : '上一章');
   chapterNext.setAttribute('aria-label', isEnglish() ? 'Next chapter' : '下一章');
-  chapterPrevious.disabled = index <= 0; chapterNext.disabled = index >= panels.length - 1;
+  chapterPrevious.disabled = index <= 0; chapterNext.disabled = index >= chapters.length - 1;
 }
-chapterSelect.addEventListener('change', () => navigateHash(`#${chapterSelect.value}`));
-function goChapter(offset) { const index = panels.findIndex(panel => !panel.hidden); const panel = panels[index + offset]; if (panel) navigateHash(`#${panel.id}`); }
+const currentChapter = () => { const active = panels.find(panel => !panel.hidden); return chapters.findIndex(option => option.value === active?.id); };
+function openChapter(option) {
+  if (!option) return;
+  if (!option.dataset.page) { navigateHash(`#${option.value}`); return; }
+  // 離開前先放回目前章節，按上一頁回來時選單才不會停在另一頁。
+  chapterSelect.selectedIndex = currentChapter();
+  recordReadingPosition();
+  location.href = `${option.dataset.page}#${option.value}`;
+}
+chapterSelect.addEventListener('change', () => openChapter(chapterSelect.selectedOptions[0]));
+function goChapter(offset) { openChapter(chapters[currentChapter() + offset]); }
 chapterPrevious.addEventListener('click', () => goChapter(-1));
 chapterNext.addEventListener('click', () => goChapter(1));
 window.addEventListener('hub:language-change', () => { const active = panels.find(panel => !panel.hidden); if (active) updatePosition(active); });
@@ -71,6 +71,14 @@ window.navigation?.addEventListener('navigate', event => {
 }, {capture:true});
 const readingRoute = () => location.pathname + location.hash;
 let readingTimer, restoreFrame, pendingRoute, poppedRoute, routedReadingRoute = readingRoute();
+let recordedPosition;
+function readingPosition() {
+  const panel = panels.find(item => !item.hidden);
+  if (!panel) return null;
+  // 專利地圖展開的區塊會改變頁高；座標須與當時的展開狀態一起保存。
+  const folds = panel.id === 'patent-maps' ? patentMapController?.openFolds() : undefined;
+  return {version:1, route:readingRoute(), panelId:panel.id, x:Math.round(scrollX), y:Math.round(scrollY), ...(folds && {folds})};
+}
 function recordReadingPosition() {
   clearTimeout(readingTimer);
   readingTimer = null;
@@ -78,30 +86,27 @@ function recordReadingPosition() {
   const state = history.state;
   // 外來純量、陣列與特殊物件維持原型態，不為了加名稱空間改寫呼叫端的契約。
   if (state !== null && Object.prototype.toString.call(state) !== '[object Object]') return;
-  const panel = panels.find(item => !item.hidden);
-  if (!panel) return;
+  const position = readingPosition();
+  if (!position) return;
   writingReadingState = true;
-  try {
-    // 專利地圖展開的區塊會改變頁高；座標須與當時的展開狀態一起保存。
-    const folds = panel.id === 'patent-maps' ? patentMapController?.openFolds() : undefined;
-    history.replaceState({...state, [readingStateKey]:{version:1, route:readingRoute(), panelId:panel.id, x:Math.round(scrollX), y:Math.round(scrollY), ...(folds && {folds})}}, '');
-  } finally { writingReadingState = false; }
+  try { history.replaceState({...state, [readingStateKey]:position}, ''); } finally { writingReadingState = false; }
+  recordedPosition = JSON.stringify(position);
 }
 function savedReadingPosition(state) {
   const position = state?.[readingStateKey];
   let target;
-  try { target = decodeURIComponent(location.hash.slice(1)) || 'panorama'; } catch { return null; }
+  try { target = decodeURIComponent(location.hash.slice(1)) || homePanel.id; } catch { return null; }
   const anchor = document.getElementById(target);
-  const panel = target === 'main-content' ? panels.find(item => item.id === position?.panelId) : anchor?.closest('[data-nvm-panel]') || document.getElementById('panorama');
+  const panel = target === 'main-content' ? panels.find(item => item.id === position?.panelId) : anchor?.closest('[data-nvm-panel]') || homePanel;
   return Boolean(panel) && position?.version === 1 && position.route === readingRoute()
     && typeof position.panelId === 'string' && position.panelId.length > 0 && position.panelId === panel.id
     && Number.isSafeInteger(position.x) && position.x >= 0 && Number.isSafeInteger(position.y) && position.y >= 0 ? position : null;
 }
-function routeReadingPosition(position = null) {
+function routeReadingPosition(position = null, focus = true) {
   clearTimeout(readingTimer);
   cancelAnimationFrame(restoreFrame);
   restoreFrame = null;
-  const heading = showRoute({focus:true, scroll:!position, readingPanel:position?.panelId});
+  const heading = showRoute({focus, scroll:!position, readingPanel:position?.panelId});
   routedReadingRoute = readingRoute();
   if (!position) { recordReadingPosition(); return; }
   if (Array.isArray(position.folds)) patentMapController?.restoreFolds(position.folds);
@@ -128,14 +133,15 @@ window.addEventListener('scrollend', recordReadingPosition);
 document.getElementById('patent-maps')?.addEventListener('toggle', () => {
   if (!restoreFrame && !readingTimer) readingTimer = setTimeout(recordReadingPosition, 120);
 }, {capture:true});
-window.addEventListener('pagehide', recordReadingPosition);
+// 離頁時只補寫還沒記錄的座標：WebKit 按上一頁時，歷史已指向目的頁，重複寫入會清掉目的頁自己的紀錄。
+window.addEventListener('pagehide', () => { if (JSON.stringify(readingPosition()) !== recordedPosition) recordReadingPosition(); });
 window.addEventListener('pageshow', event => {
   if (event.persisted) routeReadingPosition(savedReadingPosition(history.state));
 });
 
 function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
   let target;
-  try { target = decodeURIComponent(location.hash.slice(1)) || 'panorama'; } catch { target = 'panorama'; }
+  try { target = decodeURIComponent(location.hash.slice(1)) || homePanel.id; } catch { target = homePanel.id; }
   const anchor = document.getElementById(target);
   patentMapController?.reveal(anchor);
   for (const kind of ['patent', 'glossary']) {
@@ -158,7 +164,7 @@ function showRoute({ focus = false, scroll = true, readingPanel = null } = {}) {
     select.dispatchEvent(new Event('change'));
   }
   const panel = target === 'main-content' ? panels.find(item => item.id === readingPanel) || panels.find(item => !item.hidden) || panels[0] : anchor?.matches('[data-nvm-panel]') ? anchor : anchor?.closest('[data-nvm-panel]');
-  const next = panel || document.getElementById('panorama');
+  const next = panel || homePanel;
   panels.forEach(item => { item.hidden = item !== next; });
   void ensureDiagrams(next);
   if (next?.id === 'patent-maps') patentMapController?.syncTimeline();
@@ -216,6 +222,7 @@ contentsButton.addEventListener('click', () => {
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
   if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+  recordReadingPosition();
   const url = new URL(link.href);
   if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
   let anchor;
@@ -270,7 +277,11 @@ document.querySelectorAll('[data-operation-widget]').forEach(widget => {
     });
   });
 });
-showRoute({ focus: Boolean(location.hash) });
+// 重新整理或從別頁返回時，歷史項目留有離開前的座標；新開的網址沒有，才定位到錨點。
+// WebKit 與 Firefox 的原生還原早於這段程式，不沿用座標就會被錨點定位蓋掉。
+const returningPosition = savedReadingPosition(history.state);
+if (returningPosition) routeReadingPosition(returningPosition, Boolean(location.hash));
+else showRoute({ focus: Boolean(location.hash) });
 // 導覽列寫在 HTML，一開始就存在；選項、目前章節與按鈕都接好之後才標記可用（驗收以此判斷初始化完成）。
 chapterNav.dataset.chapterReady = '';
 recordReadingPosition();
@@ -280,14 +291,15 @@ if (document.readyState !== 'complete') {
   const interactionEvents=['pointerdown','keydown','wheel','touchstart','focusin'];
   let initialAnchor=null;
   try { initialAnchor=document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
-  // 錨點目標本身可聚焦（tabindex="-1" 的節）時，瀏覽器在載入期間會把焦點移到該節；這不是使用者操作，不能擋掉 load 後回到節標題。
-  const markInteraction=event=>{if(event.type!=='focusin'||event.target!==initialAnchor)interacted=true;};
+  // 錨點目標本身可聚焦（tabindex="-1" 的節）時，瀏覽器在載入期間會把焦點移到該節；還原座標時也會聚焦標題。
+  // 兩者都不是使用者操作，不能擋掉 load 後的定位。
+  const markInteraction=event=>{if(event.type!=='focusin'||event.target!==initialAnchor&&!event.target.matches('[data-route-heading]'))interacted=true;};
   // 晚載入的資源可補正初始錨點，但不能蓋掉已開始的搜尋、捲動或導覽。
   for(const name of interactionEvents) window.addEventListener(name,markInteraction,{capture:true,passive:true});
   window.addEventListener('load', () => {
     requestAnimationFrame(() => {
       for(const name of interactionEvents) window.removeEventListener(name,markInteraction,true);
-      if (!interacted && readingRoute()===initialRoute && location.hash) routeReadingPosition();
+      if (!interacted && readingRoute()===initialRoute && (location.hash || returningPosition)) routeReadingPosition(returningPosition, Boolean(location.hash));
       else recordReadingPosition();
     });
   }, {once:true});
@@ -295,13 +307,14 @@ if (document.readyState !== 'complete') {
 
 function filterHistoricalMetrics() {
   const select = document.querySelector('#nvm-history-metric');
+  if (!select) return;
   const total = select.options.length - 1;
   document.querySelectorAll('[data-history-metric]').forEach(item => { item.hidden = select.value !== '' && item.dataset.historyMetric !== select.value; });
   document.querySelector('.nvm-history-notes').open = select.value !== '';
   document.querySelector('#nvm-history-count').textContent = isEnglish() ? `Showing ${select.value === '' ? total : 1} of ${total} historical metrics. These are course values, not current product specifications.` : `顯示 ${select.value === '' ? total : 1}／${total} 個歷史指標。數值僅供課程對照，不是現行產品規格。`;
 }
-document.querySelector('#nvm-history-metric').addEventListener('change', filterHistoricalMetrics);
-document.querySelector('#nvm-history-reset').addEventListener('click', () => {
+document.querySelector('#nvm-history-metric')?.addEventListener('change', filterHistoricalMetrics);
+document.querySelector('#nvm-history-reset')?.addEventListener('click', () => {
   const select = document.querySelector('#nvm-history-metric');
   select.value = '';
   filterHistoricalMetrics();
@@ -310,7 +323,9 @@ document.querySelector('#nvm-history-reset').addEventListener('click', () => {
 filterHistoricalMetrics();
 
 function filterReference(kind) {
-  const query = document.querySelector(`#nvm-${kind}-search`).value.normalize('NFKC').toLocaleLowerCase().trim();
+  const search = document.querySelector(`#nvm-${kind}-search`);
+  if (!search) return;
+  const query = search.value.normalize('NFKC').toLocaleLowerCase().trim();
   const topic = document.querySelector(`#nvm-${kind}-topic`)?.value || '';
   const records = [...document.querySelectorAll(`[data-${kind}-record]`)];
   let count = 0;
@@ -324,6 +339,7 @@ function filterReference(kind) {
 }
 for (const kind of ['patent', 'glossary']) {
   const search = document.querySelector(`#nvm-${kind}-search`);
+  if (!search) continue;
   const topic = document.querySelector(`#nvm-${kind}-topic`);
   search.addEventListener('input', () => filterReference(kind));
   topic?.addEventListener('change', () => filterReference(kind));
@@ -339,6 +355,7 @@ for (const kind of ['patent', 'glossary']) {
 const filters = [...document.querySelectorAll('[data-topic-filter]')];
 const rows = [...document.querySelectorAll('[data-topic-row]')];
 function filterTopics() {
+  if (!filters.length) return;
   const query = document.querySelector('#nvm-search').value.normalize('NFKC').toLocaleLowerCase().trim();
   const family = document.querySelector('#nvm-family').value;
   const stage = document.querySelector('#nvm-stage').value;
@@ -353,7 +370,7 @@ function filterTopics() {
   document.querySelector('#nvm-empty').hidden = count > 0;
 }
 filters.forEach(input => input.addEventListener(input.tagName === 'INPUT' ? 'input' : 'change', filterTopics));
-document.querySelector('#nvm-reset').addEventListener('click', () => { filters.forEach(input => { input.value = ''; }); filterTopics(); document.querySelector('#nvm-search').focus(); });
+document.querySelector('#nvm-reset')?.addEventListener('click', () => { filters.forEach(input => { input.value = ''; }); filterTopics(); document.querySelector('#nvm-search').focus(); });
 filterTopics();
 
 const foundryFilter = document.querySelector('#nvm-foundry-filter');
@@ -403,6 +420,7 @@ filterLandscape();
 
 const sourceSearch = document.querySelector('#nvm-source-search');
 function filterSources() {
+  if (!sourceSearch) return;
   const query = sourceSearch.value.normalize('NFKC').toLocaleLowerCase().trim();
   let count = 0;
   document.querySelectorAll('[data-source-record]').forEach(item => {
@@ -421,7 +439,7 @@ document.querySelector('#nvm-source-reset')?.addEventListener('click',()=>{
 // 來源的深層連結需優先顯示目標，避免先前的搜尋條件隱藏它。
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1);
-  if (id.startsWith('source-') && sourceSearch.value) {
+  if (id.startsWith('source-') && sourceSearch?.value) {
     sourceSearch.value = '';
     sourceSearch.dispatchEvent(new Event('input'));
     showRoute({ focus: true });

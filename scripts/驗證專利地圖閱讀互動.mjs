@@ -17,7 +17,7 @@ async function check(name,run) {
   if(filter && !name.includes(filter))return;
   const context=await browser.newContext({viewport:{width:390,height:960},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(server.base).origin ? route.continue() : route.abort());
-  // atlas 中文頁約 8.5 MB、7 萬多個元素：WebKit 本機開頁到 load 約 7 秒，CI 上可達 8～10 秒以上。
+  // 專利地圖中文頁約 12.6 MB、9 萬多個元素：WebKit 本機開頁到 load 約 7 秒，CI 上可達 8～10 秒以上。
   // 開頁逾時放寬為 60 秒（同 verify-page-loading.mjs），其餘操作維持 10 秒。
   const page=await context.newPage();page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(60000);
   const errors=[],trace=[];page.on('pageerror',error=>errors.push(error.message));
@@ -39,7 +39,7 @@ async function delayedPage(page) {
   const held=new Promise(resolve=>{release=resolve;});
   const cleanup=()=>release();
   await page.route(url=>decodeURIComponent(url.pathname).endsWith('/閱讀延遲.svg'),async route=>{await held;await route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'}).catch(()=>{});});
-  await page.route('**/nvm-technology-atlas-zh.html*',async route=>{
+  await page.route('**/nvm-patent-maps-zh.html*',async route=>{
     const response=await route.fetch();
     const source=await response.text();
     staticSearchStyle=/<link[^>]+data-hub-shared-style="global-search\.css"/.test(source);
@@ -56,7 +56,7 @@ async function delayedPage(page) {
     },true);
   });
   try {
-    await page.goto(`${server.base}nvm-technology-atlas-zh.html?lang=zh#patent-maps`,{waitUntil:'domcontentloaded'});
+    await page.goto(`${server.base}nvm-patent-maps-zh.html?lang=zh#patent-maps`,{waitUntil:'domcontentloaded'});
     assert.equal(staticSearchStyle,true,'搜尋樣式寫在 HTML head，首次繪製前完成');
     await page.waitForFunction(()=>window.__readingCSSReady);
     await page.locator('#nvm-map-query').waitFor({state:'visible'});
@@ -72,16 +72,18 @@ async function finishLoad(page,release) {
 }
 try {
   await check('手機矩陣點擊範圍',async(page,trace)=>{
-    await page.goto(`${server.base}nvm-technology-atlas-zh.html?lang=zh#patent-maps`);
+    await page.goto(`${server.base}nvm-patent-maps-zh.html?lang=zh#patent-maps`);
+    // 頁面另有同樣式的揭露與盤點表；這裡只量廠商 × 技術矩陣。
+    const matrix=page.locator('.nvm-map-matrix').filter({has:page.locator('[data-map-vendor-row]')});
     await page.locator('#nvm-map-company').selectOption('ememory');
     const link=page.locator('[data-map-vendor-row="ememory"] [data-map-cell="otp"] a');
     await link.scrollIntoViewIfNeeded();
     const box=await link.boundingBox();
-    const table=await page.locator('.nvm-map-matrix').boundingBox(),caption=await page.locator('.nvm-map-matrix caption').boundingBox();
+    const table=await matrix.boundingBox(),caption=await matrix.locator('caption').boundingBox();
     trace.push({step:'數字連結與矩陣說明大小',box,table,caption});
     assert.ok(box.width>=40 && box.height>=40,'手機數字連結至少保留舊版 40 × 40 點擊範圍');
     assert.ok(caption.width>=table.width-4,'矩陣說明使用整個容器寬度，不形成垂直窄欄');
-    assert.ok((await page.locator('.nvm-map-matrix').ariaSnapshot()).includes('columnheader'),'手機保留可及性表格欄位標題');
+    assert.ok((await matrix.ariaSnapshot()).includes('columnheader'),'手機保留可及性表格欄位標題');
     await page.screenshot({path:path.join(out,'手機矩陣點擊範圍-矩陣.png')});
     await link.tap();
     await page.waitForFunction(()=>location.hash.startsWith('#family-') && document.activeElement?.tagName==='H4');

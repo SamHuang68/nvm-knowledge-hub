@@ -48,13 +48,15 @@ npm run serve
 | `#system-array`、`#system-scm` | 陣列選擇／感測、持久性與系統責任。 |
 | `#patents`、`#glossary`、`#sources` | 代表專利、共同詞彙及來源下載。 |
 
+專利地圖（`#patent-maps`）是獨立的兩頁：英文 `nvm-patent-maps.html` 與繁體中文 `nvm-patent-maps-zh.html`，由同一個 `scripts/build-nvm-atlas.mjs` 產生，兩類頁面共用章節選單、側欄與 `nvm-technology-atlas.js`。原本指向技術全景的專利地圖錨點（`#patent-maps`、`#vendor-…`、`#family-…`、`#discovery-…`、`#nvm-map-…` 等）由 `site-language.js` 自動帶到新頁，並保留查詢參數與錨點；哪些錨點屬於專利地圖，由 `scripts/atlas-page-links.mjs` 的 `PATENT_ANCHOR` 規定，產生器會核對兩處一致。未啟用 JavaScript 時，舊連結停在技術全景，頁首提示附新頁連結。
+
 原 `#topic-<id>`、`#ip-<id>`、`#op-<topic>-<operation>`、`#ip-op-<id>-<operation>` 與 `#source-<id>` 仍是可引用的深層連結。公司承接事件、專利受讓資訊、具名產品與 cell 機制須分別保留來源，不能互相代替。
 
 `site-language.js` 管理全站語言。首次造訪預設英文；讀者可切換繁體中文，直接開啟 `nvm-technology-atlas-zh.html` 這類中文網址則以中文呈現（網址帶 `?lang=` 時以它為準），技術全景跨語言頁切換會保留原 hash。每頁主導覽提供同一套四類入口；麵包屑表達所在位置，本頁章節列及少量相關閱讀負責局部跳轉。
 
 共用樣式表（閱讀系統、章節導覽、文章版面、應用頁外框等）與對應的 body 類別直接寫在 HTML 裡，第一次繪製就是最終版面，不會等腳本載入後再跳動。哪一頁套哪些樣式記在 `scripts/hub-shared-styles.mjs`；手寫頁由 `node scripts/build-shared-styles.mjs` 寫進 `<head>` 的標記區段（`npm run build` 會執行，`--check` 只比對），atlas、首頁與白皮書由各自的產生器輸出。頁面帶 `data-hub-static-styles` 時，`site-language.js` 不再插入這些樣式表；沒有標記的舊頁面仍由它插入。改動後執行 `npm run qa:shared-styles`，它會比對兩種載入方式的最終樣式表順序與類別是否相同。
 
-第一屏原本由腳本在載入後插入的內容也直接寫在 HTML：5 頁的「失敗即關閉」區塊（步驟說明放在按鈕的 `data-note-en`／`data-note-zh`，由 `hub-story-maps.js` 接手），以及 atlas 的章節導覽列與搜尋按鈕（由 `build-nvm-atlas.mjs` 輸出，`nvm-technology-atlas.js` 接手後標記 `data-chapter-ready`）。沒有靜態內容的舊頁面仍由腳本建立。改動這些區塊或腳本後執行 `node scripts/verify-first-paint.mjs`，它會比對兩種載入方式的最終內容、位置與步驟說明。
+第一屏原本由腳本在載入後插入的內容也直接寫在 HTML：5 頁的「失敗即關閉」區塊（步驟說明放在按鈕的 `data-note-en`／`data-note-zh`，由 `hub-story-maps.js` 接手），以及 atlas 的章節導覽列與搜尋按鈕（由 `build-nvm-atlas.mjs` 輸出，`nvm-technology-atlas.js` 接手操作後標記 `data-chapter-ready`；章節選項含兩類頁面的全部章節，只寫在 HTML，不由腳本建立）。其餘區塊在沒有靜態內容的舊頁面仍由腳本建立。改動這些區塊或腳本後執行 `node scripts/verify-first-paint.mjs`，它會比對兩種載入方式的最終內容、位置與步驟說明。
 
 ## 來源、生成物與工作台
 

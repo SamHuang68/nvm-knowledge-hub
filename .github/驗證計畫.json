@@ -2,9 +2,869 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "a0f6700089c4b6696239e62625e41d491aee77e1",
+  "baseCommit": "8cd69681698e78c244605c525f4b0341857fa664",
   "documentation": [
-    "docs/網站分階段優化紀錄-20261008.md"
+    "README.md",
+    "docs/CLOUDFLARE_PAGES_HTML.md",
+    "docs/網站分階段優化紀錄-20261008.md",
+    "nvm-technology-atlas-maintenance.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "nvm-technology-atlas.js",
+        "scripts/ai-media-notes.mjs",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-ai-media-notes.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/build-shared-styles.mjs",
+        "scripts/check-bilingual-purity.mjs",
+        "scripts/check-site-ia.mjs",
+        "scripts/hub-shared-styles.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/verify-entry-directory.mjs",
+        "scripts/verify-first-paint.mjs",
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/verify-page-keepout.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "scripts/verify-patent-page-split.mjs",
+        "scripts/verify-patent-timeline.mjs",
+        "scripts/verify-shared-styles.mjs",
+        "scripts/verify-theme-toggle.mjs",
+        "scripts/專利地圖產物核對.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "nvm-technology-atlas.js",
+        "scripts/ai-media-notes.mjs",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-ai-media-notes.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/build-shared-styles.mjs",
+        "scripts/check-bilingual-purity.mjs",
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-site-ia.mjs",
+        "scripts/hub-shared-styles.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/verify-entry-directory.mjs",
+        "scripts/verify-first-paint.mjs",
+        "scripts/verify-nvm-atlas.mjs",
+        "scripts/verify-page-keepout.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "scripts/verify-patent-page-split.mjs",
+        "scripts/verify-patent-timeline.mjs",
+        "scripts/verify-shared-styles.mjs",
+        "scripts/verify-theme-toggle.mjs",
+        "scripts/專利地圖產物核對.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "reason": "確認修改與新增的前端程式、產生器與檢查腳本都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "Python 語法",
+      "kind": "syntax",
+      "targets": [
+        "tests/test_hub_integrity.py"
+      ],
+      "changes": [
+        "tests/test_hub_integrity.py"
+      ],
+      "inputs": [
+        "tests/test_hub_integrity.py"
+      ],
+      "reason": "頁面清單加入兩個新頁後，完整性測試檔仍能解析。",
+      "prepare": [],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "技術全景與專利地圖產物一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "site-language.js"
+      ],
+      "reason": "專利地圖拆成獨立頁後，四個公開頁面與搜尋索引須與來源重新產生的內容一致，舊錨點規則兩處相同。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖局部更新一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--patent-map-only",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-search-index.js",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/atlas-page-links.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/build-patent-map-artifacts.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "專利資料的局部更新入口改寫新頁後，產物須與完整建置相同。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "_headers",
+        "data/nvm-search-index.js",
+        "data/offline-manifest.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "scripts/build-offline-manifest.mjs",
+        "search-controller.js",
+        "site-language.js",
+        "sw.js"
+      ],
+      "reason": "新增兩頁且多個公開檔案改變，離線清單的雜湊須重建並一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "站內路由與連結",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "data/public-routes.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-site-ia.mjs"
+      ],
+      "inputs": [
+        "data/public-routes.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-site-ia.mjs"
+      ],
+      "reason": "新頁須登記為公開頁面，全站連結、錨點與中英對應都有效。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "新頁的英文版不得殘留中文，雙語屬性須成對。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "網站地圖與標頭",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "targets": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "sitemap.xml"
+      ],
+      "inputs": [
+        "_headers",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/check-sitemap-headers.mjs",
+        "sitemap.xml"
+      ],
+      "reason": "兩個新網址須與頁面的 canonical 一一對應。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        ".gitattributes",
+        "data/public-routes.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "search-controller.js"
+      ],
+      "inputs": [
+        ".gitattributes",
+        "data/public-release-policy.json",
+        "data/public-routes.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/check-release-gates.mjs",
+        "search-controller.js"
+      ],
+      "reason": "每個公開頁面須綁定發布範圍並能由站內搜尋找到。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "重點筆記區塊",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-ai-media-notes.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-ai-media-notes.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/ai-media-notes.mjs",
+        "scripts/build-ai-media-notes.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/ai-media-notes.mjs",
+        "scripts/build-ai-media-notes.mjs"
+      ],
+      "reason": "重點筆記的頁面清單加入新頁後，寫進頁面的區塊須一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "共用樣式區塊",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-shared-styles.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-shared-styles.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-shared-styles.mjs",
+        "scripts/hub-shared-styles.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-shared-styles.mjs",
+        "scripts/hub-shared-styles.mjs"
+      ],
+      "reason": "共用樣式的頁面清單加入新頁後，寫進頁面的樣式標記須一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "拆頁行為（Chromium）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-page-split.mjs",
+        "--engine=chromium"
+      ],
+      "targets": [
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "site-language.js",
+        "technology-comparison.html"
+      ],
+      "reason": "舊連結須帶到新頁的同一處，章節切換、上一頁、重新整理、語言切換與搜尋在各瀏覽器都保留原位置。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "拆頁行為（Firefox）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-page-split.mjs",
+        "--engine=firefox"
+      ],
+      "targets": [
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "site-language.js",
+        "technology-comparison.html"
+      ],
+      "reason": "舊連結須帶到新頁的同一處，章節切換、上一頁、重新整理、語言切換與搜尋在各瀏覽器都保留原位置。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "拆頁行為（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-page-split.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "changes": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-search-index.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-page-split.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "site-language.js",
+        "technology-comparison.html"
+      ],
+      "reason": "舊連結須帶到新頁的同一處，章節切換、上一頁、重新整理、語言切換與搜尋在各瀏覽器都保留原位置。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖互動（Chromium）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "targets": [
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/test-server.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "site-language.js"
+      ],
+      "reason": "專利地圖移到新頁後，篩選、直接連結、展開、列印、鍵盤與無 JavaScript 閱讀須和原本相同。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖互動（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/專利地圖驗證.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "nvm-vendor-patent-maps.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/test-server.mjs",
+        "scripts/專利地圖驗證.mjs",
+        "site-language.js"
+      ],
+      "reason": "專利地圖移到新頁後，篩選、直接連結、展開、列印、鍵盤與無 JavaScript 閱讀須和原本相同。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖內容完整性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-patent-map-completion.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-map-completion.mjs",
+        "search-controller.js",
+        "site-language.js"
+      ],
+      "reason": "851 筆公報、查核標籤、篩選、來源索引、代表專利連結與語系須與拆頁前相同。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "優先權時間軸",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-timeline.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-timeline.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-patent-timeline.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-timeline.mjs",
+        "site-language.js"
+      ],
+      "reason": "時間軸移到新頁後，節點與公報須一一對應且可讀。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "閱讀位置還原",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "targets": [
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "site-language.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證閱讀位置還原.mjs",
+        "site-language.js"
+      ],
+      "reason": "改寫閱讀位置紀錄後，原有的返回、重新整理與外來 history 狀態契約須維持。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖觸控與載入期間操作",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "site-language.js"
+      ],
+      "reason": "手機點擊範圍與載入期間的焦點須保留；過時的表格選取已修正。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "第一屏內容",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-first-paint.mjs"
+      ],
+      "targets": [
+        "scripts/verify-first-paint.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-first-paint.mjs",
+        "site-language.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-first-paint.mjs",
+        "site-language.js"
+      ],
+      "reason": "章節選單改為全部寫在 HTML 後，四個頁面須在第一次繪製前就有同一組章節。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "內容提交後重新產生的發布來源紀錄，須與目前提交的檔案樹一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

@@ -11,6 +11,8 @@ const routes = [
   'index.html',
   'nvm-technology-atlas.html',
   'nvm-technology-atlas-zh.html',
+  'nvm-patent-maps.html',
+  'nvm-patent-maps-zh.html',
   'technology-comparison.html',
   'memory-physics.html',
   'memory-evidence.html',

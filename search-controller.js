@@ -23,7 +23,8 @@ window.__NVM_SEARCH_ENHANCED = true;
     {title_zh:'知識中心首頁',title_en:'NVM Knowledge Hub home',url:'index.html',tags:'home knowledge hub 首頁'},
     {title_zh:'位元胞物理與可靠度',title_en:'Bitcell Physics & Reliability',url:'memory-physics.html',tags:'antifuse gate oxide filament physics fowler nordheim 175 drift evidence'},
     {title_zh:'NVM 技術對比矩陣',title_en:'NVM Technology Comparison Matrix',url:'technology-comparison.html',tags:'comparison matrix eflash emram efuse selection guide arrhenius calculator 試算 加速倍率 foundry tsmc umc TwinBit I-fuse Floadia Actt CFX SST Samsung SF4A',summary_zh:'11 葉選型矩陣、雷達演示與四大晶圓廠。',summary_en:'11-leaf selection matrix, radar demo, and four foundries.'},
-    {title_zh:'全球 17 家 NVM 先鋒廠商專利全景矩陣',title_en:'17 Global NVM Pioneer Vendors Patent Coverage Matrix',url:'nvm-technology-atlas.html#vendor-patent-matrix',tags:'全球 17 家 NVM 先鋒廠商專利收錄矩陣 專利全景矩陣 專利矩陣 851件 17家廠商 力旺 eMemory Kilopass 上峰 Attopsemi Everspin SST NSCore YMC Sidense PUFsecurity Floadia Weebit CrossBar Nantero Impinj Adesto Macronix 旺宏 CFX 創飛芯 Chuangfeixin patent matrix',summary_zh:'全球 17 家先鋒、851 件專利與公開案全譜系收錄矩陣與技術家族分析。',summary_en:'17 global pioneer vendors, 851 patent publications coverage matrix and technology family analysis.'},
+    {title_zh:'NVM 技術全景',title_en:'NVM Technology Atlas',url:'nvm-technology-atlas.html',tags:'技術全景 章節目錄 atlas panorama contents named IP lineage foundry physics',summary_zh:'具名 IP 單元、技術沿革、晶圓代工整合、儲存物理與操作圖解的章節目錄。',summary_en:'Chapter contents for named IP cells, technology lineage, foundry integration, device physics and operating diagrams.'},
+    {title_zh:'全球 17 家 NVM 先鋒廠商專利全景矩陣',title_en:'17 Global NVM Pioneer Vendors Patent Coverage Matrix',url:'nvm-patent-maps.html#vendor-patent-matrix',tags:'全球 17 家 NVM 先鋒廠商專利收錄矩陣 專利全景矩陣 專利矩陣 851件 17家廠商 力旺 eMemory Kilopass 上峰 Attopsemi Everspin SST NSCore YMC Sidense PUFsecurity Floadia Weebit CrossBar Nantero Impinj Adesto Macronix 旺宏 CFX 創飛芯 Chuangfeixin patent matrix',summary_zh:'全球 17 家先鋒、851 件專利與公開案全譜系收錄矩陣與技術家族分析。',summary_en:'17 global pioneer vendors, 851 patent publications coverage matrix and technology family analysis.'},
     {title_zh:'具名 IP 對應 11 葉',title_en:'Named IPs under the 11 leaves',url:'technology-comparison.html#named-ip-leaves',tags:'named IP TwinBit I-fuse Floadia ZA ZT G1 G2 Actt LogicFlash CFX SST SuperFlash PermSRAM',summary_zh:'OTP／MTP／eFlash 具名 IP 對應既有葉，機制不同者不併欄。',summary_en:'Named OTP / MTP / eFlash IPs map onto existing leaves; distinct physics stay unmerged.'},
     {title_zh:'TSMC 製程路線',title_en:'TSMC process roadmap',url:'technology-comparison.html#foundry-tsmc',tags:'TSMC foundry 28eHV 22ULL N2 eFlash eMRAM eRRAM',summary_zh:'40/28 eFlash、28eHV 校準 OTP、22ULL 與 N2 信任根。',summary_en:'40/28 eFlash, 28eHV trim OTP, 22ULL, and N2 Root of Trust.'},
     {title_zh:'TSMC 28eHV 0-mask OTP 分流',title_en:'TSMC 28eHV 0-mask OTP split',url:'technology-comparison.html#foundry-tsmc-28ehv',tags:'TSMC 28eHV OLED Gamma De-Mura AntiFuse ZA I-fuse trim OTP',summary_zh:'OLED 校準常見閘氧 AntiFuse；同節點仍須分流 ZA 類與 I-fuse。',summary_en:'OLED trim often uses GOX AntiFuse; still split ZA-class and I-fuse.'},
@@ -265,9 +266,7 @@ window.__NVM_SEARCH_ENHANCED = true;
     function resolveUrl(url) {
       const language = window.HubLanguage?.get() === 'zh' ? 'zh' : 'en';
       const resolved = new URL(url, ROOT);
-      if (/\/nvm-technology-atlas(?:-zh)?\.html$/i.test(resolved.pathname)) {
-        resolved.pathname = resolved.pathname.replace(/nvm-technology-atlas(?:-zh)?\.html$/i, language === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html');
-      }
+      resolved.pathname = resolved.pathname.replace(/\/nvm-(technology-atlas|patent-maps)(?:-zh)?\.html$/i, `/nvm-$1${language === 'zh' ? '-zh' : ''}.html`);
       return resolved.href;
     }
     function matchesCategory(item, entry) {

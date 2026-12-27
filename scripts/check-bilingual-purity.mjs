@@ -49,7 +49,7 @@ function auditHtmlFile(filePath) {
   const html = fs.readFileSync(filePath, 'utf8');
 
   // 純中文專用頁面（如 nvm-technology-atlas-zh.html）豁免英文模式投影檢測
-  if (relative === 'nvm-technology-atlas-zh.html') {
+  if (relative === 'nvm-technology-atlas-zh.html' || relative === 'nvm-patent-maps-zh.html') {
     return;
   }
 

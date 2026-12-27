@@ -32,7 +32,7 @@ try {
     const excluded = SHARED_STYLE_EXCLUDED.has(page);
     note(excluded !== html.includes('<html data-hub-static-styles'), `${excluded ? '排除頁不加' : '頁面帶'}靜態樣式標記（${page}）`);
     if (excluded) continue;
-    const language = page === 'nvm-technology-atlas.html' ? 'en' : 'zh';
+    const language = ['nvm-technology-atlas.html', 'nvm-patent-maps.html'].includes(page) ? 'en' : 'zh';
     const states = {};
     for (const mode of ['static', 'legacy']) {
       const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
