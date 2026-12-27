@@ -1889,7 +1889,7 @@
                 </div>
                 <div style="background: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
                   <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">SEU 軟錯誤率</span><span data-lang="en">Annual SER</span></div>
-                  <div id="cryo-metric-ser" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;">0 (Immune)</div>
+                  <div id="cryo-metric-ser" style="font: 700 14px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;"><span data-lang="zh">0（模型設定）</span><span data-lang="en">0 (model setting)</span></div>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 4px;">
                   <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;"><span data-lang="zh">極限環境耐受分</span><span data-lang="en">Resilience Score</span></div>
@@ -2392,7 +2392,7 @@
               <div data-pick-item style="background: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font: 800 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1; letter-spacing: min(0.1em,var(--hub-track-cap,1em));"><span data-lang="en">03 · ADVANCED-NODE CHIPLET / SIP</span><span data-lang="zh">03 · 先進節點 Chiplet／SiP</span></span>
-                  <span style="font-size: 12px; background: rgba(56, 189, 248, 0.15); color: #0369a1; padding: 2px 6px; border-radius: 3px;">AEC-Q100 G0 · XiP</span>
+                  <span style="font-size: 12px; background: rgba(56, 189, 248, 0.15); color: #0369a1; padding: 2px 6px; border-radius: 3px;">AEC-Q100 · XiP</span>
                 </div>
                 <h4 style="margin: 0; color: #0f172a; font-size: 1.1rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">
                   <span data-lang="zh">Winbond 華邦 &amp; Macronix 旺宏異質整合</span>
@@ -2406,13 +2406,13 @@
                   </p>
                   <p style="margin: 0 0 8px;">
                     <strong style="color: #785021;"><span data-lang="zh">[異質整合解法]</span><span data-lang="en">[Heterogeneous Solution]</span></strong>
-                    <span data-lang="zh">採用專用車規 Grade 0 (45nm/28nm) NOR Flash 之 <strong>KGD (Known Good Die)</strong> 晶圓裸晶、WLCSP / USON 超小型封裝，進行 2.5D/3D SiP (System-in-Package) 緊密堆疊。</span>
-                    <span data-lang="en">Leverages automotive Grade 0 (45nm/28nm) NOR Flash <strong>Known Good Die (KGD)</strong> and ultra-compact WLCSP/USON packages for 2.5D/3D System-in-Package (SiP) stacking.</span>
+                    <span data-lang="zh">採用車規 NOR Flash（等級依料號）之 <strong>KGD (Known Good Die)</strong> 晶圓裸晶、WLCSP / USON 超小型封裝，進行 2.5D/3D SiP (System-in-Package) 緊密堆疊。</span>
+                    <span data-lang="en">Leverages automotive NOR Flash (grade depends on the part) <strong>Known Good Die (KGD)</strong> and ultra-compact WLCSP/USON packages for 2.5D/3D System-in-Package (SiP) stacking.</span>
                   </p>
                   <p style="margin: 0;">
                     <strong style="color: #785021;"><span data-lang="zh">[下游系統]</span><span data-lang="en">[Downstream Systems]</span></strong>
-                    <span data-lang="zh">透過 Octal SPI / xSPI 介面提供高達 <strong>400MB/s</strong> 頻寬與晶片外就地執行 (XiP)，於自動駕駛 ADAS 域控制器與智慧座艙達成 50ms 內極速冷啟動 (Instant-On Boot)。</span>
-                    <span data-lang="en">Delivers up to <strong>400MB/s</strong> bandwidth via Octal SPI / xSPI with Execute-in-Place (XiP), achieving sub-50ms instant-on boot in ADAS domain controllers and smart cockpits.</span>
+                    <span data-lang="zh">透過 Octal SPI / xSPI 介面提供高達 <strong>400MB/s</strong> 頻寬與晶片外就地執行 (XiP)，可縮短自動駕駛 ADAS 域控制器與智慧座艙的冷啟動時間；實際時間取決於容量、介面、控制器與驗證流程。</span>
+                    <span data-lang="en">Delivers up to <strong>400MB/s</strong> bandwidth via Octal SPI / xSPI with Execute-in-Place (XiP), which can shorten cold boot in ADAS domain controllers and smart cockpits; actual time depends on capacity, interface, controller and validation flow.</span>
                   </p>
                 </div>
               </div>
@@ -2427,8 +2427,8 @@
                 <div style="font-size: 0.84rem; line-height: 1.6; color: #334155;">
                   <p style="margin: 0 0 8px;">
                     <strong style="color: #785021;"><span data-lang="zh">[上游代工]</span><span data-lang="en">[Foundry]</span></strong>
-                    <span data-lang="zh">台積電 (TSMC) 28nm eRRAM (OxRAM) 商業量產製程，後段僅需 2~3 道低溫金屬光罩，完全免除高溫退火對 28nm HKMG 邏輯電晶體之衝擊。</span>
-                    <span data-lang="en">Commercial volume production on TSMC 28nm eRRAM (OxRAM); requires only 2-3 low-temperature BEOL masks, completely eliminating high-temperature annealing impact on 28nm HKMG logic.</span>
+                    <span data-lang="zh">台積電 28nm RRAM 已量產，並在 2024 年通過車規 Grade 1 技術資格。記憶單元做在後段金屬層；額外光罩數沒有台積電公開數字。</span>
+                    <span data-lang="en">TSMC 28nm RRAM is in volume production and passed Automotive Grade-1 technology qualification in 2024. The cell sits in the back-end metal layers; TSMC has published no added-mask count.</span>
                   </p>
                   <p style="margin: 0 0 8px;">
                     <strong style="color: #785021;"><span data-lang="zh">[性能與保持]</span><span data-lang="en">[Performance &amp; Retention]</span></strong>

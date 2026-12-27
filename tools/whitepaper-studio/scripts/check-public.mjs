@@ -10,6 +10,9 @@ const officialProductSources = {
   NeoMTP: 'https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP',
   'TSMC 2025 Annual Report Ch.5 (eMRAM / eRRAM)': 'https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch5.pdf',
   'JEDEC JESD270-4 (HBM4)': 'https://www.jedec.org/standards-documents/docs/jesd270-4',
+  'Synopsys OTP NVM IP': 'https://www.synopsys.com/designware-ip/memories-logic-libraries/non-volatile-memory/otp.html',
+  'PSA Certified: PUFcc': 'https://products.psacertified.org/products/pufcc',
+  'eMemory 2022-11-07 release': 'https://www.ememory.com.tw/company/news/2022-11-07-ememory-receives-2022-tsmc-oip-partner-of-the-year-award-for',
 };
 
 export function visibleText(html) {

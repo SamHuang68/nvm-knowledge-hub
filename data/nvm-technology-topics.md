@@ -8443,7 +8443,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [gf-current-fdx：現行平台仍列MRAM。](https://gf.com/technologies/cmos/fdx-fd-soi/)。官方補充來源；未標示發布日期；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
 - [headway-author-research：Headway作者嵌入式STT-MRAM技術簡報；不得當商用供應證明。](https://www.cea.fr/cea-tech/leti/Documents/%C3%A9v%C3%A9nements/Prez%20workshop%20memory%202017/2.2.pdf)。官方補充來源；2017；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
 - [numem-current：當前網站明列foundry-based STT-MRAM與AIME。](https://www.numem.com/)。官方補充來源；未標示發布日期；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
-- [nxp-launch：S32K5發表與比較主張。](https://www.nxp.com)。官方補充來源；2025-03-11；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
+- [nxp-launch：S32K5發表與比較主張。](https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv)。官方補充來源；2025-03-11；查閱 2026-12-27；定位：正文／對應規格；限制：只適用具名版本與所列條件。
 - [samsung-history：歷史節點時程應與現行特殊製程頁分開。](https://semiconductor.samsung.com/news-events/tech-blog/developing-the-industrys-most-energy-efficient-next-generation-mram-selected-as-iedm-highlight-paper/)。官方補充來源；2023；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
 - [everspin-persyst-catalog：現行官方目錄；MR3A16ACYS35列為MP、8Mb、x16、35ns、3.3V及−40～85°C。](https://www.everspin.com/persyst?page=2)。官方補充來源；未標示發布日期；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
 - [everspin-2025-10k：官方年度申報確認1Gb STT-MRAM持續出貨；申報日期亦由2026-03-05官方新聞稿明載。](https://www.sec.gov/Archives/edgar/data/1438423/000162828026014733/mram-20251231.htm)。官方補充來源；2026-03-04；查閱 2026-09-10；定位：正文／對應規格；限制：只適用具名版本與所列條件。
@@ -8459,10 +8459,10 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [RES-TOWER-YFLASH-2024：Tower Semiconductor：Y-Flash 0-Mask 嵌入式 Flash 技術規格](https://towersemi.com/technology/non-volatile-memory-nvm/)。晶圓代工官方製程文件；2024-11；查閱 2026-09-17；定位：Power Management & Embedded NVM 節；限制：單層多晶矽適合中低容量 PMIC/BMS 修調；機制依 Tower 一次來源為 CHE/BBT，非 FN/FN。
 - [RES-WEEBIT-RERAM-2025：Weebit Nano：DB HiTek 130nm BCD 已完成資格驗證的 ReRAM IP](https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：DB HiTek 產品頁資格聲明與規格表；限制：IP 資格不等於客戶產品量產；本頁不建立 GF 22FDX 實施或通用 CIM 規格。
 - [RES-EVERSPIN-PLP-2025：Everspin 2025 年度 10-K：STT-MRAM 商品與製造](https://www.sec.gov/Archives/edgar/data/1438423/000162828026014733/mram-20251231.htm)。公司監管申報；2026-03-04；查閱 2026-10-09；定位：產品概述、製造與 GlobalFoundries 合約段落；限制：介面、容量與製造條件須依產品分開；不能把 12nm 開發協議寫成商品量產，也不支持零延遲操作。
-- [RES-INFINEON-TC4X-2024：Infineon Technologies：AURIX™ TC4x 車用微控制器與 TSMC 28nm eRRAM 架構手冊](https://www.infineon.com/aurix-tc4x)。微控制器架構手冊；2024-11-20；定位：官方產品手冊與車規 ASIL-D 嵌入式記憶體演進章節；限制：說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。
-- [RES-ST-STELLAR-PCM-2024：STMicroelectronics：Stellar 系列 32 位元車用 MCU 嵌入式相變記憶體 (28nm FD-SOI ePCM) 技術白皮書](https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html)。車用晶片技術白皮書；2024-09-18；定位：官方車用微控制器與 28nm FD-SOI 嵌入式 PCM 架構發布；限制：證明 28nm FD-SOI 整合 ePCM 支援無停機 OTA (雙分區即時切換) 與 165°C 高溫保持；相變材料為 Ge2Sb2Te5 (GST)。
+- [RES-INFINEON-TC4X-2024：Infineon：AURIX™ TC4x 產品簡報（與台積電合作的 28nm RRAM）](https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8)。原廠產品簡報；未標發布日期；查核 2026-12-27；查閱 2026-12-27；定位：第 8 頁：28 nm 合作與 RRAM NVM；限制：說明 TC4x 採用台積電 28nm eRRAM；耐久、保持與存取時間要看具名料號。TC48x 規格書（2026-03-24）列程式記憶體每頁最多 1,000 次、資料記憶體每頁最多 250,000 次。
+- [RES-ST-STELLAR-PCM-2024：STMicroelectronics：嵌入式相變記憶體（PCM）與 FD-SOI 技術頁](https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html)。原廠技術頁；未標發布日期；查核 2026-12-27；查閱 2026-12-27；定位：GST 材料、FD-SOI 平台與操作溫度段落；限制：ST 說明 28 nm 與 18 nm FD-SOI 平台整合 GST 相變記憶體，並宣稱最高可在 165°C 操作；操作溫度不能當成資料保持溫度。此頁沒有公開合金比例，也沒有證明更新時不停機。
 - [RES-INTRINSICID-QUIDDIKEY-2025：Synopsys PUF 原廠產品頁（Quiddikey 舊入口導向）](https://www.synopsys.com/designware-ip/security-ip/cryptography-ip/puf.html)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：PUF 安全概述與 Secure Storage 段落；限制：公司層級部署與認證敘述不作 Quiddikey 個別版本證明；未由此頁核定 6T、BCH、金鑰長度或全面免除佈建成本與外洩風險。
-- [RES-SYNOPSYS-TROOT-2024：Synopsys：DesignWare tRoot™ 晶片硬體安全模組 (HSM) 與 1T AntiFuse 安全子系統架構手冊](https://www.synopsys.com/designware-ip/security-ip.html)。產品規格手冊；2024-11-20；定位：官方硬體安全模組與安全開機架構發布；限制：整合獨立安全 RISC-V/ARC 處理器核心、硬體密碼引擎、真隨機數產生器 (TRNG) 與 1T Split-Channel AntiFuse OTP，符合 PSA Certified Level 3。
+- [RES-SYNOPSYS-TROOT-2024：Synopsys：安全 IP 產品頁（含 tRoot™ 硬體安全模組系列）](https://www.synopsys.com/designware-ip/security-ip.html)。原廠產品頁；未標發布日期；查核 2026-12-27；查閱 2026-12-27；定位：安全 IP 概述、認證段落與 tRoot 產品清單；限制：此頁支持 Synopsys 提供 tRoot 硬體安全模組系列。頁面只說「多種 IP」支援 FIPS 140-3、PSA Certified 與 Common Criteria，沒有指明 tRoot 的等級；處理器架構與 OTP 類型也不能由此頁確認。
 - [RES-RAMBUS-CRYPTOMANAGER-2025：Rambus：硬體信任根原廠產品組合](https://www.rambus.com/security/root-of-trust/)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：CryptoManager 與 IoT／MCU 產品段落及功能表；限制：功能與認證依具名版本；此頁不單獨支持 SPDM／IDE、AntiFuse、全供應鏈憑證及廣泛採用的組合敘述。
 - [RES-P-SPINMEM-PSC：Spin Memory：PSC 與 skyrmionic 增強層專利](https://patents.google.com/patent/US10468588B2/en)。公開專利；2019-11-05；查閱 2026-10-09；定位：圖 3；權利項 1、8、20；原始申請人 Spin Memory Inc；限制：限定含 PSC、耦合層與增強層的實施例；不保證次 3ns、耐久或商用量產。
 - [RES-P-CROCUS-TAS：Crocus：具加熱元件與熱障壁的 TAS-MRAM 專利](https://patents.google.com/patent/US8717812B2/en)。公開專利；2014-05-06；查閱 2026-10-09；定位：圖 1、2；權利項 1；TAS 寫入與冷卻鎖定說明；限制：加熱選址與磁態設定須分開；本教案採磁場輔助 TAS，並非一般 STT 或 SOT。專利另述熱輔助 STT 變體。
@@ -10538,7 +10538,7 @@ CPU時脈不等於MRAM原生讀取速度；2024年22nm試驗巨集的數字不�
 來源日期／事件期間: 2025-10-30 · 查核 2026-09-10
 
 - [nxp-s32k5：NXP S32K5 · Embedded MRAM](https://www.nxp.com/company/about-nxp/newsroom/NW-NEW-S32K5-MICROCONTROLLER)
-- [nxp-launch：S32K5發表與比較主張。](https://www.nxp.com)
+- [nxp-launch：S32K5發表與比較主張。](https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv)
 
 ### NETSOL · STT-MRAM
 
@@ -11399,7 +11399,7 @@ Quiddikey 舊官方網址現導向 Synopsys PUF 頁。原廠描述利用每顆�
 
 2024–2026 商業手冊
 
-- [RES-SYNOPSYS-TROOT-2024：Synopsys：DesignWare tRoot™ 晶片硬體安全模組 (HSM) 與 1T AntiFuse 安全子系統架構手冊](https://www.synopsys.com/designware-ip/security-ip.html)
+- [RES-SYNOPSYS-TROOT-2024：Synopsys：安全 IP 產品頁（含 tRoot™ 硬體安全模組系列）](https://www.synopsys.com/designware-ip/security-ip.html)
 
 ### Rambus (CryptoManager™ Root of Trust) · CryptoManager 硬體信任根；SPDM／IDE 整合條件另核
 

@@ -1155,7 +1155,7 @@ window.NVMTopicIndex = [
     "title_zh": "Synopsys (DesignWare tRoot™ HSM) · Hardware Secure Module & AntiFuse Integrated Enclave",
     "title_en": "Synopsys (DesignWare tRoot™ HSM) · Hardware Secure Module & AntiFuse Integrated Enclave",
     "url": "nvm-technology-atlas.html#company-synopsys-troot-hsm",
-    "tags": "Synopsys (DesignWare tRoot™ HSM) Hardware Secure Module & AntiFuse Integrated Enclave HSM subsystem integrating a security processor with AntiFuse OTP; public features include secure boot, key wrapping, and rollback interfaces — named crypto modes, timing, and PSA/CC bundles require product documentation; do not port portfolio peak tiers. Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot PSA Certified Level 3 Security Subsystem 獨立安全處理器與 AntiFuse OTP 整合的 HSM 子系統；公開功能含 Secure Boot、金鑰封裝與防回滾介面 — 具名 crypto mode、時序與 PSA/CC 組合須對應產品文件，不得由 portfolio 最高等級移植。"
+    "tags": "Synopsys (DesignWare tRoot™ HSM) Hardware Secure Module & AntiFuse Integrated Enclave HSM subsystem integrating a security processor with AntiFuse OTP; public features include secure boot, key wrapping, and rollback interfaces — named crypto modes, timing, and PSA/CC bundles require product documentation; do not port portfolio peak tiers. Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot Security Subsystem 獨立安全處理器與 AntiFuse OTP 整合的 HSM 子系統；公開功能含 Secure Boot、金鑰封裝與防回滾介面 — 具名 crypto mode、時序與 PSA/CC 組合須對應產品文件，不得由 portfolio 最高等級移植。"
   },
   {
     "title_zh": "Rambus (CryptoManager™ Root of Trust) · CryptoManager Root of Trust; SPDM/IDE Integration Requires Separate Evidence",

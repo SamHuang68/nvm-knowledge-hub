@@ -900,7 +900,7 @@
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">04 · LIFETIME</span><span data-lang="zh">04 · 使用壽命</span></span>
                 <h3><span data-lang="zh">15年長效</span><span data-lang="en">15+ Yr Longevity</span></h3>
-                <p><span data-lang="zh">125°C 閘介電質擊穿再結晶矽微絲零漂移，終生免維護免換電池。</span><span data-lang="en">Permanent recrystallized silicon filament with zero drift at 125°C, battery-free lifetime.</span></p>
+                <p><span data-lang="zh">寫入後不靠電荷保存，適合長期使用；15 年壽命是設計目標，仍要有具名 IP 在 125°C 的測試資料。</span><span data-lang="en">The written state does not rely on stored charge, which suits long service. Fifteen years is a design target that still needs named-IP test data at 125°C.</span></p>
               </div>
             </div>
           </section>
@@ -1259,8 +1259,8 @@
                 </div>
               </div>
               <div id="iot-verdict-out" style="font-size:0.8rem; color:#334155; margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-                <span data-lang="zh">零軟錯誤免疫：無電荷儲存節點，次閾值下抗 Alpha 粒子與中子翻轉率達 99.9% 以上，極致適用於長期部署之物聯網感測節點。</span>
-                <span data-lang="en">Soft Error Immune: Zero floating storage node; &gt;99.9% alpha/neutron immunity under subthreshold, ideal for edge IoT sensors.</span>
+                <span data-lang="zh">模型假設：這種單元不靠電荷保存，軟錯誤率設為 0.05 FIT/Mb 的背景值。感測與控制電路仍可能出錯，要另外評估。</span>
+                <span data-lang="en">Model assumption: this cell stores no charge, so its soft error rate is set to a 0.05 FIT/Mb background value. Sensing and control circuits can still fail and need separate evaluation.</span>
               </div>
             </article>
 
@@ -1332,8 +1332,8 @@
                     <span style="font-size: 12px; background: rgba(16, 185, 129, 0.12); color: #047857; padding: 2px 6px; border-radius: 3px; font-weight: 600;">pFusion™ / pFlash™</span>
                   </div>
                   <p style="font-size: 0.8rem; line-height: 1.55; color: #475569; margin: 0 0 6px;">
-                    <span data-lang="zh"><b>P-Channel 浮閘低功耗平台：</b>獨創 P 型通道 PMOS 浮閘架構，以帶帶穿隧誘發熱電洞注入 (BBHH / BTBT) 實現極低電流編程（µA 級），大幅精簡片上電荷泵並降低對周圍邏輯元件的干擾；與標準 CMOS 邏輯製程高度相容，為智慧卡、低功耗 MCU 與 IoT 節點提供緊湊的 eFlash 嵌入式方案。</span>
-                    <span data-lang="en"><b>P-Channel Floating-Gate Platform:</b> Pioneers P-Channel PMOS floating-gate architectures using band-to-band tunneling hot-hole injection (BBHH/BTBT) for microamp-class write currents, drastically downsizing charge pumps and suppressing logic disturbance while delivering CMOS-compatible eFlash for smart cards and IoT MCUs.</span>
+                    <span data-lang="zh"><b>具名技術，細節待核實：</b>pFusion 是常憶的嵌入式 Flash 技術名稱。目前沒有可核對的原廠文件能確認它的寫入機制、寫入電流與單元結構，選用前請向原廠索取。</span>
+                    <span data-lang="en"><b>Named technology, details unverified:</b> pFusion is the name of Chingis embedded Flash technology. No checkable vendor document currently confirms its write mechanism, write current or cell structure; request these from the vendor before selection.</span>
                   </p>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid rgba(2, 132, 199, 0.3); border-radius: 6px; padding: 14px;">
@@ -1345,8 +1345,8 @@
                     <span style="font-size: 12px; background: rgba(2, 132, 199, 0.12); color: #0369a1; padding: 2px 6px; border-radius: 3px; font-weight: 600;">SilvoFlash™ / SilvoFE™</span>
                   </div>
                   <p style="font-size: 0.8rem; line-height: 1.55; color: #475569; margin: 0 0 6px;">
-                    <span data-lang="zh"><b>0.9V～1.2V 原生超低壓 eFlash 突破：</b>專利單層/低光罩 CMOS SilvoFlash™ 技術徹底破除傳統 eFlash ≥1.8V 讀取供電障礙，使整個 SoC 在近閾值核心電壓下直接原生讀取；推進 40nm 嵌入式 Flash SoC 合作，並實現 DDR5 SPD IC 與邊緣運算晶片量產，兼具代碼 eFlash 與資料 eEEPROM (SilvoFE™) 整合優勢。</span>
-                    <span data-lang="en"><b>0.9V–1.2V Native Low-Voltage eFlash:</b> Patented SilvoFlash™ eliminates the ≥1.8V read voltage barrier, allowing whole-chip near-threshold operation with native logic-level readouts; validated across 40nm embedded Flash SoC partnerships and volume DDR5 SPD IC deployments with single-process eFlash/eEEPROM (SilvoFE™) integration.</span>
+                    <span data-lang="zh"><b>單一低電壓讀取：</b>原廠技術頁說明 SilvoFlash 是浮閘 NOR，讀取只用單一低電壓電源。實際電壓、節點與量產狀態要依具名版本核對。</span>
+                    <span data-lang="en"><b>Single low-voltage read supply:</b> The vendor technology page describes SilvoFlash as floating-gate NOR that reads from one low-voltage supply. Check actual voltage, node and production status for the named version.</span>
                   </p>
                 </div>
               </div>
@@ -1735,8 +1735,8 @@
                   </p>
                   <p style="margin-top: 8px; font-size: 0.78rem;">
                     <a href="memory-evidence.html#evidence-V14" style="color: #785021; text-decoration: underline;">
-                      <span data-lang="zh">檢視 Weebit ReRAM 一手官方量產與 CIM 規格 (V14) ↗</span>
-                      <span data-lang="en">Review Weebit ReRAM Datasheet &amp; CIM Spec (V14) ↗</span>
+                      <span data-lang="zh">檢視 Weebit ReRAM 來源與限制 (V14) ↗</span>
+                      <span data-lang="en">Review Weebit ReRAM Sources and Limits (V14) ↗</span>
                     </a>
                   </p>
                 </div>
@@ -1752,12 +1752,12 @@
                   </p>
                   <p style="margin-top: 8px; font-size: 0.78rem; display: flex; flex-direction: column; gap: 4px;">
                     <a href="memory-evidence.html#evidence-V16" style="color: #785021; text-decoration: underline;">
-                      <span data-lang="zh">檢視 Infineon TC4x eRRAM 一手車規規格 (V16) ↗</span>
-                      <span data-lang="en">Review Infineon TC4x eRRAM Datasheet (V16) ↗</span>
+                      <span data-lang="zh">檢視 Infineon TC4x RRAM 來源與限制 (V16) ↗</span>
+                      <span data-lang="en">Review Infineon TC4x RRAM Sources and Limits (V16) ↗</span>
                     </a>
                     <a href="memory-evidence.html#evidence-V17" style="color: #785021; text-decoration: underline;">
-                      <span data-lang="zh">檢視 ST Stellar ePCM 雙分區 Live OTA 規格 (V17) ↗</span>
-                      <span data-lang="en">Review ST Stellar ePCM Dual-Bank Spec (V17) ↗</span>
+                      <span data-lang="zh">檢視 ST Stellar ePCM 來源與限制 (V17) ↗</span>
+                      <span data-lang="en">Review ST Stellar ePCM Sources and Limits (V17) ↗</span>
                     </a>
                   </p>
                 </div>

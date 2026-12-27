@@ -25,13 +25,18 @@ export const profileZh = {
     "updateModel": "單次寫入（不可逆物理崩潰）；無法輪替金鑰",
     "strongestFit": "晶圓識別碼、類比微調、非敏感功能組態、基本開機指標",
     "boundary": "可能受到 FIB／PVC 探測（RP2350 威脅模型）與功耗側通道分析影響",
-    "evidenceStatus": "累計出貨超過 100 億顆 · 晶圓代工基準",
+    "evidenceStatus": "Synopsys 稱其反熔絲 OTP 累計出貨超過 100 億顆（產品組合合計）· 多家代工平台提供",
     "latency": "低 (10-50 ns)",
     "busExposure": "晶片內匯流排（暫存器可能受突波攻擊）",
     "bomCost": "低（標準巨集）",
     "evidenceReview": {
       "scope": "出貨總量、節點範圍與時序均屬技術家族的示意比較。必須指定巨集與驗證報告；單一 RP2350 攻擊不能證明所有 OTP 實作都存在相同弱點。",
-      "sources": []
+      "sources": [
+        {
+          "claim": "Synopsys 稱其反熔絲 OTP 累計出貨超過 100 億顆，並支援 180nm 到 3nm。",
+          "limitation": "這是原廠的產品組合合計，不代表特定巨集或節點，也不是獨立稽核。"
+        }
+      ]
     }
   },
   "otp_puf_tunneling": {
@@ -42,13 +47,22 @@ export const profileZh = {
     "updateModel": "於晶圓測試時單次註冊；無須模糊擷取器的靜態物理回應",
     "strongestFit": "完全不允許儲存輔助資料時的晶粒唯一身分",
     "boundary": "永久物理導電性需要熱與 FIB 竄改驗證",
-    "evidenceStatus": "100M+ 出貨 · PSA L3 · SESIP L3 · AEC-Q100 G0/G1 沿革",
+    "evidenceStatus": "PUFcc：PSA Certified Level 3 RoT Component · 力旺安全 OTP（N7／N6）：支援 AEC-Q100 Grade 0 溫度標準 · 出貨量沒有找到公開來源",
     "latency": "低 (20-100 ns)",
     "busExposure": "晶片內匯流排",
     "bomCost": "低至中等（依晶圓代工平台而異）",
     "evidenceReview": {
       "scope": "介電層崩潰穿隧是本原稿描述的機制，並非對所有 OTP PUF 的已驗證判定。出貨總量、輔助資料需求與認證沿革，均需指定產品的來源。",
-      "sources": []
+      "sources": [
+        {
+          "claim": "PUFcc 持有 PSA Certified Level 3 RoT Component 證書，2024-10-28 核發。",
+          "limitation": "範圍是 IP 元件，不是整顆晶片；證書頁沒有列出 SESIP 等級。"
+        },
+        {
+          "claim": "力旺公告：安全 OTP（NeoFuse 與 NeoPUF）已在台積電 N7、N6 通過驗證，支援 AEC-Q100 Grade 0 溫度標準。",
+          "limitation": "這是原廠公告，沒有附測試報告，不等於整顆晶片通過 AEC-Q100。"
+        }
+      ]
     }
   },
   "discrete_secure_element": {

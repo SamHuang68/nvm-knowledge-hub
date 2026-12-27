@@ -240,8 +240,8 @@ export function calculateCpoSiphMetrics(params = {}) {
   } else {
     systemRating = 'Optimal Photonic Co-Design';
     ratingColor = '#047857';
-    verdictZh = `優異：接面溫升控制於 ${junctionTempC.toFixed(1)}°C。${tech.nameZh} 徹底消除微加熱器靜態熱功耗（省下 ${savedTuningPowerW.toFixed(2)} W），留存壽命 ${estimatedRetentionYears.toFixed(1)} 年完全符合 15 年資料中心服務期。`;
-    verdictEn = `Optimal: Junction temp well-controlled at ${junctionTempC.toFixed(1)}°C. ${tech.nameEn} eliminates static micro-heater power (saving ${savedTuningPowerW.toFixed(2)} W) with ${estimatedRetentionYears.toFixed(1)} yrs data retention.`;
+    verdictZh = `優異：接面溫升控制於 ${junctionTempC.toFixed(1)}°C。${tech.nameZh} 省去微加熱器的靜態功耗（省下 ${savedTuningPowerW.toFixed(2)} W），留存壽命 ${estimatedRetentionYears.toFixed(1)} 年完全符合 15 年資料中心服務期。`;
+    verdictEn = `Optimal: Junction temp well-controlled at ${junctionTempC.toFixed(1)}°C. ${tech.nameEn} avoids static micro-heater power (saving ${savedTuningPowerW.toFixed(2)} W) with ${estimatedRetentionYears.toFixed(1)} yrs data retention.`;
   }
 
   return {

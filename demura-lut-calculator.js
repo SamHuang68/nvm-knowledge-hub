@@ -28,8 +28,8 @@ export const DEMURA_PRESETS = Object.freeze({
     binSize: 2, // 2x2 spatial subpixel block
     bitsPerChannel: 10, // 10-bit optical correction DAC
     dmaInterface: 'octal_133', // Octal SPI @ 133 MHz
-    descriptionEn: 'High-density smartphone AMOLED requiring 4-plane compensation to eliminate subpixel mura.',
-    descriptionZh: '高解析度手機 AMOLED，需 4 灰階補償平面以徹底消除子像素亮度與色彩斑塊。',
+    descriptionEn: 'High-density smartphone AMOLED requiring 4-plane compensation to reduce subpixel mura.',
+    descriptionZh: '高解析度手機 AMOLED，需 4 灰階補償平面以減少子像素亮度與色彩斑塊。',
   },
   smartphone_fhd: {
     id: 'smartphone_fhd',

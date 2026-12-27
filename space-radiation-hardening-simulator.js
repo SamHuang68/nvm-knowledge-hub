@@ -73,8 +73,8 @@ export const SPACE_MISSION_PRESETS = Object.freeze({
 export const RAD_HARD_TECH_PROFILES = Object.freeze({
   antifuse_rad_hard: {
     id: "antifuse_rad_hard",
-    nameZh: "AntiFuse 物理重構微絲 (無電荷儲存 / 天然無 SEU / SEL 免疫)",
-    nameEn: "AntiFuse Rad-Hard Filament (Charge-Free / Zero SEU / SEL Immune)",
+    nameZh: "AntiFuse 物理重構微絲 (無電荷儲存 / 模型假設不發生 SEU、SEL)",
+    nameEn: "AntiFuse Rad-Hard Filament (Charge-Free / Model Assumes No SEU or SEL)",
     technologyClass: "Dielectric Hard-Breakdown Ohmic Filament",
     tidToleranceKrad: 1200.0, // Withstands >1.2 Mrad(Si)
     tidAlpha: 0.05,           // Minimal parameter shift
@@ -196,12 +196,12 @@ export function calculateSpaceRadiationHardening(params = {}) {
 
   if (tech.id === "antifuse_rad_hard") {
     radGradeZh = "航太特級 (Class S / Space Extreme · 深空與木星探測首選)";
-    radGradeEn = "Class S / Space Extreme (NASA / ESA Deep Space Qualified)";
+    radGradeEn = "Class S / Space Extreme (Highest Tier in This Model)";
     isRadHardPassed = true;
   } else if (tech.id === "rad_hard_stt_mram") {
     if (tidKrad <= 500.0) {
       radGradeZh = "宇航戰術級 (Class B+ / GEO & LEO · 具備自旋防護)";
-      radGradeEn = "Class B+ / GEO & LEO (Aerospace Rad-Hard Verified)";
+      radGradeEn = "Class B+ / GEO & LEO (Suitable in This Model)";
       isRadHardPassed = true;
     } else {
       radGradeZh = "降額使用 (Exceeds TID Margin · 需厚度鎢防護罩)";
@@ -558,7 +558,7 @@ export function initSpaceRadiationSimulator(container) {
     if (outSel) {
       const isZh = document.documentElement.lang.startsWith("zh") || document.querySelector("[data-lang='zh'].active") !== null;
       outSel.textContent = m.isSelImmune
-        ? (isZh ? "免疫 (SEL Immune)" : "Immune (SEL Safe)")
+        ? (isZh ? "模型未觸發 SEL" : "No SEL in Model")
         : (isZh ? "有觸發風險 (SEL Risk)" : "Risk (Latchup Hazard)");
       outSel.style.color = m.isSelImmune ? "#047857" : "#dc2626";
     }
@@ -576,7 +576,7 @@ export function initSpaceRadiationSimulator(container) {
       const isZh = document.documentElement.lang.startsWith("zh") || document.querySelector("[data-lang='zh'].active") !== null;
       outVerdict.innerHTML = isZh
         ? `<strong>深空輻射物理防護判定：</strong> 在軌道任務 <code>${m.missionNameZh}</code> (${m.missionYears} 年) 暴露於 <code>${m.tidKrad} krad</code> 累積劑量與 <code>${m.letMev} MeV·cm²/mg</code> 重離子峰值下，<code>${m.techNameZh}</code> 的氧化層漂移電壓為 <strong>Δ${m.deltaVthShiftVolts} V</strong>，重離子 SEU 翻轉截面積為 <strong>${m.crossSectionFormatted} cm²/bit</strong>。預估 10 年任務綜合存活率為 <strong>${m.totalMissionSurvivalPct}%</strong>。航太硬化評級：<strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeZh}</strong>。AntiFuse 歐姆微絲不依賴電荷陷阱保持位元，天然無重離子放電翻轉機制，是高可靠度航太關鍵載荷的最佳選擇。`
-        : `<strong>Space Radiation Hardening Verdict:</strong> Over <code>${m.missionYears} years</code> in <code>${m.missionNameEn}</code> with <code>${m.tidKrad} krad(Si)</code> TID and <code>${m.letMev} MeV·cm²/mg</code> peak heavy-ion LET, the <code>${m.techNameEn}</code> cell incurs an oxide shift of <strong>Δ${m.deltaVthShiftVolts} V</strong> with an SEU cross-section of <strong>${m.crossSectionFormatted} cm²/bit</strong>. Projected 10-year mission survival probability reaches <strong>${m.totalMissionSurvivalPct}%</strong>. Aerospace grade: <strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeEn}</strong>. AntiFuse metallic filaments store state without trapped charges, providing intrinsic SEU immunity and total dose resilience for critical space payloads.`;
+        : `<strong>Space Radiation Hardening Verdict:</strong> Over <code>${m.missionYears} years</code> in <code>${m.missionNameEn}</code> with <code>${m.tidKrad} krad(Si)</code> TID and <code>${m.letMev} MeV·cm²/mg</code> peak heavy-ion LET, the <code>${m.techNameEn}</code> cell incurs an oxide shift of <strong>Δ${m.deltaVthShiftVolts} V</strong> with an SEU cross-section of <strong>${m.crossSectionFormatted} cm²/bit</strong>. Projected 10-year mission survival probability reaches <strong>${m.totalMissionSurvivalPct}%</strong>. Aerospace grade: <strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeEn}</strong>. AntiFuse metallic filaments store state without trapped charges, so the model assumes no cell upsets; peripheral circuits still need radiation testing.`;
     }
   }
 

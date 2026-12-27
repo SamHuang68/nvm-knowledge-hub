@@ -182,7 +182,7 @@ export const CHIPLET_NVM_TOPOLOGIES = Object.freeze({
     shearStressToleranceMpa: 140.0,
     thermalConductivityWPerMK: 110.0,
     zh: {
-      name: '3D 垂直堆疊 SRAM 快取晶粒 (V-Cache 对照組)',
+      name: '3D 垂直堆疊 SRAM 快取晶粒 (V-Cache 對照組)',
       type: '6T/8T 靜態揮發性暫存單元 (對照基準)',
       pros: '超低延遲 (< 2ns)，讀寫頻寬極高。',
       cons: '高溫下次閾值靜態漏電流爆炸，堆疊在 200W 算力晶粒下方會產生巨大熱失控風險；斷電即失。'
@@ -562,7 +562,7 @@ export function initChipletHeteroSimulator(containerId) {
   const modeLatencyBtn = root.querySelector('#chiplet-mode-latency-btn');
 
   function getLang() {
-    return document.documentElement.lang === 'zh-TW' || document.documentElement.lang === 'zh' ? 'zh' : 'en';
+    return document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
   }
 
   function update() {

@@ -22,7 +22,7 @@ const draftProfiles = [
     updateModel: 'Program once (irreversible physical breakdown); no key rotation',
     strongestFit: 'Wafer ID, analog trim, non-sensitive feature configuration, basic boot pointers',
     boundary: 'Susceptible to FIB/PVC probing (RP2350 threat model) and power side-channel analysis',
-    evidenceStatus: '10B+ Units Shipped · Foundry Baseline',
+    evidenceStatus: 'Synopsys reports 10B+ antifuse OTP units shipped (portfolio total) · Offered on several foundry platforms',
     latency: 'Low (10-50 ns)',
     busExposure: 'On-chip bus (Registers vulnerable to glitching)',
     bomCost: 'Low (Standard macro)'
@@ -36,7 +36,7 @@ const draftProfiles = [
     updateModel: 'Enrolled once at wafer sort; static physical response without fuzzy extractor',
     strongestFit: 'Die-unique identity where helper data storage is completely disallowed',
     boundary: 'Permanent physical conductivity requires thermal/FIB tamper validation',
-    evidenceStatus: '100M+ Shipped · PSA L3 · SESIP L3 · AEC-Q100 G0/G1 Lineage',
+    evidenceStatus: 'PUFcc: PSA Certified Level 3 RoT Component · eMemory Secure OTP (N7/N6): supports AEC-Q100 Grade 0 temperature standard · No public source found for shipments',
     latency: 'Low (20-100 ns)',
     busExposure: 'On-chip bus',
     bomCost: 'Low to Medium (Foundry dependent)'
@@ -201,6 +201,29 @@ const reviewScopes = {
 };
 
 const profileSources = {
+  conventional_otp: [{
+    product: 'Synopsys OTP NVM IP',
+    url: 'https://www.synopsys.com/designware-ip/memories-logic-libraries/non-volatile-memory/otp.html',
+    fields: ['nodeLens', 'evidenceStatus'],
+    claim: 'Synopsys reports more than 10 billion antifuse OTP units shipped and support from 180nm to 3nm.',
+    limitation: 'A vendor portfolio total; it does not describe a specific macro or node and is not an independent audit.',
+    checkedAt: '2026-12-27',
+  }],
+  otp_puf_tunneling: [{
+    product: 'PSA Certified: PUFcc',
+    url: 'https://products.psacertified.org/products/pufcc',
+    fields: ['evidenceStatus'],
+    claim: 'PUFcc holds a PSA Certified Level 3 RoT Component certificate issued on 2024-10-28.',
+    limitation: 'Covers the IP component, not a complete chip; the page states no SESIP level.',
+    checkedAt: '2026-12-27',
+  }, {
+    product: 'eMemory 2022-11-07 release',
+    url: 'https://www.ememory.com.tw/company/news/2022-11-07-ememory-receives-2022-tsmc-oip-partner-of-the-year-award-for',
+    fields: ['evidenceStatus'],
+    claim: 'eMemory says its Secure OTP (NeoFuse and NeoPUF) is qualified on TSMC N7 and N6 to support the AEC-Q100 Grade 0 temperature standard.',
+    limitation: 'A vendor release; it gives no test report and does not establish chip-level AEC-Q100 qualification.',
+    checkedAt: '2026-12-27',
+  }],
   bcd_power_pmic_trim: [{
     product: 'NeoMTP',
     url: 'https://www.ememory.com.tw/en-US/Products/MTP/NeoMTP',

@@ -1232,9 +1232,9 @@
     {
       "id": "nxp-launch",
       "label": "S32K5 launch and supplier comparison claims.",
-      "url": "https://www.nxp.com",
+      "url": "https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv",
       "date": "2025-03-11",
-      "accessedAt": "2026-09-10",
+      "accessedAt": "2026-12-27",
       "kind": "Official supplementary source",
       "locator": "Main text / relevant specification",
       "limit": "Applies only to the named version and stated conditions."
@@ -1408,21 +1408,23 @@
     },
     {
       "id": "RES-INFINEON-TC4X-2024",
-      "label": "Infineon Technologies: AURIX™ TC4x Automotive MCU & TSMC 28nm eRRAM Architecture Manual",
-      "url": "https://www.infineon.com/aurix-tc4x",
-      "locator": "Official product manual and automotive ASIL-D embedded memory roadmap chapter",
-      "kind": "Microcontroller architecture manual",
-      "date": "2024-11-20",
+      "label": "Infineon: AURIX™ TC4x Overview (28nm RRAM with TSMC)",
+      "url": "https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8",
+      "locator": "Page 8: 28 nm collaboration and RRAM NVM",
+      "kind": "Vendor product presentation",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
       "limit": "Describes TC4x adoption of TSMC 28nm eRRAM; endurance, retention and access time depend on the named part. The TC48x datasheet (2026-03-24) lists up to 1,000 rewrites per page for program memory and up to 250,000 per page for data memory."
     },
     {
       "id": "RES-ST-STELLAR-PCM-2024",
-      "label": "STMicroelectronics: Stellar 32-Bit Automotive MCU Embedded Phase-Change Memory (28nm FD-SOI ePCM) Whitepaper",
+      "label": "STMicroelectronics: Embedded Phase-Change Memory (PCM) and FD-SOI Technology Page",
       "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html",
-      "locator": "Official automotive MCU and 28nm FD-SOI embedded PCM architecture release",
-      "kind": "Automotive silicon technical whitepaper",
-      "date": "2024-09-18",
-      "limit": "Confirms 28nm FD-SOI integration of ePCM enabling zero-downtime OTA (dual-bank instant swap) and 165°C retention; phase-change material is Ge2Sb2Te5 (GST)."
+      "locator": "GST material, FD-SOI platform and operating-temperature paragraphs",
+      "kind": "Vendor technology page",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "ST describes GST phase-change memory on 28 nm and 18 nm FD-SOI platforms and claims operation up to 165°C. Operating temperature is not a retention temperature. The page gives no alloy ratio and does not establish zero-downtime updates."
     },
     {
       "id": "RES-INTRINSICID-QUIDDIKEY-2025",
@@ -1438,12 +1440,13 @@
     },
     {
       "id": "RES-SYNOPSYS-TROOT-2024",
-      "label": "Synopsys: DesignWare tRoot™ Hardware Secure Module (HSM) & 1T AntiFuse Security Subsystem Manual",
+      "label": "Synopsys: Security IP Product Page (including the tRoot™ Hardware Secure Module family)",
       "url": "https://www.synopsys.com/designware-ip/security-ip.html",
-      "locator": "Official Hardware Secure Module and Secure Boot Architecture Announcement",
-      "kind": "Product Specification Manual",
-      "date": "2024-11-20",
-      "limit": "Integrates isolated secure RISC-V/ARC processor core, hardware crypto accelerator, TRNG, and 1T Split-Channel AntiFuse OTP; compliant with PSA Certified Level 3."
+      "locator": "Security IP overview, certification paragraph and tRoot product list",
+      "kind": "Vendor product page",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "Supports that Synopsys offers the tRoot hardware secure module family. The page only says that various IPs support FIPS 140-3, PSA Certified and Common Criteria and names no level for tRoot; processor architecture and OTP type cannot be confirmed from this page."
     },
     {
       "id": "RES-RAMBUS-CRYPTOMANAGER-2025",
@@ -2980,7 +2983,7 @@
       "claim": "HSM subsystem integrating a security processor with AntiFuse OTP; public features include secure boot, key wrapping, and rollback interfaces — named crypto modes, timing, and PSA/CC bundles require product documentation; do not port portfolio peak tiers.",
       "limit": "Subsystem-level IP requiring dedicated silicon area, memory protection units, and secure debug infrastructure.",
       "dateLabel": "2024–2026 Product Manual",
-      "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot PSA Certified Level 3 Security Subsystem",
+      "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot Security Subsystem",
       "sourceIds": [
         "RES-SYNOPSYS-TROOT-2024"
       ],

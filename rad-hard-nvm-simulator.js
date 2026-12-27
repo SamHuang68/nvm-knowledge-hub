@@ -421,7 +421,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
     }
 
     const techs = [
-      { key: 'antifuse_ohmic', color: '#059669', label: 'AntiFuse (σ = 0 Immune)' },
+      { key: 'antifuse_ohmic', color: '#059669', label: 'AntiFuse (model σ = 0)' },
       { key: 'stt_emram', color: '#0284c7', label: 'STT-MRAM (LETth = 28)' },
       { key: 'reram_oxram', color: '#d97706', label: 'ReRAM (LETth = 22)' },
       { key: 'commercial_eflash', color: '#dc2626', label: 'eFlash (LETth = 6.5)' }
@@ -579,7 +579,7 @@ export function initRadSimulator() {
       outMargin.style.color = metrics.remainingMarginMv >= 100 ? '#047857' : (metrics.remainingMarginMv >= 50 ? '#b45309' : '#dc2626');
     }
     if (outRetention) outRetention.textContent = metrics.marginRetentionPct.toFixed(1) + '%';
-    if (outCross) outCross.textContent = metrics.seuCrossSection === 0 ? '0.0 (IMMUNE)' : metrics.seuCrossSection.toExponential(2);
+    if (outCross) outCross.textContent = metrics.seuCrossSection === 0 ? (document.documentElement.lang.startsWith('zh') ? '0（模型設定）' : '0 (model setting)') : metrics.seuCrossSection.toExponential(2);
     if (outFit) outFit.textContent = metrics.orbitFitPerMbit.toFixed(1) + ' FIT';
     if (outRating) {
       outRating.textContent = metrics.assuranceRating;

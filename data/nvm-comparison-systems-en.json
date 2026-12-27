@@ -1721,16 +1721,16 @@
         "architecturalTradeoff": "Ability to withstand JEDEC J-STD-020 lead-free 260°C reflow heat without data corruption, enabling pre-programmed wafer/die delivery versus requiring post-assembly board-level programming.",
         "values": {
           "efuse": {
-            "val": "100% Immune to Reflow",
-            "note": "Physical open-circuit, 100% safe through 260°C reflow"
+            "val": "No Stored Charge, Reflow-Tolerant",
+            "note": "Physical open circuit; program-before-assembly depends on the named IP qualification report"
           },
           "maskrom": {
-            "val": "100% Absolute Immune",
-            "note": "Hardwired interconnect, immune to all assembly heat"
+            "val": "Data Is Wiring, Unchanged by Reflow",
+            "note": "Data is set by metal wiring, with no stored state to lose"
           },
           "antifuse": {
-            "val": "100% Immune to Reflow",
-            "note": "Ohmic filament is ultra-stable; perfect for pre-program keys"
+            "val": "No Stored Charge, Reflow-Tolerant",
+            "note": "Permanent dielectric breakdown; program-before-assembly depends on the named IP qualification report"
           },
           "fgotp": {
             "val": "Thermal Risk, Post-Program",
@@ -1815,7 +1815,7 @@
           },
           "feram": {
             "val": "10¹² ~ 10¹⁴ Cycles",
-            "note": "Negligible fatigue; directly replaces battery-backed SRAM"
+            "note": "High endurance suits frequent logging, but the cycle count is finite"
           }
         }
       },
@@ -1835,7 +1835,7 @@
             "note": "Static 1T switching, zero power-off leakage, 0-latency wake"
           },
           "antifuse": {
-            "val": "Ultra-Low / Perfect N-Off",
+            "val": "Ultra-Low / Suits Normally-Off",
             "note": "Read <0.5mW, zero leakage, ns-level wakeup; ideal for IoT RoT"
           },
           "fgotp": {
@@ -1889,7 +1889,7 @@
           },
           "antifuse": {
             "val": "Scales to 2nm GAA / BSPDN",
-            "note": "Tracks core GOX breakdown; Core cell natively scales with logic; sole 0-mask NVM at 2nm/BSPDN*"
+            "note": "Tracks core GOX breakdown; Core cell natively scales with logic; a common 0-mask option at advanced nodes*"
           },
           "fgotp": {
             "val": "Stalls at Planar 28nm (No Scaling)",
@@ -2012,8 +2012,8 @@
             "note": "Standard commodity offering across all global foundries"
           },
           "antifuse": {
-            "val": "Global Benchmark (10B+ dies)",
-            "note": "eMemory & Synopsys ported to TSMC/UMC/GF/SMIC/Samsung; 10B+ shipped"
+            "val": "In Production at Several Foundries",
+            "note": "eMemory NeoFuse, Synopsys and others on several foundry platforms; nodes and production status per vendor notices. Synopsys reports 10B+ antifuse OTP units shipped"
           },
           "fgotp": {
             "val": "Mature, Multi-Fab Support",

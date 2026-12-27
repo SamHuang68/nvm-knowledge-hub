@@ -3928,16 +3928,16 @@
           "architecturalTradeoff": "Ability to withstand JEDEC J-STD-020 lead-free 260°C reflow heat without data corruption, enabling pre-programmed wafer/die delivery versus requiring post-assembly board-level programming.",
           "values": {
             "efuse": {
-              "val": "100% Immune to Reflow",
-              "note": "Physical open-circuit, 100% safe through 260°C reflow"
+              "val": "No Stored Charge, Reflow-Tolerant",
+              "note": "Physical open circuit; program-before-assembly depends on the named IP qualification report"
             },
             "maskrom": {
-              "val": "100% Absolute Immune",
-              "note": "Hardwired interconnect, immune to all assembly heat"
+              "val": "Data Is Wiring, Unchanged by Reflow",
+              "note": "Data is set by metal wiring, with no stored state to lose"
             },
             "antifuse": {
-              "val": "100% Immune to Reflow",
-              "note": "Ohmic filament is ultra-stable; perfect for pre-program keys"
+              "val": "No Stored Charge, Reflow-Tolerant",
+              "note": "Permanent dielectric breakdown; program-before-assembly depends on the named IP qualification report"
             },
             "fgotp": {
               "val": "Thermal Risk, Post-Program",
@@ -4022,7 +4022,7 @@
             },
             "feram": {
               "val": "10¹² ~ 10¹⁴ Cycles",
-              "note": "Negligible fatigue; directly replaces battery-backed SRAM"
+              "note": "High endurance suits frequent logging, but the cycle count is finite"
             }
           }
         },
@@ -4042,7 +4042,7 @@
               "note": "Static 1T switching, zero power-off leakage, 0-latency wake"
             },
             "antifuse": {
-              "val": "Ultra-Low / Perfect N-Off",
+              "val": "Ultra-Low / Suits Normally-Off",
               "note": "Read <0.5mW, zero leakage, ns-level wakeup; ideal for IoT RoT"
             },
             "fgotp": {
@@ -4096,7 +4096,7 @@
             },
             "antifuse": {
               "val": "Scales to 2nm GAA / BSPDN",
-              "note": "Tracks core GOX breakdown; Core cell natively scales with logic; sole 0-mask NVM at 2nm/BSPDN*"
+              "note": "Tracks core GOX breakdown; Core cell natively scales with logic; a common 0-mask option at advanced nodes*"
             },
             "fgotp": {
               "val": "Stalls at Planar 28nm (No Scaling)",
@@ -4219,8 +4219,8 @@
               "note": "Standard commodity offering across all global foundries"
             },
             "antifuse": {
-              "val": "Global Benchmark (10B+ dies)",
-              "note": "eMemory & Synopsys ported to TSMC/UMC/GF/SMIC/Samsung; 10B+ shipped"
+              "val": "In Production at Several Foundries",
+              "note": "eMemory NeoFuse, Synopsys and others on several foundry platforms; nodes and production status per vendor notices. Synopsys reports 10B+ antifuse OTP units shipped"
             },
             "fgotp": {
               "val": "Mature, Multi-Fab Support",
@@ -6492,9 +6492,9 @@
       {
         "id": "nxp-launch",
         "label": "S32K5 launch and supplier comparison claims.",
-        "url": "https://www.nxp.com",
+        "url": "https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv",
         "date": "2025-03-11",
-        "accessedAt": "2026-09-10",
+        "accessedAt": "2026-12-27",
         "kind": "Official supplementary source",
         "locator": "Main text / relevant specification",
         "limit": "Applies only to the named version and stated conditions."
@@ -6668,21 +6668,23 @@
       },
       {
         "id": "RES-INFINEON-TC4X-2024",
-        "label": "Infineon Technologies: AURIX™ TC4x Automotive MCU & TSMC 28nm eRRAM Architecture Manual",
-        "url": "https://www.infineon.com/aurix-tc4x",
-        "locator": "Official product manual and automotive ASIL-D embedded memory roadmap chapter",
-        "kind": "Microcontroller architecture manual",
-        "date": "2024-11-20",
+        "label": "Infineon: AURIX™ TC4x Overview (28nm RRAM with TSMC)",
+        "url": "https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8",
+        "locator": "Page 8: 28 nm collaboration and RRAM NVM",
+        "kind": "Vendor product presentation",
+        "date": "Publication date not stated; checked 2026-12-27",
+        "accessedAt": "2026-12-27",
         "limit": "Describes TC4x adoption of TSMC 28nm eRRAM; endurance, retention and access time depend on the named part. The TC48x datasheet (2026-03-24) lists up to 1,000 rewrites per page for program memory and up to 250,000 per page for data memory."
       },
       {
         "id": "RES-ST-STELLAR-PCM-2024",
-        "label": "STMicroelectronics: Stellar 32-Bit Automotive MCU Embedded Phase-Change Memory (28nm FD-SOI ePCM) Whitepaper",
+        "label": "STMicroelectronics: Embedded Phase-Change Memory (PCM) and FD-SOI Technology Page",
         "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html",
-        "locator": "Official automotive MCU and 28nm FD-SOI embedded PCM architecture release",
-        "kind": "Automotive silicon technical whitepaper",
-        "date": "2024-09-18",
-        "limit": "Confirms 28nm FD-SOI integration of ePCM enabling zero-downtime OTA (dual-bank instant swap) and 165°C retention; phase-change material is Ge2Sb2Te5 (GST)."
+        "locator": "GST material, FD-SOI platform and operating-temperature paragraphs",
+        "kind": "Vendor technology page",
+        "date": "Publication date not stated; checked 2026-12-27",
+        "accessedAt": "2026-12-27",
+        "limit": "ST describes GST phase-change memory on 28 nm and 18 nm FD-SOI platforms and claims operation up to 165°C. Operating temperature is not a retention temperature. The page gives no alloy ratio and does not establish zero-downtime updates."
       },
       {
         "id": "RES-INTRINSICID-QUIDDIKEY-2025",
@@ -6698,12 +6700,13 @@
       },
       {
         "id": "RES-SYNOPSYS-TROOT-2024",
-        "label": "Synopsys: DesignWare tRoot™ Hardware Secure Module (HSM) & 1T AntiFuse Security Subsystem Manual",
+        "label": "Synopsys: Security IP Product Page (including the tRoot™ Hardware Secure Module family)",
         "url": "https://www.synopsys.com/designware-ip/security-ip.html",
-        "locator": "Official Hardware Secure Module and Secure Boot Architecture Announcement",
-        "kind": "Product Specification Manual",
-        "date": "2024-11-20",
-        "limit": "Integrates isolated secure RISC-V/ARC processor core, hardware crypto accelerator, TRNG, and 1T Split-Channel AntiFuse OTP; compliant with PSA Certified Level 3."
+        "locator": "Security IP overview, certification paragraph and tRoot product list",
+        "kind": "Vendor product page",
+        "date": "Publication date not stated; checked 2026-12-27",
+        "accessedAt": "2026-12-27",
+        "limit": "Supports that Synopsys offers the tRoot hardware secure module family. The page only says that various IPs support FIPS 140-3, PSA Certified and Common Criteria and names no level for tRoot; processor architecture and OTP type cannot be confirmed from this page."
       },
       {
         "id": "RES-RAMBUS-CRYPTOMANAGER-2025",
@@ -8240,7 +8243,7 @@
         "claim": "HSM subsystem integrating a security processor with AntiFuse OTP; public features include secure boot, key wrapping, and rollback interfaces — named crypto modes, timing, and PSA/CC bundles require product documentation; do not port portfolio peak tiers.",
         "limit": "Subsystem-level IP requiring dedicated silicon area, memory protection units, and secure debug infrastructure.",
         "dateLabel": "2024–2026 Product Manual",
-        "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot PSA Certified Level 3 Security Subsystem",
+        "search": "Synopsys tRoot HSM Hardware Secure Module 1T AntiFuse Secure Boot Security Subsystem",
         "sourceIds": [
           "RES-SYNOPSYS-TROOT-2024"
         ],
@@ -164658,9 +164661,9 @@
     {
       "id": "nxp-launch",
       "label": "S32K5 launch and supplier comparison claims.",
-      "url": "https://www.nxp.com",
+      "url": "https://investors.nxp.com/news-releases/news-release-details/new-s32k5-microcontroller-family-advances-zonal-sdv",
       "date": "2025-03-11",
-      "accessedAt": "2026-09-10",
+      "accessedAt": "2026-12-27",
       "kind": "Official supplementary source",
       "locator": "Main text / relevant specification",
       "limit": "Applies only to the named version and stated conditions."
@@ -164834,21 +164837,23 @@
     },
     {
       "id": "RES-INFINEON-TC4X-2024",
-      "label": "Infineon Technologies: AURIX™ TC4x Automotive MCU & TSMC 28nm eRRAM Architecture Manual",
-      "url": "https://www.infineon.com/aurix-tc4x",
-      "locator": "Official product manual and automotive ASIL-D embedded memory roadmap chapter",
-      "kind": "Microcontroller architecture manual",
-      "date": "2024-11-20",
+      "label": "Infineon: AURIX™ TC4x Overview (28nm RRAM with TSMC)",
+      "url": "https://www.infineon.com/assets/row/public/documents/10/156/infineon-tc4x-overview-productpresentation-en.pdf#page=8",
+      "locator": "Page 8: 28 nm collaboration and RRAM NVM",
+      "kind": "Vendor product presentation",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
       "limit": "Describes TC4x adoption of TSMC 28nm eRRAM; endurance, retention and access time depend on the named part. The TC48x datasheet (2026-03-24) lists up to 1,000 rewrites per page for program memory and up to 250,000 per page for data memory."
     },
     {
       "id": "RES-ST-STELLAR-PCM-2024",
-      "label": "STMicroelectronics: Stellar 32-Bit Automotive MCU Embedded Phase-Change Memory (28nm FD-SOI ePCM) Whitepaper",
+      "label": "STMicroelectronics: Embedded Phase-Change Memory (PCM) and FD-SOI Technology Page",
       "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/pcm.html",
-      "locator": "Official automotive MCU and 28nm FD-SOI embedded PCM architecture release",
-      "kind": "Automotive silicon technical whitepaper",
-      "date": "2024-09-18",
-      "limit": "Confirms 28nm FD-SOI integration of ePCM enabling zero-downtime OTA (dual-bank instant swap) and 165°C retention; phase-change material is Ge2Sb2Te5 (GST)."
+      "locator": "GST material, FD-SOI platform and operating-temperature paragraphs",
+      "kind": "Vendor technology page",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "ST describes GST phase-change memory on 28 nm and 18 nm FD-SOI platforms and claims operation up to 165°C. Operating temperature is not a retention temperature. The page gives no alloy ratio and does not establish zero-downtime updates."
     },
     {
       "id": "RES-INTRINSICID-QUIDDIKEY-2025",
@@ -164864,12 +164869,13 @@
     },
     {
       "id": "RES-SYNOPSYS-TROOT-2024",
-      "label": "Synopsys: DesignWare tRoot™ Hardware Secure Module (HSM) & 1T AntiFuse Security Subsystem Manual",
+      "label": "Synopsys: Security IP Product Page (including the tRoot™ Hardware Secure Module family)",
       "url": "https://www.synopsys.com/designware-ip/security-ip.html",
-      "locator": "Official Hardware Secure Module and Secure Boot Architecture Announcement",
-      "kind": "Product Specification Manual",
-      "date": "2024-11-20",
-      "limit": "Integrates isolated secure RISC-V/ARC processor core, hardware crypto accelerator, TRNG, and 1T Split-Channel AntiFuse OTP; compliant with PSA Certified Level 3."
+      "locator": "Security IP overview, certification paragraph and tRoot product list",
+      "kind": "Vendor product page",
+      "date": "Publication date not stated; checked 2026-12-27",
+      "accessedAt": "2026-12-27",
+      "limit": "Supports that Synopsys offers the tRoot hardware secure module family. The page only says that various IPs support FIPS 140-3, PSA Certified and Common Criteria and names no level for tRoot; processor architecture and OTP type cannot be confirmed from this page."
     },
     {
       "id": "RES-RAMBUS-CRYPTOMANAGER-2025",

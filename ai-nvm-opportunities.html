@@ -1838,7 +1838,7 @@
                 </div>
                 <div id="cxl-out-poison-time" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;">—</div>
                 <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-                  <span data-lang="zh">次 20ns 零崩潰保證</span><span data-lang="en">Zero-Panic SLA</span>
+                  <span data-lang="zh">20ns 內攔截（模型值）</span><span data-lang="en">Within 20ns (model value)</span>
                 </div>
               </div>
 
@@ -2159,9 +2159,9 @@
               <div class="node-path-copy">
                 <span><span data-lang="zh">企業級加速器斷電保護</span><span data-lang="en">ENTERPRISE ACCELERATOR PLP</span></span>
                 <h3><span data-lang="zh">STT-MRAM 日誌</span><span data-lang="en">STT-MRAM JOURNAL</span></h3>
-                <strong>DDR / xSPI <i>/</i> <span data-lang="zh">無電容斷電保護</span><span data-lang="en">CAPACITOR-FREE PLP</span></strong>
-                <p><span data-lang="zh">在 AI 叢集與企業級 NVMe SSD 中，Everspin STT-MRAM 取代超級電容，於急遽斷電時提供奈秒級持久日誌寫入，徹底消除電容老化與巨集體積瓶頸。</span><span data-lang="en">In AI clusters and enterprise NVMe SSDs, Everspin STT-MRAM replaces bulky supercapacitors, delivering nanosecond persistent journaling during sudden power loss without capacitor aging.</span></p>
-                <footer><b><span data-lang="zh">零電容斷電保護</span><span data-lang="en">ZERO-CAPACITOR PLP</span></b><span><span data-lang="zh">GF 22FDX / 12LP 與 TSMC 製程支撐</span><span data-lang="en">Backed by GF 22FDX/12LP &amp; TSMC foundries</span></span></footer>
+                <strong>DDR / xSPI <i>/</i> <span data-lang="zh">減少斷電備援電容</span><span data-lang="en">LESS HOLD-UP CAPACITANCE</span></strong>
+                <p><span data-lang="zh">在 AI 叢集與企業級 NVMe SSD 中，可用 STT-MRAM 存放寫入日誌，斷電時資料仍在，減少對大型備援電容的依賴。能省下多少電容，要看控制器與具名料號。</span><span data-lang="en">In AI clusters and enterprise NVMe SSDs, STT-MRAM can hold the write journal through a power loss and reduce reliance on large backup capacitors. How much capacitance is saved depends on the controller and the named part.</span></p>
+                <footer><b><span data-lang="zh">斷電保護</span><span data-lang="en">POWER-LOSS PROTECTION</span></b><span><span data-lang="zh">由 GlobalFoundries 以 300mm 晶圓製造</span><span data-lang="en">Made by GlobalFoundries on 300mm wafers</span></span></footer>
                 <div style="margin-top: 8px; font-size: 0.75rem;">
                   <a href="memory-evidence.html#evidence-V15" style="color: #785021; text-decoration: underline;">
                     <span data-lang="zh">檢視 Everspin STT-MRAM 一手規格與 PLP 證據 (V15) ↗</span>
@@ -2839,7 +2839,7 @@
                   <td style="padding: 8px 10px; color: #b45309;">+3 Masks</td>
                   <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">0.001 (Negligible)</td>
                   <td style="padding: 8px 10px; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">2.5x (Bounded TMR)</td>
-                  <td style="padding: 8px 10px;"><span data-lang="zh">近乎零漂移與近無限擦寫，適合頻繁權重更新；開關比較小</span><span data-lang="en">Negligible drift with extreme endurance for dynamic weights; bounded TMR</span></td>
+                  <td style="padding: 8px 10px;"><span data-lang="zh">漂移很小、耐寫次數高，適合頻繁更新權重；開關比較小</span><span data-lang="en">Negligible drift with extreme endurance for dynamic weights; bounded TMR</span></td>
                 </tr>
                 <tr style="border-bottom: 1px solid #cbd5e1;">
                   <th scope="row" style="padding: 8px 10px; font-weight: 600; color: #0369a1;">0-Mask AntiFuse Stochastic</th>
@@ -3086,8 +3086,8 @@
           </div>
 
           <p style="font-size: 13px; line-height: 1.65; color: #475569; margin: 0 0 18px;">
-            <span data-lang="zh">在 2nm GAA 奈米片與背面供電網路（BSPDN / PowerVia / SPR）中，背面供電將正面金屬層 100% 釋放給訊號線，大幅降低 IR-Drop 壓降與位元線 RC 延遲；然而晶圓研磨薄化至 5~10 µm 會大幅惡化橫向散熱熱阻，使 eMRAM / ReRAM 高寫入電流引發嚴峻的熱聚集（Thermal Throttle）危機。純邏輯 AntiFuse 讀取功耗僅奈瓦級，無額外光罩與熱阻負擔，在 BSPDN 世代展現天生物理優勢。</span>
-            <span data-lang="en">In 2nm GAA nanosheets with Backside Power Delivery Networks (BSPDN / PowerVia / SPR), moving power grids to the backside liberates 100% of frontside metal tracks, eliminating IR-drop and reducing bitline RC delays. However, thinning wafers to 5-10 µm restricts lateral heat spreading, causing high-write-current eMRAM/ReRAM to trigger severe thermal throttle risks. Zero-mask AntiFuse generates negligible read heat, demonstrating unique physical compatibility in BSPDN architectures.</span>
+            <span data-lang="zh">在 2nm GAA 奈米片與背面供電網路（BSPDN / PowerVia / SPR）中，背面供電把電源線移到背面，讓正面金屬層有更多空間走訊號，大幅降低 IR-Drop 壓降與位元線 RC 延遲；然而晶圓研磨薄化至 5~10 µm 會大幅惡化橫向散熱熱阻，使 eMRAM / ReRAM 高寫入電流引發嚴峻的熱聚集（Thermal Throttle）危機。純邏輯 AntiFuse 讀取功耗僅奈瓦級，無額外光罩與熱阻負擔，在 BSPDN 世代展現天生物理優勢。</span>
+            <span data-lang="en">In 2nm GAA nanosheets with Backside Power Delivery Networks (BSPDN / PowerVia / SPR), moving power grids to the backside leaves more frontside metal for signals and reduces IR-drop and bitline RC delays. However, thinning wafers to 5-10 µm restricts lateral heat spreading, causing high-write-current eMRAM/ReRAM to trigger severe thermal throttle risks. Zero-mask AntiFuse generates negligible read heat, demonstrating unique physical compatibility in BSPDN architectures.</span>
           </p>
 
           <!-- Model Disclaimer & Technical Boundary Notice -->

@@ -30,8 +30,8 @@ export const PUF_ENTROPY_PRESETS = Object.freeze({
     nominalHammingWeight: 0.5002, // 50.02% ones
     spatialCorr: 0.005, // Negligible spatial correlation
     minEntropyEst: 0.985,
-    descriptionEn: 'Pure logic 0-mask quantum tunneling PUF. Uniform atomic trap distribution yields near-perfect unbiased cryptographic entropy.',
-    descriptionZh: '純邏輯 0-Mask 微觀量子穿隧指紋。原子級氧化層缺陷分佈均勻，展現幾近完美之無偏密碼學隨機性。',
+    descriptionEn: 'Pure logic 0-mask quantum tunneling PUF. This model is set to 50.02% ones with very low spatial correlation.',
+    descriptionZh: '純邏輯 0-Mask 微觀量子穿隧指紋。此模型設為 50.02% 的 1、空間相關性很低。',
   },
   sram_startup_uncompensated: {
     id: 'sram_startup_uncompensated',

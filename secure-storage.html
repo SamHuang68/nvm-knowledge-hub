@@ -1569,8 +1569,8 @@
           </p>
           <p>
             <b><span data-lang="zh">上下游分工</span><span data-lang="en">Supply Chain Split</span></b>
-            <span data-lang="zh">Helper Data 本身不含機密性，可直接存放於外部便宜的 SPI NOR Flash 或片上標準 OTP。徹底免除封測廠 (OSAT) 昂貴的安全無塵室金鑰注入流程，杜絕工廠端私鑰洩漏。</span>
-            <span data-lang="en">Helper Data carries no secrecy and can reside in external SPI NOR Flash or on-chip standard OTP, eliminating costly secure room key-injection during OSAT assembly.</span>
+            <span data-lang="zh">Helper Data 本身不含機密性，可直接存放於外部便宜的 SPI NOR Flash 或片上標準 OTP。根金鑰由晶片自行產生，可減少封測廠注入金鑰的步驟與外洩機會；Helper Data 仍要防竄改。</span>
+            <span data-lang="en">Helper Data carries no secrecy and can reside in external SPI NOR Flash or on-chip standard OTP. The chip generates its own root key, which reduces key-injection steps and exposure at the OSAT; helper data still needs tamper protection.</span>
           </p>
           <small><span data-lang="zh">適合超低成本 IoT MCU、車載雷達與資源受限微控制器。</span><span data-lang="en">Ideal for ultra-low-cost IoT MCUs, automotive radar, and constrained microcontrollers.</span></small>
         </article>
