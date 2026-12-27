@@ -14,6 +14,8 @@ export const AI_MEDIA_NOTE_PAGES = {
   'secure-storage.html': {background: ['secure-storage-hero-key.webp'], share: ['secure-storage-hero-v2.webp']},
   'nvm-technology-atlas.html': {share: ['nvm-state-atlas-hero-r17.webp']},
   'nvm-technology-atlas-zh.html': {share: ['nvm-state-atlas-hero-r17.webp']},
+  'nvm-patent-maps.html': {share: ['nvm-state-atlas-hero-r17.webp']},
+  'nvm-patent-maps-zh.html': {share: ['nvm-state-atlas-hero-r17.webp']},
   'briefing/index.html': {share: ['specialty-foundry-v1.webp']},
   'memory-evidence.html': {share: ['evidence-field-v1.webp']},
   'oip-secure-storage.html': {share: ['oip-secure-storage-cover-v1-1440.webp']},

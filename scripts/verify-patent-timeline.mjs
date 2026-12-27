@@ -11,7 +11,7 @@ const results = [];
 const note = (passed, label, detail = {}) => results.push({passed: Boolean(passed), label, ...detail});
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-for (const [language, atlasFile, dataFile] of [['zh', 'nvm-technology-atlas-zh.html', 'data/nvm-vendor-patent-maps.json'], ['en', 'nvm-technology-atlas.html', 'data/nvm-vendor-patent-maps-en.json']]) {
+for (const [language, atlasFile, dataFile] of [['zh', 'nvm-patent-maps-zh.html', 'data/nvm-vendor-patent-maps.json'], ['en', 'nvm-patent-maps.html', 'data/nvm-vendor-patent-maps-en.json']]) {
   const html = read(atlasFile);
   const data = JSON.parse(read(dataFile));
   const allRecords = new Map(data.vendors.flatMap(vendor => vendor.families.flatMap(family => family.patents.map(patent => [patent.id, {vendor: vendor.id, patent}]))));
@@ -61,7 +61,7 @@ try {
   for (const [language, width] of [['zh', 390], ['en', 1440]]) {
     const page = await browser.newPage({viewport: {width, height: 1000}});
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(`${server.base}nvm-technology-atlas${language === 'zh' ? '-zh' : ''}.html?lang=${language}#patent-maps`, {waitUntil: 'networkidle'});
+    await page.goto(`${server.base}nvm-patent-maps${language === 'zh' ? '-zh' : ''}.html?lang=${language}#patent-maps`, {waitUntil: 'networkidle'});
     const timeline = page.locator('#nvm-priority-timeline');
     await timeline.scrollIntoViewIfNeeded();
     const layout = await timeline.evaluate(section => {

@@ -36,7 +36,7 @@ async function checkReviewedVendors(){
       }
       if(locale==='en')assert.ok(!/[\u3400-\u9fff]/u.test(md),'英文匯出不含中文殘留');
       if(exportsOnly){results.push({locale,records:59,exportPassed:true});continue;}
-      const url=`${base||server.base}nvm-technology-atlas${locale==='zh'?'-zh':''}.html?lang=${locale}`;
+      const url=`${base||server.base}nvm-patent-maps${locale==='zh'?'-zh':''}.html?lang=${locale}`;
       for(const width of [1440,390]){
         const page=await browser.newPage({viewport:{width,height:960}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
         await page.goto(`${url}#patent-maps`);await page.locator('#nvm-map-company').waitFor();
@@ -126,7 +126,7 @@ async function checkCompanyName(){
       for(const text of [record.name,record.nameSource.note,record.founders,record.personnelSource.note,...record.researchSources.map(s=>s.note)])assert.ok(md.includes(text));
       for(const p of patents)for(const text of [p.claimFocus,p.mechanism,p.assignee,p.correctedFrom.id,p.correctedFrom.note,...p.researchSources.flatMap(s=>[s.note,s.url])])assert.ok(md.includes(text));
       if(locale==='en')assert.ok(!/[\u3400-\u9fff]/u.test(md));
-      const url=`${base||server.base}nvm-technology-atlas${locale==='zh'?'-zh':''}.html?lang=${locale}`;
+      const url=`${base||server.base}nvm-patent-maps${locale==='zh'?'-zh':''}.html?lang=${locale}`;
       for(const width of [1440,390]){
         const page=await browser.newPage({viewport:{width,height:960}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
         await page.goto(`${url}#vendor-attopsemi`);
@@ -212,7 +212,7 @@ async function checkStatistics(){
       assert.ok(md.includes('1,370+')&&md.includes('2026-08-19'),'力旺已核對的統計保持');
       for(const width of [1440,390]){
         const page=await browser.newPage({viewport:{width,height:960}});
-        await page.goto(`${base||server.base}nvm-technology-atlas${locale==='zh'?'-zh':''}.html?lang=${locale}#patent-maps`);
+        await page.goto(`${base||server.base}nvm-patent-maps${locale==='zh'?'-zh':''}.html?lang=${locale}#patent-maps`);
         if(selected)for(const id of selected)assert.ok(data.vendors.some(v=>v.id===id),'指定廠商必須存在');
         for(const [vendorIndex,record] of data.vendors.entries()){
           if(selected&&!selected.includes(record.id))continue;
@@ -339,7 +339,7 @@ try {
     const context=await browser.newContext({viewport:{width,height:960},isMobile:width===390,hasTouch:width===390});
     const page=await context.newPage(); page.setDefaultTimeout(10000);
     const errors=[]; page.on('pageerror',error=>errors.push(error.message));
-    const pathname=`nvm-technology-atlas${locale==='zh'?'-zh':''}.html`;
+    const pathname=`nvm-patent-maps${locale==='zh'?'-zh':''}.html`;
     await page.goto(`${server.base}${pathname}?lang=${locale}#patent-maps`);
     const map=page.locator('#patent-maps');
     await map.waitFor({state:'visible'});
@@ -485,7 +485,7 @@ try {
   }
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage();
-  await page.goto(`${server.base}nvm-technology-atlas.html#${recordIDs(data.en)[0]}`);
+  await page.goto(`${server.base}nvm-patent-maps.html#${recordIDs(data.en)[0]}`);
   assert.equal(await page.locator('#patent-maps [data-map-record]').count(),totalRecords,'未啟用 JS 仍保留全案卷');
   assert.ok(await page.locator('[data-map-controls]').isHidden(),'無 JS 不顯示不可操作的搜尋');
   // 未啟用 JS 時，瀏覽器依錨點展開所屬廠商；案卷內容由讀者按標題列展開。

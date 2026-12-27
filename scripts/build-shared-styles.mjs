@@ -7,7 +7,7 @@ import {applySharedStyles, SHARED_STYLE_EXCLUDED} from './hub-shared-styles.mjs'
 
 const root = path.resolve(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
-const GENERATED = new Set(['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html', 'whitepaper/index.html']);
+const GENERATED = new Set(['index.html', 'nvm-technology-atlas.html', 'nvm-technology-atlas-zh.html', 'nvm-patent-maps.html', 'nvm-patent-maps-zh.html', 'whitepaper/index.html']);
 const pages = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '*.html'], {cwd: root, encoding: 'utf8'}).trim().split('\n')
   .filter(page => !GENERATED.has(page) && !SHARED_STYLE_EXCLUDED.has(page))
   .filter(page => /<script src="(?:\.\.\/)*site-language\.js\?v=/.test(fs.readFileSync(path.join(root, page), 'utf8')));

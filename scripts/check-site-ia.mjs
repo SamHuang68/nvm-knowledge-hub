@@ -198,7 +198,7 @@ export async function inspectSite(siteRoot = root) {
       if(!item||anchor?.attributes.href!==item.url)fail(`index.html：舊入口 #${alias.id} 未保留正確內容`);
     }
   }
-  for (const page of ["nvm-technology-atlas.html", "nvm-technology-atlas-zh.html", ...publicDirectories.map(directory => `${directory}/index.html`)]) {
+  for (const page of ["nvm-technology-atlas.html", "nvm-technology-atlas-zh.html", "nvm-patent-maps.html", "nvm-patent-maps-zh.html", ...publicDirectories.map(directory => `${directory}/index.html`)]) {
     if (!documents.has(page)) fail(`缺少必要公開頁面：${page}`);
   }
 

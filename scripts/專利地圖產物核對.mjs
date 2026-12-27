@@ -8,57 +8,32 @@ import {execFileSync} from 'node:child_process';
 
 const root=path.resolve(import.meta.dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/^\uFEFF/u,'').replaceAll('\r\n','\n');
-const base='dcea45ff36fe40b4d6f0f52428fc88b7c0efc98c';
-const original=file=>execFileSync('git',['show',`${base}:${file}`],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).replaceAll('\r\n','\n');
-const currentRenderer=await import('./nvm-vendor-patent-maps-ui.mjs');
+// 比對基準預設為 main 的分岔點；可用 VALIDATION_BASE 指定。原本固定在 v1.6.0 的一次性更正比對已隨該版完成，不再重跑。
+const git=args=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024});
+const base=process.env.VALIDATION_BASE||git(['merge-base','HEAD','origin/main']).trim();
+const original=file=>git(['show',`${base}:${file}`]).replaceAll('\r\n','\n');
+const {validateVendorPatentMaps}=await import('./nvm-vendor-patent-maps-ui.mjs');
+const {PATENT_ANCHOR}=await import('./atlas-page-links.mjs');
 const pkg=JSON.parse(read('package.json')), lock=JSON.parse(read('package-lock.json'));
-assert.equal(pkg.version,'1.6.0'); assert.equal(lock.version,pkg.version); assert.equal(lock.packages[''].version,pkg.version);
-assert.deepEqual(pkg.devDependencies,JSON.parse(original('package.json')).devDependencies,'既有依賴不變');
-for (const suffix of ['','-en']) {
-  const file=`data/nvm-vendor-patent-maps${suffix}.json`;
-  const actual=JSON.parse(read(file)),before=JSON.parse(original(file));
-  currentRenderer.validateVendorPatentMaps(actual);
-  const restored=structuredClone(actual); restored.asOf=before.asOf;
-  for(const vendor of restored.vendors){
-    const old=before.vendors.find(v=>v.id===vendor.id);
-    assert.deepEqual(vendor.patentStats,old.patentStats,'十二家統計精確保留');
-    if(vendor.id==='attopsemi')assert.deepEqual(vendor,old,'上峰全部資料精確保留');
-    else {
-      assert.equal(vendor.families.length,old.families.length);
-      assert.deepEqual(vendor.families.map(f=>[f.id,f.patents.length]),old.families.map(f=>[f.id,f.patents.length]),'保留技術組合入口與案卷涵蓋數');
-      for(const field of ['founders','strategy','families','milestones','litigationDefense','attributionNote','personnelSource','researchSources','dossierReview']) {
-        if(field in old)vendor[field]=old[field];else delete vendor[field];
-      }
-    }
-  }
-  assert.deepEqual(restored,before,'僅更正十一家案卷、人員與直接相關說明');
-  const ids=actual.vendors.flatMap(v=>v.families.flatMap(f=>f.patents.map(p=>p.id)));
-  assert.equal(ids.length,61);assert.equal(new Set(ids).size,61,'不同公報不得因誤歸跨公司重複計入');
-  const generated=`data/nvm-knowledge-data${suffix}.json`;
-  const currentPackage=JSON.parse(read(generated)),oldPackage=JSON.parse(original(generated));
-  assert.deepEqual(currentPackage.vendorPatentMaps,actual,'生成資料套件共用同一統計來源');
-  currentPackage.vendorPatentMaps=oldPackage.vendorPatentMaps;
-  assert.deepEqual(currentPackage,oldPackage,'生成資料其他章節與契約保留');
+assert.match(pkg.version,/^\d+\.\d+\.\d+$/); assert.equal(lock.version,pkg.version); assert.equal(lock.packages[''].version,pkg.version);
+const idsIn=html=>[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
+const publicationsByLanguage=[];
+for (const [suffix,patentPage,atlasPage] of [['','nvm-patent-maps-zh.html','nvm-technology-atlas-zh.html'],['-en','nvm-patent-maps.html','nvm-technology-atlas.html']]) {
+  const actual=JSON.parse(read(`data/nvm-vendor-patent-maps${suffix}.json`));
+  validateVendorPatentMaps(actual);
+  assert.deepEqual(JSON.parse(read(`data/nvm-knowledge-data${suffix}.json`)).vendorPatentMaps,actual,'生成資料套件共用同一統計來源');
+  const records=actual.vendors.flatMap(vendor=>vendor.families.flatMap(family=>family.patents.map(patent=>({anchor:`vendor-patent-${family.id}-${patent.id}`,id:patent.id}))));
+  publicationsByLanguage.push(records.map(record=>record.anchor));
+  // 專利地圖頁：每筆案卷恰有一張卡片與可引用的錨點，沒有重複錨點。
+  const html=read(patentPage),anchors=idsIn(html),anchorSet=new Set(anchors);
+  assert.equal(anchorSet.size,anchors.length,`${patentPage} 沒有重複錨點`);
+  assert.deepEqual([...html.matchAll(/<div data-map-record[^>]*data-map-id="([^"]+)"/g)].map(match=>match[1]).sort(),records.map(record=>record.id).sort(),`${patentPage} 案卷與來源資料逐筆相同`);
+  for(const {anchor} of records)assert.ok(anchorSet.has(anchor),`${patentPage} 缺少案卷錨點：${anchor}`);
+  // 技術全景頁：專利地圖只在獨立頁，兩頁不各留一份。
+  const atlas=read(atlasPage);
+  assert.ok(!atlas.includes('data-map-record')&&!idsIn(atlas).some(id=>PATENT_ANCHOR.test(id)),`${atlasPage} 不再含專利地圖內容`);
 }
-function withoutMap(html) {
-  const start=html.indexOf('<article id="patent-maps"'); assert.ok(start>=0);
-  const tags=html.slice(start).matchAll(/<\/?article\b[^>]*>/gu);
-  let depth=0;
-  for (const tag of tags) {
-    depth+=tag[0].startsWith('</')?-1:1;
-    if (!depth) {
-      const rest = html.slice(0,start)+html.slice(start+tag.index+tag[0].length);
-      return rest.replace(/1[12] leading NVM IP vendors/g, '12 leading NVM IP vendors')
-                 .replace(/1[12] 家 NVM 領導廠商/g, '12 家 NVM 領導廠商');
-    }
-  }
-  throw new Error('專利地圖 article 邊界不完整');
-}
-for (const file of ['nvm-technology-atlas.html','nvm-technology-atlas-zh.html']) {
-  const before=withoutMap(original(file));
-  const after=withoutMap(read(file));
-  assert.equal(after,before,'其他 Atlas 章節與入口未被重寫');
-}
+assert.deepEqual(publicationsByLanguage[0],publicationsByLanguage[1],'中英文案卷相同、順序相同');
 // 隔離執行保留的六個入口：修復指定廠商、保留其他資料、再次執行冪等。
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'nvm-reviewed-'));
 try {
@@ -90,7 +65,7 @@ try {
  }
 } finally {assert.equal(path.dirname(path.resolve(temp)),path.resolve(os.tmpdir()));fs.rmSync(temp,{recursive:true,force:true});}
 const sandbox={self:{}}; vm.runInNewContext(read('data/offline-manifest.js'),sandbox);
-for (const file of ['nvm-technology-atlas.html','nvm-technology-atlas-zh.html','nvm-technology-atlas.js','nvm-vendor-patent-maps.css']) {
+for (const file of ['nvm-technology-atlas.html','nvm-technology-atlas-zh.html','nvm-patent-maps.html','nvm-patent-maps-zh.html','nvm-technology-atlas.js','nvm-vendor-patent-maps.css']) {
   assert.equal(sandbox.self.NVMOfflineManifest.digests[file],crypto.createHash('sha256').update(read(file)).digest('hex'),`離線資源同步：${file}`);
 }
 const policy=JSON.parse(read('data/public-release-policy.json'));
@@ -102,5 +77,5 @@ const addedPaths=execFileSync('git',['diff','--name-only','--diff-filter=A','-z'
 for (const file of addedPaths) {
   if (/[^\x00-\x7F]/u.test(file)) assert.ok(sourceExceptions.has(file),`新增繁體中文來源路徑須登記精確例外：${file}`);
 }
-console.log('專利地圖產物核對通過：版本一致、原始資料保留、其他章節不變、四項離線資源同步、公開範圍與新增來源命名保持。');
+console.log(`專利地圖產物核對通過：版本一致、兩種語言各 ${publicationsByLanguage[0].length} 筆案卷逐筆對應、技術全景不留第二份、六項離線資源同步、公開範圍與新增來源命名保持。`);
 execFileSync(process.execPath,['scripts/build-release-lineage.mjs','--check'],{cwd:root,stdio:'inherit'});

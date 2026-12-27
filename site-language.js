@@ -76,15 +76,27 @@
     location.replace(destination.href);
     return true;
   }
+  // 專利地圖原本是技術全景的一章（v2.16.0 起為獨立頁）；舊網址的錨點與篩選條件原樣帶到新頁。
+  const PATENT_ANCHOR = /^(?:patent-maps$|vendor-|family-|discovery-|nvm-map-|nvm-discovery-|nvm-priority-timeline|nvm-entity-nav$|nvm-candidate-|nvm-company-disclosures$)/;
+  function routeToPatentMaps(language) {
+    if (html.dataset.languageEn !== 'nvm-technology-atlas.html') return false;
+    let anchor;
+    try { anchor = decodeURIComponent(location.hash.slice(1)); } catch { return false; }
+    if (!PATENT_ANCHOR.test(anchor)) return false;
+    const destination = new URL(language === 'zh' ? 'nvm-patent-maps-zh.html' : 'nvm-patent-maps.html', location.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+    return true;
+  }
+  const ATLAS_FILE = /nvm-(technology-atlas|patent-maps)(?:-zh)?\.html/i;
   function localizeAtlasHref(rawHref, language) {
     if (!rawHref || rawHref.startsWith('#')) return rawHref;
     let target;
     try { target = new URL(rawHref, location.href); } catch { return rawHref; }
-    if (target.origin !== location.origin || !/\/nvm-technology-atlas(?:-zh)?\.html$/i.test(hubPagePath(target.pathname))) return rawHref;
-    const file = language === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html';
-    if (/nvm-technology-atlas(?:-zh)?\.html/i.test(rawHref)) {
-      return rawHref.replace(/nvm-technology-atlas(?:-zh)?\.html/i, file);
-    }
+    if (target.origin !== location.origin || !/\/nvm-(?:technology-atlas|patent-maps)(?:-zh)?\.html$/i.test(hubPagePath(target.pathname))) return rawHref;
+    const file = `nvm-${hubPagePath(target.pathname).match(ATLAS_FILE)[1].toLowerCase()}${language === 'zh' ? '-zh' : ''}.html`;
+    if (ATLAS_FILE.test(rawHref)) return rawHref.replace(ATLAS_FILE, file);
     target.pathname = target.pathname.replace(/[^/]+$/, encodeURIComponent(file));
     return target.href;
   }
@@ -181,8 +193,24 @@
     try { localStorage.setItem(STORAGE_KEY, language); } catch {}
     window.HubLanguage.set(language, false);
   });
-  if (routeToLanguage(initial)) return;
+  if (routeToPatentMaps(initial) || routeToLanguage(initial)) return;
+  window.addEventListener('hashchange', () => routeToPatentMaps(window.HubLanguage.get()));
   html.lang = initial === 'zh' ? 'zh-Hant' : 'en'; html.dataset.language = initial;
+  // WebKit 重新整理時，先還原捲動位置，頁面腳本才在上方補進圖解，內容因此往下移；載入完成且讀者還沒操作時，放回離開前的座標。
+  // 技術全景與專利地圖（data-content-language）另有自己的閱讀位置紀錄，不在這裡處理。
+  if (!html.dataset.contentLanguage) {
+    const SCROLL_KEY = 'nvm-hub-reload-scroll', route = () => location.pathname + location.hash;
+    let left = null, touched = false;
+    try { left = JSON.parse(sessionStorage.getItem(SCROLL_KEY)); } catch {}
+    const save = () => { try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ route: route(), y: Math.round(scrollY) })); } catch {} };
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+    for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) window.addEventListener(type, () => { touched = true; }, { capture: true, passive: true, once: true });
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (touched || left?.route !== route() || performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+      if (Math.abs(scrollY - left.y) > 2) window.scrollTo({ top: left.y, behavior: 'instant' });
+    }), { once: true });
+  }
   // 按「上一頁」或重新開啟分頁時，瀏覽器會放回讀者先前的輸入，但不發出事件；Chromium 還晚於各頁腳本，計算結果因此停在預設值。
   // 載入完成後，替不是預設值的欄位補發 input／change，各頁便像讀者剛輸入一樣重算。跳轉選單會換位置，不處理。
   window.addEventListener('pageshow', () => {
@@ -350,7 +378,7 @@
     }
     // 以正規化後的最後檔名分類；根目錄與副目錄首頁皆視為 index.html。
     const pageFile = hubPagePath(location.pathname).split('/').pop() || 'index.html';
-    const literaturePages = !/^(?:index\.html|nvm-technology-atlas(?:-zh)?\.html|sram-repair\.html)$/i.test(pageFile);
+    const literaturePages = !/^(?:index\.html|nvm-(?:technology-atlas|patent-maps)(?:-zh)?\.html|sram-repair\.html)$/i.test(pageFile);
     if (literaturePages) {
       document.body.classList.add('hub-literature-paper');
       appendSheet('literature-editorial.css?v=20261102-p2');

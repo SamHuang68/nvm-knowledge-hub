@@ -236,7 +236,7 @@ try {
       assert.ok(entry.metadataReview?.fields?.includes('printedAssigneeStatus'), `${label}:${id} metadataReview.fields must include printedAssigneeStatus`);
     }
     // The assignee basis must be rendered with the card and in the Markdown export, not only stored.
-    const atlas = readText(label === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html');
+    const atlas = readText(label === 'zh' ? 'nvm-patent-maps-zh.html' : 'nvm-patent-maps.html');
     const topics = readText(label === 'zh' ? 'data/nvm-technology-topics.md' : 'data/nvm-technology-topics-en.md');
     for (const id of ['US9431127B2', 'US9460807B2', 'US6724241B1']) {
       const note = list.find(x => x.patent.id === id).patent.attributionNote;
@@ -392,7 +392,7 @@ try {
   assert.ok(p6Text.includes('851'), 'P6 must reflect 851 publications');
   assert.equal(/\b14\b|477/u.test(p6Text), false, `P6 still contains stale 14/477 counts: ${p6Text}`);
 
-  const matrixEntry = searchControllerSrc.match(/\{[^}]*url:'nvm-technology-atlas\.html#vendor-patent-matrix'[^}]*\}/u)?.[0];
+  const matrixEntry = searchControllerSrc.match(/\{[^}]*url:'nvm-patent-maps\.html#vendor-patent-matrix'[^}]*\}/u)?.[0];
   assert.ok(matrixEntry, 'PAGE_CATALOG patent matrix entry missing in search-controller.js');
   assert.ok(matrixEntry.includes('17'), 'search-controller.js patent matrix entry must reflect 17 vendors');
   assert.ok(matrixEntry.includes('851'), 'search-controller.js patent matrix entry must reflect 851 publications');
@@ -436,8 +436,8 @@ const browser = await chromium.launch({ headless: true });
 
 try {
   const locales = [
-    { lang: 'zh', file: 'nvm-technology-atlas-zh.html', data: zhData },
-    { lang: 'en', file: 'nvm-technology-atlas.html', data: enData }
+    { lang: 'zh', file: 'nvm-patent-maps-zh.html', data: zhData },
+    { lang: 'en', file: 'nvm-patent-maps.html', data: enData }
   ];
 
   const openFolds = folds => folds.evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
@@ -830,9 +830,10 @@ try {
 
     // B6. Figure cross-links, Copy Link button & Topology labels
     try {
+      const atlasFile = lang === 'zh' ? 'nvm-technology-atlas-zh.html' : 'nvm-technology-atlas.html';
       for (const figId of figuresOverlapIds) {
         const card = map.locator(`[data-map-record][id$="-${figId}"]`).first();
-        assert.ok((await card.locator(`a[href="#patent-${figId}"]`).count()) >= 1, `${figId} card must link to #patent-${figId}`);
+        assert.ok((await card.locator(`a[href="${atlasFile}#patent-${figId}"]`).count()) >= 1, `${figId} card must link to ${atlasFile}#patent-${figId}`);
       }
 
       const copyBtn = map.locator('[data-map-record] button').filter({ hasText: /copy link|複製連結/iu }).first();

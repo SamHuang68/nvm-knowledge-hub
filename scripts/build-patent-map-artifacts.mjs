@@ -3,6 +3,7 @@ import path from 'node:path';
 import { renderVendorPatentMaps, vendorPatentMapsMarkdown, patentMapSearchEntries } from './nvm-vendor-patent-maps-ui.mjs';
 import { englishInterface } from './nvm-interface-locale.mjs';
 import { splitAtlasDiagrams } from './split-atlas-diagrams.mjs';
+import { anchorIds, linkAnchors } from './atlas-page-links.mjs';
 
 // The full build and bounded update apply exactly the same locale transforms.
 export function formatAtlasHtml(html, language) {
@@ -129,7 +130,7 @@ function markdownReplacement(text, data, language, discoveryCatalog) {
 }
 function isPatentMapEntry(entry) {
   if (typeof entry?.url !== 'string') return false;
-  const prefix = 'nvm-technology-atlas.html#';
+  const prefix = 'nvm-patent-maps.html#';
   if (!entry.url.startsWith(prefix)) return false;
   const anchor = entry.url.slice(prefix.length);
   return anchor === 'patent-maps' || anchor === 'vendor-patent-matrix' || anchor.startsWith('vendor-') || anchor.startsWith('family-');
@@ -154,14 +155,14 @@ function searchReplacement(text, entries) {
   if (spans.length !== previous.length) throw new Error('Search entry spans do not match parsed index');
   const selected = previous.map((entry,index)=>isPatentMapEntry(entry)?index:-1).filter(index=>index>=0);
   if (!selected.length || selected.at(-1)-selected[0]+1 !== selected.length) throw new Error('Patent-map search entries must form one contiguous block');
-  for (const anchor of ['patent-maps','vendor-patent-matrix']) one(selected.filter(index=>previous[index].url===`nvm-technology-atlas.html#${anchor}`),`search #${anchor}`);
+  for (const anchor of ['patent-maps','vendor-patent-matrix']) one(selected.filter(index=>previous[index].url===`nvm-patent-maps.html#${anchor}`),`search #${anchor}`);
   const urls = selected.map(index=>previous[index].url);
   if (new Set(urls).size !== urls.length) throw new Error('Duplicate existing patent-map search target');
   const replacement = JSON.stringify(entries,null,2).split('\n').slice(1,-1).join(newlineOf(text)).replace(/^  /u,'');
   return replaceRange(text,{start:spans[selected[0]].start,end:spans[selected.at(-1)].end},replacement);
 }
 
-/** Seven files are updated within bounded patent-map ranges and two panorama count phrases. */
+/** Nine files are updated within bounded patent-map ranges and two panorama count phrases. */
 export function updatePatentMapArtifacts({root, check = false}) {
   const read = file => fs.readFileSync(path.join(root,file),'utf8');
   const zh = JSON.parse(read('data/nvm-vendor-patent-maps.json'));
@@ -175,12 +176,15 @@ export function updatePatentMapArtifacts({root, check = false}) {
   };
   for (const [language,data] of [['zh',zh],['en',en]]) {
     const suffix = language === 'en' ? '-en' : '';
-    const article = formatAtlasHtml(renderVendorPatentMaps(data,language,undefined,discoveryCatalog),language);
+    const atlasFile = language === 'en' ? 'nvm-technology-atlas.html' : 'nvm-technology-atlas-zh.html';
+    const rendered = formatAtlasHtml(renderVendorPatentMaps(data,language,undefined,discoveryCatalog),language);
+    const article = linkAnchors(rendered,anchorIds(rendered),anchorIds(read(atlasFile)),atlasFile);
     const separated = splitAtlasDiagrams(article,language);
     if (separated.outputs.length) throw new Error('Patent-map-only update cannot write diagram artifacts');
     const generatedRange = articleRange(separated.html);
     if (generatedRange.start !== 0 || generatedRange.end !== separated.html.length) throw new Error('Renderer must return exactly one patent-map article');
-    plan(language === 'en' ? 'nvm-technology-atlas.html' : 'nvm-technology-atlas-zh.html', before=>updatePanoramaPatentCount(replaceRange(before,articleRange(before),separated.html),data.totalPatents,language));
+    plan(language === 'en' ? 'nvm-patent-maps.html' : 'nvm-patent-maps-zh.html', before=>replaceRange(before,articleRange(before),separated.html));
+    plan(atlasFile, before=>updatePanoramaPatentCount(before,data.totalPatents,language));
     plan(`data/nvm-knowledge-data${suffix}.json`,before=>knowledgeReplacement(before,data));
     plan(`data/nvm-technology-topics${suffix}.md`,before=>markdownReplacement(before,data,language,discoveryCatalog));
   }
