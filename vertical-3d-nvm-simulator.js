@@ -70,7 +70,7 @@ export const VERTICAL_3D_PRESETS = {
     tierCount: 128,
     tierThicknessNm: 35.0,
     arrayLengthUm: 250.0,
-    baseSenseLatencyNs: 25.0,
+    baseSenseLatencyNs: 50000.0, // 50 µs，教學假設；公開文獻的 3D NAND 頁讀取為 15–90 µs
     descZh: '電荷陷阱型高堆疊陣列，垂直階梯走線極長，字元線電阻電容延遲顯著。',
     descEn: 'Dense charge-trap 3D NAND array with long staircase routing, severe WL RC delay.'
   },
@@ -148,6 +148,8 @@ export const VERTICAL_3D_CONSTANTS = {
   EPSILON_0: 8.854e-12, // F/m
   DRIVER_RESISTANCE_OHM: 350.0 // Word-line driver transistor resistance (Ohm)
 };
+
+const formatAccessTime = ns => (ns >= 1000 ? `${(ns / 1000).toFixed(1)} µs` : `${ns.toFixed(1)} ns`);
 
 /**
  * Calculate 3D vertical stacked eNVM RC delay, staircase resistance, and access time
@@ -235,26 +237,33 @@ export function calculateVertical3dMetrics(params = {}) {
   const totalAccessTimeNs = preset.baseSenseLatencyNs + worstWlDelayNs;
 
   // 5. Tier Architectural Grade Evaluation
-  let tierGrade = 'High-Speed 3D Fabric';
+  // 非 NAND 選項的感測時間都在 10 ns 內，門檻由字元線延遲決定；NAND 的感測時間是微秒級，不和字元線延遲比較。
+  const isNand = preset.id === 'vert_3d_nand_128l';
+  const accessText = formatAccessTime(totalAccessTimeNs);
+  const senseNoteZh = isNand ? '感測時間以 50 µs 計（教學假設；公開文獻 15–90 µs）。' : '';
+  const senseNoteEn = isNand ? ' Sensing time is set to 50 µs (teaching assumption; published range 15–90 µs).' : '';
+  let tierGrade = 'Low word-line delay';
+  let tierGradeZh = '字元線延遲低';
   let gradeColor = '#047857';
   let verdictZh = '';
   let verdictEn = '';
 
-  if (totalAccessTimeNs > 50.0 || worstWlDelayNs > 25.0) {
-    tierGrade = 'Severe RC Bottle-neck';
+  if ((!isNand && totalAccessTimeNs > 50.0) || worstWlDelayNs > 25.0) {
+    tierGrade = 'High word-line delay';
+    tierGradeZh = '字元線延遲高';
     gradeColor = '#b91c1c';
-    verdictZh = `警告：${tierCount} 層堆疊使底層字元線長達 ${worstLengthUm.toFixed(0)} µm！薄膜尺寸效應使電阻率擴增 ${sizeEffectFactor.toFixed(1)} 倍，字元線 RC 延遲達 ${worstWlDelayNs.toFixed(1)} ns（總存取延遲 ${totalAccessTimeNs.toFixed(1)} ns）。強烈建議改採先進金屬鉬 (Mo) 或加入中央字元線驅動中繼器 (WL Driver Repeater)。`;
-    verdictEn = `Warning: ${tierCount}-tier stack extends bottom WL to ${worstLengthUm.toFixed(0)} µm. Thin-film size effect increases resistivity by ${sizeEffectFactor.toFixed(1)}x, driving WL RC delay to ${worstWlDelayNs.toFixed(1)} ns (total access ${totalAccessTimeNs.toFixed(1)} ns). Recommend low-resistivity Mo or center-placed WL repeaters.`;
-  } else if (totalAccessTimeNs > 20.0 || worstWlDelayNs > 10.0) {
-    tierGrade = 'Qualified 3D Tier Architecture';
+    verdictZh = `警告：${tierCount} 層堆疊使底層字元線長達 ${worstLengthUm.toFixed(0)} µm！薄膜尺寸效應使電阻率擴增 ${sizeEffectFactor.toFixed(1)} 倍，字元線 RC 延遲達 ${worstWlDelayNs.toFixed(1)} ns（總存取 ${accessText}）。可考慮改用低電阻率金屬鉬 (Mo)，或在字元線中央加驅動中繼器 (WL Driver Repeater)。${senseNoteZh}`;
+    verdictEn = `Warning: ${tierCount}-tier stack extends bottom WL to ${worstLengthUm.toFixed(0)} µm. Thin-film size effect increases resistivity by ${sizeEffectFactor.toFixed(1)}x, driving WL RC delay to ${worstWlDelayNs.toFixed(1)} ns (total access ${accessText}). Consider low-resistivity Mo or center-placed WL repeaters.${senseNoteEn}`;
+  } else if ((!isNand && totalAccessTimeNs > 20.0) || worstWlDelayNs > 10.0) {
+    tierGrade = 'Medium word-line delay';
+    tierGradeZh = '字元線延遲中等';
     gradeColor = '#b45309';
-    verdictZh = `合規：${tierCount} 層垂直階梯走線延遲梯差為 ${tierDelaySkewNs.toFixed(1)} ns，最差層 RC 延遲 ${worstWlDelayNs.toFixed(1)} ns，端到端讀取存取時間 ${totalAccessTimeNs.toFixed(1)} ns，符合車用代碼即時啟動標準。`;
-    verdictEn = `Qualified: ${tierCount}-tier staircase delay skew is ${tierDelaySkewNs.toFixed(1)} ns; worst WL delay is ${worstWlDelayNs.toFixed(1)} ns, yielding ${totalAccessTimeNs.toFixed(1)} ns total access time, clearing automotive fast-boot specifications.`;
+    verdictZh = `${tierCount} 層的上下層延遲差為 ${tierDelaySkewNs.toFixed(1)} ns，最差層字元線延遲 ${worstWlDelayNs.toFixed(1)} ns，總存取 ${accessText}。${senseNoteZh}`;
+    verdictEn = `${tierCount}-tier staircase delay skew is ${tierDelaySkewNs.toFixed(1)} ns; worst WL delay is ${worstWlDelayNs.toFixed(1)} ns, for ${accessText} total access.${senseNoteEn}`;
   } else {
-    tierGrade = 'High-Speed 3D Fabric';
     gradeColor = '#047857';
-    verdictZh = `優異：${conductor.nameZh} 展現卓越微縮抗散射能力（尺寸效應僅 ${sizeEffectFactor.toFixed(2)} 倍）。最差字元線 RC 延遲壓低至 ${worstWlDelayNs.toFixed(2)} ns，總存取延遲 ${totalAccessTimeNs.toFixed(1)} ns，提供極高隨機讀取頻寬吞吐。`;
-    verdictEn = `Optimal: ${conductor.nameEn} exhibits exceptional scattering resistance (size effect only ${sizeEffectFactor.toFixed(2)}x). Worst WL RC delay suppressed to ${worstWlDelayNs.toFixed(2)} ns, total access ${totalAccessTimeNs.toFixed(1)} ns, delivering high random read bandwidth.`;
+    verdictZh = `${conductor.nameZh} 的電阻率因薄膜尺寸效應變為 ${sizeEffectFactor.toFixed(2)} 倍；最差字元線延遲 ${worstWlDelayNs.toFixed(2)} ns，總存取 ${accessText}。${senseNoteZh}`;
+    verdictEn = `The thin-film size effect raises ${conductor.nameEn} resistivity to ${sizeEffectFactor.toFixed(2)}x; worst WL delay is ${worstWlDelayNs.toFixed(2)} ns and total access ${accessText}.${senseNoteEn}`;
   }
 
   return {
@@ -275,6 +284,7 @@ export function calculateVertical3dMetrics(params = {}) {
     tierDelaySkewNs,
     totalAccessTimeNs,
     tierGrade,
+    tierGradeZh,
     gradeColor,
     verdictZh,
     verdictEn
@@ -400,7 +410,7 @@ export function drawVertical3dCanvas(canvas, metrics, mode = 'tier_count_vs_rc_d
     ctx.fillStyle = '#dc2626';
     ctx.fillText(chartText('20ns Latency Bound', '20ns 延遲上限'), padLeft + 6, limitY - 4);
     ctx.fillStyle = '#7c3aed';
-    ctx.fillText(chartText(`Worst RC Delay: ${metrics.worstWlDelayNs.toFixed(2)} ns (Total Access: ${metrics.totalAccessTimeNs.toFixed(1)} ns)`, `最差 RC 延遲：${metrics.worstWlDelayNs.toFixed(2)} ns（總存取：${metrics.totalAccessTimeNs.toFixed(1)} ns）`), padLeft + 140, padTop + 14);
+    ctx.fillText(chartText(`Worst RC Delay: ${metrics.worstWlDelayNs.toFixed(2)} ns (Total Access: ${formatAccessTime(metrics.totalAccessTimeNs)})`, `最差 RC 延遲：${metrics.worstWlDelayNs.toFixed(2)} ns（總存取：${formatAccessTime(metrics.totalAccessTimeNs)}）`), padLeft + 140, padTop + 14);
 
   } else {
     // Mode 2: Tier gradient profile (Bar / Step profile from Tier 1 to Tier N)
@@ -508,12 +518,12 @@ export function initVertical3dSimulator(rootSelector = '#vertical-3d-simulator-r
     }
     if (outDelaySkew) outDelaySkew.textContent = `${metrics.tierDelaySkewNs.toFixed(2)} ns`;
     if (outAccessTime) {
-      outAccessTime.textContent = `${metrics.totalAccessTimeNs.toFixed(1)} ns`;
+      outAccessTime.textContent = formatAccessTime(metrics.totalAccessTimeNs);
       outAccessTime.style.color = metrics.totalAccessTimeNs <= 30.0 ? '#047857' : '#b45309';
     }
 
     if (outTierGrade) {
-      outTierGrade.textContent = metrics.tierGrade;
+      outTierGrade.textContent = isZh ? metrics.tierGradeZh : metrics.tierGrade;
       outTierGrade.style.color = metrics.gradeColor;
     }
 

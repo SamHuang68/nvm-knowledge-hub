@@ -185,16 +185,19 @@ export function calculateAutomotiveLoadDumpClamp(params = {}) {
   const iLoadTotalA = 5e-3 + (highTempLeakageMa * 1e-3);
   const pumpRippleMv = Math.min(1200, Math.round((iLoadTotalA / (fPumpHz * cFlyFarads)) * 1000.0));
 
-  // Compliance Rating:
-  let complianceRating = "PASS (AEC-Q100 Grade 0 Compliant)";
-  let isCompliant = true;
-  if (dielectricMarginPct < 15.0 || peakDissipatedWatts > topology.powerHandlingLimitWatts || pumpRippleMv > 350) {
-    complianceRating = "FAIL (Thermal / Overvoltage Exceeded)";
-    isCompliant = false;
-  } else if (dielectricMarginPct < 25.0 || !topology.isGrade0Approved) {
-    complianceRating = "MARGINAL (Grade 1 / Warning)";
-    isCompliant = false;
-  }
+  // 門檻檢查：列出超出的項目，讓不同防護方式的差別看得出來（漣波在本模型的所有設定都超出 350 mV）
+  const exceeded = [
+    peakDissipatedWatts > topology.powerHandlingLimitWatts && { zh: "功耗", en: "power" },
+    dielectricMarginPct < 15.0 && { zh: "介電裕度", en: "dielectric margin" },
+    pumpRippleMv > 350 && { zh: "漣波", en: "ripple" },
+  ].filter(Boolean);
+  const isCompliant = exceeded.length === 0;
+  const complianceRating = isCompliant
+    ? "All three items within limits"
+    : `${exceeded.length} ${exceeded.length === 1 ? "item" : "items"} over: ${exceeded.map((item) => item.en).join(", ")}`;
+  const complianceRatingZh = isCompliant
+    ? "三項都在門檻內"
+    : `${exceeded.length} 項超出：${exceeded.map((item) => item.zh).join("、")}`;
 
   return {
     pulseKey: pulse.id,
@@ -213,6 +216,7 @@ export function calculateAutomotiveLoadDumpClamp(params = {}) {
     dielectricMarginPct,
     pumpRippleMv,
     complianceRating,
+    complianceRatingZh,
     isCompliant,
     powerLimitWatts: topology.powerHandlingLimitWatts,
   };
@@ -450,10 +454,10 @@ export function initAutomotiveLoadDumpSimulator(container) {
     if (outRipple) outRipple.textContent = `${m.pumpRippleMv} mV`;
     if (outMargin) {
       outMargin.textContent = `${m.dielectricMarginPct}%`;
-      outMargin.style.color = m.dielectricMarginPct >= 20.0 ? "#047857" : "#dc2626";
+      outMargin.style.color = m.dielectricMarginPct >= 15.0 ? "#047857" : "#dc2626";
     }
     if (outRating) {
-      outRating.textContent = m.complianceRating;
+      outRating.innerHTML = `<span data-lang="zh">${m.complianceRatingZh}</span><span data-lang="en">${m.complianceRating}</span>`;
       outRating.style.color = m.isCompliant ? "#047857" : "#b45309";
     }
 
@@ -464,8 +468,8 @@ export function initAutomotiveLoadDumpSimulator(container) {
     if (outVerdict) {
       const isZh = document.documentElement.lang.startsWith("zh") || document.querySelector("[data-lang='zh'].active") !== null;
       outVerdict.innerHTML = isZh
-        ? `<strong>車規負載突降防護判定：</strong> 於 <code>Tj = ${m.tj}°C (AEC-Q100 Grade 0)</code> 極限結溫下，面對 <code>${m.pulseNameZh}</code> (峰值 ${m.peakSurgeV}V)，採用 <code>${m.topologyNameZh}</code> 成功將晶片輸入箝位至 <strong>${m.peakClampedV} V</strong>，瞬態吸收峰值功耗為 <strong>${outPower ? outPower.textContent : ''}</strong>。晶片內電荷泵介電質擊穿安全裕度為 <strong>${m.dielectricMarginPct}%</strong> (瞬態峰值電壓 ${m.vPumpStressPeak}V)，升壓輸出漣波 <strong>${m.pumpRippleMv} mV</strong>。評級：<strong style="color: ${m.isCompliant ? '#059669' : '#b45309'}">${m.complianceRating}</strong>。`
-        : `<strong>Automotive Clamping Verdict:</strong> At extreme junction temperature <code>Tj = ${m.tj}°C (AEC-Q100 Grade 0)</code> exposed to <code>${m.pulseNameEn}</code> (${m.peakSurgeV}V peak), the <code>${m.topologyNameEn}</code> clamps die voltage to <strong>${m.peakClampedV} V</strong>, dissipating <strong>${outPower ? outPower.textContent : ''}</strong> peak surge power. Charge pump dielectric breakdown margin is <strong>${m.dielectricMarginPct}%</strong> (peak stress ${m.vPumpStressPeak}V), with output ripple <strong>${m.pumpRippleMv} mV</strong>. Overall Status: <strong style="color: ${m.isCompliant ? '#059669' : '#b45309'}">${m.complianceRating}</strong>.`;
+        ? `<strong>負載突降防護試算：</strong> 於 <code>Tj = ${m.tj}°C</code> 結溫下，面對 <code>${m.pulseNameZh}</code> (峰值 ${m.peakSurgeV}V)，採用 <code>${m.topologyNameZh}</code> 把晶片電源腳位箝位至 <strong>${m.peakClampedV} V</strong>，瞬態吸收峰值功耗為 <strong>${outPower ? outPower.textContent : ''}</strong>。晶片內電荷泵介電質擊穿安全裕度為 <strong>${m.dielectricMarginPct}%</strong> (瞬態峰值電壓 ${m.vPumpStressPeak}V)，升壓輸出漣波 <strong>${m.pumpRippleMv} mV</strong>。門檻檢查：<strong style="color: ${m.isCompliant ? '#047857' : '#b45309'}">${m.complianceRatingZh}</strong>。`
+        : `<strong>Load-dump estimate:</strong> At junction temperature <code>Tj = ${m.tj}°C</code> exposed to <code>${m.pulseNameEn}</code> (${m.peakSurgeV}V peak), the <code>${m.topologyNameEn}</code> clamps die voltage to <strong>${m.peakClampedV} V</strong>, dissipating <strong>${outPower ? outPower.textContent : ''}</strong> peak surge power. Charge pump dielectric breakdown margin is <strong>${m.dielectricMarginPct}%</strong> (peak stress ${m.vPumpStressPeak}V), with output ripple <strong>${m.pumpRippleMv} mV</strong>. Threshold check: <strong style="color: ${m.isCompliant ? '#047857' : '#b45309'}">${m.complianceRating}</strong>.`;
     }
   }
 

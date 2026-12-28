@@ -222,6 +222,13 @@ function drawCanvasTickLabels(ctx, ticks, baseline, rowHeight, minX, maxX, maxRo
   });
 }
 
+const PROBE_STATUS_LABELS = {
+  'QUALIFIED': { zh: '針痕在門檻內', en: 'Scrub mark within threshold' },
+  'ULTRA-CLEAN ZERO-VOID': { zh: '針痕最淺的區間', en: 'Shallowest scrub-mark range' },
+  'HIGH VOID RISK': { zh: '針痕超過門檻', en: 'Scrub mark above threshold' },
+  'FATAL INTERACTION': { zh: '針痕過深或間距過小', en: 'Scrub mark too deep or pitch too small' }
+};
+
 /**
  * Calculate first-principles TSV parasitic RC, interconnect density, and KGD contact-surface mechanics
  * @param {Object} params
@@ -329,8 +336,8 @@ export function calculateHybridBondingMetrics(params = {}) {
     verdictZh = `注意：針痕深度 (${actualMarkDepthNm.toFixed(1)} nm) 略高於 3.0 nm 混合鍵合預算，可能增加熱壓鍵合之界面缺陷率。建議微調探針接觸壓力至 0.35g 以下，或導入化學自修復退火工藝。`;
     verdictEn = `CAUTION: Scrub depth (${actualMarkDepthNm.toFixed(1)} nm) marginally exceeds the 3.0 nm hybrid bonding budget, risking elevated void defects. Lower contact pressure below 0.35g or apply post-test chemical planarization.`;
   } else {
-    verdictZh = `最佳化：在 ${effectivePitchUm.toFixed(1)}µm 混合鍵合間距下，互連密度高達 ${(interconnectDensityPerMm2 / 1000).toFixed(0)}k/mm²；TSV 寄生電容僅 ${cTsvFemtofarads.toFixed(1)} fF，高頻眼高開展率估算為 ${eyeOpeningPercent.toFixed(1)}%。${probe.vendorName} 探針卡針痕深度僅 ${actualMarkDepthNm.toFixed(1)} nm（符合 3.0 nm CMP 預算），有助於降低混合鍵合界面空洞率。`;
-    verdictEn = `OPTIMAL: At ${effectivePitchUm.toFixed(1)}µm hybrid bonding pitch, density reaches ${(interconnectDensityPerMm2 / 1000).toFixed(0)}k/mm²; TSV capacitance is only ${cTsvFemtofarads.toFixed(1)} fF with ${eyeOpeningPercent.toFixed(1)}% estimated eye opening. ${probe.vendorName} scrub mark is ${actualMarkDepthNm.toFixed(1)} nm (within 3.0 nm budget), minimizing bonding void risks.`;
+    verdictZh = `在門檻內：在 ${effectivePitchUm.toFixed(1)}µm 混合鍵合間距下，互連密度高達 ${(interconnectDensityPerMm2 / 1000).toFixed(0)}k/mm²；TSV 寄生電容僅 ${cTsvFemtofarads.toFixed(1)} fF，高頻眼高開展率估算為 ${eyeOpeningPercent.toFixed(1)}%。${probe.vendorName} 探針卡針痕深度僅 ${actualMarkDepthNm.toFixed(1)} nm（符合 3.0 nm CMP 預算），有助於降低混合鍵合界面空洞率。`;
+    verdictEn = `Within threshold: at ${effectivePitchUm.toFixed(1)}µm hybrid bonding pitch, density reaches ${(interconnectDensityPerMm2 / 1000).toFixed(0)}k/mm²; TSV capacitance is only ${cTsvFemtofarads.toFixed(1)} fF with ${eyeOpeningPercent.toFixed(1)}% estimated eye opening. ${probe.vendorName} scrub mark is ${actualMarkDepthNm.toFixed(1)} nm (within 3.0 nm budget), minimizing bonding void risks.`;
   }
 
   return {
@@ -673,7 +680,8 @@ export function initHybridBondingSimulator(rootSelector = '#hybrid-bonding-tsv-s
     if (outEye) outEye.textContent = `${metrics.eyeOpeningPercent.toFixed(1)} %`;
 
     if (outStatus) {
-      outStatus.textContent = metrics.probeStatus;
+      const label = PROBE_STATUS_LABELS[metrics.probeStatus];
+      outStatus.textContent = isZh ? label.zh : label.en;
       outStatus.style.color = metrics.statusColor;
     }
 

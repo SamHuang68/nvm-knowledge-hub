@@ -614,7 +614,7 @@ export function initSubthresholdSimulator(containerId) {
 
       verdictEl.innerHTML = `
         <div style="font-weight: 700; margin-bottom: 4px; color: ${metrics.efficiencyScore >= 80 ? '#047857' : (metrics.efficiencyScore >= 50 ? '#b45309' : '#b91c1c')}">
-          ${metrics.verdictStatus === 'OPTIMAL_MEP' ? (lang === 'zh' ? '✓ 處於最小能耗點 MEP 最優能效區 (Optimal Energy Point)' : '✓ Minimum Energy Point (MEP) Qualified') :
+          ${metrics.verdictStatus === 'OPTIMAL_MEP' ? (lang === 'zh' ? '✓ 處於最小能耗點 MEP 最優能效區 (Optimal Energy Point)' : '✓ Within the minimum energy point (MEP) range') :
             (metrics.verdictStatus === 'MARGINAL_WINDOW' ? (lang === 'zh' ? '⚠ 接近次閾值漏電激增或感測臨界 (Marginal Window)' : '⚠ Marginal Sensing & Leakage Window') :
              (lang === 'zh' ? '✗ 低於電壓臨界斷崖，感測失效 (Voltage Cliff Failure)' : '✗ Voltage Cliff: Sense Amplifier Failure'))}
         </div>

@@ -21,6 +21,7 @@
  * Automotive critical failure scenarios and crash-dump payload sizes.
  */
 import { labelledContext } from './chart-labels.js';
+import { antifuseRetentionYears, formatYears } from './teaching-model-shared.js';
 export const AUTOMOTIVE_FAULT_PRESETS = Object.freeze({
   powertrain_inverter: {
     id: "powertrain_inverter",
@@ -102,7 +103,7 @@ export const AUTO_NVM_TECH_PROFILES = Object.freeze({
     activeWriteCurrentMa: 11.5,  // Breakdown current
     peakSurgeCurrentMa: 22.0,    // High transient rupture spike
     enduranceCycles: 1,          // Append-only one-time programmable
-    retentionGrade: ">25 Yrs @ 175°C",
+    retentionGrade: "10 Yrs @ 175°C (teaching assumption)",
     requiresSectorErase: false,
     writeVoltageV: 3.3,
   },
@@ -209,16 +210,18 @@ export function calculateBlackboxJournal(params = {}) {
   }
 
   // 5. Arrhenius Temperature Accelerated Aging:
-  // Ea = 1.1 eV, reference 125°C
+  // AntiFuse 用全站共用假設；其他技術用 Ea = 1.1 eV、125°C 時 15 年的教學假設
   const kB = 8.617333262e-5;
   const Ea = 1.1;
   const T_ref = 125.0 + 273.15;
   const T_junc = tempC + 273.15;
   const arrheniusAF = Math.exp((Ea / kB) * (1.0 / T_ref - 1.0 / T_junc));
   const baseRetentionYears = 15.0;
-  const deratedRetentionYears = Math.max(0.1, baseRetentionYears / Math.max(0.01, arrheniusAF));
+  const deratedRetentionYears = Math.max(0.1, nvm.id === "antifuse_dense"
+    ? antifuseRetentionYears(tempC)
+    : baseRetentionYears / Math.max(0.01, arrheniusAF));
 
-  // 6. ASIL-D Timing & Energy Compliance Gate:
+  // 6. Timing, endurance and capacitor threshold checks:
   const isTimeCompliant = burstWriteTimeMs <= fault.maxAllowedTimeMs;
   const isEnduranceSufficient = maxLifetimeEvents >= fault.targetLifetimeEvents;
   const isCapacitorFeasible = holdupCapacitanceUf <= 150.0; // Standard ceramic footprint ceiling (<150 uF)
@@ -516,14 +519,15 @@ export function initAutomotiveBlackboxCalculator() {
       outEvents.style.color = res.isEnduranceSufficient ? "#047857" : "#b45309";
     }
     if (outRetention) {
-      outRetention.textContent = isZh ? `${res.deratedRetentionYears} 年` : `${res.deratedRetentionYears} Yrs`;
+      const years = formatYears(res.deratedRetentionYears);
+      outRetention.textContent = isZh ? `${years} 年` : `${years} Yrs`;
     }
 
     if (outVerdict) {
       if (res.isTimeCompliant && res.isCapacitorFeasible && res.isEnduranceSufficient) {
         outVerdict.innerHTML = isZh
-          ? `<strong>【ISO 26262 ASIL-D 故障安全合規】</strong> 寫入時間 <strong>${res.burstWriteTimeMs} ms</strong> 嚴格鎖定於允許窗口內（≤ ${res.maxAllowedTimeMs} ms）。僅需 <strong>${res.holdupCapacitanceUf} μF</strong> 陶瓷電容即可保證斷電緊急寫入完整性，環形磨損壽命達 <strong>${res.maxLifetimeEvents.toLocaleString()} 次</strong>，完全符合車規嚴苛標準。`
-          : `<strong>[ISO 26262 ASIL-D COMPLIANT]</strong> Burst write completes in <strong>${res.burstWriteTimeMs} ms</strong> (within ${res.maxAllowedTimeMs} ms ceiling). A compact <strong>${res.holdupCapacitanceUf} μF</strong> capacitor guarantees full power-loss data integrity with <strong>${res.maxLifetimeEvents.toLocaleString()}</strong> lifetime fault event cycles.`;
+          ? `<strong>【在這組假設下達到門檻】</strong> 寫入時間 <strong>${res.burstWriteTimeMs} ms</strong>，在允許的 ${res.maxAllowedTimeMs} ms 內；估計需要 <strong>${res.holdupCapacitanceUf} μF</strong> 電容，可寫入 <strong>${res.maxLifetimeEvents.toLocaleString()} 次</strong>事件。實際斷電行為要用電路量測確認。`
+          : `<strong>[Meets the threshold under these assumptions]</strong> Write time <strong>${res.burstWriteTimeMs} ms</strong> is within the ${res.maxAllowedTimeMs} ms window; estimated <strong>${res.holdupCapacitanceUf} μF</strong> hold-up capacitance and <strong>${res.maxLifetimeEvents.toLocaleString()}</strong> events. Confirm power-loss behaviour by circuit measurement.`;
       } else if (!res.isTimeCompliant) {
         outVerdict.innerHTML = isZh
           ? `<strong>【緊急寫入時序溢位警訊】</strong> 所選技術之寫入時間 <strong>${res.burstWriteTimeMs} ms</strong> 已超越系統掉電崩潰極限（${res.maxAllowedTimeMs} ms）。特別是 eFlash 若遭遇髒扇區需抹除，將引發資料寫入截斷。建議升級為 <strong>0-Mask MTP</strong> 或 <strong>STT-MRAM</strong>。`

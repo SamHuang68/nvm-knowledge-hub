@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ANTIFUSE_RETENTION, antifuseRetentionYears } from '../teaching-model-shared.js';
+import { AUTOMOTIVE_NVM_PHYSICS } from '../automotive-mission-profile.js';
+import { AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES } from '../automotive-high-temp-sic-gan-simulator.js';
+import { calculateBlackboxJournal } from '../automotive-blackbox-journal-calculator.js';
+import { OPTICAL_NVM_TECHS } from '../cpo-siph-nvm-simulator.js';
+import { DEEP_SPACE_TECH_PROFILES } from '../deep-space-sel-retention-simulator.js';
+import { PQC_ALGORITHMS } from '../pqc-hardware-rot-ledger-simulator.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const retired = [
@@ -17,6 +24,9 @@ const retired = [
   [/次微安級 \(Sub-µA\)|sub-microampere read sensing/iu, 'Synopsys 的 AEON 頁面沒有列讀取電流'],
   [/0(?:\.0)? \(immune\)|極限環境驗證通過|Extreme Environment Qualified|Deep Space Qualified|Rad-Hard Verified/iu, '這是試算結果，不是認證或免疫'],
   [/100M\+ (?:出貨|Shipped)|累計出貨超過 100 億顆 · 晶圓代工基準|10B\+ Units Shipped · Foundry/iu, '出貨量要寫明是誰說的；OTP-PUF 的 1 億顆沒有公開出處'],
+  [/(?:ISO 26262|AEC-Q100|\bFIPS[ _]\d)[^。;<'"`]{0,24}(?:Verified|Qualified|Compliant|COMPLIANT|安全合規】)|ASIL-[A-D] (?:Fully Compliant|COMPLIANT|Verified|Qualified|滿分適配)/u, '試算器只能說達到模型門檻，不能說符合或通過標準'],
+  [/(?:完全符合|嚴格達標|嚴格符合|完整合規)[^。]{0,60}(?:ISO 26262|AEC-Q100|FIPS|標準|預算)|嚴格達標 \(PASS\)|設計評估合格|Design Qualified:|Silicon Proven Closure/u, '試算結果不是合格判定'],
+  [/引腳實測|實測壓降|晶片實測結案|（實測 \$\{|\(measured \$\{/u, '這是計算值，不是實測'],
 ];
 const genericLinks = new Set(['www.nxp.com', 'www.infineon.com', 'www.st.com', 'www.synopsys.com']);
 const files = [
@@ -27,11 +37,25 @@ const files = [
 ];
 
 // 先確認每條規則真的抓得到舊句，避免檢查空轉。
-const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3'];
+const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3', 'ISO 26262 ASIL-D Verified', '完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。', '晶圓輸入引腳實測'];
 assert.equal(samples.length, retired.length);
 retired.forEach(([pattern], index) => assert.match(samples[index], pattern));
 
 const failures = [];
+// AntiFuse 留存只能有一組教學假設；種子長度依 FIPS 203（64 bytes）與 FIPS 204（32 bytes）。
+const near = (actual, expected) => Math.abs(actual / expected - 1) < 1e-9;
+const { activationEnergyEv } = ANTIFUSE_RETENTION;
+const antifuse = [
+  ['車用任務剖面', AUTOMOTIVE_NVM_PHYSICS.antifuse_otp.eaEV === activationEnergyEv],
+  ['高溫功率元件', AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES.antifuse.activationEnergyEa === activationEnergyEv && near(AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES.antifuse.baseLifetimeYears, antifuseRetentionYears(125))],
+  ['矽光子', OPTICAL_NVM_TECHS.antifuse_zero_static.activationEnergyEv === activationEnergyEv && near(OPTICAL_NVM_TECHS.antifuse_zero_static.baseRetentionYears85C, antifuseRetentionYears(85))],
+  ['深空', Object.values(DEEP_SPACE_TECH_PROFILES)[0].activationEnergyEv === activationEnergyEv && near(Object.values(DEEP_SPACE_TECH_PROFILES)[0].baseRetentionYears125C, antifuseRetentionYears(125))],
+  ['事件記錄器', near(calculateBlackboxJournal({ nvmTechKey: 'antifuse_dense', junctionTempC: 175 }).deratedRetentionYears, antifuseRetentionYears(175))],
+];
+for (const [name, same] of antifuse) if (!same) failures.push(`${name}試算器的 AntiFuse 留存假設和 teaching-model-shared.js 不同`);
+for (const { nameEn, seedBytes } of Object.values(PQC_ALGORITHMS)) {
+  if (seedBytes !== (nameEn.includes('ML-KEM') ? 64 : 32)) failures.push(`${nameEn} 的種子長度是 ${seedBytes} bytes，與 FIPS 203／204 不符`);
+}
 for (const file of files) {
   readFileSync(resolve(root, file), 'utf8').split('\n').forEach((line, index) => {
     const text = line.replace(/<[^>]+>/gu, '');

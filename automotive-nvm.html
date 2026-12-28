@@ -1160,13 +1160,13 @@
                     <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #b45309;">
                       <span>125°C Tj</span><span id="bin-val-125">5000 hrs</span>
                     </div>
-                    <input type="range" id="bin-hours-125" min="0" max="10000" step="200" value="5000" aria-label="Hours at 125 degrees C" data-aria-en="Hours at 125 degrees C" data-aria-zh="125度運作時長" style="width: 100%; accent-color: #d97706;">
+                    <input type="range" id="bin-hours-125" min="0" max="10000" step="100" value="5000" aria-label="Hours at 125 degrees C" data-aria-en="Hours at 125 degrees C" data-aria-zh="125度運作時長" style="width: 100%; accent-color: #d97706;">
                   </div>
                   <div>
                     <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #a16207;">
                       <span>105°C Tj</span><span id="bin-val-105">4000 hrs</span>
                     </div>
-                    <input type="range" id="bin-hours-105" min="0" max="12000" step="200" value="4000" aria-label="Hours at 105 degrees C" data-aria-en="Hours at 105 degrees C" data-aria-zh="105度運作時長" style="width: 100%; accent-color: #ca8a04;">
+                    <input type="range" id="bin-hours-105" min="0" max="12000" step="100" value="4000" aria-label="Hours at 105 degrees C" data-aria-en="Hours at 105 degrees C" data-aria-zh="105度運作時長" style="width: 100%; accent-color: #ca8a04;">
                   </div>
                   <div>
                     <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #2563eb;">
@@ -1316,7 +1316,7 @@
                   </div>
                   <div id="auto-ld-out-clampedv" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0369a1;">—</div>
                   <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-                    <span data-lang="zh">晶圓輸入引腳實測</span><span data-lang="en">Die supply pin</span>
+                    <span data-lang="zh">晶片電源腳位（計算值）</span><span data-lang="en">Die supply pin (calculated)</span>
                   </div>
                 </div>
 
@@ -1352,11 +1352,11 @@
 
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
                   <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
-                    <span data-lang="zh">車規合規性等級</span><span data-lang="en">COMPLIANCE RATING</span>
+                    <span data-lang="zh">門檻檢查</span><span data-lang="en">THRESHOLD CHECK</span>
                   </div>
                   <div id="auto-ld-out-rating" style="font: 700 13.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #047857;">—</div>
                   <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-                    <span data-lang="zh">AEC-Q100 Grade 0 / ISO</span><span data-lang="en">AEC-Q100 Grade 0 / ISO</span>
+                    <span data-lang="zh">功耗、介電裕度、漣波</span><span data-lang="en">Power, dielectric margin, ripple</span>
                   </div>
                 </div>
               </div>
@@ -1572,8 +1572,8 @@
                 <div style="flex: 1 1 300px; font-size: 12.5px; line-height: 1.6; color: #0f172a;">
                   <span id="asild-out-verdict" role="status" aria-live="polite">Loading ISO 26262 ASIL-D safety calculations...</span>
                 </div>
-                <div style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; background: #ffffff; padding: 4px 10px; border-radius: 4px; border: 1px solid #cbd5e1; white-space: nowrap;">
-                  <span id="asild-out-rating" style="color: #047857;">ASIL-D TARGET MET</span>
+                <div style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; background: #ffffff; padding: 4px 10px; border-radius: 4px; border: 1px solid #cbd5e1; overflow-wrap: anywhere;">
+                  <span id="asild-out-rating" style="color: #047857;">—</span>
                 </div>
               </div>
             </div>
@@ -1653,8 +1653,8 @@
                 </div>
               </div>
               <div id="bms-verdict-out" style="font-size:0.8rem; color:#334155; margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-                <span data-lang="zh">ASIL-D 滿分適配：在 800V SiC 高頻開關下具備充裕 CMTI 裕度，且於 2ms 斷電緩衝期內完成全電芯黑盒子快照寫入。</span>
-                <span data-lang="en">ASIL-D Fully Compliant: Robust CMTI margin under 800V SiC transients; completes full freeze-frame write within 2ms crash buffer.</span>
+                <span data-lang="zh">計算中…</span>
+                <span data-lang="en">Calculating…</span>
               </div>
             </article>
 
@@ -1794,7 +1794,7 @@
                   <span id="hbm4-scrub-out-verdict" role="status" aria-live="polite">Loading Automotive ASIL-D HBM4 Scrubbing calculations...</span>
                 </div>
                 <div style="font: 700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; background: #ffffff; padding: 4px 10px; border-radius: 4px; border: 1px solid #cbd5e1; white-space: nowrap;">
-                  <span id="hbm4-scrub-out-rating" style="color: #047857;">ASIL-D TARGET MET</span>
+                  <span id="hbm4-scrub-out-rating" style="color: #047857;">—</span>
                 </div>
               </div>
             </div>
@@ -1940,8 +1940,8 @@
             <!-- 免責橫幅 DISCLAIMER -->
             <div style="background: rgba(245, 158, 11, 0.12); border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 4px; margin-bottom: 18px; font-size: 12px; line-height: 1.6; color: #b45309;">
               <strong><span data-lang="zh">⚠️ 示意模擬模型與技術邊界說明：</span><span data-lang="en">⚠️ Illustrative Model &amp; Boundary Notice: </span></strong>
-              <span data-lang="zh">本模擬器採用 Arrhenius 熱活化加速與去飽和保護 (DESAT) 之簡化工程模型，用以示意高溫下電荷洩漏、磁穩定性與微絲擴散之相對趨勢。第三代半導體功率開關裸晶高溫合封環境下，浮閘 eFlash 因熱發射效應面臨電荷洩漏加速，通常配置於溫度較低之微控制器晶粒；AntiFuse 微絲介質耐溫性良好，但仍需考量高壓編程脈衝為單次不可逆寫入之系統架構邊界。所列評級為工程適配分類，非車規官方認證。</span>
-              <span data-lang="en">This simulator uses simplified Arrhenius thermal activation and DESAT timing models to illustrate trends in charge leakage, magnetic stability, and filament diffusion. In high-Tj power co-packaging environments, floating-gate eFlash experiences accelerated thermionic emission and is typically located on cooler MCU dies; AntiFuse silicide filaments offer robust temperature tolerance, though system designs must account for its irreversible OTP nature. Tiers represent engineering classifications rather than official certifications.</span>
+              <span data-lang="zh">本模擬器採用 Arrhenius 熱活化加速與去飽和保護 (DESAT) 之簡化工程模型，用以示意高溫下電荷洩漏、磁穩定性與微絲擴散之相對趨勢。第三代半導體功率開關裸晶高溫合封環境下，浮閘 eFlash 因熱發射效應面臨電荷洩漏加速，通常配置於溫度較低之微控制器晶粒；AntiFuse 的留存採全站共用的教學假設：活化能 1.80 eV、175°C 時 10 年，不是產品量測；高壓編程脈衝為單次不可逆寫入。所列評級為工程適配分類，非車規官方認證。</span>
+              <span data-lang="en">This simulator uses simplified Arrhenius thermal activation and DESAT timing models to illustrate trends in charge leakage, magnetic stability, and filament diffusion. In high-Tj power co-packaging environments, floating-gate eFlash experiences accelerated thermionic emission and is typically located on cooler MCU dies; AntiFuse retention uses the site-wide teaching assumption of 1.80 eV and 10 years at 175°C, not a product measurement, and programming is irreversible. Tiers represent engineering classifications rather than official certifications.</span>
             </div>
 
             <!-- Simulator Root Container -->
@@ -1967,11 +1967,11 @@
                       <span data-lang="zh">0-Mask AntiFuse OTP</span><span data-lang="en">0-Mask AntiFuse OTP</span>
                     </th>
                     <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><span data-lang="zh">歐姆金屬/矽化物結晶微絲</span><span data-lang="en">Ohmic silicide filament</span></td>
-                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">~ 0.98 eV (本模擬器教學參數；文獻固態擴散常為 1.8–2.1 eV)</span><span data-lang="en">~ 0.98 eV (Simulator teaching param; lit. diffusion 1.8–2.1 eV)</span></td>
-                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">&gt; 25 年</span><span data-lang="en">&gt; 25 Years</span></td>
-                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">&gt; 10 年 (高溫微絲穩定)</span><span data-lang="en">&gt; 10 Years (Stable filament)</span></td>
+                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">1.80 eV（教學假設；文獻固態擴散常為 1.8–2.1 eV）</span><span data-lang="en">1.80 eV (teaching assumption; lit. diffusion 1.8–2.1 eV)</span></td>
+                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">10 年（假設的基準點，非產品量測）</span><span data-lang="en">10 years (assumed anchor, not a product measurement)</span></td>
+                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">約 110 小時（依上述假設換算）</span><span data-lang="en">About 110 hours (from the same assumptions)</span></td>
                     <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">35 ~ 50 ns (超快保護)</span><span data-lang="en">35 ~ 50 ns (Ultra-fast)</span></td>
-                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">適合 (耐高溫微絲 / 適合智慧功率驅動)</span><span data-lang="en">Suitable (High-T filament / Intelligent driver)</span></td>
+                    <td style="padding: 10px 12px; border: 1px solid #cbd5e1; color: #047857; font-weight: 700;"><span data-lang="zh">高溫留存要看具名 IP 的資格報告</span><span data-lang="en">High-temperature retention: check the named IP qualification report</span></td>
                   </tr>
                   <tr style="background: #ffffff; border-bottom: 1px solid #cbd5e1;">
                     <th scope="row" style="padding: 10px 12px; border: 1px solid #cbd5e1; font-weight: 700; color: #1d4ed8;">
@@ -2012,8 +2012,8 @@
 
             <div class="rm-footnote" style="margin-top: 14px; background: #f1f5f9; padding: 10px 14px; border-radius: 6px;">
               <strong style="color:#b45309;"><span data-lang="zh">功率電子高溫工程結論：</span><span data-lang="en">Power Electronics High-Tj Conclusion: </span></strong>
-              <span data-lang="zh">第三代半導體 SiC/GaN 驅動晶片緊鄰發熱功率開關，結溫可能超過 175°C~200°C。傳統浮閘 eFlash 因熱發射 (Thermionic Emission) 電荷逸出速率隨溫度指數增加，在 >175°C~250°C 裸晶功率直結環境下受限，通常配置於溫度較低之微控制器或外圍晶粒；而 0-Mask AntiFuse 依託金屬矽化物微絲無電荷結構，高溫下資料留存良好，且能在次百奈秒內讀出去飽和保護 (DESAT) 閾值，適合智慧功率合封模組。</span>
-              <span data-lang="en">Third-generation wide-bandgap SiC/GaN intelligent drivers operate adjacent to severe heat sources with junction temperatures easily exceeding 175°C~200°C. Floating-gate eFlash suffers from exponential thermionic charge emission at >175°C~250°C, typically necessitating placement on cooler MCU dies; 0-Mask AntiFuse utilizes charge-free silicide filaments with robust high-temperature retention, achieving sub-100ns DESAT trip reads suitable for smart power co-packaged modules.</span>
+              <span data-lang="zh">第三代半導體 SiC/GaN 驅動晶片緊鄰發熱功率開關，結溫可能超過 175°C~200°C。傳統浮閘 eFlash 因熱發射 (Thermionic Emission) 電荷逸出速率隨溫度指數增加，在 >175°C~250°C 裸晶功率直結環境下受限，通常配置於溫度較低之微控制器或外圍晶粒；0-Mask AntiFuse 的微絲不靠電荷保持資料，模型中可在次百奈秒內讀出去飽和保護 (DESAT) 閾值；高溫下能留存多久，要看具名 IP 的資格報告。</span>
+              <span data-lang="en">Third-generation wide-bandgap SiC/GaN intelligent drivers operate adjacent to severe heat sources with junction temperatures easily exceeding 175°C~200°C. Floating-gate eFlash suffers from exponential thermionic charge emission at >175°C~250°C, typically necessitating placement on cooler MCU dies; 0-Mask AntiFuse filaments hold data without stored charge and give sub-100ns DESAT trip reads in this model; how long data lasts at high temperature depends on the named IP qualification report.</span>
             </div>
           </section>
 

@@ -37,6 +37,7 @@
  * @type {Record<string, AutomotiveMissionProfile>}
  */
 import { labelledContext, chartText } from './chart-labels.js';
+import { THRESHOLD_LABELS } from './teaching-model-shared.js';
 export const AUTO_MISSION_PROFILES = {
   powertrain_inverter_asild: {
     id: 'powertrain_inverter_asild',
@@ -250,32 +251,36 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
   const lfmDegradation = Math.min(30.0, scrubHours * 5.0);
   const lfmMetric = ecc.id === 'none' ? 0.0 : Math.max(50.0, Math.min(98.5, 96.5 - lfmDegradation));
 
-  // 5. ASIL-D Compliance Evaluation
-  // ASIL-D criteria: SPFM >= 99%, LFM >= 90%, Residual PMHF FIT < 10
+  // 5. 與 ASIL 參考值比較，不是認證
+  // ASIL-D reference values: SPFM >= 99%, LFM >= 90%, Residual PMHF FIT < 10
   const isSpfmCompliant = spfmMetric >= 99.0;
   const isLfmCompliant = lfmMetric >= 90.0;
   const isFitCompliant = residualFit <= mission.targetFitBudget;
 
-  let achievedAsil = 'QM (Unmet)';
+  let achievedAsil = '';
+  let achievedAsilZh = '';
   let asilColor = '#b91c1c';
   let verdictZh = '';
   let verdictEn = '';
 
-  if (isSpfmCompliant && isLfmCompliant && isFitCompliant) {
-    achievedAsil = 'ISO 26262 ASIL-D Verified';
+  if (isSpfmCompliant && isLfmCompliant && residualFit < 10.0) {
+    achievedAsil = 'Metrics in the ASIL D reference range (not a certification)';
+    achievedAsilZh = '度量值落在 ASIL-D 參考範圍（非認證）';
     asilColor = '#047857';
-    verdictZh = `合規：殘餘 FIT 僅 ${residualFit.toFixed(2)} (< ${mission.targetFitBudget})，單點故障度量 SPFM 達 ${spfmMetric.toFixed(2)}% (≥ 99%)，潛伏故障度量 LFM 達 ${lfmMetric.toFixed(1)}% (≥ 90%)。完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。`;
-    verdictEn = `Compliant: Residual FIT is ${residualFit.toFixed(2)} (< ${mission.targetFitBudget}), SPFM reaches ${spfmMetric.toFixed(2)}% (≥ 99%), and LFM reaches ${lfmMetric.toFixed(1)}% (≥ 90%). Fully satisfies ISO 26262 ASIL-D safety requirements.`;
+    verdictZh = `達到門檻：殘餘 FIT ${residualFit.toFixed(2)} (< 10)，單點故障度量 SPFM ${spfmMetric.toFixed(2)}% (≥ 99%)，潛伏故障度量 LFM ${lfmMetric.toFixed(1)}% (≥ 90%)，三項都在 ASIL-D 參考值內。這只算記憶體軟錯誤，不能代表整個系統符合 ISO 26262。`;
+    verdictEn = `Meets the threshold: residual FIT ${residualFit.toFixed(2)} (< 10), SPFM ${spfmMetric.toFixed(2)}% (≥ 99%), and LFM ${lfmMetric.toFixed(1)}% (≥ 90%). All three are within the ASIL D reference values. This covers memory soft errors only and does not establish ISO 26262 conformity for a system.`;
   } else if (spfmMetric >= 90.0 && residualFit <= 100.0) {
-    achievedAsil = 'ISO 26262 ASIL-B Qualified';
+    achievedAsil = 'Metrics in the ASIL B reference range (not a certification)';
+    achievedAsilZh = '度量值落在 ASIL-B 參考範圍（非認證）';
     asilColor = '#b45309';
-    verdictZh = `降級合規：殘餘 FIT 為 ${residualFit.toFixed(1)}，SPFM 為 ${spfmMetric.toFixed(1)}%，未達 ASIL-D 嚴苛門檻 (SPFM ≥ 99%, FIT < 10)，但符合 ASIL-B 要求。建議縮短巡檢週期或採用更高等級 ECC。`;
-    verdictEn = `Marginal: Residual FIT is ${residualFit.toFixed(1)}, SPFM is ${spfmMetric.toFixed(1)}%, failing ASIL-D threshold (SPFM ≥ 99%, FIT < 10) but passing ASIL-B. Recommend faster scrubbing or advanced ECC.`;
+    verdictZh = `接近門檻：殘餘 FIT ${residualFit.toFixed(1)}，SPFM ${spfmMetric.toFixed(1)}%，LFM ${lfmMetric.toFixed(1)}%，未達 ASIL-D 參考值 (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10)，落在 ASIL-B 參考範圍。可縮短巡檢週期或改用更強的 ECC。`;
+    verdictEn = `Near the threshold: residual FIT ${residualFit.toFixed(1)}, SPFM ${spfmMetric.toFixed(1)}%, and LFM ${lfmMetric.toFixed(1)}% miss the ASIL D reference values (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10) but are within the ASIL B range. Consider faster scrubbing or stronger ECC.`;
   } else {
-    achievedAsil = 'Safety Violation Unmet';
+    achievedAsil = THRESHOLD_LABELS.below.en;
+    achievedAsilZh = THRESHOLD_LABELS.below.zh;
     asilColor = '#b91c1c';
-    verdictZh = `違規：殘餘 FIT 高達 ${residualFit.toFixed(1)} (預算 < ${mission.targetFitBudget})！SPFM 僅 ${spfmMetric.toFixed(1)}%，大氣中子翻轉引發嚴重單點故障 (SPF)，無法部署於車載動力或自駕系統。`;
-    verdictEn = `Violation: Residual FIT is ${residualFit.toFixed(1)} (budget < ${mission.targetFitBudget})! SPFM is only ${spfmMetric.toFixed(1)}%, causing unacceptable Single Point Faults (SPF). Unsuitable for automotive safety.`;
+    verdictZh = `未達門檻：殘餘 FIT ${residualFit.toFixed(1)}（預算 ${mission.targetFitBudget}），SPFM ${spfmMetric.toFixed(1)}%。在這組假設下需要更強的 ECC 或更短的巡檢週期。`;
+    verdictEn = `Below the threshold: residual FIT ${residualFit.toFixed(1)} (budget ${mission.targetFitBudget}) and SPFM ${spfmMetric.toFixed(1)}%. These assumptions call for stronger ECC or a shorter scrub interval.`;
   }
 
   return {
@@ -297,6 +302,7 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
     isLfmCompliant,
     isFitCompliant,
     achievedAsil,
+    achievedAsilZh,
     asilColor,
     verdictZh,
     verdictEn
@@ -560,7 +566,7 @@ export function initAutomotiveAsilSimulator(rootSelector = '#auto-asild-simulato
     }
 
     if (outAsilRating) {
-      outAsilRating.textContent = metrics.achievedAsil;
+      outAsilRating.textContent = isZh ? metrics.achievedAsilZh : metrics.achievedAsil;
       outAsilRating.style.color = metrics.asilColor;
     }
 

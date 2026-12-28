@@ -64,6 +64,8 @@ import { calculateUcieInterconnect } from '../ai-chiplet-ucie-interconnect-simul
 import { calculateCryoSuperconductingNvm } from '../cryo-superconducting-qubit-nvm-simulator.js';
 import { calculatePqcLfiResistance } from '../pqc-lfi-laser-fault-injection-simulator.js';
 import { calculateCpoPhotonicTuning } from '../cpo-photonic-thermal-tuning-nvm-simulator.js';
+import { antifuseRetentionYears } from '../teaching-model-shared.js';
+import { calculateMissionProfileAging } from '../automotive-mission-profile.js';
 
 // 本次契約案例獨立命名，可只執行受影響模型，不重跑整套回歸。
 test('模型契約：未知與繼承技術鍵完整備援至 AntiFuse', () => {
@@ -78,7 +80,7 @@ test('模型契約：未知與繼承技術鍵完整備援至 AntiFuse', () => {
 
 test('模型契約：四種合法技術保留 125°C 基準', () => {
   const expected = [
-    ['antifuse', 12000, 22, null, 1e-18],
+    ['antifuse', antifuseRetentionYears(125), 22, null, 1e-18],
     ['mram', 10, 15, 60, 4.37825538134826e-27],
     ['reram', 5, 14, null, 1e-12],
     ['eflash', 15, 18, null, 1e-10],
@@ -92,6 +94,19 @@ test('模型契約：四種合法技術保留 125°C 基準', () => {
     assert.ok(Math.abs(result.ber - ber) <= ber * 1e-12, `${tech} 位元錯誤率基準`);
     assert.deepEqual(Object.keys(result).sort(), ['af', 'ber', 'deltaBarrier', 'desatLatencyNs', 'lifetimeYears', 'senseMarginUa', 'snrDb', 'tech'].sort());
   }
+});
+
+test('模型契約：AntiFuse 留存共用同一組假設，任務判定跟著倍數走', () => {
+  assert.ok(Math.abs(antifuseRetentionYears(175) - 10) < 1e-9, '175°C 的教學假設是 10 年');
+  assert.equal(calculateAutomotiveHighTempSicGanMetrics({ tech: 'antifuse', junctionTemp: 175 }).lifetimeYears.toFixed(6), '10.000000');
+  assert.equal(calculateBlackboxJournal({ nvmTechKey: 'antifuse_dense', junctionTempC: 175 }).deratedRetentionYears, 10);
+
+  // 電池管理情境：只有 AntiFuse 達到門檻，頁面不得寫三種都通過
+  const { results } = calculateMissionProfileAging({ presetId: 'ev_bms_grade2' });
+  assert.deepEqual(Object.values(results).map(r => r.retentionMargin >= 1), [true, false, false]);
+
+  // 加熱器不是記憶體，不得給留存年數
+  assert.equal(calculateCpoSiphMetrics({ techId: 'active_thermal_heater' }).isMemory, false);
 });
 
 test('模型契約：合法技術在 125 至 175°C 保留溫度方向性', () => {

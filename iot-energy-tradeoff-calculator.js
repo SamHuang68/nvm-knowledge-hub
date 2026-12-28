@@ -49,8 +49,8 @@ export const IOT_MCU_PROFILES = Object.freeze({
     wakeTimeUs: 0.05, // Instant-on
     wakeEnergyUJ: 0.005,
     supplyV: 1.1,
-    descriptionEn: 'Zero NVM standby leakage and 50 ns instant wake-up maximizes battery life in duty cycles <0.1%.',
-    descriptionZh: '非揮發陣列零靜態漏電、50 ns 瞬間啟動，在工作週期 <0.1% 的極低功耗應用中電池壽命極大化。',
+    descriptionEn: 'Zero NVM standby leakage and 50 ns instant wake-up reduce battery drain in duty cycles <0.1%.',
+    descriptionZh: '非揮發陣列零靜態漏電、50 ns 瞬間啟動，在工作週期 <0.1% 的應用中可減少電池消耗。',
   },
   tiered_antifuse: {
     id: 'tiered_antifuse',
@@ -61,8 +61,8 @@ export const IOT_MCU_PROFILES = Object.freeze({
     wakeTimeUs: 0.2, // Fast patch reload from AntiFuse
     wakeEnergyUJ: 0.008,
     supplyV: 0.9,
-    descriptionEn: '0.5V near-threshold compute combined with sub-10 nA AON sleep enables 15–20 year maintenance-free deployment.',
-    descriptionZh: '0.5V 近閾值運算結合 <10 nA AON 極低休眠漏電，實現 15~20 年免更換電池的極限續航。',
+    descriptionEn: '0.5V near-threshold compute combined with sub-10 nA AON sleep keeps standby drain low.',
+    descriptionZh: '0.5V 近閾值運算結合 <10 nA AON 極低休眠漏電，待機耗電低。',
   },
 });
 
@@ -210,15 +210,23 @@ export function initIotEnergyCalculator(rootSelector = '#iot-energy-calculator-r
 
     // Architect Verdict
     if (verdictBanner) {
+      const lifeEn = res.batteryLifeYears >= 20 ? 'more than 20 years' : `${res.batteryLifeYears} years`;
+      const lifeZh = res.batteryLifeYears >= 20 ? '超過 20 年' : `${res.batteryLifeYears} 年`;
+      const limitEn = ' Only average current and self-discharge are counted; battery ageing, temperature and pulse load are not.';
+      const limitZh = '只計平均電流與自放電，未計電池老化、溫度與脈衝負載。';
+      const tiered = calculateIotEnergyBudget({ profileId: 'tiered_antifuse', batteryId: res.battery.id, wakeIntervalSec, activeDurationMs });
+      const lifeRatio = res.batteryLifeYears > 0 ? tiered.batteryLifeYears / res.batteryLifeYears : 0;
+      const ratioText = lifeRatio.toFixed(1);
+      const isTiered = res.profile.id === 'tiered_antifuse';
       if (res.percentages.sleep > 50) {
         verdictBanner.innerHTML = T(
-          `<strong>Architectural Finding:</strong> Standby leakage dominates <strong>${res.percentages.sleep}%</strong> of total battery consumption! Switching from continuous SRAM retention (480 nA) to <em>zero-leakage AntiFuse OTP or STT-MRAM (<10 nA)</em> extends battery life by <strong>${Math.round(480 / res.profile.sleepCurrentNA)}×</strong>.`,
-          `<strong>架構師能耗發現：</strong> 待機漏電佔整體電池消耗高達 <strong>${res.percentages.sleep}%</strong>！若將全時通電的 SRAM 留存 (480 nA) 替換為 <em>零待機漏電之 AntiFuse OTP 或 STT-MRAM (<10 nA)</em>，電池使用壽命可延長近 <strong>${Math.round(480 / res.profile.sleepCurrentNA)} 倍</strong>。`
+          `<strong>Architectural Finding:</strong> Standby leakage dominates <strong>${res.percentages.sleep}%</strong> of battery consumption. ${isTiered ? `This option already has the lowest standby current in the model; estimated battery life is <strong>${lifeEn}</strong>.` : `With the same settings, the <em>tiered AntiFuse</em> option gives about <strong>${ratioText}×</strong> the battery life.`}${limitEn}`,
+          `<strong>架構師能耗發現：</strong> 待機漏電佔電池消耗 <strong>${res.percentages.sleep}%</strong>。${isTiered ? `這已是本模型中待機電流最低的方案，電池壽命估計<strong>${lifeZh}</strong>。` : `同一組設定改用<em>階層式 AntiFuse</em> 方案，算出的電池壽命約為目前的 <strong>${ratioText} 倍</strong>。`}${limitZh}`
         );
       } else {
         verdictBanner.innerHTML = T(
-          `<strong>Architectural Finding:</strong> Active compute dominates <strong>${res.percentages.active}%</strong> of battery energy. The device operates at ${res.dutyCyclePct}% duty cycle, yielding an expected lifespan of <strong>${res.batteryLifeYears} years</strong> on a ${res.battery.name}.`,
-          `<strong>架構師能耗發現：</strong> 運算階段佔電池能耗 <strong>${res.percentages.active}%</strong>。裝置在 ${res.dutyCyclePct}% 工作週期下運作，搭配 ${res.battery.name} 預估可達 <strong>${res.batteryLifeYears} 年</strong> 續航力。`
+          `<strong>Architectural Finding:</strong> Active compute dominates <strong>${res.percentages.active}%</strong> of battery energy. The device operates at ${res.dutyCyclePct}% duty cycle, for an estimated battery life of <strong>${lifeEn}</strong> on a ${res.battery.name}.${limitEn}`,
+          `<strong>架構師能耗發現：</strong> 運算階段佔電池能耗 <strong>${res.percentages.active}%</strong>。裝置在 ${res.dutyCyclePct}% 工作週期下運作，搭配 ${res.battery.name} 估計可用 <strong>${lifeZh}</strong>。${limitZh}`
         );
       }
     }

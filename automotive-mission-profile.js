@@ -26,7 +26,6 @@ export const AUTOMOTIVE_NVM_PHYSICS = Object.freeze({
     eaEV: 1.80, // Teaching assumption aligned across automotive-nvm.html (lit. range ~1.8-2.1 eV)
     mechanismEn: 'Permanent localized gate-oxide dielectric breakdown conduction path; avoids floating-gate charge decay (teaching assumption Ea = 1.80 eV).',
     mechanismZh: '閘氧化層永久局部擊穿導通路徑，免於浮閘電荷熱游離衰減（教學假設 Ea = 1.80 eV）。',
-    gradeCompliance: 'Grade 0 (175°C Tj, >20 Yrs)',
   },
   floating_gate_eflash: {
     id: 'floating_gate_eflash',
@@ -35,7 +34,6 @@ export const AUTOMOTIVE_NVM_PHYSICS = Object.freeze({
     eaEV: 1.10, // Teaching assumption aligned across automotive-nvm.html (lit. range ~0.5-1.2 eV)
     mechanismEn: 'Isolated poly island subject to thermionic emission and trap-assisted leakage at high Tj (teaching assumption Ea = 1.10 eV).',
     mechanismZh: '多晶矽浮閘電荷在高溫下受熱電子發射與陷阱輔助穿隧 (TAT) 洩漏（教學假設 Ea = 1.10 eV）。',
-    gradeCompliance: 'Grade 1 (125°C Tj) / Marginal Grade 0',
   },
   stt_emram: {
     id: 'stt_emram',
@@ -44,7 +42,6 @@ export const AUTOMOTIVE_NVM_PHYSICS = Object.freeze({
     eaEV: 1.35, // Simplified teaching approximation only; real MTJ Delta(T)=Ku(T)*V/(k_B*T) is strongly nonlinear with T
     mechanismEn: 'Thermal stability factor Delta(T) = E_b(T)/(k_B*T) = Ku(T)*V/(k_B*T) decreases nonlinearly as Ku(T) and Ms(T) drop with temperature; fixed Ea = 1.35 eV here is only a simplified teaching approximation and must not replace measured Delta(T) qualification.',
     mechanismZh: '熱穩定性因數 Delta(T) = E_b(T)/(k_B*T) = Ku(T)*V/(k_B*T) 隨溫度升高因 Ku(T)、Ms(T) 下降呈強非線性衰減；此處定值 Ea = 1.35 eV 僅為簡化教學近似，不可直接外推高溫資格。',
-    gradeCompliance: 'Grade 1 (125°C Tj) / Qualified Grade 0',
   },
 });
 
@@ -304,17 +301,17 @@ export function initAutomotiveMissionProfile(rootSelector = '#automotive-mission
       const badge = el.querySelector('.status-badge');
       if (badge) {
         if (isRobust) {
-          badge.textContent = T('ROBUST QUALIFIED (PASS)', '嚴格達標 (PASS)');
+          badge.textContent = T('At least 2× the threshold', '高於門檻 2 倍以上');
           badge.style.background = 'rgba(16, 185, 129, 0.15)';
           badge.style.color = '#065f46';
           badge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
         } else if (isPass) {
-          badge.textContent = T('MARGINAL PASS', '邊際通過 (MARGINAL)');
+          badge.textContent = T('Above the threshold', '高於門檻');
           badge.style.background = 'rgba(2, 132, 199, 0.15)';
           badge.style.color = '#0369a1';
           badge.style.borderColor = 'rgba(2, 132, 199, 0.3)';
         } else {
-          badge.textContent = T('AT RISK / FAIL', '存在留存風險 (FAIL)');
+          badge.textContent = T('Below the threshold', '低於門檻');
           badge.style.background = 'rgba(239, 68, 68, 0.15)';
           badge.style.color = '#991b1b';
           badge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
@@ -328,18 +325,26 @@ export function initAutomotiveMissionProfile(rootSelector = '#automotive-mission
 
     // Architectural Verdict
     if (verdictBox) {
-      const afMargin = data.results.antifuse_otp.retentionMargin;
-      const fgMargin = data.results.floating_gate_eflash.retentionMargin;
+      const af = data.results.antifuse_otp;
+      const fg = data.results.floating_gate_eflash;
+      const mram = data.results.stt_emram;
+      const noteEn = ' The ratios follow the activation-energy assumptions; they are not qualification results.';
+      const noteZh = '倍數由活化能假設決定，不是資格結果。';
 
       if (h175 > 0 || h150 > 1500) {
         verdictBox.innerHTML = T(
-          `<strong>AEC-Q100 Grade 0 Mission Verdict:</strong> Under extreme thermal stress (150°C–175°C peak), Logic AntiFuse retains a robust <strong>${afMargin}× safety margin</strong> due to its high activation energy (Ea = 1.80 eV, permanent silicon filament). Conversely, Floating-Gate eFlash drops to a <strong>${fgMargin}× margin</strong> (${fgMargin < 1.0 ? 'FAIL: data corruption risk prior to 15 years' : 'tight margin requiring heavy ECC/derating'}). STT-MRAM requires certified high-temperature MTJ stacks to prevent magnetic domain relaxation.`,
-          `<strong>AEC-Q100 Grade 0 車規任務審查結論：</strong> 在極端熱應力（150°C~175°C 峰值）下，邏輯 AntiFuse 憑藉超高活化能（Ea = 1.80 eV 與永久矽微絲物理）保有高達 <strong>${afMargin} 倍的安全留存餘裕</strong>。相形之下，浮閘 eFlash 餘裕大幅壓縮至 <strong>${fgMargin} 倍</strong>（${fgMargin < 1.0 ? '未達標：15 年使用期內存在電荷流失導致位元毀損風險' : '邊際達標，需依賴高階 ECC 與頻繁刷新'}）。STT-MRAM 則需經過高溫熱穩定性優化的垂直 MTJ 材料方能抵禦熱翻轉。`
+          `<strong>High-temperature estimate:</strong> with AntiFuse Ea assumed at ${af.tech.eaEV.toFixed(2)} eV, the estimate is <strong>${af.retentionMargin}×</strong> the threshold; floating-gate eFlash is <strong>${fg.retentionMargin}×</strong> and STT-MRAM <strong>${mram.retentionMargin}×</strong>.${noteEn}`,
+          `<strong>高溫任務試算：</strong>假設 AntiFuse Ea = ${af.tech.eaEV.toFixed(2)} eV 時，估計為門檻的 <strong>${af.retentionMargin} 倍</strong>；浮閘 eFlash 為 <strong>${fg.retentionMargin} 倍</strong>，STT-MRAM 為 <strong>${mram.retentionMargin} 倍</strong>。${noteZh}`
         );
       } else {
+        const cards = [['AntiFuse', af], ['eFlash', fg], ['STT-MRAM', mram]];
+        const list = (pass, zh) => cards
+          .filter(([, res]) => (res.retentionMargin >= 1) === pass)
+          .map(([name, res]) => (zh ? `${name}（${res.retentionMargin} 倍）` : `${name} (${res.retentionMargin}×)`))
+          .join(zh ? '、' : ', ') || (zh ? '無' : 'none');
         verdictBox.innerHTML = T(
-          `<strong>AEC-Q100 Grade 1 Mission Verdict:</strong> For cabin/ADAS thermal profiles (<125°C), all three technologies satisfy standard 1,008-hour qualification bake requirements. Logic AntiFuse provides <strong>${afMargin}× margin</strong> (zero-mask cost advantage), while STT-MRAM offers high-speed in-place execution for real-time sensor processing.`,
-          `<strong>AEC-Q100 Grade 1 任務審查結論：</strong> 在座艙與智駕溫區（<125°C）下，三種技術均能通過標準 1,008 小時認證烘烤。AntiFuse 提供 <strong>${afMargin} 倍的高餘裕</strong>且具備 0 光罩成本優勢；STT-MRAM 則為即時感測器融合提供高速原地執行 (XIP) 能力。`
+          `<strong>Mission estimate:</strong> above the threshold: <strong>${list(true, false)}</strong>; below the threshold: <strong>${list(false, false)}</strong>.${noteEn}`,
+          `<strong>任務溫度試算：</strong>高於門檻：<strong>${list(true, true)}</strong>；低於門檻：<strong>${list(false, true)}</strong>。${noteZh}`
         );
       }
     }

@@ -1,5 +1,6 @@
 import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
+import {ANTIFUSE_RETENTION, antifuseRetentionYears, formatYears, THRESHOLD_LABELS} from './teaching-model-shared.js';
 
 /**
  * @file cpo-siph-nvm-simulator.js
@@ -103,8 +104,8 @@ export const OPTICAL_NVM_TECHS = {
     nameZh: 'AntiFuse OTP (零待機靜態功耗波長校準鎖定)',
     nameEn: 'AntiFuse OTP (Zero-Static Laser Trim Lock)',
     staticPowerMw: 0.0,
-    activationEnergyEv: 1.85,
-    baseRetentionYears85C: 50.0,
+    activationEnergyEv: ANTIFUSE_RETENTION.activationEnergyEv,
+    baseRetentionYears85C: antifuseRetentionYears(85),
     tuningResolutionBits: 12,
     writeEndurance: 1,
     trimMechanismZh: '高溫金屬/矽化物導電微絲永久寫入，完全零靜態漏能，抗雷射高溫退化。',
@@ -126,6 +127,7 @@ export const OPTICAL_NVM_TECHS = {
     id: 'active_thermal_heater',
     nameZh: '傳統主動式微加熱器 (TiN/NiCr Micro-Heater)',
     nameEn: 'Active Micro-Heater (TiN/NiCr Continuous Tuning)',
+    isMemory: false, // 加熱器不存資料，沒有留存壽命
     staticPowerMw: 24.0,
     activationEnergyEv: 0.90,
     baseRetentionYears85C: 10.0,
@@ -223,26 +225,33 @@ export function calculateCpoSiphMetrics(params = {}) {
   const estimatedRetentionYears = tech.baseRetentionYears85C / Math.max(0.001, accelerationFactor);
 
   // 6. Overall CPO Optical System Grade
-  let systemRating = 'Tier-1 Hyperscale Co-Design';
+  const isMemory = tech.isMemory !== false;
+  const retentionText = formatYears(estimatedRetentionYears);
+  let ratingLevel = 'above';
   let ratingColor = '#047857';
   let verdictZh = '';
   let verdictEn = '';
+  const powerNoteZh = isMemory
+    ? `${tech.nameZh} 省去微加熱器的靜態功耗（省下 ${savedTuningPowerW.toFixed(2)} W），留存估計 ${retentionText} 年。`
+    : `${tech.nameZh} 要持續供電 ${actualTechPowerTotalW.toFixed(2)} W 才能鎖定波長；它不是記憶體，沒有留存壽命。`;
+  const powerNoteEn = isMemory
+    ? `${tech.nameEn} avoids static micro-heater power (saving ${savedTuningPowerW.toFixed(2)} W), with ${retentionText} yrs estimated retention.`
+    : `${tech.nameEn} needs ${actualTechPowerTotalW.toFixed(2)} W continuously to hold the wavelength; it is not a memory and has no retention life.`;
 
-  if (junctionTempC > 115.0 || estimatedRetentionYears < 5.0) {
-    systemRating = 'Thermal Redline Warning';
+  if (junctionTempC > 115.0 || (isMemory && estimatedRetentionYears < 5.0)) {
+    ratingLevel = 'below';
     ratingColor = '#b91c1c';
-    verdictZh = `警報：雷射發熱疊加 ASIC 熱阻使接面溫度達 ${junctionTempC.toFixed(1)}°C！光學諧振漂移達 ${wavelengthDriftNm.toFixed(2)} nm，eNVM 預估留存衰減至 ${estimatedRetentionYears.toFixed(1)} 年。建議改採 ELS 外部解耦或強化熱沉。`;
-    verdictEn = `Warning: Combined laser and ASIC heat drives junction temp to ${junctionTempC.toFixed(1)}°C. MRR drift reaches ${wavelengthDriftNm.toFixed(2)} nm, reducing eNVM retention to ${estimatedRetentionYears.toFixed(1)} yrs. Recommend external ELS decoupling.`;
-  } else if (junctionTempC > 95.0 || estimatedRetentionYears < 10.0) {
-    systemRating = 'Qualified CPO Deployment';
+    verdictZh = `未達門檻：雷射發熱疊加 ASIC 熱阻使接面溫度達 ${junctionTempC.toFixed(1)}°C，微環漂移 ${wavelengthDriftNm.toFixed(2)} nm${isMemory ? `，留存估計 ${retentionText} 年` : ''}。可考慮把雷射移到外部 (ELS) 或強化散熱。`;
+    verdictEn = `Below the threshold: combined laser and ASIC heat drives junction temp to ${junctionTempC.toFixed(1)}°C with ${wavelengthDriftNm.toFixed(2)} nm MRR drift${isMemory ? ` and ${retentionText} yrs estimated retention` : ''}. Consider external lasers (ELS) or stronger cooling.`;
+  } else if (junctionTempC > 95.0 || (isMemory && estimatedRetentionYears < 10.0)) {
+    ratingLevel = 'near';
     ratingColor = '#b45309';
-    verdictZh = `合規：接面溫度 ${junctionTempC.toFixed(1)}°C 處於邊界，微環漂移 ${wavelengthDriftNm.toFixed(2)} nm。${tech.nameZh} 實現 ${powerSavingsPercent.toFixed(0)}% 靜態調諧功耗節省，預估壽命 ${estimatedRetentionYears.toFixed(1)} 年。`;
-    verdictEn = `Qualified: Junction temp ${junctionTempC.toFixed(1)}°C at margin, MRR drift ${wavelengthDriftNm.toFixed(2)} nm. ${tech.nameEn} achieves ${powerSavingsPercent.toFixed(0)}% static power savings with ${estimatedRetentionYears.toFixed(1)} yrs retention.`;
+    verdictZh = `接近門檻：接面溫度 ${junctionTempC.toFixed(1)}°C，微環漂移 ${wavelengthDriftNm.toFixed(2)} nm。${powerNoteZh}`;
+    verdictEn = `Near the threshold: junction temp ${junctionTempC.toFixed(1)}°C, MRR drift ${wavelengthDriftNm.toFixed(2)} nm. ${powerNoteEn}`;
   } else {
-    systemRating = 'Optimal Photonic Co-Design';
     ratingColor = '#047857';
-    verdictZh = `優異：接面溫升控制於 ${junctionTempC.toFixed(1)}°C。${tech.nameZh} 省去微加熱器的靜態功耗（省下 ${savedTuningPowerW.toFixed(2)} W），留存壽命 ${estimatedRetentionYears.toFixed(1)} 年完全符合 15 年資料中心服務期。`;
-    verdictEn = `Optimal: Junction temp well-controlled at ${junctionTempC.toFixed(1)}°C. ${tech.nameEn} avoids static micro-heater power (saving ${savedTuningPowerW.toFixed(2)} W) with ${estimatedRetentionYears.toFixed(1)} yrs data retention.`;
+    verdictZh = `達到門檻：接面溫度 ${junctionTempC.toFixed(1)}°C。${powerNoteZh}`;
+    verdictEn = `Meets the threshold: junction temp ${junctionTempC.toFixed(1)}°C. ${powerNoteEn}`;
   }
 
   return {
@@ -264,7 +273,9 @@ export function calculateCpoSiphMetrics(params = {}) {
     powerSavingsPercent,
     accelerationFactor,
     estimatedRetentionYears,
-    systemRating,
+    isMemory,
+    systemRating: THRESHOLD_LABELS[ratingLevel].en,
+    systemRatingZh: THRESHOLD_LABELS[ratingLevel].zh,
     ratingColor,
     verdictZh,
     verdictEn
@@ -450,7 +461,7 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     ctx.fillText('200mW', padLeft + plotW - 32, height - 10);
 
     ctx.fillStyle = '#d97706';
-    ctx.fillText(chartText(`Junction Temp: ${metrics.junctionTempC.toFixed(1)}°C (Retention ~ ${metrics.estimatedRetentionYears.toFixed(1)} yrs)`, `接面溫度：${metrics.junctionTempC.toFixed(1)}°C（留存約 ${metrics.estimatedRetentionYears.toFixed(1)} 年）`), padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Junction Temp: ${metrics.junctionTempC.toFixed(1)}°C ${metrics.isMemory ? ` (Retention ~ ${formatYears(metrics.estimatedRetentionYears)} yrs)` : ''}`, `接面溫度：${metrics.junctionTempC.toFixed(1)}°C${metrics.isMemory ? `（留存約 ${formatYears(metrics.estimatedRetentionYears)} 年）` : ''}`), padLeft + 6, padTop + 14);
   }
 
   ctx.restore();
@@ -514,10 +525,12 @@ export function initCpoSiphSimulator(rootSelector = '#cpo-siph-simulator-root') 
     if (outJunction) outJunction.textContent = `${metrics.junctionTempC.toFixed(1)} °C`;
     if (outDrift) outDrift.textContent = `+${metrics.wavelengthDriftNm.toFixed(2)} nm`;
     if (outPowerSave) outPowerSave.textContent = `${metrics.powerSavingsPercent.toFixed(0)} %`;
-    if (outRetention) outRetention.textContent = `${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(1)} yrs`;
+    if (outRetention) outRetention.textContent = metrics.isMemory
+      ? `${formatYears(metrics.estimatedRetentionYears)} yrs`
+      : (isZh ? '不適用（非記憶體）' : 'N/A (not a memory)');
 
     if (outRating) {
-      outRating.textContent = metrics.systemRating;
+      outRating.textContent = isZh ? metrics.systemRatingZh : metrics.systemRating;
       outRating.style.color = metrics.ratingColor;
     }
 
@@ -576,7 +589,7 @@ export function initCpoSiphSimulator(rootSelector = '#cpo-siph-simulator-root') 
             laserPowerMw: p,
             channelCount: chCount
           });
-          csv += `${t},${p},${chCount},${m.junctionTempC.toFixed(2)},${m.wavelengthDriftNm.toFixed(4)},${m.savedTuningPowerW.toFixed(2)},${m.estimatedRetentionYears.toFixed(2)}\n`;
+          csv += `${t},${p},${chCount},${m.junctionTempC.toFixed(2)},${m.wavelengthDriftNm.toFixed(4)},${m.savedTuningPowerW.toFixed(2)},${m.isMemory ? m.estimatedRetentionYears.toFixed(2) : 'N/A'}\n`;
         }
       }
       downloadCsv(`cpo_siph_${pid}_${tid}.csv`, csv);

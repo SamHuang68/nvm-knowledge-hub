@@ -46,8 +46,8 @@ export const CU_BONDING_TECH_PROFILES = Object.freeze({
     piezoSensitivity: 0.25,
     leakageSensitivity: 0.002,
     minKozFactor: 1.2,
-    retentionResilience: '優異 (FEOL 高溫相容 / 歐姆微絲無浮閘電荷洩漏)',
-    retentionResilienceEn: 'Preferred (FEOL High-T / Filament immune to floating gate leakage)',
+    retentionResilience: '熱預算限制較少 (FEOL 高溫相容 / 歐姆微絲無浮閘電荷洩漏)',
+    retentionResilienceEn: 'Fewer thermal-budget limits (FEOL High-T / no floating-gate charge to leak)',
     descZh: '已崩潰之金屬/矽導電微絲本質上無捕獲電荷，剪切應力僅引發微幅歐姆阻值漂移。',
     descEn: 'Ruptured filament stores zero trapped charge, exhibiting minimal ohmic drift under shear stress.'
   },
@@ -250,8 +250,8 @@ export class CuCuHybridBondingSimulator {
         piezoSensitivity: 0.25, // mV/MPa (intrinsic crystalline silicon channel piezoresistive property)
         leakageSensitivity: 0.002,
         minKozFactor: 1.2,
-        retentionResilience: '優異 (FEOL 高溫相容 / 歐姆微絲無浮閘電荷洩漏)',
-        retentionResilienceEn: 'Preferred (FEOL High-T / Filament immune to floating gate leakage)',
+        retentionResilience: '熱預算限制較少 (FEOL 高溫相容 / 歐姆微絲無浮閘電荷洩漏)',
+        retentionResilienceEn: 'Fewer thermal-budget limits (FEOL High-T / no floating-gate charge to leak)',
         descZh: '已崩潰之金屬/矽導電微絲本質上無捕獲電荷，剪切應力僅引發微幅歐姆阻值漂移。',
         descEn: 'Ruptured filament stores zero trapped charge, exhibiting minimal ohmic drift under shear stress.'
       },
@@ -377,7 +377,7 @@ export class CuCuHybridBondingSimulator {
             </div>
             <input type="range" id="cu-slide-dishing" min="0.5" max="8.0" step="0.1" value="${this.state.cmpDishing}" aria-label="CMP Dishing" data-aria-en="CMP Dishing" data-aria-zh="CMP 銅微凹陷深度" style="width: 100%; accent-color: #2563eb;">
             <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
-              <span><span data-lang="zh">0.5 nm (完美研磨)</span><span data-lang="en">0.5 nm (Flat)</span></span>
+              <span><span data-lang="zh">0.5 nm (凹陷最小)</span><span data-lang="en">0.5 nm (Least dishing)</span></span>
               <span><span data-lang="zh">8.0 nm (重度凹陷)</span><span data-lang="en">8.0 nm (Deep)</span></span>
             </div>
           </div>
@@ -646,7 +646,7 @@ export class CuCuHybridBondingSimulator {
     const outVoid = this.container.querySelector('#cu-out-void-status');
     if (outVoid) {
       if (physics.voidRisk === 'none') {
-        outVoid.innerHTML = `<span style="color: #047857;"><span data-lang="zh">● 完美閉合 (無奈米微空洞)</span><span data-lang="en">● Full Closure (Zero Nanovoids)</span></span>`;
+        outVoid.innerHTML = `<span style="color: #047857;"><span data-lang="zh">● 計算為完全閉合</span><span data-lang="en">● Calculated full closure</span></span>`;
       } else if (physics.voidRisk === 'marginal') {
         outVoid.innerHTML = `<span style="color: #b45309;"><span data-lang="zh">▲ 臨界閉合 (微弱接合壓力)</span><span data-lang="en">▲ Marginal Closure (Low Pressure)</span></span>`;
       } else if (physics.voidRisk === 'high') {
@@ -680,7 +680,7 @@ export class CuCuHybridBondingSimulator {
     const outRating = this.container.querySelector('#cu-out-rating');
     if (outRating) {
       if (this.state.tech === 'antifuse') {
-        outRating.innerHTML = `<span style="color: #047857; font-weight: 600;"><span data-lang="zh">優異 (FEOL 高溫相容 / 緊鄰焊盤)</span><span data-lang="en">PREFERRED (FEOL High-T / Minimal KOZ)</span></span>`;
+        outRating.innerHTML = `<span style="color: #047857; font-weight: 600;"><span data-lang="zh">熱預算限制較少</span><span data-lang="en">FEWER THERMAL-BUDGET LIMITS</span></span>`;
       } else if (this.state.tech === 'mram') {
         outRating.innerHTML = `<span style="color: #1d4ed8; font-weight: 600;"><span data-lang="zh">良好 (需控制退火熱預算)</span><span data-lang="en">COMPATIBLE (Controlled BEOL Budget)</span></span>`;
       } else if (this.state.tech === 'reram') {
@@ -702,8 +702,8 @@ export class CuCuHybridBondingSimulator {
         verdictZh = `工程注意：浮閘/電荷捕捉 eFlash 受到較大熱應力 (${Math.round(physics.sigmaPeakMPa)} MPa)，穿隧氧化層易產生缺陷陷阱，應力誘發漏電 (SILC) 增加約 ${Math.round(physics.leakageSurgeFactor)} 倍。在 3D 混合鍵合設計中，需加大保留區 (KOZ 建議 >= ${physics.finalKozUm.toFixed(2)} μm) 並嚴格控管退火熱預算。`;
         verdictEn = `Engineering Caution: Floating-gate/CT eFlash subjected to significant thermal stress (${Math.round(physics.sigmaPeakMPa)} MPa) may induce oxide defect traps, elevating SILC leakage by ~${Math.round(physics.leakageSurgeFactor)}x. In 3D hybrid bonding designs, enlarge keep-out zone (KOZ >= ${physics.finalKozUm.toFixed(2)} μm) and tightly budget annealing thermal exposure.`;
       } else {
-        verdictZh = `設計評估合格：${physics.tech.nameZh} 搭配當前 3D 混合鍵合製程，界面微凹陷順利閉合 (${physics.closureMarginNm >= 0 ? '+' : ''}${physics.closureMarginNm.toFixed(2)}nm 裕度)。陣列安全邊界 KOZ 建議設定為 ${physics.finalKozUm.toFixed(2)} μm，以緩解 Cu 鍵合焊盤所誘發之壓電電阻閾值電壓漂移 (${physics.vthShiftMv.toFixed(1)} mV)。`;
-        verdictEn = `Design Qualified: ${physics.tech.nameEn} under current 3D hybrid bonding successfully closes CMP dishing with ${physics.closureMarginNm.toFixed(2)}nm margin. Recommended array Keep-Out Zone (KOZ) is ${physics.finalKozUm.toFixed(2)} μm to mitigate piezoresistive threshold drift (${physics.vthShiftMv.toFixed(1)} mV).`;
+        verdictZh = `在這組假設下界面可閉合：${physics.tech.nameZh} 搭配當前 3D 混合鍵合製程 (${physics.closureMarginNm >= 0 ? '+' : ''}${physics.closureMarginNm.toFixed(2)}nm 裕度)。陣列安全邊界 KOZ 建議設定為 ${physics.finalKozUm.toFixed(2)} μm，以緩解 Cu 鍵合焊盤所誘發之壓電電阻閾值電壓漂移 (${physics.vthShiftMv.toFixed(1)} mV)。`;
+        verdictEn = `The interface closes under these assumptions: ${physics.tech.nameEn} with the current 3D hybrid bonding settings closes CMP dishing with ${physics.closureMarginNm.toFixed(2)}nm margin. Recommended array Keep-Out Zone (KOZ) is ${physics.finalKozUm.toFixed(2)} μm to mitigate piezoresistive threshold drift (${physics.vthShiftMv.toFixed(1)} mV).`;
       }
 
       vDesc.innerHTML = `<span data-lang="zh">${verdictZh}</span><span data-lang="en">${verdictEn}</span>`;
