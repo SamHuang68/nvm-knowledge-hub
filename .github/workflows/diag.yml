@@ -1,0 +1,26 @@
+name: Diagnose v2.18.0 chart check
+on:
+  push:
+    branches: ['diag/v2.18.0-chart-check']
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    env:
+      NVM_QA_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/playwright/cli.js install --with-deps chromium webkit > /dev/null
+      - name: Checks
+        run: |
+          for c in "check-chart-text.mjs chromium" "check-chart-text.mjs webkit" 驗證審查匯出修正.mjs 驗證特種製程匯出.mjs 驗證穿隧與高溫模型契約.mjs verify-radar-selection.mjs 驗證CiM判讀與導覽.mjs; do
+            echo "=== $c"; s=$SECONDS; node scripts/$c 2>&1 | head -80 | cut -c1-400; echo "=== exit ${PIPESTATUS[0]} $((SECONDS-s))s"
+          done
