@@ -209,8 +209,9 @@ export function calculateCryoNvmMetrics(params = {}) {
   const coherenceMarginPct = Math.max(0.0, Math.min(100.0, 100.0 - coolingBudgetConsumedPct));
 
   // 6. Architectural Grading
-  let ratingZh = '極致超導相容 (OPTIMAL CRYOGENIC)';
-  let ratingEn = 'OPTIMAL CRYOGENIC';
+  const isRoomTemp = tempK >= 273;
+  let ratingZh = '在這組假設下高於門檻';
+  let ratingEn = 'Above the threshold under these assumptions';
   let gradeColor = '#047857';
 
   if (coherenceMarginPct < 50.0 || effectiveSsMvPerDec > 40.0) {
@@ -224,9 +225,19 @@ export function calculateCryoNvmMetrics(params = {}) {
     gradeColor = '#dc2626';
   }
 
-  const verdictZh = `在 ${preset.nameZh} (${tempK} K) 極端低溫下，矽能隙擴展至 ${bandgapEv.toFixed(3)} eV，亞閾值擺幅陡降至 ${effectiveSsMvPerDec.toFixed(1)} mV/dec。採用 ${tech.nameZh} 時，通道與介質有效導電保留率為 ${carrierIonizationPct.toFixed(1)}%，單元讀出功耗約 ${readPowerNw.toFixed(1)} nW。相較低溫冷卻極限預算，熱相干裕度為 ${coherenceMarginPct.toFixed(1)}%。${tech.isOhmic ? '歐姆金屬微絲本體無能隙凍結效應，但外圍存取電晶體仍需考量低溫閾值漂移；適合低功耗校準參數鎖定。' : '非歐姆接面在低溫下受載子凍結與能階阻礙影響，需注意讀出電壓拉高引發之微波熱噪訊與電荷泵開銷。'}`;
+  if (isRoomTemp) {
+    ratingZh = '室溫基準';
+    ratingEn = 'Room-temperature baseline';
+    gradeColor = '#475569';
+  }
 
-  const verdictEn = `Under ${preset.nameEn} (${tempK} K), silicon bandgap widens to ${bandgapEv.toFixed(3)} eV and subthreshold swing sharpens to ${effectiveSsMvPerDec.toFixed(1)} mV/dec. Using ${tech.nameEn}, effective channel/media conduction retention is ${carrierIonizationPct.toFixed(1)}% with cell readout power of ${readPowerNw.toFixed(1)} nW. Thermal coherence margin is ${coherenceMarginPct.toFixed(1)}%. ${tech.isOhmic ? 'Ohmic metallic filaments avoid internal bandgap freeze-out, though peripheral access gates still experience cryogenic Vth shifts; suitable for low-power calibration locking.' : 'Non-ohmic transport suffers from freeze-out and activation barriers, requiring caution against microwave thermal noise and charge pump overhead.'}`;
+  const verdictZh = `${isRoomTemp
+    ? `室溫基準 (${tempK} K)，用來和低溫設定比較：矽能隙 ${bandgapEv.toFixed(3)} eV，亞閾值擺幅 ${effectiveSsMvPerDec.toFixed(1)} mV/dec。`
+    : `在 ${preset.nameZh} (${tempK} K) 極端低溫下，矽能隙擴展至 ${bandgapEv.toFixed(3)} eV，亞閾值擺幅陡降至 ${effectiveSsMvPerDec.toFixed(1)} mV/dec。`}採用 ${tech.nameZh} 時，通道與介質有效導電保留率為 ${carrierIonizationPct.toFixed(1)}%，單元讀出功耗約 ${readPowerNw.toFixed(1)} nW。相較低溫冷卻極限預算，熱相干裕度為 ${coherenceMarginPct.toFixed(1)}%。${tech.isOhmic ? '歐姆金屬微絲本體無能隙凍結效應，但外圍存取電晶體仍需考量低溫閾值漂移；適合低功耗校準參數鎖定。' : '非歐姆接面在低溫下受載子凍結與能階阻礙影響，需注意讀出電壓拉高引發之微波熱噪訊與電荷泵開銷。'}`;
+
+  const verdictEn = `${isRoomTemp
+    ? `Room-temperature baseline (${tempK} K) for comparison with the cryogenic settings: silicon bandgap ${bandgapEv.toFixed(3)} eV, subthreshold swing ${effectiveSsMvPerDec.toFixed(1)} mV/dec. `
+    : `Under ${preset.nameEn} (${tempK} K), silicon bandgap widens to ${bandgapEv.toFixed(3)} eV and subthreshold swing sharpens to ${effectiveSsMvPerDec.toFixed(1)} mV/dec. `}Using ${tech.nameEn}, effective channel/media conduction retention is ${carrierIonizationPct.toFixed(1)}% with cell readout power of ${readPowerNw.toFixed(1)} nW. Thermal coherence margin is ${coherenceMarginPct.toFixed(1)}%. ${tech.isOhmic ? 'Ohmic metallic filaments avoid internal bandgap freeze-out, though peripheral access gates still experience cryogenic Vth shifts; suitable for low-power calibration locking.' : 'Non-ohmic transport suffers from freeze-out and activation barriers, requiring caution against microwave thermal noise and charge pump overhead.'}`;
 
   return {
     preset,

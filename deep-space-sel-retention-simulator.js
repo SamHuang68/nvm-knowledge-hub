@@ -1,5 +1,6 @@
 import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
+import {ANTIFUSE_RETENTION, antifuseRetentionYears} from './teaching-model-shared.js';
 
 /**
  * @file deep-space-sel-retention-simulator.js
@@ -94,12 +95,12 @@ export const DEEP_SPACE_TECH_PROFILES = {
     nameEn: 'AntiFuse on SOI (Assumed Zero SEL / 450°C Scenario)',
     letThreshold: 100.0, // 教學假設，非實測 SEL 門檻
     satCrossSection: 0.0,
-    activationEnergyEv: 2.10, // 教學假設，非特定微絲的量測活化能
+    activationEnergyEv: ANTIFUSE_RETENTION.activationEnergyEv, // 教學假設，非特定微絲的量測活化能
     maxSafeTempC: 475.0,
-    baseRetentionYears125C: 1000.0,
+    baseRetentionYears125C: antifuseRetentionYears(125),
     isImmuneToSel: true,
-    physicsZh: '教學假設：SEL 截面積設為零，保持模型採 2.1 eV、125°C 時 1000 年與 475°C 溫度界線；均非 AntiFuse 產品量測或太空認證。',
-    physicsEn: 'Teaching assumptions: zero SEL cross-section, 2.1 eV activation energy, 1000 years at 125°C, and a 475°C model boundary; not AntiFuse measurements or space qualification.'
+    physicsZh: '教學假設：SEL 截面積設為零，保持模型採 1.80 eV、175°C 時 10 年與 475°C 溫度界線；均非 AntiFuse 產品量測或太空認證。',
+    physicsEn: 'Teaching assumptions: zero SEL cross-section, 1.80 eV activation energy, 10 years at 175°C, and a 475°C model boundary; not AntiFuse measurements or space qualification.'
   },
   sic_widebandgap_envm: {
     id: 'sic_widebandgap_envm',

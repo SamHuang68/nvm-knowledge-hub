@@ -107,6 +107,13 @@ export const PACKAGING_PRESETS = {
   }
 };
 
+const TEST_RATING_LABELS = {
+  'QUALIFIED': { zh: '在門檻內', en: 'Within thresholds' },
+  'SUB-MICRON 3D BENCHMARK': { zh: '次微米 3D 間距', en: 'Sub-micron 3D pitch' },
+  'THERMAL THROTTLING RISK': { zh: '溫升超過門檻', en: 'Temperature rise above threshold' },
+  'HIGH D2D LATENCY PENALTY': { zh: '互連延遲高於門檻', en: 'D2D latency above threshold' }
+};
+
 /**
  * Calculate first-principles D2D interconnect parasitics, thermal resistance, and probe testability
  * @param {Object} params
@@ -495,7 +502,8 @@ export function initPackagingPdkSimulator(rootSelector = '#advanced-packaging-si
     if (outEnvm) outEnvm.textContent = `${metrics.totalEnvmBudgetKb} Kb OTP`;
 
     if (outRating) {
-      outRating.textContent = metrics.testRating;
+      const label = TEST_RATING_LABELS[metrics.testRating];
+      outRating.textContent = isZh ? label.zh : label.en;
       outRating.style.color = metrics.ratingColor;
     }
 

@@ -185,16 +185,16 @@ export function calculateCxlPoolingMetrics(
 
   if (totalLatencyNs <= 185.0 && isZeroPanicGuaranteed) {
     rating = 'OPTIMAL';
-    verdictEn = `OPTIMAL CXL 3.1 POOLING: End-to-end latency bounded at ${totalLatencyNs.toFixed(1)} ns (${latencyPenaltyFactor.toFixed(2)}x of local DRAM). Hardware CAM tag cache achieves ${hitRatePct.toFixed(1)}% hit rate, isolating poison faults in ${poisonInterceptNs.toFixed(1)} ns before host register commit (sub-20ns target met). Rescues ${strandedMemoryRecoveredGb.toFixed(0)} GB of stranded capacity, reducing estimated datacenter TCO by $${capexSavedDollars.toLocaleString(undefined, { maximumFractionDigits: 0 })}.`;
-    verdictZh = `最佳 CXL 3.1 記憶體池化架構：端到端存取延遲控制於 ${totalLatencyNs.toFixed(1)} ns（約為本機 DRAM 的 ${latencyPenaltyFactor.toFixed(2)} 倍）。硬體 CAM 標籤快取達成 ${hitRatePct.toFixed(1)}% 命中率，控制器在主機暫存器提交前於 ${poisonInterceptNs.toFixed(1)} ns 內完成毒化標記轉發與隔離（符合次 20ns 阻斷目標）。推估回收 ${strandedMemoryRecoveredGb.toFixed(0)} GB 閒置記憶體，降低資料中心 TCO 約 $${capexSavedDollars.toLocaleString(undefined, { maximumFractionDigits: 0 })} 美元。`;
+    verdictEn = `Latency within the threshold: end-to-end latency is ${totalLatencyNs.toFixed(1)} ns (${latencyPenaltyFactor.toFixed(2)}x of local DRAM). Hardware CAM tag cache achieves ${hitRatePct.toFixed(1)}% hit rate, isolating poison faults in ${poisonInterceptNs.toFixed(1)} ns before host register commit (sub-20ns target met). Rescues ${strandedMemoryRecoveredGb.toFixed(0)} GB of stranded capacity, reducing estimated datacenter TCO by $${capexSavedDollars.toLocaleString(undefined, { maximumFractionDigits: 0 })}.`;
+    verdictZh = `延遲在門檻內：端到端存取延遲為 ${totalLatencyNs.toFixed(1)} ns（約為本機 DRAM 的 ${latencyPenaltyFactor.toFixed(2)} 倍）。硬體 CAM 標籤快取達成 ${hitRatePct.toFixed(1)}% 命中率，控制器在主機暫存器提交前於 ${poisonInterceptNs.toFixed(1)} ns 內完成毒化標記轉發與隔離（符合次 20ns 阻斷目標）。推估回收 ${strandedMemoryRecoveredGb.toFixed(0)} GB 閒置記憶體，降低資料中心 TCO 約 $${capexSavedDollars.toLocaleString(undefined, { maximumFractionDigits: 0 })} 美元。`;
   } else if (totalLatencyNs <= 300.0) {
     rating = 'VIABLE';
     verdictEn = `VIABLE FABRIC CONFIGURATION: Latency increases to ${totalLatencyNs.toFixed(1)} ns due to ${hops} switch hops and cache miss overhead. Memory utilization reaches ${(poolUtilization * 100).toFixed(1)}%, but software fallback introduces latency jitter. Recommended for background batch inference workloads.`;
     verdictZh = `可行網絡配置：由於 ${hops} 層交換機跳數與快取未命中懲罰，存取延遲上升至 ${totalLatencyNs.toFixed(1)} ns。記憶體利用率達到 ${(poolUtilization * 100).toFixed(1)}%，但軟體查表引入延遲抖動。建議部署於背景批次推論運算工作。`;
   } else {
     rating = 'SUB-OPTIMAL';
-    verdictEn = `SUB-OPTIMAL LATENCY TRAP: End-to-end latency spikes to ${totalLatencyNs.toFixed(1)} ns (${latencyPenaltyFactor.toFixed(2)}x slower than DRAM). Lack of dedicated hardware CAM tag cache causes excessive OS kernel interrupts, risking PCIe Completion Timeout (CTO) and system stalls. Dedicated hardware tag acceleration required.`;
-    verdictZh = `次佳延遲陷阱：端到端延遲上升至 ${totalLatencyNs.toFixed(1)} ns（比本地 DRAM 慢 ${latencyPenaltyFactor.toFixed(2)} 倍）。缺少專屬硬體 CAM 標籤快取導致龐大 OS 核心中斷，面臨 PCIe 完成逾時 (Completion Timeout, CTO) 與系統卡頓風險。強烈建議導入硬體標籤加速。`;
+    verdictEn = `Latency above the threshold: end-to-end latency rises to ${totalLatencyNs.toFixed(1)} ns (${latencyPenaltyFactor.toFixed(2)}x slower than DRAM). Lack of dedicated hardware CAM tag cache causes excessive OS kernel interrupts, risking PCIe Completion Timeout (CTO) and system stalls. Dedicated hardware tag acceleration required.`;
+    verdictZh = `延遲高於門檻：端到端延遲上升至 ${totalLatencyNs.toFixed(1)} ns（比本地 DRAM 慢 ${latencyPenaltyFactor.toFixed(2)} 倍）。缺少專屬硬體 CAM 標籤快取導致龐大 OS 核心中斷，面臨 PCIe 完成逾時 (Completion Timeout, CTO) 與系統卡頓風險。強烈建議導入硬體標籤加速。`;
   }
 
   return {
@@ -503,7 +503,12 @@ export function initCxlPoolingSimulator(rootId = 'cxl-memory-pooling-simulator-r
       outSaved.textContent = `$${metrics.capexSavedDollars.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
     }
     if (outRating) {
-      outRating.textContent = metrics.rating;
+      const isZh = getLanguage() === 'zh';
+      outRating.textContent = metrics.totalLatencyNs <= 185
+        ? (isZh ? '延遲低於 185 ns' : 'Latency below 185 ns')
+        : metrics.totalLatencyNs <= 300
+          ? (isZh ? '延遲 185–300 ns' : 'Latency 185–300 ns')
+          : (isZh ? '延遲高於 300 ns' : 'Latency above 300 ns');
       outRating.style.color = metrics.rating === 'OPTIMAL' ? '#0369a1' : (metrics.rating === 'VIABLE' ? '#b45309' : '#b91c1c');
     }
     if (outVerdict) {

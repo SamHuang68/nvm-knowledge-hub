@@ -186,8 +186,8 @@ export function calculateNormallyOffEnergy(params = {}) {
   let statusZh = "";
   let statusEn = "";
   if (isSelfSustaining && isInrushSafe) {
-    statusZh = "能量完全自給自足 (Autonomous · 零電池永久運作)";
-    statusEn = "Self-Sustaining Autonomous (Zero Battery Lifetime)";
+    statusZh = "平均採集功率高於平均耗電，且啟動突波在上限內";
+    statusEn = "Average harvest exceeds average load, and inrush is within the limit";
   } else if (!isInrushSafe) {
     statusZh = "開機崩潰風險 (Inrush Brownout · 電荷泵突波拉垮電源)";
     statusEn = "Brownout Crash Risk (Charge Pump Inrush Exceeds Storage)";

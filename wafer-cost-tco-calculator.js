@@ -752,7 +752,7 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
     const badgeSavings = document.getElementById("tco-badge-savings");
     if (badgeSavings) {
       if (results.envmId === "antifuse_logic") {
-        badgeSavings.textContent = isZh ? "純邏輯 AntiFuse 最佳成本基準" : "Pure Logic AntiFuse Cost Benchmark";
+        badgeSavings.textContent = isZh ? "比較基準：純邏輯 AntiFuse" : "Comparison baseline: pure-logic AntiFuse";
         badgeSavings.className = "text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
       } else {
         badgeSavings.textContent = isZh
@@ -767,8 +767,8 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
     if (summaryEl) {
       if (results.envmId === "antifuse_logic") {
         summaryEl.innerHTML = isZh
-          ? `<span class="text-emerald-400 font-bold">【晶圓經濟學結論】</span> 純邏輯 AntiFuse 在 ${results.process.nameZh} 下完全無需額外光罩（0-Mask Adder），熱預算為零，良率完全等同於純數位邏輯標準（Murphy 良率 ${(results.murphyYield * 100).toFixed(1)}%）。年投片 ${results.annualWaferVolume.toLocaleString()} 片時，良品晶粒成本僅為 $${results.totalDieCostUsd.toFixed(2)}，具備壓倒性的經濟與良率優勢。`
-          : `<span class="text-emerald-400 font-bold">[Foundry Economics Conclusion]</span> Pure Logic AntiFuse in ${results.process.nameEn} requires 0 additional masks and zero thermal budget penalty. Yield matches pure logic (Murphy yield ${(results.murphyYield * 100).toFixed(1)}%). At ${results.annualWaferVolume.toLocaleString()} wafers/yr, net good die cost is only $${results.totalDieCostUsd.toFixed(2)}, delivering overwhelming TCO advantages.`;
+          ? `<span class="text-emerald-400 font-bold">【晶圓經濟學結論】</span> 模型假設純邏輯 AntiFuse 在 ${results.process.nameZh} 不加光罩、良率與純邏輯相同（Murphy 良率 ${(results.murphyYield * 100).toFixed(1)}%）；年投片 ${results.annualWaferVolume.toLocaleString()} 片時，得到每顆良品晶粒 $${results.totalDieCostUsd.toFixed(2)}。`
+          : `<span class="text-emerald-400 font-bold">[Foundry Economics Conclusion]</span> The model assumes pure-logic AntiFuse in ${results.process.nameEn} adds no masks and has the same yield as pure logic (Murphy yield ${(results.murphyYield * 100).toFixed(1)}%). At ${results.annualWaferVolume.toLocaleString()} wafers/yr, this gives $${results.totalDieCostUsd.toFixed(2)} per good die.`;
       } else {
         summaryEl.innerHTML = isZh
           ? `<span class="text-amber-400 font-bold">【光罩附加與良率折損評估】</span> ${results.envm.nameZh} 增加 ${results.maskAdders} 道光罩，造成晶圓製造成本增加 ${(results.maskAdders * results.process.alphaMaskPercent).toFixed(1)}%，額外缺陷密度使 Murphy 良率降至 ${(results.murphyYield * 100).toFixed(1)}%。在年投片 ${results.annualWaferVolume.toLocaleString()} 片下，每年產生 <span class="text-rose-400 font-bold">+$${(results.tcoDeltaUsd / 1e6).toFixed(2)}M USD (+${results.tcoPremiumPercent.toFixed(1)}%)</span> 的 TCO 額外支出。`

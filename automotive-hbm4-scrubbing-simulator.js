@@ -255,18 +255,22 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
     ? Math.min(100.0, (estimatedBadRowsPerStack / maxAvailableHpprRows) * 100.0)
     : 0.0;
 
-  // ASIL Rating Qualification Target Assessment
-  let asilRating = 'ASIL-D TARGET MET';
+  // 與 ASIL 的 SPFM、FIT 參考值比較（D: 99%/10、C: 97%/100、B: 90%/100）；不含 LFM，不是認證
+  let asilRating = 'ASIL D reference range (not a certification)';
+  let asilRatingZh = 'ASIL-D 參考範圍（非認證）';
   let ratingColor = '#047857';
 
   if (spfmPercent < 90.0 || totalResidualFit > 100.0) {
-    asilRating = 'QM / NON-COMPLIANT';
+    asilRating = 'Below ASIL B reference values';
+    asilRatingZh = '未達 ASIL-B 參考值';
     ratingColor = '#b91c1c';
-  } else if (spfmPercent < 97.0 || totalResidualFit > 50.0) {
-    asilRating = 'ASIL-B TARGET MET';
+  } else if (spfmPercent < 97.0) {
+    asilRating = 'ASIL B reference range (not a certification)';
+    asilRatingZh = 'ASIL-B 參考範圍（非認證）';
     ratingColor = '#b45309';
   } else if (spfmPercent < 99.0 || totalResidualFit > 10.0) {
-    asilRating = 'ASIL-C TARGET MET';
+    asilRating = 'ASIL C reference range (not a certification)';
+    asilRatingZh = 'ASIL-C 參考範圍（非認證）';
     ratingColor = '#0369a1';
   }
 
@@ -274,12 +278,12 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
   const verdictZh = `在 ${mission.nameZh} 極限任務剖面 (${junctionTempC}°C Tj, 海拔 ${mission.altitudeMeters}m) 下，` +
     `週期性清洗 (${scrubbingPeriodSec.toFixed(2)}s) 與 ${arch.nameZh} 協同運作：` +
     `將未修復之 ${totalRawFailures.toFixed(0)} FIT 壓制至殘餘 ${totalResidualFit.toFixed(2)} FIT (SPFM: ${spfmPercent.toFixed(2)}%)，` +
-    `Base Die 0-Mask AntiFuse OTP 累積修復預算佔比 ${hpprUsagePercent.toFixed(1)}%，達成 ${asilRating} 目標設計度量 (SPFM ≥ 99%, 系統級完整認證需另依 ISO 26262 流程實施)。`;
+    `Base Die 0-Mask AntiFuse OTP 累積修復預算佔比 ${hpprUsagePercent.toFixed(1)}%。度量值：${asilRatingZh}。這裡只比對 SPFM 與殘餘 FIT，沒有把潛伏故障度量 (LFM) 納入，不能判定 ASIL 等級。`;
 
   const verdictEn = `Under ${mission.nameEn} extreme mission profile (${junctionTempC}°C Tj, ${mission.altitudeMeters}m altitude), ` +
     `periodic scrubbing (${scrubbingPeriodSec.toFixed(2)}s) paired with ${arch.nameEn} ` +
     `suppresses raw ${totalRawFailures.toFixed(0)} FIT down to residual ${totalResidualFit.toFixed(2)} FIT (SPFM: ${spfmPercent.toFixed(2)}%), ` +
-    `utilizing ${hpprUsagePercent.toFixed(1)}% of Base Die AntiFuse hPPR budget, meeting ${asilRating} design targets (formal system-level qualification requires full ISO 26262 lifecycle execution).`;
+    `utilizing ${hpprUsagePercent.toFixed(1)}% of Base Die AntiFuse hPPR budget. Metrics: ${asilRating}. Only SPFM and residual FIT are compared; the latent-fault metric (LFM) is left out, so this cannot assign an ASIL.`;
 
   return {
     rawSerFit,
@@ -293,6 +297,7 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
     estimatedBadRowsPerStack,
     hpprUsagePercent,
     asilRating,
+    asilRatingZh,
     ratingColor,
     verdictZh,
     verdictEn
@@ -563,7 +568,7 @@ export function initAutomotiveHbm4Simulator(rootSelector = '#auto-hbm4-scrubbing
     if (outHppr) outHppr.textContent = `${metrics.hpprUsagePercent.toFixed(1)}% (${metrics.estimatedBadRowsPerStack} bad rows)`;
 
     if (outRating) {
-      outRating.textContent = metrics.asilRating;
+      outRating.textContent = isZh ? metrics.asilRatingZh : metrics.asilRating;
       outRating.style.color = metrics.ratingColor;
     }
 

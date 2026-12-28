@@ -12,6 +12,9 @@
  * System presets for CPO and Silicon Photonics architectures.
  */
 import { labelledContext } from './chart-labels.js';
+import { THRESHOLD_LABELS } from './teaching-model-shared.js';
+
+const TRIM_RATING_LABELS = { OPTIMAL: THRESHOLD_LABELS.above, VIABLE: THRESHOLD_LABELS.near, CRITICAL: THRESHOLD_LABELS.below };
 export const CPO_TRIM_SYSTEM_PRESETS = {
   cpo_switch_51t_coupe: {
     id: 'cpo_switch_51t_coupe',
@@ -476,7 +479,7 @@ export function initCpoTrimSimulator(rootId = 'cpo-optical-trim-simulator-root')
       outPower.style.color = '#0369a1';
     }
     if (outRating) {
-      outRating.textContent = metrics.rating;
+      outRating.textContent = TRIM_RATING_LABELS[metrics.rating][getLanguage() === 'zh' ? 'zh' : 'en'];
       outRating.style.color = metrics.rating === 'OPTIMAL' ? '#047857' : (metrics.rating === 'VIABLE' ? '#b45309' : '#b91c1c');
     }
     if (outVerdict) {

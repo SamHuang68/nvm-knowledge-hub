@@ -175,7 +175,7 @@ export function calculateSpaceRadiationHardening(params = {}) {
   // Formula: SER = crossSection * orbitFlux * factor
   const seuRatePerMbDay = crossSectionCm2 * (1e6) * mission.heavyIonFluxFactor * 1.5e3;
 
-  // 4. Cumulative 10-Year Mission Survival Probability R(t)
+  // 4. Cumulative Mission Survival Probability R(t)
   // TID survival modeled via Weibull CDF: S_tid = exp(-(tid / tid_tol)^beta)
   const betaTid = 3.5;
   const sTid = Math.exp(-Math.pow(tidKrad / tech.tidToleranceKrad, betaTid));
@@ -190,39 +190,39 @@ export function calculateSpaceRadiationHardening(params = {}) {
   // 5. SEL (Single Event Latchup) Latchup Risk
   const isSelImmune = tech.selImmunityMev >= mission.selScreeningReqMev;
 
-  // 6. Aerospace Hardening Grade Classification
+  // 6. 依模型門檻分類，不是航太等級或認證
   let radGradeZh = "";
   let radGradeEn = "";
   let isRadHardPassed = false;
 
   if (tech.id === "antifuse_rad_hard") {
-    radGradeZh = "航太特級 (Class S / Space Extreme · 深空與木星探測首選)";
-    radGradeEn = "Class S / Space Extreme (Highest Tier in This Model)";
+    radGradeZh = "在這組假設下高於門檻";
+    radGradeEn = "Above the threshold under these assumptions";
     isRadHardPassed = true;
   } else if (tech.id === "rad_hard_stt_mram") {
     if (tidKrad <= 500.0) {
-      radGradeZh = "宇航戰術級 (Class B+ / GEO & LEO · 具備自旋防護)";
-      radGradeEn = "Class B+ / GEO & LEO (Suitable in This Model)";
+      radGradeZh = "劑量在門檻內";
+      radGradeEn = "Dose within threshold";
       isRadHardPassed = true;
     } else {
-      radGradeZh = "降額使用 (Exceeds TID Margin · 需厚度鎢防護罩)";
-      radGradeEn = "Derated (Exceeds TID Margin · Heavy Shielding Required)";
+      radGradeZh = "劑量超過門檻，需加強屏蔽";
+      radGradeEn = "Dose above threshold; more shielding needed";
       isRadHardPassed = false;
     }
   } else if (tech.id === "sonos_charge_trap") {
     if (tidKrad <= 150.0) {
-      radGradeZh = "低軌商業航太級 (NewSpace LEO Constellation · 需強 ECC)";
-      radGradeEn = "NewSpace LEO Constellation (Commercial Space / Strong ECC)";
+      radGradeZh = "劑量在門檻內，需強 ECC";
+      radGradeEn = "Dose within threshold, strong ECC needed";
       isRadHardPassed = true;
     } else {
-      radGradeZh = "高風險超標 (Radiation Dose Too High · 電荷洩漏嚴重)";
-      radGradeEn = "High Risk Exceeded (Severe Charge Leakage)";
+      radGradeZh = "劑量超過門檻，電荷流失嚴重";
+      radGradeEn = "Dose above threshold; severe charge loss";
       isRadHardPassed = false;
     }
   } else {
     // Legacy eFlash
-    radGradeZh = "航太不建議 (Ground / Industrial Only · 嚴禁深空航行任務)";
-    radGradeEn = "Terrestrial Only (Unfit for Deep Space / Severe RILC Failure)";
+    radGradeZh = "模型中不適合太空，電荷流失嚴重";
+    radGradeEn = "Not suited to space in this model; severe charge loss";
     isRadHardPassed = false;
   }
 
@@ -576,8 +576,8 @@ export function initSpaceRadiationSimulator(container) {
     if (outVerdict) {
       const isZh = document.documentElement.lang.startsWith("zh") || document.querySelector("[data-lang='zh'].active") !== null;
       outVerdict.innerHTML = isZh
-        ? `<strong>深空輻射物理防護判定：</strong> 在軌道任務 <code>${m.missionNameZh}</code> (${m.missionYears} 年) 暴露於 <code>${m.tidKrad} krad</code> 累積劑量與 <code>${m.letMev} MeV·cm²/mg</code> 重離子峰值下，<code>${m.techNameZh}</code> 的氧化層漂移電壓為 <strong>Δ${m.deltaVthShiftVolts} V</strong>，重離子 SEU 翻轉截面積為 <strong>${m.crossSectionFormatted} cm²/bit</strong>。預估 10 年任務綜合存活率為 <strong>${m.totalMissionSurvivalPct}%</strong>。航太硬化評級：<strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeZh}</strong>。AntiFuse 歐姆微絲不依賴電荷陷阱保持位元，天然無重離子放電翻轉機制，是高可靠度航太關鍵載荷的最佳選擇。`
-        : `<strong>Space Radiation Hardening Verdict:</strong> Over <code>${m.missionYears} years</code> in <code>${m.missionNameEn}</code> with <code>${m.tidKrad} krad(Si)</code> TID and <code>${m.letMev} MeV·cm²/mg</code> peak heavy-ion LET, the <code>${m.techNameEn}</code> cell incurs an oxide shift of <strong>Δ${m.deltaVthShiftVolts} V</strong> with an SEU cross-section of <strong>${m.crossSectionFormatted} cm²/bit</strong>. Projected 10-year mission survival probability reaches <strong>${m.totalMissionSurvivalPct}%</strong>. Aerospace grade: <strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeEn}</strong>. AntiFuse metallic filaments store state without trapped charges, so the model assumes no cell upsets; peripheral circuits still need radiation testing.`;
+        ? `<strong>太空輻射試算：</strong> 在軌道任務 <code>${m.missionNameZh}</code> (${m.missionYears} 年) 暴露於 <code>${m.tidKrad} krad</code> 累積劑量與 <code>${m.letMev} MeV·cm²/mg</code> 重離子峰值下，<code>${m.techNameZh}</code> 的氧化層漂移電壓為 <strong>Δ${m.deltaVthShiftVolts} V</strong>，重離子 SEU 翻轉截面積為 <strong>${m.crossSectionFormatted} cm²/bit</strong>。預估任務期 ${m.missionYears} 年的存活率為 <strong>${m.totalMissionSurvivalPct}%</strong>。輻射門檻檢查：<strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeZh}</strong>。AntiFuse 微絲不靠電荷保持位元，因此模型假設記憶體單元不翻轉；周邊電路仍要做輻射測試。`
+        : `<strong>Space radiation estimate:</strong> Over <code>${m.missionYears} years</code> in <code>${m.missionNameEn}</code> with <code>${m.tidKrad} krad(Si)</code> TID and <code>${m.letMev} MeV·cm²/mg</code> peak heavy-ion LET, the <code>${m.techNameEn}</code> cell incurs an oxide shift of <strong>Δ${m.deltaVthShiftVolts} V</strong> with an SEU cross-section of <strong>${m.crossSectionFormatted} cm²/bit</strong>. Projected survival probability over the ${m.missionYears}-year mission is <strong>${m.totalMissionSurvivalPct}%</strong>. Radiation threshold check: <strong style="color:${m.isRadHardPassed ? '#059669' : '#dc2626'};">${m.radGradeEn}</strong>. AntiFuse metallic filaments store state without trapped charges, so the model assumes no cell upsets; peripheral circuits still need radiation testing.`;
     }
   }
 

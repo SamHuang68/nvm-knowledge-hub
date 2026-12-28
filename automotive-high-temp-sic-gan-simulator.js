@@ -14,25 +14,26 @@
  *    BER_thermal = 0.5 * exp( -Delta(T) )
  * 3. 0-Mask AntiFuse Ohmic Metallic Filament:
  *    R(T) = R_0 * (1 + alpha_T * Delta_T), zero trapped charge leakage
- *    Solid-state atomic migration Ea > 2.4 eV -> > 10 years at 250°C
+ *    Teaching assumption: Ea and the 175°C anchor come from teaching-model-shared.js
  * 4. High-Temperature Differential Sense Margin & DESAT Latency:
  *    Delta_I_sense(T) = I_on(T) - I_off(T)
  *    t_DESAT_read = t_base + C_BL * Delta_V / Delta_I_sense(T)
  */
 
 import { labelledContext, chartText } from './chart-labels.js';
+import { ANTIFUSE_RETENTION, antifuseRetentionYears, THRESHOLD_LABELS } from './teaching-model-shared.js';
 export const AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES = Object.freeze({
   antifuse: {
     nameZh: '0-Mask AntiFuse OTP (歐姆金屬微絲)',
     nameEn: '0-Mask AntiFuse OTP (Ohmic Filament)',
-    activationEnergyEa: 0.98,
-    baseLifetimeYears: 12000,
+    activationEnergyEa: ANTIFUSE_RETENTION.activationEnergyEv,
+    baseLifetimeYears: antifuseRetentionYears(125),
     tempCoeffAlpha: 0.0039,
-    retentionRating: '適合 (耐高溫微絲 / 250°C 留存 > 10 年)',
-    retentionRatingEn: 'Suitable (High-T filament / > 10yr Retention at 250°C)',
+    retentionRating: '高溫留存要看具名 IP 的資格報告',
+    retentionRatingEn: 'High-temperature retention: check the named IP qualification report',
     desatReadLatencyNs: 35,
-    descZh: '物理擊穿形成之合金/結晶矽導電微絲無捕獲電荷，主要退化受金屬原子自擴散控制，高溫穩定。',
-    descEn: 'Physically melted alloy filament holds zero trapped charge, governed by self-diffusion with high stability.'
+    descZh: '物理擊穿形成之合金/結晶矽導電微絲無捕獲電荷，主要退化受金屬原子自擴散控制。',
+    descEn: 'Physically melted alloy filament holds zero trapped charge, governed by self-diffusion.'
   },
   mram: {
     nameZh: 'STT-MRAM (垂直 MTJ 自旋轉矩)',
@@ -191,56 +192,7 @@ export class AutomotiveHighTempSicGanSimulator {
       }
     };
 
-    this.techProfiles = {
-      antifuse: {
-        nameZh: '0-Mask AntiFuse OTP (歐姆金屬微絲)',
-        nameEn: '0-Mask AntiFuse OTP (Ohmic Filament)',
-        activationEnergyEa: 0.98, // eV (silicide filament atomic self-diffusion / agglomeration model)
-        baseLifetimeYears: 12000, // At 125 C baseline (~13-15 years at 250 C)
-        tempCoeffAlpha: 0.0039,  // 1/K (Copper-like positive temp coefficient)
-        retentionRating: '適合 (耐高溫微絲 / 250°C 留存 > 10 年)',
-        retentionRatingEn: 'Suitable (High-T filament / > 10yr Retention at 250°C)',
-        desatReadLatencyNs: 35,
-        descZh: '物理擊穿形成之合金/結晶矽導電微絲無捕獲電荷，主要退化受金屬原子自擴散控制，高溫穩定。',
-        descEn: 'Physically melted alloy filament holds zero trapped charge, governed by self-diffusion with high stability.'
-      },
-      mram: {
-        nameZh: 'STT-MRAM (垂直 MTJ 自旋轉矩)',
-        nameEn: 'STT-MRAM (Perpendicular MTJ)',
-        activationEnergyEa: 1.40, // eV
-        baseLifetimeYears: 10,   // At 125 C
-        tempCoeffAlpha: -0.0025,
-        retentionRating: '良好 (限 150°C 以下 / 高溫需注意 PMA 熱消磁)',
-        retentionRatingEn: 'Good (Limited < 150°C / PMA Demagnetization at elevated Tj)',
-        desatReadLatencyNs: 65,
-        descZh: '垂直磁各向異性能 Ku 隨溫度劇降，高於 175°C 熱穩定因數 Δ 顯著降低，需強化 ECC 防護。',
-        descEn: 'PMA anisotropy barrier Ku drops sharply; thermal stability factor Δ degrades above 175°C.'
-      },
-      reram: {
-        nameZh: 'Oxide ReRAM (BEOL 氧空位微絲)',
-        nameEn: 'Oxide ReRAM (BEOL Oxygen Vacancy)',
-        activationEnergyEa: 1.25, // eV
-        baseLifetimeYears: 5,    // At 125 C
-        tempCoeffAlpha: -0.004,
-        retentionRating: '中等 (需補償氧空位回擴散 / 讀取窗口需校準)',
-        retentionRatingEn: 'Moderate (Oxygen back-diffusion / Read window requires calibration)',
-        desatReadLatencyNs: 95,
-        descZh: '熱活化氧離子在 175°C 以上加速側向回擴散，高阻態 (HRS) 阻抗下降，讀取窗口需預留校準裕度。',
-        descEn: 'Thermally activated oxygen vacancies back-diffuse above 175°C, requiring read-window calibration margins.'
-      },
-      eflash: {
-        nameZh: 'Floating-Gate / CT eFlash (FEOL)',
-        nameEn: 'Floating-Gate / CT eFlash (FEOL)',
-        activationEnergyEa: 1.10, // eV (electron thermal emission from trap/well)
-        baseLifetimeYears: 15,   // At 125 C (passes standard AEC-Q100 G1/G0 in cool zones)
-        tempCoeffAlpha: -0.008,
-        retentionRating: '受限 (裸晶合封熱區浮閘洩漏加速 / 需佈局於非功率熱區)',
-        retentionRatingEn: 'Constrained (Thermionic emission in power hot-spots / Requires thermal separation)',
-        desatReadLatencyNs: 180,
-        descZh: '高溫熱發射 (Thermionic Emission) 使浮閘電荷洩漏加速；在 >175°C~250°C 裸晶功率直結環境下受限。',
-        descEn: 'Thermionic emission accelerates charge loss; severely constrained in direct >175°C~250°C power co-packaging.'
-      }
-    };
+    this.techProfiles = AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES;
 
     // Physical Constants
     this.kB = 8.617333262145e-5; // eV/K
@@ -268,7 +220,7 @@ export class AutomotiveHighTempSicGanSimulator {
               <span style="background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">
                 <span data-lang="zh">功率電子與高溫物理</span><span data-lang="en">Power Electronics &amp; High-Tj Physics</span>
               </span>
-              <span style="color: #047857; font-size: 12px; font-weight: 600;">TEST 90 COMPLIANT</span>
+              <span style="color: #047857; font-size: 12px; font-weight: 600;"><span data-lang="zh">教學模型</span><span data-lang="en">Teaching model</span></span>
             </div>
             <h3 style="margin: 0; font-size: 20px; font-weight: 700;">
               <span data-lang="zh">車規極限高溫 (175°C~250°C) SiC / GaN 功率整合 eNVM 模擬工作台</span>
@@ -396,7 +348,7 @@ export class AutomotiveHighTempSicGanSimulator {
             </div>
             <canvas id="sic-canvas-arrhenius" width="460" height="240" style="width: 100%; height: auto; display: block; border-radius: 4px; background: #f8fafc;"></canvas>
             <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 6px;">
-              <span><span data-lang="zh">紅虛線：車規 15 年門檻</span><span data-lang="en">Red Dash: 15-Year Baseline</span></span>
+              <span><span data-lang="zh">紅虛線：15 年參考線</span><span data-lang="en">Red dash: 15-year reference</span></span>
               <span><span data-lang="zh">彩線：eNVM 活化能推算壽命</span><span data-lang="en">Color: Simulated Ea Lifetime</span></span>
             </div>
           </div>
@@ -524,7 +476,7 @@ export class AutomotiveHighTempSicGanSimulator {
     const outLife = this.container.querySelector('#sic-out-lifetime');
     if (outLife) {
       if (p.lifetimeYears >= 15) {
-        outLife.innerHTML = `&gt; ${Math.round(p.lifetimeYears)} <span data-lang="zh">年</span><span data-lang="en">yr</span>`;
+        outLife.innerHTML = `${p.lifetimeYears >= 100 ? '&gt; 100' : Math.round(p.lifetimeYears)} <span data-lang="zh">年</span><span data-lang="en">yr</span>`;
         outLife.style.color = '#047857';
       } else if (p.lifetimeYears >= 1) {
         outLife.innerHTML = `${p.lifetimeYears.toFixed(1)} <span data-lang="zh">年</span><span data-lang="en">yr</span>`;
@@ -572,7 +524,7 @@ export class AutomotiveHighTempSicGanSimulator {
     const outMargin = this.container.querySelector('#sic-out-margin');
     if (outMargin) {
       outMargin.textContent = `${p.senseMarginUa.toFixed(1)} μA`;
-      outMargin.style.color = p.senseMarginUa >= 8 ? '#047857' : (p.senseMarginUa >= 3 ? '#b45309' : '#b91c1c');
+      outMargin.style.color = p.senseMarginUa >= 8 ? '#047857' : (p.senseMarginUa >= 5 ? '#b45309' : '#b91c1c');
     }
 
     const outSnr = this.container.querySelector('#sic-out-snr');
@@ -590,7 +542,7 @@ export class AutomotiveHighTempSicGanSimulator {
     const outRating = this.container.querySelector('#sic-out-rating');
     if (outRating) {
       if (this.state.tech === 'antifuse') {
-        outRating.innerHTML = `<span style="color: #047857; font-weight: 600;"><span data-lang="zh">適合 (耐高溫微絲 / 250°C 留存 > 10 年)</span><span data-lang="en">SUITABLE (High-T Filament / > 10yr at 250°C)</span></span>`;
+        outRating.innerHTML = `<span style="color: #475569; font-weight: 600;"><span data-lang="zh">高溫留存要看具名 IP 的資格報告</span><span data-lang="en">High-temperature retention: check the named IP qualification report</span></span>`;
       } else if (this.state.tech === 'mram') {
         outRating.innerHTML = `<span style="color: #1d4ed8; font-weight: 600;"><span data-lang="zh">良好 (限 150°C 以下 / 高溫需防 PMA 消磁)</span><span data-lang="en">GOOD (Limited &lt; 150°C / PMA Stability)</span></span>`;
       } else if (this.state.tech === 'reram') {
@@ -605,6 +557,9 @@ export class AutomotiveHighTempSicGanSimulator {
     if (vDesc) {
       let verdictZh = '';
       let verdictEn = '';
+      const level = p.senseMarginUa >= 8
+        ? { zh: '在這組假設下達到感測門檻', en: 'Meets the sensing threshold under these assumptions' }
+        : (p.senseMarginUa >= 5 ? THRESHOLD_LABELS.near : THRESHOLD_LABELS.below);
       if (this.state.tech === 'eflash' && this.state.junctionTemp >= 165) {
         verdictZh = `工程注意：浮閘 eFlash 在結溫 ${this.state.junctionTemp}°C 下，熱發射效應導致電荷逸出加速（加速因子 AF 約 ${p.af >= 1e3 ? p.af.toExponential(1) : Math.round(p.af)} 倍）。資料留存壽命降至約 ${p.lifetimeYears >= 1 ? p.lifetimeYears.toFixed(1) + ' 年' : (p.lifetimeYears * 8760).toFixed(0) + ' 小時'}。在功率開關裸晶高溫合封應用中，建議將 eFlash 配置於較低溫之微控制器晶粒，或評估高溫耐受型 NVM。`;
         verdictEn = `Engineering Caution: Floating-gate eFlash at ${this.state.junctionTemp}°C exhibits accelerated thermionic charge emission (AF ~ ${p.af >= 1e3 ? p.af.toExponential(1) : Math.round(p.af)}x), reducing retention to ~${p.lifetimeYears >= 1 ? p.lifetimeYears.toFixed(1) + ' yr' : (p.lifetimeYears * 8760).toFixed(0) + ' hrs'}. For high-Tj power co-packaging, eFlash should be located on cooler MCU dies or replaced with high-T tolerant NVM.`;
@@ -612,8 +567,8 @@ export class AutomotiveHighTempSicGanSimulator {
         verdictZh = `架構預警：STT-MRAM 在結溫 ${this.state.junctionTemp}°C 下逼近超順磁臨界，熱能障因數 Δ 降至 ${p.deltaBarrier !== null ? p.deltaBarrier.toFixed(0) : '臨界'}，隨機熱反轉誤碼率上升至 ${p.ber.toExponential(1)}。需額外強固 ECC 或限制在 160°C 以下工作環境。`;
         verdictEn = `Architectural Warning: STT-MRAM approaches superparamagnetic boundary at ${this.state.junctionTemp}°C, with thermal stability factor Δ dropping to ${p.deltaBarrier !== null ? p.deltaBarrier.toFixed(0) : 'marginal'} and BER climbing to ${p.ber.toExponential(1)}. Requires aggressive ECC or temperature throttling.`;
       } else {
-        verdictZh = `設計評估合格：${p.tech.nameZh} 於 ${this.state.junctionTemp}°C 結溫與 ${this.state.busVoltage}V 高壓環境下，保持穩定之 ${p.senseMarginUa.toFixed(1)} μA 差動感測裕度。DESAT 保護讀出延遲約 ${Math.round(p.desatLatencyNs)} ns，遠快於 1~2 μs 功率短路安全耐受時間 (SCWT)。`;
-        verdictEn = `Design Qualified: ${p.tech.nameEn} maintains robust differential sense margin of ${p.senseMarginUa.toFixed(1)} μA at ${this.state.junctionTemp}°C and ${this.state.busVoltage}V. DESAT trip readout latency is approximately ${Math.round(p.desatLatencyNs)} ns, well within the 1~2 μs short-circuit withstand time (SCWT).`;
+        verdictZh = `${level.zh}：${p.tech.nameZh} 於 ${this.state.junctionTemp}°C 結溫與 ${this.state.busVoltage}V 下，差動感測裕度為 ${p.senseMarginUa.toFixed(1)} μA（判定線 8 μA，比圖上 5 μA 的 DESAT 觸發門檻多留裕度）。DESAT 保護讀出延遲約 ${Math.round(p.desatLatencyNs)} ns，短於 1~2 μs 的功率短路耐受時間 (SCWT)。資料留存要另看上方的壽命估計。`;
+        verdictEn = `${level.en}: ${p.tech.nameEn} has a differential sense margin of ${p.senseMarginUa.toFixed(1)} μA (judged at 8 μA, which leaves room above the 5 μA DESAT trip line in the chart) at ${this.state.junctionTemp}°C and ${this.state.busVoltage}V. DESAT trip readout latency is about ${Math.round(p.desatLatencyNs)} ns, shorter than the 1~2 μs short-circuit withstand time (SCWT). Data retention is covered by the lifetime estimate above.`;
       }
 
       vDesc.innerHTML = `<span data-lang="zh">${verdictZh}</span><span data-lang="en">${verdictEn}</span>`;
@@ -711,7 +666,7 @@ export class AutomotiveHighTempSicGanSimulator {
 
     ctx.fillStyle = '#dc2626';
     ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText('AEC-Q100 15yr Limit', '15 年門檻 (AEC-Q100)'), padLeft + plotW - 120, line15Y - 4);
+    ctx.fillText(chartText('15 yr reference', '15 年參考線'), padLeft + plotW - 120, line15Y - 4);
 
     // Plot curves for current tech
     const T_base_K = 125 + 273.15;
@@ -750,7 +705,7 @@ export class AutomotiveHighTempSicGanSimulator {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(`@${this.state.junctionTemp}°C: ${p.lifetimeYears >= 1 ? p.lifetimeYears.toFixed(1) + 'y' : (p.lifetimeYears * 8760).toFixed(0) + 'h'}`, Math.min(w - 140, curX + 10), curY - 6);
+    ctx.fillText(`@${this.state.junctionTemp}°C: ${p.lifetimeYears >= 100 ? '>100y' : p.lifetimeYears >= 1 ? p.lifetimeYears.toFixed(1) + 'y' : (p.lifetimeYears * 8760).toFixed(0) + 'h'}`, Math.min(w - 140, curX + 10), curY - 6);
   }
 
   renderCanvasSense(p) {

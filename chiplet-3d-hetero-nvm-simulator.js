@@ -598,7 +598,7 @@ export function initChipletHeteroSimulator(containerId) {
 
       verdictEl.innerHTML = `
         <div style="font-weight: 700; margin-bottom: 4px; color: ${metrics.packagingScore >= 80 ? '#047857' : (metrics.packagingScore >= 55 ? '#b45309' : '#b91c1c')}">
-          ${metrics.verdictStatus === 'OPTIMAL' ? (lang === 'zh' ? '✓ 異質整合熱應力與互連合格 (3D Packaging Optimal)' : '✓ 3D Packaging Qualified & Optimal') :
+          ${metrics.verdictStatus === 'OPTIMAL' ? (lang === 'zh' ? '✓ 在這組假設下，溫度與應力都在門檻內' : '✓ Temperature and stress within thresholds under these assumptions') :
             (metrics.verdictStatus === 'MARGINAL' ? (lang === 'zh' ? '⚠ 接近熱應力臨界點 (Marginal Thermal Stress)' : '⚠ Marginal Thermal-Mechanical Boundary') :
              (lang === 'zh' ? '✗ 界面剝離或熱失控高風險 (Critical Delamination Risk)' : '✗ Critical Delamination & Thermal Failure Risk'))}
         </div>

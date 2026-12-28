@@ -2,9 +2,847 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "7fde8bcee23532aace9a7bb9665ff280d8119d7f",
+  "baseCommit": "649974a482c5915c034d4026e12a0d8ea359b5e9",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "data/offline-manifest.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "space-radiation-hardening-simulator.js",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "data/offline-manifest.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-js-syntax.mjs",
+        "space-radiation-hardening-simulator.js",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "改過的試算器與新增的共用設定都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "試算模型",
+      "kind": "command",
+      "command": [
+        "node",
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "targets": [
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "space-radiation-hardening-simulator.js",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "tests/test-physics-robustness.test.mjs",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "space-radiation-hardening-simulator.js",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "tests/test-physics-robustness.test.mjs",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "核准的數值改正生效，其他公式與數值不變。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-retired-claims.mjs",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-retired-claims.mjs",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "試算器不再寫成符合標準或實測；AntiFuse 假設與種子長度固定。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "圖表文字（Chromium）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "chromium"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chart-labels.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-chart-text.mjs",
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "改過的圖上文字在手機與桌面都沒有切掉或疊住。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 480
+    },
+    {
+      "id": "圖表文字（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "webkit"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chart-labels.js",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-chart-text.mjs",
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "同一檢查在 iPhone 使用的 WebKit 引擎再跑一次。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 480
+    },
+    {
+      "id": "最新模型匯出",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證最新模型匯出.mjs"
+      ],
+      "targets": [
+        "scripts/驗證最新模型匯出.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "cpo-siph-nvm-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "specialty-nvm.html",
+        "teaching-model-shared.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "cpo-siph-nvm-simulator.js",
+        "deep-space-sel-retention-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證最新模型匯出.mjs",
+        "specialty-nvm.html",
+        "teaching-model-shared.js"
+      ],
+      "reason": "矽光子與深空的匯出內容與新的共用假設一致。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "特種製程匯出",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證特種製程匯出.mjs"
+      ],
+      "targets": [
+        "scripts/驗證特種製程匯出.mjs"
+      ],
+      "changes": [
+        "chiplet-ucie-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "chiplet-ucie-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證特種製程匯出.mjs",
+        "specialty-nvm.html"
+      ],
+      "reason": "特種製程試算器的操作與匯出仍正常。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "續審匯出邊界",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證續審匯出邊界.mjs"
+      ],
+      "targets": [
+        "scripts/驗證續審匯出邊界.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證續審匯出邊界.mjs",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js"
+      ],
+      "reason": "3D 垂直記憶體改用 µs 顯示後，匯出仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "穿隧與高溫模型",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證穿隧與高溫模型契約.mjs"
+      ],
+      "targets": [
+        "scripts/驗證穿隧與高溫模型契約.mjs"
+      ],
+      "changes": [
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-nvm.html",
+        "teaching-model-shared.js"
+      ],
+      "inputs": [
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-nvm.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證穿隧與高溫模型契約.mjs",
+        "teaching-model-shared.js"
+      ],
+      "reason": "高溫功率元件試算的畫面與模型一致。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "模型數值複製",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證模型數值複製.mjs"
+      ],
+      "targets": [
+        "scripts/驗證模型數值複製.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
+        "chiplet-ucie-nvm-simulator.js",
+        "iot-mcu-envm.html",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
+        "chiplet-ucie-nvm-simulator.js",
+        "iot-mcu-envm.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證模型數值複製.mjs",
+        "specialty-nvm.html"
+      ],
+      "reason": "評級改字後，複製按鈕仍複製畫面上的值。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "scripts/check-bilingual-purity.mjs",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的頁面維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "站內路由與連結",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/check-site-ia.mjs",
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的頁面，站內連結與錨點仍然有效。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "data/offline-manifest.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "ai-nvm-opportunities.html",
+        "automotive-asild-ecc-simulator.js",
+        "automotive-blackbox-journal-calculator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-high-temp-sic-gan-simulator.js",
+        "automotive-load-dump-clamp-simulator.js",
+        "automotive-mission-profile.js",
+        "automotive-nvm.html",
+        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-optical-trim-simulator.js",
+        "cpo-siph-nvm-simulator.js",
+        "cryo-cmos-quantum-nvm-simulator.js",
+        "cu-cu-hybrid-bonding-stress-simulator.js",
+        "cxl-memory-pooling-simulator.js",
+        "data/offline-manifest.js",
+        "deep-space-sel-retention-simulator.js",
+        "ev-bms-cmti-isolation-journal-simulator.js",
+        "hbm4-base-die-repair-probe-simulator.js",
+        "hybrid-bonding-tsv-kgd-simulator.js",
+        "iot-energy-tradeoff-calculator.js",
+        "iot-mcu-envm.html",
+        "ip-architect-arrhenius-auto-extrapolator.js",
+        "memory-evidence.html",
+        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "pqc-hardware-rot-ledger-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/build-offline-manifest.mjs",
+        "security-assurance.html",
+        "space-radiation-hardening-simulator.js",
+        "specialty-nvm.html",
+        "subthreshold-lowvoltage-nvm-simulator.js",
+        "teaching-model-shared.js",
+        "technology-comparison.html",
+        "vertical-3d-nvm-simulator.js",
+        "wafer-cost-tco-calculator.js"
+      ],
+      "reason": "新增的共用設定與改過的檔案都已收進離線清單。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "版本號與發布設定一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "版本、來源提交與成品指紋一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

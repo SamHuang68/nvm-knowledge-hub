@@ -1,4 +1,12 @@
 import { chartText } from './chart-labels.js';
+import { THRESHOLD_LABELS } from './teaching-model-shared.js';
+
+const REPAIR_RATING_LABELS = {
+  'OPTIMAL': THRESHOLD_LABELS.above,
+  'TIER-1 EXCELLENCE': THRESHOLD_LABELS.above,
+  'SUB-OPTIMAL RECOVERY': { zh: '良率改善低於 15%', en: 'Yield gain below 15%' },
+  'PIN OVERFLOW / HIGH RISK': { zh: '針數超過探針卡能力', en: 'Pin count exceeds the probe card' }
+};
 /**
  * @file hbm4-base-die-repair-probe-simulator.js
  * @description First-principles simulator for HBM4 logic base die stacked compound yield,
@@ -801,7 +809,8 @@ export function initHbm4ProbeSimulator(rootSelector = '#hbm4-repair-probe-simula
     if (outExposure) outExposure.textContent = `${metrics.hbmExposureIndex.toFixed(0)} %`;
 
     if (outRating) {
-      outRating.textContent = metrics.systemRating;
+      const label = REPAIR_RATING_LABELS[metrics.systemRating];
+      outRating.textContent = isZh ? label.zh : label.en;
       outRating.style.color = metrics.ratingColor;
     }
 

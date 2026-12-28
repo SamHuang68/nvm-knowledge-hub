@@ -126,6 +126,12 @@ export const RAD_NVM_TECHS = {
   }
 };
 
+const RADIATION_CHECK_LABELS = {
+  SPACE_HIGH_RADIATION_ROBUST: { zh: '高於門檻', en: 'Above the threshold' },
+  RESTRICTED_RAD_TOLERANT: { zh: '劑量在門檻內，但有位元翻轉', en: 'Dose within threshold, but upsets occur' },
+  MISSION_FAILURE_LETHAL: { zh: '低於門檻', en: 'Below the threshold' }
+};
+
 /**
  * Calculates radiation tolerance metrics based on analytical and empirical models.
  *
@@ -204,14 +210,14 @@ export function calculateRadMetrics(params = {}) {
   const isTidSurvived = dose <= tech.tidTolerateKrad;
   const isLetSurvived = letVal <= tech.letThreshold || tech.sigmaSat === 0;
 
-  let assuranceRating = 'CLASS_S_SPACE_QUALIFIED';
+  let assuranceRating = ''; // 內部代碼；畫面顯示 RADIATION_CHECK_LABELS
   let verdictZh = '';
   let verdictEn = '';
 
   if (tech.id === 'antifuse_ohmic') {
     assuranceRating = 'SPACE_HIGH_RADIATION_ROBUST';
-    verdictZh = `【極限高抗輻架構】${tech.nameZh} 採用共價/金屬化歐姆導電微絲，在 ${dose.toFixed(0)} krad(Si) 累積輻照下感測裕度維持 ${remainingMarginMv.toFixed(1)} mV（留存率 ${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}%）。微絲本體無儲存電荷，對電離電荷洩漏具備天然物理抗性；巨集周邊 CMOS 感測電路在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 下預估軌道失效率僅約 ${orbitFitPerMbit.toFixed(4)} FIT/Mbit（遠低於電荷型記憶體），適合深空與高軌道航太任務。`;
-    verdictEn = `[High-Radiation Robust Architecture] ${tech.nameEn} utilizes permanent ohmic microfilaments, preserving ${remainingMarginMv.toFixed(1)} mV sense margin (${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}% retention) at ${dose.toFixed(0)} krad(Si) TID. The filament body carries no trapped charge, preventing ionization charge loss. Macro peripheral CMOS readout exhibits an estimated orbital failure rate of only ~${orbitFitPerMbit.toFixed(4)} FIT/Mbit at LET = ${letVal.toFixed(1)} MeV·cm²/mg, suitable for deep-space and high-orbit missions.`;
+    verdictZh = `【極限高抗輻架構】${tech.nameZh} 採用共價/金屬化歐姆導電微絲，在 ${dose.toFixed(0)} krad(Si) 累積輻照下感測裕度維持 ${remainingMarginMv.toFixed(1)} mV（留存率 ${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}%）。微絲本體無儲存電荷，對電離電荷洩漏具備天然物理抗性；巨集周邊 CMOS 感測電路在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 下預估軌道失效率僅約 ${orbitFitPerMbit.toFixed(4)} FIT/Mbit（遠低於電荷型記憶體）。能否用於太空任務，要看具名元件的輻射測試。`;
+    verdictEn = `[High-Radiation Robust Architecture] ${tech.nameEn} utilizes permanent ohmic microfilaments, preserving ${remainingMarginMv.toFixed(1)} mV sense margin (${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}% retention) at ${dose.toFixed(0)} krad(Si) TID. The filament body carries no trapped charge, preventing ionization charge loss. Macro peripheral CMOS readout exhibits an estimated orbital failure rate of only ~${orbitFitPerMbit.toFixed(4)} FIT/Mbit at LET = ${letVal.toFixed(1)} MeV·cm²/mg. Use in space depends on radiation testing of the named part.`;
   } else if (!isTidSurvived || remainingMarginMv < 50) {
     assuranceRating = 'MISSION_FAILURE_LETHAL';
     verdictZh = `【任務致命失效警告】${tech.nameZh} 在累積劑量 ${dose.toFixed(0)} krad(Si) 下發生嚴重輻射退化，感測裕度暴跌至 ${remainingMarginMv.toFixed(1)} mV（閾值電壓漂移 ${deltaVthMv.toFixed(1)} mV）。${tech.isChargeBased ? '浮閘俘獲電荷完全流失，引發大規模硬崩潰與代碼錯亂。' : '周邊讀寫電路已遭電離破壞。'}`;
@@ -541,8 +547,11 @@ export function initRadSimulator() {
     if (outCross) outCross.textContent = metrics.seuCrossSection === 0 ? (document.documentElement.lang.startsWith('zh') ? '0（模型設定）' : '0 (model setting)') : metrics.seuCrossSection.toExponential(2);
     if (outFit) outFit.textContent = metrics.orbitFitPerMbit.toFixed(1) + ' FIT';
     if (outRating) {
-      outRating.textContent = metrics.assuranceRating;
-      outRating.style.color = metrics.assuranceRating.includes('IMMUNE') || metrics.assuranceRating.includes('SPACE') ? '#047857' : '#dc2626';
+      const label = metrics.assuranceRating === 'RESTRICTED_RAD_TOLERANT' && metrics.seuCrossSection === 0
+        ? { zh: '劑量在門檻內', en: 'Dose within threshold' }
+        : RADIATION_CHECK_LABELS[metrics.assuranceRating];
+      outRating.innerHTML = `<span data-lang="zh">${label.zh}</span><span data-lang="en">${label.en}</span>`;
+      outRating.style.color = metrics.assuranceRating.includes('SPACE') ? '#047857' : '#dc2626';
     }
 
     if (outVerdict) {

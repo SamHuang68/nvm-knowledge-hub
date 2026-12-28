@@ -39,11 +39,11 @@ export const PQC_ALGORITHMS = {
     securityCategory: 1,
     rawPrivateKeyBytes: 1632,
     rawPublicKeyBytes: 800,
-    seedBytes: 32, // 256-bit seed (d, z)
+    seedBytes: 64, // d 與 z 各 32 bytes（FIPS 203）
     polyDimensionK: 2,
     polyDegreeN: 256,
-    descriptionZh: 'NIST 第 1 安全等級（等同 AES-128）。原生私鑰 1,632 Bytes，透過種子衍生僅需 32 Bytes OTP。',
-    descriptionEn: 'NIST Category 1 (AES-128 equiv). Raw private key: 1,632 Bytes; seed derivation requires only 32 Bytes OTP.'
+    descriptionZh: 'NIST 第 1 安全等級（等同 AES-128）。原生私鑰 1,632 Bytes，透過種子衍生需要 64 Bytes OTP。',
+    descriptionEn: 'NIST Category 1 (AES-128 equiv). Raw private key: 1,632 Bytes; seed derivation requires 64 Bytes OTP.'
   },
   ml_kem_768: {
     id: 'ml_kem_768',
@@ -53,11 +53,11 @@ export const PQC_ALGORITHMS = {
     securityCategory: 3,
     rawPrivateKeyBytes: 2400,
     rawPublicKeyBytes: 1184,
-    seedBytes: 32,
+    seedBytes: 64, // d 與 z 各 32 bytes（FIPS 203）
     polyDimensionK: 3,
     polyDegreeN: 256,
-    descriptionZh: 'NIST 第 3 安全等級（商用首選基準）。原生私鑰 2,400 Bytes，種子衍生節省 98.7% 儲存空間。',
-    descriptionEn: 'NIST Category 3 (Commercial benchmark). Raw private key: 2,400 Bytes; seed derivation achieves 98.7% area reduction.'
+    descriptionZh: 'NIST 第 3 安全等級（商用首選基準）。原生私鑰 2,400 Bytes，種子衍生節省 97.3% 儲存空間。',
+    descriptionEn: 'NIST Category 3 (Commercial benchmark). Raw private key: 2,400 Bytes; seed derivation achieves 97.3% area reduction.'
   },
   ml_kem_1024: {
     id: 'ml_kem_1024',
@@ -95,12 +95,18 @@ export const PQC_ALGORITHMS = {
     securityCategory: 5,
     rawPrivateKeyBytes: 4896,
     rawPublicKeyBytes: 2592,
-    seedBytes: 64,
+    seedBytes: 32, // 256-bit seed xi（FIPS 204）
     polyDimensionK: 8,
     polyDegreeN: 256,
     descriptionZh: 'NIST 最高等級後量子簽章。原生私鑰接近 5KB (4,896 Bytes)，若無種子展開將難以整合於邊緣晶片。',
     descriptionEn: 'NIST Highest Assurance Signature. Raw key approaches 5KB (4,896 Bytes); seed expansion is vital for edge silicon.'
   }
+};
+
+const STORAGE_METHOD_LABELS = {
+  TOP_TIER_PQC_SECURITY: { zh: '只存種子＋遮罩', en: 'Seed only, masked' },
+  STANDARD_SEED_EXPANSION: { zh: '只存種子，未遮罩', en: 'Seed only, unmasked' },
+  CRITICAL_AREA_PENALTY: { zh: '存完整私鑰，面積較大', en: 'Full private key, larger area' }
 };
 
 /**
@@ -146,26 +152,26 @@ export function calculatePqcStorageMetrics(params = {}) {
   let mtdTraces = baseMtd * Math.pow(10, 1.8 * maskingOrder);
 
   if (isSeedExpansion) {
-    // Reading 32B seed with twin-cell balanced differential macro
+    // Reading the 32B or 64B seed with twin-cell balanced differential macro
     mtdTraces *= twinCellFactor;
   } else {
     // Reading 2KB~4KB raw key creates huge power traces and wide exposure surface
     mtdTraces *= 0.25;
   }
 
-  // 4. Rating & Architectural Verdict
-  let securityRating = 'FIPS_203_COMPLIANT_EXCELLENT';
+  // 4. Storage method & verdict（securityRating 是內部代碼，畫面顯示 STORAGE_METHOD_LABELS）
+  let securityRating = '';
   let verdictZh = '';
   let verdictEn = '';
 
   if (isSeedExpansion) {
     securityRating = maskingOrder >= 1 ? 'TOP_TIER_PQC_SECURITY' : 'STANDARD_SEED_EXPANSION';
-    verdictZh = `【混合分層種子架構優化】${algo.nameZh} 採用 0-Mask AntiFuse 存儲 ${algo.seedBytes} Bytes 根種子，相較於直接存放 ${algo.rawPrivateKeyBytes.toLocaleString()} Bytes 原生私鑰，非揮發性記憶體面積縮減 ${areaReductionRatio.toFixed(1)} 倍（節省 ${storageSavedPct.toFixed(1)}% 儲存空間）。結合 ${maskingOrder} 階遮罩與差動讀取，DPA 破解採樣門檻預估達 ${mtdTraces.toExponential(2)} 次（模型估算值），符合 FIPS 203/204 演算法種子規格，並為 FIPS 140-3 密碼模組實體安全評估提供硬體基礎。`;
-    verdictEn = `[Tiered Hybrid Seed Architecture] ${algo.nameEn} secures a ${algo.seedBytes}-byte root seed via 0-Mask AntiFuse, shrinking non-volatile memory footprint by ${areaReductionRatio.toFixed(1)}x (${storageSavedPct.toFixed(1)}% savings) vs ${algo.rawPrivateKeyBytes.toLocaleString()} bytes raw storage. Combined with order-${maskingOrder} masking and differential sensing, modeled DPA MTD reaches ${mtdTraces.toExponential(2)} traces (modeled estimate), satisfying FIPS 203/204 seed specifications and providing a hardware foundation for FIPS 140-3 module physical security evaluation.`;
+    verdictZh = `【混合分層種子架構優化】${algo.nameZh} 採用 0-Mask AntiFuse 存儲 ${algo.seedBytes} Bytes 根種子，相較於直接存放 ${algo.rawPrivateKeyBytes.toLocaleString()} Bytes 原生私鑰，非揮發性記憶體面積縮減 ${areaReductionRatio.toFixed(1)} 倍（節省 ${storageSavedPct.toFixed(1)}% 儲存空間）。結合 ${maskingOrder} 階遮罩與差動讀取，DPA 破解採樣門檻預估達 ${mtdTraces.toExponential(2)} 次（模型估算值），種子長度依 FIPS 203/204；模組是否符合 FIPS 140-3 要另外送驗。`;
+    verdictEn = `[Tiered Hybrid Seed Architecture] ${algo.nameEn} secures a ${algo.seedBytes}-byte root seed via 0-Mask AntiFuse, shrinking non-volatile memory footprint by ${areaReductionRatio.toFixed(1)}x (${storageSavedPct.toFixed(1)}% savings) vs ${algo.rawPrivateKeyBytes.toLocaleString()} bytes raw storage. Combined with order-${maskingOrder} masking and differential sensing, modeled DPA MTD reaches ${mtdTraces.toExponential(2)} traces (modeled estimate), with the seed length taken from FIPS 203/204; FIPS 140-3 conformity requires separate module validation.`;
   } else {
     securityRating = 'CRITICAL_AREA_PENALTY';
-    verdictZh = `【原生私鑰全儲存瓶頸】${algo.nameZh} 採用全容量 eNVM 存儲 ${algo.rawPrivateKeyBytes.toLocaleString()} Bytes 多項式密鑰，矽面積開銷高達 ${rawSiliconAreaUm2.toFixed(1)} μm²。大容量密鑰連續讀出使側信道功耗軌跡大幅暴露，DPA 洩漏採樣次數降至 ${mtdTraces.toExponential(2)} 次，強烈建議改採 256-bit 主種子衍生架構。`;
-    verdictEn = `[Raw Key Storage Penalty] ${algo.nameEn} directly stores ${algo.rawPrivateKeyBytes.toLocaleString()} bytes in on-chip eNVM, incurring massive ${rawSiliconAreaUm2.toFixed(1)} μm² silicon overhead. Prolonged multi-kilobyte readout exposes wide side-channel signatures, dropping DPA MTD to ${mtdTraces.toExponential(2)} traces; tiered seed expansion is strongly recommended.`;
+    verdictZh = `【原生私鑰全儲存瓶頸】${algo.nameZh} 採用全容量 eNVM 存儲 ${algo.rawPrivateKeyBytes.toLocaleString()} Bytes 多項式密鑰，矽面積開銷高達 ${rawSiliconAreaUm2.toFixed(1)} μm²。大容量密鑰連續讀出使側信道功耗軌跡大幅暴露，DPA 洩漏採樣次數降至 ${mtdTraces.toExponential(2)} 次，建議改為只存 ${algo.seedBytes} Bytes 種子，需要時再展開。`;
+    verdictEn = `[Raw Key Storage Penalty] ${algo.nameEn} directly stores ${algo.rawPrivateKeyBytes.toLocaleString()} bytes in on-chip eNVM, incurring massive ${rawSiliconAreaUm2.toFixed(1)} μm² silicon overhead. Prolonged multi-kilobyte readout exposes wide side-channel signatures, dropping DPA MTD to ${mtdTraces.toExponential(2)} traces; storing only the ${algo.seedBytes}-byte seed and expanding it on demand avoids this.`;
   }
 
   return {
@@ -468,8 +474,9 @@ export function initPqcStorageSimulator() {
     if (outSavings) outSavings.textContent = metrics.areaReductionRatio.toFixed(1) + 'x (' + metrics.storageSavedPct.toFixed(1) + '%)';
     if (outMtd) outMtd.textContent = metrics.mtdTraces.toExponential(2);
     if (outRating) {
-      outRating.textContent = metrics.securityRating;
-      outRating.style.color = metrics.securityRating.includes('TOP') || metrics.securityRating.includes('COMPLIANT') ? '#047857' : '#dc2626';
+      const label = STORAGE_METHOD_LABELS[metrics.securityRating];
+      outRating.innerHTML = `<span data-lang="zh">${label.zh}</span><span data-lang="en">${label.en}</span>`;
+      outRating.style.color = metrics.securityRating.includes('TOP') ? '#047857' : '#dc2626';
     }
 
     if (outVerdict) {

@@ -87,13 +87,13 @@ export function calculateEvBmsLogging(params = {}) {
   const rawLatencyMs = (wordsToWrite * profile.writeLatencyMs);
   const emergencyFreezeLatencyMs = Number(rawLatencyMs.toFixed(3));
 
-  // 4. ISO 26262 ASIL-D Compliance Verdict
+  // 4. 門檻檢查：CMTI 裕度與 2 ms 快照時間
   let asilVerdictZh = '';
   let asilVerdictEn = '';
 
   if (isCmtiSafe && emergencyFreezeLatencyMs <= 2.0 && profile.asilDQualified) {
-    asilVerdictZh = 'ASIL-D 滿分適配：在 800V SiC 高頻開關下具備充裕 CMTI 裕度，且於 2ms 斷電緩衝期內完成全電芯黑盒子快照寫入。';
-    asilVerdictEn = 'ASIL-D Fully Compliant: Robust CMTI margin under 800V SiC transients; completes full freeze-frame write within 2ms crash buffer.';
+    asilVerdictZh = `在這組假設下達到門檻：CMTI 裕度 ${cmtiMarginRatio} 倍，並在 2 ms 內寫完快照。`;
+    asilVerdictEn = `Meets the threshold under these assumptions: ${cmtiMarginRatio}× CMTI margin, and the snapshot is written within 2 ms.`;
   } else if (!isCmtiSafe) {
     asilVerdictZh = 'CMTI 噪聲溢出：高頻瞬態位移電流可能干擾寫入電荷幫浦，需額外差分隔離濾波器以防位元損壞。';
     asilVerdictEn = 'CMTI Margin Exhausted: High displacement current risks disturbing write pump; requires galvanic differential filtering.';

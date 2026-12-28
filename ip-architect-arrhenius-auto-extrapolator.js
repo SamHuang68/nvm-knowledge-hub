@@ -122,19 +122,19 @@ export function calculateArrheniusRetention(params = {}) {
     ? Number(projectedRetentionYrs.toFixed(2))
     : Number(projectedRetentionYrs.toPrecision(2));
 
-  // Automotive AEC-Q100 compliance judgment (Grade 0: 150°C, Grade 1: 125°C)
+  // 只和模型年數比較，不判定 AEC-Q100 等級
   let aecGradeVerdictZh = '';
   let aecGradeVerdictEn = '';
 
   if (projectedRetentionYrs >= 15 && profile.smtReflowImmunity) {
-    aecGradeVerdictZh = '完整合規：超越 AEC-Q100 Grade 0（150°C/15年）並完全耐受 260°C SMT 迴焊。';
-    aecGradeVerdictEn = 'Fully Compliant: Exceeds AEC-Q100 Grade 0 (150°C/15yr) with 260°C SMT reflow immunity.';
+    aecGradeVerdictZh = '模型估計在 15 年以上；資格與回焊能力看具名 IP 的報告。';
+    aecGradeVerdictEn = 'Model estimate is above 15 years; check the named IP report for qualification and reflow.';
   } else if (projectedRetentionYrs >= 10) {
-    aecGradeVerdictZh = '條件符合：滿足 AEC-Q100 Grade 1（125°C）要求；高溫迴焊後需驗證浮閘電荷漂移。';
-    aecGradeVerdictEn = 'Conditional: Meets AEC-Q100 Grade 1 (125°C); verify floating gate charge drift post-reflow.';
+    aecGradeVerdictZh = '模型估計在 10 年以上；高溫迴焊後需驗證電荷漂移。';
+    aecGradeVerdictEn = 'Model estimate is above 10 years; verify charge drift after reflow.';
   } else {
-    aecGradeVerdictZh = '高溫受限：高溫下活化能退化劇烈，無法維持 10 年車規壽命，需降額或限制於座艙 Grade 2/3。';
-    aecGradeVerdictEn = 'Thermal Limit: Severe Arrhenius degradation under hood; restricted to cabin Grade 2/3.';
+    aecGradeVerdictZh = '模型估計低於 10 年；需降低溫度或改用其他技術。';
+    aecGradeVerdictEn = 'Model estimate is below 10 years; lower the temperature or use another technology.';
   }
 
   return {
