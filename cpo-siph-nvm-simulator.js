@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -278,7 +279,7 @@ export function calculateCpoSiphMetrics(params = {}) {
  */
 export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -391,16 +392,16 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     ctx.fill();
 
     // Text labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('1308nm', padLeft, height - 10);
     ctx.fillText('1310nm', padLeft + plotW * 0.5 - 18, height - 10);
     ctx.fillText('1312nm', padLeft + plotW - 36, height - 10);
 
     ctx.fillStyle = '#0284c7';
-    ctx.fillText('Cold (25°C)', padLeft + 6, padTop + 14);
+    ctx.fillText(chartText('Cold (25°C)', '低溫 (25°C)'), padLeft + 6, padTop + 14);
     ctx.fillStyle = '#e11d48';
-    ctx.fillText(`Hot (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`, padLeft + 80, padTop + 14);
+    ctx.fillText(chartText(`Hot (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`, `高溫 (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`), padLeft + 80, padTop + 14);
 
   } else {
     // Mode 2: Laser Power vs Junction Temp & Arrhenius Retention
@@ -442,14 +443,14 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('20mW', padLeft, height - 10);
-    ctx.fillText('100mW (Laser/Ch)', padLeft + plotW * 0.4, height - 10);
+    ctx.fillText(chartText('100mW (Laser/Ch)', '100mW（每通道雷射）'), padLeft + plotW * 0.4, height - 10);
     ctx.fillText('200mW', padLeft + plotW - 32, height - 10);
 
     ctx.fillStyle = '#d97706';
-    ctx.fillText(`Junction Temp: ${metrics.junctionTempC.toFixed(1)}°C (Retention ~ ${metrics.estimatedRetentionYears.toFixed(1)} yrs)`, padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Junction Temp: ${metrics.junctionTempC.toFixed(1)}°C (Retention ~ ${metrics.estimatedRetentionYears.toFixed(1)} yrs)`, `接面溫度：${metrics.junctionTempC.toFixed(1)}°C（留存約 ${metrics.estimatedRetentionYears.toFixed(1)} 年）`), padLeft + 6, padTop + 14);
   }
 
   ctx.restore();

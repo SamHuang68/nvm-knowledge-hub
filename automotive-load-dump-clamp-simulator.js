@@ -22,6 +22,7 @@
 /**
  * Automotive power rail load dump transient pulse presets.
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const LOAD_DUMP_PRESETS = Object.freeze({
   iso16750_pulse5a_unsuppressed: {
     id: "iso16750_pulse5a_unsuppressed",
@@ -226,7 +227,7 @@ export function calculateAutomotiveLoadDumpClamp(params = {}) {
  */
 export function drawLoadDumpClampCanvas(canvas, metrics, mode = "transient") {
   if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   const rect = canvas.getBoundingClientRect();
   const width = (canvas.width = (rect.width || 420) * (window.devicePixelRatio || 1));
   const height = (canvas.height = 180 * (window.devicePixelRatio || 1));
@@ -306,7 +307,7 @@ export function drawLoadDumpClampCanvas(canvas, metrics, mode = "transient") {
 
     // Axis Labels
     ctx.fillStyle = "#475569";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText("0ms", plotX0, h - 20);
     ctx.fillText("100ms", plotX0 + 0.25 * (plotX1 - plotX0) - 10, h - 20);
     ctx.fillText("200ms", plotX0 + 0.50 * (plotX1 - plotX0) - 10, h - 20);
@@ -317,8 +318,8 @@ export function drawLoadDumpClampCanvas(canvas, metrics, mode = "transient") {
 
     // Callout badge
     ctx.fillStyle = "#0369a1";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Clamped: ${metrics.peakClampedV}V | Peak Current: ${metrics.peakClampCurrentA}A`, plotX0, 18);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Clamped: ${metrics.peakClampedV}V | Peak Current: ${metrics.peakClampCurrentA}A`, `箝位後：${metrics.peakClampedV}V | 峰值電流：${metrics.peakClampCurrentA}A`), plotX0, 18);
   } else {
     // Mode 2: Charge Pump Stages, Voltage Ripple & Breakdown Ceiling
     const plotX0 = 45;
@@ -337,8 +338,8 @@ export function drawLoadDumpClampCanvas(canvas, metrics, mode = "transient") {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#dc2626";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
-    ctx.fillText("Oxide Breakdown Limit (Vbd = 14.5V)", plotX0 + 5, plotYTop + 8);
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Oxide Breakdown Limit (Vbd = 14.5V)", "氧化層崩潰上限 (Vbd = 14.5V)"), plotX0 + 5, plotYTop + 8);
 
     // Charge pump multi-stage ramp waveform
     ctx.strokeStyle = metrics.isCompliant ? "#0284c7" : "#d97706";
@@ -367,8 +368,8 @@ export function drawLoadDumpClampCanvas(canvas, metrics, mode = "transient") {
 
     // Callout
     ctx.fillStyle = "#047857";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`VPP Target: 8.5V | Transient Stress: ${metrics.vPumpStressPeak}V | Margin: ${metrics.dielectricMarginPct}%`, plotX0, h - 14);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`VPP Target: 8.5V | Transient Stress: ${metrics.vPumpStressPeak}V | Margin: ${metrics.dielectricMarginPct}%`, `VPP 目標：8.5V | 瞬態應力：${metrics.vPumpStressPeak}V | 裕度：${metrics.dielectricMarginPct}%`), plotX0, h - 14);
   }
 }
 

@@ -15,6 +15,7 @@
  * Standards: NIST SP 800-90B, ISO/IEC 20897 (Physically Unclonable Functions)
  */
 
+import { labelledContext } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 'use strict';
@@ -142,7 +143,7 @@ export function initPufReconstructionSimulator(rootSelector = '#puf-reconstructi
 
   let ctx = null;
   if (canvas) {
-    ctx = canvas.getContext('2d');
+    ctx = labelledContext(canvas);
   }
 
   function drawDistributions(rawBer, eccThresholdPct) {
@@ -248,7 +249,7 @@ export function initPufReconstructionSimulator(rootSelector = '#puf-reconstructi
 
     // ECC Threshold Label
     ctx.fillStyle = '#dc2626';
-    ctx.font = '700 11px IBM Plex Mono, monospace';
+    ctx.font = '700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     ctx.fillText(T(`Model t/n = ${eccThresholdPct}%`, `模型 t/n = ${eccThresholdPct}%`), eccX, 12);
 
@@ -269,7 +270,7 @@ export function initPufReconstructionSimulator(rootSelector = '#puf-reconstructi
     ctx.stroke();
 
     ctx.fillStyle = '#64748b';
-    ctx.font = '10px IBM Plex Mono, monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let t = 0; t <= 70; t += 10) {
       const tx = getX(t);

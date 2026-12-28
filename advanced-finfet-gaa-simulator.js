@@ -1,3 +1,4 @@
+import { wrapChartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -220,20 +221,11 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
   const width = canvas.getBoundingClientRect().width || 600;
   const stacked = width < 760;
   const arch = simData.metrics.archType;
-  const wrapText = (text, maxWidth, font) => {
-    ctx.font = font;
-    const lines = []; let line = '';
-    for (const character of text) {
-      if (line && ctx.measureText(line + character).width > maxWidth) { lines.push(line); line = ''; }
-      line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
+  const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
   const title = lang === 'zh'
     ? '幾何與電場示意 · 教學預設'
     : 'Illustrative Geometry & Field · Teaching Preset';
-  const titleLines = wrapText(title, width - 24, '700 12px "IBM Plex Mono", monospace');
+  const titleLines = wrapText(title, width - 24, '700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace');
   const diagramLabels = arch === 'planar'
     ? [lang === 'zh' ? '矽基板 (Si Channel)' : 'Si Substrate', 'SiO2 / High-k (1D)', lang === 'zh' ? '金屬閘極 (Metal Gate)' : 'Metal Gate']
     : arch === 'finfet'
@@ -241,7 +233,7 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
       : [lang === 'zh' ? '3 層全環繞奈米片' : '3-Stack GAA NanoSheet'];
   const diagramScale = Math.min(1, (width - 24) / 240);
   const diagramTop = 24 + titleLines.length * 16;
-  const captionLines = stacked ? diagramLabels.flatMap(text => wrapText(text, width - 24, '10px "IBM Plex Mono", monospace')) : [];
+  const captionLines = stacked ? diagramLabels.flatMap(text => wrapText(text, width - 24, '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace')) : [];
   const metricX = stacked ? 12 : 335;
   const metricWidth = width - metricX - 12;
   const metrics = [
@@ -249,7 +241,7 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
     {text:lang === 'zh' ? `幾何角隅場強因子 κ: ${simData.metrics.cornerEnhanceFactor.toFixed(2)}× (${((simData.metrics.cornerEnhanceFactor - 1) * 100).toFixed(0)}% 增強)` : `Corner Field Crowding κ: ${simData.metrics.cornerEnhanceFactor.toFixed(2)}x (+${((simData.metrics.cornerEnhanceFactor - 1) * 100).toFixed(0)}%)`, fraction:Math.max(0.05, Math.min(1.0, (simData.metrics.cornerEnhanceFactor - 1.0) / 0.4)), color:'#ea580c'},
     {text:lang === 'zh' ? `假設電荷泵面積縮減: ${simData.metrics.areaSavingsPct}% (${simData.metrics.stagesCalc} 級試算；假設基準 5 級)` : `Assumed Pump Footprint Reduction: ${simData.metrics.areaSavingsPct}% (${simData.metrics.stagesCalc} estimated stages; assumed base 5)`, fraction:simData.metrics.areaSavingsPct / 100, color:'#10b981'},
     {text:lang === 'zh' ? `待機直接穿隧漏電 J_DT: ${simData.metrics.jdtTotalAcm2.toExponential(2)} A/cm² (@ ${simData.inputs.tempC}°C)` : `Standby Direct Tunneling J_DT: ${simData.metrics.jdtTotalAcm2.toExponential(2)} A/cm² (@ ${simData.inputs.tempC}°C)`}
-  ].map(metric => ({...metric, lines:wrapText(metric.text, metricWidth, '600 11px "IBM Plex Mono", monospace')}));
+  ].map(metric => ({...metric, lines:wrapText(metric.text, metricWidth, '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace')}));
   const metricTop = stacked ? diagramTop + 180 * diagramScale + captionLines.length * 14 + 24 : diagramTop + 10;
   const height = Math.ceil(Math.max(260, diagramTop + 180 * diagramScale + 16, metricTop + metrics.reduce((total, metric) => total + metric.lines.length * 15 + (metric.fraction === undefined ? 12 : 28), 0)));
   // 窄螢幕保留可辨識圖形，文字及全部數據改為上下排列並依實際字寬換行。
@@ -258,7 +250,7 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   ctx.resetTransform?.(); ctx.scale(dpr, dpr);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#0f172a'; ctx.font = '700 12px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f172a'; ctx.font = '700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace'; ctx.textAlign = 'left';
   titleLines.forEach((line, index) => ctx.fillText(line, 12, 20 + index * 16));
   ctx.save();
   ctx.translate(stacked ? (width - 240 * diagramScale) / 2 : 60, diagramTop);
@@ -274,7 +266,7 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
     ctx.fillStyle = '#e2e8f0'; // Si substrate
     ctx.fillRect(startX + 10, startY + 100, drawW - 20, 70);
     ctx.fillStyle = '#64748b';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     drawDiagramText(lang === 'zh' ? '矽基板 (Si Channel)' : 'Si Substrate', startX + 20, startY + 140);
 
     // Oxide layer
@@ -315,7 +307,7 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
     ctx.fill();
 
     ctx.fillStyle = '#b91c1c';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     drawDiagramText(lang === 'zh' ? `假設角隅增強 (+${((simData.metrics.cornerEnhanceFactor-1)*100).toFixed(0)}%)` : `Assumed Corner (+${((simData.metrics.cornerEnhanceFactor-1)*100).toFixed(0)}%)`, finX - 45, startY + 20);
     drawDiagramText(lang === 'zh' ? '3 閘極鰭片' : 'Tri-Gate Fin', finX - 8, startY + 90);
   } else {
@@ -355,16 +347,16 @@ export function drawFinfetGaaCanvas(canvas, simData, lang = 'zh') {
     });
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     drawDiagramText(lang === 'zh' ? '3 層全環繞奈米片' : '3-Stack GAA NanoSheet', nsX + 10, startY + 160);
   }
 
   ctx.restore();
-  ctx.font = '10px "IBM Plex Mono", monospace'; ctx.fillStyle = '#334155';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace'; ctx.fillStyle = '#334155';
   captionLines.forEach((line, index) => ctx.fillText(line, 12, diagramTop + 180 * diagramScale + 14 + index * 14));
   let metricY = metricTop;
   metrics.forEach(metric => {
-    ctx.fillStyle = '#334155'; ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#334155'; ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     metric.lines.forEach(line => { ctx.fillText(line, metricX, metricY); metricY += 15; });
     if (metric.fraction !== undefined) {
       ctx.fillStyle = '#e2e8f0'; ctx.fillRect(metricX, metricY, metricWidth, 12);

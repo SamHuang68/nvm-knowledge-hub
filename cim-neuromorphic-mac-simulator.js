@@ -1,3 +1,4 @@
+import { wrapChartText, chartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -313,19 +314,19 @@ export function drawCimMacCanvas(canvas, metrics, mode = 'crossbar_heatmap') {
     const gridCols = 16;
     const gridRows = 16;
     const paddingLeft = 40;
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const titleParts = isZh ? ['模型壓降示意', '（16×16）'] : ['ILLUSTRATIVE IR-DROP', 'MAP (16×16)'];
     const title = titleParts.join(isZh ? '' : ' ');
     const titleLines = ctx.measureText(title).width <= width - 16 ? [title] : titleParts;
     const paddingTop = titleLines.length > 1 ? 36 : 25;
     const gridWidth = width - 110;
-    const gridHeight = height - paddingTop - 25;
+    const gridHeight = height - paddingTop - 29;
     const cellW = gridWidth / gridCols;
     const cellH = gridHeight / gridRows;
 
     // Title / Kicker
     ctx.fillStyle = '#0284c7';
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     titleLines.forEach((line, index) => ctx.fillText(line, 8, 14 + index * 12));
 
     for (let r = 0; r < gridRows; r++) {
@@ -368,29 +369,29 @@ export function drawCimMacCanvas(canvas, metrics, mode = 'crossbar_heatmap') {
     ctx.stroke();
 
     ctx.fillStyle = '#475569';
-    ctx.font = '500 9px "IBM Plex Mono", monospace';
+    ctx.font = '500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText('V_bias: 0.8V', legendCardX + 5, legendCardY + 12);
-    ctx.fillText('Max IR-Drop:', legendCardX + 5, legendCardY + 30);
+    ctx.fillText(chartText('Max IR-Drop:', '最大 IR-Drop'), legendCardX + 5, legendCardY + 30);
     ctx.fillStyle = metrics.gradeColor;
-    ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText(`${metrics.worstCaseIrDropPct.toFixed(1)}%`, legendCardX + 5, legendCardY + 44);
 
     ctx.fillStyle = '#0284c7';
-    ctx.font = '500 9px "IBM Plex Mono", monospace';
-    ctx.fillText('Array SNR:', legendCardX + 5, legendCardY + 62);
+    ctx.font = '500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('Array SNR:', '陣列 SNR'), legendCardX + 5, legendCardY + 62);
     ctx.fillStyle = '#0f172a';
-    ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText(`${metrics.effectiveSnrDb.toFixed(1)} dB`, legendCardX + 5, legendCardY + 76);
 
     ctx.fillStyle = '#475569';
-    ctx.font = '500 8.5px "IBM Plex Mono", monospace';
-    ctx.fillText('Row Driver →', 2, paddingTop + 20);
-    ctx.fillText('Col ADC ↓', paddingLeft, height - 6);
+    ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    wrapChartText(ctx, chartText('Row Driver →', '列驅動 →'), paddingLeft - 6).forEach((line, i) => ctx.fillText(line, 2, paddingTop + 20 + i * 11));
+    ctx.fillText(chartText('Col ADC ↓', '行 ADC ↓'), paddingLeft, height - 4);
 
   } else {
     // Mode 2: Energy Efficiency (TOPS/W) vs Accuracy Retention Curve
     const padX = 45;
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const titleParts = isZh ? ['公式映射百分比與能效估算', '（線阻掃描）'] : ['MODEL % / TOPS/W', '(WIRE SWEEP)'];
     const title = titleParts.join(isZh ? '' : ' ');
     const titleLines = ctx.measureText(title).width <= width - 16 ? [title] : titleParts;
@@ -412,7 +413,7 @@ export function drawCimMacCanvas(canvas, metrics, mode = 'crossbar_heatmap') {
 
     // Grid lines & labels
     ctx.fillStyle = '#475569';
-    ctx.font = '500 8.5px "IBM Plex Mono", monospace';
+    ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText('100%', padX - 28, padY + 6);
     ctx.fillText('80%', padX - 24, padY + plotH * 0.4);
     ctx.fillText('60%', padX - 24, padY + plotH * 0.8);
@@ -460,7 +461,7 @@ export function drawCimMacCanvas(canvas, metrics, mode = 'crossbar_heatmap') {
 
     // Operating point label backdrop badge to prevent overlap with curve
     const opLabel = isZh ? `估算 ${metrics.energyEfficiencyTopsPerWatt.toFixed(1)} T/W (${metrics.retainedAccuracyPct.toFixed(1)}%)` : `Estimate: ${metrics.energyEfficiencyTopsPerWatt.toFixed(1)} T/W (${metrics.retainedAccuracyPct.toFixed(1)}%)`;
-    ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const opTextW = ctx.measureText(opLabel).width;
     const opBadgeX = Math.min(width - opTextW - 14, curX + 6);
     const opBadgeY = Math.max(padY + 4, curY - 18);

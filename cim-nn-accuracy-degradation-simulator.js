@@ -25,6 +25,7 @@
 /**
  * Neural Network workload presets and accuracy sensitivity profiles.
  */
+import { labelledContext } from './chart-labels.js';
 export const CIM_NN_WORKLOAD_PRESETS = Object.freeze({
   resnet50_imagenet: {
     id: "resnet50_imagenet",
@@ -268,7 +269,7 @@ export function calculateCimNnDegradation(params = {}) {
 export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
   if (!canvas || !canvas.getContext) return;
   const isZh = (window.HubLanguage?.get() || document.documentElement.lang || 'en').startsWith('zh');
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   const rect = canvas.getBoundingClientRect();
   const width = (canvas.width = (rect.width || 420) * (window.devicePixelRatio || 1));
   const height = (canvas.height = 180 * (window.devicePixelRatio || 1));
@@ -370,7 +371,7 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
 
     // X and Y axis labels
     ctx.fillStyle = "#475569";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText("1h", plotX0 - 6, h - 20);
     ctx.fillText("24h", plotX0 + 0.28 * (plotX1 - plotX0) - 8, h - 20);
     ctx.fillText("1mo", plotX0 + 0.57 * (plotX1 - plotX0) - 8, h - 20);
@@ -382,7 +383,7 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
 
     // Callout text
     ctx.fillStyle = "#0284c7";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     const calloutParts = isZh
       ? [`估算 ${metrics.realizedTop1Pct}%`, `(−${metrics.top1DropPct} 百分點)`]
       : [`Estimate ${metrics.realizedTop1Pct}%`, `(−${metrics.top1DropPct} pp)`];
@@ -426,13 +427,13 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#475569";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(isZh ? "−3σ 示意" : "−3σ model", plotX0, h - 10);
     ctx.fillText(isZh ? "0（目標）" : "0 (Target)", centerX - 24, h - 10);
     ctx.fillText(isZh ? "+3σ 示意" : "+3σ model", plotX1 - 45, h - 10);
 
     ctx.fillStyle = "#b45309";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     const noiseParts = isZh
       ? [`模型 σ：量化 ${metrics.sigmaQuant}`, `漂移 ${metrics.sigmaDrift}`]
       : [`Model σ: ADC ${metrics.sigmaQuant}`, `drift ${metrics.sigmaDrift}`];

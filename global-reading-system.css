@@ -213,3 +213,10 @@ html body .site-header .home-pill{letter-spacing:min(.06em,var(--hub-track-cap,1
 html[data-language=en] body .site-header{column-gap:18px!important}
 html[data-language=en] body .site-header .primary-nav{gap:14px!important}
 }
+
+/* 手機上卡片一層包一層，圖只剩 154–274px。只收有試算圖的卡片內距（原本沒有內距的卡片不動）；頁面左右留白不變。 */
+@media (max-width:760px){
+html body section:is(.lens-panel,.topic-section):has(canvas){padding-inline:14px!important}
+html body :is(.decision-matrix-card[style*="padding"],.interactive-workbench,.cim-physics-boundary,.cim-reading-model,.hbm4-evolution-module,.panel,.physics-model-card[style*="padding"],.trojan-pem-card,.sic-gan-card,.cu-bonding-card,.tunneling-sim-container,.topic-simulator-container,div[style*="padding: 20px"],div[style*="padding: 22px"]):has(canvas){padding-inline:12px!important}
+html body div[style*="padding:"]:has(>canvas,>div>canvas){padding-inline:6px!important}
+}

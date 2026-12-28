@@ -1,3 +1,4 @@
+import { labelledContext, drawChartLegend, chartSize, chartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -312,15 +313,23 @@ export function calculatePqcDpaMetrics(params = {}) {
  */
 export function drawPqcDpaCanvas(canvas, metrics, mode, lang = 'zh') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
-  const width = canvas.clientWidth || 640;
-  const height = canvas.clientHeight || 320;
+  const peakColor = metrics.rhoMax > 0.4 ? '#dc2626' : (metrics.rhoMax > 0.15 ? '#d97706' : '#059669');
+  const legend = mode === 'cpa_correlation_traces' ? [
+    { line: true, color: peakColor, text: peakColor, label: `${lang === 'zh' ? '正確金鑰峰值' : 'Correct Key Peak'}: ρmax = ${metrics.rhoMax.toFixed(3)}` },
+    { label: chartText(`MTD ≈ ${metrics.mtd.toLocaleString()} traces`, `MTD ≈ ${metrics.mtd.toLocaleString()} 條軌跡`) }
+  ] : metrics.topology.isPuf ? [
+    { line: true, color: '#059669', text: '#047857', label: `${lang === 'zh' ? '模型分佈' : 'Modeled'}: μ = ${metrics.topology.pufInterHdMean.toFixed(2)}%, BER = ${Number(metrics.intraBerPercent.toPrecision(3))}%` },
+    { line: true, dash: [3, 3], color: '#94a3b8', label: lang === 'zh' ? '理想 50.0% 高斯分佈' : 'Ideal 50.0% Gaussian' }
+  ] : [];
+  const legendFont = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont);
 
   canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
+  canvas.height = Math.round((height + band) * dpr);
   ctx.scale(dpr, dpr);
 
   ctx.clearRect(0, 0, width, height);
@@ -342,6 +351,7 @@ export function drawPqcDpaCanvas(canvas, metrics, mode, lang = 'zh') {
   const padBottom = 45;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
+  const legendSpot = band ? { x: 4, y: height + 2, maxWidth: width - 8 } : { x: padLeft + 8, y: padTop + 6, maxWidth: plotW - 16 };
 
   // Grid
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
@@ -363,7 +373,7 @@ export function drawPqcDpaCanvas(canvas, metrics, mode, lang = 'zh') {
     // Mode 1: CPA Pearson Correlation vs Clock Sample Time (0 to 100ns)
     // Plots 255 ghost candidate keys vs the 1 correct key candidate
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 5; j++) {
       const t = j * 20;
@@ -434,32 +444,12 @@ export function drawPqcDpaCanvas(canvas, metrics, mode, lang = 'zh') {
     }
     ctx.stroke();
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = Math.min(plotW - 20, 390);
-    const legBoxH = 24;
-    const legBoxX = padLeft + 8;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    // Legend & Peak Value
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = metrics.rhoMax > 0.4 ? '#dc2626' : (metrics.rhoMax > 0.15 ? '#d97706' : '#059669');
-    ctx.fillText(`${lang === 'zh' ? '正確金鑰峰值' : 'Correct Key Peak'}: ρmax = ${metrics.rhoMax.toFixed(3)}`, legBoxX + 8, legBoxY + 16);
-    ctx.fillStyle = '#475569';
-    ctx.fillText(`MTD ≈ ${metrics.mtd.toLocaleString()} traces`, legBoxX + 230, legBoxY + 16);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
   } else {
     // Mode 2: PUF Inter-Chip Hamming Distance Gaussian Distribution (%)
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 6; j++) {
       const pct = (35 + j * 5); // 35% to 65%
@@ -517,13 +507,7 @@ export function drawPqcDpaCanvas(canvas, metrics, mode, lang = 'zh') {
       }
       ctx.stroke();
 
-      // Legend
-      ctx.font = '10px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#059669';
-      ctx.fillText(`${lang === 'zh' ? '模型分佈' : 'Modeled'}: μ = ${mean.toFixed(2)}%, BER = ${metrics.intraBerPercent}%`, padLeft + 10, padTop + 16);
-      ctx.fillStyle = '#64748b';
-      ctx.fillText(lang === 'zh' ? '— 理想 50.0% 高斯分佈' : '— Ideal 50.0% Gaussian', padLeft + 280, padTop + 16);
+      drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
     } else {
       // Non-PUF notice

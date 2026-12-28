@@ -240,7 +240,7 @@ export function calculateChipletUcieNvm(params = {}) {
  */
 export function drawChipletUcieCanvas(canvas, results, mode = "package_view", isZh = true) {
   if (!canvas || !results) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -282,7 +282,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
     ctx.lineWidth = 1;
     ctx.strokeRect(padLeft, centerY + 30, plotW, 18);
 
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     ctx.fillText(isZh ? "有機封裝基板 (Package Substrate)" : "Organic Package Substrate", padLeft + 10, centerY + 43);
 
@@ -302,9 +302,9 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
       ctx.strokeRect(padLeft + plotW - 120, centerY - 20, 85, 35);
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+      ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isZh ? "單體 SoC 運算核心" : "Monolithic SoC Core", padLeft + 35, centerY + 3);
-      ctx.font = "600 9px 'IBM Plex Mono', monospace";
+      ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isZh ? "內嵌 eNVM" : "Embedded eNVM", padLeft + plotW - 112, centerY);
 
     } else if (results.topologyKey === "stacked_3d_hybrid") {
@@ -332,7 +332,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
       ctx.setLineDash([]);
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+      ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isZh ? "上層運算邏輯晶粒 (Compute Die)" : "Top Compute Die", padLeft + 55, centerY - 9);
       ctx.fillText(isZh ? "底層 NVM 基底晶粒 (Base Die)" : "Bottom NVM Base Die", padLeft + 55, centerY + 19);
 
@@ -348,7 +348,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
         ctx.strokeStyle = "#64748b";
         ctx.strokeRect(padLeft + 15, interposerY, plotW - 30, 14);
         ctx.fillStyle = "#334155";
-        ctx.font = "500 8.5px 'IBM Plex Mono', monospace";
+        ctx.font = "500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
         ctx.fillText(isZh ? "高密度矽中介層 (Silicon Interposer / EMIB)" : "Silicon Interposer / EMIB Bridge", padLeft + 25, interposerY + 10);
       }
 
@@ -358,7 +358,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
       ctx.strokeStyle = "#0284c7";
       ctx.strokeRect(padLeft + 20, centerY - 25, (plotW - 60) * 0.65, 32);
       ctx.fillStyle = "#0f172a";
-      ctx.font = "700 10px 'IBM Plex Mono', monospace";
+      ctx.font = "700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isZh ? "運算小晶片 (SoC Core)" : "Compute Chiplet", padLeft + 35, centerY - 5);
 
       // NVM Chiplet
@@ -368,7 +368,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
       ctx.strokeStyle = "#059669";
       ctx.strokeRect(nvmX, centerY - 25, (plotW - 60) * 0.35, 32);
       ctx.fillStyle = "#0f172a";
-      ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+      ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isZh ? "NVM 晶粒" : "NVM Die", nvmX + 8, centerY - 5);
 
       // UCIe Interconnect Arrows
@@ -380,7 +380,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
       ctx.stroke();
 
       ctx.fillStyle = "#b45309";
-      ctx.font = "600 8.5px 'IBM Plex Mono', monospace";
+      ctx.font = "600 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(isAdv ? "UCIe-A" : "UCIe-S", padLeft + 20 + (plotW - 60) * 0.65 + 1, centerY - 14);
     }
 
@@ -418,13 +418,13 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#dc2626";
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     const budgetLabel = `${isZh ? "延遲門檻" : "Budget"}: ${results.acceptableLatencyBudgetNs}ns`;
     const budgetLabelX = Math.max(padLeft, Math.min(budgetX - 30, width - padRight - ctx.measureText(budgetLabel).width));
     ctx.fillText(budgetLabel, budgetLabelX, barY - 14);
 
     // Legend
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#047857";
     ctx.fillText(`● ${isZh ? "記憶體陣列" : "Array"}: ${results.tauArrayNs}ns`, padLeft, barY + barHeight + 24);
 
@@ -436,15 +436,16 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
   }
 
   // Canvas Title
-  ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+  ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   ctx.fillStyle = "#0f172a";
-  ctx.fillText(
-    mode === "package_view"
-      ? (isZh ? `封裝微觀拓撲: ${results.topologyNameZh}` : `Micro-Topology: ${results.topologyNameEn}`)
-      : (isZh ? `首字讀取延遲分解 (總計: ${results.totalReadLatencyNs} ns)` : `Latency Breakdown (Total: ${results.totalReadLatencyNs} ns)`),
-    padLeft,
-    padTop - 10
-  );
+  const title = mode === "package_view"
+    ? (isZh ? `封裝微觀拓撲: ${results.topologyNameZh}` : `Micro-Topology: ${results.topologyNameEn}`)
+    : (isZh ? `首字讀取延遲分解 (總計: ${results.totalReadLatencyNs} ns)` : `Latency Breakdown (Total: ${results.totalReadLatencyNs} ns)`);
+  // 等寬字型的字寬依系統而異，窄螢幕放不下時縮字，不讓字被圖邊切掉。
+  const titleRoom = width - padLeft - 4;
+  const titleWidth = ctx.measureText(title).width;
+  if (titleWidth > titleRoom) ctx.font = ctx.font.replace(/[\d.]+px/, `${Math.floor(105 * titleRoom / titleWidth) / 10}px`);
+  ctx.fillText(title, padLeft, padTop - 10);
 
   ctx.restore();
 }

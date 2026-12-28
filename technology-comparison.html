@@ -1015,7 +1015,7 @@
     }
     @media (max-width: 960px) {
       .selector-grid-layout {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 1.25rem !important;
       }
     }
@@ -6923,7 +6923,7 @@
           const lx = cx + labelDist * cosVal;
           const ly = cy + labelDist * sinVal;
 
-          radarCtx.font = "600 9.5px 'IBM Plex Mono', monospace";
+          radarCtx.font = "600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
           radarCtx.fillStyle = "#173b49";
 
           // 依據左右角度動態切換 textAlign，避免畫布邊界截斷
@@ -6935,7 +6935,14 @@
             radarCtx.textAlign = "center";
           }
           radarCtx.textBaseline = (sinVal < -0.5) ? "bottom" : (sinVal > 0.5) ? "top" : "middle";
-          radarCtx.fillText(isZh ? axis.nameZh : axis.nameEn, lx, ly);
+          // 左右放不下的名稱拆成兩行，不壓到雷達圖頂點
+          const label = isZh ? axis.nameZh : axis.nameEn;
+          const room = cosVal > 0.25 ? w - lx - 4 : cosVal < -0.25 ? lx - 4 : w;
+          const lines = radarCtx.measureText(label).width > room && label.includes(' ') ? label.split(' ') : [label];
+          lines.forEach((line, i) => {
+            const over = Math.max(0, radarCtx.measureText(line).width - room);
+            radarCtx.fillText(line, cosVal > 0.25 ? lx - over : lx + over, ly + (i - (lines.length - 1) / 2) * 11);
+          });
         });
 
         function plotPolygon(profile, strokeColor, fillColor, lineWidth) {

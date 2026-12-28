@@ -25,6 +25,7 @@
 /**
  * Side-channel attack target scenarios and baseline physical configurations.
  */
+import { labelledContext } from './chart-labels.js';
 export const DPA_ATTACK_PRESETS = Object.freeze({
   fpga_unprotected_aes: {
     id: "fpga_unprotected_aes",
@@ -226,7 +227,7 @@ export function calculateDpaCpaLeakage(params = {}) {
  */
 export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", isZh = true) {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -252,7 +253,7 @@ export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", i
     if (line) lines.push(line);
     return lines;
   }
-  ctx.font = "600 11px 'IBM Plex Mono', monospace";
+  ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   const paired = ["complementary_dual_rail", "boolean_mask_1st"].includes(results.defenseKey);
   const masked = results.defenseKey === "boolean_mask_1st";
   const legend = mode === "correlation_traces" ? [] : [
@@ -299,7 +300,7 @@ export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", i
     const x = plotLeft + plotWidth * c / 6;
     ctx.beginPath(); ctx.moveTo(x, plotTop); ctx.lineTo(x, plotBottom); ctx.stroke();
   }
-  ctx.font = "600 11px 'IBM Plex Mono', monospace";
+  ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   for (const row of legendRows) {
     ctx.fillStyle = row.color;
     row.lines.forEach((line, i) => ctx.fillText(line, 8, row.y + i * 15));
@@ -367,7 +368,7 @@ export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", i
       ctx.setLineDash([]);
 
       ctx.fillStyle = "#ef4444";
-      ctx.font = "700 11px 'IBM Plex Mono', monospace";
+      ctx.font = "700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       const marker = `N: ${mtd >= 1e6 ? (mtd / 1e6).toFixed(1) + "M" : mtd.toLocaleString()}`;
       const markerX = Math.max(8, Math.min(displayWidth - 8 - ctx.measureText(marker).width, mtdX - 35));
       ctx.fillText(marker, markerX, plotTop + 12);
@@ -383,7 +384,7 @@ export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", i
 
     // Axis Labels:
     ctx.fillStyle = "#475569";
-    ctx.font = "600 11px 'IBM Plex Mono', monospace";
+    ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText("ρ = +1.0", 5, plotTop + 8);
     ctx.fillText("ρ = 0.0", 5, plotBottom - plotHeight * 0.5 + 3);
     ctx.fillText("ρ = -1.0", 5, plotBottom - 2);
@@ -445,7 +446,7 @@ export function drawDpaCpaCanvas(canvas, results, mode = "correlation_traces", i
     }
 
     ctx.fillStyle = "#475569";
-    ctx.font = "600 11px 'IBM Plex Mono', monospace";
+    ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText("I(t) a.u.", 5, plotTop + 8);
   }
 

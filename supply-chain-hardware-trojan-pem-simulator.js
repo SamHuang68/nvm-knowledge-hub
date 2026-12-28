@@ -17,6 +17,7 @@
  *    NIST SP 800-193 & ISO/IEC 20243 Assurance Score
  */
 
+import { labelledContext, chartText } from './chart-labels.js';
 export const TROJAN_PEM_TECH_PROFILES = Object.freeze({
   antifuse_puf: {
     nameZh: '0-Mask AntiFuse 原生 PUF',
@@ -580,7 +581,7 @@ export class SupplyChainTrojanPemSimulator {
   renderCanvasTre(p) {
     const canvas = this.container.querySelector('#trojan-canvas-tre');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = labelledContext(canvas);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const cssW = canvas.clientWidth || 380;
     const cssH = canvas.clientHeight || 200;
@@ -613,8 +614,8 @@ export class SupplyChainTrojanPemSimulator {
 
     ctx.fillStyle = '#475569';
     ctx.font = '10px system-ui';
-    ctx.fillText('Photon Count (CPS)', 5, padTop - 10);
-    ctx.fillText('Clock Period (0 to 10 ns)', padLeft + plotW / 2 - 50, padTop + plotH + 28);
+    ctx.fillText(chartText('Photon Count (CPS)', '光子計數 (CPS)'), 5, padTop - 10);
+    ctx.fillText(chartText('Clock Period (0 to 10 ns)', '時脈週期（0–10 ns）'), padLeft + plotW / 2 - 50, padTop + plotH + 28);
 
     // Y scale: 0 to 500 cps
     const maxCps = Math.max(100, Math.min(2000, p.measuredFlux * 1.5 + 50));
@@ -622,7 +623,7 @@ export class SupplyChainTrojanPemSimulator {
       const y = padTop + plotH - (c / maxCps) * plotH;
       ctx.beginPath(); ctx.moveTo(padLeft - 3, y); ctx.lineTo(padLeft, y); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${c}`, padLeft - 26, y + 3);
 
       ctx.strokeStyle = '#e2e8f0';
@@ -635,7 +636,7 @@ export class SupplyChainTrojanPemSimulator {
       const x = padLeft + (t / 10) * plotW;
       ctx.beginPath(); ctx.moveTo(x, padTop + plotH); ctx.lineTo(x, padTop + plotH + 3); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${t}ns`, x - 8, padTop + plotH + 14);
     }
 
@@ -650,8 +651,8 @@ export class SupplyChainTrojanPemSimulator {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#9333ea';
-    ctx.font = '9px monospace';
-    ctx.fillText('SNSPD Dark Noise Floor (10 cps)', padLeft + plotW - 160, noiseY - 4);
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('SNSPD Dark Noise Floor (10 cps)', 'SNSPD 暗計數本底 (10 cps)'), padLeft + plotW - 160, noiseY - 4);
 
     // TRE Waveform Curve
     // Peak at clock transitions (t = 2.5ns and t = 7.5ns)
@@ -676,14 +677,16 @@ export class SupplyChainTrojanPemSimulator {
 
     // Annotation
     ctx.fillStyle = p.measuredFlux > 20 ? '#dc2626' : '#047857';
-    ctx.font = 'bold 9.5px monospace';
-    ctx.fillText(`Peak: ${p.measuredFlux.toFixed(2)} ph/s (${p.snrDb < -5 ? 'Hidden' : 'Detectable'})`, padLeft + 15, padTop + 20);
+    ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(p.snrDb < -5
+      ? chartText(`Peak: ${p.measuredFlux.toFixed(2)} ph/s (Hidden)`, `峰值：${p.measuredFlux.toFixed(2)} ph/s（測不到）`)
+      : chartText(`Peak: ${p.measuredFlux.toFixed(2)} ph/s (Detectable)`, `峰值：${p.measuredFlux.toFixed(2)} ph/s（可測得）`), padLeft + 15, padTop + 20);
   }
 
   renderCanvasPuf(p) {
     const canvas = this.container.querySelector('#trojan-canvas-puf');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = labelledContext(canvas);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const cssW = canvas.clientWidth || 380;
     const cssH = canvas.clientHeight || 200;
@@ -716,15 +719,15 @@ export class SupplyChainTrojanPemSimulator {
 
     ctx.fillStyle = '#475569';
     ctx.font = '10px system-ui';
-    ctx.fillText('Probability Density', 5, padTop - 10);
-    ctx.fillText('Hamming Distance (%)', padLeft + plotW / 2 - 50, padTop + plotH + 28);
+    ctx.fillText(chartText('Probability Density', '機率密度'), 5, padTop - 10);
+    ctx.fillText(chartText('Hamming Distance (%)', '漢明距離 (%)'), padLeft + plotW / 2 - 50, padTop + plotH + 28);
 
     // X scale: 0% to 100%
     for (let xPct = 0; xPct <= 100; xPct += 20) {
       const x = padLeft + (xPct / 100) * plotW;
       ctx.beginPath(); ctx.moveTo(x, padTop + plotH); ctx.lineTo(x, padTop + plotH + 3); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${xPct}%`, x - 8, padTop + plotH + 14);
     }
 
@@ -733,7 +736,7 @@ export class SupplyChainTrojanPemSimulator {
       ctx.fillStyle = '#dc2626';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('NON-PUF ARCHITECTURE: ZERO PHYSICAL ENTROPY', padLeft + plotW / 2, padTop + plotH / 2);
+      ctx.fillText(chartText('NON-PUF ARCHITECTURE: ZERO PHYSICAL ENTROPY', '非 PUF 架構：沒有物理熵'), padLeft + plotW / 2, padTop + plotH / 2);
       ctx.textAlign = 'start';
       return;
     }
@@ -783,11 +786,11 @@ export class SupplyChainTrojanPemSimulator {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#b45309';
-    ctx.font = '9px monospace';
-    ctx.fillText('Ideal Inter 50%', idealX + 4, padTop + 15);
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('Ideal Inter 50%', '理想片間 50%'), idealX + 4, padTop + 15);
 
     ctx.fillStyle = '#0369a1';
-    ctx.fillText(`Intra: ${meanIntra.toFixed(1)}%`, padLeft + 15, padTop + 35);
+    ctx.fillText(chartText(`Intra: ${meanIntra.toFixed(1)}%`, `片內：${meanIntra.toFixed(1)}%`), padLeft + 15, padTop + 35);
   }
 
   updateBilingualLabels() {

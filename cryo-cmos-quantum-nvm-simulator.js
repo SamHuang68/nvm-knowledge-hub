@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -256,7 +257,7 @@ export function calculateCryoNvmMetrics(params = {}) {
  * @param {'temperature_sweep_ss' | 'cryo_power_decoherence'} [mode='temperature_sweep_ss']
  */
 export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -286,8 +287,8 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
   if (mode === 'temperature_sweep_ss') {
     // Mode 1: Temperature Sweep 4K -> 300K vs Subthreshold Swing (SS)
     ctx.fillStyle = '#0284c7';
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
-    ctx.fillText('SUBTHRESHOLD SWING (SS) & BANDGAP VS TEMP (4K - 300K)', padX, 16);
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('SUBTHRESHOLD SWING (SS) & BANDGAP VS TEMP (4K - 300K)', '次臨界擺幅 (SS) 與能隙對溫度（4K–300K）'), padX, 16);
 
     // Axes
     ctx.strokeStyle = '#cbd5e1';
@@ -300,7 +301,7 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     // Labels
     ctx.fillStyle = '#475569';
-    ctx.font = '500 8.5px "IBM Plex Mono", monospace';
+    ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText('80 mV/dec', padX - 42, padY + 6);
     ctx.fillText('40', padX - 22, padY + plotH * 0.5);
     ctx.fillText('8', padX - 16, padY + plotH - 4);
@@ -345,14 +346,14 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText(`@${metrics.tempK}K: SS=${metrics.effectiveSsMvPerDec.toFixed(1)} mV/dec`, Math.min(width - 150, curX + 8), Math.max(padY + 15, curY - 6));
 
   } else {
     // Mode 2: Readout Power vs Cooling Budget & Coherence Margin
     ctx.fillStyle = '#059669';
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
-    ctx.fillText('READOUT POWER VS QUBIT COHERENCE MARGIN', padX, 16);
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('READOUT POWER VS QUBIT COHERENCE MARGIN', '讀出功耗對量子相干裕度'), padX, 16);
 
     // Axes
     ctx.strokeStyle = '#cbd5e1';
@@ -364,8 +365,8 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     ctx.stroke();
 
     ctx.fillStyle = '#475569';
-    ctx.font = '500 8.5px "IBM Plex Mono", monospace';
-    ctx.fillText('100% Margin', padX - 44, padY + 6);
+    ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('100% Margin', '裕度 100%'), padX - 44, padY + 6);
     ctx.fillText('50%', padX - 24, padY + plotH * 0.5);
     ctx.fillText('0%', padX - 18, padY + plotH);
     ctx.fillText('0.1 nW', padX, padY + plotH + 14);
@@ -409,8 +410,8 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = '600 9.5px "IBM Plex Mono", monospace';
-    ctx.fillText(`P=${metrics.readPowerNw.toFixed(1)} nW (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, Math.min(width - 165, curX + 8), Math.max(padY + 15, curY - 6));
+    ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText(`P=${metrics.readPowerNw.toFixed(1)} nW (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, `P=${metrics.readPowerNw.toFixed(1)} nW（裕度：${metrics.coherenceMarginPct.toFixed(1)}%）`), Math.min(width - 165, curX + 8), Math.max(padY + 15, curY - 6));
   }
 }
 

@@ -1,3 +1,4 @@
+import { wrapChartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -339,18 +340,7 @@ export function drawSubthresholdCanvas(canvas, metrics, mode, lang = 'zh', hover
     const logMax = Math.max(4, Math.ceil(Math.log10(Math.max(metrics.senseLatencyNs, ...samples.map(sample => sample.senseLatencyNs)))));
 
     // 字寬決定標題、刻度與圖例換列；畫布高度不以先前畫布高度累加。
-    const wrap = (text, maxWidth) => {
-      const lines = [];
-      let line = '';
-      for (const character of text) {
-        if (line && ctx.measureText(line + character).width > maxWidth) {
-          lines.push(line);
-          line = character;
-        } else line += character;
-      }
-      if (line) lines.push(line);
-      return lines;
-    };
+    const wrap = (text, maxWidth) => wrapChartText(ctx, text, maxWidth);
     ctx.font = '600 11px sans-serif';
     const title = energyMode
       ? (lang === 'zh' ? '讀取能耗 (fJ/bit)' : 'Read Energy (fJ/bit)')
@@ -361,7 +351,7 @@ export function drawSubthresholdCanvas(canvas, metrics, mode, lang = 'zh', hover
     const plotW = Math.max(1, width - padLeft - padRight), plotH = 200;
     const toX = v => padLeft + plotW * (v - minV) / (maxV - minV);
     const toY = value => padTop + plotH * (energyMode ? 1 - value / maxE : 1 - Math.log10(Math.max(1, value)) / logMax);
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const lanes = [];
     const ticks = Array.from({ length: 7 }, (_, j) => {
       const text = `${(minV + (maxV - minV) * j / 6).toFixed(2)} V`;
@@ -423,7 +413,7 @@ export function drawSubthresholdCanvas(canvas, metrics, mode, lang = 'zh', hover
     }
     ctx.stroke();
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'left';
     ticks.forEach(tick => ctx.fillText(tick.text, tick.left, padTop + plotH + 16 + tick.lane * 15));
     ctx.textAlign = 'right';
@@ -477,7 +467,7 @@ export function drawSubthresholdCanvas(canvas, metrics, mode, lang = 'zh', hover
     ctx.fillRect(8, legendY, width - 16, nextY - legendY + 2);
     ctx.strokeStyle = '#cbd5e1';
     ctx.strokeRect(8, legendY, width - 16, nextY - legendY + 2);
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'left';
     legendLines.forEach(row => {
       ctx.fillStyle = row.color === '#10b981' ? '#059669' : (row.color === '#38bdf8' ? '#0284c7' : (row.color === '#fbbf24' ? '#d97706' : '#475569'));
@@ -501,7 +491,7 @@ export function drawSubthresholdCanvas(canvas, metrics, mode, lang = 'zh', hover
       ctx.setLineDash([]);
       const text = energyMode ? `VDD: ${probedVdd.toFixed(2)}V | E: ${value.toFixed(1)}fJ`
         : (value >= 1000 ? `VDD: ${probedVdd.toFixed(2)}V | ${(value / 1000).toFixed(2)}µs` : `VDD: ${probedVdd.toFixed(2)}V | ${value.toFixed(0)}ns`);
-      ctx.font = 'bold 9.5px "IBM Plex Mono", monospace';
+      ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       const lines = wrap(text, width - 32), pillH = lines.length * 14 + 10;
       const pillY = Math.min(padTop + plotH - pillH, Math.max(padTop, hy - pillH - 8));
       ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';

@@ -20,6 +20,7 @@
 /**
  * Aerospace and deep space orbit mission presets.
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const SPACE_MISSION_PRESETS = Object.freeze({
   leo_polar_orbit: {
     id: "leo_polar_orbit",
@@ -255,7 +256,7 @@ export function calculateSpaceRadiationHardening(params = {}) {
  */
 export function drawSpaceRadiationCanvas(canvas, metrics, mode = "tid_survival") {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -322,8 +323,8 @@ export function drawSpaceRadiationCanvas(canvas, metrics, mode = "tid_survival")
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Survival (%)", 6, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Survival (%)", "存活率 (%)"), 6, plotY0 - 10);
     ctx.fillText("0 krad", plotX0, plotY1 + 16);
     ctx.fillText("500 krad", plotX0 + plotW * 0.5 - 20, plotY1 + 16);
     ctx.fillText("1000 krad (1 Mrad)", plotX1 - 95, plotY1 + 16);
@@ -379,8 +380,8 @@ export function drawSpaceRadiationCanvas(canvas, metrics, mode = "tid_survival")
     ctx.stroke();
 
     ctx.fillStyle = "#047857";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`TID: ${currTid} krad | Surv: ${currSurv}%`, Math.min(markerX + 8, plotX1 - 140), Math.max(markerY - 8, plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`TID: ${currTid} krad | Surv: ${currSurv}%`, `TID：${currTid} krad | 存活率：${currSurv}%`), Math.min(markerX + 8, plotX1 - 140), Math.max(markerY - 8, plotY0 + 12));
 
   } else {
     // Mode B: Heavy-Ion LET (0 to 80 MeV*cm2/mg) vs Weibull SEU Cross-Section (cm2/bit log scale)
@@ -393,8 +394,8 @@ export function drawSpaceRadiationCanvas(canvas, metrics, mode = "tid_survival")
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Log σ (cm²)", 4, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText("Log σ (cm²)", 4, plotY0 - 10);
     ctx.fillText("0", plotX0, plotY1 + 16);
     ctx.fillText("40 MeV·cm²/mg", plotX0 + plotW * 0.5 - 35, plotY1 + 16);
     ctx.fillText("80 MeV", plotX1 - 40, plotY1 + 16);
@@ -462,7 +463,7 @@ export function drawSpaceRadiationCanvas(canvas, metrics, mode = "tid_survival")
     ctx.stroke();
 
     ctx.fillStyle = "#047857";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(`LET: ${currLet} | σ: ${metrics.crossSectionFormatted}`, Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
   }
 

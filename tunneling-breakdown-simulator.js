@@ -5,6 +5,7 @@
  * Complies with Google JavaScript Style Guide and Hub accessibility standards.
  */
 
+import { labelledContext, chartText } from './chart-labels.js';
 'use strict';
 
 import { formatScientificFromLog, NEUTRAL, MATERIAL, CARRIER, CHART } from './visual-tokens.js';
@@ -118,7 +119,7 @@ class TunnelingSimulator {
 
     this.canvas = this.root.querySelector('#tunneling-canvas');
     if (!this.canvas) return;
-    this.ctx = this.canvas.getContext('2d');
+    this.ctx = labelledContext(this.canvas);
     // 能帶與剖面（第二張畫布）：和曲線同一組滑桿與模型。
     this.bandCanvas = this.root.querySelector('#tunneling-band-canvas');
     this.bandCtx = this.bandCanvas?.getContext('2d') || null;
@@ -523,7 +524,7 @@ class TunnelingSimulator {
 
     // Horizontal grid (log J)
     ctx.fillStyle = '#475569';
-    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.font = '11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
 
@@ -566,7 +567,7 @@ class TunnelingSimulator {
       ctx.fillStyle = '#0284c7';
       ctx.font = '10px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Φ_B = 3.15V (Direct → FN)', xPhi + 4, padT + 8);
+      ctx.fillText(chartText('Φ_B = 3.15V (Direct → FN)', 'Φ_B = 3.15V（直接 → FN 穿隧）'), xPhi + 4, padT + 8);
     }
 
     // Plot J-V curve for current tox
@@ -614,7 +615,7 @@ class TunnelingSimulator {
 
     // Operating point label
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 11px "JetBrains Mono", monospace';
+    ctx.font = 'bold 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = curX > w - 120 ? 'right' : 'left';
     ctx.textBaseline = curY < padT + 40 ? 'bottom' : 'top';
     const offsetX = curX > w - 120 ? -10 : 10;
@@ -803,7 +804,9 @@ class TunnelingSimulator {
     ctx.moveTo(oxL, stripY + stripH + 6);
     ctx.lineTo(turnX, stripY + stripH + 6);
     ctx.stroke();
-    label(zh ? `t_ox ${g.tox.toFixed(1)} nm · 穿隧 ${width} nm` : `t_ox ${g.tox.toFixed(1)} nm · tunnel ${width} nm`, oxL, stripY + stripH + 20, CARRIER.electron, 'left');
+    const note = zh ? `t_ox ${g.tox.toFixed(1)} nm · 穿隧 ${width} nm` : `t_ox ${g.tox.toFixed(1)} nm · tunnel ${width} nm`;
+    const noteWidth = ctx.measureText(note).width;
+    label(note, Math.max(padX, Math.min(oxL, right - noteWidth)), stripY + stripH + 20, CARRIER.electron, 'left');
   }
 }
 

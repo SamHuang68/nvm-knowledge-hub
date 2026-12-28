@@ -23,6 +23,7 @@
 /**
  * Quantum control stage presets and RF/Magnetic field environments.
  */
+import { labelledContext, wrapChartText, chartText } from './chart-labels.js';
 export const QUBIT_CONTROL_PRESETS = Object.freeze({
   superconducting_transmon_4k: {
     id: "superconducting_transmon_4k",
@@ -305,7 +306,7 @@ export function calculateCryoQubitReadout(params = {}) {
  */
 export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -313,17 +314,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
   const rect = canvas.getBoundingClientRect();
   const width = Math.max(1, Math.round(rect.width || 420));
   const isZh = (window.HubLanguage?.get() || document.documentElement.lang || "zh").startsWith("zh");
-  const wrapText = (text, maxWidth, font) => {
-    ctx.font = font;
-    const lines = [];
-    let line = "";
-    for (const character of Array.from(text)) {
-      if (line && ctx.measureText(line + character).width > maxWidth) { lines.push(line); line = ""; }
-      line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
+  const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
   const references = [
     {key:"inplane_stt_mram",color:"#dc2626",label:isZh ? "平面 MRAM" : "In-Plane MRAM"},
     {key:"perpendicular_stt_mram",color:"#d97706",label:isZh ? "垂直 STT-MRAM" : "p-STT-MRAM"},
@@ -331,15 +322,15 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
     {key:"antifuse_cryo_filament",color:"#0284c7",label:isZh ? "AntiFuse 微絲" : "AntiFuse Filament"},
   ];
   const axisLabels = mode === "bfield_sweep"
-    ? ["0 T", "2.5 T", "5.0 T (Ext. Field)"]
-    : ["0 ns", "10 ns (RF Burst)", "20 ns"];
-  const axisLines = axisLabels.map(text => wrapText(text,Math.max(20,(width - 80) / 3 - 4),"10px 'IBM Plex Mono', monospace"));
+    ? ["0 T", "2.5 T", chartText("5.0 T (Ext. Field)", "5.0 T（外加磁場）")]
+    : ["0 ns", chartText("10 ns (RF Burst)", "10 ns（射頻脈衝）"), "20 ns"];
+  const axisLines = axisLabels.map(text => wrapText(text,Math.max(20,(width - 80) / 3 - 4),"10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace"));
   const axisHeight = Math.max(...axisLines.map(lines => lines.length)) * 12 + 12;
   const legendItems = mode === "bfield_sweep" ? references : [
-    {color:"#0284c7",label:`Sense Level: +${metrics.deltaVSenseMv} mV`},
-    {color:"#d97706",label:`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz)`},
+    {color:"#0284c7",label:chartText(`Sense Level: +${metrics.deltaVSenseMv} mV`, `感測準位：+${metrics.deltaVSenseMv} mV`)},
+    {color:"#d97706",label:chartText(`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz)`, `射頻耦合雜訊：±${metrics.vRfMv} mV (${metrics.rfFreqGhz}GHz)`)},
   ];
-  const legendRows = legendItems.map(item => ({...item,lines:wrapText(item.label,width - 44,"10px 'IBM Plex Mono', monospace")}));
+  const legendRows = legendItems.map(item => ({...item,lines:wrapText(item.label,width - 44,"10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace")}));
   const legendHeight = legendRows.reduce((sum,item) => sum + item.lines.length * 12 + 6,0);
   const plotY0 = 24;
   const plotY1 = 150;
@@ -401,7 +392,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
     lines.forEach((line,index) => ctx.fillText(line,left,top + index * 12));
   };
   const drawAxisLabels = () => {
-    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     const anchors = [plotX0,(plotX0 + plotX1) / 2,plotX1];
     axisLines.forEach((lines,column) => lines.forEach((line,index) => {
       const lineWidth = ctx.measureText(line).width;
@@ -422,8 +413,8 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
 
     // Axis Labels
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("ΔV (mV)", 10, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText("ΔV (mV)", 10, plotY0 - 10);
     drawAxisLabels();
 
     // 圖軸依同一計算器的四條參考曲線決定，保留超過舊 200 mV 上限的數值。
@@ -479,8 +470,8 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
 
     // Callout badge
     ctx.fillStyle = "#0369a1";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    drawLabel(`Op: ${currB}T | ΔV: ${metrics.deltaVSenseMv}mV`,markerX + 8,Math.max(markerY - 8,plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    drawLabel(chartText(`Op: ${currB}T | ΔV: ${metrics.deltaVSenseMv}mV`, `工作點：${currB}T | ΔV：${metrics.deltaVSenseMv}mV`),markerX + 8,Math.max(markerY - 8,plotY0 + 12));
 
   } else {
     // Mode B: Microwave RF Pulse & Dynamic Sense Scope (Time-Domain Waveform)
@@ -493,8 +484,8 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    drawLabel("Scope (mV)",6,plotY0 + 6,42);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    drawLabel(chartText("Scope (mV)", "示波器 (mV)"),6,plotY0 + 6,42);
     drawAxisLabels();
 
     const centerY = plotY0 + plotH * 0.5;
@@ -543,7 +534,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
   }
 
   let legendY = legendTop;
-  ctx.font = "10px 'IBM Plex Mono', monospace";
+  ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   legendRows.forEach(item => {
     ctx.fillStyle = item.color;
     ctx.fillRect(12,legendY - 6,12,3);

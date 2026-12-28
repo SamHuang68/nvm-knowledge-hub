@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -288,7 +289,7 @@ export function calculateVertical3dMetrics(params = {}) {
  */
 export function drawVertical3dCanvas(canvas, metrics, mode = 'tier_count_vs_rc_delay') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -390,16 +391,16 @@ export function drawVertical3dCanvas(canvas, metrics, mode = 'tier_count_vs_rc_d
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
-    ctx.fillText('16 Tiers', padLeft, height - 10);
-    ctx.fillText('96 Tiers', padLeft + plotW * 0.45, height - 10);
-    ctx.fillText('192 Tiers', padLeft + plotW - 55, height - 10);
+    ctx.fillText(chartText('16 Tiers', '16 層'), padLeft, height - 10);
+    ctx.fillText(chartText('96 Tiers', '96 層'), padLeft + plotW * 0.45, height - 10);
+    ctx.fillText(chartText('192 Tiers', '192 層'), padLeft + plotW - 55, height - 10);
 
     ctx.fillStyle = '#dc2626';
-    ctx.fillText('20ns Latency Bound', padLeft + 6, limitY - 4);
+    ctx.fillText(chartText('20ns Latency Bound', '20ns 延遲上限'), padLeft + 6, limitY - 4);
     ctx.fillStyle = '#7c3aed';
-    ctx.fillText(`Worst RC Delay: ${metrics.worstWlDelayNs.toFixed(2)} ns (Total Access: ${metrics.totalAccessTimeNs.toFixed(1)} ns)`, padLeft + 140, padTop + 14);
+    ctx.fillText(chartText(`Worst RC Delay: ${metrics.worstWlDelayNs.toFixed(2)} ns (Total Access: ${metrics.totalAccessTimeNs.toFixed(1)} ns)`, `最差 RC 延遲：${metrics.worstWlDelayNs.toFixed(2)} ns（總存取：${metrics.totalAccessTimeNs.toFixed(1)} ns）`), padLeft + 140, padTop + 14);
 
   } else {
     // Mode 2: Tier gradient profile (Bar / Step profile from Tier 1 to Tier N)
@@ -432,13 +433,13 @@ export function drawVertical3dCanvas(canvas, metrics, mode = 'tier_count_vs_rc_d
     }
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
-    ctx.fillText('Tier 1 (Bottom / Longest)', padLeft, height - 10);
-    ctx.fillText(`Tier ${count} (Top)`, padLeft + plotW - 80, height - 10);
+    ctx.fillText(chartText('Tier 1 (Bottom / Longest)', '第 1 層（底層，最長）'), padLeft, height - 10);
+    ctx.fillText(chartText(`Tier ${count} (Top)`, `第 ${count} 層（頂層）`), padLeft + plotW - 80, height - 10);
 
     ctx.fillStyle = '#0284c7';
-    ctx.fillText(`Delay Skew: ${metrics.tierDelaySkewNs.toFixed(2)} ns (Top: ${metrics.bestWlDelayNs.toFixed(2)}ns → Bottom: ${metrics.worstWlDelayNs.toFixed(2)}ns)`, padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Delay Skew: ${metrics.tierDelaySkewNs.toFixed(2)} ns (Top: ${metrics.bestWlDelayNs.toFixed(2)}ns → Bottom: ${metrics.worstWlDelayNs.toFixed(2)}ns)`, `延遲差：${metrics.tierDelaySkewNs.toFixed(2)} ns（頂層 ${metrics.bestWlDelayNs.toFixed(2)}ns → 底層 ${metrics.worstWlDelayNs.toFixed(2)}ns）`), padLeft + 6, padTop + 14);
   }
 
   ctx.restore();

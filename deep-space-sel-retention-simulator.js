@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -257,7 +258,7 @@ export function calculateDeepSpaceMetrics(params = {}) {
  */
 export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_let') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -363,7 +364,7 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
     ctx.stroke();
 
     // Text labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('0', padLeft, height - 10);
     ctx.fillText('50 MeV', padLeft + plotW * 0.5 - 16, height - 10);
@@ -432,14 +433,14 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('-50°C', padLeft, height - 10);
     ctx.fillText('200°C', padLeft + plotW * 0.47, height - 10);
-    ctx.fillText('460°C (Venus)', padLeft + plotW - 74, height - 10);
+    ctx.fillText(chartText('460°C (Venus)', '460°C（金星）'), padLeft + plotW - 74, height - 10);
 
     ctx.fillStyle = '#b45309';
-    ctx.fillText(`Mission: ${metrics.missionYears} yrs | Retention @ ${metrics.targetTempC}°C: ${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(2)} yrs`, padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Mission: ${metrics.missionYears} yrs | Retention @ ${metrics.targetTempC}°C: ${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(2)} yrs`, `任務：${metrics.missionYears} 年 | 留存 @ ${metrics.targetTempC}°C：${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(2)} 年`), padLeft + 6, padTop + 14);
   }
 
   ctx.restore();

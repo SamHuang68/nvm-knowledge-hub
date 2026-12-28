@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -225,7 +226,7 @@ export function calculateNormallyOffEnergy(params = {}) {
  */
 export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -291,7 +292,7 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText("V_cap (V)", 6, plotY0 - 10);
     ctx.fillText("0s", plotX0, plotY1 + 16);
     ctx.fillText("2.5s", plotX0 + plotW * 0.5 - 10, plotY1 + 16);
@@ -315,7 +316,7 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#e11d48";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(`V_cut = ${vCut}V`, plotX1 - 70, cutY - 4);
 
     // Draw Voltage Sawtooth Waveform
@@ -350,8 +351,8 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.stroke();
 
     ctx.fillStyle = "#059669";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Cap: ${metrics.capUf} µF | Harvester: ${metrics.pSourceUw} µW`, plotX0 + 10, plotY0 + 12);
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Cap: ${metrics.capUf} µF | Harvester: ${metrics.pSourceUw} µW`, `電容：${metrics.capUf} µF | 採集：${metrics.pSourceUw} µW`), plotX0 + 10, plotY0 + 12);
 
   } else {
     // Mode B: Duty Cycle (0.01% to 5%) vs Average Power (uW)
@@ -364,8 +365,8 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Power (µW)", 6, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Power (µW)", "功率 (µW)"), 6, plotY0 - 10);
     ctx.fillText("0.01%", plotX0, plotY1 + 16);
     ctx.fillText("2.5%", plotX0 + plotW * 0.5 - 10, plotY1 + 16);
     ctx.fillText("5.0%", plotX1 - 25, plotY1 + 16);
@@ -386,8 +387,8 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#0284c7";
-    ctx.font = "9px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Harvester In: ${metrics.pSourceUw} µW`, plotX1 - 110, harvestY - 4);
+    ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Harvester In: ${metrics.pSourceUw} µW`, `採集輸入：${metrics.pSourceUw} µW`), plotX1 - 110, harvestY - 4);
 
     // Draw Consumption Curves
     const drawPowerCurve = (memoryKey, color, label, isCurrent) => {
@@ -435,8 +436,8 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.stroke();
 
     ctx.fillStyle = "#059669";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Duty: ${currDuty}% | P_avg: ${currP} µW`, Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Duty: ${currDuty}% | P_avg: ${currP} µW`, `占空比：${currDuty}% | 平均功率：${currP} µW`), Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
   }
 
   ctx.restore();
