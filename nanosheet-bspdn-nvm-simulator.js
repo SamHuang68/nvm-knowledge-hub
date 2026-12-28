@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -251,7 +252,7 @@ export function calculateNanosheetBspdnNvm(params = {}) {
  */
 export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_profile") {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -320,12 +321,12 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Temp (°C)", 6, plotY0 + 6);
-    ctx.fillText("Backside", plotX0, plotY1 + 16);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Temp (°C)", "溫度 (°C)"), 6, plotY0 - 10);
+    ctx.fillText(chartText("Backside", "背面"), plotX0, plotY1 + 16);
     ctx.fillText("Nano-TSV", plotX0 + plotW * 0.35, plotY1 + 16);
-    ctx.fillText("Nanosheet Ch.", plotX0 + plotW * 0.65 - 20, plotY1 + 16);
-    ctx.fillText("Frontside", plotX1 - 45, plotY1 + 16);
+    ctx.fillText(chartText("Nanosheet Ch.", "奈米片通道"), plotX0 + plotW * 0.65 - 20, plotY1 + 16);
+    ctx.fillText(chartText("Frontside", "正面"), plotX1 - 45, plotY1 + 16);
 
     const maxTemp = 140.0;
     ctx.fillText("140°C", plotX0 - 32, plotY0 + 4);
@@ -387,8 +388,8 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.stroke();
 
     ctx.fillStyle = "#0369a1";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Peak Tj: ${metrics.junctionTempC}°C | IR-Drop: ${metrics.realizedIrDropMv}mV`, Math.min(markerX + 8, plotX1 - 180), Math.max(markerY - 8, plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Peak Tj: ${metrics.junctionTempC}°C | IR-Drop: ${metrics.realizedIrDropMv}mV`, `峰值 Tj：${metrics.junctionTempC}°C | IR-Drop：${metrics.realizedIrDropMv}mV`), Math.min(markerX + 8, plotX1 - 180), Math.max(markerY - 8, plotY0 + 12));
 
   } else {
     // Mode B: Interconnect RC Read Latency (ns) vs Macro Array Size (0.1Mb to 16Mb)
@@ -401,8 +402,8 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Latency (ns)", 4, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Latency (ns)", "延遲 (ns)"), 4, plotY0 - 10);
     ctx.fillText("0.1 Mb", plotX0, plotY1 + 16);
     ctx.fillText("8.0 Mb", plotX0 + plotW * 0.5 - 15, plotY1 + 16);
     ctx.fillText("16 Mb", plotX1 - 30, plotY1 + 16);
@@ -462,8 +463,8 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.stroke();
 
     ctx.fillStyle = "#0369a1";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Latency: ${currLat.toFixed(2)} ns @ ${currMb} Mb`, Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Latency: ${currLat.toFixed(2)} ns @ ${currMb} Mb`, `延遲：${currLat.toFixed(2)} ns @ ${currMb} Mb`), Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
   }
 
   ctx.restore();

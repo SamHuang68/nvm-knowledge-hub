@@ -1,3 +1,4 @@
+import { wrapChartText, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -237,31 +238,21 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
   const dpr = typeof window !== 'undefined' ? (window.devicePixelRatio || 1) : 1;
   const rect = canvas.getBoundingClientRect();
   const width = Math.max(1,Math.round(rect.width > 0 ? rect.width : canvas.width));
-  const wrapText = (text,maxWidth,font) => {
-    ctx.font = font;
-    const lines = [];
-    let line = '';
-    for (const character of Array.from(text)) {
-      if (line && ctx.measureText(line + character).width > maxWidth) { lines.push(line); line = ''; }
-      line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
-  const font = '10px "IBM Plex Mono", monospace';
+  const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
+  const font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const padLeft = 60;
   const padRight = 30;
   const padTop = 30;
   const plotHeight = 110;
-  const axisRows = width < 360 ? 2 : 1;
+  const axisRows = width < 220 ? 3 : width < 360 ? 2 : 1;
   const legendTop = padTop + plotHeight + 28 + axisRows * 12;
   const labels = mode === 'transient_waveform' ? [
-    {color:'#d97706',text:'FSPDN Baseline (-' + metrics.totalDropBaselineMv.toFixed(0) + 'mV)'},
-    {color:'#0284c7',text:'Active BSPDN (-' + metrics.totalDropCurrentMv.toFixed(0) + 'mV)'},
+    {color:'#d97706',text:chartText('FSPDN Baseline','FSPDN 基準') + ' (-' + metrics.totalDropBaselineMv.toFixed(0) + 'mV)'},
+    {color:'#0284c7',text:chartText('Active BSPDN','目前 BSPDN') + ' (-' + metrics.totalDropCurrentMv.toFixed(0) + 'mV)'},
   ] : [
-    {color:'#d97706',text:'FSPDN Baseline (+ ' + metrics.deltaTBaseline.toFixed(1) + '°C, θth=' + metrics.fspdnBaseline.thermalResistance + ' K/W)'},
-    {color:'#0284c7',text:'Active BSPDN (+ ' + metrics.deltaTCurrent.toFixed(1) + '°C, θth=' + metrics.preset.thermalResistance + ' K/W)'},
-    {color:'#0284c7',text:'Current Operating: Tj=' + metrics.tjActualCurrent.toFixed(1) + '°C @ Tamb=' + metrics.inputs.ambientTemp + '°C'},
+    {color:'#d97706',text:chartText('FSPDN Baseline','FSPDN 基準') + ' (+ ' + metrics.deltaTBaseline.toFixed(1) + '°C, θth=' + metrics.fspdnBaseline.thermalResistance + ' K/W)'},
+    {color:'#0284c7',text:chartText('Active BSPDN','目前 BSPDN') + ' (+ ' + metrics.deltaTCurrent.toFixed(1) + '°C, θth=' + metrics.preset.thermalResistance + ' K/W)'},
+    {color:'#0284c7',text:chartText('Current Operating: Tj=','目前工作點：Tj=') + metrics.tjActualCurrent.toFixed(1) + '°C @ Tamb=' + metrics.inputs.ambientTemp + '°C'},
   ];
   const legendRows = labels.map(item => ({...item,lines:wrapText(item.text,width - 44,font)}));
   const height = legendTop + legendRows.reduce((sum,item) => sum + item.lines.length * 12 + 6,0) + 12;
@@ -326,7 +317,7 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
   ctx.setLineDash([]); // Reset dashed
 
   // Axis Labels Helper
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.fillStyle = '#475569';
 
   if (mode === 'transient_waveform') {
@@ -361,7 +352,7 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#ef4444';
-    drawLabel('Min V_write (' + metrics.preset.targetVwriteMin.toFixed(2) + 'V)',padLeft + 10,yVcrit - 5,plotWidth - 20);
+    drawLabel(chartText('Min V_write (','最低 V_write (') + metrics.preset.targetVwriteMin.toFixed(2) + 'V)',padLeft + 10,yVcrit - 5,plotWidth - 20);
 
     // Waveform Simulation:
     // Voltage drop formula vs time: V(t) = V_nom - Drop * f_transient(t)

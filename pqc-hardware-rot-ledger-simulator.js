@@ -29,6 +29,7 @@
  * Standardized PQC Algorithms (NIST FIPS 203 / 204)
  * @type {Record<string, PqcAlgorithmSpec>}
  */
+import { labelledContext, drawChartLegend, chartSize, chartText } from './chart-labels.js';
 export const PQC_ALGORITHMS = {
   ml_kem_512: {
     id: 'ml_kem_512',
@@ -193,17 +194,23 @@ export function calculatePqcStorageMetrics(params = {}) {
  */
 export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hoverPos = null) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 3) : 1;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width > 0 ? rect.width : (canvas.clientWidth || 420);
-  const height = rect.height > 0 ? rect.height : (canvas.clientHeight || 180);
+  const legend = mode === 'storage_footprint' ? [
+    { color: '#d97706', label: chartText('Raw Key Size (1,632-4,896 B)', '原始私鑰 (1,632–4,896 B)') },
+    { color: '#059669', label: chartText('AntiFuse Seed (32-64 B)', 'AntiFuse 種子 (32–64 B)') }
+  ] : [
+    { color: '#059669', label: chartText('AntiFuse Seed + Twin-Cell', 'AntiFuse 種子＋Twin-Cell') },
+    { color: '#d97706', label: chartText('Pure Raw Storage Read', '直接讀取原始儲存') }
+  ];
+  const legendFont = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont, [420, 180]);
 
-  if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+  if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round((height + band) * dpr)) {
     canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    canvas.height = Math.round((height + band) * dpr);
   }
 
   ctx.save();
@@ -211,7 +218,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height + band);
 
     // Background - Surgical Light Mode (Rule 0003)
     const bgGrad = ctx.createLinearGradient(0, 0, width, height);
@@ -231,6 +238,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
     const padBottom = 40;
     const plotWidth = width - padLeft - padRight;
     const plotHeight = height - padTop - padBottom;
+    const legendSpot = band ? { x: 4, y: height + 2, maxWidth: width - 8 } : { x: padLeft + plotWidth - 6, y: padTop + 6, maxWidth: plotWidth - 12, right: true };
 
     if (plotWidth <= 0 || plotHeight <= 0) {
       ctx.restore();
@@ -259,7 +267,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
     }
     ctx.setLineDash([]);
 
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
 
     if (mode === 'storage_footprint') {
@@ -297,29 +305,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
         ctx.fillText(a.id.replace('_', '-').toUpperCase(), groupX + 6, padTop + plotHeight + 16);
       });
 
-      // Draw Legend Backdrop Card to prevent overlap
-      const legBoxW = 216;
-      const legBoxH = 34;
-      const legBoxX = padLeft + plotWidth - legBoxW - 6;
-      const legBoxY = padTop + 6;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-      else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#d97706';
-      ctx.fillRect(legBoxX + 8, legBoxY + 8, 12, 4);
-      ctx.fillStyle = '#334155';
-      ctx.fillText('Raw Key Size (1,632-4,896 B)', legBoxX + 26, legBoxY + 12);
-
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(legBoxX + 8, legBoxY + 20, 12, 4);
-      ctx.fillStyle = '#334155';
-      ctx.fillText('AntiFuse Seed (32-64 B)', legBoxX + 26, legBoxY + 24);
+      drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
   } else {
     // Mode 2: DPA MTD curves vs Masking Order (Order 0, 1, 2)
@@ -335,7 +321,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
 
     orders.forEach((ord, idx) => {
       const gx = padLeft + (idx / 2) * plotWidth;
-      ctx.fillText('Order ' + ord + ' Mask', gx - 20, padTop + plotHeight + 18);
+      ctx.fillText(chartText('Order ' + ord + ' Mask', ord + ' 階遮罩'), gx - 20, padTop + plotHeight + 18);
     });
 
     // Plot Curves for Seed vs Raw Storage
@@ -380,29 +366,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
     ptsSeed.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
     ctx.stroke();
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = 216;
-    const legBoxH = 34;
-    const legBoxX = padLeft + plotWidth - legBoxW - 6;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#059669';
-    ctx.fillRect(legBoxX + 8, legBoxY + 8, 12, 4);
-    ctx.fillStyle = '#334155';
-    ctx.fillText('AntiFuse Seed + Twin-Cell', legBoxX + 26, legBoxY + 12);
-
-    ctx.fillStyle = '#d97706';
-    ctx.fillRect(legBoxX + 8, legBoxY + 20, 12, 4);
-    ctx.fillStyle = '#334155';
-    ctx.fillText('Pure Raw Storage Read', legBoxX + 26, legBoxY + 24);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
   }
 
   // Interactive Hover Crosshair Probe
@@ -431,7 +395,7 @@ export function drawPqcCanvas(canvas, metrics, mode = 'storage_footprint', hover
       probeText = `Noise SNR: ${probeSnr.toFixed(2)} | MTD ≈ ${probeMtd.toExponential(2)} traces`;
     }
 
-    ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const textW = ctx.measureText(probeText).width;
     const badgeW = textW + 16;
     const badgeH = 22;

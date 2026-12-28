@@ -11,6 +11,7 @@
 /**
  * System presets for CPO and Silicon Photonics architectures.
  */
+import { labelledContext } from './chart-labels.js';
 export const CPO_TRIM_SYSTEM_PRESETS = {
   cpo_switch_51t_coupe: {
     id: 'cpo_switch_51t_coupe',
@@ -250,7 +251,7 @@ export function calculateCpoTrimMetrics(presetKey = 'cpo_switch_51t_coupe', poli
  */
 export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang = 'en') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -316,8 +317,8 @@ export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang
 
       // Peak label
       ctx.fillStyle = color;
-      ctx.font = "600 9.5px 'IBM Plex Mono', monospace";
-      ctx.fillText(label, peakX - 22, padding.top + 12);
+      ctx.font = "600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+      ctx.fillText(label, peakX - 22, padding.top - 4);
     }
 
     // 1. Nominal Cold Peak (Ideal center 0.5)
@@ -333,7 +334,7 @@ export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang
 
     // Axes
     ctx.fillStyle = '#475569';
-    ctx.font = "500 9px 'IBM Plex Mono', monospace";
+    ctx.font = "500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText('0.0 (T)', padding.left - 45, padding.top + chartH);
     ctx.fillText('1.0 (T)', padding.left - 45, padding.top + 8);
 
@@ -392,12 +393,12 @@ export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = "700 10px 'IBM Plex Mono', monospace";
+    ctx.font = "700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(`${metrics.extinctionRatioDb.toFixed(1)} dB`, currX + 8, currY - 6);
 
     // Y Axis Labels
     ctx.fillStyle = '#475569';
-    ctx.font = "500 9px 'IBM Plex Mono', monospace";
+    ctx.font = "500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText('30 dB', padding.left - 38, padding.top + 8);
     ctx.fillText('15 dB', padding.left - 38, padding.top + chartH * 0.5);
     ctx.fillText('0 dB', padding.left - 32, padding.top + chartH);

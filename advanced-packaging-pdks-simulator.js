@@ -28,6 +28,7 @@
  * Standard Advanced Packaging System Presets
  * @type {Record<string, PackagingPreset>}
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const PACKAGING_PRESETS = {
   tsmc_cowos_s_hbm: {
     id: 'tsmc_cowos_s_hbm',
@@ -227,7 +228,7 @@ export function calculatePackagingPdkMetrics(params = {}) {
  */
 export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latency_bandwidth', isZh = true) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -290,7 +291,7 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
       };
     });
 
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('60 ps', padLeft - 8, padTop + 4);
@@ -312,22 +313,22 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
       ctx.strokeRect(x, y, barW, barH);
 
       // Value label on top (clean separation from padTop and title)
-      ctx.font = '700 11px "IBM Plex Mono", monospace';
+      ctx.font = '700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillStyle = c.isCurrent ? '#0284c7' : '#0f172a';
       ctx.textAlign = 'center';
       ctx.fillText(`${c.tau}ps`, x + barW / 2, y - 6);
 
       // Name & Bandwidth below
-      ctx.font = '700 10px "IBM Plex Mono", monospace';
+      ctx.font = '700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillStyle = c.isCurrent ? '#0284c7' : '#334155';
       ctx.fillText(c.name, x + barW / 2, height - padBottom + 16);
-      ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+      ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillStyle = '#059669';
       ctx.fillText(`${c.bw}G`, x + barW / 2, height - padBottom + 28);
     });
 
     ctx.textAlign = 'left';
-    ctx.font = '700 11px "IBM Plex Mono", monospace';
+    ctx.font = '700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#0f172a';
     ctx.fillText(
       isZh ? '■ 動態 D2D 傳輸延遲 (ps) 與單線頻寬 (Gbps/wire) 模擬' : '■ Dynamic D2D Latency (ps) vs Bandwidth (Gbps/wire) Simulation',
@@ -337,7 +338,7 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
 
   } else {
     // Mode 2: Power (100W to 800W) vs Junction Temp Rise (C)
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('120°C', padLeft - 8, padTop + 4);
@@ -363,7 +364,7 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#b91c1c';
     ctx.textAlign = 'right';
     ctx.fillText(
@@ -403,14 +404,14 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
     ctx.setLineDash([]);
 
     ctx.textAlign = 'center';
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('200W', getX(200), height - padBottom + 16);
     ctx.fillText('500W', getX(500), height - padBottom + 16);
-    ctx.fillText('800W (Die Power)', getX(800), height - padBottom + 16);
+    ctx.fillText(chartText('800W (Die Power)', '800W（晶粒功耗）'), getX(800), height - padBottom + 16);
 
     ctx.textAlign = 'left';
-    ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#dc2626';
     ctx.fillText(
       isZh ? '--- 2.5D 傳統微凸塊 (0.18 K/W)' : '--- 2.5D Micro-bump (0.18 K/W)',

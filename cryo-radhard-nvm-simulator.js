@@ -32,6 +32,7 @@
  * @property {{name: string, env: string}} en English metadata
  */
 
+import { labelledContext, drawChartLegend, chartSize } from './chart-labels.js';
 export const CRYO_ENVIRONMENT_PRESETS = Object.freeze({
   quantum_cryo_4k: {
     id: 'quantum_cryo_4k',
@@ -336,15 +337,23 @@ export function calculateCryoRadhardMetrics(params = {}) {
  */
 export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
-  const width = canvas.clientWidth || 640;
-  const height = canvas.clientHeight || 320;
+  const legend = mode === 'temp_voltage_window' ? [
+    { line: true, color: '#b45309', text: '#b45309', label: lang === 'zh' ? '閾值 Vth(T)' : 'Vth(T)' },
+    { line: true, color: '#059669', text: '#047857', label: lang === 'zh' ? '感測裕度 Margin' : 'Margin' },
+    { line: true, dash: [4, 3], color: '#0284c7', text: '#0369a1', label: `VDD = ${metrics.topology.baseVdd}V` }
+  ] : [
+    { line: true, color: metrics.topology.id === 'antifuse_radhard' ? '#059669' : '#b45309', text: metrics.topology.id === 'antifuse_radhard' ? '#047857' : '#b45309', label: `${lang === 'zh' ? '目前技術' : 'Active'}: ${lang === 'zh' ? metrics.topology.zh.name : metrics.topology.en.name}` },
+    { line: true, color: '#dc2626', text: '#dc2626', label: lang === 'zh' ? 'SRAM 對照基準' : 'SRAM Baseline' }
+  ];
+  const legendFont = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont);
 
   canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
+  canvas.height = Math.round((height + band) * dpr);
   ctx.scale(dpr, dpr);
 
   ctx.clearRect(0, 0, width, height);
@@ -365,6 +374,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
   const padBottom = 45;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
+  const legendSpot = band ? { x: 4, y: height + 2, maxWidth: width - 8 } : { x: padLeft + 8, y: padTop + 6, maxWidth: plotW - 16 };
 
   // Grid
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
@@ -389,7 +399,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
 
     // Draw Axis Labels
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 6; j++) {
       const t = minT + (maxT - minT) * (j / 6);
@@ -465,29 +475,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = Math.min(plotW - 20, 390);
-    const legBoxH = 24;
-    const legBoxX = padLeft + 8;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    // Legend
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#b45309';
-    ctx.fillText(lang === 'zh' ? '— 閾值 Vth(T)' : '— Vth(T)', legBoxX + 8, legBoxY + 16);
-    ctx.fillStyle = '#059669';
-    ctx.fillText(lang === 'zh' ? '— 感測裕度 Margin' : '— Margin', legBoxX + 130, legBoxY + 16);
-    ctx.fillStyle = '#0284c7';
-    ctx.fillText(`VDD = ${metrics.topology.baseVdd}V`, legBoxX + 270, legBoxY + 16);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
   } else {
     // Mode 2: Heavy-Ion LET (0 to 100 MeV·cm²/mg) vs Weibull SEU Cross-Section (cm²/bit)
@@ -499,7 +487,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
     const logMax = -5.0;
 
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 5; j++) {
       const l = minLet + (maxLet - minLet) * (j / 5);
@@ -574,32 +562,12 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
       ctx.setLineDash([]);
 
       ctx.fillStyle = '#b45309';
-      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`LETth=${metrics.topology.letThreshold}`, thX, padTop + 30);
     }
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = Math.min(plotW - 20, 390);
-    const legBoxH = 24;
-    const legBoxX = padLeft + 8;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    // Legend
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = metrics.topology.id === 'antifuse_radhard' ? '#059669' : '#b45309';
-    ctx.fillText(`${lang === 'zh' ? '目前技術' : 'Active'}: ${lang === 'zh' ? metrics.topology.zh.name : metrics.topology.en.name}`, legBoxX + 8, legBoxY + 16);
-    ctx.fillStyle = '#dc2626';
-    ctx.fillText(lang === 'zh' ? '— SRAM 對照基準' : '— SRAM Baseline', legBoxX + 230, legBoxY + 16);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
   }
 }
 

@@ -11,6 +11,7 @@
 /**
  * System presets for CXL 3.1 pooling architectures.
  */
+import { labelledContext, drawChartLegend, chartSize } from './chart-labels.js';
 export const CXL_SYSTEM_PRESETS = {
   llm_shared_inference_8host: {
     nameEn: '8-Host Distributed LLM KV-Cache Pool (CXL 3.1 Multi-Headed)',
@@ -224,16 +225,20 @@ export function calculateCxlPoolingMetrics(
  */
 export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown', language = 'zh') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width || canvas.width || 420;
-  const height = rect.height || canvas.height || 200;
+  const legendFont = '500 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const legend = mode === 'latency_breakdown' ? [
+    { color: '#0284c7', label: `${language === 'zh' ? '鏈路' : 'Link'} (${metrics.linkTransportLatency.toFixed(1)}ns)` },
+    { color: metrics.tagLookupDelay > 50 ? '#d97706' : '#059669', label: `${language === 'zh' ? '標籤' : 'Tag'} (${metrics.tagLookupDelay.toFixed(1)}ns)` },
+    { color: '#6366f1', label: `${language === 'zh' ? '介質' : 'Media'} (${metrics.mediaDelay.toFixed(1)}ns)` }
+  ] : [];
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont, [420, 200]);
 
   canvas.width = width * dpr;
-  canvas.height = height * dpr;
+  canvas.height = (height + band) * dpr;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.scale(dpr, dpr);
 
@@ -266,7 +271,7 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
 
   if (mode === 'latency_breakdown') {
     // Mode 1: Stacked Latency Breakdown Bar Chart
-    const padding = { top: 32, bottom: 35, left: 55, right: 25 };
+    const padding = { top: 32, bottom: 35, left: band ? 14 : 55, right: band ? 14 : 25 };
     const chartW = width - padding.left - padding.right;
     const chartH = height - padding.top - padding.bottom;
 
@@ -280,7 +285,7 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
     const maxVal = Math.max(250, total * 1.2);
 
     // Title
-    ctx.font = "600 11px 'IBM Plex Mono', monospace";
+    ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = '#0284c7';
     const titleText = language === 'zh'
       ? `CXL 3.1 端到端存取延遲分解 (總計: ${total.toFixed(1)} ns)`
@@ -296,7 +301,7 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
     ctx.strokeRect(padding.left, localDramY, localDramW, 24);
 
     ctx.fillStyle = '#475569';
-    ctx.font = "500 10px 'IBM Plex Mono', monospace";
+    ctx.font = "500 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(
       language === 'zh' ? '本機 DDR5 基準: 80.0 ns' : 'Local DDR5 Base: 80.0 ns',
       padding.left + localDramW + 8,
@@ -330,38 +335,13 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
 
     // Value annotation
     ctx.fillStyle = '#0f172a';
-    ctx.font = "700 11px 'IBM Plex Mono', monospace";
-    ctx.fillText(`${total.toFixed(1)} ns`, padding.left + transportW + tagW + mediaW + 8, cxlY + 20);
+    ctx.font = "700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    const totalText = `${total.toFixed(1)} ns`;
+    const barEnd = padding.left + transportW + tagW + mediaW;
+    if (barEnd + 12 + ctx.measureText(totalText).width <= width) ctx.fillText(totalText, barEnd + 8, cxlY + 20);
+    else { ctx.textAlign = 'right'; ctx.fillText(totalText, barEnd, cxlY + barH + 15); ctx.textAlign = 'left'; }
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = Math.min(width - padding.left - 20, 390);
-    const legBoxH = 22;
-    const legBoxX = padding.left;
-    const legBoxY = height - 26;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    const items = [
-      { color: '#0284c7', label: language === 'zh' ? `鏈路 (${transport.toFixed(1)}ns)` : `Link (${transport.toFixed(1)}ns)` },
-      { color: tag > 50 ? '#d97706' : '#059669', label: language === 'zh' ? `標籤 (${tag.toFixed(1)}ns)` : `Tag (${tag.toFixed(1)}ns)` },
-      { color: '#6366f1', label: language === 'zh' ? `介質 (${media.toFixed(1)}ns)` : `Media (${media.toFixed(1)}ns)` },
-    ];
-
-    let legX = legBoxX + 8;
-    for (const item of items) {
-      ctx.fillStyle = item.color;
-      ctx.fillRect(legX, legBoxY + 7, 10, 8);
-      ctx.fillStyle = '#475569';
-      ctx.font = "500 9.5px 'IBM Plex Mono', monospace";
-      ctx.fillText(item.label, legX + 14, legBoxY + 15);
-      legX += (ctx.measureText(item.label).width + 18);
-    }
+    drawChartLegend(ctx, legend, band ? { x: 4, y: height + 2, maxWidth: width - 8, font: legendFont } : { x: padding.left, y: height - 26, maxWidth: width - padding.left - 20, font: legendFont });
 
   } else {
     // Mode 2: Stranded Memory Recovery & Economics
@@ -370,7 +350,7 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
     const chartH = height - padding.top - padding.bottom;
 
     // Title
-    ctx.font = "600 11px 'IBM Plex Mono', monospace";
+    ctx.font = "600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = '#059669';
     const titleText = language === 'zh'
       ? `記憶體池化回收曲線 (回收: ${metrics.strandedMemoryRecoveredGb.toFixed(0)} GB · 節省 $${metrics.capexSavedDollars.toFixed(0)})`
@@ -436,12 +416,12 @@ export function drawCxlPoolingCanvas(canvas, metrics, mode = 'latency_breakdown'
 
     // Point annotation
     ctx.fillStyle = '#0f172a';
-    ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+    ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(`${(currentUtil * 100).toFixed(1)}%`, currentX + 10, currentY - 6);
 
     // Y Axis Labels
     ctx.fillStyle = '#475569';
-    ctx.font = "500 9px 'IBM Plex Mono', monospace";
+    ctx.font = "500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText('100%', padding.left - 30, padding.top + 8);
     ctx.fillText('70%', padding.left - 25, padding.top + chartH * 0.5);
     ctx.fillText('40%', padding.left - 25, padding.top + chartH);

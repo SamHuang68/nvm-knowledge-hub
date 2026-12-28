@@ -1,3 +1,4 @@
+import { chartText } from './chart-labels.js';
 /**
  * @file hbm4-base-die-repair-probe-simulator.js
  * @description First-principles simulator for HBM4 logic base die stacked compound yield,
@@ -439,13 +440,13 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
   const padRight = narrow ? 16 : 32;
   const plotW = width - padLeft - padRight;
   const textPx = narrow ? 9 : 10;
-  const headerFont = `600 ${textPx}px "IBM Plex Mono", monospace`;
+  const headerFont = `600 ${textPx}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
   const headerItems = mode === 'compound_yield_curve'
     ? [
-      { text: '--- 未修復原始良率 (Raw Stack Yield)', color: '#dc2626' },
-      { text: '— 0-Mask AntiFuse 修復後良率 (Repaired Stack Yield)', color: '#0e7490' }
+      { text: chartText('--- Raw stack yield', '--- 未修復原始良率 (Raw Stack Yield)'), color: '#dc2626' },
+      { text: chartText('— Repaired stack yield (0-mask AntiFuse)', '— 0-Mask AntiFuse 修復後良率 (Repaired Stack Yield)'), color: '#0e7490' }
     ]
-    : [{ text: '■ 高密度晶圓測試探針卡並行能力指數模型 (High-Density Wafer Sort Index)', color: '#0369a1' }];
+    : [{ text: chartText('■ High-density wafer sort index (model)', '■ 高密度晶圓測試探針卡並行能力指數模型 (High-Density Wafer Sort Index)'), color: '#0369a1' }];
   const headerX = width < 480 ? 8 : padLeft + 10;
   ctx.font = headerFont;
   const header = layoutCanvasLegend(ctx, headerItems, headerX, 20, width - headerX - 8, narrow ? 11 : 13, 24);
@@ -455,13 +456,13 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
   // 模式 2 長條標籤：每格放不下時改成 45° 斜排單行（名稱＋價格），底部留白依標籤長度加大。
   const archKeys = ['micronics_japan', 'mpi_taiwan', 'chpt_taiwan', 'technoprobe', 'formfactor'];
   const labelMap = {
-    micronics_japan: 'Cantilever',
+    micronics_japan: chartText('Cantilever', '懸臂式'),
     mpi_taiwan: 'VPC/MEMS',
     chpt_taiwan: 'MLO/MEMS',
     technoprobe: 'MLC/MEMS',
-    formfactor: 'Spring/MEMS'
+    formfactor: chartText('Spring/MEMS', '彈簧式 MEMS')
   };
-  const barLabelFont = `600 ${narrow ? 8.5 : 10}px "IBM Plex Mono", monospace`;
+  const barLabelFont = `600 ${narrow ? 8.5 : 10}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
   ctx.font = barLabelFont;
   const barLabels = archKeys.map(key => {
     const card = PROBE_CARD_ARCHITECTURES[key];
@@ -489,7 +490,7 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
 
   if (mode === 'compound_yield_curve') {
     // Mode 1: 3D Stack Compound Yield Curve (Layers 4 to 16)
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('100%', padLeft - 8, padTop + 4);
@@ -576,12 +577,12 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
     }
 
     // X labels（夾在畫布內，相鄰重疊時錯列）
-    ctx.font = `700 ${narrow ? 10 : 11}px "IBM Plex Mono", monospace`;
+    ctx.font = `700 ${narrow ? 10 : 11}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
     ctx.fillStyle = '#334155';
     drawCanvasTickLabels(ctx, layerPoints.map((layers, i) => ({ text: `${layers}-Hi`, x: getX(i) })), height - padBottom + 18, 12, 2, width - 2);
 
     // Delta label：原位置（兩點中間）會壓到圓點或線時，依序改放右側、左側、紅點下方、藍點上方。
-    ctx.font = `600 ${textPx}px "IBM Plex Mono", monospace`;
+    ctx.font = `600 ${textPx}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
     ctx.fillStyle = '#047857';
     const deltaBounds = { l: padLeft - 2, r: width - 2, t: headerBottom, b: padTop + plotH - 2 };
     for (let i = 0; i < 4; i++) {
@@ -620,7 +621,7 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
     // Mode 2: High-Density Wafer Sort Capability & Parallel Test Index
     const currentCardId = metrics.probeCard ? metrics.probeCard.id : 'mpi_taiwan';
 
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('100', padLeft - 8, padTop + 4);
@@ -675,7 +676,7 @@ export function drawHbm4ProbeCanvas(canvas, metrics, mode = 'compound_yield_curv
       // Score label on top of bar：等全部長條畫完再由高到低放置，見下方。
       scoreJobs.push({
         text: isSelected ? `★ ${score}` : `${score}`,
-        font: isSelected ? `700 ${narrow ? 9.5 : 11}px "IBM Plex Mono", monospace` : `600 ${narrow ? 9 : 10.5}px "IBM Plex Mono", monospace`,
+        font: isSelected ? `700 ${narrow ? 9.5 : 11}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace` : `600 ${narrow ? 9 : 10.5}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`,
         color: isSelected ? '#b45309' : '#0f172a',
         x,
         y

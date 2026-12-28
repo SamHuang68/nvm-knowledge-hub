@@ -33,6 +33,7 @@
  * @property {{name: string, desc: string}} en English metadata
  */
 
+import { labelledContext, drawChartLegend, chartSize, chartText } from './chart-labels.js';
 export const CHIPLET_PACKAGING_PRESETS = Object.freeze({
   tsmc_soic_hybrid: {
     id: 'tsmc_soic_hybrid',
@@ -316,15 +317,23 @@ export function calculateChipletHeteroMetrics(params = {}) {
  */
 export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
-  const width = canvas.clientWidth || 640;
-  const height = canvas.clientHeight || 320;
+  const legend = mode === 'thermal_stress_profile' ? [
+    { line: true, color: '#b45309', text: '#b45309', label: lang === 'zh' ? '接面溫升 Tj' : 'Junction Temp Tj' },
+    { line: true, color: '#0284c7', text: '#0369a1', label: lang === 'zh' ? '界面剪切應力 τ' : 'Shear Stress τ' },
+    { line: true, dash: [4, 3], color: '#dc2626', text: '#dc2626', label: `${lang === 'zh' ? '最高上限' : 'Max Limit'}: ${metrics.topology.maxJunctionTempC}°C` }
+  ] : [
+    { line: true, color: '#047857', text: '#047857', label: `${lang === 'zh' ? '目前架構' : 'Active'}: ${lang === 'zh' ? metrics.preset.zh.name : metrics.preset.en.name}` },
+    { label: chartText(`Latency = ${metrics.effectiveReadLatencyNs.toFixed(2)} ns`, `延遲 = ${metrics.effectiveReadLatencyNs.toFixed(2)} ns`) }
+  ];
+  const legendFont = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont);
 
   canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
+  canvas.height = Math.round((height + band) * dpr);
   ctx.scale(dpr, dpr);
 
   ctx.clearRect(0, 0, width, height);
@@ -347,6 +356,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
   const padBottom = 45;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
+  const legendSpot = band ? { x: 4, y: height + 2, maxWidth: width - 8 } : { x: padLeft + 8, y: padTop + 6, maxWidth: plotW - 16 };
 
   // Grid
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
@@ -370,7 +380,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     const maxP = 300.0;
 
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 6; j++) {
       const p = Math.round(minP + (maxP - minP) * (j / 6));
@@ -445,15 +455,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Legend
-    ctx.font = '10px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#b45309';
-    ctx.fillText(lang === 'zh' ? '— 接面溫升 Tj' : '— Junction Temp Tj', padLeft + 10, padTop + 16);
-    ctx.fillStyle = '#0284c7';
-    ctx.fillText(lang === 'zh' ? '— 界面剪切應力 τ' : '— Shear Stress τ', padLeft + 130, padTop + 16);
-    ctx.fillStyle = 'rgba(220, 38, 38, 0.9)';
-    ctx.fillText(`${lang === 'zh' ? '最高上限' : 'Max Limit'}: ${metrics.topology.maxJunctionTempC}°C`, padLeft + 260, padTop + 16);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
   } else {
     // Mode 2: D2D Interconnect Trace Length (0 to 10mm) vs Read Latency (ns)
@@ -461,7 +463,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     const maxL = 10.0;
 
     ctx.fillStyle = '#475569';
-    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     for (let j = 0; j <= 5; j++) {
       const l = (minL + (maxL - minL) * (j / 5)).toFixed(1);
@@ -514,27 +516,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = Math.min(plotW - 20, 420);
-    const legBoxH = 24;
-    const legBoxX = padLeft + 8;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    // Legend
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#047857';
-    ctx.fillText(`${lang === 'zh' ? '目前架構' : 'Active'}: ${lang === 'zh' ? metrics.preset.zh.name : metrics.preset.en.name}`, legBoxX + 8, legBoxY + 16);
-    ctx.fillStyle = '#334155';
-    ctx.fillText(`Latency = ${metrics.effectiveReadLatencyNs.toFixed(2)} ns`, legBoxX + 260, legBoxY + 16);
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
   }
 }
 

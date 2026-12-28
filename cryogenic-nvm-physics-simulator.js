@@ -24,6 +24,7 @@
 /**
  * Operating temperature environment presets.
  */
+import { wrapChartText } from './chart-labels.js';
 export const CRYO_ENV_PRESETS = Object.freeze({
   cryo_4k: {
     id: "cryo_4k",
@@ -257,26 +258,16 @@ export function drawCryoCanvas(canvas, results, mode = "current_window", isZh = 
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
   const width = Math.max(1, Math.round(rect.width || 420));
-  const wrapText = (text, maxWidth, font) => {
-    ctx.font = font;
-    const lines = [];
-    let line = "";
-    for (const character of Array.from(text)) {
-      if (line && ctx.measureText(line + character).width > maxWidth) { lines.push(line); line = ""; }
-      line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
-  const titleFont = "700 10.5px 'IBM Plex Mono', monospace";
-  const labelFont = "600 9px 'IBM Plex Mono', monospace";
+  const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
+  const titleFont = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+  const labelFont = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   const title = mode === "current_window"
     ? (isZh ? `低溫感測裕度窗 (${results.tempKelvin} K · SNR: ${results.snrDb} dB)` : `Cryo Sense Window (${results.tempKelvin} K · SNR: ${results.snrDb} dB)`)
     : (isZh ? `熱噪聲功率衰減譜 (${results.noisePowerDropDb} dB @ ${results.tempKelvin} K)` : `Thermal Noise Floor vs Temp (${results.noisePowerDropDb} dB @ ${results.tempKelvin} K)`);
   const titleLines = wrapText(title, width - 24, titleFont);
   const footerLabels = mode === "current_window"
     ? [isZh ? "未編程 / 高阻態 '0'" : "State '0' (High-R)", isZh ? "導通 / 低阻態 '1'" : "State '1' (Low-R)"]
-    : ["4.2K (LHe)", "77K (LN2)", "300K (Room)"];
+    : (isZh ? ["4.2K（液氦）", "77K（液氮）", "300K（室溫）"] : ["4.2K (LHe)", "77K (LN2)", "300K (Room)"]);
   const footerStacked = width < 420;
   const footerColumnWidth = footerStacked ? width - 18 : Math.max(20,(width - 68) / footerLabels.length - 6);
   const footerLines = footerLabels.map(text => wrapText(text, footerColumnWidth - 6, labelFont));
@@ -377,7 +368,7 @@ export function drawCryoCanvas(canvas, results, mode = "current_window", isZh = 
     ctx.lineTo(centerOn - 10, bracketY + 6);
     ctx.stroke();
 
-    ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+    ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#b45309";
     ctx.textAlign = "center";
     const windowText = isZh ? `感測裕度窗 ΔI: ${results.deltaIreadUa} μA` : `Sense Window ΔI: ${results.deltaIreadUa} μA`;
@@ -385,7 +376,7 @@ export function drawCryoCanvas(canvas, results, mode = "current_window", isZh = 
     ctx.textAlign = "left";
 
     // Labels
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#0369a1";
     drawFooter(footerLines[0],0);
     ctx.fillStyle = "#047857";
@@ -444,7 +435,7 @@ export function drawCryoCanvas(canvas, results, mode = "current_window", isZh = 
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = "700 9px 'IBM Plex Mono', monospace";
+      ctx.font = "700 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillStyle = "#047857";
       drawLabel(
         `${results.tempKelvin}K (${results.noisePowerDropDb} dB)`,
@@ -453,13 +444,13 @@ export function drawCryoCanvas(canvas, results, mode = "current_window", isZh = 
       );
     }
 
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     footerLines.forEach(drawFooter);
   }
 
   // Canvas Title
-  ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+  ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   ctx.fillStyle = "#0f172a";
   titleLines.forEach((line, index) => ctx.fillText(line, 12, 16 + index * 13));
 

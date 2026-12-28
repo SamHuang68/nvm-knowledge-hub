@@ -419,7 +419,7 @@ export function drawCimMacCanvas(canvas, results, mode = "histogram", isZh = tru
     ctx.setLineDash([]);
 
     // Text labels
-    ctx.font = "600 10px 'IBM Plex Mono', monospace";
+    ctx.font = "600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     ctx.fillText(isZh ? "電流分佈示意（正規化位置）" : "Current (normalized illustration)", padLeft, height - 10);
     // 壓降標籤原本跨在橘色虛線上；改為靠右對齊、停在虛線左側。
@@ -445,7 +445,7 @@ export function drawCimMacCanvas(canvas, results, mode = "histogram", isZh = tru
       ctx.lineTo(padLeft + plotW, y);
       ctx.stroke();
 
-      ctx.font = "500 9px 'IBM Plex Mono', monospace";
+      ctx.font = "500 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillStyle = "#475569";
       const pct = Math.round(100 - g * 25);
       ctx.fillText(`${pct}%`, padLeft - 28, y + 3);
@@ -500,7 +500,7 @@ export function drawCimMacCanvas(canvas, results, mode = "histogram", isZh = tru
 
       // Tooltip：原本被夾到 padTop + 12，標記點靠近頂端時文字直接壓在曲線與點上。
       // 改為依序嘗試點的上方、下方與左右兩側，選第一個不碰到曲線、標記點與標題的位置。
-      ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
+      ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillStyle = results.isAccuracySafe ? "#047857" : "#dc2626";
       const tooltip = isZh ? `${results.realizedEnob} b｜卡片 ${results.estimatedAccuracy}%` : `${results.realizedEnob} b | card ${results.estimatedAccuracy}%`;
       const spot = pickLabelSpot(ctx, tooltip, [
@@ -517,13 +517,13 @@ export function drawCimMacCanvas(canvas, results, mode = "histogram", isZh = tru
       ctx.textAlign = "left";
     }
 
-    ctx.font = "600 10px 'IBM Plex Mono', monospace";
+    ctx.font = "600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     ctx.fillText(isZh ? "示意位元軸 (bits)" : "Illustrative bit axis", padLeft + plotW * 0.4, height - 10);
   }
 
   // Title in Canvas
-  ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+  ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   ctx.fillStyle = "#0f172a";
   ctx.fillText(
     mode === "histogram"

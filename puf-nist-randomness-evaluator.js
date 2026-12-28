@@ -19,6 +19,7 @@
  * 參考：NIST SP 800-22 Rev 1a；不產生 SP 800-90B、FIPS 或 ISO 認證結論。
  */
 
+import { labelledContext, growChart, chartText } from './chart-labels.js';
 'use strict';
 
 export const PUF_ENTROPY_PRESETS = Object.freeze({
@@ -325,12 +326,14 @@ export function calculatePufNistRandomness(params = {}) {
  */
 export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   const dpr = window.devicePixelRatio || 1;
 
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width > 0 ? rect.width : 600;
-  const height = rect.height > 0 ? rect.height : 280;
+  // 窄螢幕：位元圖在上、四項檢定在下，畫布加高。
+  // 更窄時檢定名稱與結果放不進同一列，結果改放名稱下方。
+  const twoLines = (canvas.getBoundingClientRect().width || 600) < 270;
+  const testStep = twoLines ? 62 : 48;
+  const { width, height, narrow } = growChart(canvas, 520, twoLines ? 266 : 210, [600, 280]);
 
   canvas.width = width * dpr;
   canvas.height = height * dpr;
@@ -340,19 +343,19 @@ export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
 
-  const padLeft = 25;
-  const padTop = 30;
+  const padLeft = narrow ? Math.max(8, (width - 208) / 2) : 25;
+  const padTop = narrow ? 48 : 30;
 
   // Title inside Canvas
   ctx.fillStyle = '#0f172a';
-  ctx.font = '700 12px "IBM Plex Mono", monospace';
+  ctx.font = '700 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.textAlign = 'left';
   ctx.fillText(
     lang === 'zh'
       ? `32×32 (1024-bit) 空間原生熵源圖與 NIST SP 800-22 統計檢驗`
       : `32x32 (1024-bit) Spatial Entropy Map & NIST SP 800-22 Hypothesis Tests`,
-    padLeft,
-    padTop - 12
+    narrow ? 8 : padLeft,
+    narrow ? 18 : padTop - 12
   );
 
   // 1. Draw 32x32 Bitgrid Map (Left Side)
@@ -381,7 +384,7 @@ export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   ctx.fillStyle = '#0f766e';
   ctx.fillRect(gridStartX, legY, 10, 10);
   ctx.fillStyle = '#334155';
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.fillText('0-bit', gridStartX + 14, legY + 8);
 
   ctx.fillStyle = '#d97706';
@@ -390,8 +393,9 @@ export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   ctx.fillText('1-bit', gridStartX + 74, legY + 8);
 
   // 2. Draw 4 NIST SP 800-22 P-Value Horizontal Bars (Right Side)
-  const barStartX = gridStartX + gridDim * cellSz + 45;
-  const barMaxW = width - barStartX - 40;
+  const barStartX = narrow ? 12 : gridStartX + gridDim * cellSz + 45;
+  const barMaxW = width - barStartX - (narrow ? 12 : 40);
+  const testsTop = narrow ? legY + 36 : gridStartY + 10;
   const tests = [
     { nameEn: 'Frequency (Monobit)', nameZh: '單元頻率檢定 (Monobit)', pVal: simData.metrics.pValMonobit, pass: simData.metrics.passMonobit },
     { nameEn: 'Block Frequency (M=32)', nameZh: '區塊頻率檢定 (M=32)', pVal: simData.metrics.pValBlock, pass: simData.metrics.passBlock },
@@ -400,22 +404,24 @@ export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   ];
 
   tests.forEach((t, idx) => {
-    const rowY = gridStartY + 10 + idx * 48;
+    const rowY = testsTop + idx * testStep + (twoLines ? 14 : 0);
 
     // Label
     ctx.fillStyle = '#1e293b';
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'left';
-    ctx.fillText(lang === 'zh' ? t.nameZh : t.nameEn, barStartX, rowY);
+    ctx.fillText(lang === 'zh' ? t.nameZh : t.nameEn, barStartX, rowY - (twoLines ? 14 : 0));
 
     // Pass / Fail Badge
-    ctx.font = '700 10px "IBM Plex Mono", monospace';
+    ctx.font = '700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    if (narrow && !twoLines) ctx.textAlign = 'right';
+    const badgeX = twoLines ? barStartX : narrow ? barStartX + barMaxW : barStartX + barMaxW - 120;
     if (t.pass) {
       ctx.fillStyle = '#059669';
-      ctx.fillText(`PASS (P=${t.pVal.toFixed(4)})`, barStartX + barMaxW - 120, rowY);
+      ctx.fillText(`PASS (P=${t.pVal.toFixed(4)})`, badgeX, rowY);
     } else {
       ctx.fillStyle = '#dc2626';
-      ctx.fillText(`FAIL (P=${t.pVal.toFixed(4)})`, barStartX + barMaxW - 120, rowY);
+      ctx.fillText(`FAIL (P=${t.pVal.toFixed(4)})`, badgeX, rowY);
     }
 
     // Bar background
@@ -442,8 +448,9 @@ export function drawPufBitgridCanvas(canvas, simData, lang = 'zh') {
   // Threshold marker note
   const threshNoteX = barStartX + barMaxW * 0.01;
   ctx.fillStyle = '#dc2626';
-  ctx.font = '9px "IBM Plex Mono", monospace';
-  ctx.fillText('α = 0.01 Threshold', barStartX + 5, gridStartY + 4 * 48 + 12);
+  ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(chartText('α = 0.01 Threshold', 'α = 0.01 門檻'), barStartX + 5, testsTop + 4 * testStep + 2);
 }
 
 /**

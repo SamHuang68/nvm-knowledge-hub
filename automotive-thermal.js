@@ -71,11 +71,11 @@ import { accelerationFactor } from "./automotive-model.js";
         ctx.stroke();
 
         const isNarrow = w < 360;
-        ctx.font = "700 11px 'IBM Plex Mono'";
+        ctx.font = "700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
         ctx.fillStyle = "#334155";
         ctx.fillText(
           isNarrow ? T(`ILLUSTRATIVE CURVES (${tempC}°C)`, `示意曲線（${tempC}°C）`) : T(`ILLUSTRATIVE CURVES VS TIME (Tj = ${tempC}°C)`, `示意曲線與時間（Tj = ${tempC}°C）`),
-          plotX + (isNarrow ? 4 : 10),
+          isNarrow ? 8 : plotX + 10,
           22
         );
 

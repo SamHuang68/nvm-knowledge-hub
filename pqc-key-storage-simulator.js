@@ -21,6 +21,7 @@
 /**
  * PQC Algorithm Profiles and Key Footprints.
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const PQC_ALGORITHM_PROFILES = Object.freeze({
   ml_kem_512: {
     id: "ml_kem_512",
@@ -191,16 +192,16 @@ export function calculatePqcKeyStorage(params = {}) {
 
   if (zeroizeNs <= 50.0 && media.freezeAttackImmunity) {
     isFipsLevel4Compliant = true;
-    complianceGradeZh = "FIPS 140-3 Level 4 (極速 <50ns · 具抗低溫殘留防護)";
-    complianceGradeEn = "FIPS 140-3 Level 4 (Ultra-Fast <50ns · Anti-Freeze Protected)";
+    complianceGradeZh = "極速 <50ns，具抗低溫殘留防護";
+    complianceGradeEn = "ultra-fast <50 ns, anti-freeze protected";
   } else if (zeroizeNs <= 1000.0) {
     isFipsLevel4Compliant = false;
-    complianceGradeZh = "FIPS 140-3 Level 3 (次微秒級 · 符合高安全晶片規範)";
-    complianceGradeEn = "FIPS 140-3 Level 3 (Sub-Microsecond · High Security Compliant)";
+    complianceGradeZh = "次微秒級";
+    complianceGradeEn = "sub-microsecond";
   } else {
     isFipsLevel4Compliant = false;
-    complianceGradeZh = "FIPS 140-3 Level 1/2 (毫秒級延遲 · 易受冷啟動提取威脅)";
-    complianceGradeEn = "FIPS 140-3 Level 1/2 (Millisecond Latency · Cold-Boot Vulnerable)";
+    complianceGradeZh = "毫秒級，易受冷啟動提取威脅";
+    complianceGradeEn = "millisecond, cold-boot vulnerable";
   }
 
   // Energy Per Key Rotation
@@ -248,7 +249,7 @@ export function calculatePqcKeyStorage(params = {}) {
  */
 export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearout") {
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -316,11 +317,11 @@ export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearo
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Wearout (%)", 6, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Wearout (%)", "磨損 (%)"), 6, plotY0 - 10);
     ctx.fillText("0", plotX0, plotY1 + 16);
-    ctx.fillText("50k Cycles", plotX0 + plotW * 0.5 - 25, plotY1 + 16);
-    ctx.fillText("100k Cycles", plotX1 - 65, plotY1 + 16);
+    ctx.fillText(chartText("50k Cycles", "50k 次"), plotX0 + plotW * 0.5 - 25, plotY1 + 16);
+    ctx.fillText(chartText("100k Cycles", "100k 次"), plotX1 - 65, plotY1 + 16);
 
     ctx.fillText("100%", plotX0 - 32, plotY0 + 4);
     ctx.fillText("50%", plotX0 - 26, plotY0 + plotH * 0.5 + 4);
@@ -373,8 +374,8 @@ export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearo
     ctx.stroke();
 
     ctx.fillStyle = "#0369a1";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Updates: ${currCyc} | Wear: ${currWear}%`, Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Updates: ${currCyc} | Wear: ${currWear}%`, `更新：${currCyc} 次 | 磨損：${currWear}%`), Math.min(markerX + 8, plotX1 - 150), Math.max(markerY - 8, plotY0 + 12));
 
   } else {
     // Mode B: Active Tamper Zeroization Latency & Waveform
@@ -387,10 +388,10 @@ export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearo
     ctx.stroke();
 
     ctx.fillStyle = "#475569";
-    ctx.font = "10px 'IBM Plex Mono', monospace";
-    ctx.fillText("Key State", 6, plotY0 + 6);
+    ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Key State", "金鑰狀態"), 6, plotY0 - 10);
     ctx.fillText("0 ns", plotX0, plotY1 + 16);
-    ctx.fillText("50 ns (FIPS Target)", plotX0 + plotW * 0.45 - 35, plotY1 + 16);
+    ctx.fillText(chartText("50 ns (model threshold)", "50 ns（模型門檻）"), plotX0 + plotW * 0.45 - 35, plotY1 + 16);
     ctx.fillText("100 ns", plotX1 - 35, plotY1 + 16);
 
     // Draw Tamper Event Trigger line
@@ -404,8 +405,8 @@ export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearo
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#dc2626";
-    ctx.font = "bold 9.5px 'IBM Plex Mono', monospace";
-    ctx.fillText("Tamper Alarm", tamperX + 4, plotY0 + 12);
+    ctx.font = "bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("Tamper Alarm", "竄改警報"), tamperX + 4, plotY0 + 12);
 
     // Draw Destruction Curve
     // If AntiFuse: drops to zero at 12ns
@@ -435,9 +436,9 @@ export function drawPqcKeyStorageCanvas(canvas, metrics, mode = "endurance_wearo
     ctx.stroke();
 
     ctx.fillStyle = metrics.mediaKey === "antifuse_append_log" ? "#047857" : "#dc2626";
-    ctx.font = "bold 10px 'IBM Plex Mono', monospace";
-    ctx.fillText(`Zeroization Delay: ${metrics.zeroizeNs}`, plotX0 + 25, plotY1 - 25);
-    ctx.fillText(`Grade: ${metrics.complianceGradeEn}`, plotX0 + 25, plotY1 - 10);
+    ctx.font = "bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`Zeroization Delay: ${metrics.zeroizeNs}`, `零化延遲：${metrics.zeroizeNs}`), plotX0 + 25, plotY1 - 25);
+    ctx.fillText(chartText(`Model grade: ${metrics.complianceGradeEn}`, `模型分級：${metrics.complianceGradeZh}`), plotX0 + 25, plotY1 - 10);
   }
 
   ctx.restore();
@@ -534,8 +535,8 @@ export function initPqcKeyStorageSimulator(container) {
     if (outVerdict) {
       const isZh = document.documentElement.lang.startsWith("zh") || document.querySelector("[data-lang='zh'].active") !== null;
       outVerdict.innerHTML = isZh
-        ? `<strong>後量子密碼儲存判定：</strong> 針對 <code>${m.algoNameZh}</code> (金鑰尺寸 ${(m.keySizeBytes / 1024).toFixed(2)} KB)，在 <code>${m.capacityKb} KB</code> 陣列經 <code>${m.updateCycles.toLocaleString()} 次</code> 密鑰更新下，<code>${m.mediaNameZh}</code> 的累積磨損率為 <strong>${m.wearoutPct}%</strong>，預期壽命為 <strong>${m.remainingLifetimeYears} 年</strong>。防竄改緊急零化延遲為 <strong>${m.zeroizeNs}</strong>，資安合規評級：<strong style="color:${m.isFipsLevel4Compliant ? '#059669' : '#dc2626'};">${m.complianceGradeZh}</strong>。AntiFuse 虛擬增量日誌技術藉由輕量指針更新避免 eFlash 區塊抹除瓶頸，提供不可逆物理抗凍結防護。`
-        : `<strong>PQC Key Storage Verdict:</strong> Storing <code>${m.algoNameEn}</code> (${(m.keySizeBytes / 1024).toFixed(2)} KB footprint) within a <code>${m.capacityKb} KB</code> array over <code>${m.updateCycles.toLocaleString()} updates</code>, the <code>${m.mediaNameEn}</code> medium incurs <strong>${m.wearoutPct}%</strong> wearout with an estimated <strong>${m.remainingLifetimeYears} years</strong> lifetime. Emergency zeroization latency is <strong>${m.zeroizeNs}</strong>. Security compliance grade: <strong style="color:${m.isFipsLevel4Compliant ? '#059669' : '#dc2626'};">${m.complianceGradeEn}</strong>. AntiFuse append-only pointer logging eliminates conventional flash sector erase bottlenecks while enforcing irreversible hardware blow-gate protection.`;
+        ? `<strong>後量子密碼儲存判定：</strong> 針對 <code>${m.algoNameZh}</code> (金鑰尺寸 ${(m.keySizeBytes / 1024).toFixed(2)} KB)，在 <code>${m.capacityKb} KB</code> 陣列經 <code>${m.updateCycles.toLocaleString()} 次</code> 密鑰更新下，<code>${m.mediaNameZh}</code> 的累積磨損率為 <strong>${m.wearoutPct}%</strong>，預期壽命為 <strong>${m.remainingLifetimeYears} 年</strong>。防竄改緊急零化延遲為 <strong>${m.zeroizeNs}</strong>，模型分級：<strong style="color:${m.isFipsLevel4Compliant ? '#059669' : '#dc2626'};">${m.complianceGradeZh}</strong>。AntiFuse 虛擬增量日誌技術藉由輕量指針更新避免 eFlash 區塊抹除瓶頸，提供不可逆物理抗凍結防護。`
+        : `<strong>PQC Key Storage Verdict:</strong> Storing <code>${m.algoNameEn}</code> (${(m.keySizeBytes / 1024).toFixed(2)} KB footprint) within a <code>${m.capacityKb} KB</code> array over <code>${m.updateCycles.toLocaleString()} updates</code>, the <code>${m.mediaNameEn}</code> medium incurs <strong>${m.wearoutPct}%</strong> wearout with an estimated <strong>${m.remainingLifetimeYears} years</strong> lifetime. Emergency zeroization latency is <strong>${m.zeroizeNs}</strong>. Model grade: <strong style="color:${m.isFipsLevel4Compliant ? '#059669' : '#dc2626'};">${m.complianceGradeEn}</strong>. AntiFuse append-only pointer logging eliminates conventional flash sector erase bottlenecks while enforcing irreversible hardware blow-gate protection.`;
     }
   }
 

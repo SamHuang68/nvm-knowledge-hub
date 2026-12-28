@@ -41,6 +41,7 @@
  * Standard 3D Interconnect Presets
  * @type {Record<string, HybridBondingPreset>}
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const HYBRID_BONDING_PRESETS = {
   hbm4_hybrid_bonding_1um: {
     id: 'hbm4_hybrid_bonding_1um',
@@ -361,7 +362,7 @@ export function calculateHybridBondingMetrics(params = {}) {
  */
 export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequency_response') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -392,18 +393,18 @@ export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequenc
   // 標題依畫布寬度量測後換列，plot 上緣跟著下移；畫布只剩約 300px 寬時不再裁切。
   // 手機寬度（畫布 < 260px）字級略縮，替 plot 保留高度。
   const narrow = width < 260;
-  const headerFont = narrow ? '600 9px "IBM Plex Mono", monospace' : '600 10px "IBM Plex Mono", monospace';
+  const headerFont = narrow ? '600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace' : '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const headerItem = mode === 'tsv_rc_frequency_response'
-    ? { text: `— 2048-bit PHY 高頻眼高開展率 (Eye Height: ${metrics.eyeOpeningPercent.toFixed(1)}% @ 3.2GHz, τ = ${metrics.tauRcPicoSec.toFixed(1)} ps)`, color: '#0369a1' }
-    : { text: '■ 探針接觸力 vs 銅表面刮痕深度 (CMP Dishing Boundary Model)', color: '#047857' };
+    ? { text: chartText(`— 2048-bit PHY eye height: ${metrics.eyeOpeningPercent.toFixed(1)}% @ 3.2GHz, τ = ${metrics.tauRcPicoSec.toFixed(1)} ps`, `— 2048-bit PHY 高頻眼高開展率 (Eye Height: ${metrics.eyeOpeningPercent.toFixed(1)}% @ 3.2GHz, τ = ${metrics.tauRcPicoSec.toFixed(1)} ps)`), color: '#0369a1' }
+    : { text: chartText('■ Probe force vs Cu scrub depth (CMP dishing boundary model)', '■ 探針接觸力 vs 銅表面刮痕深度 (CMP Dishing Boundary Model)'), color: '#047857' };
   const headerX = width < 480 ? 8 : padLeft + 10;
   ctx.font = headerFont;
   const header = layoutCanvasLegend(ctx, [headerItem], headerX, 20, width - headerX - 8, narrow ? 11 : 13);
   const padTop = 32 + (header.lastY - 20);
 
   // 門檻標籤需要超過兩行時（手機寬度）改列入圖例，避免往上堆疊蓋住資料點與標題。
-  const thresholdText = '3.0nm CMP 容許上限 (Bonding Void Threshold)';
-  const thresholdFont = '700 10px "IBM Plex Mono", monospace';
+  const thresholdText = chartText('3.0nm CMP limit (bonding void threshold)', '3.0nm CMP 容許上限 (Bonding Void Threshold)');
+  const thresholdFont = '700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.font = thresholdFont;
   const thresholdLines = wrapCanvasText(ctx, thresholdText, plotW - 20);
   const thresholdInLegend = thresholdLines.length > 2;
@@ -412,13 +413,13 @@ export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequenc
   const userForce = typeof metrics.contactForceGrams === 'number' ? metrics.contactForceGrams : 0.35;
   const userDepth = typeof metrics.actualMarkDepthNm === 'number' ? metrics.actualMarkDepthNm : 1.8;
   const probePoints = [
-    { name: 'Low-Force MEMS', force: 0.35, depth: 1.8, color: '#0369a1' },
-    { name: 'Thin-Film MEMS', force: 0.45, depth: 2.2, color: '#4f46e5' },
-    { name: 'Vertical MEMS', force: 0.40, depth: 2.0, color: '#b45309' },
-    { name: 'Mixed-Signal', force: 0.55, depth: 2.8, color: '#9333ea' },
-    { name: 'Legacy VPC', force: 2.80, depth: 18.5, color: '#dc2626' }
+    { name: chartText('Low-Force MEMS', '低針壓 MEMS'), force: 0.35, depth: 1.8, color: '#0369a1' },
+    { name: chartText('Thin-Film MEMS', '薄膜 MEMS'), force: 0.45, depth: 2.2, color: '#4f46e5' },
+    { name: chartText('Vertical MEMS', '垂直 MEMS'), force: 0.40, depth: 2.0, color: '#b45309' },
+    { name: chartText('Mixed-Signal', '混合訊號'), force: 0.55, depth: 2.8, color: '#9333ea' },
+    { name: chartText('Legacy VPC', '傳統 VPC'), force: 2.80, depth: 18.5, color: '#dc2626' }
   ];
-  const legendFont = narrow ? '600 8.5px "IBM Plex Mono", monospace' : '600 9.5px "IBM Plex Mono", monospace';
+  const legendFont = narrow ? '600 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace' : '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const legendX = width < 480 ? 8 : padLeft;
   let legend = { placed: [], lastY: 0 };
   if (mode !== 'tsv_rc_frequency_response') {
@@ -445,7 +446,7 @@ export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequenc
 
   if (mode === 'tsv_rc_frequency_response') {
     // Mode 1: Frequency (0.5 to 10 GHz) vs Eye Opening (%)
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('100%', padLeft - 8, padTop + 4);
@@ -495,7 +496,7 @@ export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequenc
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     drawCanvasTickLabels(ctx, [
       { text: '1 GHz', x: padLeft + plotW * ((1.0 - fMin) / (fMax - fMin)) },
@@ -505,7 +506,7 @@ export function drawHybridBondingCanvas(canvas, metrics, mode = 'tsv_rc_frequenc
 
   } else {
     // Mode 2: Probe Contact Force (0.1g to 3.0g) vs Scrub Mark Depth (nm) & Void Budget
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('20nm', padLeft - 8, padTop + 4);

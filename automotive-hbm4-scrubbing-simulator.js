@@ -1,3 +1,4 @@
+import { labelledContext, chartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -307,7 +308,7 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
  */
 export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_period_vs_residual_fit', isZh = true) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -338,7 +339,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
   const plotW = width - padLeft - padRight;
 
   // 圖例／標題依畫布寬度量測後換列，plot 上緣跟著下移，窄畫布不再裁切或疊字。
-  const headerFont = '600 10px "IBM Plex Mono", monospace';
+  const headerFont = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const headerItems = mode === 'scrubbing_period_vs_residual_fit'
     ? [
       { text: isZh ? '--- 無修復純 ECC' : '--- Baseline ECC Only', color: '#dc2626' },
@@ -365,7 +366,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
 
   if (mode === 'scrubbing_period_vs_residual_fit') {
     // Mode 1: Scrubbing Interval (0.01s to 10s) vs Residual Dual-Bit FIT
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('100 FIT', padLeft - 8, padTop + 4);
@@ -388,7 +389,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '700 10px "IBM Plex Mono", monospace';
+    ctx.font = '700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#047857';
     ctx.textAlign = 'right';
     // 門檻標籤限制在 plot 寬度內，放不下時往上換行，不再蓋到左側 y 軸刻度。
@@ -425,17 +426,17 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
     }
     ctx.stroke();
 
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     drawCanvasTickLabels(ctx, [
       { text: '1s', x: getX(1.0) },
       { text: '5s', x: getX(5.0) },
-      { text: '10s (Scrub Interval)', x: getX(10.0) }
+      { text: chartText('10s (Scrub Interval)', '10s（巡檢週期）'), x: getX(10.0) }
     ], tickBaseline, 12, 2, width - 2);
 
   } else {
     // Mode 2: Junction Temp (70C to 135C) vs Lifetime Failure Rate
-    ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
     ctx.fillText('500 FIT', padLeft - 8, padTop + 4);
@@ -464,7 +465,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
     }
     ctx.stroke();
 
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     drawCanvasTickLabels(ctx, [
       { text: '85°C', x: getX(85) },

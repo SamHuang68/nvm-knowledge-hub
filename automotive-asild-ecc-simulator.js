@@ -36,6 +36,7 @@
  * Standard Automotive Mission Profiles (ISO 26262 ASIL targets)
  * @type {Record<string, AutomotiveMissionProfile>}
  */
+import { labelledContext, chartText } from './chart-labels.js';
 export const AUTO_MISSION_PROFILES = {
   powertrain_inverter_asild: {
     id: 'powertrain_inverter_asild',
@@ -310,7 +311,7 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
  */
 export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_vs_residual_fit') {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -418,16 +419,16 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.fillText('1s', padLeft, height - 10);
-    ctx.fillText('60s (Scrub)', padLeft + plotW * 0.45 - 20, height - 10);
+    ctx.fillText(chartText('60s (Scrub)', '60s（巡檢）'), padLeft + plotW * 0.45 - 20, height - 10);
     ctx.fillText('3600s (1h)', padLeft + plotW - 55, height - 10);
 
     ctx.fillStyle = '#dc2626';
-    ctx.fillText('ASIL-D Gate (10 FIT)', padLeft + 6, asilDY - 4);
+    ctx.fillText(chartText('ASIL-D Gate (10 FIT)', 'ASIL-D 門檻 (10 FIT)'), padLeft + 6, asilDY - 4);
     ctx.fillStyle = '#047857';
-    ctx.fillText(`Residual: ${metrics.residualFit.toFixed(2)} FIT (SPFM: ${metrics.spfmMetric.toFixed(2)}%)`, padLeft + 140, padTop + 14);
+    ctx.fillText(chartText(`Residual: ${metrics.residualFit.toFixed(2)} FIT (SPFM: ${metrics.spfmMetric.toFixed(2)}%)`, `殘餘：${metrics.residualFit.toFixed(2)} FIT (SPFM: ${metrics.spfmMetric.toFixed(2)}%)`), padLeft + 140, padTop + 14);
 
   } else {
     // Mode 2: Altitude (0m to 12,000m) vs Raw Neutron Soft Error FIT Rate
@@ -473,14 +474,14 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
     ctx.stroke();
 
     // Labels
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
-    ctx.fillText('0m (Sea Level)', padLeft, height - 10);
-    ctx.fillText('4000m (Alpine)', padLeft + plotW * 0.33, height - 10);
-    ctx.fillText('12,000m (Aviation)', padLeft + plotW - 90, height - 10);
+    ctx.fillText(chartText('0m (Sea Level)', '0m（海平面）'), padLeft, height - 10);
+    ctx.fillText(chartText('4000m (Alpine)', '4000m（高山）'), padLeft + plotW * 0.33, height - 10);
+    ctx.fillText(chartText('12,000m (Aviation)', '12,000m（航空）'), padLeft + plotW - 90, height - 10);
 
     ctx.fillStyle = '#0369a1';
-    ctx.fillText(`Raw SER @ ${metrics.altitudeM}m: ${metrics.rawTotalFit.toFixed(1)} FIT (${metrics.neutronFluxFactor.toFixed(1)}x Neutron Flux)`, padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Raw SER @ ${metrics.altitudeM}m: ${metrics.rawTotalFit.toFixed(1)} FIT (${metrics.neutronFluxFactor.toFixed(1)}x Neutron Flux)`, `原始 SER @ ${metrics.altitudeM}m：${metrics.rawTotalFit.toFixed(1)} FIT（中子通量 ${metrics.neutronFluxFactor.toFixed(1)} 倍）`), padLeft + 6, padTop + 14);
   }
 
   ctx.restore();

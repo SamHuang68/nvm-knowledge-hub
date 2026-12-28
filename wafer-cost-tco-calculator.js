@@ -25,6 +25,7 @@
 /**
  * Foundry process baseline presets.
  */
+import { wrapChartText } from './chart-labels.js';
 export const FOUNDRY_PROCESS_PRESETS = Object.freeze({
   "55nm_mature": {
     id: "55nm_mature",
@@ -268,16 +269,7 @@ export function drawWaferCostTcoCanvas(canvas, results, mode = "tco_volume", isZ
       { id: "beol_emram", color: "#f59e0b", labelZh: "BEOL eMRAM (+0.018 D0)", labelEn: "eMRAM (+0.018 D0)" },
       { id: "eflash_split_gate", color: "#ef4444", labelZh: "Split-Gate eFlash (+0.035 D0)", labelEn: "eFlash (+0.035 D0)" },
     ];
-  const wrapText = (text, maxWidth, font) => {
-    ctx.font = font;
-    const lines = []; let line = '';
-    for (const character of text) {
-      if (line && ctx.measureText(line + character).width > maxWidth) { lines.push(line); line = ''; }
-      line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
+  const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
   const titleText = mode === "tco_volume"
     ? (isZh ? "年晶圓產量 vs 累計總擁有成本 (TCO, 百萬美元 $M)" : "Annual Wafer Volume vs Cumulative TCO ($M USD)")
     : (isZh ? "晶粒面積 vs 每個良品晶片成本 ($ USD / Good Die)" : "Die Area vs Net Good Die Cost ($ USD / Die)");
@@ -339,10 +331,10 @@ export function drawWaferCostTcoCanvas(canvas, results, mode = "tco_volume", isZ
   };
   const drawCallout = (text, x, y, preferredWidth) => {
     ctx.font = 'bold 11px system-ui, sans-serif';
-    const boxWidth = Math.min(preferredWidth, width - 8);
+    const boxWidth = Math.min(preferredWidth, width - padLeft - 4);
     const lines = wrapText(text, boxWidth - 8, ctx.font);
     const boxHeight = lines.length * 14 + 8;
-    const boxX = Math.max(4, Math.min(width - boxWidth - 4, x - boxWidth / 2));
+    const boxX = Math.max(padLeft, Math.min(width - boxWidth - 4, x - boxWidth / 2));
     const boxY = Math.max(padTop, Math.min(padTop + plotH - boxHeight, y - 38));
     ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
     ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1;

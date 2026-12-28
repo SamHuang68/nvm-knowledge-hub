@@ -20,6 +20,7 @@
  *    t_DESAT_read = t_base + C_BL * Delta_V / Delta_I_sense(T)
  */
 
+import { labelledContext, chartText } from './chart-labels.js';
 export const AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES = Object.freeze({
   antifuse: {
     nameZh: '0-Mask AntiFuse OTP (歐姆金屬微絲)',
@@ -625,7 +626,7 @@ export class AutomotiveHighTempSicGanSimulator {
   renderCanvasArrhenius(p) {
     const canvas = this.container.querySelector('#sic-canvas-arrhenius');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = labelledContext(canvas);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const cssW = canvas.clientWidth || 380;
     const cssH = canvas.clientHeight || 200;
@@ -658,8 +659,8 @@ export class AutomotiveHighTempSicGanSimulator {
 
     ctx.fillStyle = '#475569';
     ctx.font = '10px system-ui';
-    ctx.fillText('Lifetime (Log Years)', 5, padTop - 10);
-    ctx.fillText('Junction Temp Tj (°C)', padLeft + plotW / 2 - 50, padTop + plotH + 28);
+    ctx.fillText(chartText('Lifetime (Log Years)', '壽命（年，對數）'), 5, padTop - 10);
+    ctx.fillText(chartText('Junction Temp Tj (°C)', '接面溫度 Tj (°C)'), padLeft + plotW / 2 - 50, padTop + plotH + 28);
 
     // Y axis: Log10 Lifetime from 1e-3 years (~9 hours) to 1e2 years (100 years)
     // logMin = -3, logMax = 2 -> range = 5
@@ -678,7 +679,7 @@ export class AutomotiveHighTempSicGanSimulator {
       else if (logY === 1) label = '10y';
       else if (logY === 2) label = '100y';
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(label, padLeft - 28, y + 3);
 
       ctx.strokeStyle = '#e2e8f0';
@@ -693,7 +694,7 @@ export class AutomotiveHighTempSicGanSimulator {
       const x = padLeft + ((t - minT) / (maxT - minT)) * plotW;
       ctx.beginPath(); ctx.moveTo(x, padTop + plotH); ctx.lineTo(x, padTop + plotH + 3); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${t}°`, x - 8, padTop + plotH + 14);
     }
 
@@ -709,8 +710,8 @@ export class AutomotiveHighTempSicGanSimulator {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#dc2626';
-    ctx.font = '9px monospace';
-    ctx.fillText('AEC-Q100 15yr Limit', padLeft + plotW - 120, line15Y - 4);
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('AEC-Q100 15yr Limit', '15 年門檻 (AEC-Q100)'), padLeft + plotW - 120, line15Y - 4);
 
     // Plot curves for current tech
     const T_base_K = 125 + 273.15;
@@ -748,14 +749,14 @@ export class AutomotiveHighTempSicGanSimulator {
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 9.5px monospace';
+    ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText(`@${this.state.junctionTemp}°C: ${p.lifetimeYears >= 1 ? p.lifetimeYears.toFixed(1) + 'y' : (p.lifetimeYears * 8760).toFixed(0) + 'h'}`, Math.min(w - 140, curX + 10), curY - 6);
   }
 
   renderCanvasSense(p) {
     const canvas = this.container.querySelector('#sic-canvas-sense');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = labelledContext(canvas);
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const cssW = canvas.clientWidth || 380;
     const cssH = canvas.clientHeight || 200;
@@ -788,8 +789,8 @@ export class AutomotiveHighTempSicGanSimulator {
 
     ctx.fillStyle = '#475569';
     ctx.font = '10px system-ui';
-    ctx.fillText('Sense Margin (μA)', 5, padTop - 10);
-    ctx.fillText('Junction Temp Tj (°C)', padLeft + plotW / 2 - 50, padTop + plotH + 28);
+    ctx.fillText(chartText('Sense Margin (μA)', '感測裕度 (μA)'), 5, padTop - 10);
+    ctx.fillText(chartText('Junction Temp Tj (°C)', '接面溫度 Tj (°C)'), padLeft + plotW / 2 - 50, padTop + plotH + 28);
 
     const maxMargin = 25.0; // uA
     const minT = 125;
@@ -800,7 +801,7 @@ export class AutomotiveHighTempSicGanSimulator {
       const y = padTop + plotH - (m / maxMargin) * plotH;
       ctx.beginPath(); ctx.moveTo(padLeft - 3, y); ctx.lineTo(padLeft, y); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${m}`, padLeft - 22, y + 3);
 
       ctx.strokeStyle = '#e2e8f0';
@@ -813,7 +814,7 @@ export class AutomotiveHighTempSicGanSimulator {
       const x = padLeft + ((t - minT) / (maxT - minT)) * plotW;
       ctx.beginPath(); ctx.moveTo(x, padTop + plotH); ctx.lineTo(x, padTop + plotH + 3); ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '9px monospace';
+      ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
       ctx.fillText(`${t}°`, x - 8, padTop + plotH + 14);
     }
 
@@ -828,8 +829,8 @@ export class AutomotiveHighTempSicGanSimulator {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#047857';
-    ctx.font = '9px monospace';
-    ctx.fillText('DESAT Min Trip Limit (5 μA)', padLeft + plotW - 150, line5Y - 4);
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('DESAT Min Trip Limit (5 μA)', 'DESAT 最低觸發門檻 (5 μA)'), padLeft + plotW - 150, line5Y - 4);
 
     // Margin Curve
     ctx.strokeStyle = '#d97706';
@@ -870,7 +871,7 @@ export class AutomotiveHighTempSicGanSimulator {
     ctx.stroke();
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 9.5px monospace';
+    ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillText(`ΔI = ${p.senseMarginUa.toFixed(1)} μA`, Math.min(w - 120, curX + 10), curY - 6);
   }
 

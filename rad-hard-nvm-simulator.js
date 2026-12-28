@@ -24,6 +24,7 @@
  * Aerospace & Defense Mission Profile Presets
  * @type {Record<string, RadPreset>}
  */
+import { labelledContext, drawChartLegend, chartSize, chartText } from './chart-labels.js';
 export const RAD_PRESETS = {
   deep_space_jupiter: {
     id: 'deep_space_jupiter',
@@ -248,17 +249,28 @@ export function calculateRadMetrics(params = {}) {
  */
 export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos = null) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 3) : 1;
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width > 0 ? rect.width : (canvas.clientWidth || 420);
-  const height = rect.height > 0 ? rect.height : (canvas.clientHeight || 180);
+  const techs = mode === 'tid_dose_sweep' ? [
+    { key: 'antifuse_ohmic', color: '#059669', label: chartText('AntiFuse (Ohmic Invariant)', 'AntiFuse（歐姆特性不變）') },
+    { key: 'stt_emram', color: '#0284c7', label: chartText('STT-MRAM (Periphery Limit)', 'STT-MRAM（受限於周邊電路）') },
+    { key: 'reram_oxram', color: '#d97706', label: chartText('ReRAM (Vacancy Drift)', 'ReRAM（空缺漂移）') },
+    { key: 'commercial_eflash', color: '#dc2626', label: chartText('eFlash (Charge Loss)', 'eFlash（電荷流失）') }
+  ] : [
+    { key: 'antifuse_ohmic', color: '#059669', label: chartText('AntiFuse (model σ = 0)', 'AntiFuse（模型 σ = 0）') },
+    { key: 'stt_emram', color: '#0284c7', label: 'STT-MRAM (LETth = 28)' },
+    { key: 'reram_oxram', color: '#d97706', label: 'ReRAM (LETth = 22)' },
+    { key: 'commercial_eflash', color: '#dc2626', label: 'eFlash (LETth = 6.5)' }
+  ];
+  const legend = techs.map(t => ({ color: t.color, label: t.label, bold: t.key === metrics.tech.id, text: t.key === metrics.tech.id ? '#0f172a' : '#475569' }));
+  const legendFont = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+  const { width, height, band } = chartSize(canvas, ctx, legend, legendFont, [420, 180]);
 
-  if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+  if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round((height + band) * dpr)) {
     canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    canvas.height = Math.round((height + band) * dpr);
   }
 
   ctx.save();
@@ -266,7 +278,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
   ctx.scale(dpr, dpr);
 
   // Background - Surgical Light Mode (Rule 0003)
-  ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, width, height + band);
   const bgGrad = ctx.createLinearGradient(0, 0, width, height);
   bgGrad.addColorStop(0, '#f8fafc');
   bgGrad.addColorStop(1, '#f1f5f9');
@@ -283,6 +295,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
   const padBottom = 40;
   const plotWidth = width - padLeft - padRight;
   const plotHeight = height - padTop - padBottom;
+  const legendSpot = band ? { x: 4, y: height + 2, maxWidth: width - 8 } : { x: padLeft + plotWidth - 6, y: padTop + 6, maxWidth: plotWidth - 12, right: true };
 
   if (plotWidth <= 0 || plotHeight <= 0) {
     ctx.restore();
@@ -312,7 +325,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
   }
   ctx.setLineDash([]); // Reset dashed
 
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.fillStyle = '#475569';
 
   if (mode === 'tid_dose_sweep') {
@@ -345,16 +358,9 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#dc2626';
-    ctx.fillText('Min Read Sense Threshold (50 mV)', padLeft + 10, yFail - 6);
+    ctx.fillText(chartText('Min Read Sense Threshold (50 mV)', '最低讀取感測門檻 (50 mV)'), padLeft + 10, yFail - 6);
 
     // Plot Curves for All 4 Techs
-    const techs = [
-      { key: 'antifuse_ohmic', color: '#059669', label: 'AntiFuse (Ohmic Invariant)' },
-      { key: 'stt_emram', color: '#0284c7', label: 'STT-MRAM (Periphery Limit)' },
-      { key: 'reram_oxram', color: '#d97706', label: 'ReRAM (Vacancy Drift)' },
-      { key: 'commercial_eflash', color: '#dc2626', label: 'eFlash (Charge Loss)' }
-    ];
-
     const steps = 60;
     techs.forEach((tInfo) => {
       ctx.strokeStyle = tInfo.color;
@@ -379,27 +385,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
       ctx.stroke();
     });
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = 224;
-    const legBoxH = techs.length * 15 + 10;
-    const legBoxX = padLeft + plotWidth - legBoxW - 6;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    techs.forEach((tInfo, tIdx) => {
-      ctx.fillStyle = tInfo.color;
-      ctx.fillRect(legBoxX + 8, legBoxY + 8 + tIdx * 15, 12, 4);
-      ctx.fillStyle = tInfo.key === metrics.tech.id ? '#0f172a' : '#475569';
-      ctx.font = tInfo.key === metrics.tech.id ? '600 10px "IBM Plex Mono", monospace' : '10px "IBM Plex Mono", monospace';
-      ctx.fillText(tInfo.label, legBoxX + 26, legBoxY + 12 + tIdx * 15);
-    });
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
 
   } else {
     // Mode 2: Heavy-Ion LET (0 to 100 MeV*cm^2/mg) vs SEU Cross-Section (Log Scale or Linear 0 to 3e-8)
@@ -419,13 +405,6 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
       const gx = padLeft + (i / numXGrids) * plotWidth;
       ctx.fillText(lVal.toFixed(0) + ' LET', gx - 14, padTop + plotHeight + 18);
     }
-
-    const techs = [
-      { key: 'antifuse_ohmic', color: '#059669', label: 'AntiFuse (model σ = 0)' },
-      { key: 'stt_emram', color: '#0284c7', label: 'STT-MRAM (LETth = 28)' },
-      { key: 'reram_oxram', color: '#d97706', label: 'ReRAM (LETth = 22)' },
-      { key: 'commercial_eflash', color: '#dc2626', label: 'eFlash (LETth = 6.5)' }
-    ];
 
     const steps = 80;
     techs.forEach((tInfo) => {
@@ -451,27 +430,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
       ctx.stroke();
     });
 
-    // Draw Legend Backdrop Card to prevent overlap
-    const legBoxW = 224;
-    const legBoxH = techs.length * 15 + 10;
-    const legBoxX = padLeft + plotWidth - legBoxW - 6;
-    const legBoxY = padTop + 6;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(legBoxX, legBoxY, legBoxW, legBoxH, 4);
-    else ctx.rect(legBoxX, legBoxY, legBoxW, legBoxH);
-    ctx.fill();
-    ctx.stroke();
-
-    techs.forEach((tInfo, tIdx) => {
-      ctx.fillStyle = tInfo.color;
-      ctx.fillRect(legBoxX + 8, legBoxY + 8 + tIdx * 15, 12, 4);
-      ctx.fillStyle = tInfo.key === metrics.tech.id ? '#0f172a' : '#475569';
-      ctx.font = tInfo.key === metrics.tech.id ? '600 10px "IBM Plex Mono", monospace' : '10px "IBM Plex Mono", monospace';
-      ctx.fillText(tInfo.label, legBoxX + 26, legBoxY + 12 + tIdx * 15);
-    });
+    drawChartLegend(ctx, legend, { ...legendSpot, font: legendFont });
   }
 
   // Interactive Hover Crosshair Probe
@@ -502,7 +461,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
       probeText = `LET: ${probeLet.toFixed(0)} MeV | Cross-sec: ${probeRes.seuCrossSection.toExponential(2)}`;
     }
 
-    ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+    ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const textW = ctx.measureText(probeText).width;
     const badgeW = textW + 16;
     const badgeH = 22;

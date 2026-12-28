@@ -20,6 +20,7 @@
 /**
  * Automotive critical failure scenarios and crash-dump payload sizes.
  */
+import { labelledContext } from './chart-labels.js';
 export const AUTOMOTIVE_FAULT_PRESETS = Object.freeze({
   powertrain_inverter: {
     id: "powertrain_inverter",
@@ -256,7 +257,7 @@ export function calculateBlackboxJournal(params = {}) {
  */
 export function drawBlackboxCanvas(canvas, results, mode = "discharge_curve", isZh = true) {
   if (!canvas || !results) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
@@ -360,7 +361,7 @@ export function drawBlackboxCanvas(canvas, results, mode = "discharge_curve", is
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.font = "700 9px 'IBM Plex Mono', monospace";
+      ctx.font = "700 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillStyle = results.isTimeCompliant ? "#047857" : "#b91c1c";
       ctx.fillText(
         `${results.burstWriteTimeMs}ms`,
@@ -370,7 +371,7 @@ export function drawBlackboxCanvas(canvas, results, mode = "discharge_curve", is
     }
 
     // Text labels
-    ctx.font = "600 8.5px 'IBM Plex Mono', monospace";
+    ctx.font = "600 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#b45309";
     ctx.fillText("V_PLD (9.0V)", padLeft + 4, yPld - 3);
     ctx.fillStyle = "#dc2626";
@@ -409,17 +410,17 @@ export function drawBlackboxCanvas(canvas, results, mode = "discharge_curve", is
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.font = "700 11px 'IBM Plex Mono', monospace";
+    ctx.font = "700 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#0f172a";
     ctx.textAlign = "center";
     ctx.fillText(`${results.recordsPerBuffer}`, centerX, centerY - 2);
-    ctx.font = "500 8.5px 'IBM Plex Mono', monospace";
+    ctx.font = "500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     ctx.fillText(isZh ? "槽位容量" : "Slots", centerX, centerY + 12);
     ctx.textAlign = "left";
 
     // Legend
-    ctx.font = "600 9px 'IBM Plex Mono', monospace";
+    ctx.font = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#047857";
     ctx.fillText(isZh ? "● 活躍日誌區" : "● Active Log", padLeft + plotW * 0.72, padTop + 20);
     ctx.fillStyle = "#0369a1";
@@ -429,7 +430,7 @@ export function drawBlackboxCanvas(canvas, results, mode = "discharge_curve", is
   }
 
   // Canvas Title
-  ctx.font = "700 10.5px 'IBM Plex Mono', monospace";
+  ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   ctx.fillStyle = "#0f172a";
   ctx.fillText(
     mode === "discharge_curve"

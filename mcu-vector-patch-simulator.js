@@ -20,6 +20,8 @@
  * Standards: Arm Cortex-M FPB (Flash Patch and Breakpoint), RISC-V Zicbo, TSMC 22ULL / 40LP ULP IoT Benchmarks
  */
 
+import { growChart, chartText } from './chart-labels.js';
+
 /**
  * Common IoT Edge MCU workload presets.
  */
@@ -243,6 +245,8 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
   if (!ctx) return;
 
   const dpr = window.devicePixelRatio || 1;
+  // 最窄的手機上左欄多換一行，加高一點才不會壓到底部說明。
+  growChart(canvas, 215, 30, [420, 180]);
   const displayWidth = canvas.clientWidth || 420;
   const displayHeight = canvas.clientHeight || 180;
 
@@ -270,7 +274,7 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
   // 原版面固定寬度約需 440px（CPU 100 + CAM 120 + 間距 + 後端），手機寬度畫布只有約 230px，右側整段被裁掉。
   // 窄畫布改用量測後的版面；寬畫布維持原配置。
   const narrow = displayWidth < 460;
-  const statusFont = "600 9px 'IBM Plex Mono', monospace";
+  const statusFont = "600 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   const statusText = mode === "address_map"
     ? (isZh
       ? `▶ CAM 查找功率: ${results.pCamDynamicUw} μW · 重新導向延遲: ${results.patchLatencyNs} ns (${results.patchLatencyCycles} 週期) · 晶圓成本節省: ${results.waferCostSavingsPercent}%`
@@ -300,9 +304,9 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
     ctx.strokeRect(plotLeft, plotTop + 10, colWidth, colHeight);
 
     ctx.fillStyle = "#0369a1";
-    ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
-    ctx.fillText("CPU FETCH BUS", plotLeft + 10, plotTop + 24);
-    ctx.font = "500 8.5px 'IBM Plex Mono', monospace";
+    ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("CPU FETCH BUS", "CPU 取指匯流排"), plotLeft + 10, plotTop + 24);
+    ctx.font = "500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
     ctx.fillText("PC: 0x0800_1240", plotLeft + 10, plotTop + 40);
 
@@ -316,8 +320,8 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
     ctx.strokeRect(camX, plotTop + 10, camW, colHeight);
 
     ctx.fillStyle = "#92400e";
-    ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
-    ctx.fillText(`CAM (${results.camEntries} SLOTS)`, camX + 10, plotTop + 24);
+    ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText(`CAM (${results.camEntries} SLOTS)`, `CAM（${results.camEntries} 槽）`), camX + 10, plotTop + 24);
 
     // Draw active slot match indicators:
     for (let s = 0; s < Math.min(6, results.camEntries); s++) {
@@ -329,8 +333,8 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
       ctx.strokeRect(camX + 8, slotY, camW - 16, 11);
 
       ctx.fillStyle = isHit ? "#065f46" : "#475569";
-      ctx.font = "600 8px 'IBM Plex Mono', monospace";
-      ctx.fillText(isHit ? "SLOT #1: MATCH [HIT]" : `SLOT #${s}: 0x0800_${(0x1000 + s * 0x80).toString(16)}`, camX + 12, slotY + 8);
+      ctx.font = "600 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+      ctx.fillText(isHit ? chartText("SLOT #1: MATCH [HIT]", "SLOT #1：命中") : `SLOT #${s}: 0x0800_${(0x1000 + s * 0x80).toString(16)}`, camX + 12, slotY + 8);
     }
 
     // Interconnect Arrow CPU -> CAM
@@ -351,12 +355,12 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
     ctx.strokeRect(targetX, plotTop + 10, targetW, colHeight);
 
     ctx.fillStyle = "#047857";
-    ctx.font = "700 9.5px 'IBM Plex Mono', monospace";
-    ctx.fillText("PATCH BACKEND", targetX + 10, plotTop + 24);
-    ctx.font = "500 8px 'IBM Plex Mono', monospace";
+    ctx.font = "700 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
+    ctx.fillText(chartText("PATCH BACKEND", "補丁後端"), targetX + 10, plotTop + 24);
+    ctx.font = "500 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillStyle = "#475569";
-    ctx.fillText(results.backendNameEn.slice(0, 18), targetX + 10, plotTop + 38);
-    ctx.fillText(`Wait: ${results.patchLatencyCycles - 1} cycles`, targetX + 10, plotTop + 50);
+    ctx.fillText(patchBackendName(results), targetX + 10, plotTop + 38);
+    ctx.fillText(chartText(`Wait: ${results.patchLatencyCycles - 1} cycles`, `等待：${results.patchLatencyCycles - 1} 週期`), targetX + 10, plotTop + 50);
 
     // Branch Redirect Wire (Green arrow):
     ctx.strokeStyle = "#059669";
@@ -379,16 +383,16 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
     const stageTop = narrow ? 14 : plotTop + 25;
     const stageH = narrow ? statusTop - 8 - stageTop : displayHeight - 75;
     const stages = [
-      { name: "CYCLE 1: FETCH", sub: "PC -> Bus", color: "#0369a1" },
-      { name: "CYCLE 1: CAM MATCH", sub: "Parallel SNOOP", color: "#a16207" },
+      { name: chartText("CYCLE 1: FETCH", "週期 1：取指"), sub: chartText("PC -> Bus", "PC → 匯流排"), color: "#0369a1" },
+      { name: chartText("CYCLE 1: CAM MATCH", "週期 1：CAM 比對"), sub: chartText("Parallel SNOOP", "平行監看"), color: "#a16207" },
     ];
 
     for (let w = 0; w < results.patchLatencyCycles - 1; w++) {
-      stages.push({ name: `WAIT STATE #${w + 1}`, sub: "Backend Memory Read", color: "#c2410c" });
+      stages.push({ name: chartText(`WAIT STATE #${w + 1}`, `等待狀態 #${w + 1}`), sub: chartText("Backend Memory Read", "讀取後端記憶體"), color: "#c2410c" });
     }
-    stages.push({ name: "PATCH EXECUTE", sub: "CPU ALUs Execute", color: "#047857" });
+    stages.push({ name: chartText("PATCH EXECUTE", "執行補丁"), sub: chartText("CPU ALUs Execute", "CPU ALU 執行"), color: "#047857" });
 
-    ctx.font = "700 8.5px 'IBM Plex Mono', monospace";
+    ctx.font = "700 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     const verticalText = stages.some(st => ctx.measureText(st.name).width + 12 > cycW);
 
     stages.forEach((st, idx) => {
@@ -408,20 +412,20 @@ export function drawVectorPatchCanvas(canvas, results, mode = "address_map", isZ
         ctx.translate(x + 14, y + h - 6);
         ctx.rotate(-Math.PI / 2);
         ctx.fillStyle = st.color;
-        ctx.font = "700 8.5px 'IBM Plex Mono', monospace";
+        ctx.font = "700 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
         ctx.fillText(st.name, 0, 0);
         ctx.fillStyle = "#475569";
-        ctx.font = "500 7.5px 'IBM Plex Mono', monospace";
+        ctx.font = "500 7.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
         ctx.fillText(st.sub, 0, 12);
         ctx.restore();
         return;
       }
 
       ctx.fillStyle = st.color;
-      ctx.font = "700 8.5px 'IBM Plex Mono', monospace";
+      ctx.font = "700 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(st.name, x + 6, y + 16);
       ctx.fillStyle = "#475569";
-      ctx.font = "500 7.5px 'IBM Plex Mono', monospace";
+      ctx.font = "500 7.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
       ctx.fillText(st.sub, x + 6, y + 30);
     });
   }
@@ -468,6 +472,11 @@ function layoutStatusLines(ctx, text, maxWidth, bottomBaseline, lineHeight) {
   return { lines, top: bottomBaseline - (lines.length - 1) * lineHeight };
 }
 
+// 後端名稱取括號前的完整名稱，不截字數。
+function patchBackendName(results) {
+  return chartText(results.backendNameEn, results.backendNameZh).split(" (")[0];
+}
+
 // 在方塊內逐段斷行繪製文字，回傳下一段可用的基線。
 function drawWrappedBlockText(ctx, text, font, color, x, baseline, maxWidth, lineHeight) {
   ctx.font = font;
@@ -482,14 +491,14 @@ function drawAddressMapNarrow(ctx, results, displayWidth, diagramBottom) {
   const margin = 6;
   const top = 8;
   const gap = 10;
-  const titleFont = "700 9px 'IBM Plex Mono', monospace";
+  const titleFont = "700 9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   const colH = diagramBottom - top;
   const slotCount = Math.min(6, results.camEntries);
   const slotLabels = Array.from({ length: slotCount }, (_, s) => s === 1
-    ? "SLOT #1: MATCH [HIT]"
+    ? chartText("SLOT #1: MATCH [HIT]", "SLOT #1：命中")
     : `SLOT #${s}: 0x0800_${(0x1000 + s * 0x80).toString(16)}`);
-  const camTitle = `CAM (${results.camEntries} SLOTS)`;
-  ctx.font = "600 8px 'IBM Plex Mono', monospace";
+  const camTitle = chartText(`CAM (${results.camEntries} SLOTS)`, `CAM（${results.camEntries} 槽）`);
+  ctx.font = "600 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   const slotTextW = Math.max(0, ...slotLabels.map(t => ctx.measureText(t).width));
   ctx.font = titleFont;
   const camW = Math.min((displayWidth - 2 * margin) * 0.62, Math.max(slotTextW + 16, ctx.measureText(camTitle).width + 14));
@@ -499,13 +508,13 @@ function drawAddressMapNarrow(ctx, results, displayWidth, diagramBottom) {
 
   // 先量左欄兩個方塊的內容高度，CPU 方塊依內容、後端方塊填滿剩餘高度。
   const lineCount = (text, font) => { ctx.font = font; return wrapCanvasText(ctx, text, textW).length; };
-  const backendName = results.backendNameEn.slice(0, 18);
-  const cpuH = 8 + lineCount("CPU FETCH BUS", titleFont) * 11 +
-    lineCount("PC: 0x0800_1240", "500 8.5px 'IBM Plex Mono', monospace") * 10 + 6;
+  const backendName = patchBackendName(results);
+  const cpuH = 8 + lineCount(chartText("CPU FETCH BUS", "CPU 取指匯流排"), titleFont) * 11 +
+    lineCount("PC: 0x0800_1240", "500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace") * 10 + 6;
   const backendTop = top + cpuH + 8;
-  const backendContentH = 8 + lineCount("PATCH BACKEND", titleFont) * 11 +
-    lineCount(backendName, "500 8px 'IBM Plex Mono', monospace") * 10 +
-    lineCount(`Wait: ${results.patchLatencyCycles - 1} cycles`, "500 8px 'IBM Plex Mono', monospace") * 10 + 6;
+  const backendContentH = 8 + lineCount(chartText("PATCH BACKEND", "補丁後端"), titleFont) * 11 +
+    lineCount(backendName, "500 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace") * 10 +
+    lineCount(chartText(`Wait: ${results.patchLatencyCycles - 1} cycles`, `等待：${results.patchLatencyCycles - 1} 週期`), "500 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace") * 10 + 6;
   const backendH = Math.max(backendContentH, diagramBottom - backendTop);
 
   // CPU Bus block
@@ -514,8 +523,8 @@ function drawAddressMapNarrow(ctx, results, displayWidth, diagramBottom) {
   ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
   ctx.fillRect(margin, top, leftW, cpuH);
   ctx.strokeRect(margin, top, leftW, cpuH);
-  let y = drawWrappedBlockText(ctx, "CPU FETCH BUS", titleFont, "#0369a1", margin + 5, top + 14, textW, 11);
-  drawWrappedBlockText(ctx, "PC: 0x0800_1240", "500 8.5px 'IBM Plex Mono', monospace", "#475569", margin + 5, y, textW, 10);
+  let y = drawWrappedBlockText(ctx, chartText("CPU FETCH BUS", "CPU 取指匯流排"), titleFont, "#0369a1", margin + 5, top + 14, textW, 11);
+  drawWrappedBlockText(ctx, "PC: 0x0800_1240", "500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace", "#475569", margin + 5, y, textW, 10);
 
   // Patch backend block
   ctx.strokeStyle = "#059669";
@@ -523,9 +532,9 @@ function drawAddressMapNarrow(ctx, results, displayWidth, diagramBottom) {
   ctx.fillStyle = "rgba(5, 150, 105, 0.08)";
   ctx.fillRect(margin, backendTop, leftW, backendH);
   ctx.strokeRect(margin, backendTop, leftW, backendH);
-  y = drawWrappedBlockText(ctx, "PATCH BACKEND", titleFont, "#047857", margin + 5, backendTop + 14, textW, 11);
-  y = drawWrappedBlockText(ctx, backendName, "500 8px 'IBM Plex Mono', monospace", "#475569", margin + 5, y, textW, 10);
-  drawWrappedBlockText(ctx, `Wait: ${results.patchLatencyCycles - 1} cycles`, "500 8px 'IBM Plex Mono', monospace", "#475569", margin + 5, y, textW, 10);
+  y = drawWrappedBlockText(ctx, chartText("PATCH BACKEND", "補丁後端"), titleFont, "#047857", margin + 5, backendTop + 14, textW, 11);
+  y = drawWrappedBlockText(ctx, backendName, "500 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace", "#475569", margin + 5, y, textW, 10);
+  drawWrappedBlockText(ctx, chartText(`Wait: ${results.patchLatencyCycles - 1} cycles`, `等待：${results.patchLatencyCycles - 1} 週期`), "500 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace", "#475569", margin + 5, y, textW, 10);
 
   // CAM block with slots
   ctx.strokeStyle = "#d97706";
@@ -543,7 +552,7 @@ function drawAddressMapNarrow(ctx, results, displayWidth, diagramBottom) {
     ctx.fillRect(camX + 5, slotY, camW - 10, Math.min(11, pitch - 2));
     ctx.strokeRect(camX + 5, slotY, camW - 10, Math.min(11, pitch - 2));
     ctx.fillStyle = isHit ? "#065f46" : "#475569";
-    ctx.font = "600 8px 'IBM Plex Mono', monospace";
+    ctx.font = "600 8px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
     ctx.fillText(label, camX + 8, slotY + 8);
   });
 

@@ -2162,6 +2162,8 @@
       panels.forEach(p => railObserver.observe(p));
 
       // 2. 0.5V NTV 示波器 Canvas 繪製
+      // 圖上文字依頁面語言取用。
+      const chartText = (en, zh) => (window.HubLanguage?.get() || document.documentElement.lang || 'zh').startsWith('zh') ? zh : en;
       const ntvCanvas = document.getElementById('ntvCanvas');
       const ntvVdd = document.getElementById('ntvVdd');
       const vddDisplay = document.getElementById('vddDisplay');
@@ -2244,7 +2246,7 @@
           ctx.fillText(`CH1: VDD = ${vdd.toFixed(2)}V`, 25, 22);
           ctx.fillStyle = '#785021';
           const pSave = ((1 - (vdd / 1.2) ** 2) * 100).toFixed(1);
-          ctx.fillText(`CH2: DYN POWER REDUCTION = ${pSave}%`, 25, 40);
+          ctx.fillText(chartText(`CH2: DYN POWER REDUCTION = ${pSave}%`, `CH2：動態功耗降低 = ${pSave}%`), 25, 40);
         }
 
         function runAnimation() {
@@ -2264,6 +2266,7 @@
         }
 
         drawScope(0.5, 0);
+        window.addEventListener('hub:language-change', () => drawScope(parseFloat(ntvVdd?.value) || 0.5, 0));
 
         if (ntvVdd) {
           ntvVdd.addEventListener('input', (e) => {
@@ -2313,10 +2316,10 @@
           ctx2.stroke();
 
           const nodes = [
-            { x: w * 0.15, label: 'CPU PC FETCH' },
-            { x: w * 0.45, label: 'CAM MATCH' },
-            { x: w * 0.75, label: 'MUX REDIRECT' },
-            { x: w * 0.90, label: 'OTP PATCH' }
+            { x: w * 0.15, label: chartText('CPU PC FETCH', 'CPU 取指') },
+            { x: w * 0.45, label: chartText('CAM MATCH', 'CAM 比對') },
+            { x: w * 0.75, label: chartText('MUX REDIRECT', 'MUX 轉向') },
+            { x: w * 0.90, label: chartText('OTP PATCH', 'OTP 補丁') }
           ];
 
           nodes.forEach((n, idx) => {
@@ -2352,14 +2355,15 @@
           ctx2.textAlign = 'left';
           ctx2.fillText(
             triggered
-              ? '>> MATCH: TRAP PC 0x0800_1240 -> STEER TO OTP VECTOR 0x0800_FF00 (0 CYCLES)'
-              : '>> SNOOPING: PASS-THROUGH FLASH FETCH (NO CAM MATCH)',
+              ? chartText('>> MATCH: TRAP PC 0x0800_1240 -> STEER TO OTP VECTOR 0x0800_FF00 (0 CYCLES)', '>> 命中：攔截 PC 0x0800_1240 → 轉向 OTP 向量 0x0800_FF00（0 週期）')
+              : chartText('>> SNOOPING: PASS-THROUGH FLASH FETCH (NO CAM MATCH)', '>> 監看中：直接由 Flash 取指（CAM 未命中）'),
             25,
             h - 12
           );
         }
 
         drawCamBus(false);
+        window.addEventListener('hub:language-change', () => drawCamBus(isPatching));
 
         if (camTriggerBtn) {
           camTriggerBtn.addEventListener('click', () => {

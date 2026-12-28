@@ -1,3 +1,4 @@
+import { labelledContext, wrapChartText } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -347,7 +348,7 @@ export function calculateTddbWeibull(params = {}) {
  */
 export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null) {
   if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = labelledContext(canvas);
   if (!ctx) return;
 
   try {
@@ -356,19 +357,8 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
   const rect = canvas.getBoundingClientRect();
   const width = rect.width > 0 ? rect.width : 600;
   // 標示與圖例依實際字寬換列，不截字、不縮減曲線資料。
-  const wrap = (text, maxWidth) => {
-    const lines = [];
-    let line = '';
-    for (const character of text) {
-      if (line && ctx.measureText(line + character).width > maxWidth) {
-        lines.push(line);
-        line = character;
-      } else line += character;
-    }
-    if (line) lines.push(line);
-    return lines;
-  };
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  const wrap = (text, maxWidth) => wrapChartText(ctx, text, maxWidth);
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const header = [
     {color: '#ea580c', text: lang === 'zh' ? 'AntiFuse 編程窗' : 'AntiFuse Pgm Window'},
     {color: '#059669', text: lang === 'zh' ? '15 年標準' : '15-Year Target'},
@@ -421,7 +411,7 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
   ctx.lineWidth = 1;
   ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
 
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.textAlign = 'left';
   header.forEach((row, i) => {
     ctx.fillStyle = row.color;
@@ -437,7 +427,7 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
   ctx.strokeStyle = '#e2e8f0';
   ctx.lineWidth = 1;
   ctx.fillStyle = '#475569';
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.textAlign = 'center';
 
   xMilestones.forEach((m) => {
@@ -486,7 +476,7 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
   ctx.setLineDash([]);
 
   ctx.fillStyle = '#ea580c';
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.textAlign = 'left';
 
 
@@ -557,7 +547,7 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
   ctx.strokeStyle = '#cbd5e1';
   ctx.fillRect(8, legendY, width - 16, nextLegendY - legendY + 2);
   ctx.strokeRect(8, legendY, width - 16, nextLegendY - legendY + 2);
-  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   legend.forEach(row => {
@@ -612,7 +602,7 @@ export function drawWeibullCanvas(canvas, simData, lang = 'zh', hoverPos = null)
     const fStr = probedF < 0.001 ? `${(probedF * 1e6).toFixed(1)} ppm` : `${(probedF * 100).toFixed(2)}%`;
     const sampleText = `t: ${timeStr} | F(t): ${fStr}`;
 
-    ctx.font = 'bold 9.5px "IBM Plex Mono", monospace';
+    ctx.font = 'bold 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     const lines = wrap(sampleText, width - 32);
     const pillW = width - 16, pillH = lines.length * 14 + 10, pillX = 8;
     const pillY = Math.min(padTop + plotH - pillH, Math.max(padTop, hy - pillH - 8));

@@ -1,3 +1,4 @@
+import { chartText } from './chart-labels.js';
 /**
  * cu-cu-hybrid-bonding-stress-simulator.js
  * 
@@ -758,11 +759,11 @@ export class CuCuHybridBondingSimulator {
     const isZh = (document.documentElement.lang || '').startsWith('zh');
     const dielName = isZh ? p.diel.nameZh : p.diel.nameEn;
     ctx.fillStyle = '#475569';
-    ctx.font = `${fitFontPx(ctx, dielName, 10, padX - 40, '', 'monospace')}px monospace`;
+    ctx.font = `${fitFontPx(ctx, dielName, 10, padX - 40, '', 'monospace')}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
     ctx.fillText(dielName, 30, midY - 10);
-    ctx.font = '10px monospace';
-    ctx.fillText('Top Wafer', 30, midY - 60);
-    ctx.fillText('Bottom Wafer', 30, midY + 70);
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText('Top Wafer', '上晶圓'), 30, midY - 60);
+    ctx.fillText(chartText('Bottom Wafer', '下晶圓'), 30, midY + 70);
 
     // 2. Copper Pads (Top & Bottom)
     const dishingVisualPx = Math.min(18, p.initialGap * 1.5);
@@ -813,7 +814,7 @@ export class CuCuHybridBondingSimulator {
       ctx.strokeStyle = '#0284c7';
       ctx.lineWidth = 1;
       ctx.strokeRect(padX + 10, midY - residualGapPx / 2, padW - 20, residualGapPx);
-      annotation = { text: `UNCLOSED NANOVOID (${Math.abs(p.closureMarginNm).toFixed(1)} nm GAP)`, color: '#991b1b' };
+      annotation = { text: chartText(`UNCLOSED NANOVOID (${Math.abs(p.closureMarginNm).toFixed(1)} nm GAP)`, `奈米空洞未閉合（間隙 ${Math.abs(p.closureMarginNm).toFixed(1)} nm）`), color: '#991b1b' };
     } else {
       ctx.strokeStyle = '#047857';
       ctx.lineWidth = 3;
@@ -821,7 +822,7 @@ export class CuCuHybridBondingSimulator {
       ctx.moveTo(padX, midY);
       ctx.lineTo(padX + padW, midY);
       ctx.stroke();
-      annotation = { text: `ATOMIC DIFFUSION JOINT (STRESS = ${Math.round(p.sigmaPeakMPa)} MPa)`, color: '#064e3b' };
+      annotation = { text: chartText(`ATOMIC DIFFUSION JOINT (STRESS = ${Math.round(p.sigmaPeakMPa)} MPa)`, `原子擴散接合（應力 = ${Math.round(p.sigmaPeakMPa)} MPa）`), color: '#064e3b' };
     }
     ctx.fillStyle = annotation.color;
     ctx.font = `bold ${fitFontPx(ctx, annotation.text, 11, w - 8, 'bold', 'sans-serif')}px sans-serif`;
@@ -840,11 +841,11 @@ export class CuCuHybridBondingSimulator {
 
     // 標籤與半徑 8px 的紅點保留 3px 間距，不再壓在點上。
     ctx.fillStyle = '#991b1b';
-    ctx.font = '9px monospace';
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'right';
-    ctx.fillText('Peak σ', padX - 11, midY + 3);
+    ctx.fillText(chartText('Peak σ', '峰值 σ'), padX - 11, midY + 3);
     ctx.textAlign = 'left';
-    ctx.fillText('Peak σ', padX + padW + 11, midY + 3);
+    ctx.fillText(chartText('Peak σ', '峰值 σ'), padX + padW + 11, midY + 3);
     ctx.textAlign = 'start';
   }
 
@@ -885,15 +886,15 @@ export class CuCuHybridBondingSimulator {
     // Axis Labels
     ctx.fillStyle = '#475569';
     ctx.font = '10px system-ui';
-    ctx.fillText('Stress (MPa)', 5, padTop - 10);
-    ctx.fillText('Distance from Pad Edge r (μm)', padLeft + plotW / 2 - 60, padTop + plotH + 28);
+    ctx.fillText(chartText('Stress (MPa)', '應力 (MPa)'), 5, padTop - 10);
+    ctx.fillText(chartText('Distance from Pad Edge r (μm)', '距銅墊邊緣 r (μm)'), padLeft + plotW / 2 - 60, padTop + plotH + 28);
 
     const maxStress = Math.max(600, p.sigmaPeakMPa * 1.15);
     const maxR = 4.0;
 
     // Y ticks
     ctx.fillStyle = '#475569';
-    ctx.font = '9px monospace';
+    ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     for (let s = 100; s <= maxStress; s += 150) {
       const y = padTop + plotH - (s / maxStress) * plotH;
       ctx.beginPath(); ctx.moveTo(padLeft - 3, y); ctx.lineTo(padLeft, y); ctx.stroke();
@@ -912,6 +913,7 @@ export class CuCuHybridBondingSimulator {
     }
 
     // Tech Tolerance Limit Horizontal Line
+    const techName = p.tech.nameZh.split(' ')[0];
     const limitY = padTop + plotH - (p.tech.sigmaLimit / maxStress) * plotH;
     ctx.strokeStyle = '#ea580c';
     ctx.setLineDash([4, 4]);
@@ -922,8 +924,8 @@ export class CuCuHybridBondingSimulator {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#c2410c';
-    ctx.font = '10px monospace';
-    ctx.fillText(`Limit: ${p.tech.sigmaLimit} MPa (${p.tech.nameZh.split(' ')[0]})`, padLeft + plotW - 170, limitY - 4);
+    ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillText(chartText(`Limit: ${p.tech.sigmaLimit} MPa (${techName})`, `上限：${p.tech.sigmaLimit} MPa (${{ Oxide: '氧化物 ReRAM', 'Floating-Gate': '浮動閘極' }[techName] || techName})`), padLeft + plotW - 170, limitY - 4);
 
     // Curve: Radial Stress Decay
     ctx.strokeStyle = '#dc2626';
@@ -958,7 +960,7 @@ export class CuCuHybridBondingSimulator {
     ctx.fillStyle = '#059669';
     ctx.fillRect(kozX - 35, padTop + 10, 70, 20);
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 10px monospace';
+    ctx.font = 'bold 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = 'center';
     ctx.fillText(`KOZ: ${p.finalKozUm.toFixed(2)}μm`, kozX, padTop + 24);
     ctx.textAlign = 'start';
