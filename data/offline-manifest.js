@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "d700f4145918ba55951d-106e6f34",
+  "version": "5852518c173ad0905910-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -223,7 +223,7 @@ self.NVMOfflineManifest = {
     "chapter-lens.css": "b4ba11b86abb5cc0ac1377d95b8f0d751e0da3dd202d325fa62ebcb2958ca890",
     "chart-labels.js": "2a309d6a63a64872a6ce9f2ed76ecf9e3a8197081864fd61d8bfe393ab356217",
     "chiplet-3d-hetero-nvm-simulator.js": "bb7ae0cb31f2c2c800dd9d7ad4474a1f2f29248867c89381f7742bcba9bb1889",
-    "chiplet-ucie-nvm-simulator.js": "910de4d6fc2e665f0e207452439c16997bd0769f77e11623f494acf83ef3946d",
+    "chiplet-ucie-nvm-simulator.js": "339d0f8b65568feef8896301cae3872ba0e0a82822dada6bc8f80dd03e287df4",
     "cim-analog-mac-simulator.js": "7cb3f64a512d4dafaf9f1bf1c020c9acf3209db3d0ae2b1774aa03921bcd7742",
     "cim-efficiency-calculator.js": "6adefdada0b07042afed42de80ec249a4e803e947a1a6223f95a260451bae6ae",
     "cim-neuromorphic-mac-simulator.js": "2a05be3a69c82edb0787f9b2230ebc77848859b895c20a5d936522402fa7c632",
@@ -372,5 +372,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44079093
+  "totalBytes": 44079415
 };

@@ -438,13 +438,14 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
   // Canvas Title
   ctx.font = "700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
   ctx.fillStyle = "#0f172a";
-  ctx.fillText(
-    mode === "package_view"
-      ? (isZh ? `封裝微觀拓撲: ${results.topologyNameZh}` : `Micro-Topology: ${results.topologyNameEn}`)
-      : (isZh ? `首字讀取延遲分解 (總計: ${results.totalReadLatencyNs} ns)` : `Latency Breakdown (Total: ${results.totalReadLatencyNs} ns)`),
-    padLeft,
-    padTop - 10
-  );
+  const title = mode === "package_view"
+    ? (isZh ? `封裝微觀拓撲: ${results.topologyNameZh}` : `Micro-Topology: ${results.topologyNameEn}`)
+    : (isZh ? `首字讀取延遲分解 (總計: ${results.totalReadLatencyNs} ns)` : `Latency Breakdown (Total: ${results.totalReadLatencyNs} ns)`);
+  // 等寬字型的字寬依系統而異，窄螢幕放不下時縮字，不讓字被圖邊切掉。
+  const titleRoom = width - padLeft - 4;
+  const titleWidth = ctx.measureText(title).width;
+  if (titleWidth > titleRoom) ctx.font = ctx.font.replace(/[\d.]+px/, `${Math.floor(105 * titleRoom / titleWidth) / 10}px`);
+  ctx.fillText(title, padLeft, padTop - 10);
 
   ctx.restore();
 }
