@@ -722,8 +722,8 @@
         </div>
 
         <p style="font-size: 13px; line-height: 1.6; color: #475569; margin: 0 0 16px;">
-          <span data-lang="zh">微觀動態模擬在總電離劑量（0–1,000 krad(Si)）與宇宙重離子（LET 0–100 MeV·cm²/mg）衝擊下，介電質電洞捕獲、閾值電壓漂移 ΔVth、位元感測裕度窗退化與軌道 FIT 失效率。數值量化揭露 0-Mask AntiFuse 歐姆微絲在非電荷儲存機制下的極低失效率與深空級可靠度。</span>
-          <span data-lang="en">Simulates dielectric hole trapping, threshold voltage drift ΔVth, read sense margin window degradation, and orbital FIT rates under Total Ionizing Dose (0–1,000 krad(Si)) and cosmic heavy ions (LET 0–100 MeV·cm²/mg). Quantifies the exceptionally low failure rate and deep-space reliability of 0-Mask AntiFuse ohmic filaments based on non-charge storage physics.</span>
+          <span data-lang="zh">微觀動態模擬在總電離劑量（0–1,000 krad(Si)）與宇宙重離子（LET 0–100 MeV·cm²/mg）衝擊下，介電質電洞捕獲、閾值電壓漂移 ΔVth、位元感測裕度窗退化與重離子翻轉截面。技術之間的差異來自各技術的假設參數，用來比較電荷型與非電荷型儲存的趨勢；本工具不計算軌道失效率，太空適用性要看具名元件的輻射測試。</span>
+          <span data-lang="en">Simulates dielectric hole trapping, threshold voltage drift ΔVth, read sense margin window degradation, and heavy-ion upset cross-section under Total Ionizing Dose (0–1,000 krad(Si)) and cosmic heavy ions (LET 0–100 MeV·cm²/mg). Differences between technologies come from assumed parameters and show the trend between charge-based and non-charge storage. This tool does not calculate an orbital failure rate; suitability for space depends on radiation testing of the named part.</span>
         </p>
 
         <!-- Controls Section -->
@@ -813,11 +813,11 @@
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
             <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #64748b; margin-bottom: 2px;">
-              <span data-lang="zh">太空軌道 FIT 率</span><span data-lang="en">ORBITAL FIT RATE</span>
+              <span data-lang="zh">翻轉截面：相對 eFlash</span><span data-lang="en">CROSS SECTION VS EFLASH</span>
             </div>
-            <div id="rad-out-fit" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #7e22ce;">—</div>
+            <div id="rad-out-relative" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #7e22ce;">—</div>
             <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
-              <span data-lang="zh">FIT / Mbit 任務失效率</span><span data-lang="en">FIT / Mbit failures</span>
+              <span data-lang="zh">同一 LET，假設值</span><span data-lang="en">Same LET, assumed values</span>
             </div>
           </div>
 

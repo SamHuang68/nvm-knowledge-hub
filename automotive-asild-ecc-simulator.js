@@ -225,9 +225,10 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
 
   // 3. ECC Protection & Residual Single Point Fault (SPF) FIT
   // Residual FIT = RawFIT * mcuProtectionRatio + Double-accumulation during scrub interval
-  // Rate of double bit accumulation = 0.5 * (RawFIT_per_bit)^2 * t_scrub
+  // Double accumulation per word, with λ in failures/hour = FIT * 1e-9 and T in hours:
+  //   rate = 0.5 * λ^2 * T  →  in FIT: 0.5 * FIT^2 * 1e-9 * T
   const rawFitPerWord = (rawTotalFit / safeCapacityMb) * (64.0 / (1024.0 * 1024.0)); // FIT per 64-bit word
-  const accumulationDoubleFit = 0.5 * rawFitPerWord * rawFitPerWord * (safeScrubPeriodSec / 3600.0) * (safeCapacityMb * 1024.0 * 1024.0 / 64.0);
+  const accumulationDoubleFit = 0.5 * rawFitPerWord * rawFitPerWord * 1e-9 * (safeScrubPeriodSec / 3600.0) * (safeCapacityMb * 1024.0 * 1024.0 / 64.0);
 
   let residualFit = 0.0;
   let spfmMetric = 0.0;
@@ -257,6 +258,18 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
   const isLfmCompliant = lfmMetric >= 90.0;
   const isFitCompliant = residualFit <= mission.targetFitBudget;
 
+  // 建議依未達的項目給：巡檢週期在本模型主要影響 LFM，殘餘 FIT 與 SPFM 由 ECC 殘留比例決定。
+  const adviceZh = [];
+  const adviceEn = [];
+  if (!isLfmCompliant && ecc.id !== 'none') {
+    adviceZh.push('LFM 不足，可縮短巡檢週期');
+    adviceEn.push('LFM is short: scrub more often');
+  }
+  if (!isSpfmCompliant || residualFit >= 10.0) {
+    adviceZh.push('殘餘 FIT 或 SPFM 不足，可改用更強的 ECC、較小容量或翻轉率較低的單元；縮短巡檢週期幫助很小');
+    adviceEn.push('residual FIT or SPFM is short: use stronger ECC, a smaller array or a cell with a lower upset rate; faster scrubbing helps very little');
+  }
+
   let achievedAsil = '';
   let achievedAsilZh = '';
   let asilColor = '#b91c1c';
@@ -273,14 +286,14 @@ export function calculateAutomotiveAsilMetrics(params = {}) {
     achievedAsil = 'Metrics in the ASIL B reference range (not a certification)';
     achievedAsilZh = '度量值落在 ASIL-B 參考範圍（非認證）';
     asilColor = '#b45309';
-    verdictZh = `接近門檻：殘餘 FIT ${residualFit.toFixed(1)}，SPFM ${spfmMetric.toFixed(1)}%，LFM ${lfmMetric.toFixed(1)}%，未達 ASIL-D 參考值 (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10)，落在 ASIL-B 參考範圍。可縮短巡檢週期或改用更強的 ECC。`;
-    verdictEn = `Near the threshold: residual FIT ${residualFit.toFixed(1)}, SPFM ${spfmMetric.toFixed(1)}%, and LFM ${lfmMetric.toFixed(1)}% miss the ASIL D reference values (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10) but are within the ASIL B range. Consider faster scrubbing or stronger ECC.`;
+    verdictZh = `接近門檻：殘餘 FIT ${residualFit.toFixed(1)}，SPFM ${spfmMetric.toFixed(1)}%，LFM ${lfmMetric.toFixed(1)}%，未達 ASIL-D 參考值 (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10)，落在 ASIL-B 參考範圍。${adviceZh.join('；')}。`;
+    verdictEn = `Near the threshold: residual FIT ${residualFit.toFixed(1)}, SPFM ${spfmMetric.toFixed(1)}%, and LFM ${lfmMetric.toFixed(1)}% miss the ASIL D reference values (SPFM ≥ 99%, LFM ≥ 90%, FIT < 10) but are within the ASIL B range. Next step: ${adviceEn.join('; ')}.`;
   } else {
     achievedAsil = THRESHOLD_LABELS.below.en;
     achievedAsilZh = THRESHOLD_LABELS.below.zh;
     asilColor = '#b91c1c';
-    verdictZh = `未達門檻：殘餘 FIT ${residualFit.toFixed(1)}（預算 ${mission.targetFitBudget}），SPFM ${spfmMetric.toFixed(1)}%。在這組假設下需要更強的 ECC 或更短的巡檢週期。`;
-    verdictEn = `Below the threshold: residual FIT ${residualFit.toFixed(1)} (budget ${mission.targetFitBudget}) and SPFM ${spfmMetric.toFixed(1)}%. These assumptions call for stronger ECC or a shorter scrub interval.`;
+    verdictZh = `未達門檻：殘餘 FIT ${residualFit.toFixed(1)}（預算 ${mission.targetFitBudget}），SPFM ${spfmMetric.toFixed(1)}%。${adviceZh.join('；')}。`;
+    verdictEn = `Below the threshold: residual FIT ${residualFit.toFixed(1)} (budget ${mission.targetFitBudget}) and SPFM ${spfmMetric.toFixed(1)}%. Next step: ${adviceEn.join('; ')}.`;
   }
 
   return {

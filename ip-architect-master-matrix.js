@@ -49,7 +49,7 @@ const RETENTION_QUOTES = Object.freeze({
   fgotp: ['10 年 @ 125°C', '10 yr @ 125°C'],
   sst: ['10 年 @ 150°C／20 年 @ 125°C', '10 yr @ 150°C / 20 yr @ 125°C'],
   sonos: ['10 年 @ 125°C', '10 yr @ 125°C'],
-  mram: ['10 年 @ 125°C', '10 yr @ 125°C']
+  mram: ['10 年 @ 125°C（GF FDX 列 20 年 @ 150°C）', '10 yr @ 125°C (GF FDX lists 20 yr @ 150°C)']
 });
 
 /**
@@ -360,9 +360,14 @@ export class IpMasterMatrixController {
       if (timeEl) timeEl.textContent = `${res.testTimeSecPerDie} s`;
       if (costEl) costEl.textContent = `$${res.totalVolumeCostUsd.toLocaleString()} USD`;
       if (verdictEl) {
-        const savingsFormatted = `$${res.costSavingsUsd.toLocaleString()} USD`;
-        verdictEl.innerHTML = `<span data-lang="zh">量產結算：1000 萬顆出貨總測試費為 $${res.totalVolumeCostUsd.toLocaleString()} USD；相較於單站浮閘技術，單脈衝並行燒錄節省了逾 ${savingsFormatted} 的 ATE 測試成本。</span>` +
-          `<span data-lang="en">Production Summary: 10M units total test cost is $${res.totalVolumeCostUsd.toLocaleString()} USD; single-pulse gang programming saves over ${savingsFormatted} versus iterative floating gates.</span>`;
+        const diff = res.costSavingsUsd;
+        const amount = `$${Math.abs(diff).toLocaleString()} USD`;
+        const sitesZh = res.gangSites > 1 ? `${res.gangSites} 站並行` : '單站';
+        const sitesEn = res.gangSites > 1 ? `${res.gangSites} sites in parallel` : 'a single site';
+        const compareZh = diff === 0 ? '這就是比較基準（單站浮閘 OTP）' : `比單站浮閘 OTP ${diff > 0 ? '少花' : '多花'} ${amount}`;
+        const compareEn = diff === 0 ? 'this is the comparison baseline (single-site FG-OTP)' : `${amount} ${diff > 0 ? 'less' : 'more'} than single-site FG-OTP`;
+        verdictEl.innerHTML = `<span data-lang="zh">量產結算：1000 萬顆、${sitesZh}、機台每小時 $${res.testerHourlyRate}，總測試費 $${res.totalVolumeCostUsd.toLocaleString()} USD；${compareZh}。</span>` +
+          `<span data-lang="en">Production summary: 10M units on ${sitesEn} at $${res.testerHourlyRate} per tester hour cost $${res.totalVolumeCostUsd.toLocaleString()} USD; ${compareEn}.</span>`;
       }
     };
 

@@ -2005,8 +2005,8 @@ def run_tests() -> None:
          "export function calculateRadMetrics" in rad_js and "export function drawRadCanvas" in rad_js and "export function initRadSimulator" in rad_js)
     test("rad-hard-nvm-simulator.js 包含四大航太任務預設與四大 NVM 候選技術",
          "RAD_PRESETS" in rad_js and "deep_space_jupiter" in rad_js and "geo_defense_commsat" in rad_js and "leo_constellation_smallsat" in rad_js and "RAD_NVM_TECHS" in rad_js and "antifuse_ohmic" in rad_js and "stt_emram" in rad_js and "commercial_eflash" in rad_js)
-    test("rad-hard-nvm-simulator.js 第一性原理 TID 閾值漂移、感測裕度窗、Weibull SEU 截面積與軌道 FIT 率模型",
-         "deltaVthMv" in rad_js and "remainingMarginMv" in rad_js and "marginRetentionPct" in rad_js and "seuCrossSection" in rad_js and "orbitFitPerMbit" in rad_js and "verdictZh" in rad_js)
+    test("rad-hard-nvm-simulator.js 第一性原理 TID 閾值漂移、感測裕度窗、Weibull SEU 截面積與相對 eFlash 倍數模型",
+         "deltaVthMv" in rad_js and "remainingMarginMv" in rad_js and "marginRetentionPct" in rad_js and "seuCrossSection" in rad_js and "crossSectionVsEflash" in rad_js and "orbitFitPerMbit" not in rad_js and "verdictZh" in rad_js)
     test("rad-hard-nvm-simulator.js 包含雙模態視覺化 (tid_dose_sweep 與 let_weibull_cross_section)",
          "tid_dose_sweep" in rad_js and "let_weibull_cross_section" in rad_js)
 
@@ -2015,8 +2015,8 @@ def run_tests() -> None:
          'id="rad-hard-nvm-simulator-root"' in sec_rad_html and 'id="rad-hard-nvm-section"' in sec_rad_html and 'rad-hard-nvm-simulator.js' in sec_rad_html)
     test("security-assurance.html 包含預設選單、技術選單、TID劑量/LET重離子二軸滑桿與雙模態 Canvas",
          'id="rad-preset-select"' in sec_rad_html and 'id="rad-tech-select"' in sec_rad_html and 'id="rad-tid-slider"' in sec_rad_html and 'id="rad-let-slider"' in sec_rad_html and 'id="rad-canvas"' in sec_rad_html)
-    test("security-assurance.html 包含六大 KPI 輸出欄位 (Delta Vth, Margin, Retention, Cross-section, FIT, Rating) 與判定橫幅",
-         'id="rad-out-deltavth"' in sec_rad_html and 'id="rad-out-margin"' in sec_rad_html and 'id="rad-out-retention"' in sec_rad_html and 'id="rad-out-cross"' in sec_rad_html and 'id="rad-out-fit"' in sec_rad_html and 'id="rad-out-rating"' in sec_rad_html and 'id="rad-out-verdict"' in sec_rad_html)
+    test("security-assurance.html 包含六大 KPI 輸出欄位 (Delta Vth, Margin, Retention, Cross-section, Relative, Rating) 與判定橫幅",
+         'id="rad-out-deltavth"' in sec_rad_html and 'id="rad-out-margin"' in sec_rad_html and 'id="rad-out-retention"' in sec_rad_html and 'id="rad-out-cross"' in sec_rad_html and 'id="rad-out-relative"' in sec_rad_html and 'id="rad-out-rating"' in sec_rad_html and 'id="rad-out-verdict"' in sec_rad_html)
 
     # ════════════════════════════════════════════════════════════
     # TEST 86: 後量子密碼學 (PQC) 硬體信任根 (ML-KEM / ML-DSA) 金鑰密文儲存與側信道防禦總帳 (security-assurance.html & memory-evidence.html)

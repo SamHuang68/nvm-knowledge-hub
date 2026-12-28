@@ -27,6 +27,9 @@ const retired = [
   [/(?:ISO 26262|AEC-Q100|\bFIPS[ _]\d)[^。;<'"`]{0,24}(?:Verified|Qualified|Compliant|COMPLIANT|安全合規】)|ASIL-[A-D] (?:Fully Compliant|COMPLIANT|Verified|Qualified|滿分適配)/u, '試算器只能說達到模型門檻，不能說符合或通過標準'],
   [/(?:完全符合|嚴格達標|嚴格符合|完整合規)[^。]{0,60}(?:ISO 26262|AEC-Q100|FIPS|標準|預算)|嚴格達標 \(PASS\)|設計評估合格|Design Qualified:|Silicon Proven Closure/u, '試算結果不是合格判定'],
   [/引腳實測|實測壓降|晶片實測結案|（實測 \$\{|\(measured \$\{/u, '這是計算值，不是實測'],
+  [/(?:SK 海力士|SK Hynix)[^。;；]{0,60}(?:N12FFC\+|16-Hi \((?:TSMC|台積電) 12nm)|下一代邁入 3nm|advancing to 3nm class/iu, 'SK 海力士 HBM4 底座晶粒用台積電哪個製程，沒有第一方說法；原廠公告的 HBM4E 為 12nm'],
+  [/極敏感（磁退火風險）|Sensitive \(Demag Risk\)/iu, '台積電與 GF 的嵌入式 MRAM 公開寫支援迴焊；能否迴焊依巨集'],
+  [/orbitFitPerMbit|太空軌道 FIT 率|軌道 FIT 失效率|軌道(?:預測|預估)?失效率(?:僅約|為)|ORBITAL FIT RATE|estimated orbital failure rate/iu, '重離子截面不能乘質子通量得到軌道失效率；本站沒有計算這個值'],
 ];
 const genericLinks = new Set(['www.nxp.com', 'www.infineon.com', 'www.st.com', 'www.synopsys.com']);
 const files = [
@@ -37,7 +40,7 @@ const files = [
 ];
 
 // 先確認每條規則真的抓得到舊句，避免檢查空轉。
-const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3', 'ISO 26262 ASIL-D Verified', '完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。', '晶圓輸入引腳實測'];
+const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3', 'ISO 26262 ASIL-D Verified', '完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。', '晶圓輸入引腳實測', 'SK 海力士 HBM4 Base Die 委託台積電 12nm (N12FFC+) 代工', 'Sensitive (Demag Risk)', '太空軌道 FIT 率'];
 assert.equal(samples.length, retired.length);
 retired.forEach(([pattern], index) => assert.match(samples[index], pattern));
 
@@ -55,6 +58,9 @@ const antifuse = [
 for (const [name, same] of antifuse) if (!same) failures.push(`${name}試算器的 AntiFuse 留存假設和 teaching-model-shared.js 不同`);
 for (const { nameEn, seedBytes } of Object.values(PQC_ALGORITHMS)) {
   if (seedBytes !== (nameEn.includes('ML-KEM') ? 64 : 32)) failures.push(`${nameEn} 的種子長度是 ${seedBytes} bytes，與 FIPS 203／204 不符`);
+}
+for (const [row] of readFileSync(resolve(root, 'memory-evidence.html'), 'utf8').matchAll(/<tr[\s\S]*?<\/tr>/gu)) {
+  if (/ML-DSA-\d+ \(FIPS 204\)/u.test(row) && /64 Bytes/u.test(row)) failures.push('memory-evidence.html 的 ML-DSA 種子應為 32 bytes（FIPS 204）');
 }
 for (const file of files) {
   readFileSync(resolve(root, file), 'utf8').split('\n').forEach((line, index) => {
