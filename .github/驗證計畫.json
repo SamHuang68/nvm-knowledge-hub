@@ -2,9 +2,105 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "9e0ad0e6c4333bfc54debcc2c227d37a697346f1",
+  "baseCommit": "7a793b03b56bcfbf4a8b47c592587a4f88efadaf",
   "documentation": [
-    "docs/網站分階段優化紀錄-20261008.md"
+    "docs/CLOUDFLARE_PAGES_DEPLOY.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "Cloudflare 部署工作契約",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "targets": [
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "changes": [
+        ".github/workflows/validate-and-deploy.yml",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "inputs": [
+        ".github/workflows/validate-and-deploy.yml",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "reason": "deploy-cloudflare 只在 main push 且 validate 通過後執行，確認提交、核對產物與閘門、移除隱藏檔後，以固定版本 wrangler 部署同一份產物。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "局部 CI 契約",
+      "kind": "command",
+      "command": [
+        "python",
+        "scripts/驗證局部CI契約.py"
+      ],
+      "targets": [
+        "scripts/驗證局部CI契約.py"
+      ],
+      "changes": [
+        ".github/workflows/validate-and-deploy.yml"
+      ],
+      "inputs": [
+        ".github/workflows/validate-and-deploy.yml",
+        "scripts/驗證局部CI契約.py",
+        "tools/codex/變更驗證.py"
+      ],
+      "reason": "工作流程新增部署工作後，既有 CI 選案與收據重用契約不變。",
+      "prepare": [],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "changes": [
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "inputs": [
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-cloudflare-deploy-workflow.mjs"
+      ],
+      "reason": "新增腳本可正確解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "發布來源紀錄綁定本次提交。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }
