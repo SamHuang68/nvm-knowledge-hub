@@ -19,8 +19,11 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: node node_modules/playwright/cli.js install --with-deps chromium webkit > /dev/null
-      - name: Checks
+      - name: Compare
         run: |
-          for c in "check-chart-text.mjs chromium" "check-chart-text.mjs webkit" 驗證審查匯出修正.mjs 驗證特種製程匯出.mjs 驗證穿隧與高溫模型契約.mjs verify-radar-selection.mjs 驗證CiM判讀與導覽.mjs; do
-            echo "=== $c"; s=$SECONDS; node scripts/$c 2>&1 | head -80 | cut -c1-400; echo "=== exit ${PIPESTATUS[0]} $((SECONDS-s))s"
-          done
+          # also report the measured title width
+          sed -i 's|problems.push(`切掉 ${Math.round(cut)}px「${a.text}」`)|problems.push(`切掉 ${Math.round(cut)}px「${a.text}」 box=${a.box.map(Math.round)} canvas=${Math.round(rect.width)}/${canvas.width}`)|' scripts/check-chart-text.mjs
+          fc-match monospace; fc-match "IBM Plex Mono:bold"; fc-match "Consolas:bold"; fc-match "PingFang TC:bold"
+          for i in 1 2 3; do echo "=== old $i"; node scripts/check-chart-text.mjs chromium 2>&1 | grep -E 'FAIL|Chart'; done
+          cp chiplet-new.js.txt chiplet-ucie-nvm-simulator.js
+          for i in 1 2 3; do echo "=== new $i"; node scripts/check-chart-text.mjs chromium 2>&1 | grep -E 'FAIL|Chart'; done
