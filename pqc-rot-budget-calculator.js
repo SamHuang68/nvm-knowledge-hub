@@ -156,12 +156,14 @@ export function calculatePqcRotBudget(options = {}) {
     // Hash digest mode: stores SHA-384 (48 Bytes) or SHA-256 (32 Bytes)
     rootKeyBytesPerSlot += 48; // SHA3-384
     if (includeClassical) rootKeyBytesPerSlot += 32;
+    if (includeStatefulHash) rootKeyBytesPerSlot += 48; // SHA-384 digest of the LMS public key
   }
   const totalRootKeyBytes = rootKeyBytesPerSlot * keySlots;
 
   // 2. Certificate Chain Storage (Intermediate CAs & Device Identity Leaf)
-  // Each certificate holds a public key + standard X.509/CBOR metadata (~120 Bytes)
-  const bytesPerCert = dsaAlgo.pubKeyBytes + 128;
+  // Each certificate holds the subject public key, the issuer's signature and ~128 Bytes of X.509/CBOR metadata.
+  // Assumes the whole certificate sits on chip; a classical co-signature is not added in hybrid mode.
+  const bytesPerCert = dsaAlgo.pubKeyBytes + dsaAlgo.sigBytes + 128;
   const totalCertChainBytes = certDepth * bytesPerCert * keySlots;
 
   // 3. Monotonic Anti-Rollback Counters (One-hot fuse representation)
@@ -379,15 +381,19 @@ export function initPqcRotCalculator(rootSelector = '#pqc-budget-simulator-root'
 
     // Architect Verdict
     if (verdictBanner) {
+      const certNote = options.certDepth > 0 ? T(
+        ' <strong>Assumption:</strong> whole certificates (public key, signature and about 128 bytes of fields) sit on chip. Keeping them in external flash and storing only hashes needs far less. A classical co-signature is not added in hybrid mode.',
+        ' <strong>假設：</strong>整張憑證（公鑰、簽章與約 128 bytes 欄位）都放進晶片；若憑證放外部快閃、晶片只存雜湊，需求會小很多。混合情境未另加傳統簽章。'
+      ) : '';
       if (!res.feasibility.efuse.feasible) {
         verdictBanner.innerHTML = T(
-          `<strong>Illustrative Capacity Estimate:</strong> The selected ${res.breakdown.totalKilobits} Kb budget is <strong>${(res.breakdown.totalBits / 512).toFixed(0)}× the 512-bit reference</strong> and exceeds this model's 4 Kb eFuse allocation. This is not a universal eFuse limit or a technology ranking. Compare named macro capacities, programming conditions, update policies, and implementation evidence.`,
-          `<strong>教學模型容量估算：</strong> 目前預算 ${res.breakdown.totalKilobits} Kb 為 <strong>512-bit 參考值的 ${(res.breakdown.totalBits / 512).toFixed(0)} 倍</strong>，超出本模型的 4 Kb eFuse 配置。這不是所有 eFuse 的容量上限或技術排名；應比較具名巨集容量、編程條件、更新政策與實作證據。`
+          `<strong>Illustrative Capacity Estimate:</strong> The selected ${res.breakdown.totalKilobits} Kb budget is <strong>${(res.breakdown.totalBits / 512).toFixed(0)}× the 512-bit reference</strong> and exceeds this model's 4 Kb eFuse allocation. This is not a universal eFuse limit or a technology ranking. Compare named macro capacities, programming conditions, update policies, and implementation evidence.${certNote}`,
+          `<strong>教學模型容量估算：</strong> 目前預算 ${res.breakdown.totalKilobits} Kb 為 <strong>512-bit 參考值的 ${(res.breakdown.totalBits / 512).toFixed(0)} 倍</strong>，超出本模型的 4 Kb eFuse 配置。這不是所有 eFuse 的容量上限或技術排名；應比較具名巨集容量、編程條件、更新政策與實作證據。${certNote}`
         );
       } else {
         verdictBanner.innerHTML = T(
-          `<strong>Illustrative Capacity Estimate:</strong> The selected ${res.breakdown.totalKilobits} Kb budget fits this model's 4 Kb eFuse allocation. Capacity alone does not establish cryptographic agility, attack resistance, or product availability; verify the named macro and system update architecture.`,
-          `<strong>教學模型容量估算：</strong> 目前預算 ${res.breakdown.totalKilobits} Kb 在本模型的 4 Kb eFuse 配置內。容量不能單獨判定密碼演算法更新能力、攻擊抵抗力或產品供應狀態；仍須確認具名巨集與系統更新架構。`
+          `<strong>Illustrative Capacity Estimate:</strong> The selected ${res.breakdown.totalKilobits} Kb budget fits this model's 4 Kb eFuse allocation. Capacity alone does not establish cryptographic agility, attack resistance, or product availability; verify the named macro and system update architecture.${certNote}`,
+          `<strong>教學模型容量估算：</strong> 目前預算 ${res.breakdown.totalKilobits} Kb 在本模型的 4 Kb eFuse 配置內。容量不能單獨判定密碼演算法更新能力、攻擊抵抗力或產品供應狀態；仍須確認具名巨集與系統更新架構。${certNote}`
         );
       }
     }

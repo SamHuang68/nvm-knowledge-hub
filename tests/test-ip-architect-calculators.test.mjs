@@ -61,8 +61,14 @@ test('Suite 18A: ATE Test Cost Calculator - Null Safety & Tester Scalability', (
   const octalSite = calculateAteTestCost({ tech: 'antifuse', gangSites: 8 });
   assert(octalSite.testTimeSecPerDie < singleSite.testTimeSecPerDie, '8-site probe must be faster than single site');
 
-  // Cost savings benchmark must be non-negative
+  // 手算：4096 bits、1000 萬顆、$150/小時。單站浮閘 = 1e7 × (4096×100×3.5/1e6 + 0.015) × 150/3600 = $603,583
   assert(defAte.costSavingsUsd >= 0);
+  for (const gangSites of [1, 4, 16]) assert.equal(calculateAteTestCost({ tech: 'fgotp', gangSites }).benchmarkCostUsd, 603583, '比較基準固定為單站浮閘');
+  assert.equal(calculateAteTestCost({ tech: 'fgotp', gangSites: 1 }).costSavingsUsd, 0);
+  assert.equal(defAte.totalVolumeCostUsd, 14783);
+  assert.equal(defAte.costSavingsUsd, 588800);
+  // LD-MTP 較貴，差額必須是負數，不能被歸零
+  assert.equal(calculateAteTestCost({ tech: 'ldmtp', gangSites: 4 }).costSavingsUsd, -256000);
 });
 
 test('Suite 18A: Arrhenius High-Temp Extrapolator - Physics Monotonicity & AEC-Q100', () => {

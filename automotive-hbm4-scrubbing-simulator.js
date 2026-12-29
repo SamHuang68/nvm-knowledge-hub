@@ -221,9 +221,9 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
   // Ea = 0.65 eV, kB = 8.617333e-5 eV/K, Tref = 298.15 K (25 C)
   const thermalAccel = serThermalAcceleration(junctionTempC);
 
-  // Base soft-error rate (FIT/Gb at sea-level 25C)
-  const baseSerPerGb = 1.8;
-  const rawSerFit = baseSerPerGb * stackDensityGb * altitudeFactor * thermalAccel;
+  // Base soft-error rate in FIT per gigabyte (GB) at sea level, 25C. Teaching assumption, not HBM product data.
+  const baseSerFitPerGB = 1.8;
+  const rawSerFit = baseSerFitPerGB * stackDensityGb * altitudeFactor * thermalAccel;
 
   // 3. TSV / Micro-bump Solder Fatigue Hard Failure Rate (Coffin-Manson model approximation)
   // Scaled with thermal cycles and junction temperature

@@ -3907,12 +3907,12 @@
               "note": "SiN traps can diffuse; newer gens qualified to 150°C"
             },
             "mram": {
-              "val": "125°C 10yr (Grade 1 typical)",
-              "note": "Thermal factor Δ drops with temp; 150°C requires larger Ic"
+              "val": "125°C 10yr; GF FDX lists 150°C 20yr",
+              "note": "Thermal factor Δ drops with temp; 150°C requires larger Ic; years depend on the named macro"
             },
             "reram": {
-              "val": "85°C ~ 105°C (Industrial)",
-              "note": "Oxygen vacancies diffuse at high temp; Grade 0 remains R&D"
+              "val": "Per macro: 110°C 20yr / 125°C 10yr+",
+              "note": "Public examples: Infineon TC48x program memory, 20 yr at Tj 110°C; DB HiTek 130nm ReRAM, over 10 yr at 125°C. Oxygen vacancies diffuse at high temp; check the named datasheet for 150°C class"
             },
             "feram": {
               "val": "85°C 10yr / 125°C limited",
@@ -3960,8 +3960,8 @@
               "note": "Deep traps survive brief reflow, track cumulative cycles"
             },
             "mram": {
-              "val": "Sensitive (Demag Risk)",
-              "note": "260°C heat risks MTJ demagnetization; requires special stack"
+              "val": "Per macro: TSMC and GF embedded versions support it",
+              "note": "TSMC and GF publicly state reflow support for their embedded versions; versions that trade retention for write speed may lose data at 260°C and need programming after assembly"
             },
             "reram": {
               "val": "Pre-Forming Assembly Best",
@@ -4017,8 +4017,8 @@
               "note": "Bounded by TDDB of the ~1 nm MgO, not wear-free; cycle count per named macro datasheet"
             },
             "reram": {
-              "val": "10⁵ ~ 10⁶ P/E Cycles",
-              "note": "Filament fatigue accumulates defects; requires wear leveling"
+              "val": "By use: ~10³ code / ~10⁵ data",
+              "note": "Public example: Infineon TC48x, 1,000 rewrites per page for program memory and 250,000 for data memory. Filament cycling accumulates defects; use wear leveling"
             },
             "feram": {
               "val": "10¹² ~ 10¹⁴ Cycles",

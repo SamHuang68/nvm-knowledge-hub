@@ -54,8 +54,8 @@ const REPAIR_RATING_LABELS = {
 export const HBM4_SYSTEM_PRESETS = {
   sk_hynix_tsmc_12nm_16hi: {
     id: 'sk_hynix_tsmc_12nm_16hi',
-    nameZh: 'SK 海力士 16-Hi (台積電 12nm Base Die, 2048-bit PHY)',
-    nameEn: 'SK Hynix 16-Hi (TSMC 12nm Base Die, 2048-bit PHY)',
+    nameZh: '假設情境：16-Hi 交晶圓代工 (台積電 12nm；SK 海力士 HBM4 製程未公開)',
+    nameEn: 'Hypothetical 16-Hi Foundry Base Die (TSMC 12nm; SK Hynix HBM4 node not public)',
     baseDieTech: 'tsmc_12nm',
     baseDieYield: 0.945,
     defaultStackLayers: 16,
@@ -63,8 +63,8 @@ export const HBM4_SYSTEM_PRESETS = {
     defaultPinCount: 8192,
     foundryVendor: 'tsmc',
     probeCardVendor: 'mpi_taiwan',
-    descZh: '委託台積電 12nm 邏輯代工 Base Die，16 層 DRAM Core 堆疊，AntiFuse 0-Mask 2048-bit PHY 偏斜校正，旺矽/精測/Technoprobe 邏輯測試生態。',
-    descEn: 'Outsourced to TSMC 12nm logic base die, 16-Hi DRAM stack with AntiFuse 0-mask 2048-bit PHY skew trim, MPI/CHPT/Technoprobe logic probe cards.'
+    descZh: '假設 Base Die 用台積電 12nm 邏輯製程。SK 海力士與台積電合作 HBM4，但用哪個製程未找到第一方說法。16 層 DRAM Core 堆疊，AntiFuse 0-Mask 2048-bit PHY 偏斜校正，旺矽/精測/Technoprobe 邏輯測試生態。',
+    descEn: 'Assumes a TSMC 12nm logic base die. SK Hynix works with TSMC on HBM4, but no first-party statement was found on the node. 16-Hi DRAM stack with AntiFuse 0-mask 2048-bit PHY skew trim, MPI/CHPT/Technoprobe logic probe cards.'
   },
   samsung_foundry_4nm_12hi: {
     id: 'samsung_foundry_4nm_12hi',
@@ -82,8 +82,8 @@ export const HBM4_SYSTEM_PRESETS = {
   },
   sk_hynix_tsmc_3nm_nextgen: {
     id: 'sk_hynix_tsmc_3nm_nextgen',
-    nameZh: '次世代 HBM4E 16-Hi (台積電 3nm N3P Base Die, 2048-bit PHY)',
-    nameEn: 'Next-Gen HBM4E 16-Hi (TSMC 3nm N3P Base Die, 2048-bit PHY)',
+    nameZh: '假設情境：HBM4E 16-Hi (台積電 3nm；SK 海力士公告的 HBM4E 為 12nm)',
+    nameEn: 'Hypothetical HBM4E 16-Hi (TSMC 3nm; SK Hynix lists 12nm for HBM4E)',
     baseDieTech: 'tsmc_3nm',
     baseDieYield: 0.895,
     defaultStackLayers: 16,
@@ -91,8 +91,8 @@ export const HBM4_SYSTEM_PRESETS = {
     defaultPinCount: 10240,
     foundryVendor: 'tsmc',
     probeCardVendor: 'chpt_taiwan',
-    descZh: '邁入 3 奈米級極致密度邏輯 Base Die，極高針數微間距測試，微凸塊直接鍵合，中華精測/旺矽 MEMS 探針卡。',
-    descEn: 'Next-gen 3nm logic base die with ultra-dense micro-pitch testing, direct hybrid bonding, CHPT/MPI MEMS probe cards.'
+    descZh: '假設 Base Die 用 3 奈米級邏輯製程（2048-bit PHY）；SK 海力士公告的 HBM4E 底座晶粒為 12nm。極高針數微間距測試，微凸塊直接鍵合，中華精測/旺矽 MEMS 探針卡。',
+    descEn: 'Assumes a 3nm logic base die (2048-bit PHY); SK Hynix states 12nm for its HBM4E base die. Modeled with ultra-dense micro-pitch testing, direct hybrid bonding, CHPT/MPI MEMS probe cards.'
   },
   micron_advanced_eval_8hi: {
     id: 'micron_advanced_eval_8hi',

@@ -1615,13 +1615,13 @@
           <h3>NIST FIPS 203/204 PQC Migration</h3>
           <p>
             <b><span data-lang="zh">核心定位與機制</span><span data-lang="en">Core Role &amp; Mechanism</span></b>
-            <span data-lang="zh"><b>格密碼學硬體加速與金鑰膨脹：</b>NIST 正式發布 FIPS 203 (ML-KEM / Kyber) 與 FIPS 204 (ML-DSA / Dilithium)。公鑰與簽章尺寸相較傳統 ECC P-256 暴增 18~40 倍（ML-KEM-768 公鑰達 1,184 Bytes，ML-DSA-65 達 1,952 Bytes）。</span>
-            <span data-lang="en"><b>Lattice-based Acceleration &amp; Key Expansion:</b> NIST finalized FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Public keys and signatures expand 18&ndash;40&times; compared to ECC P-256 (ML-KEM-768 public key is 1,184 Bytes; ML-DSA-65 is 1,952 Bytes).</span>
+            <span data-lang="zh"><b>格密碼學硬體加速與金鑰膨脹：</b>NIST 正式發布 FIPS 203 (ML-KEM / Kyber) 與 FIPS 204 (ML-DSA / Dilithium)。與傳統 ECC P-256 相比，公鑰約大 18～41 倍，ML-DSA-65／87 簽章約大 52～72 倍；ML-KEM 沒有簽章（ML-KEM-768 公鑰達 1,184 Bytes，ML-DSA-65 達 1,952 Bytes）。</span>
+            <span data-lang="en"><b>Lattice-based Acceleration &amp; Key Expansion:</b> NIST finalized FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Compared to ECC P-256, public keys grow about 18&ndash;41&times; and ML-DSA-65/87 signatures about 52&ndash;72&times;; ML-KEM has no signature (ML-KEM-768 public key is 1,184 Bytes; ML-DSA-65 is 1,952 Bytes).</span>
           </p>
           <p>
             <b><span data-lang="zh">上下游分工與 NVM 需求</span><span data-lang="en">Supply Chain Split &amp; NVM Impact</span></b>
-            <span data-lang="zh">傳統 1~2 Kb eFuse 僅能容納單一 SHA-256 雜湊，已無法存放完整 PQC 根憑證鏈與韌體防回滾計數器陣列。推動硬體信任根向 32 Kb ~ 128 Kb Logic-Compatible AntiFuse OTP 或嵌入式 MRAM 演進。</span>
-            <span data-lang="en">Traditional 1&ndash;2 Kb eFuses hold only isolated SHA-256 hashes, failing to accommodate full PQC root certificate chains and monotonic rollback counters. This accelerates adoption of 32&ndash;128 Kb logic AntiFuse OTP or eMRAM.</span>
+            <span data-lang="zh">要看晶片裡存什麼。若把整把公鑰與憑證鏈都放進 OTP，再加上韌體防回滾計數器，傳統 1~2 Kb eFuse 放不下，需求會到 32 Kb ~ 128 Kb 以上，由 Logic-Compatible AntiFuse OTP 或嵌入式 MRAM 承接。若只存公鑰雜湊，384 位元就夠；<a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a> 採用這種做法，公鑰與憑證放在外部。</span>
+            <span data-lang="en">It depends on what the chip stores. If whole public keys, certificate chains and monotonic rollback counters go into OTP, traditional 1&ndash;2 Kb eFuses are too small and demand reaches 32&ndash;128 Kb or more, served by logic AntiFuse OTP or eMRAM. If only a public-key hash is stored, 384 bits are enough; <a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a> works this way and keeps public keys and certificates off chip.</span>
           </p>
           <small><span data-lang="zh">支援 CNSA 2.0 國家級安全規範、量子抗性 Secure Boot 與雲端 AI 晶片身份證明。</span><span data-lang="en">Mandated for CNSA 2.0 quantum-resistant Secure Boot, AI accelerator identity, and high-assurance HSMs.</span></small>
         </article>
@@ -1695,7 +1695,7 @@
                 <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">128-bit Classical</span><span data-lang="zh">128 位元古典安全</span></td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">384 Bytes (3,072 b)</td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">384 Bytes (3,072 b)</td>
-                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">4–8 Kb OTP (Typically stores hash only)</span><span data-lang="zh">4–8 Kb OTP（通常僅存雜湊）</span></td>
+                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">4–8 Kb OTP for the full public key; often only its hash is stored (256–384 bits)</span><span data-lang="zh">整把公鑰需 4–8 Kb OTP；通常只存雜湊（256–384 位元）</span></td>
               </tr>
               <tr style="border-bottom: 1px solid #e2e8f0; background: rgba(2, 132, 199, 0.04);">
                 <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #0369a1;">ML-KEM-768 (NIST FIPS 203)</td>
@@ -1709,14 +1709,14 @@
                 <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">NIST Level 3 (AES-192 equiv.)</span><span data-lang="zh">NIST Level 3 (同等 AES-192)</span></td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">1,952 Bytes (15,616 b)</td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">3,309 Bytes (26,472 b)</td>
-                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">32–64 Kb High-Density AntiFuse / eNVM</span><span data-lang="zh">32–64 Kb 高密度 AntiFuse / eNVM</span></td>
+                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">Full key: 32–64 Kb High-Density AntiFuse / eNVM. Hash only: 384 bits (<a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a>, SHA-384)</span><span data-lang="zh">整把公鑰：32–64 Kb 高密度 AntiFuse / eNVM；只存公鑰雜湊：384 位元（<a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a> 的做法，SHA-384）</span></td>
               </tr>
               <tr style="background: rgba(15, 23, 42, 0.03);">
                 <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #0f172a;">ML-DSA-87 (CNSA 2.0 Top Secret)</td>
                 <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">NIST Level 5 (AES-256 equiv.)</span><span data-lang="zh">NIST Level 5 (同等 AES-256)</span></td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">2,592 Bytes (20,736 b)</td>
                 <td style="padding: 0.6rem 0.75rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">4,627 Bytes (37,016 b)</td>
-                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">64–128 Kb Logic AntiFuse / Array</span><span data-lang="zh">64–128 Kb 邏輯 AntiFuse 陣列</span></td>
+                <td style="padding: 0.6rem 0.75rem;"><span data-lang="en">Full key: 64–128 Kb Logic AntiFuse / Array. Hash only: 384 bits (<a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a>, SHA-384)</span><span data-lang="zh">整把公鑰：64–128 Kb 邏輯 AntiFuse 陣列；只存公鑰雜湊：384 位元（<a href="security-rot-caliptra-opentitan.html#otp-caliptra">Caliptra</a> 的做法，SHA-384）</span></td>
               </tr>
             </tbody>
           </table>

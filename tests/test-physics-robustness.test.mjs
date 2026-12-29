@@ -937,3 +937,33 @@ test('Suite 19: AI Chiplet UCIe 2.0 互連能耗、深低溫量子 FJJ NVM、PQC
   assert.ok(cpoRes.summaryZh.length > 10);
   assert.ok(cpoRes.summaryEn.length > 10);
 });
+
+test('v2.20.0 更正：手算期望值', () => {
+  // ASIL-D：雙位元累積 = 0.5·FIT²·1e-9·T·字組數；eSRAM＋Chipkill 殘餘 = 原始 FIT 30190.13 × 0.0001 = 3.02
+  const sram = { missionId: 'powertrain_inverter_asild', nvmId: 'embedded_sram_sub20nm', eccId: 'chipkill_reed_solomon', arrayCapacityMb: 16 };
+  const at60 = calculateAutomotiveAsilMetrics({ ...sram, scrubbingPeriodSec: 60 });
+  const at600 = calculateAutomotiveAsilMetrics({ ...sram, scrubbingPeriodSec: 600 });
+  const words = 16 * 1024 * 1024 / 64;
+  const fitPerWord = at60.rawTotalFit / words;
+  assert.ok(Math.abs(at60.accumulationDoubleFit / (0.5 * fitPerWord ** 2 * 1e-9 * (60 / 3600) * words) - 1) < 1e-9);
+  assert.equal(at60.residualFit.toFixed(2), '3.02');
+  assert.equal(at600.residualFit.toFixed(2), '3.02');
+  assert.match(at60.verdictZh, /^達到門檻/u);
+  const parity = calculateAutomotiveAsilMetrics({ ...sram, eccId: 'parity_only' });
+  assert.doesNotMatch(parity.verdictZh, /可縮短巡檢週期/u, 'LFM 已達標時不建議縮短巡檢週期');
+
+  // PQC：憑證 = 公鑰 1952 + 簽章 3309 + 欄位 128 = 5389 bytes
+  const pqc = { dsaId: 'ml_dsa_65', kemId: null, pubKeyMode: 'raw', certDepth: 1, keySlots: 1, rollbackBits: 0, pufHelperBytes: 0 };
+  assert.equal(calculatePqcRotBudget(pqc).breakdown.certChainBytes, 5389);
+  assert.equal(calculatePqcRotBudget({ ...pqc, keySlots: 2, certDepth: 1, kemId: 'ml_kem_768', rollbackBits: 128, pufHelperBytes: 512 }).breakdown.totalBytes, 2 * (1952 + 1184) + 2 * 5389 + 32 + 512); // 17594
+  const hash = { ...pqc, pubKeyMode: 'hash', certDepth: 0 };
+  assert.equal(calculatePqcRotBudget(hash).breakdown.totalBytes, 48);
+  assert.equal(calculatePqcRotBudget({ ...hash, includeStatefulHash: true }).breakdown.totalBytes, 96, 'LMS 勾選在雜湊模式也要計入');
+
+  // 抗輻射：同一 LET 65，σ = 2.5e-12·(1−e^−(10/15)^1.8)，與 eFlash 相除約 3.8e-5；不再輸出軌道 FIT
+  const rad = calculateRadMetrics({ techKey: 'antifuse_ohmic', heavyIonLet: 65, tidDoseKrad: 150 });
+  assert.ok(!('orbitFitPerMbit' in rad));
+  assert.equal(rad.crossSectionVsEflash.toExponential(1), '3.8e-5');
+  assert.equal(calculateRadMetrics({ techKey: 'commercial_eflash', heavyIonLet: 65 }).crossSectionVsEflash, 1);
+  assert.equal(calculateRadMetrics({ techKey: 'antifuse_ohmic', heavyIonLet: 5 }).crossSectionVsEflash, null, 'eFlash 也不翻轉時沒有倍數');
+});

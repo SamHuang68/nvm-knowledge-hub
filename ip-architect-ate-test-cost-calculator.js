@@ -120,9 +120,10 @@ export function calculateAteTestCost(params = {}) {
 
   // Comparison benchmark against Single-site FG-OTP
   const benchmarkProfile = TECH_TEST_PROFILES.fgotp;
-  const benchmarkTestSec = (bits * benchmarkProfile.singleBitWriteUs * benchmarkProfile.verifyLoopMultiplier) / 1e6 / effectiveSites + 0.015;
+  const benchmarkTestSec = (bits * benchmarkProfile.singleBitWriteUs * benchmarkProfile.verifyLoopMultiplier) / 1e6 + 0.015; // always one site, whatever the selected option uses
   const benchmarkTotalCostUsd = totalUnits * (benchmarkTestSec * costPerSec);
-  const costSavingsUsd = Math.max(0, benchmarkTotalCostUsd - totalVolumeCostUsd);
+  // Signed: a negative value means the selected option costs more than single-site FG-OTP.
+  const costSavingsUsd = benchmarkTotalCostUsd - totalVolumeCostUsd;
 
   return {
     tech: techKey,

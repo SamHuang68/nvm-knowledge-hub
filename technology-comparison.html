@@ -1005,6 +1005,10 @@
       padding: 2px 6px !important;
       white-space: nowrap !important;
     }
+    /* On phones a nowrap flag pushed the card past the screen edge. */
+    @media (max-width: 640px) {
+      .otp-split-flag { white-space: normal !important; }
+    }
 
     /* 7. Section 2: 5 軸動態雷達選型決策器 (Decision Selector) */
     .selector-grid-layout {
@@ -1833,6 +1837,13 @@
       border: 1px solid #e2e8f0;
       font-size: 0.8rem;
     }
+    /* On phones the tag squeezed the text beside it to a few characters per line. */
+    @media (max-width: 640px) {
+      .deep-dive-card .card-footer-metric,
+      .match-verdict-box {
+        flex-direction: column;
+      }
+    }
     .deep-dive-card .metric-tag {
       background: #006f70;
       color: #ffffff;
@@ -2451,8 +2462,8 @@
 <div class="matrix-cell" data-category="mtp" data-row="5" data-tech="hdmtp"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="5" data-tech="sst"><b><span data-lang="zh">高溫車規級</span><span data-lang="en">Auto Grade 0</span></b><span class="cell-note"><span data-lang="zh">10 yr @ 150°C / 20 yr @ 125°C</span><span data-lang="en">10 yr @ 150°C / 20 yr @ 125°C</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="5" data-tech="sonos"><b><span data-lang="zh">具名分流</span><span data-lang="en">Named split</span></b><span class="cell-note"><span data-lang="zh">G1 中溫級；G2 表列 175°C</span><span data-lang="en">G1 mid-temp; G2 table 175°C</span></span></div>
-<div class="matrix-cell" data-category="emerging" data-row="5" data-tech="reram"><b><span data-lang="zh">商業/工業級</span><span data-lang="en">Commercial/Ind</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 85–105°C</span><span data-lang="en">~10 yr @ 85–105°C</span></span></div>
-<div class="matrix-cell" data-category="emerging" data-row="5" data-tech="mram"><b><span data-lang="zh">中溫級</span><span data-lang="en">Mid-temp class</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級</span><span data-lang="en">~10 yr @ 125°C class</span></span></div>
+<div class="matrix-cell" data-category="emerging" data-row="5" data-tech="reram"><b><span data-lang="zh">依巨集</span><span data-lang="en">Per macro</span></b><span class="cell-note"><span data-lang="zh">公開例：<a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">TC48x</a> 程式記憶體 20 yr @ Tj 110°C；<a href="https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/" target="_blank" rel="noopener noreferrer">DB HiTek</a> &gt;10 yr @ 125°C</span><span data-lang="en">Public: <a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">TC48x</a> program memory 20 yr @ Tj 110°C; <a href="https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/" target="_blank" rel="noopener noreferrer">DB HiTek</a> &gt;10 yr @ 125°C</span></span></div>
+<div class="matrix-cell" data-category="emerging" data-row="5" data-tech="mram"><b><span data-lang="zh">中溫級，依巨集</span><span data-lang="en">Mid-temp, per macro</span></b><span class="cell-note"><span data-lang="zh">~10 yr @ 125°C 量級；<a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF FDX</a> 列 20 yr @ 150°C</span><span data-lang="en">~10 yr @ 125°C class; <a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF FDX</a> lists 20 yr @ 150°C</span></span></div>
 <!-- Row 6: Read Latency -->
 <div class="matrix-row-header" data-row="6">
 <span data-lang="zh">讀取延遲（陣列／SA）</span><span data-lang="en">Read Latency (Array / SA)</span>
@@ -2483,7 +2494,7 @@
 <div class="matrix-cell" data-category="mtp" data-row="7" data-tech="hdmtp"><b>10<sup>3</sup>–10<sup>4</sup></b><span class="cell-note"><span data-lang="zh">FN 穿隧／介面磨耗（AEON 級）；CHI 路線另計</span><span data-lang="en">FN tunneling / interface wear (AEON-class); CHI routes differ</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="7" data-tech="sst"><b>10<sup>4</sup>–10<sup>5</sup></b><span class="cell-note"><span data-lang="zh">氧化層磨耗</span><span data-lang="en">Oxide wear</span></span></div>
 <div class="matrix-cell" data-category="eflash" data-row="7" data-tech="sonos"><b>10<sup>4</sup>–10<sup>5</sup></b><span class="cell-note"><span data-lang="zh">捕捉層磨耗；G2 開發中，非量產保證</span><span data-lang="en">Trap-layer wear; G2 in development, not a production guarantee</span></span></div>
-<div class="matrix-cell" data-category="emerging" data-row="7" data-tech="reram"><b>10<sup>5</sup>–10<sup>6</sup></b><span class="cell-note"><span data-lang="zh">細絲磨耗</span><span data-lang="en">Filament wear</span></span></div>
+<div class="matrix-cell" data-category="emerging" data-row="7" data-tech="reram"><b><span data-lang="zh">程式 ~10<sup>3</sup>／資料 ~10<sup>5</sup></span><span data-lang="en">Code ~10<sup>3</sup> / data ~10<sup>5</sup></span></b><span class="cell-note"><span data-lang="zh">細絲磨耗；例：<a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">TC48x</a> 1,000／250,000 次</span><span data-lang="en">Filament wear; e.g. <a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">TC48x</a> 1,000 / 250,000</span></span></div>
 <div class="matrix-cell" data-category="emerging" data-row="7" data-tech="mram"><b>10<sup>5</sup>–10<sup>10</sup></b><span class="cell-note"><span data-lang="zh">受限於 ~1nm MgO TDDB（例：<a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>）</span><span data-lang="en">Bounded by MgO TDDB (e.g. <a href="https://doi.org/10.1109/irps.2019.8720435" target="_blank" rel="noopener noreferrer">GF IRPS 2019</a>)</span></span></div>
 <!-- Row 8: Scaling -->
 <div class="matrix-row-header" data-row="8">
@@ -3265,12 +3276,12 @@
             <div class="cell-val-note"><span data-lang="zh">氮化矽捕捉層高溫擴散限制，先進世代達成 150°C 保持</span><span data-lang="en">SiN traps can diffuse; newer gens qualified to 150°C</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="mram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">125°C 10 年（高溫磁擾動挑戰）</span><span data-lang="en">125°C 10yr (Grade 1 typical)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">熱穩定因數 Δ 隨溫度急遽下降，150°C 需犧牲寫入電流或容量</span><span data-lang="en">Thermal factor Δ drops with temp; 150°C requires larger Ic</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">125°C 10 年；GF FDX 列 150°C 20 年</span><span data-lang="en">125°C 10yr; GF FDX lists 150°C 20yr</span></div>
+            <div class="cell-val-note"><span data-lang="zh">熱穩定因數 Δ 隨溫度急遽下降，150°C 需犧牲寫入電流或容量；年數依具名巨集（<a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF FDX</a>）</span><span data-lang="en">Thermal factor Δ drops with temp; 150°C requires larger Ic; years depend on the named macro (<a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF FDX</a>)</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">85°C ~ 105°C（工業級）</span><span data-lang="en">85°C ~ 105°C (Industrial)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">氧空缺在高溫下自發擴散，高溫車規 Grade 0 仍屬研發邊界</span><span data-lang="en">Oxygen vacancies diffuse at high temp; Grade 0 remains R&amp;D</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">依巨集：110°C 20 年／125°C 逾 10 年</span><span data-lang="en">Per macro: 110°C 20yr / 125°C 10yr+</span></div>
+            <div class="cell-val-note"><span data-lang="zh">公開例：<a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">Infineon TC48x</a> 程式記憶體 Tj 110°C 20 年；<a href="https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/" target="_blank" rel="noopener noreferrer">DB HiTek 130nm ReRAM</a> 125°C 逾 10 年。氧空缺在高溫下會擴散，150°C 級須看具名規格書</span><span data-lang="en">Public examples: <a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">Infineon TC48x</a> program memory, 20 yr at Tj 110°C; <a href="https://www.weebit-nano.com/products/embedded-reram-ip/wbt-dbh-db130lva-reram-rram/" target="_blank" rel="noopener noreferrer">DB HiTek 130nm ReRAM</a>, over 10 yr at 125°C. Oxygen vacancies diffuse at high temp; check the named datasheet for 150°C class</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="feram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">85°C 10 年 / 125°C 受限</span><span data-lang="en">85°C 10yr / 125°C limited</span></div>
@@ -3325,8 +3336,8 @@
             <div class="cell-val-note"><span data-lang="zh">氮化矽深能階捕捉電荷可耐受短暫迴焊，需注意烘烤次數</span><span data-lang="en">Deep traps survive brief reflow, track cumulative cycles</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="mram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">極敏感（磁退火風險）</span><span data-lang="en">Sensitive (Demag Risk)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">260°C 高溫易誘發 MTJ 自由層熱退磁與擴散，需特殊高阻抗防護</span><span data-lang="en">260°C heat risks MTJ demagnetization; requires special stack</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">依巨集：台積電、GF 嵌入式版支援迴焊</span><span data-lang="en">Per macro: TSMC and GF embedded versions support it</span></div>
+            <div class="cell-val-note"><span data-lang="zh"><a href="https://research.tsmc.com/page/mram/1.html" target="_blank" rel="noopener noreferrer">台積電</a>與 <a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF</a> 的嵌入式版本公開寫支援迴焊；為了寫入速度而放寬保持的版本，資料可能撐不過 260°C，須在打件後燒錄</span><span data-lang="en"><a href="https://research.tsmc.com/page/mram/1.html" target="_blank" rel="noopener noreferrer">TSMC</a> and <a href="https://gf.com/technologies/cmos/fdx-fd-soi/" target="_blank" rel="noopener noreferrer">GF</a> publicly state reflow support for their embedded versions; versions that trade retention for write speed may lose data at 260°C and need programming after assembly</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">成形前打件最優</span><span data-lang="en">Pre-Forming Assembly Best</span></div>
@@ -3389,8 +3400,8 @@
             <div class="cell-val-note"><span data-lang="zh">受約 1 nm MgO 的 TDDB 限制，並非無磨損；次數依具名巨集規格書</span><span data-lang="en">Bounded by TDDB of the ~1 nm MgO, not wear-free; cycle count per named macro datasheet</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
-            <div class="cell-val-primary"><span data-lang="zh">10⁵ ~ 10⁶ 次抹寫</span><span data-lang="en">10⁵ ~ 10⁶ P/E Cycles</span></div>
-            <div class="cell-val-note"><span data-lang="zh">細絲反覆生長斷裂存在累積缺陷，需適度磨損均衡機制</span><span data-lang="en">Filament fatigue accumulates defects; requires wear leveling</span></div>
+            <div class="cell-val-primary"><span data-lang="zh">依用途：程式區約 10³／資料區約 10⁵</span><span data-lang="en">By use: ~10³ code / ~10⁵ data</span></div>
+            <div class="cell-val-note"><span data-lang="zh">公開例：<a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">Infineon TC48x</a> 程式記憶體每頁 1,000 次、資料記憶體每頁 250,000 次。細絲反覆生長斷裂會累積缺陷，需磨損均衡</span><span data-lang="en">Public example: <a href="https://www.infineon.com/assets/row/public/documents/10/49/infineon-aurix-tc48x-std-data-sheet-datasheet-en.pdf" target="_blank" rel="noopener noreferrer">Infineon TC48x</a>, 1,000 rewrites per page for program memory and 250,000 for data memory. Filament cycling accumulates defects; use wear leveling</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="feram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">10¹² ~ 10¹⁴ 次（極高耐久）</span><span data-lang="en">10¹² ~ 10¹⁴ Cycles</span></div>
@@ -3826,11 +3837,11 @@
           </div>
           <div class="res-item">
             <span class="res-label"><span data-lang="zh">千萬顆量產測試費：</span><span data-lang="en">10M Units Tester Cost:</span></span>
-            <strong class="res-val text-green" id="resAteVolumeCost">$1,479 USD</strong>
+            <strong class="res-val text-green" id="resAteVolumeCost">$14,783 USD</strong>
           </div>
           <div class="res-verdict" id="resAteVerdict">
-            <span data-lang="zh">省本亮點：相較於逐位元 Program-Verify 浮閘技術，單脈衝並行燒錄節省了逾 $8,500 USD 的 ATE 機台機時費用。</span>
-            <span data-lang="en">Cost Highlight: Compared to iterative program-verify floating gates, single-pulse gang programming saves over $8,500 USD in tester time.</span>
+            <span data-lang="zh">量產結算：1000 萬顆、4 站並行、機台每小時 $150，總測試費 $14,783 USD；比單站浮閘 OTP 少花 $588,800 USD。</span>
+            <span data-lang="en">Production summary: 10M units on 4 sites in parallel at $150 per tester hour cost $14,783 USD; $588,800 USD less than single-site FG-OTP.</span>
           </div>
         </div>
       </div>
@@ -4453,15 +4464,15 @@
         </div>
 
         <p style="font-size: 13px; line-height: 1.65; color: #475569; margin: 0 0 18px;">
-          <span data-lang="zh">在半導體決策中，評估 eNVM 不能僅看裸單元面積（F²），必須閉環計入額外光罩道數（ΔN）、高溫熱退火對 CMOS 閘極氧化層的缺陷密度增加（ΔD₀）、Murphy 矽良率損失與光罩組 NRE 攤提。本工作台透過第一性原理晶圓成本恆等式與 Murphy 缺陷模型，即時量化純邏輯 AntiFuse（0 光罩）對比 eFlash（+10 光罩）與 eMRAM（+4 光罩）的全生命週期 TCO 經濟學價值。</span>
-          <span data-lang="en">In semiconductor architecture decisions, evaluating eNVM requires looking beyond bitcell area (F²). Architectural cost closure demands factoring in mask-adder layers (ΔN), defectivity density penalties (ΔD₀) from high-temperature thermal budgets, Murphy silicon yield degradation, and mask-set NRE amortization. This calculator applies first-principles wafer cost identities and Murphy yield models to quantify the lifecycle TCO advantages of zero-mask AntiFuse over eFlash (+10 masks) and eMRAM (+4 masks).</span>
+          <span data-lang="zh">在半導體決策中，評估 eNVM 不能僅看裸單元面積（F²），必須閉環計入額外光罩道數（ΔN）、高溫熱退火對 CMOS 閘極氧化層的缺陷密度增加（ΔD₀）、Murphy 矽良率損失與光罩組 NRE 攤提。本工作台透過第一性原理晶圓成本恆等式與 Murphy 缺陷模型，即時量化純邏輯 AntiFuse（0 光罩）對比 eFlash（+10 光罩）與 eMRAM（+4 光罩）的年度晶圓支出與每顆良品成本。</span>
+          <span data-lang="en">In semiconductor architecture decisions, evaluating eNVM requires looking beyond bitcell area (F²). Architectural cost closure demands factoring in mask-adder layers (ΔN), defectivity density penalties (ΔD₀) from high-temperature thermal budgets, Murphy silicon yield degradation, and mask-set NRE amortization. This calculator applies first-principles wafer cost identities and Murphy yield models to compare annual wafer spend and cost per good die for zero-mask AntiFuse, eFlash (+10 masks) and eMRAM (+4 masks).</span>
         </p>
 
         <!-- Simulation Disclaimer Banner -->
         <div class="simulation-disclaimer-banner" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-left: 4px solid #f59e0b; padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; font-size: 12.5px; line-height: 1.5; color: #b45309;">
           <strong><span data-lang="zh">⚠️ 示意模擬模型與技術邊界說明：</span><span data-lang="en">⚠️ Schematic Model &amp; Technical Boundary Notice:</span></strong>
-          <span data-lang="zh">本工作台之光罩附加成本比率 (α)、Murphy 矽良率損失與百萬晶圓 TCO 為基於公開一階成本恆等式與典型缺陷密度模型之數值試算，非特定晶圓代工廠機密晶圓報價單或特定晶片之產線良率承諾。實際生產成本需依據晶圓採購協議 (WPA)、量產規模與合約良率保證條款確認。</span>
-          <span data-lang="en">The mask-adder cost ratios (α), Murphy yield loss, and million-wafer TCO in this workbench are schematic numerical approximations based on public first-order cost equations and defect models, rather than confidential foundry price schedules or tape-out yield commitments. Actual production economics depend on volume wafer supply agreements and contract yield targets.</span>
+          <span data-lang="zh">本工作台之光罩附加成本比率 (α)、Murphy 矽良率損失與百萬晶圓 TCO 為基於公開一階成本恆等式與典型缺陷密度模型之數值試算，非特定晶圓代工廠機密晶圓報價單或特定晶片之產線良率承諾。實際生產成本需依據晶圓採購協議 (WPA)、量產規模與合約良率保證條款確認。年度金額是相同投片量下的晶圓與光罩支出，不含良率損失與測試費；這兩項算在每顆良品成本裡。</span>
+          <span data-lang="en">The mask-adder cost ratios (α), Murphy yield loss, and million-wafer TCO in this workbench are schematic numerical approximations based on public first-order cost equations and defect models, rather than confidential foundry price schedules or tape-out yield commitments. Actual production economics depend on volume wafer supply agreements and contract yield targets. The annual figure is wafer and mask spend at equal wafer starts; yield loss and test cost are counted only in cost per good die.</span>
         </div>
 
         <!-- Controls Grid -->
@@ -4553,7 +4564,7 @@
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px;">
             <div style="font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 2px;">
-              <span data-lang="zh">年度總擁有成本</span><span data-lang="en">ANNUAL TCO</span>
+              <span data-lang="zh">年度晶圓支出</span><span data-lang="en">ANNUAL WAFER SPEND</span>
             </div>
             <div id="m-annual-tco" style="font: 700 16px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #dc2626;">$97.2M</div>
             <div id="m-tco-delta" style="font-size: 12px; color: #047857; margin-top: 2px;">Baseline (0-Mask)</div>
@@ -4565,7 +4576,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
             <div style="display: inline-flex; gap: 6px;" role="group" aria-label="Visual Display Mode" data-aria-en="Visual Display Mode" data-aria-zh="圖表顯示模式">
               <button id="tco-chart-mode-vol" type="button" class="active" aria-pressed="true" style="padding: 5px 12px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #fed7aa; background: #fffbeb; color: #b45309; cursor: pointer;">
-                <span data-lang="zh">年產量 vs 累計 TCO 曲線</span><span data-lang="en">Volume vs TCO Curve</span>
+                <span data-lang="zh">年投片量 vs 晶圓支出曲線</span><span data-lang="en">Volume vs Wafer Spend</span>
               </button>
               <button id="tco-chart-mode-yield" type="button" aria-pressed="false" style="padding: 5px 12px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer;">
                 <span data-lang="zh">晶粒面積 vs 良品成本曲線</span><span data-lang="en">Die Area vs Good Die Cost</span>
@@ -4780,19 +4791,19 @@
                 <span class="status-pill status-auto"><span data-lang="zh">車規 Grade 1</span><span data-lang="en">Auto Grade 1</span></span>
               </div>
               <div>
-                <span data-lang="zh">eRRAM 於 2022 年量產並於 2025 年通過 AEC-Q100 Grade 1 (10萬次循環)；STT-eMRAM 商業量產；純邏輯 0-mask OTP 作為標配時須分流閘氧 AntiFuse、擊穿位點未公開的 ZA 類、以及 I-fuse，不得預設單一機制。</span>
-                <span data-lang="en">eRRAM entered production in 2022, qualifying for AEC-Q100 Grade 1 (100K cycles) in 2025; STT-eMRAM production-ready; logic 0-mask OTP as a standard option still requires a gate-oxide AntiFuse vs unpublished-site ZA-class vs I-fuse split rather than a single assumed mechanism.</span>
+                <span data-lang="zh">eRRAM 於 2022 年量產，2025 年通過車規 AEC-Q100 Grade 1；另有高耐久選項在 2025 年通過 10 萬次循環資格，兩者是不同的資格範圍；STT-eMRAM 商業量產；純邏輯 0-mask OTP 作為標配時須分流閘氧 AntiFuse、擊穿位點未公開的 ZA 類、以及 I-fuse，不得預設單一機制。</span>
+                <span data-lang="en">eRRAM entered production in 2022 and passed AEC-Q100 Grade 1 in 2025; a separate high-endurance option qualified at 100K cycles in 2025, which is a different qualification scope; STT-eMRAM production-ready; logic 0-mask OTP as a standard option still requires a gate-oxide AntiFuse vs unpublished-site ZA-class vs I-fuse split rather than a single assumed mechanism.</span>
               </div>
             </div>
 
             <div class="foundry-node-tile">
               <div class="node-header-row">
                 <span class="node-pill">16FFC / 12FFC+ (N12e / HBM4 Base Die)</span>
-                <span class="status-pill status-prod"><span data-lang="zh">100萬次 &lt;1 ppm · HBM4 代工</span><span data-lang="en">&lt;1 ppm @ 1M · HBM4 Foundry</span></span>
+                <span class="status-pill status-prod"><span data-lang="zh">16MRAM 100萬次 &lt;1 ppm</span><span data-lang="en">16MRAM &lt;1 ppm @ 1M</span></span>
               </div>
               <div>
-                <span data-lang="zh">16FFC eMRAM 於 2023 年通過 Grade 1，第二代 16MRAM 於 2025 年達成 100 萬次循環失效率 &lt;1 ppm；N12e eRRAM 於 2025 年完成生產級消費資格。此外，SK 海力士 HBM4 Base Die 委託台積電 12nm (N12FFC+) 代工（下一代邁入 3nm 級），採用純邏輯 0-mask AntiFuse OTP 進行 2048-bit PHY 與 16 層 DRAM TSV 缺陷修復，並由微間距 MEMS 高針數邏輯探針卡介面（如旺矽科技 MPI、中華精測 CHPT、Technoprobe、FormFactor 等架構）支援晶圓測試 (Wafer Sort)。</span>
-                <span data-lang="en">16FFC eMRAM passed Grade 1 in 2023; Gen-2 16MRAM qualified in 2025 with &lt;1 ppm failure rate at 1M cycles; N12e eRRAM qualified in 2025. Furthermore, SK Hynix selected TSMC 12nm (N12FFC+) for HBM4 Base Die manufacturing (advancing to 3nm class), utilizing 0-mask logic AntiFuse OTP for 2048-bit PHY and TSV redundancy repair, supported by fine-pitch high-pin-count logic MEMS probe card interfaces (e.g., architectures from MPI Corp, CHPT, Technoprobe, FormFactor) for wafer sort testing.</span>
+                <span data-lang="zh">16FFC eMRAM 於 2023 年通過 Grade 1，第二代 16MRAM 於 2025 年達成 100 萬次循環失效率 &lt;1 ppm；N12e eRRAM 於 2025 年完成生產級消費資格。此外，SK 海力士自 HBM4 起採用台積電先進邏輯製程做底座晶粒 (Base Die)；台積電公開提供 <a href="https://pr.tsmc.com/english/news/3228" target="_blank" rel="noopener noreferrer">N12 與 N3</a>，SK 海力士 HBM4 用哪一個，未找到第一方說法。SK 海力士公告 <a href="https://news.skhynix.com/en/mass-production-hbm4e/" target="_blank" rel="noopener noreferrer">HBM4E 底座晶粒為 12nm</a>，未點名代工廠。底座晶粒的 2048-bit PHY 校正與 DRAM TSV 缺陷修復可用純邏輯 0-mask AntiFuse OTP，這是代表性選項，實際做法須依產品核對。晶圓測試 (Wafer Sort) 的高針數 MEMS 探針卡（旺矽 MPI、中華精測 CHPT、Technoprobe、FormFactor 等）見 <a href="ai-nvm-opportunities.html#hbm4-base-die-revolution">HBM4 底座晶粒專題</a>。</span>
+                <span data-lang="en">16FFC eMRAM passed Grade 1 in 2023; Gen-2 16MRAM qualified in 2025 with &lt;1 ppm failure rate at 1M cycles; N12e eRRAM qualified in 2025. From HBM4 onward, SK Hynix uses a TSMC advanced logic process for the base die; TSMC publicly offers <a href="https://pr.tsmc.com/english/news/3228" target="_blank" rel="noopener noreferrer">N12 and N3</a>, and no first-party statement was found on which one SK Hynix uses for HBM4. SK Hynix states a <a href="https://news.skhynix.com/en/mass-production-hbm4e/" target="_blank" rel="noopener noreferrer">12nm base die for HBM4E</a> without naming the foundry. Logic 0-mask AntiFuse OTP is a representative option for 2048-bit PHY trim and TSV redundancy repair; check the actual product. For high-pin-count MEMS probe cards in wafer sort (MPI Corp, CHPT, Technoprobe, FormFactor), see the <a href="ai-nvm-opportunities.html#hbm4-base-die-revolution">HBM4 base die section</a>.</span>
               </div>
             </div>
 

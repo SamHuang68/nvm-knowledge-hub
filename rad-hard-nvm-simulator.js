@@ -14,7 +14,7 @@
  * @property {string} nameEn - English name
  * @property {number} targetTidKrad - Mission target Total Ionizing Dose in krad(Si)
  * @property {number} peakHeavyIonLet - Peak Heavy-Ion LET in MeV*cm^2/mg
- * @property {number} protonFlux - High-energy proton flux in p/(cm^2*s)
+ * @property {number} protonFlux - High-energy proton flux in p/(cm^2*s); reference only, not used in any calculation
  * @property {number} missionYears - Mission design duration in years
  * @property {string} descriptionZh - Scenario description in Traditional Chinese
  * @property {string} descriptionEn - Scenario description in English
@@ -132,6 +132,13 @@ const RADIATION_CHECK_LABELS = {
   MISSION_FAILURE_LETHAL: { zh: '低於門檻', en: 'Below the threshold' }
 };
 
+/** 倍數文字；eFlash 在該 LET 也不翻轉時沒有倍數可比，回傳空字串。 */
+function formatCrossSectionRatio(ratio) {
+  if (ratio === null) return '';
+  if (ratio === 0) return '0×';
+  return `${ratio >= 0.01 ? Number(ratio.toPrecision(2)) : ratio.toExponential(1)}×`;
+}
+
 /**
  * Calculates radiation tolerance metrics based on analytical and empirical models.
  *
@@ -144,8 +151,9 @@ const RADIATION_CHECK_LABELS = {
  *    For AntiFuse: ΔV_sense(D) ≈ ΔV_0 (Filament invariant, tiny periphery shift)
  * 3. Heavy-Ion SEU Cross-Section (Weibull Model):
  *    σ(LET) = σ_sat * [ 1 - exp(-((LET - LET_th) / W)^s) ] for LET > LET_th
- * 4. Orbital Soft Error Rate (SER) in FIT / Mbit:
- *    FIT ≈ σ(LET) * Φ_proton * 3600 * 1e5 (Single-point flux approximation)
+ * 4. Relative cross-section: σ(LET) of the selected technology / σ(LET) of the eFlash profile.
+ *    No orbital failure rate is calculated: that needs an LET spectrum and a sensitive-volume model,
+ *    and a heavy-ion cross-section cannot be multiplied by a proton flux.
  *
  * @param {Object} params
  * @param {string} params.presetKey
@@ -193,18 +201,19 @@ export function calculateRadMetrics(params = {}) {
   }
 
   // 2. Heavy-Ion SEU Cross Section via Weibull Formula
-  let seuCrossSection = 0; // cm^2 / bit
   const W = 15.0; // Weibull width
   const s = 1.8; // Weibull shape factor
+  const crossSectionAt = (t) => (t.sigmaSat > 0 && letVal > t.letThreshold)
+    ? t.sigmaSat * (1 - Math.exp(-Math.pow((letVal - t.letThreshold) / W, s)))
+    : 0;
+  const seuCrossSection = crossSectionAt(tech); // cm^2 / bit
 
-  if (tech.sigmaSat > 0 && letVal > tech.letThreshold) {
-    const letDiff = letVal - tech.letThreshold;
-    seuCrossSection = tech.sigmaSat * (1 - Math.exp(-Math.pow(letDiff / W, s)));
-  }
-
-  // 3. Orbital FIT Rate Calculation (per Mbit)
-  // FIT = 1 failure per 10^9 device-hours
-  const orbitFitPerMbit = seuCrossSection * preset.protonFlux * 1e6 * 3600 * 1e9 * 1e-4;
+  // 3. Cross-section relative to the eFlash profile at the same LET (null when eFlash is also 0)
+  const eflashCrossSection = crossSectionAt(RAD_NVM_TECHS.commercial_eflash);
+  const crossSectionVsEflash = eflashCrossSection > 0 ? seuCrossSection / eflashCrossSection : null;
+  const ratioText = formatCrossSectionRatio(crossSectionVsEflash);
+  const ratioZh = ratioText ? `，為同一 LET 下 eFlash 假設值的 ${ratioText}` : '';
+  const ratioEn = ratioText ? `, ${ratioText} the assumed eFlash value at the same LET` : '';
 
   // 4. Mission Survivability Assessment
   const isTidSurvived = dose <= tech.tidTolerateKrad;
@@ -216,16 +225,16 @@ export function calculateRadMetrics(params = {}) {
 
   if (tech.id === 'antifuse_ohmic') {
     assuranceRating = 'SPACE_HIGH_RADIATION_ROBUST';
-    verdictZh = `【極限高抗輻架構】${tech.nameZh} 採用共價/金屬化歐姆導電微絲，在 ${dose.toFixed(0)} krad(Si) 累積輻照下感測裕度維持 ${remainingMarginMv.toFixed(1)} mV（留存率 ${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}%）。微絲本體無儲存電荷，對電離電荷洩漏具備天然物理抗性；巨集周邊 CMOS 感測電路在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 下預估軌道失效率僅約 ${orbitFitPerMbit.toFixed(4)} FIT/Mbit（遠低於電荷型記憶體）。能否用於太空任務，要看具名元件的輻射測試。`;
-    verdictEn = `[High-Radiation Robust Architecture] ${tech.nameEn} utilizes permanent ohmic microfilaments, preserving ${remainingMarginMv.toFixed(1)} mV sense margin (${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}% retention) at ${dose.toFixed(0)} krad(Si) TID. The filament body carries no trapped charge, preventing ionization charge loss. Macro peripheral CMOS readout exhibits an estimated orbital failure rate of only ~${orbitFitPerMbit.toFixed(4)} FIT/Mbit at LET = ${letVal.toFixed(1)} MeV·cm²/mg. Use in space depends on radiation testing of the named part.`;
+    verdictZh = `【極限高抗輻架構】${tech.nameZh} 採用共價/金屬化歐姆導電微絲，在 ${dose.toFixed(0)} krad(Si) 累積輻照下感測裕度維持 ${remainingMarginMv.toFixed(1)} mV（留存率 ${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}%）。微絲本體無儲存電荷，對電離電荷洩漏具備天然物理抗性；巨集周邊 CMOS 感測電路在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 下的翻轉截面假設值為 ${seuCrossSection.toExponential(2)} cm²/bit${ratioZh}。本工具不計算軌道失效率；能否用於太空任務，要看具名元件的輻射測試。`;
+    verdictEn = `[High-Radiation Robust Architecture] ${tech.nameEn} utilizes permanent ohmic microfilaments, preserving ${remainingMarginMv.toFixed(1)} mV sense margin (${(remainingMarginMv/initialSenseMarginMv*100).toFixed(1)}% retention) at ${dose.toFixed(0)} krad(Si) TID. The filament body carries no trapped charge, preventing ionization charge loss. Macro peripheral CMOS readout has an assumed upset cross-section of ${seuCrossSection.toExponential(2)} cm²/bit at LET = ${letVal.toFixed(1)} MeV·cm²/mg${ratioEn}. This tool does not calculate an orbital failure rate; use in space depends on radiation testing of the named part.`;
   } else if (!isTidSurvived || remainingMarginMv < 50) {
     assuranceRating = 'MISSION_FAILURE_LETHAL';
     verdictZh = `【任務致命失效警告】${tech.nameZh} 在累積劑量 ${dose.toFixed(0)} krad(Si) 下發生嚴重輻射退化，感測裕度暴跌至 ${remainingMarginMv.toFixed(1)} mV（閾值電壓漂移 ${deltaVthMv.toFixed(1)} mV）。${tech.isChargeBased ? '浮閘俘獲電荷完全流失，引發大規模硬崩潰與代碼錯亂。' : '周邊讀寫電路已遭電離破壞。'}`;
     verdictEn = `[Critical Mission Failure] ${tech.nameEn} suffers severe radiation degradation under ${dose.toFixed(0)} krad(Si) TID, collapsing read margin to ${remainingMarginMv.toFixed(1)} mV (ΔVth drift: ${deltaVthMv.toFixed(1)} mV). ${tech.isChargeBased ? 'Floating gate charge is completely depleted, inducing catastrophic code corruption.' : 'Peripheral sense circuitry compromised by ionization.'}`;
   } else {
     assuranceRating = 'RESTRICTED_RAD_TOLERANT';
-    verdictZh = `【限制型耐輻運作】${tech.nameZh} 在 ${dose.toFixed(0)} krad(Si) 下維持剩餘裕度 ${remainingMarginMv.toFixed(1)} mV，但在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 重離子轟擊下 SEU 截面積達 ${seuCrossSection.toExponential(2)} cm²/bit，軌道預測失效率為 ${orbitFitPerMbit.toFixed(1)} FIT/Mbit，必須搭配三模備援 (TMR) 或 EDAC 加固。`;
-    verdictEn = `[Restricted Rad-Tolerant] ${tech.nameEn} retains ${remainingMarginMv.toFixed(1)} mV margin under ${dose.toFixed(0)} krad(Si), but exhibits SEU cross-section of ${seuCrossSection.toExponential(2)} cm²/bit at LET = ${letVal.toFixed(1)} MeV·cm²/mg (${orbitFitPerMbit.toFixed(1)} FIT/Mbit). Requires Triple Modular Redundancy (TMR) or EDAC scrubbers.`;
+    verdictZh = `【限制型耐輻運作】${tech.nameZh} 在 ${dose.toFixed(0)} krad(Si) 下維持剩餘裕度 ${remainingMarginMv.toFixed(1)} mV，但在 LET = ${letVal.toFixed(1)} MeV·cm²/mg 重離子轟擊下 SEU 截面積假設值為 ${seuCrossSection.toExponential(2)} cm²/bit${ratioZh}，必須搭配三模備援 (TMR) 或 EDAC 加固。本工具不計算軌道失效率。`;
+    verdictEn = `[Restricted Rad-Tolerant] ${tech.nameEn} retains ${remainingMarginMv.toFixed(1)} mV margin under ${dose.toFixed(0)} krad(Si), but has an assumed SEU cross-section of ${seuCrossSection.toExponential(2)} cm²/bit at LET = ${letVal.toFixed(1)} MeV·cm²/mg${ratioEn}. Requires Triple Modular Redundancy (TMR) or EDAC scrubbers. This tool does not calculate an orbital failure rate.`;
   }
 
   return {
@@ -237,7 +246,7 @@ export function calculateRadMetrics(params = {}) {
     initialSenseMarginMv,
     marginRetentionPct: (remainingMarginMv / initialSenseMarginMv) * 100,
     seuCrossSection,
-    orbitFitPerMbit,
+    crossSectionVsEflash,
     isTidSurvived,
     isLetSurvived,
     assuranceRating,
@@ -513,7 +522,7 @@ export function initRadSimulator() {
   const outMargin = document.getElementById('rad-out-margin');
   const outRetention = document.getElementById('rad-out-retention');
   const outCross = document.getElementById('rad-out-cross');
-  const outFit = document.getElementById('rad-out-fit');
+  const outRelative = document.getElementById('rad-out-relative');
   const outRating = document.getElementById('rad-out-rating');
   const outVerdict = document.getElementById('rad-out-verdict');
 
@@ -545,7 +554,7 @@ export function initRadSimulator() {
     }
     if (outRetention) outRetention.textContent = metrics.marginRetentionPct.toFixed(1) + '%';
     if (outCross) outCross.textContent = metrics.seuCrossSection === 0 ? (document.documentElement.lang.startsWith('zh') ? '0（模型設定）' : '0 (model setting)') : metrics.seuCrossSection.toExponential(2);
-    if (outFit) outFit.textContent = metrics.orbitFitPerMbit.toFixed(1) + ' FIT';
+    if (outRelative) outRelative.textContent = formatCrossSectionRatio(metrics.crossSectionVsEflash) || (document.documentElement.lang.startsWith('zh') ? '兩者皆 0' : 'Both 0');
     if (outRating) {
       const label = metrics.assuranceRating === 'RESTRICTED_RAD_TOLERANT' && metrics.seuCrossSection === 0
         ? { zh: '劑量在門檻內', en: 'Dose within threshold' }

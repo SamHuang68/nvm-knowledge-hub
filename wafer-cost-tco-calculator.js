@@ -189,7 +189,8 @@ export function calculateWaferCostTco(inputs = {}) {
   const siliconCostPerDieUsd = totalWaferCostUsd / netGoodDies;
   const totalDieCostUsd = siliconCostPerDieUsd + envm.testCostPerDieUsd;
 
-  // 6. Annual TCO Economics
+  // 6. Annual wafer spend at equal wafer starts: fab cost plus mask NRE.
+  //    Yield loss and test cost are not in this figure; they are in totalDieCostUsd.
   const annualTotalTcoUsd = annualWaferVolume * totalWaferCostUsd;
   const annualTotalGoodChips = annualWaferVolume * netGoodDies;
 
@@ -271,7 +272,7 @@ export function drawWaferCostTcoCanvas(canvas, results, mode = "tco_volume", isZ
     ];
   const wrapText = (text, maxWidth, font) => wrapChartText(ctx, text, maxWidth, font);
   const titleText = mode === "tco_volume"
-    ? (isZh ? "年晶圓產量 vs 累計總擁有成本 (TCO, 百萬美元 $M)" : "Annual Wafer Volume vs Cumulative TCO ($M USD)")
+    ? (isZh ? "年晶圓投片量 vs 年度晶圓支出（百萬美元 $M，含光罩攤提）" : "Annual Wafer Volume vs Annual Wafer Spend ($M USD, incl. mask NRE)")
     : (isZh ? "晶粒面積 vs 每個良品晶片成本 ($ USD / Good Die)" : "Die Area vs Net Good Die Cost ($ USD / Die)");
   const titleLines = wrapText(titleText, width - 24, 'bold 13px system-ui, -apple-system, sans-serif');
   const axisText = mode === "tco_volume"
@@ -618,8 +619,8 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
                 <button id="tco-chart-mode-vol" type="button" aria-pressed="true" class="px-3 py-1 rounded text-xs font-semibold bg-sky-600 text-white border border-sky-600">
-                  <span data-lang="zh">年產量 vs 累計 TCO 曲線</span>
-                  <span data-lang="en">Volume vs TCO Curve</span>
+                  <span data-lang="zh">年投片量 vs 晶圓支出曲線</span>
+                  <span data-lang="en">Volume vs Wafer Spend</span>
                 </button>
                 <button id="tco-chart-mode-yield" type="button" aria-pressed="false" class="px-3 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200">
                   <span data-lang="zh">晶粒面積 vs 良品成本曲線</span>
@@ -671,7 +672,7 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
           </div>
 
           <div class="bg-slate-800/50 p-3 rounded-lg border border-slate-700/40">
-            <div class="text-[11px] text-slate-400 font-medium">${isZh ? "年度總擁有成本" : "Annual TCO"}</div>
+            <div class="text-[11px] text-slate-400 font-medium">${isZh ? "年度晶圓支出" : "Annual Wafer Spend"}</div>
             <div id="m-annual-tco" class="text-lg font-bold font-mono text-rose-400 mt-0.5">$97.2M</div>
             <div id="m-tco-delta" class="text-[10px] text-slate-400 font-mono">Baseline (0-Mask)</div>
           </div>
@@ -756,8 +757,8 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
         badgeSavings.className = "text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
       } else {
         badgeSavings.textContent = isZh
-          ? `相較 AntiFuse 年溢價: +$${(results.tcoDeltaUsd / 1e6).toFixed(1)}M USD`
-          : `TCO Premium vs AntiFuse: +$${(results.tcoDeltaUsd / 1e6).toFixed(1)}M USD`;
+          ? `相同投片量，晶圓支出比 AntiFuse 多 $${(results.tcoDeltaUsd / 1e6).toFixed(1)}M USD`
+          : `Wafer spend vs AntiFuse, equal starts: +$${(results.tcoDeltaUsd / 1e6).toFixed(1)}M USD`;
         badgeSavings.className = "text-xs font-mono px-2.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20";
       }
     }
@@ -771,8 +772,8 @@ export function initWaferCostTcoCalculator(containerId = "wafer-tco-calculator-r
           : `<span class="text-emerald-400 font-bold">[Foundry Economics Conclusion]</span> The model assumes pure-logic AntiFuse in ${results.process.nameEn} adds no masks and has the same yield as pure logic (Murphy yield ${(results.murphyYield * 100).toFixed(1)}%). At ${results.annualWaferVolume.toLocaleString()} wafers/yr, this gives $${results.totalDieCostUsd.toFixed(2)} per good die.`;
       } else {
         summaryEl.innerHTML = isZh
-          ? `<span class="text-amber-400 font-bold">【光罩附加與良率折損評估】</span> ${results.envm.nameZh} 增加 ${results.maskAdders} 道光罩，造成晶圓製造成本增加 ${(results.maskAdders * results.process.alphaMaskPercent).toFixed(1)}%，額外缺陷密度使 Murphy 良率降至 ${(results.murphyYield * 100).toFixed(1)}%。在年投片 ${results.annualWaferVolume.toLocaleString()} 片下，每年產生 <span class="text-rose-400 font-bold">+$${(results.tcoDeltaUsd / 1e6).toFixed(2)}M USD (+${results.tcoPremiumPercent.toFixed(1)}%)</span> 的 TCO 額外支出。`
-          : `<span class="text-amber-400 font-bold">[Mask Adder & Yield Degradation Assessment]</span> ${results.envm.nameEn} adds ${results.maskAdders} masks (+${(results.maskAdders * results.process.alphaMaskPercent).toFixed(1)}% wafer cost) with added defect density lowering Murphy yield to ${(results.murphyYield * 100).toFixed(1)}%. At ${results.annualWaferVolume.toLocaleString()} wafers/yr, this incurs <span class="text-rose-400 font-bold">+$${(results.tcoDeltaUsd / 1e6).toFixed(2)}M USD (+${results.tcoPremiumPercent.toFixed(1)}%)</span> in excess annual TCO.`;
+          ? `<span class="text-amber-400 font-bold">【光罩附加與良率折損評估】</span> ${results.envm.nameZh} 增加 ${results.maskAdders} 道光罩，造成晶圓製造成本增加 ${(results.maskAdders * results.process.alphaMaskPercent).toFixed(1)}%，額外缺陷密度使 Murphy 良率降至 ${(results.murphyYield * 100).toFixed(1)}%。在年投片 ${results.annualWaferVolume.toLocaleString()} 片下，每年晶圓支出多 <span class="text-rose-400 font-bold">$${(results.tcoDeltaUsd / 1e6).toFixed(2)}M USD (+${results.tcoPremiumPercent.toFixed(1)}%)</span>。這是相同投片量的晶圓支出差額，不含良率損失與測試費；把兩者算進去，每顆良品成本增加 ${results.dieCostPremiumPercent.toFixed(1)}%。`
+          : `<span class="text-amber-400 font-bold">[Mask Adder & Yield Degradation Assessment]</span> ${results.envm.nameEn} adds ${results.maskAdders} masks (+${(results.maskAdders * results.process.alphaMaskPercent).toFixed(1)}% wafer cost) with added defect density lowering Murphy yield to ${(results.murphyYield * 100).toFixed(1)}%. At ${results.annualWaferVolume.toLocaleString()} wafers/yr, wafer spend rises by <span class="text-rose-400 font-bold">$${(results.tcoDeltaUsd / 1e6).toFixed(2)}M USD (+${results.tcoPremiumPercent.toFixed(1)}%)</span> a year. That is the wafer-spend difference at equal wafer starts, without yield loss or test cost. Including both, cost per good die rises ${results.dieCostPremiumPercent.toFixed(1)}%.`;
       }
     }
 
