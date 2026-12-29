@@ -16,24 +16,24 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NVM Knowledge Hub">
   <meta property="og:url" content="https://hub.samhuang68.org/security-assurance">
-  <meta property="og:title" content="Security Assurance · NVM Knowledge Hub">
-  <meta property="og:description" content="Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.">
+  <meta property="og:title" content="安全確證｜Security Assurance · NVM Knowledge Hub">
+  <meta property="og:description" content="安全 NVM 實體安全確證：從故障注入與側通道分析，連結證據判讀與認證決策。 Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:image" content="https://hub.samhuang68.org/assets/assurance-evidence-v1.webp">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
   <meta property="article:published_time" content="2026-08-29T00:00:00+08:00">
-  <meta property="article:modified_time" content="2026-09-10T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00+08:00">
   <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
   <meta property="og:image:alt" content="Physical Security Assurance and Attack Countermeasure Evidence Matrix">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Security Assurance · NVM Knowledge Hub">
-  <meta name="twitter:description" content="Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.">
+  <meta name="twitter:title" content="安全確證｜Security Assurance · NVM Knowledge Hub">
+  <meta name="twitter:description" content="安全 NVM 實體安全確證：從故障注入與側通道分析，連結證據判讀與認證決策。 Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.">
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/assurance-evidence-v1.webp">
   <meta name="twitter:image:alt" content="Physical Security Assurance and Attack Countermeasure Evidence Matrix">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security Assurance · NVM Knowledge Hub","description":"Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.","url":"https://hub.samhuang68.org/security-assurance","image":"https://hub.samhuang68.org/assets/assurance-evidence-v1.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/security-assurance"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security Assurance · NVM Knowledge Hub","description":"Secure NVM Physical Security Assurance: from fault injection and side-channel analysis to evidence and certification decisions.","url":"https://hub.samhuang68.org/security-assurance","image":"https://hub.samhuang68.org/assets/assurance-evidence-v1.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/security-assurance"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-29T00:00:00+08:00"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the primary physical attack vectors against on-chip secure NVM?","acceptedAnswer":{"@type":"Answer","text":"Key attack vectors include passive non-invasive (Differential Power Analysis DPA, Electro-Magnetic Analysis EMA), active non-invasive (clock/voltage glitching, laser fault injection LFI), semi-invasive (UV optical clearing, backside photon emission), and invasive (FIB-PVC circuit editing, TEM/SEM voltage contrast)."}},{"@type":"Question","name":"How does AntiFuse OTP compare with Floating Gate cells under invasive TEM/SEM or FIB-PVC reverse engineering?","acceptedAnswer":{"@type":"Answer","text":"Floating-gate cells store trapped charge that SEM passive voltage contrast can image after sample preparation. Gate-oxide AntiFuse eliminates stored floating-gate charge and lacks the macroscopic blown-metal gap of eFuse, raising visual inspection effort; however, it is not invisible under invasive analysis—FIB passive voltage contrast (FIB-PVC) has extracted unencrypted 40nm antifuse OTP bits (USENIX WOOT 2025), so root secrets require encryption, PUF wrapping, or active tamper defenses."}},{"@type":"Question","name":"How do Common Criteria and NIST FIPS 140-3 evaluate hardware NVM security?","acceptedAnswer":{"@type":"Answer","text":"Common Criteria (AVA_VAN.5) evaluates resistance against high-attack-potential adversaries using physical probing and laser injection. FIPS 140-3 focuses on cryptographic module boundaries, physical tamper response, and approved algorithm implementation correctness."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"Silicon RoT & PUF Hardware Assurance","item":"https://hub.samhuang68.org/security-assurance"}]}</script>
   <link rel="stylesheet" href="styles.css?v=20261103-p7">
@@ -645,7 +645,7 @@
       </div>
 
       <!-- 6-Dimension Rad-Hard Comparison Matrix -->
-      <div style="overflow-x: auto; margin-bottom: 20px;">
+      <div class="hub-swipe-table" style="--swipe-w: 760px; overflow-x: auto; margin-bottom: 20px;" tabindex="0" role="region" aria-label="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-en="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-zh="航太級抗輻射 NVM 技術對比矩陣">
         <table class="paper-table" style="width: 100%; font-size: 12px; border-collapse: collapse;" aria-label="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-en="Aerospace Rad-Hard NVM Comparison Matrix" data-aria-zh="航太級抗輻射 NVM 技術對比矩陣">
           <caption class="sr-only"><span data-lang="zh">航太與國防極限輻照環境下 NVM 技術之耐受度特性對比（區分位元胞機制與 RHBD／SOI 模組級實測前提）</span><span data-lang="en">Aerospace and Defense Radiation Hardness NVM Technology Comparison (distinguishing bitcell physics from RHBD/SOI module-level test requirements)</span></caption>
           <thead>
@@ -868,7 +868,7 @@
         </div>
         <p>
           <span data-lang="zh">NIST FIPS 203 (ML-KEM) 與 FIPS 204 (ML-DSA) 後量子密碼標準之私鑰達 1,632–4,896 Bytes。若以晶片內 eNVM 直接存儲完整多項式，面積將造成嚴重成本懲罰。本模擬器展示 0-Mask AntiFuse 存儲 256/512-bit 根種子，透過硬體 PRNG 展開多項式矩陣，結合高階遮罩防禦 DPA 側信道洩漏。</span>
-          <span data-lang="en">NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) PQC standards require 1,632–4,896 bytes of private key material. Storing full polynomial matrices in on-chip eNVM imposes prohibitive silicon area penalties. This simulator demonstrates how 0-Mask AntiFuse secures a 256/512-bit root seed with hardware PRNG expansion and higher-order masking to mitigate DPA side-channel leakage.</span>
+          <span data-lang="en">NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) PQC standards require 1,632–4,896 bytes of private key material. Storing full polynomial matrices in on-chip eNVM imposes prohibitive silicon area penalties. This simulator demonstrates how 0-Mask AntiFuse secures a 256/512-bit root seed with hardware PRNG expansion and higher-order masking to mitigate DPA side-channel leakage.</span> <a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">公開規格的熔絲與種子配置：Caliptra 與 OpenTitan</span><span data-lang="en">Fuse and seed layouts in open specifications: Caliptra and OpenTitan</span></a>
         </p>
       </header>
 
@@ -880,7 +880,7 @@
       </div>
 
       <!-- 6-Dimension PQC Storage Comparison Matrix -->
-      <div style="overflow-x: auto; margin-bottom: 20px;">
+      <div class="hub-swipe-table" style="overflow-x: auto; margin-bottom: 20px;" tabindex="0" role="region" aria-label="PQC Key Storage Architecture Comparison Matrix" data-aria-en="PQC Key Storage Architecture Comparison Matrix" data-aria-zh="後量子密碼金鑰儲存架構對比矩陣">
         <table class="paper-table" style="width: 100%; font-size: 12px; border-collapse: collapse;" aria-label="PQC Key Storage Architecture Comparison Matrix" data-aria-en="PQC Key Storage Architecture Comparison Matrix" data-aria-zh="後量子密碼金鑰儲存架構對比矩陣">
           <caption class="sr-only"><span data-lang="zh">PQC 原生私鑰全儲存與分層 AntiFuse 種子展開架構特性對比</span><span data-lang="en">PQC Raw Key Storage vs Tiered AntiFuse Seed Derivation Architecture Comparison</span></caption>
           <thead>
@@ -1122,7 +1122,7 @@
       <div id="trojan-pem-simulator-root" style="margin-bottom: 24px;"></div>
 
       <!-- Comparative Supply Chain Security Table -->
-      <div class="table-responsive-wrapper" style="overflow-x: auto; margin-top: 18px;">
+      <div class="hub-swipe-table table-responsive-wrapper" style="--swipe-w: 760px; overflow-x: auto; margin-top: 18px;" tabindex="0" role="region" aria-label="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-en="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-zh="供應鏈硬體木馬防禦與光學發射衰減對比矩陣">
         <table class="data-table" aria-label="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-en="Supply Chain Trojan &amp; Optical PEM Defense Matrix" data-aria-zh="供應鏈硬體木馬防禦與光學發射衰減對比矩陣" style="width: 100%; border-collapse: collapse; font-size: 13px;">
           <caption style="text-align:left;font-size:12px;color:#475569;padding-bottom:6px;">
             <span data-lang="zh">*註：數值為文獻典型值與工程模型估算假設（參考 Becker 2013 與 Schlösser 2012），非產品保證。認證等級屬完整 TOE 評估範疇。</span>
@@ -1324,7 +1324,7 @@
             </article>
 
 </main>
-  <footer><a href="index.html">NVM KNOWLEDGE HUB</a><span data-zh="安全儲存 · 實體安全保證" data-en="SECURE STORAGE · PHYSICAL SECURITY ASSURANCE">SECURE STORAGE · PHYSICAL SECURITY ASSURANCE</span><a href="#top" data-zh="回到頂端" data-en="Back to top">Back to top</a><!-- ai-media-note:start --><p class="ai-media-note" data-ai-media-note style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#4b5f6b"><span data-lang="zh">本頁分享預覽圖為 AI 生成示意圖（OpenAI gpt-image 2.0・2026-08-15），不是照片或量測。</span><span data-lang="en">This page's share-preview image is AI-generated (OpenAI gpt-image 2.0, 2026-08-15); not a photograph or measurement.</span></p><!-- ai-media-note:end -->
+  <footer><a href="index.html">NVM KNOWLEDGE HUB</a><span data-zh="安全儲存 · 實體安全保證" data-en="SECURE STORAGE · PHYSICAL SECURITY ASSURANCE">SECURE STORAGE · PHYSICAL SECURITY ASSURANCE</span><a href="#top" data-zh="回到頂端" data-en="Back to top">Back to top</a><p style="margin:0"><span data-lang="zh">接著讀：</span><span data-lang="en">Read next: </span><a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">開源信任根：Caliptra 與 OpenTitan</span><span data-lang="en">Open-Source Roots of Trust: Caliptra and OpenTitan</span></a> · <a href="secure-storage.html"><span data-lang="zh">安全儲存架構</span><span data-lang="en">Secure Storage</span></a></p><!-- ai-media-note:start --><p class="ai-media-note" data-ai-media-note style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#4b5f6b"><span data-lang="zh">本頁分享預覽圖為 AI 生成示意圖（OpenAI gpt-image 2.0・2026-08-15），不是照片或量測。</span><span data-lang="en">This page's share-preview image is AI-generated (OpenAI gpt-image 2.0, 2026-08-15); not a photograph or measurement.</span></p><!-- ai-media-note:end -->
 </footer>
   <script src="assurance.js?v=20260929-v5"></script>
   <script type="module" src="attack-resistance-evaluator.js?v=20261005"></script>

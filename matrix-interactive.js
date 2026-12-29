@@ -319,7 +319,7 @@
       });
 
       // 2. Adjust CSS Grid template columns and minimum width
-      const dimWidth = this.fitScreen_ ? '140px' : '190px';
+      const dimWidth = this.fitScreen_ ? 'min(140px, var(--col-dim-width, 190px))' : 'var(--col-dim-width, 190px)';
       this.matrixEl_.style.gridTemplateColumns = `${dimWidth} repeat(${visibleCount}, minmax(105px, 1fr))`;
 
       if (this.fitScreen_ || visibleCount <= 6) {

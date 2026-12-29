@@ -17,12 +17,58 @@ window.__NVM_SEARCH_ENHANCED = true;
     {title_zh:'PUF 重建與模型範圍',title_en:'PUF Reconstruction and Model Range',url:'oip-secure-storage.html#puf-reconstruction-root',tags:'simulator calculator 試算 模擬器 puf bch helper data ber 重建 輔助資料'},
     {title_zh:'HBM4 Base Die 修復與探針',title_en:'HBM4 Base Die Repair & Probing',url:'ai-nvm-opportunities.html#hbm4-repair-probe-simulator-root',tags:'simulator calculator 試算 模擬器 hbm4 repair hppr probe card yield 修復 探針卡 良率'},
     {title_zh:'Cu-Cu 混合鍵合與 KGD',title_en:'Cu-Cu Hybrid Bonding & KGD',url:'specialty-nvm.html#hybrid-bonding-tsv-simulator-root',tags:'simulator calculator 試算 模擬器 hybrid bonding tsv kgd yield 混合鍵合 良率'},
-    {title_zh:'後量子 PUF 與 DPA 側信道防禦',title_en:'Post-Quantum PUF & DPA Defense',url:'security-assurance.html#sec-pqc-dpa',tags:'simulator calculator 試算 模擬器 puf dpa cpa mtd pqc 側信道 後量子'},
+    {title_zh:'後量子 PUF 與 DPA 側信道防禦',title_en:'Post-Quantum PUF & DPA Defense',url:'security-assurance.html#sec-pqc-dpa',tags:'simulator calculator 試算 模擬器 puf entropy dpa cpa mtd pqc side channel 熵 側信道 旁通道 後量子'},
     {title_zh:'車規 HBM4 巡檢清洗',title_en:'Automotive HBM4 Scrubbing',url:'automotive-nvm.html#auto-hbm4-scrubbing-simulator-root',tags:'simulator calculator 試算 模擬器 hbm4 scrubbing soft error ecc 軟錯誤 巡檢'},
+    {title_zh:'SRAM 備援良率與 BIRA 晶圓經濟效益試算器',title_en:'SRAM Yield Recovery and BIRA Wafer Economics Simulator',url:'sram-repair.html#sram-yield-bira-root',tags:'simulator calculator 試算 模擬器 sram bira bist yield redundancy repair wafer cost 良率 備援 修復 晶圓成本'},
+    {title_zh:'車規任務剖面累計熱老化試算器',title_en:'Automotive Mission Profile Thermal Aging Calculator',url:'automotive-nvm.html#automotive-mission-profile-root',tags:'simulator calculator 試算 模擬器 mission profile arrhenius retention lifetime aec q100 任務剖面 熱老化 資料保持 壽命'},
+    {title_zh:'AEC-Q100 Grade 0 負載突降與電荷泵箝位試算器',title_en:'AEC-Q100 Grade 0 Load Dump and Charge-Pump Clamping Simulator',url:'automotive-nvm.html#auto-load-dump-simulator-root',tags:'simulator calculator 試算 模擬器 load dump transient charge pump grade 0 負載突降 瞬態 電荷泵 高溫'},
+    {title_zh:'車用 ASIL-D 軟錯誤 FIT 與 ECC 診斷覆蓋率試算器',title_en:'Automotive ASIL-D Soft-Error FIT and ECC Diagnostic Coverage Calculator',url:'automotive-nvm.html#auto-asild-simulator-root',tags:'simulator calculator 試算 模擬器 asil asil-d iso 26262 fit soft error neutron ecc functional safety 功能安全 軟錯誤 中子 診斷覆蓋率 輻射 radiation'},
+    {title_zh:'800V 電動車 BMS 共模瞬態與快照日誌模擬器',title_en:'800V EV BMS CMTI and Crash Freeze-Frame Journal Simulator',url:'automotive-nvm.html#ev-bms-cmti-simulator-root',tags:'simulator calculator 試算 模擬器 ev bms cmti battery 800v journal 電動車 電池管理 共模瞬態 日誌'},
+    {title_zh:'4K 低溫量子與抗輻射 eNVM 模擬器',title_en:'4K Cryogenic Quantum and Rad-Hard eNVM Simulator',url:'automotive-nvm.html#cryo-simulator-root',tags:'simulator calculator 試算 模擬器 cryogenic quantum radiation rad-hard space 低溫 量子 輻射 抗輻射 太空'},
+    {title_zh:'高溫 SiC／GaN 功率整合 eNVM 模擬工作台',title_en:'High-Tj SiC / GaN Driver eNVM Endurance Simulator',url:'automotive-nvm.html#sic-gan-simulator-root',tags:'simulator calculator 試算 模擬器 sic gan power high temperature 175 250 碳化矽 氮化鎵 功率 高溫'},
+    {title_zh:'車規黑盒子日誌與斷電持電電容試算器',title_en:'Automotive Black-Box Journal and Hold-Up Capacitor Calculator',url:'automotive-nvm.html#auto-blackbox-simulator-root',tags:'simulator calculator 試算 模擬器 black box journal hold-up capacitor power loss iso 26262 黑盒子 行車紀錄 日誌 持電電容 斷電'},
+    {title_zh:'IoT MCU 休眠喚醒能耗與電池壽命試算器',title_en:'IoT MCU Energy Budget and Battery Lifetime Calculator',url:'iot-mcu-envm.html#iot-energy-calculator-root',tags:'simulator calculator 試算 模擬器 iot mcu battery life sleep wake energy power 電池壽命 休眠 喚醒 能耗 低功耗'},
+    {title_zh:'次閾值與近閾值 eNVM 讀取能耗與漏電模擬器',title_en:'Sub-Threshold and Near-Threshold eNVM Read Energy and Leakage Simulator',url:'iot-mcu-envm.html#subvt-simulator-root',tags:'simulator calculator 試算 模擬器 sub-threshold near-threshold subthreshold low voltage leakage read energy 次閾值 近閾值 低電壓 漏電 讀取能耗'},
+    {title_zh:'次閾值感測裕度與軟錯誤率模擬器',title_en:'Subthreshold Sense Margin and Soft Error Rate Simulator',url:'iot-mcu-envm.html#iot-subthreshold-ser-root',tags:'simulator calculator 試算 模擬器 subthreshold sense margin ser soft error 次閾值 感測裕度 軟錯誤率 輻射 radiation'},
+    {title_zh:'向量補丁與 ROM 熱修復延遲能耗試算器',title_en:'Vector Patch and ROM Hot-Patching Latency / Energy Workbench',url:'iot-mcu-envm.html#mcu-vector-patch-simulator-root',tags:'simulator calculator 試算 模擬器 vector patch cam rom hot patch firmware 向量補丁 熱修復 韌體 修補'},
+    {title_zh:'常時關閉、能量採集與狀態保留試算器',title_en:'Normally-Off Energy Harvesting and State Retention Simulator',url:'iot-mcu-envm.html#normally-off-simulator-root',tags:'simulator calculator 試算 模擬器 normally-off energy harvesting state retention 常時關閉 能量採集 狀態保留'},
+    {title_zh:'後量子信任根儲存預算與 NVM 選型試算器',title_en:'Post-Quantum Root-of-Trust Storage Budget and NVM Selector',url:'secure-storage.html#pqc-budget-simulator-root',tags:'simulator calculator 試算 模擬器 pqc post-quantum fips 203 204 ml-kem ml-dsa storage budget root of trust 後量子 信任根 儲存預算 容量'},
+    {title_zh:'後量子大金鑰儲存、磨損與緊急零化試算器',title_en:'PQC Large-Key Storage, Wear-Out and Emergency Zeroization Simulator',url:'secure-storage.html#pqc-key-simulator-root',tags:'simulator calculator 試算 模擬器 pqc key storage endurance zeroization 後量子 金鑰 磨損 零化'},
+    {title_zh:'DPA／CPA 痕跡與遮罩示意',title_en:'DPA / CPA Trace and Masking Teaching Model',url:'secure-storage.html#dpa-cpa-simulator-root',tags:'simulator calculator 試算 模擬器 dpa cpa side channel power analysis masking 側信道 旁通道 功耗分析 遮罩'},
+    {title_zh:'Common Criteria 實體攻擊防護力計分試算器',title_en:'Common Criteria Attack Potential Evaluator',url:'security-assurance.html#attack-resistance-evaluator-root',tags:'simulator calculator 試算 模擬器 common criteria iso 15408 ava_van attack potential 共同準則 攻擊潛力 計分'},
+    {title_zh:'PUF 空間隨機性與 NIST SP 800-22 檢驗器',title_en:'PUF Spatial Randomness and NIST SP 800-22 Evaluator',url:'security-assurance.html#puf-nist-evaluator-root',tags:'simulator calculator 試算 模擬器 puf nist 800-22 randomness 隨機性 統計檢驗'},
+    {title_zh:'輻照耐受度 (TID／SEE) 模擬工作台',title_en:'Radiation Hardness (TID / SEE) Simulator',url:'security-assurance.html#rad-hard-nvm-simulator-root',tags:'simulator calculator 試算 模擬器 radiation rad-hard tid see seu space 輻射 抗輻射 輻照 總劑量 單粒子 太空'},
+    {title_zh:'後量子金鑰儲存預算與側信道防禦試算器',title_en:'Post-Quantum Key Storage and Side-Channel Simulator',url:'security-assurance.html#pqc-key-storage-simulator-root',tags:'simulator calculator 試算 模擬器 pqc ml-kem ml-dsa key storage side channel 後量子 金鑰 側信道'},
+    {title_zh:'供應鏈硬體木馬與光學側信道模擬工作台',title_en:'Hardware Trojan, Optical PEM and PUF Verification Simulator',url:'security-assurance.html#trojan-pem-simulator-root',tags:'simulator calculator 試算 模擬器 hardware trojan supply chain photon emission pem puf 硬體木馬 供應鏈 光子發射'},
+    {title_zh:'金鑰儲存抗雷射注入 (LFI) 模擬器',title_en:'Key Storage Laser Fault Injection (LFI) Defense Simulator',url:'security-assurance.html#pqc-lfi-simulator-root',tags:'simulator calculator 試算 模擬器 laser fault injection lfi 1064nm 雷射注入 故障注入'},
+    {title_zh:'2nm GAA 奈米片穿隧與次閾值漏電模型',title_en:'2nm GAA Nanosheet Tunneling and Subthreshold Leakage Model',url:'memory-physics.html#gaa-nanosheet-simulator-root',tags:'simulator calculator 試算 模擬器 gaa nanosheet tunneling leakage 奈米片 穿隧 漏電'},
+    {title_zh:'背面供電熱阻與 NVM 高溫保持模型',title_en:'BSPDN Thermal Impedance and NVM Retention Model',url:'memory-physics.html#bspdn-thermal-simulator-root',tags:'simulator calculator 試算 模擬器 bspdn backside power thermal retention 背面供電 熱阻 資料保持'},
+    {title_zh:'晶圓光罩附加成本與良率損失試算器',title_en:'Wafer Mask Adder and Yield Loss Cost Calculator',url:'technology-comparison.html#wafer-tco-calculator-root',tags:'simulator calculator 試算 模擬器 wafer cost tco mask adder yield murphy economics 晶圓成本 光罩數 良率 成本'},
+    {title_zh:'3D 垂直堆疊 eNVM 字元線 RC 延遲模擬器',title_en:'3D Vertical eNVM Word-Line RC Delay Simulator',url:'technology-comparison.html#vertical-3d-simulator-root',tags:'simulator calculator 試算 模擬器 3d vertical stacked word line rc delay resistivity 垂直堆疊 字元線 電阻率 延遲'},
+    {title_zh:'FinFET／GAA 反熔絲延伸性與量子穿隧試算器',title_en:'FinFET / GAA Antifuse Scalability and Quantum Tunneling Simulator',url:'technology-comparison.html#finfet-gaa-simulator-root',tags:'simulator calculator 試算 模擬器 finfet gaa nanosheet antifuse scaling tunneling 奈米片 先進節點 穿隧'},
+    {title_zh:'2.5D／3D Base Die 互連延遲與熱阻模擬器',title_en:'2.5D / 3D Base Die Interconnect Latency and Thermal Simulator',url:'technology-comparison.html#advanced-packaging-simulator-root',tags:'simulator calculator 試算 模擬器 advanced packaging 2.5d 3d base die interconnect thermal wafer test 先進封裝 互連 熱阻 晶圓測試'},
+    {title_zh:'Cu-Cu 混合鍵合熱應變與漏電模擬工作台',title_en:'Cu-Cu Hybrid Bonding Stress and Leakage Simulator',url:'technology-comparison.html#cu-bonding-simulator-root',tags:'simulator calculator 試算 模擬器 hybrid bonding cu-cu copper stress koz 混合鍵合 銅 熱應變 漏電'},
+    {title_zh:'BCD 類比修調與良率試算器',title_en:'BCD Analog Trimming and Yield Optimizer',url:'specialty-nvm.html#bcd-trimming-root',tags:'simulator calculator 試算 模擬器 bcd analog trim trimming pmic precision yield 修調 微調 類比 精度 良率'},
+    {title_zh:'Chiplet UCIe 互連與 NVM 延遲試算器',title_en:'Chiplet UCIe Interconnect and NVM Latency Simulator',url:'specialty-nvm.html#chiplet-ucie-simulator-root',tags:'simulator calculator 試算 模擬器 chiplet ucie interconnect latency packaging 小晶片 互連 延遲 封裝'},
+    {title_zh:'De-Mura 補償容量與開機延遲試算器',title_en:'De-Mura LUT Storage and Boot Latency Calculator',url:'specialty-nvm.html#demura-lut-calculator-root',tags:'simulator calculator 試算 模擬器 demura de-mura mura oled microled lut display ddi 顯示 補償 查找表 開機'},
+    {title_zh:'深空輻射存活率試算器 (TID／SEU／SEL)',title_en:'Deep-Space Radiation Survival Simulator (TID / SEU / SEL)',url:'specialty-nvm.html#space-radiation-simulator-root',tags:'simulator calculator 試算 模擬器 radiation rad-hard space tid seu sel weibull 輻射 抗輻射 深空 太空 衛星 單粒子'},
+    {title_zh:'深空 SEL 與高溫資料保持試算器',title_en:'Deep-Space SEL and High-Temperature Retention Simulator',url:'specialty-nvm.html#deep-space-simulator-root',tags:'simulator calculator 試算 模擬器 radiation space sel latch-up retention 輻射 抗輻射 深空 太空 閂鎖 資料保持 高溫'},
+    {title_zh:'矽光波導熱漂移與 MTP DAC 校準模擬器',title_en:'Silicon Photonics Thermal Drift and MTP DAC Calibration Simulator',url:'specialty-nvm.html#cpo-optical-trim-simulator-root',tags:'simulator calculator 試算 模擬器 cpo silicon photonics mzi waveguide thermal drift trim 矽光 矽光子 共同封裝光學 波導 熱漂移 校準'},
+    {title_zh:'4K／77K 低溫 CMOS 量子介面模擬器',title_en:'4K / 77K Cryo-CMOS Quantum Interface Simulator',url:'specialty-nvm.html#cryo-cmos-simulator-root',tags:'simulator calculator 試算 模擬器 cryogenic cryo-cmos quantum freeze-out 低溫 量子 載子凍結'},
+    {title_zh:'低溫超導約瑟夫森接面記憶體模擬器',title_en:'Cryogenic Superconducting Josephson-Junction Memory Simulator',url:'specialty-nvm.html#cryo-superconducting-simulator-root',tags:'simulator calculator 試算 模擬器 cryogenic superconducting josephson fjj quantum 低溫 超導 約瑟夫森 量子'},
+    {title_zh:'CXL 3.1 延遲、閒置記憶體與毒化隔離模擬器',title_en:'CXL 3.1 Latency, Stranded Memory and Poison Isolation Simulator',url:'ai-nvm-opportunities.html#cxl-memory-pooling-simulator-root',tags:'simulator calculator 試算 模擬器 cxl memory pooling latency stranded poison 記憶體池化 延遲 閒置記憶體'},
+    {title_zh:'CPO 微環波長漂移與 eNVM 壽命模擬器',title_en:'CPO Micro-Ring Wavelength Drift and eNVM Retention Simulator',url:'ai-nvm-opportunities.html#cpo-siph-simulator-root',tags:'simulator calculator 試算 模擬器 cpo silicon photonics micro-ring resonator wavelength laser 矽光 矽光子 共同封裝光學 微環 波長'},
+    {title_zh:'CiM 類比 MAC 精度與 ADC 權衡試算器',title_en:'CiM Analog MAC Precision and ADC Trade-Off Simulator',url:'ai-nvm-opportunities.html#cim-mac-precision-root',tags:'simulator calculator 試算 模擬器 cim compute in memory mac adc enob precision 記憶體內運算 存算一體 精度'},
+    {title_zh:'CiM 非理想效應與神經網路精度試算器',title_en:'CiM Non-Ideal Effects and Neural-Network Accuracy Simulator',url:'ai-nvm-opportunities.html#cim-nn-degradation-simulator-root',tags:'simulator calculator 試算 模擬器 cim compute in memory neural network accuracy 記憶體內運算 存算一體 神經網路 精度'},
+    {title_zh:'類腦 CiM 效率與 IR-Drop 失真試算器',title_en:'Neuromorphic CiM Efficiency and IR-Drop Simulator',url:'ai-nvm-opportunities.html#cim-neuromorphic-simulator-root',tags:'simulator calculator 試算 模擬器 cim neuromorphic ir drop compute in memory 類腦 神經形態 記憶體內運算 壓降'},
+    {title_zh:'背面供電 eNVM RC 延遲與熱阻試算器',title_en:'BSPDN eNVM RC Delay and Thermal Simulator',url:'ai-nvm-opportunities.html#bspdn-nvm-simulator-root',tags:'simulator calculator 試算 模擬器 bspdn backside power nano-tsv rc thermal gaa 背面供電 熱阻 延遲'},
+    {title_zh:'Chiplet UCIe 互連與近記憶體運算模擬器',title_en:'Chiplet UCIe Interconnect and Near-Memory Computing Simulator',url:'ai-nvm-opportunities.html#ucie-chiplet-simulator-root',tags:'simulator calculator 試算 模擬器 ucie chiplet near-memory computing nmc 小晶片 互連 近記憶體運算'},
+    {title_zh:'CPO 微環熱漂移與查找表微調模擬器',title_en:'CPO Micro-Ring Thermal Drift and LUT Trimming Simulator',url:'ai-nvm-opportunities.html#cpo-thermal-tuning-simulator-root',tags:'simulator calculator 試算 模擬器 cpo silicon photonics micro-ring thermal lut trim 矽光 矽光子 共同封裝光學 微環 微調'},
+    {title_zh:'共同詞彙',title_en:'Glossary',url:'nvm-technology-atlas.html#glossary',tags:'glossary terms definitions 名詞解釋 術語'},
     {title_zh:'SRAM 修復容量估算器',title_en:'SRAM Repair Capacity Estimator',url:'sram-repair.html',tags:'sram repair compression capacity otp efuse 16gb calculator 修復 壓縮 容量 估算'},
     {title_zh:'知識中心首頁',title_en:'NVM Knowledge Hub home',url:'index.html',tags:'home knowledge hub 首頁'},
     {title_zh:'位元胞物理與可靠度',title_en:'Bitcell Physics & Reliability',url:'memory-physics.html',tags:'antifuse gate oxide filament physics fowler nordheim 175 drift evidence'},
-    {title_zh:'NVM 技術對比矩陣',title_en:'NVM Technology Comparison Matrix',url:'technology-comparison.html',tags:'comparison matrix eflash emram efuse selection guide arrhenius calculator 試算 加速倍率 foundry tsmc umc TwinBit I-fuse Floadia Actt CFX SST Samsung SF4A',summary_zh:'11 葉選型矩陣、雷達演示與四大晶圓廠。',summary_en:'11-leaf selection matrix, radar demo, and four foundries.'},
+    {title_zh:'NVM 技術對比矩陣',title_en:'NVM Technology Comparison Matrix',url:'technology-comparison.html',tags:'comparison matrix eflash emram efuse antifuse selection guide arrhenius calculator 試算 加速倍率 foundry tsmc umc TwinBit I-fuse Floadia Actt CFX SST Samsung SF4A',summary_zh:'11 葉選型矩陣、雷達演示與四大晶圓廠。',summary_en:'11-leaf selection matrix, radar demo, and four foundries.'},
     {title_zh:'NVM 技術全景',title_en:'NVM Technology Atlas',url:'nvm-technology-atlas.html',tags:'技術全景 章節目錄 atlas panorama contents named IP lineage foundry physics',summary_zh:'具名 IP 單元、技術沿革、晶圓代工整合、儲存物理與操作圖解的章節目錄。',summary_en:'Chapter contents for named IP cells, technology lineage, foundry integration, device physics and operating diagrams.'},
     {title_zh:'全球 17 家 NVM 先鋒廠商專利全景矩陣',title_en:'17 Global NVM Pioneer Vendors Patent Coverage Matrix',url:'nvm-patent-maps.html#vendor-patent-matrix',tags:'全球 17 家 NVM 先鋒廠商專利收錄矩陣 專利全景矩陣 專利矩陣 851件 17家廠商 力旺 eMemory Kilopass 上峰 Attopsemi Everspin SST NSCore YMC Sidense PUFsecurity Floadia Weebit CrossBar Nantero Impinj Adesto Macronix 旺宏 CFX 創飛芯 Chuangfeixin patent matrix',summary_zh:'全球 17 家先鋒、851 件專利與公開案全譜系收錄矩陣與技術家族分析。',summary_en:'17 global pioneer vendors, 851 patent publications coverage matrix and technology family analysis.'},
     {title_zh:'具名 IP 對應 11 葉',title_en:'Named IPs under the 11 leaves',url:'technology-comparison.html#named-ip-leaves',tags:'named IP TwinBit I-fuse Floadia ZA ZT G1 G2 Actt LogicFlash CFX SST SuperFlash PermSRAM',summary_zh:'OTP／MTP／eFlash 具名 IP 對應既有葉，機制不同者不併欄。',summary_en:'Named OTP / MTP / eFlash IPs map onto existing leaves; distinct physics stay unmerged.'},
@@ -31,11 +77,11 @@ window.__NVM_SEARCH_ENHANCED = true;
     {title_zh:'TSMC N2 信任根 OTP 分流',title_en:'TSMC N2 Root-of-Trust OTP split',url:'technology-comparison.html#foundry-tsmc-n2',tags:'TSMC N2 GAA nanosheet 0-mask OTP AntiFuse ZA I-fuse RoT',summary_zh:'N2 公開敘事常以 0-mask OTP 作信任根，不得預設單一機制。',summary_en:'N2 public narratives often use 0-mask OTP as RoT; do not assume one mechanism.'},
     {title_zh:'Samsung Foundry',title_en:'Samsung Foundry',url:'technology-comparison.html#foundry-samsung',tags:'Samsung Foundry eMRAM 28FDS 14LPU 8LPU SF4A SF3 SF2',summary_zh:'28FDS／14LPU／8LPU eMRAM 與 SF4A／SF3／SF2 邏輯路線。',summary_en:'28FDS / 14LPU / 8LPU eMRAM and the SF4A / SF3 / SF2 logic path.'},
     {title_zh:'Samsung SF4A／SF3／SF2 0-mask OTP 分流',title_en:'Samsung SF4A / SF3 / SF2 0-mask OTP split',url:'technology-comparison.html#foundry-samsung-sf4a',tags:'Samsung SF4A SF3 SF2 SFF 2024 eMRAM AntiFuse ZA I-fuse MBCFET GAA',summary_zh:'同節點若另採 0-mask OTP，須分流閘氧 AntiFuse、ZA 類與 I-fuse。',summary_en:'If the same node also uses 0-mask OTP, split GOX AntiFuse, ZA-class, and I-fuse.'},
-    {title_zh:'TSMC 22ULL 0-mask OTP 分流',title_en:'TSMC 22ULL 0-mask OTP split',url:'technology-comparison.html#foundry-tsmc-22ull',tags:'TSMC 22ULL 22ULP eRRAM eMRAM AntiFuse ZA I-fuse',summary_zh:'22ULL 標配 0-mask OTP 時仍須分流閘氧 AntiFuse、ZA 類與 I-fuse。',summary_en:'When 22ULL ships 0-mask OTP, still split GOX AntiFuse, ZA-class, and I-fuse.'},
+    {title_zh:'TSMC 22ULL 0-mask OTP 分流',title_en:'TSMC 22ULL 0-mask OTP split',url:'technology-comparison.html#foundry-tsmc-22ull',tags:'TSMC 22ULL 22ULP 22nm embedded nvm eRRAM eMRAM AntiFuse ZA I-fuse',summary_zh:'22ULL 標配 0-mask OTP 時仍須分流閘氧 AntiFuse、ZA 類與 I-fuse。',summary_en:'When 22ULL ships 0-mask OTP, still split GOX AntiFuse, ZA-class, and I-fuse.'},
     {title_zh:'UMC 製程路線',title_en:'UMC process roadmap',url:'technology-comparison.html#foundry-umc',tags:'UMC SuperFlash 40eHV 28eHV TwinBit YMC NeoBit',summary_zh:'SST SuperFlash、40/28eHV 校準 OTP 與邏輯 0-mask 生態。',summary_en:'SST SuperFlash, 40/28eHV trim OTP, and logic 0-mask ecosystem.'},
     {title_zh:'UMC 40/28eHV 校準 OTP 分流',title_en:'UMC 40/28eHV trim OTP split',url:'technology-comparison.html#foundry-umc-ehv',tags:'UMC 40eHV 28eHV SuperFlash trim OTP AntiFuse ZA I-fuse',summary_zh:'高壓校準 OTP 仍須分流閘氧 AntiFuse、ZA 類與 I-fuse。',summary_en:'HV trim OTP still requires a GOX AntiFuse vs ZA-class vs I-fuse split.'},
     {title_zh:'GlobalFoundries 製程路線',title_en:'GlobalFoundries process roadmap',url:'technology-comparison.html#foundry-gf',tags:'GlobalFoundries 22FDX AutoPro150 I-fuse eMRAM 12LP',summary_zh:'22FDX eMRAM、I-fuse 資格與 12LP FinFET 路線。',summary_en:'22FDX eMRAM, I-fuse qualification, and the 12LP FinFET path.'},
-    {title_zh:'GF 22FDX I-fuse 資格',title_en:'GF 22FDX I-fuse qualification',url:'technology-comparison.html#foundry-gf-22fdx',tags:'GlobalFoundries 22FDX I-fuse Attopsemi AutoPro150 eMRAM OxRAM',summary_zh:'I-fuse 是熱輔助電遷移 OTP，不是 22FDX eMRAM。',summary_en:'I-fuse is heat-assisted-EM OTP, not 22FDX eMRAM.'},
+    {title_zh:'GF 22FDX I-fuse 資格',title_en:'GF 22FDX I-fuse qualification',url:'technology-comparison.html#foundry-gf-22fdx',tags:'GlobalFoundries 22FDX 22nm embedded nvm I-fuse Attopsemi AutoPro150 eMRAM OxRAM',summary_zh:'I-fuse 是熱輔助電遷移 OTP，不是 22FDX eMRAM。',summary_en:'I-fuse is heat-assisted-EM OTP, not 22FDX eMRAM.'},
     {title_zh:'安全儲存架構',title_en:'Secure Storage Architecture',url:'secure-storage.html',tags:'sram puf aes 256 gcm otp zero rest key security'},
     {title_zh:'安全保證與信任根',title_en:'Security Assurance & Root of Trust',url:'security-assurance.html',tags:'fips 140 caliptra dpa fault injection root trust nist'},
     {title_zh:'STM32U575 與 MSP430FR5994 具名指標',title_en:'STM32U575 and MSP430FR5994 Named Metrics',url:'technology-comparison.html#named-implementations',tags:'ST TI STM32U575xx MSP430FR5994 endurance retention program time eFlash FRAM',summary_zh:'兩個具名 MCU 的耐久、保持與寫入條件，附原廠規格書版本與頁碼；條件不同，不作排名。',summary_en:'Endurance, retention and programming conditions for two named MCUs, with datasheet revisions and pages; differing conditions, no ranking.'},
@@ -43,7 +89,7 @@ window.__NVM_SEARCH_ENHANCED = true;
     {title_zh:'AI 系統與先進節點',title_en:'AI Systems & Advanced Nodes',url:'ai-nvm-opportunities.html',tags:'xpu ddr5 pmic spd soic chiplet ucie pqc boot accelerator'},
     {title_zh:'HBM4 邏輯 Base Die 與探針卡移轉',title_en:'HBM4 Logic Base Die & Probe Card Shift',url:'ai-nvm-opportunities.html#hbm4-base-die-revolution',tags:'hbm4 base die logic tsmc samsung micron probe card 探針卡 旺矽 精測 Technoprobe FormFactor repair hppr 2048-bit',summary_zh:'HBM4 Base Die 改用邏輯製程：SK 海力士交台積電、三星自家代工、美光自製；AntiFuse 修復與探針卡影響。',summary_en:'HBM4 base dies move to logic processes: TSMC for SK Hynix, Samsung in-house foundry, Micron in-house; AntiFuse repair and probe cards.'},
     {title_zh:'超低功耗 IoT 與 MCU eNVM',title_en:'ULP IoT & Edge MCU eNVM',url:'iot-mcu-envm.html',tags:'iot mcu 22ull n4e eflash cliff 0.5v ntv vector patch'},
-    {title_zh:'車規級 NVM',title_en:'Automotive-Grade NVM',url:'automotive-nvm.html',tags:'automotive aec q100 iso 26262 grade 0 175 secded ecc ppm adas ev arrhenius mission profile thermal aging 任務剖面 熱老化 加速倍率 試算'},
+    {title_zh:'車規級 NVM',title_en:'Automotive-Grade NVM',url:'automotive-nvm.html',tags:'automotive 記憶體 asil functional safety 功能安全 aec q100 iso 26262 grade 0 175 secded ecc ppm adas ev arrhenius mission profile thermal aging 任務剖面 熱老化 加速倍率 試算'},
     {title_zh:'特種矽與 BCD 製程',title_en:'Specialty Silicon & BCD',url:'specialty-nvm.html',tags:'bcd pmic hv ddi gamma mura eink 110hv cis dram hbm ppr bist bira trim'},
     {title_zh:'白皮書決策工作台',title_en:'Whitepaper Decision Studio',url:'whitepaper/',tags:'whitepaper reader evidence ledger phase search'},
     {title_zh:'高階技術簡報',title_en:'Executive Briefing Deck',url:'briefing/index.html',tags:'briefing deck pptx speaker notes executive v19'},
@@ -233,7 +279,12 @@ window.__NVM_SEARCH_ENHANCED = true;
       [/寫入電壓|編程電壓/gu, 'program voltage'],
       [/製程\s*電壓\s*溫度|\bprocess\s+voltage(?:\s+and)?\s+temperature\b/gu, 'pvt'],
       [/錯誤更正碼|錯誤校正碼/gu, 'ecc'],
-      [/非揮發性?記憶體/gu, 'nvm']
+      [/非揮發性?記憶體/gu, 'nvm'],
+      [/反熔絲|抗熔絲|\banti fuse/gu, 'antifuse'],
+      [/車用|車規|車載|汽車/gu, 'automotive'],
+      [/光罩層?數/gu, '光罩'],
+      [/名詞解釋|詞彙表?|術語表?/gu, 'glossary'],
+      [/\b(?:vs|versus)\b/gu, ' ']
     ];
     const normalize = value => {
       let text = value.normalize('NFKC').toLowerCase()
@@ -263,6 +314,14 @@ window.__NVM_SEARCH_ENHANCED = true;
       const words = text.split(' ');
       return tokens.every(token => isQuantity(token) ? words.includes(token) : text.includes(token) || words.some(word => near(token, word))) ? 10 : 0;
     }
+    // 同分時先列整頁與原理，再列工具與段落、公司、總帳，專利公報最後；不影響哪些結果會出現。
+    function order(item) {
+      const [page, hash = ''] = item.url.split('#');
+      if (page === 'nvm-patent-maps.html') return hash.startsWith('family-') ? 5 : 4;
+      if (item.id) return 4;
+      if (hash.startsWith('company-')) return 3;
+      return !hash || /^(?:topic-|glossary$)/.test(hash) ? 0 : hash.startsWith('foundry-') ? 2 : 1;
+    }
     function resolveUrl(url) {
       const language = window.HubLanguage?.get() === 'zh' ? 'zh' : 'en';
       const resolved = new URL(url, ROOT);
@@ -276,7 +335,7 @@ window.__NVM_SEARCH_ENHANCED = true;
     function render() {
       const q = normalize(input.value);
       const selectedCategory = categories.find(entry => entry.id === category);
-      const items = index.filter(item => matchesCategory(item, selectedCategory)).map(item => ({item, score:score(item,q)})).filter(hit => hit.score).sort((a,b)=>b.score-a.score);
+      const items = index.filter(item => matchesCategory(item, selectedCategory)).map(item => ({item, score:score(item,q)})).filter(hit => hit.score).sort((a,b)=>b.score-a.score||order(a.item)-order(b.item));
       const focusedUrl = results.contains(document.activeElement) ? document.activeElement.closest('a')?.href : null;
       results.replaceChildren();
       const language = window.HubLanguage?.get() === 'zh' ? 'zh' : 'en';

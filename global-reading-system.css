@@ -187,6 +187,13 @@ html body .hub-swipe>:is(svg,canvas){width:var(--swipe-w)!important;min-width:va
 html body .hub-swipe>canvas[style*="height: 100%"]{height:var(--swipe-h)!important}
 html body .hub-swipe::before{content:"左右滑動可看完整圖面";display:block!important;position:sticky;left:0;width:max-content;max-width:100%;padding:4px 10px 8px;color:#3d6079;background:#f8fafc;font:500 12px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 html[data-language=en] body .hub-swipe::before{content:"Swipe sideways to see the whole figure"}
+/* 欄多的表在手機上會被擠成每行一兩個字：640px 以下給表格最小寬度，在外框內左右滑。寬度可用 --swipe-w 另訂。 */
+@media (max-width:640px){
+html body .hub-swipe-table{overflow-x:auto!important;overscroll-behavior-x:contain}
+html body .hub-swipe-table>table{width:var(--swipe-w,640px)!important;min-width:var(--swipe-w,640px)!important;max-width:none!important}
+html body .hub-swipe-table::before{content:"左右滑動可看完整表格";display:block;position:sticky;left:0;width:max-content;max-width:100%;padding:4px 10px 8px;color:#3d6079;background:#f8fafc;font:500 12px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html[data-language=en] body .hub-swipe-table::before{content:"Swipe sideways to see the whole table"}
+}
 html body .pipeline-flow-wrap>.pipeline-flow-svg{display:none!important}
 html body .pipeline-flow-wrap{padding:12px!important}
 .pipeline-phone{display:grid!important;gap:8px;font-size:13px;line-height:1.55;color:#334155}

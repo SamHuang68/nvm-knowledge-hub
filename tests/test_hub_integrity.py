@@ -809,7 +809,8 @@ def run_tests() -> None:
     sitemap_elements = tree.getroot().findall("sm:url", ns)
     sitemap_urls = [elem.find("sm:loc", ns).text.strip() for elem in sitemap_elements if elem.find("sm:loc", ns) is not None]
 
-    sitemap_pages = [p for p in ALL_SURFACES if p != "404.html"] + ["tools/whitepaper-studio/index.html"]
+    # 白皮書工具頁標 noindex，要求搜尋引擎不收錄，因此不列入 sitemap（v2.22.0）
+    sitemap_pages = [p for p in ALL_SURFACES if p != "404.html"]
     canonical_map = {}
     for p in sitemap_pages:
         p_text = (BASE / p).read_text(encoding="utf-8")

@@ -15,8 +15,8 @@
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="NVM Knowledge Hub"/>
 <meta property="og:url" content="https://hub.samhuang68.org/specialty-nvm"/>
-<meta property="og:title" content="Specialty Foundry eNVM: BCD Power, Matrix Repair &amp; E-Ink Ultra-HV Drivers"/>
-<meta property="og:description" content="Deep architectural treatise on zero-mask BCD PMIC trimming, CIS/DRAM array redundancy repair, and 40V-50V E-Ink driving with 4 interactive labs."/>
+<meta property="og:title" content="特種 NVM｜Specialty Foundry eNVM: BCD Power, Matrix Repair &amp; E-Ink Ultra-HV Drivers"/>
+<meta property="og:description" content="特種 eNVM 技術專題：電源管理 BCD 製程（PMIC、LED 驅動、USB-PD、BLDC、BMIC）、CIS 與 DRAM 陣列備援修復（BIST／BIRA／AntiFuse）、高壓顯示驅動，以及電子紙超高壓驅動的 MTP 至 OTP 轉換。 Deep architectural treatise on zero-mask BCD PMIC trimming, CIS/DRAM array redundancy repair, and 40V-50V E-Ink driving with 4 interactive labs."/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:locale:alternate" content="zh_TW"/>
 <meta property="og:image" content="https://hub.samhuang68.org/assets/specialty-foundry-v1.webp"/>
@@ -24,16 +24,16 @@
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="675"/>
 <meta property="article:published_time" content="2026-08-29T00:00:00+08:00"/>
-<meta property="article:modified_time" content="2026-09-10T00:00:00+08:00"/>
+<meta property="article:modified_time" content="2026-12-28T00:00:00+08:00"/>
 <meta property="article:author" content="NVM Knowledge Hub Editorial Board"/>
 <meta property="og:image:alt" content="Specialty Foundry eNVM BCD Power and Defect Redundancy Repair"/>
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Specialty Foundry eNVM Architecture &amp; 4 Flagship Labs"/>
-<meta name="twitter:description" content="BCD zero-mask adder economics, CIS/DRAM JEDEC PPR, HV DDIC De-Mura, and 110HV E-Ink MTP-to-OTP migration."/>
+<meta name="twitter:title" content="特種 NVM｜Specialty Foundry eNVM: BCD Power, Matrix Repair &amp; E-Ink Ultra-HV Drivers"/>
+<meta name="twitter:description" content="特種 eNVM 技術專題：電源管理 BCD 製程（PMIC、LED 驅動、USB-PD、BLDC、BMIC）、CIS 與 DRAM 陣列備援修復（BIST／BIRA／AntiFuse）、高壓顯示驅動，以及電子紙超高壓驅動的 MTP 至 OTP 轉換。 Deep architectural treatise on zero-mask BCD PMIC trimming, CIS/DRAM array redundancy repair, and 40V-50V E-Ink driving with 4 interactive labs."/>
 <meta name="twitter:image" content="https://hub.samhuang68.org/assets/specialty-foundry-v1.webp"/>
 <meta name="twitter:image:alt" content="Specialty Foundry eNVM BCD Power and Defect Redundancy Repair"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Specialty Foundry eNVM: BCD Power, Matrix Repair & E-Ink Ultra-HV Drivers","description":"Deep architectural treatise on zero-mask BCD PMIC trimming, CIS/DRAM array redundancy repair, and 40V-50V E-Ink driving with 4 interactive labs.","url":"https://hub.samhuang68.org/specialty-nvm","image":"https://hub.samhuang68.org/assets/specialty-foundry-v1.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/specialty-nvm"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Specialty Foundry eNVM: BCD Power, Matrix Repair & E-Ink Ultra-HV Drivers","description":"Deep architectural treatise on zero-mask BCD PMIC trimming, CIS/DRAM array redundancy repair, and 40V-50V E-Ink driving with 4 interactive labs.","url":"https://hub.samhuang68.org/specialty-nvm","image":"https://hub.samhuang68.org/assets/specialty-foundry-v1.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/specialty-nvm"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-28T00:00:00+08:00"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is 0-mask adder OTP preferred for analog precision trimming in BCD power management ICs?","acceptedAnswer":{"@type":"Answer","text":"BCD processes already involve high mask counts and sensitive high-voltage LDMOS thermal budgets. Adding dedicated eFlash typically introduces extra masks and integration constraints depending on the named foundry BCD process, whereas logic-compatible AntiFuse OTP achieves precision voltage and current trimming with 0 additional masks using native gate-oxide breakdown."}},{"@type":"Question","name":"What are the memory requirements for OLED display driver IC De-Mura calibration?","acceptedAnswer":{"@type":"Answer","text":"High-resolution AMOLED and microLED panels exhibit subpixel luminance non-uniformity. Real-time optical compensation requires 1 Mb to 16 Mb non-volatile look-up tables per panel, driving the adoption of embedded high-density MTP or eFlash over external SPI Flash."}},{"@type":"Question","name":"How does 40V-50V electrophoretic display driving influence embedded NVM architecture?","acceptedAnswer":{"@type":"Answer","text":"E-Ink displays require 15V to 40V+ bipolar switching waveforms stored in look-up tables. Embedded OTP/MTP must provide robust high-voltage isolation between control logic and HV output drivers while surviving extended thermal bake cycles."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"High-Voltage BCD & Specialty Foundry NVM","item":"https://hub.samhuang68.org/specialty-nvm"}]}</script>
 <!-- Canonical URL -->
@@ -45,7 +45,7 @@
 <link href="https://fonts.gstatic.com" rel="dns-prefetch"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css?v=20261103-p7" rel="stylesheet"/>
 <link href="site-shell.css?v=20261102" rel="stylesheet"/>
 <link href="specialty-nvm.css?v=20261102-p2" rel="stylesheet"/>
@@ -3383,7 +3383,7 @@
   </div>
 
   <!-- Micro-Display Technology Specification Matrix Table -->
-  <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+  <div class="hub-swipe-table" style="overflow-x: auto; margin-bottom: 1.5rem;" tabindex="0" role="region" aria-label="Micro-Display Technology Architecture &amp; NVM Specification Matrix" data-aria-en="Micro-Display Technology Architecture &amp; NVM Specification Matrix" data-aria-zh="微顯示技術架構與 NVM 規格對照矩陣">
     <table style="width: 100%; border-collapse: collapse; font-size: 0.8125rem; text-align: left; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;" aria-label="Micro-Display Technology Architecture &amp; NVM Specification Matrix" data-aria-en="Micro-Display Technology Architecture &amp; NVM Specification Matrix" data-aria-zh="微顯示技術架構與 NVM 規格對照矩陣">
       <caption class="sr-only">
         <span data-lang="zh">玻璃基板 AMOLED vs 矽基 OLEDoS vs 矽基 MicroLED 之驅動與 NVM 架構比較</span>
@@ -4189,7 +4189,7 @@
     </header>
 
     <!-- 矽光子熱光效應與 MTP 調諧對比表格 -->
-    <div style="overflow-x: auto; margin-bottom: 24px;">
+    <div class="hub-swipe-table" style="--swipe-w: 760px; overflow-x: auto; margin-bottom: 24px;" tabindex="0" role="region" aria-label="CPO Optical Waveguide Thermal Drift and Trim Architecture Matrix" data-aria-en="CPO Optical Waveguide Thermal Drift and Trim Architecture Matrix" data-aria-zh="CPO 矽光波導熱漂移與微調架構對比矩陣">
       <table class="decision-matrix-table" aria-label="CPO Optical Waveguide Thermal Drift and Trim Architecture Matrix" data-aria-en="CPO Optical Waveguide Thermal Drift and Trim Architecture Matrix" data-aria-zh="CPO 矽光波導熱漂移與微調架構對比矩陣" style="width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; color: #0f172a; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
         <caption class="sr-only">
           <span data-lang="zh">CPO 矽光波導熱漂移微調與 NVM 補償架構六維對比矩陣</span>
@@ -4485,7 +4485,7 @@
     </div>
 
     <!-- 4 大極低溫 eNVM 技術比較矩陣 -->
-    <div style="overflow-x: auto; margin-bottom: 24px;">
+    <div class="hub-swipe-table" style="--swipe-w: 760px; overflow-x: auto; margin-bottom: 24px;" tabindex="0" role="region" aria-label="Cryogenic eNVM Technology Comparison Matrix" data-aria-en="Cryogenic eNVM Technology Comparison Matrix" data-aria-zh="極低溫 eNVM 技術物理特性比較矩陣">
       <table class="paper-table" style="width: 100%; font-size: 12px; border-collapse: collapse;" aria-label="Cryogenic eNVM Technology Comparison Matrix" data-aria-en="Cryogenic eNVM Technology Comparison Matrix" data-aria-zh="極低溫 eNVM 技術物理特性比較矩陣">
         <caption class="sr-only">
           <span data-lang="zh">極低溫 4K/77K 環境下 eNVM 載子凍結、讀出功耗與量子相干相容性比較</span>
@@ -4789,8 +4789,11 @@
           <ul class="hub-footer-links">
             <li><a href="index.html"><span data-lang="zh">知識中樞首頁</span><span data-lang="en">Hub Portal</span></a></li>
             <li><a href="memory-physics.html"><span data-lang="zh">記憶體物理基底 (F1)</span><span data-lang="en">Bitcell Physics (F1)</span></a></li>
+            <li><a href="reliability-nvm.html"><span data-lang="zh">NVM 可靠度實務</span><span data-lang="en">NVM Reliability in Practice</span></a></li>
             <li><a href="memory-evidence.html"><span data-lang="zh">文獻與實證語料 (R1)</span><span data-lang="en">Evidence Corpus (R1)</span></a></li>
+            <li><a href="nvm-patent-maps.html"><span data-lang="zh">NVM 廠商專利地圖</span><span data-lang="en">NVM Vendor Patent Maps</span></a></li>
             <li><a href="security-assurance.html"><span data-lang="zh">物理安全保證 (A2)</span><span data-lang="en">Security Assurance (A2)</span></a></li>
+            <li><a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">開源信任根：Caliptra 與 OpenTitan</span><span data-lang="en">Open-Source Roots of Trust: Caliptra and OpenTitan</span></a></li>
           </ul>
         </div>
 

@@ -16,24 +16,24 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NVM Knowledge Hub">
   <meta property="og:url" content="https://hub.samhuang68.org/whitepaper/">
-  <meta property="og:title" content="NVM Whitepaper &amp; Decision Studio · NVM Knowledge Hub">
-  <meta property="og:description" content="NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.">
+  <meta property="og:title" content="NVM 白皮書與決策工作台｜NVM Whitepaper &amp; Decision Studio · NVM Knowledge Hub">
+  <meta property="og:description" content="NVM 知識中心白皮書決策工作台：工業系統的狀態契約、技術取捨與有證據支持的選型模型。 NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:image" content="https://hub.samhuang68.org/assets/nvm-state-atlas-hero-r17.webp">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
   <meta property="article:published_time" content="2026-08-29T00:00:00+08:00">
-  <meta property="article:modified_time" content="2026-09-10T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-28T00:00:00+08:00">
   <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
   <meta property="og:image:alt" content="NVM Whitepaper Decision Studio Architecture and Selection Model">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NVM Whitepaper &amp; Decision Studio · NVM Knowledge Hub">
-  <meta name="twitter:description" content="NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.">
+  <meta name="twitter:title" content="NVM 白皮書與決策工作台｜NVM Whitepaper &amp; Decision Studio · NVM Knowledge Hub">
+  <meta name="twitter:description" content="NVM 知識中心白皮書決策工作台：工業系統的狀態契約、技術取捨與有證據支持的選型模型。 NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.">
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/nvm-state-atlas-hero-r17.webp">
   <meta name="twitter:image:alt" content="NVM Whitepaper Decision Studio Architecture and Selection Model">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NVM Whitepaper & Decision Studio · NVM Knowledge Hub","description":"NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.","url":"https://hub.samhuang68.org/whitepaper/","image":"https://hub.samhuang68.org/assets/nvm-state-atlas-hero-r17.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/whitepaper/"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NVM Whitepaper & Decision Studio · NVM Knowledge Hub","description":"NVM Knowledge Hub Whitepaper Decision Studio: Industrial state contracts, technology trade-offs, and evidence-backed selection models.","url":"https://hub.samhuang68.org/whitepaper/","image":"https://hub.samhuang68.org/assets/nvm-state-atlas-hero-r17.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/whitepaper/"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-28T00:00:00+08:00"}</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
