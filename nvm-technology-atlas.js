@@ -252,7 +252,9 @@ window.addEventListener('popstate', event => {
   if (position) routeReadingPosition(position);
   else poppedRoute = null;
 });
-window.addEventListener('hashchange', () => {
+window.addEventListener('hashchange', event => {
+  // 換章後立刻返回時，前一次換章的 hashchange 會晚到；它的目的地已不是目前位置，處理它會捲回章節開頭。
+  if (event.newURL && new URL(event.newURL).hash !== location.hash) return;
   const alreadyRouted = poppedRoute === readingRoute();
   poppedRoute = pendingRoute = null;
   if (!alreadyRouted) routeReadingPosition();

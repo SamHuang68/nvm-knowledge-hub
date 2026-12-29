@@ -20,22 +20,26 @@
       "changes": [
         "hub-auto-tune.js",
         "matrix-interactive.js",
+        "nvm-technology-atlas.js",
         "scripts/build-knowledge-hub-home.mjs",
         "scripts/build-nvm-atlas.mjs",
         "scripts/check-release-gates.mjs",
         "scripts/check-sitemap-headers.mjs",
         "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/驗證閱讀位置還原.mjs",
         "search-controller.js"
       ],
       "inputs": [
         "hub-auto-tune.js",
         "matrix-interactive.js",
+        "nvm-technology-atlas.js",
         "scripts/build-knowledge-hub-home.mjs",
         "scripts/build-nvm-atlas.mjs",
         "scripts/check-js-syntax.mjs",
         "scripts/check-release-gates.mjs",
         "scripts/check-sitemap-headers.mjs",
         "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/驗證閱讀位置還原.mjs",
         "search-controller.js"
       ],
       "reason": "改過的程式都能通過語法解析。",
@@ -592,9 +596,11 @@
         "scripts/驗證搜尋網址還原.mjs"
       ],
       "changes": [
+        "nvm-technology-atlas.js",
         "search-controller.js"
       ],
       "inputs": [
+        "nvm-technology-atlas.js",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
@@ -1085,6 +1091,75 @@
       "timeoutSeconds": 300
     },
     {
+      "id": "閱讀位置還原",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證閱讀位置還原.mjs",
+        "--bundled"
+      ],
+      "targets": [
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "reason": "返回後回到原來的閱讀位置，包含換章後立刻返回。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖觸控（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "reason": "手機引擎上，專利地圖的觸控與載入期間操作正常。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
       "id": "安全確證語言",
       "kind": "command",
       "command": [
@@ -1222,6 +1297,7 @@
         "nvm-patent-maps.html",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
         "oip-secure-storage.html",
         "reliability-nvm.html",
         "search-controller.js",
@@ -1264,6 +1340,7 @@
         "nvm-patent-maps.html",
         "nvm-technology-atlas-zh.html",
         "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
         "oip-secure-storage.html",
         "reliability-nvm.html",
         "scripts/build-offline-manifest.mjs",

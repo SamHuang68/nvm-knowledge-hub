@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "c1d15e445ab56a99f6bc-106e6f34",
+  "version": "c83d9a811cd04f2d7f5f-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -308,7 +308,7 @@ self.NVMOfflineManifest = {
     "nvm-technology-atlas-zh.html": "09a2be57d75ada1423c1196e5734670600e10fee424e1a0520abfef00cb77f7d",
     "nvm-technology-atlas.css": "a24c593669d066ac5863de7c6313a0e926798ab33da0c5b4a159ba3ec0ed85a1",
     "nvm-technology-atlas.html": "14e82d5232b4896b3f0b1df62b468bb6d0fd9efa0e78cbac998968f4c277fe19",
-    "nvm-technology-atlas.js": "64cb8badbd6f81590510bac66dd4ad3f7fb6069af6b7db8f000f6076f77a5e48",
+    "nvm-technology-atlas.js": "f7bd145b45e03c24c2e338dc02eec024bd73d1539dc0ec587fcfe4a2430670c4",
     "nvm-vendor-patent-maps.css": "f570ac3116e4be2e693bc37cf058efa0ae204bf7fef33a963f49f3892bd6f5f8",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
     "oip-secure-storage.html": "59846d2b754b1c26c35cd668082234a7de9dcbecfb7dd1c599038b39ebfd6cf8",
@@ -374,5 +374,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44635604
+  "totalBytes": 44635830
 };
