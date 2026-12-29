@@ -49,7 +49,7 @@ function frame(topic,operation,language,index,title,caption,draw,state,stimulus)
   const heading=pick(title), description=pick(caption);
   const drawing=draw(c);
   return {id:`${topic}-${operation}-${index}-${language}`,title:heading,caption:description,state:pick(state||title),stimulus:pick(stimulus||pair('依圖中端點與箭頭施加激勵','Apply the excitation at the labeled terminals')),
-    svg:`<svg xmlns="http://www.w3.org/2000/svg" id="${c.prefix}" viewBox="0 0 360 270" role="img" aria-labelledby="${c.prefix}-title ${c.prefix}-desc" data-topic="${topic}" data-operation="${operation}" data-frame="${index}" data-language="${language}"><title id="${c.prefix}-title">${escape(heading)}</title><desc id="${c.prefix}-desc">${escape(description)}</desc><style>#${c.prefix} text{font-family:Arial,'Noto Sans TC',sans-serif;font-size:20px;font-weight:500}#${c.prefix} path,#${c.prefix} line{vector-effect:non-scaling-stroke}</style><rect width="360" height="270" rx="10" fill="#f8fbfd"/>${drawing}</svg>`};
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" id="${c.prefix}" viewBox="0 0 360 270" role="img" aria-labelledby="${c.prefix}-title ${c.prefix}-desc" data-topic="${topic}" data-operation="${operation}" data-frame="${index}" data-language="${language}"><title id="${c.prefix}-title">${escape(heading)}</title><desc id="${c.prefix}-desc">${escape(description)}</desc><style>#${c.prefix} text{font-family:Arial,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:20px;font-weight:500}#${c.prefix} path,#${c.prefix} line{vector-effect:non-scaling-stroke}</style><rect width="360" height="270" rx="10" fill="#f8fbfd"/>${drawing}</svg>`};
 }
 
 const source = (id,label,url,kind,date,locator,limit) => ({id,label,url,kind,date,locator,limit});

@@ -252,10 +252,17 @@ window.addEventListener('popstate', event => {
   if (position) routeReadingPosition(position);
   else poppedRoute = null;
 });
-window.addEventListener('hashchange', () => {
+let interruptedRoute = false;
+window.addEventListener('hashchange', event => {
+  // 換章後立刻返回時，前一次換章的 hashchange 會晚到；它的目的地已不是目前位置，處理它會捲回章節開頭。
+  if (event.newURL && new URL(event.newURL).hash !== location.hash) { interruptedRoute = true; return; }
   const alreadyRouted = poppedRoute === readingRoute();
+  // 這時瀏覽器可能已開始平滑捲向章節開頭，須主動套用該項目保存的座標。
+  const interrupted = interruptedRoute && alreadyRouted ? savedReadingPosition(history.state) : null;
+  interruptedRoute = false;
   poppedRoute = pendingRoute = null;
-  if (!alreadyRouted) routeReadingPosition();
+  if (interrupted) routeReadingPosition(interrupted);
+  else if (!alreadyRouted) routeReadingPosition();
 });
 
 document.querySelectorAll('[data-operation-widget]').forEach(widget => {

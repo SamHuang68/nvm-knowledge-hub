@@ -110,6 +110,18 @@
       "accessedAt": "2026-09-10"
     },
     {
+      "id": "FND-SIEMENS-2026-GF-MRAM",
+      "label": "Siemens: Tessent MemoryBIST Support for GF eMRAM",
+      "url": "https://news.siemens.com/en-us/siemens-globalfoundries-mram/",
+      "kind": "Partner Press Release",
+      "date": "2026-12-16",
+      "locator": "Opening paragraph, scope of collaboration, and GF quote",
+      "claim": "States that GF eMRAM is in volume production today; the collaboration covers AutoPro150 eMRAM and the next-generation eMRAM 2.0 roadmap.",
+      "evidence": "Full text reviewed",
+      "limit": "The volume-production sentence names neither a version nor a fab, so it does not confirm that AutoPro150 has reached volume production in Dresden.",
+      "accessedAt": "2026-12-29"
+    },
+    {
       "id": "FND-GF-CURRENT-FDX",
       "label": "GF Current FDX Platform and Embedded Memory Page",
       "url": "https://gf.com/technologies/cmos/fdx-fd-soi/",
@@ -360,6 +372,18 @@
       "evidence": "Current official body text reviewed",
       "limit": "The page has no revision date. Platform expansion does not establish qualification of every named macro or customer volume shipments; this section provides no complete electrical matrix.",
       "accessedAt": "2026-10-09"
+    },
+    {
+      "id": "FND-SEC-2026-IEDM-8LPU",
+      "label": "Samsung: IEDM 2026 Paper 3-6 Abstract (8LPU+ Platform)",
+      "url": "https://www.ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf",
+      "kind": "Conference Paper Abstract",
+      "date": "2026-12-14",
+      "locator": "Program page 24, paper 3-6",
+      "claim": "The abstract states that 8LPU is fully qualified for automotive Grade 1 and offers automotive Grade 1 eMRAM with a 0.017 µm² bitcell (about 20 Mb/mm²).",
+      "evidence": "Abstract reviewed in the conference program",
+      "limit": "Only the abstract was read, not the full paper, whose subject is the second-generation 8LPU+. It gives no endurance, retention or reflow conditions and does not say the eMRAM is shipping in volume.",
+      "accessedAt": "2026-12-29"
     }
   ],
   "annualForumCoverage": [
@@ -456,10 +480,11 @@
     },
     {
       "platform": "Samsung Foundry 14LPU/8LPU eMRAM; Planned 5nm Expansion",
-      "values": "The current official page confirms MTJ-module expansion to 14LPU and 8LPU, with compatibility planned for 5nm; it provides no complete electrical matrix.",
-      "conditions": "October 9, 2026 snapshot of an undated product page; 14LPU and 8LPU are FinFET processes.",
+      "values": "The current official page confirms MTJ-module expansion to 14LPU and 8LPU, with compatibility planned for 5nm; it provides no complete electrical matrix. The IEDM 2026 paper 3-6 abstract adds that 8LPU is qualified for automotive Grade 1 and offers Grade 1 eMRAM with a 0.017 µm² bitcell.",
+      "conditions": "October 9, 2026 snapshot of an undated product page, plus a paper abstract presented on December 14, 2026; 14LPU and 8LPU are FinFET processes.",
       "sourceIds": [
-        "FND-SEC-CURRENT-EMRAM"
+        "FND-SEC-CURRENT-EMRAM",
+        "FND-SEC-2026-IEDM-8LPU"
       ],
       "limit": "Do not infer SF3/SF2 eMRAM, OTP, sub-1V operation or a specific thermal budget. Platform compatibility does not qualify every macro or prove volume shipments."
     },
@@ -747,9 +772,10 @@
       "claim": "The March announcement stated Grade 1 ready, PDK availability, and specified performance. Volume production in Dresden was targeted for the second half of 2026.",
       "sourceIds": [
         "FND-GF-2026-AUTO",
-        "FND-GF-CURRENT-FDX"
+        "FND-GF-CURRENT-FDX",
+        "FND-SIEMENS-2026-GF-MRAM"
       ],
-      "limit": "As of September 10, this review had not obtained an announcement confirming volume production of the new version. Entering the second half of the year does not establish volume production."
+      "limit": "As of December 29, 2026, this review had still not obtained an announcement confirming volume production of the AutoPro150 version. Siemens stated on December 16 that GF eMRAM is in volume production, without naming a version; neither that statement nor entering the second half of the year establishes it."
     },
     {
       "id": "FND-M17",

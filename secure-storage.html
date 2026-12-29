@@ -17,24 +17,24 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NVM Knowledge Hub">
   <meta property="og:url" content="https://hub.samhuang68.org/secure-storage">
-  <meta property="og:title" content="Secure Storage · NVM Knowledge Hub">
-  <meta property="og:description" content="NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.">
+  <meta property="og:title" content="安全儲存｜Secure Storage · NVM Knowledge Hub">
+  <meta property="og:description" content="NVM 知識中心：以 SRAM PUF、AES-256 與 OTP 為核心的安全儲存高階學習專題。 NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:image" content="https://hub.samhuang68.org/assets/secure-storage-hero-v2.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:alt" content="Secure Storage Architecture with SRAM PUF and Encrypted OTP">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
   <meta property="article:published_time" content="2026-08-29T00:00:00+08:00">
-  <meta property="article:modified_time" content="2026-09-10T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00+08:00">
   <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Secure Storage · NVM Knowledge Hub">
-  <meta name="twitter:description" content="NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.">
+  <meta name="twitter:title" content="安全儲存｜Secure Storage · NVM Knowledge Hub">
+  <meta name="twitter:description" content="NVM 知識中心：以 SRAM PUF、AES-256 與 OTP 為核心的安全儲存高階學習專題。 NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.">
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/secure-storage-hero-v2.webp">
   <meta name="twitter:image:alt" content="Secure Storage Architecture with SRAM PUF and Encrypted OTP">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Secure Storage · NVM Knowledge Hub","description":"NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.","url":"https://hub.samhuang68.org/secure-storage","image":"https://hub.samhuang68.org/assets/secure-storage-hero-v2.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/secure-storage"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Secure Storage · NVM Knowledge Hub","description":"NVM Knowledge Hub: an executive Secure Storage learning experience built around SRAM PUF, AES-256 and OTP.","url":"https://hub.samhuang68.org/secure-storage","image":"https://hub.samhuang68.org/assets/secure-storage-hero-v2.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/secure-storage"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-29T00:00:00+08:00"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does NIST FIPS 203/204 PQC affect chip hardware root of trust storage?","acceptedAnswer":{"@type":"Answer","text":"Post-quantum algorithms like ML-KEM-768 (1,184 Bytes public key) and ML-DSA-65 (1,952 Bytes public key, 3,309 Bytes signature per NIST FIPS 204) expand key and signature sizes compared to ECC P-256, surpassing 1-2 Kb eFuse capacities and necessitating 32 to 128 Kb logic AntiFuse OTP or eMRAM."}},{"@type":"Question","name":"How does SRAM PUF differ from AntiFuse OTP in root key persistence?","acceptedAnswer":{"@type":"Answer","text":"SRAM PUF reconstructs ephemeral root keys only upon power-up using native transistor threshold mismatch and helper data, leaving zero physical key remnant at power-off. AntiFuse OTP permanently alters physical silicon gate dielectric into localized conductive paths."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"Secure Key Storage & Anti-Reverse Engineering","item":"https://hub.samhuang68.org/secure-storage"}]}</script>
   <link rel="preload" href="assets/secure-storage-hero-key.webp" as="image" type="image/webp">
@@ -1553,7 +1553,7 @@
         </div>
         <p>
           <span data-lang="zh">安全儲存與 PUF 不能孤立存在，必須作為安全子系統的硬體錨點。以下解析業界三大主流安全子系統架構如何整合底層 NVM/PUF、硬體隔離核心與上層端到端認證協議：</span>
-          <span data-lang="en">Secure storage and PUFs do not operate in isolation; they serve as hardware anchors within security subsystems. Below are three mainstream commercial architectures integrating silicon primitives, isolated enclaves, and cloud attestation:</span>
+          <span data-lang="en">Secure storage and PUFs do not operate in isolation; they serve as hardware anchors within security subsystems. Below are three mainstream commercial architectures integrating silicon primitives, isolated enclaves, and cloud attestation:</span> <a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">公開規格怎麼劃分這條邊界：Caliptra 與 OpenTitan</span><span data-lang="en">How open specifications draw this boundary: Caliptra and OpenTitan</span></a>
         </p>
       </div>
 
@@ -1670,7 +1670,7 @@
           <span data-lang="en">Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum (PQC)</span>
           <span data-lang="zh">晶片硬體信任根儲存預算：古典密碼學 vs. 後量子密碼學 (PQC)</span>
         </h4>
-        <div style="overflow-x: auto;">
+        <div class="hub-swipe-table" style="overflow-x: auto;" tabindex="0" role="region" aria-label="Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum" data-aria-en="Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum" data-aria-zh="晶片硬體信任根儲存預算：古典密碼學 vs. 後量子密碼學">
           <table style="width: 100%; border-collapse: collapse; font-size: 0.8125rem; text-align: left;" aria-label="Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum" data-aria-en="Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum" data-aria-zh="晶片硬體信任根儲存預算：古典密碼學 vs. 後量子密碼學">
             <caption class="sr-only"><span data-lang="en">Silicon Root-of-Trust Storage Budget: Classical vs. Post-Quantum</span><span data-lang="zh">晶片硬體信任根儲存預算：古典密碼學 vs. 後量子密碼學</span></caption>
             <thead>
@@ -2504,6 +2504,7 @@
     <a class="brand footer-brand" href="index.html" aria-label="NVM Knowledge Hub home" data-aria-en="NVM Knowledge Hub home" data-aria-zh="NVM 知識中心首頁"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="brand-copy"><strong>NVM</strong><small><span data-lang="zh">知識中心</span><span data-lang="en">KNOWLEDGE HUB</span></small></span></a>
     <p><span data-lang="zh">高階主管學習原型 · Secure Storage 視覺化系統</span><span data-lang="en">Executive learning prototype · Secure Storage visual system</span></p>
     <p><span data-lang="zh">僅限公開技術證據 · 2026</span><span data-lang="en">Public evidence only · 2026</span></p>
+    <p style="grid-column:1/-1;margin:0"><span data-lang="zh">接著讀：</span><span data-lang="en">Read next: </span><a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">開源信任根：Caliptra 與 OpenTitan</span><span data-lang="en">Open-Source Roots of Trust: Caliptra and OpenTitan</span></a> · <a href="reliability-nvm.html"><span data-lang="zh">NVM 可靠度實務</span><span data-lang="en">NVM Reliability in Practice</span></a></p>
   <!-- ai-media-note:start --><p class="ai-media-note" data-ai-media-note style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#4b5f6b"><span data-lang="zh">本頁背景圖與分享預覽圖為 AI 生成示意圖（OpenAI gpt-image 2.0・2026-08-11；OpenAI gpt-image 2.0・2026-08-15），不是照片或量測。</span><span data-lang="en">This page's background and share-preview images are AI-generated (OpenAI gpt-image 2.0, 2026-08-11; OpenAI gpt-image 2.0, 2026-08-15); not a photograph or measurement.</span></p><!-- ai-media-note:end -->
 </footer>
 

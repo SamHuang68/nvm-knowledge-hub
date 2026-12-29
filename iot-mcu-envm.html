@@ -16,31 +16,31 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NVM Knowledge Hub">
   <meta property="og:url" content="https://hub.samhuang68.org/iot-mcu-envm">
-  <meta property="og:title" content="ULP IoT &amp; Edge MCU eNVM · NVM Knowledge Hub">
-  <meta property="og:description" content="NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.">
+  <meta property="og:title" content="超低功耗 IoT 與邊緣 MCU eNVM｜ULP IoT &amp; Edge MCU eNVM · NVM Knowledge Hub">
+  <meta property="og:description" content="NVM 知識中心：超低功耗 IoT 與邊緣 MCU eNVM，涵蓋 0.5V 近臨界電壓操作、具名製程的 eFlash 整合條件，以及向量修補 CAM。 NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:image" content="https://hub.samhuang68.org/assets/iot-mcu-hero.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="Ultra-Low Power IoT MCU eNVM and Vector Patch CAM Architecture">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
   <meta property="article:published_time" content="2026-08-29T00:00:00+08:00">
-  <meta property="article:modified_time" content="2026-09-10T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-28T00:00:00+08:00">
   <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ULP IoT &amp; Edge MCU eNVM · NVM Knowledge Hub">
-  <meta name="twitter:description" content="NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.">
+  <meta name="twitter:title" content="超低功耗 IoT 與邊緣 MCU eNVM｜ULP IoT &amp; Edge MCU eNVM · NVM Knowledge Hub">
+  <meta name="twitter:description" content="NVM 知識中心：超低功耗 IoT 與邊緣 MCU eNVM，涵蓋 0.5V 近臨界電壓操作、具名製程的 eFlash 整合條件，以及向量修補 CAM。 NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.">
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/iot-mcu-hero.jpg">
   <meta name="twitter:image:alt" content="Ultra-Low Power IoT MCU eNVM and Vector Patch CAM Architecture">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ULP IoT & Edge MCU eNVM · NVM Knowledge Hub","description":"NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.","url":"https://hub.samhuang68.org/iot-mcu-envm","image":"https://hub.samhuang68.org/assets/iot-mcu-hero.jpg","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/iot-mcu-envm"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-09-10T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ULP IoT & Edge MCU eNVM · NVM Knowledge Hub","description":"NVM Knowledge Hub: ULP IoT and Edge MCU eNVM — 0.5V near-threshold operation, process-specific eFlash integration conditions, and Vector Patch CAM.","url":"https://hub.samhuang68.org/iot-mcu-envm","image":"https://hub.samhuang68.org/assets/iot-mcu-hero.jpg","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/iot-mcu-envm"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-28T00:00:00+08:00"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes Near-Threshold Voltage (NTV 0.5V) operation challenging for embedded Flash in IoT MCUs?","acceptedAnswer":{"@type":"Answer","text":"Classical floating-gate eFlash requires charge pump voltages exceeding 10V for tunneling or injection, suffering drastic efficiency collapse when boosting from a 0.5V supply. Emerging eMRAM and eRRAM avoid >10V tunneling pulses and operate at lower supply rails (e.g., 0.8V core with 1.8V–2.5V I/O or macro rails depending on the named foundry PDK), making them better suited for ultra-low-power IoT edge nodes."}},{"@type":"Question","name":"How does eNVM technology choice affect the standby power budget of battery-operated IoT sensors?","acceptedAnswer":{"@type":"Answer","text":"Battery-powered IoT devices spend over 99% of time in deep sleep, where SRAM retention draws continuous leakage current. Rewritable eNVM (such as eMRAM) retains code and persistent state across deep-sleep power gating to speed wake-up, while one-time-programmable AntiFuse OTP stores immutable boot, trim, and patch configuration (not volatile execution state)."}},{"@type":"Question","name":"What is Vector Patch CAM in MCU ROM replacement architectures?","acceptedAnswer":{"@type":"Answer","text":"Instead of replacing inexpensive Mask ROM entirely with costly eFlash, IoT MCUs utilize a compact Content Addressable Memory (CAM) loaded from OTP. When the CPU fetches a buggy ROM instruction address, the CAM intercepts the transaction and redirects execution to an OTP or RAM patch vector."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Applications & Systems","item":"https://hub.samhuang68.org/#layer-applications"},{"@type":"ListItem","position":3,"name":"Ultra-Low Power IoT MCU & eNVM","item":"https://hub.samhuang68.org/iot-mcu-envm"}]}</script>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261103-p7">
   <link rel="stylesheet" href="site-shell.css?v=20261102">
   <style>
@@ -61,7 +61,7 @@
     body {
       background-color: #f8fafc;
       color: #334155;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
       margin: 0;
       padding: 0;
     }
@@ -1406,7 +1406,7 @@
                 <span data-lang="zh">TSMC 超低功耗 (ULP) 製程節點與 eNVM 整合策略矩陣</span>
                 <span data-lang="en">TSMC ULP Process Continuum &amp; eNVM Integration Matrix</span>
               </h4>
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.8125rem; text-align: left;" aria-label="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-en="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-zh="TSMC 超低功耗製程與 eNVM 整合策略矩陣">
+              <div class="hub-swipe-table" style="overflow-x: auto;" tabindex="0" role="region" aria-label="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-en="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-zh="TSMC 超低功耗製程與 eNVM 整合策略矩陣"><table style="width: 100%; border-collapse: collapse; font-size: 0.8125rem; text-align: left;" aria-label="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-en="TSMC ULP Process Continuum and eNVM Integration Matrix" data-aria-zh="TSMC 超低功耗製程與 eNVM 整合策略矩陣">
                 <caption class="sr-only"><span data-lang="zh">TSMC 超低功耗製程與 eNVM 整合策略矩陣</span><span data-lang="en">TSMC ULP Process Continuum and eNVM Integration Matrix</span></caption>
                 <thead>
                   <tr style="border-bottom: 2px solid #cbd5e1; background: #e2e8f0;">
@@ -1452,7 +1452,7 @@
                     <td style="padding: 0.5rem 0.6rem;"><span data-lang="zh">極限常關閉與微安級峰值</span><span data-lang="en">Normally-Off &amp; Sub-mA Peak</span></td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -2063,7 +2063,9 @@
             <li><a href="memory-physics.html"><span data-lang="zh">記憶體物理</span><span data-lang="en">Memory Physics</span></a></li>
             <li><a href="technology-comparison.html"><span data-lang="zh">技術對比矩陣</span><span data-lang="en">Comparison Matrix</span></a></li>
             <li><a href="nvm-technology-atlas.html"><span data-lang="zh">NVM 技術全景 (F4)</span><span data-lang="en">NVM Technology Atlas (F4)</span></a></li>
+            <li><a href="reliability-nvm.html"><span data-lang="zh">NVM 可靠度實務</span><span data-lang="en">NVM Reliability in Practice</span></a></li>
             <li><a href="memory-evidence.html"><span data-lang="zh">矽驗證清單</span><span data-lang="en">Evidence Ledger</span></a></li>
+            <li><a href="nvm-patent-maps.html"><span data-lang="zh">NVM 廠商專利地圖</span><span data-lang="en">NVM Vendor Patent Maps</span></a></li>
           </ul>
         </div>
         <div class="hub-footer-nav-col">
@@ -2071,6 +2073,7 @@
           <ul>
             <li><a href="secure-storage.html"><span data-lang="zh">安全儲存子系統</span><span data-lang="en">Secure Storage</span></a></li>
             <li><a href="security-assurance.html"><span data-lang="zh">安全確證中心</span><span data-lang="en">Assurance Center</span></a></li>
+            <li><a href="security-rot-caliptra-opentitan.html"><span data-lang="zh">開源信任根：Caliptra 與 OpenTitan</span><span data-lang="en">Open-Source Roots of Trust: Caliptra and OpenTitan</span></a></li>
             <li><a href="ai-nvm-opportunities.html"><span data-lang="zh">AI 與先進節點</span><span data-lang="en">AI &amp; Nodes</span></a></li>
           </ul>
         </div>

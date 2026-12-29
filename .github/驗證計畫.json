@@ -2,9 +2,1416 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "d5d5571d29c45079405e0a357c75593d19fa1d67",
+  "baseCommit": "dd1515604c9409461d709ee11f84cbdbd4a477bd",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "hub-auto-tune.js",
+        "matrix-interactive.js",
+        "nvm-technology-atlas.js",
+        "scripts/build-knowledge-hub-home.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/check-release-gates.mjs",
+        "scripts/check-sitemap-headers.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/驗證閱讀位置還原.mjs",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "hub-auto-tune.js",
+        "matrix-interactive.js",
+        "nvm-technology-atlas.js",
+        "scripts/build-knowledge-hub-home.mjs",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/check-js-syntax.mjs",
+        "scripts/check-release-gates.mjs",
+        "scripts/check-sitemap-headers.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs",
+        "scripts/驗證閱讀位置還原.mjs",
+        "search-controller.js"
+      ],
+      "reason": "改過的程式都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "整合測試檔語法",
+      "kind": "syntax",
+      "targets": [
+        "tests/test_hub_integrity.py"
+      ],
+      "changes": [
+        "tests/test_hub_integrity.py"
+      ],
+      "inputs": [
+        "tests/test_hub_integrity.py"
+      ],
+      "reason": "只證明語法正確；sitemap 條件的內容由「更新日期與網站地圖」驗證，這支測試另有 43 項既有失敗。",
+      "prepare": [],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "技術全景與專利地圖產物一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs"
+      ],
+      "inputs": [
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-emerging-operation-diagrams.mjs"
+      ],
+      "reason": "產物與資料一致，新增的車用 eMRAM 來源都可解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "首頁產物一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-knowledge-hub-home.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "scripts/build-knowledge-hub-home.mjs"
+      ],
+      "reason": "首頁與產生器、知識目錄一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-retired-claims.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的內容沒有帶回已撤回的說法。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-bilingual-purity.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的頁面維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "更新日期與網站地圖",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "targets": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-sitemap-headers.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "sitemap.xml",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/check-sitemap-headers.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "sitemap.xml",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "頁內日期與 sitemap 相同，noindex 頁沒有列入。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "標題標點",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/normalize-heading-punctuation.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/normalize-heading-punctuation.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/normalize-heading-punctuation.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的標題沒有句尾標點。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "快速無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/quick-a11y-check.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的頁面維持基本無障礙結構。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "白皮書一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "targets": [
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/public-entry-template.html.tpl",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "scripts/verify-whitepaper-consistency.mjs",
+        "tools/whitepaper-studio/public-entry-template.html.tpl",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "reason": "白皮書入口與範本、建置清單一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "搜尋結果與任務",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-task-search.mjs"
+      ],
+      "targets": [
+        "scripts/verify-task-search.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-task-search.mjs",
+        "search-controller.js"
+      ],
+      "reason": "補登錄與新排序後，任務搜尋仍找得到正確內容。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "搜尋與狀態",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "targets": [
+        "scripts/verify-search-and-state.mjs"
+      ],
+      "changes": [
+        "global-search.css",
+        "index.html",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "global-search.css",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-search-and-state.mjs",
+        "search-controller.js"
+      ],
+      "reason": "搜尋開啟、結果與頁面狀態正常。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "搜尋分類與焦點",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證搜尋分類與焦點.mjs"
+      ],
+      "targets": [
+        "scripts/驗證搜尋分類與焦點.mjs"
+      ],
+      "changes": [
+        "global-search.css",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "global-search.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證搜尋分類與焦點.mjs",
+        "search-controller.js"
+      ],
+      "reason": "搜尋分類與鍵盤焦點維持正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "搜尋網址還原",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證搜尋網址還原.mjs"
+      ],
+      "targets": [
+        "scripts/驗證搜尋網址還原.mjs"
+      ],
+      "changes": [
+        "nvm-technology-atlas.js",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證搜尋網址還原.mjs",
+        "search-controller.js"
+      ],
+      "reason": "搜尋條件仍能由網址還原。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "比較表候選",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-matrix-candidates.mjs"
+      ],
+      "targets": [
+        "scripts/verify-matrix-candidates.mjs"
+      ],
+      "changes": [
+        "matrix-interactive.js",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "matrix-interactive.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-matrix-candidates.mjs",
+        "technology-comparison.html"
+      ],
+      "reason": "第一欄改寬度後，候選比較仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "雷達圖選擇",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-radar-selection.mjs"
+      ],
+      "targets": [
+        "scripts/verify-radar-selection.mjs"
+      ],
+      "changes": [
+        "matrix-interactive.js",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "matrix-interactive.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-radar-selection.mjs",
+        "technology-comparison.html"
+      ],
+      "reason": "比較表與雷達圖的選擇仍同步。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "響應式閱讀",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-responsive-reading.mjs"
+      ],
+      "targets": [
+        "scripts/verify-responsive-reading.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "hub-auto-tune.js",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "hub-auto-tune.js",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/test-server.mjs",
+        "scripts/verify-responsive-reading.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "reason": "窄螢幕表格改為滑動後，頁面沒有水平溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "觸控無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-touch-accessibility.mjs"
+      ],
+      "targets": [
+        "scripts/verify-touch-accessibility.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/test-server.mjs",
+        "scripts/verify-touch-accessibility.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "reason": "觸控目標與操作仍正常。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "內容無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-content-accessibility.mjs"
+      ],
+      "targets": [
+        "scripts/verify-content-accessibility.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "global-reading-system.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/test-server.mjs",
+        "scripts/verify-content-accessibility.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "reason": "可滑動表格有名稱與鍵盤焦點。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "外殼無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "targets": [
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "changes": [
+        "index.html",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-shell-accessibility.mjs",
+        "search-controller.js"
+      ],
+      "reason": "導覽與搜尋外殼的無障礙行為不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "圖表文字（Chromium）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "chromium"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/check-chart-text.mjs",
+        "scripts/test-server.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "reason": "改用系統中文字型後，圖表文字沒有溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "淺色主題",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "reason": "樣式修改後，淺色主題仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "並排比較",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-hub-pick.mjs"
+      ],
+      "targets": [
+        "scripts/verify-hub-pick.mjs"
+      ],
+      "changes": [
+        "hub-pick.css"
+      ],
+      "inputs": [
+        "hub-pick.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-hub-pick.mjs"
+      ],
+      "reason": "並排比較功能不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "閱讀位置還原",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證閱讀位置還原.mjs",
+        "--bundled"
+      ],
+      "targets": [
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "reason": "返回後回到原來的閱讀位置，包含換章後立刻返回。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖觸控（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "reason": "手機引擎上，專利地圖的觸控與載入期間操作正常。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "安全確證語言",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-security-assurance-locale.mjs"
+      ],
+      "targets": [
+        "scripts/verify-security-assurance-locale.mjs"
+      ],
+      "changes": [
+        "assurance.css",
+        "security-assurance.html"
+      ],
+      "inputs": [
+        "assurance.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-security-assurance-locale.mjs",
+        "security-assurance.html"
+      ],
+      "reason": "安全確證頁的語言切換不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "站內路由與連結",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "404.html",
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-knowledge-catalog.json",
+        "index.html",
+        "iot-mcu-envm.html",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "reliability-nvm.html",
+        "scripts/check-site-ia.mjs",
+        "scripts/test-server.mjs",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
+      ],
+      "reason": "新增的入口與相關連結都有效。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/offline-manifest.js",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-auto-tune.js",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "matrix-interactive.js",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "search-controller.js",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "assurance.css",
+        "automotive-nvm.html",
+        "briefing/index.html",
+        "data/nvm-foundry-roadmap-en.json",
+        "data/nvm-foundry-roadmap.json",
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/offline-manifest.js",
+        "global-reading-system.css",
+        "global-search.css",
+        "hub-auto-tune.js",
+        "hub-pick.css",
+        "index.html",
+        "iot-mcu-envm.html",
+        "knowledge-hub-home.css",
+        "matrix-interactive.js",
+        "memory-evidence.html",
+        "memory-physics.html",
+        "nvm-bitcell-figures.css",
+        "nvm-industry-research.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas-zh.html",
+        "nvm-technology-atlas.html",
+        "nvm-technology-atlas.js",
+        "oip-secure-storage.html",
+        "reliability-nvm.html",
+        "scripts/build-offline-manifest.mjs",
+        "search-controller.js",
+        "secure-storage.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tunneling-breakdown-simulator.css",
+        "whitepaper/index.html"
+      ],
+      "reason": "改過的檔案都已收進離線清單。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs",
+        "search-controller.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs",
+        "search-controller.js"
+      ],
+      "reason": "版本號一致，試算器都登錄在搜尋目錄，單檔不超過上限。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "版本、來源提交與成品指紋一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

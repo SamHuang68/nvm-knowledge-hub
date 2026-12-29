@@ -16,24 +16,24 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NVM Knowledge Hub">
   <meta property="og:url" content="https://hub.samhuang68.org/oip-secure-storage">
-  <meta property="og:title" content="OIP Secure Storage Brief · NVM Knowledge Hub">
-  <meta property="og:description" content="TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.">
+  <meta property="og:title" content="OIP 安全儲存技術簡介｜OIP Secure Storage Brief · NVM Knowledge Hub">
+  <meta property="og:description" content="TSMC OIP 安全儲存技術簡介：RP2350 威脅證據、SRAM PUF 根金鑰、AES-256 加密 OTP、位址混淆、控制器生命週期與待驗證缺口。 TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:image" content="https://hub.samhuang68.org/assets/oip-secure-storage-cover-v1-1440.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:alt" content="TSMC OIP Secure Storage Architecture and Threat Landscape">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
   <meta property="article:published_time" content="2026-08-29T00:00:00+08:00">
-  <meta property="article:modified_time" content="2026-10-08T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-09T00:00:00+08:00">
   <meta property="article:author" content="NVM Knowledge Hub Editorial Board">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OIP Secure Storage Brief · NVM Knowledge Hub">
-  <meta name="twitter:description" content="TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.">
+  <meta name="twitter:title" content="OIP 安全儲存技術簡介｜OIP Secure Storage Brief · NVM Knowledge Hub">
+  <meta name="twitter:description" content="TSMC OIP 安全儲存技術簡介：RP2350 威脅證據、SRAM PUF 根金鑰、AES-256 加密 OTP、位址混淆、控制器生命週期與待驗證缺口。 TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.">
   <meta name="twitter:image" content="https://hub.samhuang68.org/assets/oip-secure-storage-cover-v1-1440.webp">
   <meta name="twitter:image:alt" content="TSMC OIP Secure Storage Architecture and Threat Landscape">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OIP Secure Storage Brief · NVM Knowledge Hub","description":"TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.","url":"https://hub.samhuang68.org/oip-secure-storage","image":"https://hub.samhuang68.org/assets/oip-secure-storage-cover-v1-1440.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/oip-secure-storage"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-10-08T00:00:00+08:00"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OIP Secure Storage Brief · NVM Knowledge Hub","description":"TSMC OIP Secure Storage brief: RP2350 threat evidence, SRAM PUF root, AES-256 encrypted OTP, address scrambling, controller lifecycle and validation gaps.","url":"https://hub.samhuang68.org/oip-secure-storage","image":"https://hub.samhuang68.org/assets/oip-secure-storage-cover-v1-1440.webp","inLanguage":["en","zh-TW"],"publisher":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.samhuang68.org/oip-secure-storage"},"author":{"@type":"Organization","name":"NVM Knowledge Hub Editorial Board","url":"https://hub.samhuang68.org/"},"datePublished":"2026-08-29T00:00:00+08:00","dateModified":"2026-12-09T00:00:00+08:00"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What threat evidence from Raspberry Pi RP2350 vulnerability informs OIP Secure Storage design?","acceptedAnswer":{"@type":"Answer","text":"Microcontroller security evaluations demonstrated glitching and fault-injection vulnerabilities that can bypass bootloader checks. TSMC OIP Secure Storage counters this by encrypting all stored OTP secrets with an SRAM PUF-derived key, ensuring plaintext keys never reside in non-volatile form."}},{"@type":"Question","name":"Does exposing SRAM PUF helper data compromise the underlying cryptographic root key?","acceptedAnswer":{"@type":"Answer","text":"Helper data supports reconstruction, but leakage depends on the code, response distribution and implementation. Public helper data requires entropy, integrity, replay, rollback and fault evidence; a fixed leakage value or full key-security margin is not established here."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NVM Knowledge Hub","item":"https://hub.samhuang68.org/"},{"@type":"ListItem","position":2,"name":"Resources & Briefings","item":"https://hub.samhuang68.org/#layer-resources"},{"@type":"ListItem","position":3,"name":"TSMC OIP Silicon IP Ecosystem","item":"https://hub.samhuang68.org/oip-secure-storage"}]}</script>
   <link rel="stylesheet" href="styles.css?v=20261103-p7">

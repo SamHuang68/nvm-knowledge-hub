@@ -87,6 +87,12 @@
     const wrap = document.createElement('div');
     wrap.className = 'hub-auto-table-wrap';
     wrap.id = 'hub-auto-gate-table';
+    wrap.classList.add('hub-swipe-table');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.dataset.ariaEn = 'Automotive gate checklist';
+    wrap.dataset.ariaZh = '車規驗證門清單';
+    wrap.setAttribute('aria-label', document.documentElement.dataset.language === 'zh' ? '車規驗證門清單' : 'Automotive gate checklist');
     wrap.innerHTML =
       '<table class="hub-auto-table">' +
       '<caption>' + T('Named-condition checklist. Figures stay VERIFY against AEC-Q100 / Q100-005 / Q100-008 and the cited revision.', '特定條件清單。數字須依 AEC-Q100／Q100-005／Q100-008 及所引版本驗證。') + '</caption>' +
@@ -135,6 +141,12 @@
     const wrap = document.createElement('div');
     wrap.className = 'hub-auto-table-wrap';
     wrap.id = 'hub-auto-domain-table';
+    wrap.classList.add('hub-swipe-table');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.dataset.ariaEn = 'Domain and memory fit table';
+    wrap.dataset.ariaZh = '域與記憶體適配表';
+    wrap.setAttribute('aria-label', document.documentElement.dataset.language === 'zh' ? '域與記憶體適配表' : 'Domain and memory fit table');
     wrap.innerHTML =
       '<table class="hub-auto-table">' +
       '<caption>' + T('Fit class only. Named public examples stay VERIFY. This is not a design-win matrix.', '只標適配等級。特定公開案例仍待驗證；本表不是設計採用（design-win）矩陣。') + '</caption>' +

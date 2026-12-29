@@ -72,6 +72,23 @@ async function restored(page, expected) {
 }
 
 try {
+  await check('換章後立刻返回', {}, async (page, trace) => {
+    await visit(page);
+    const expected = await readFurther(page);
+    // 返回要趕在換章的 hashchange 處理完之前，才會重現遲到事件；重複三次避免剛好錯過。
+    for (let round = 1; round <= 3; round++) {
+      await page.evaluate(() => new Promise(resolve => {
+        document.querySelector('[data-chapter-next]').click();
+        requestAnimationFrame(() => {history.back(); resolve();});
+      }));
+      await page.waitForFunction(() => location.hash === '#research');
+      await page.waitForTimeout(400);
+      const after = await snapshot(page);
+      trace.push({輪次:round, ...after});
+      assert.equal(after.章節, 'research');
+      assert.ok(Math.abs(after.垂直位置 - expected.垂直位置) <= 3, `第 ${round} 輪回到原位：${expected.垂直位置} → ${after.垂直位置}`);
+    }
+  });
   await check('閱讀座標不觸發導覽攔截', {}, async (page, trace) => {
     await visit(page,'patent-maps');
     // 本輪主站候選觀測中，Cloudflare 在本頁 guard 之後訂閱；模擬此消費者順序。

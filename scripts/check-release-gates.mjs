@@ -105,12 +105,24 @@ const catalog = JSON.parse(fs.readFileSync(path.join(dataDir, "nvm-knowledge-cat
 for (const link of catalog.experiments.flatMap(group => group.links)) {
   if (!searchUrls.includes(link.url)) failures.push(`${link.url}: home-page tool is missing from the site search catalog`);
 }
+// 頁內試算器的容器 id 都以 -root 結尾；同一工具已由其他錨點登記時列在這裡。
+const searchAliases = new Map([["security-assurance.html#pqc-dpa-simulator-root", "security-assurance.html#sec-pqc-dpa"]]);
+// Cloudflare Pages 的單檔上限是 25 MiB，超過就無法部署；留 1 MiB 提前擋下。
+const maxFileBytes = 24 * 1024 * 1024;
+for (const file of files) {
+  const { size } = fs.statSync(file);
+  if (size > maxFileBytes) failures.push(`${path.relative(root, file).replaceAll("\\", "/")}: ${size} bytes exceeds the 24 MiB publishing limit`);
+}
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).replaceAll("\\", "/");
   assertDeclaredHtml(routes, relative);
   const html = fs.readFileSync(file, "utf8");
   const body = html.match(/<body\b[^>]*>/iu)?.[0] ?? "";
   if (routes.pages.has(relative)) {
+    for (const [, id] of html.matchAll(/\bid="([\w-]+-root)"/gu)) {
+      const url = `${relative}#${id}`;
+      if (!searchUrls.includes(searchAliases.get(url) ?? url)) failures.push(`${url}: on-page tool is missing from the site search catalog`);
+    }
     if (!body.includes(`data-pov-contract-id="${pov.povContractId}"`)) failures.push(`${relative}: body lacks POV contract binding`);
     if (!body.includes(`data-pov-scope-id="${pov.defaultScopeId}"`)) failures.push(`${relative}: body lacks neutral POV scope binding`);
     if (!body.includes('data-artifact-mode="neutral-editorial"')) failures.push(`${relative}: undeclared artifact mode`);

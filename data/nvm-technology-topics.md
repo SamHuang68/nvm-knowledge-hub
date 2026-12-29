@@ -7802,10 +7802,11 @@ FTJ 的高低阻比很大，為什麼仍可能讀得慢？
 
 設計套件可用：3 月公開 Grade 1 ready、PDK 可用及指定性能；德勒斯登量產目標為 2026 下半年。
 
-限制：截至 9 月 10 日本研究未取得新版本量產完成公告；不能因已進入下半年就標成量產。
+限制：截至 2026-12-29，仍未取得 AutoPro150 這個版本的量產完成公告。Siemens 12 月 16 日稱 GF 的 eMRAM 已在量產，但沒有指明版本；不能因此或因已進入下半年就標成量產。
 
 - [FND-GF-2026-AUTO：GF：FDX+ AutoPro150 eMRAM 可供原型設計](https://gf.com/news-and-events/news/globalfoundries-announces-availability-of-autopro-150-emram-technology-on-enhanced-fdx-platform-for-advanced-automotive-applications/)
 - [FND-GF-CURRENT-FDX：GF 現行 FDX 平台與嵌入式記憶體頁](https://gf.com/technologies/cmos/fdx-fd-soi/)
+- [FND-SIEMENS-2026-GF-MRAM：Siemens：Tessent MemoryBIST 支援 GF eMRAM](https://news.siemens.com/en-us/siemens-globalfoundries-mram/)
 
 ### 2026 · GF · RRAM · 22FDX+ OxRAM
 
@@ -8268,6 +8269,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [FND-GF-2025-MCU：GF：車用 MCU 與軟體定義車輛](https://gf.com/news-and-events/blog/inside-a-cars-digital-brain-mcus-the-engine-powering-sdv-innovation/)。供應商技術部落格；2025-05-22；查閱 2026-09-10；定位：12LP+ MRAM 與 22FDX MRAM 段落；限制：是平台及應用主張，不提供 12LP+ MRAM 個別巨集的量產及資格驗證收據。
 - [FND-GF-2025-RRAM：GF 2025 技術高峰會：22FDX+ RRAM 原型設計供應](https://gf.com/news-and-events/news/globalfoundries-announces-availability-of-22fdx-rram-technology-for-wireless-connectivity-and-ai-applications/)。供應商技術高峰會新聞稿；2025-08-28；查閱 2026-09-10；定位：副標題、OxRAM 及最後設計套件段落；限制：中文地區頁首段與英文原稿的成熟度措辭不一致；依英文原稿的原型設計／未來量產區分，不引用其量產誤譯。
 - [FND-GF-2026-AUTO：GF：FDX+ AutoPro150 eMRAM 可供原型設計](https://gf.com/news-and-events/news/globalfoundries-announces-availability-of-autopro-150-emram-technology-on-enhanced-fdx-platform-for-advanced-automotive-applications/)。供應商新聞稿；2026-03-09；查閱 2026-09-10；定位：副標題、性能段落、設計套件與量產目標；限制：公告沒有把所有指標的聯合測試條件、ECC 與失效分布列出；截至查核日未取得量產完成的新公告。
+- [FND-SIEMENS-2026-GF-MRAM：Siemens：Tessent MemoryBIST 支援 GF eMRAM](https://news.siemens.com/en-us/siemens-globalfoundries-mram/)。合作夥伴新聞稿；2026-12-16；查閱 2026-12-29；定位：首段、合作範圍與 GF 引言；限制：量產一句沒有指明是哪個版本或哪座廠，不能當作 AutoPro150 在德勒斯登量產的完成公告。
 - [FND-GF-CURRENT-FDX：GF 現行 FDX 平台與嵌入式記憶體頁](https://gf.com/technologies/cmos/fdx-fd-soi/)。供應商動態產品頁；未標示發布日期；查閱 2026-09-10；定位：MRAM、RRAM 與 AutoPro150 區段；限制：頁面無版本與更新日期；未把性能主張直接等同新版本的量產完成，也不推定二十年與循環上限在同一樣本、同一負載同時達成。
 - [FND-EVERSPIN-12LP：Everspin／GF 12LP MRAM 共同開發契約修訂](https://www.sec.gov/Archives/edgar/data/1438423/000155837021002369/mram-20201231xex10d11d4.htm)。公開契約附件；2019-12-31；查閱 2026-09-10；定位：修訂第 4 號之前言與第 3.2.1 條；限制：契約證明合作，不證明商業量產、成品規格或 12LP+ 與 12LP 巨集相容。
 - [FND-TSMC-2022-AR：台積電 2022 年報：16FFC MRAM、22／28ULL RRAM](https://investor.tsmc.com/static/annualReports/2022/english/ebook/files/basic-html/page97.html)。供應商年報；2023；查閱 2026-09-10；定位：紙本第 95 頁；電子書第 97 頁；限制：生產準備與大量生產不同；Grade 1 此時仍是前瞻目標。
@@ -8289,6 +8291,7 @@ Intel 2023 年 3 月 21 日客戶信表示，當時預估媒體庫存能依客�
 - [FND-INTC-2018-22FFL：Intel：22FFL 嵌入式 MRAM 研究摘要（IEDM 2018）](https://ieee-iedm.org/wp-content/uploads/2026/05/2018-IEDM-Archive.pdf)。官方會議議程與論文摘要；2018-12-04；查閱 2026-10-09；定位：PDF 第 52 頁；12 月 4 日場次；論文 18.1；限制：摘要不提供完整測試矩陣、ECC 或 BER 條件；此來源不能單獨證明 2019 生產就緒或現行商用品供應。
 - [FND-INTC-2024-18A：Intel Foundry：18A 邏輯製程與設計生態公告](https://www.intel.com/content/www/us/en/newsroom/news/foundry-news-roadmaps-updates.html)。供應商官方新聞稿；2024-02-21；查閱 2026-10-09；定位：製程路線、18A 背面供電與 EDA／IP 設計支援段落；限制：一般邏輯製程及 IP 生態不證明原生 AntiFuse、eMRAM 或 FeFET 巨集的開發、資格或量產；來源未提供 NVM 專屬供電與效能規格。
 - [FND-SEC-CURRENT-EMRAM：Samsung 現行特殊製程頁：FinFET eMRAM 延伸](https://semiconductor.samsung.com/foundry/process-technology/specialty-technology/)。供應商動態產品頁；未標示發布日期；查閱 2026-10-09；定位：eMRAM 段落；限制：無頁面更新日期；平台延伸不等於每個具名巨集完成資格或客戶大量出貨；本段未公開完整電性矩陣。
+- [FND-SEC-2026-IEDM-8LPU：Samsung：IEDM 2026 論文 3-6 摘要（8LPU+ 平台）](https://www.ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf)。會議論文摘要；2026-12-14；查閱 2026-12-29；定位：議程第 24 頁，論文 3-6；限制：只讀到摘要，沒有讀到論文全文；論文主題是第二代 8LPU+。摘要未列循環、保持與迴焊條件，也沒有說 eMRAM 已量產出貨。
 - [ip-neobit：NeoBit 官方技術原理](https://www.ememory.com.tw/en-US/Products/OTP/NeoBit)。原始技術來源；未標示；2026-09-10 查核；定位：Technical Principles；限制：現行產品原理；未公開全部偏壓及佈局。
 - [ip-neobit-pat：NeoBit 歷史保留電荷專利](https://patents.google.com/patent/US6914825B2/en)。公開專利；2005-07-05；定位：Figures 2(a), 2(b), 6; claims 1, 4；限制：p+ 浮動閘極模型；由 2005 年官方新聞連結，不能推定所有現行製程。
 - [ip-neobit-link：NeoBit 與保留電荷專利的官方連結](https://www.ememory.com.tw/en-US/News/News?guid=19081915004414)。原始技術來源；2005-10-04；定位：Second body paragraph: patent title and inventors；限制：同名專利與 NeoBit 的直接歷史關聯。
@@ -8877,13 +8880,14 @@ GF 年度高峰會有可直接引用的 RRAM 原型供應與 2026 目標；台�
 
 ### Samsung Foundry 14LPU／8LPU eMRAM；5nm 規畫
 
-現行官方頁確認 MTJ 模組延伸至 14LPU、8LPU，5nm 為相容性延伸規畫；未列完整電性矩陣。
+現行官方頁確認 MTJ 模組延伸至 14LPU、8LPU，5nm 為相容性延伸規畫；未列完整電性矩陣。IEDM 2026 論文 3-6 摘要另稱 8LPU 已通過車規 Grade 1，並提供同級 eMRAM，位元單元 0.017 µm²。
 
-無日期產品頁的 2026-10-09 現況快照；14LPU 與 8LPU 為 FinFET 製程。
+無日期產品頁的 2026-10-09 現況快照，加上 2026-12-14 發表的論文摘要；14LPU 與 8LPU 為 FinFET 製程。
 
 不推定 SF3／SF2 的 eMRAM、OTP、低於 1V 或特定熱預算；平台相容不代表每個巨集完成車規或大量出貨。
 
 - [FND-SEC-CURRENT-EMRAM：Samsung 現行特殊製程頁：FinFET eMRAM 延伸](https://semiconductor.samsung.com/foundry/process-technology/specialty-technology/)
+- [FND-SEC-2026-IEDM-8LPU：Samsung：IEDM 2026 論文 3-6 摘要（8LPU+ 平台）](https://www.ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf)
 
 ### Intel 22FFL 嵌入式 MRAM（IEDM 2018）
 
