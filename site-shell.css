@@ -314,6 +314,16 @@ footer.hub-footer {
   box-sizing: border-box;
 }
 
+/* 頁尾的 AI 圖片說明與頁尾內容左右對齊 */
+.hub-footer-inner + .ai-media-note,
+.hub-footer-bottom + .ai-media-note {
+  padding: 0 var(--hub-keepout, 24px) 1.5rem;
+}
+
+.hub-footer-inner + .ai-media-note {
+  padding-inline: max(var(--hub-keepout, 24px), calc((100% - 1240px) / 2 + var(--hub-keepout, 24px)));
+}
+
 .hub-footer-brand-row {
   display: flex;
   justify-content: space-between;

@@ -2,9 +2,574 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "35c0f38d2c82db32f0efba52dc2f005231612821",
+  "baseCommit": "b2230d3062f1f4f3be7741f447f3e89a293e5170",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "nvm-technology-atlas.js",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "inputs": [
+        "nvm-technology-atlas.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "改過的程式都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖產物一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "專利地圖頁與產生器、資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "scripts/check-retired-claims.mjs",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的頁面沒有帶回已撤回的說法。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "scripts/check-bilingual-purity.mjs",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "新的導覽名稱維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "更新日期與網站地圖",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "targets": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "reliability-nvm.html",
+        "security-rot-caliptra-opentitan.html"
+      ],
+      "inputs": [
+        "reliability-nvm.html",
+        "scripts/check-sitemap-headers.mjs",
+        "security-rot-caliptra-opentitan.html"
+      ],
+      "reason": "補上的 JSON-LD 日期與 sitemap 相同。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "標題標點",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/normalize-heading-punctuation.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/normalize-heading-punctuation.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/normalize-heading-punctuation.mjs",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的標題沒有句尾標點。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "快速無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "reliability-nvm.html",
+        "scripts/quick-a11y-check.mjs",
+        "security-rot-caliptra-opentitan.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的頁面維持基本無障礙結構。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "專利地圖觸控（WebKit）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證專利地圖閱讀互動.mjs",
+        "--engine=webkit"
+      ],
+      "targets": [
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證專利地圖閱讀互動.mjs"
+      ],
+      "reason": "標題改為 h5 後，直達專利與閱讀互動不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利頁拆分",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-page-split.mjs"
+      ],
+      "reason": "舊網址仍能到達對應的專利卡片。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "閱讀位置還原",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證閱讀位置還原.mjs",
+        "--bundled"
+      ],
+      "targets": [
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證閱讀位置還原.mjs"
+      ],
+      "reason": "返回後仍回到原來的閱讀位置。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "AI 圖片說明",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-ai-media-notes.mjs"
+      ],
+      "targets": [
+        "scripts/verify-ai-media-notes.mjs"
+      ],
+      "changes": [
+        "site-shell.css"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-ai-media-notes.mjs",
+        "site-shell.css"
+      ],
+      "reason": "說明文字加上留白後仍存在且可讀。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "外殼無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "targets": [
+        "scripts/verify-shell-accessibility.mjs"
+      ],
+      "changes": [
+        "editorial-reading-ui.css",
+        "site-shell.css"
+      ],
+      "inputs": [
+        "editorial-reading-ui.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-shell-accessibility.mjs",
+        "site-shell.css"
+      ],
+      "reason": "窄螢幕頁首的導覽與控制項仍可操作。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "響應式閱讀",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-responsive-reading.mjs"
+      ],
+      "targets": [
+        "scripts/verify-responsive-reading.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "ai-nvm.css",
+        "assurance.css",
+        "editorial-reading-ui.css",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "ai-nvm.css",
+        "assurance.css",
+        "editorial-reading-ui.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-responsive-reading.mjs",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "留白與頁首修改後，頁面沒有水平溢出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "淺色主題",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-light-theme.mjs"
+      ],
+      "targets": [
+        "scripts/verify-light-theme.mjs"
+      ],
+      "changes": [
+        "ai-nvm.css",
+        "assurance.css",
+        "editorial-reading-ui.css",
+        "site-shell.css",
+        "specialty-nvm.css"
+      ],
+      "inputs": [
+        "ai-nvm.css",
+        "assurance.css",
+        "editorial-reading-ui.css",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-light-theme.mjs",
+        "site-shell.css",
+        "specialty-nvm.css"
+      ],
+      "reason": "樣式修改後，淺色主題仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "特殊製程模型匯出",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證特種製程匯出.mjs"
+      ],
+      "targets": [
+        "scripts/驗證特種製程匯出.mjs"
+      ],
+      "changes": [
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證特種製程匯出.mjs",
+        "specialty-nvm.html"
+      ],
+      "reason": "低溫滑桿改刻度後，模型匯出仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "ai-nvm.css",
+        "assurance.css",
+        "data/offline-manifest.js",
+        "editorial-reading-ui.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "reliability-nvm.html",
+        "security-rot-caliptra-opentitan.html",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "ai-nvm.css",
+        "assurance.css",
+        "data/offline-manifest.js",
+        "editorial-reading-ui.css",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "reliability-nvm.html",
+        "scripts/build-offline-manifest.mjs",
+        "security-rot-caliptra-opentitan.html",
+        "site-shell.css",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "technology-comparison.html"
+      ],
+      "reason": "改過的檔案都已收進離線清單。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "版本號一致，發布條件都符合。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "版本、來源提交與成品指紋一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

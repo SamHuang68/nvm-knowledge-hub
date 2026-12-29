@@ -4184,3 +4184,6 @@ html[data-language="zh"] .data-table thead th {
   color: #64748b;
   font-weight: 800;
 }
+
+/* 直接放在 main 下的模擬器卡片，與同頁內容左右對齊 */
+main > .physics-model-card { margin-inline: max(var(--hub-keepout, 24px), calc((100% - 1540px) / 2 + var(--hub-keepout, 24px))); }

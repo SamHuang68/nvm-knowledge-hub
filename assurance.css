@@ -246,3 +246,6 @@ body[data-language="zh"] [data-lang="en"] {
 .actions button b.active, .actions button [data-lang-option].is-active { font-weight: 700 !important; color: #0f172a !important; text-decoration: underline !important; text-underline-offset: 4px !important; }
 .topbar, .actions button, .brand, .topbar nav a, .back { color: #0f172a !important; }
 .hero, .windows, .evidence-detail, .navigator { color: #0f172a !important; background: #f8fafc !important; }
+
+/* 直接放在 main 下的模擬器卡片，與同頁內容左右對齊 */
+main > .physics-model-card { margin-bottom: 48px; margin-inline: max(var(--hub-keepout, 24px), calc((100% - 1440px) / 2)); }

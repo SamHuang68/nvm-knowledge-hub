@@ -726,9 +726,13 @@ html[data-language='en'] :is(.nvm-ip-editorial,.nvm-system-editorial) { line-bre
 .knowledge-footer a, .nvm-footer a { color: var(--editorial-teal) !important; }
 @media(max-width:380px) {
   .knowledge-header { gap: 6px !important; padding-inline: 16px !important; }
-  .knowledge-header .brand { gap: 6px !important; min-width: 0 !important; }
-  .knowledge-wordmark { font-size: 12px !important; padding-left: 6px !important; }
+  /* 空間不夠時站名折成兩行，頁首控制項不超出畫面 */
+  .knowledge-header .brand { gap: 6px !important; min-width: 0 !important; flex-shrink: 1; }
+  .knowledge-wordmark { font-size: 12px !important; padding-block: 2.5px; padding-left: 6px !important; line-height: 1.25; word-break: keep-all; }
   .knowledge-controls { gap: 5px !important; }
   .knowledge-header .search-trigger { min-width: 38px !important; padding: 6px !important; }
   .knowledge-header .language-toggle { min-width: 58px !important; padding: 6px !important; gap: 4px !important; }
+}
+@media(max-width:339px) {
+  .knowledge-header { --hub-keepout: 16px; }
 }
