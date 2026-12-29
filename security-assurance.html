@@ -570,7 +570,7 @@
               <span><span data-lang="zh">電路雜訊擾動標準差 (Circuit Noise Sigma)</span><span data-lang="en">Circuit Noise Sigma (σ)</span></span>
               <span id="pqc-noise-val" style="color: #785021;">σ = 4.8</span>
             </div>
-            <input type="range" id="pqc-noise-slider" min="0.1" max="8.0" step="0.1" value="4.8" style="width: 100%; accent-color: #c4a574;" aria-label="Circuit Noise Sigma" data-aria-zh="電路雜訊擾動標準差" data-aria-en="Circuit Noise Sigma">
+            <input type="range" id="pqc-noise-slider" min="0.1" max="8.0" step="0.05" value="4.8" style="width: 100%; accent-color: #c4a574;" aria-label="Circuit Noise Sigma" data-aria-zh="電路雜訊擾動標準差" data-aria-en="Circuit Noise Sigma">
           </div>
         </div>
 
@@ -722,8 +722,8 @@
         </div>
 
         <p style="font-size: 13px; line-height: 1.6; color: #475569; margin: 0 0 16px;">
-          <span data-lang="zh">微觀動態模擬在總電離劑量（0–1,000 krad(Si)）與宇宙重離子（LET 0–100 MeV·cm²/mg）衝擊下，介電質電洞捕獲、閾值電壓漂移 ΔVth、位元感測裕度窗退化與重離子翻轉截面。技術之間的差異來自各技術的假設參數，用來比較電荷型與非電荷型儲存的趨勢；本工具不計算軌道失效率，太空適用性要看具名元件的輻射測試。</span>
-          <span data-lang="en">Simulates dielectric hole trapping, threshold voltage drift ΔVth, read sense margin window degradation, and heavy-ion upset cross-section under Total Ionizing Dose (0–1,000 krad(Si)) and cosmic heavy ions (LET 0–100 MeV·cm²/mg). Differences between technologies come from assumed parameters and show the trend between charge-based and non-charge storage. This tool does not calculate an orbital failure rate; suitability for space depends on radiation testing of the named part.</span>
+          <span data-lang="zh">微觀動態模擬在總電離劑量（0–2,500 krad(Si)）與宇宙重離子（LET 0–100 MeV·cm²/mg）衝擊下，介電質電洞捕獲、閾值電壓漂移 ΔVth、位元感測裕度窗退化與重離子翻轉截面。技術之間的差異來自各技術的假設參數，用來比較電荷型與非電荷型儲存的趨勢；本工具不計算軌道失效率，太空適用性要看具名元件的輻射測試。</span>
+          <span data-lang="en">Simulates dielectric hole trapping, threshold voltage drift ΔVth, read sense margin window degradation, and heavy-ion upset cross-section under Total Ionizing Dose (0–2,500 krad(Si)) and cosmic heavy ions (LET 0–100 MeV·cm²/mg). Differences between technologies come from assumed parameters and show the trend between charge-based and non-charge storage. This tool does not calculate an orbital failure rate; suitability for space depends on radiation testing of the named part.</span>
         </p>
 
         <!-- Controls Section -->
@@ -755,17 +755,17 @@
           <div>
             <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span><span data-lang="zh">總電離劑量 TID:</span><span data-lang="en">TID DOSE:</span></span>
-              <span id="rad-tid-val" style="color: #0369a1; font-weight: 700;">150 krad</span>
+              <span id="rad-tid-val" style="color: #0369a1; font-weight: 700;">2500 krad</span>
             </div>
-            <input type="range" id="rad-tid-slider" min="10" max="1000" step="10" value="150" aria-label="Total Ionizing Dose in krad" data-aria-en="Total Ionizing Dose in krad" data-aria-zh="總電離劑量 TID" aria-valuetext="150 krad" style="width: 100%; accent-color: #0284c7; cursor: pointer;">
+            <input type="range" id="rad-tid-slider" min="10" max="2500" step="5" value="2500" aria-label="Total Ionizing Dose in krad" data-aria-en="Total Ionizing Dose in krad" data-aria-zh="總電離劑量 TID" aria-valuetext="2500 krad" style="width: 100%; accent-color: #0284c7; cursor: pointer;">
           </div>
 
           <div>
             <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
               <span><span data-lang="zh">重離子 LET:</span><span data-lang="en">HEAVY-ION LET:</span></span>
-              <span id="rad-let-val" style="color: #0369a1; font-weight: 700;">65 MeV</span>
+              <span id="rad-let-val" style="color: #0369a1; font-weight: 700;">85 MeV</span>
             </div>
-            <input type="range" id="rad-let-slider" min="5" max="100" step="5" value="65" aria-label="Heavy-Ion LET in MeV*cm^2/mg" data-aria-en="Heavy-Ion LET in MeV*cm^2/mg" data-aria-zh="重離子線性能量轉移 LET" aria-valuetext="65 MeV" style="width: 100%; accent-color: #0284c7; cursor: pointer;">
+            <input type="range" id="rad-let-slider" min="5" max="100" step="5" value="85" aria-label="Heavy-Ion LET in MeV*cm^2/mg" data-aria-en="Heavy-Ion LET in MeV*cm^2/mg" data-aria-zh="重離子線性能量轉移 LET" aria-valuetext="85 MeV" style="width: 100%; accent-color: #0284c7; cursor: pointer;">
           </div>
         </div>
 
@@ -837,7 +837,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
             <div style="display: inline-flex; gap: 6px;" role="group" aria-label="Rad Visualization Mode" data-aria-en="Rad Visualization Mode" data-aria-zh="輻照視覺化模式">
               <button id="rad-mode-tid" type="button" class="active" aria-pressed="true" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #38bdf8; background: #0284c7; color: #ffffff; cursor: pointer;">
-                <span data-lang="zh">TID 累積劑量 vs 感測電壓裕度退化曲線 (0-1000 krad)</span><span data-lang="en">TID Dose vs Sense Margin</span>
+                <span data-lang="zh">TID 累積劑量 vs 感測電壓裕度退化曲線 (最高 2500 krad)</span><span data-lang="en">TID Dose vs Sense Margin</span>
               </button>
               <button id="rad-mode-let" type="button" aria-pressed="false" style="padding: 4px 10px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer;">
                 <span data-lang="zh">重離子 LET vs Weibull 單一事件翻轉截面積 (0-100 LET)</span><span data-lang="en">LET vs Weibull SEU Cross-Section</span>

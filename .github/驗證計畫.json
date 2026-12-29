@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "d9215ca745d55a3ffb806c380b847d28cd88cef4",
+  "baseCommit": "2d0680e21c5d11d2bcb304d6df4898c8da260708",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
@@ -18,17 +18,15 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "hub-story-maps.js",
-        "scripts/驗證CiM判讀與導覽.mjs",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "advanced-packaging-pdks-simulator.js",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js"
       ],
       "inputs": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "hub-story-maps.js",
-        "scripts/check-js-syntax.mjs",
-        "scripts/驗證CiM判讀與導覽.mjs",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "advanced-packaging-pdks-simulator.js",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-js-syntax.mjs"
       ],
       "reason": "改過的程式都能通過語法解析。",
       "prepare": [
@@ -47,15 +45,17 @@
         "tests/test-physics-robustness.test.mjs"
       ],
       "changes": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "advanced-packaging-pdks-simulator.js",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js"
       ],
       "inputs": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "supply-chain-hardware-trojan-pem-simulator.js",
+        "advanced-packaging-pdks-simulator.js",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
         "tests/test-physics-robustness.test.mjs"
       ],
-      "reason": "說明文字改寫後，模型計算與輸出仍正確。",
+      "reason": "顯示與圖表改寫後，模型計算仍正確。",
       "prepare": [
         "node"
       ],
@@ -74,17 +74,17 @@
       "changes": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
         "scripts/check-retired-claims.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "reason": "改過的頁面沒有帶回已撤回的說法。",
       "prepare": [
@@ -105,17 +105,17 @@
       "changes": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
         "scripts/check-bilingual-purity.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -136,17 +136,17 @@
       "changes": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "iot-mcu-envm.html",
         "scripts/quick-a11y-check.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
@@ -165,34 +165,6 @@
         "scripts/驗證CiM判讀與導覽.mjs"
       ],
       "changes": [
-        "ai-nvm-opportunities.html",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "reason": "三個時間滑桿改刻度後，其餘控制、匯出與導覽不變。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "模型匯出邊界",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證續審匯出邊界.mjs"
-      ],
-      "targets": [
-        "scripts/驗證續審匯出邊界.mjs"
-      ],
-      "changes": [
         "ai-nvm-opportunities.html"
       ],
       "inputs": [
@@ -200,9 +172,38 @@
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/驗證續審匯出邊界.mjs"
+        "scripts/驗證CiM判讀與導覽.mjs"
       ],
-      "reason": "改刻度後，AI 模型匯出的條件與畫面相同。",
+      "reason": "公式改寫後，AI 頁的控制、匯出與導覽不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "工具匯出與互動",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證審查匯出修正.mjs"
+      ],
+      "targets": [
+        "scripts/驗證審查匯出修正.mjs"
+      ],
+      "changes": [
+        "pqc-rot-dpa-simulator.js",
+        "security-assurance.html"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "pqc-rot-dpa-simulator.js",
+        "scripts/test-server.mjs",
+        "scripts/驗證審查匯出修正.mjs",
+        "security-assurance.html"
+      ],
+      "reason": "雜訊滑桿改刻度後，匯出的條件與畫面相同。",
       "prepare": [
         "node",
         "browser"
@@ -220,26 +221,30 @@
         "scripts/驗證模型數值複製.mjs"
       ],
       "changes": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
       "inputs": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "iot-mcu-envm.html",
         "package-lock.json",
         "package.json",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
         "scripts/test-server.mjs",
         "scripts/驗證模型數值複製.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html"
+        "security-assurance.html",
+        "specialty-nvm.html",
+        "technology-comparison.html"
       ],
-      "reason": "預設值改變後，複製的數值與畫面相同。",
+      "reason": "情境值改變後，複製的數值與畫面相同。",
       "prepare": [
         "node",
         "browser"
@@ -257,18 +262,16 @@
         "scripts/驗證最新模型匯出.mjs"
       ],
       "changes": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
         "specialty-nvm.html"
       ],
       "inputs": [
-        "cryo-superconducting-qubit-nvm-simulator.js",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
         "scripts/驗證最新模型匯出.mjs",
         "specialty-nvm.html"
       ],
-      "reason": "特殊製程與低溫模型的匯出仍正確。",
+      "reason": "特殊製程的模型匯出仍正確。",
       "prepare": [
         "node",
         "browser"
@@ -286,28 +289,28 @@
         "scripts/verify-simulator-bilingual.mjs"
       ],
       "changes": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "hub-story-maps.js",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
         "specialty-nvm.html",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "technology-comparison.html"
       ],
       "inputs": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
-        "hub-story-maps.js",
-        "iot-mcu-envm.html",
         "package-lock.json",
         "package.json",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
         "scripts/test-server.mjs",
         "scripts/verify-simulator-bilingual.mjs",
-        "secure-storage.html",
+        "security-assurance.html",
         "specialty-nvm.html",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "technology-comparison.html"
       ],
       "reason": "試算器中英文切換與輸出仍正確。",
       "prepare": [
@@ -317,26 +320,64 @@
       "timeoutSeconds": 300
     },
     {
-      "id": "任務搜尋與決策路徑",
+      "id": "安全頁語系",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-task-search.mjs"
+        "scripts/verify-security-assurance-locale.mjs"
       ],
       "targets": [
-        "scripts/verify-task-search.mjs"
+        "scripts/verify-security-assurance-locale.mjs"
       ],
       "changes": [
-        "hub-story-maps.js"
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html"
       ],
       "inputs": [
-        "hub-story-maps.js",
         "package-lock.json",
         "package.json",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
         "scripts/test-server.mjs",
-        "scripts/verify-task-search.mjs"
+        "scripts/verify-security-assurance-locale.mjs",
+        "security-assurance.html"
       ],
-      "reason": "決策路徑區塊仍可由任務入口到達，五道關卡都在。",
+      "reason": "安全確證頁的中英文內容仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "圖表文字",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "chromium"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "advanced-packaging-pdks-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "advanced-packaging-pdks-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "rad-hard-nvm-simulator.js",
+        "scripts/check-chart-text.mjs",
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "technology-comparison.html"
+      ],
+      "reason": "輻射圖橫軸放寬後，圖表文字沒有重疊或溢出。",
       "prepare": [
         "node",
         "browser"
@@ -355,27 +396,27 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
         "data/offline-manifest.js",
-        "hub-story-maps.js",
-        "iot-mcu-envm.html",
-        "secure-storage.html",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
+        "security-assurance.html",
         "specialty-nvm.html",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "technology-comparison.html"
       ],
       "inputs": [
+        "advanced-packaging-pdks-simulator.js",
         "ai-nvm-opportunities.html",
         "automotive-nvm.html",
-        "cryo-superconducting-qubit-nvm-simulator.js",
         "data/offline-manifest.js",
-        "hub-story-maps.js",
-        "iot-mcu-envm.html",
+        "pqc-rot-dpa-simulator.js",
+        "rad-hard-nvm-simulator.js",
         "scripts/build-offline-manifest.mjs",
-        "secure-storage.html",
+        "security-assurance.html",
         "specialty-nvm.html",
-        "supply-chain-hardware-trojan-pem-simulator.js"
+        "technology-comparison.html"
       ],
       "reason": "改過的檔案都已收進離線清單。",
       "prepare": [

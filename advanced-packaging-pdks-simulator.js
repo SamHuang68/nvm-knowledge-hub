@@ -481,11 +481,11 @@ export function initPackagingPdkSimulator(rootSelector = '#advanced-packaging-si
       });
     }
 
-    if (traceVal) traceVal.textContent = `${traceLengthMm.toFixed(1)} mm`;
+    if (traceVal) traceVal.textContent = `${traceLengthMm.toFixed(2).replace(/0$/, '')} mm`;
     if (powerVal) powerVal.textContent = `${diePowerWatts.toFixed(0)} W`;
     if (rateVal) rateVal.textContent = `${dataRateGbps.toFixed(1)} Gbps`;
 
-    if (traceSlider) traceSlider.setAttribute('aria-valuetext', `${traceLengthMm.toFixed(1)} mm`);
+    if (traceSlider) traceSlider.setAttribute('aria-valuetext', `${traceLengthMm.toFixed(2).replace(/0$/, '')} mm`);
     if (powerSlider) powerSlider.setAttribute('aria-valuetext', `${diePowerWatts.toFixed(0)} W`);
     if (rateSlider) rateSlider.setAttribute('aria-valuetext', `${dataRateGbps.toFixed(1)} Gbps`);
 

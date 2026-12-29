@@ -568,7 +568,7 @@ export function initPqcDpaSimulator(containerId) {
 
     // Update Slider Labels
     const noiseValEl = root.querySelector('#pqc-noise-val');
-    if (noiseValEl) noiseValEl.textContent = `σ = ${metrics.noiseSigma.toFixed(1)}`;
+    if (noiseValEl) noiseValEl.textContent = `σ = ${metrics.noiseSigma.toFixed(2).replace(/0$/, '')}`;
 
     // Update Metric Badges
     const mtdEl = root.querySelector('#pqc-metric-mtd');
@@ -654,7 +654,7 @@ export function initPqcDpaSimulator(containerId) {
       let csv = '預設,拓撲,差動感測,電流遮蔽,時脈抖動,雜訊標準差,MTD,最高相關係數,內部位元錯誤率_pct,安全分數\n';
       for (const topologyId of Object.keys(PQC_STORAGE_TOPOLOGIES)) {
         const res = calculatePqcDpaMetrics({...config, topologyId});
-        csv += `${res.preset.id},${res.topology.id},${res.diffSensing ? 1 : 0},${res.blinding ? 1 : 0},${res.jitter ? 1 : 0},${res.noiseSigma.toFixed(1)},${res.mtd},${res.rhoMax.toFixed(4)},${res.intraBerPercent.toFixed(4)},${res.securityScore}\n`;
+        csv += `${res.preset.id},${res.topology.id},${res.diffSensing ? 1 : 0},${res.blinding ? 1 : 0},${res.jitter ? 1 : 0},${res.noiseSigma.toFixed(2).replace(/0$/, '')},${res.mtd},${res.rhoMax.toFixed(4)},${res.intraBerPercent.toFixed(4)},${res.securityScore}\n`;
       }
       downloadCsv(`PQC_全部拓撲掃描_目前自訂防護_${config.presetId}.csv`, csv);
     });
