@@ -30,6 +30,7 @@ const retired = [
   [/(?:SK 海力士|SK Hynix)[^。;；]{0,60}(?:N12FFC\+|16-Hi \((?:TSMC|台積電) 12nm)|下一代邁入 3nm|advancing to 3nm class/iu, 'SK 海力士 HBM4 底座晶粒用台積電哪個製程，沒有第一方說法；原廠公告的 HBM4E 為 12nm'],
   [/極敏感（磁退火風險）|Sensitive \(Demag Risk\)/iu, '台積電與 GF 的嵌入式 MRAM 公開寫支援迴焊；能否迴焊依巨集'],
   [/orbitFitPerMbit|太空軌道 FIT 率|軌道 FIT 失效率|軌道(?:預測|預估)?失效率(?:僅約|為)|ORBITAL FIT RATE|estimated orbital failure rate/iu, '重離子截面不能乘質子通量得到軌道失效率；本站沒有計算這個值'],
+  [/WL=BL=V_INH|3 倍速(?:雙脈衝|寫入)|3x dual-pulse|共用(?:擴散)?井[^。]{0,24}縮減 35%|[-–]35% (?:shared-well |macro )*area/iu, '億而得 5 件美國反熔絲公報的權利項與說明書沒有這些數字'],
 ];
 const genericLinks = new Set(['www.nxp.com', 'www.infineon.com', 'www.st.com', 'www.synopsys.com']);
 const files = [
@@ -40,7 +41,7 @@ const files = [
 ];
 
 // 先確認每條規則真的抓得到舊句，避免檢查空轉。
-const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3', 'ISO 26262 ASIL-D Verified', '完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。', '晶圓輸入引腳實測', 'SK 海力士 HBM4 Base Die 委託台積電 12nm (N12FFC+) 代工', 'Sensitive (Demag Risk)', '太空軌道 FIT 率'];
+const samples = ['28nm FD-SOI 整合 ePCM；相變材料為 Ge2Sb2Te5 (GST)', 'tRoot 模組，符合 PSA Certified Level 3。', '100% Immune to Reflow', 'Global Benchmark (10B+ dies)', '零電容斷電保護 (Capacitor-Free PLP)', '支援無停機 OTA', '車規 Grade 0 (45nm/28nm) NOR Flash', 'achieving sub-50ms instant-on boot', '次微安級 (Sub-µA) 感測放大器', '0.0 (IMMUNE)', '100M+ 出貨 · PSA L3', 'ISO 26262 ASIL-D Verified', '完全符合 ISO 26262 ASIL-D 汽車最高安全完整性。', '晶圓輸入引腳實測', 'SK 海力士 HBM4 Base Die 委託台積電 12nm (N12FFC+) 代工', 'Sensitive (Demag Risk)', '太空軌道 FIT 率', '交錯 3 倍速雙脈衝寫入與共用井單高壓軌（面積縮減 35%）'];
 assert.equal(samples.length, retired.length);
 retired.forEach(([pattern], index) => assert.match(samples[index], pattern));
 

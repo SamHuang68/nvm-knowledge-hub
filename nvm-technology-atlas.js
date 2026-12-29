@@ -556,6 +556,8 @@ function initializePatentMap() {
   const resultLinks = [...root.querySelectorAll('[data-map-result]')];
   resultLinks.forEach((item, index) => { item.dataset.defaultOrder = String(index); });
   let resultsLimit = RESULT_BATCH_SIZE;
+  let appliedFilterKey = null;
+  let queryTimer = 0;
   let activeMatchingItems = [];
   let activeNonMatchingItems = [];
   // 公報、廠商案卷與參考區塊預設收合。
@@ -716,6 +718,7 @@ function initializePatentMap() {
     if (focusFirstNew && firstNewLink) firstNewLink.focus();
   }
   function apply() {
+    clearTimeout(queryTimer); queryTimer = 0;
     const words = normalized(query.value).split(/\s+/u).filter(Boolean);
     for (const record of records) {
       const family = record.closest('[data-map-family]');
@@ -758,7 +761,10 @@ function initializePatentMap() {
     root.querySelector('#nvm-map-empty').hidden = visible.length > 0;
     results.hidden = !controls.some(([control]) => control.value.trim()) || !visible.length;
 
-    resultsLimit = RESULT_BATCH_SIZE;
+    // 條件沒變（例如看完一筆返回）時保留已展開的筆數。
+    const filterKey = controls.map(([control]) => control.value.trim()).join('\n');
+    if (filterKey !== appliedFilterKey) resultsLimit = RESULT_BATCH_SIZE;
+    appliedFilterKey = filterKey;
     activeMatchingItems = [];
     activeNonMatchingItems = [];
     for (const item of resultLinks) {
@@ -794,7 +800,12 @@ function initializePatentMap() {
     for (const [control] of controls) control.value = '';
     apply(); writeURL(fromControls);
   }
+  function flushQuery() {
+    if (!queryTimer) return;
+    apply(); writeURL(true);
+  }
   function reveal(anchor) {
+    flushQuery();
     if (!anchor || !root.contains(anchor) || anchor === root) return;
     if (anchor === results) {
       if (!records.some(record => !record.hidden)) reset();
@@ -811,7 +822,7 @@ function initializePatentMap() {
   }
   syncTimeline();
   form.hidden = false;
-  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('submit', event => { event.preventDefault(); flushQuery(); });
   form.addEventListener('reset', event => { event.preventDefault(); reset(true); query.focus(); });
   root.querySelector('[data-map-reset]')?.addEventListener('click', () => { reset(true); query.focus(); });
   resultsMore?.addEventListener('click', () => {
@@ -819,7 +830,13 @@ function initializePatentMap() {
     renderResultBatch(true);
   });
   query.addEventListener('keydown', event => { if (event.key === 'Escape' && query.value) { event.preventDefault(); query.value = ''; apply(); writeURL(true); } });
-  query.addEventListener('input', () => { apply(); writeURL(true); });
+  // 停止輸入 250 ms 後才篩選，避免每個按鍵都重排八百多筆公報；網址先更新，重新整理不會漏字。
+  query.addEventListener('input', () => {
+    clearTimeout(queryTimer);
+    writeURL();
+    queryTimer = setTimeout(flushQuery, 250);
+  });
+  root.addEventListener('click', flushQuery, true);
   for (const select of [company, technology, status, tier, pubType, sort].filter(Boolean)) {
     select.addEventListener('change', () => { apply(); writeURL(true); });
   }

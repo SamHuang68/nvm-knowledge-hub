@@ -309,17 +309,22 @@ try {
   recordCheck(false, 'A4: companyDisclosures coverage', { error: err.message });
 }
 
-// A5. summaryReviewStatus === 'needs-reread' parity across ZH and EN
+// A5. summary review marks: parity across ZH and EN; every legacy record is either marked unread or carries a re-read date
 let needsRereadIds = [];
 try {
   const getRereadIds = list => list.filter(x => x.patent.summaryReviewStatus === 'needs-reread').map(x => `${x.family.id}/${x.patent.id}`).sort();
   const zhReread = getRereadIds(zhPatents);
   const enReread = getRereadIds(enPatents);
   assert.deepEqual(zhReread, enReread, 'summaryReviewStatus === needs-reread IDs must match identically across ZH and EN');
+  const marks = list => list.map(({ family, patent }) => `${family.id}/${patent.id}:${patent.summaryReviewStatus || ''}:${patent.summaryReviewedOn || ''}`).sort();
+  assert.deepEqual(marks(zhPatents), marks(enPatents), 'Summary review marks must match across ZH and EN');
   for (const list of [zhPatents, enPatents]) {
     for (const { patent } of list) {
       if (patent.summaryReviewStatus !== undefined) {
-        assert.equal(patent.summaryReviewStatus, 'needs-reread', `Unsupported summaryReviewStatus on ${patent.id}`);
+        assert.ok(['needs-reread', 'shared-template'].includes(patent.summaryReviewStatus), `Unsupported summaryReviewStatus on ${patent.id}`);
+      }
+      if (patent.recordStatus !== 'source-verified') {
+        assert.notEqual(Boolean(patent.summaryReviewStatus), Boolean(patent.summaryReviewedOn), `Legacy record ${patent.id} needs exactly one summary review mark`);
       }
     }
   }
@@ -555,7 +560,7 @@ try {
         const rereadCard = map.locator(`#vendor-patent-${famId}-${patId}`);
         await openCard(rereadCard);
         const rereadText = await rereadCard.innerText();
-        assert.ok(/awaits re-read|待重讀/iu.test(rereadText), `needs-reread card ${lang} must display summary-reread badge`);
+        assert.ok(/not checked against the patent text|未逐件對照原文/iu.test(rereadText), `needs-reread card ${lang} must display summary-reread badge`);
       }
 
       const crossbarCard = map.locator('#vendor-patent-crossbar-reram-publications-family-US10910561B1');

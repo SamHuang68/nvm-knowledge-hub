@@ -1,3 +1,16 @@
+專利地圖資料工作結案 — 2026-12-29（v2.21.0）
+
+以本節為準；以下各節是當時的紀錄，內文的「845 筆」「A、B、C 均未結案」「等待發布授權」都已過時，保留作歷史。
+
+- 現況：851 筆不同公報＝462 筆歷史案卷＋389 筆來源核實公報。首頁核對 462/462；389 筆都有 Claim 1 導讀。資料已於 2026-12-11 起分批發布。
+- A（書目與導讀補件）：停止。可計數的書目與 Claim 1 都完成了；剩下的公司專利總清單與全球同族沒有可核對的總數。
+- B（探索索引補件）：停止。索引有 4,301 件，830 件已收錄、3,471 件未收錄；未收錄不等於已證實的缺口，索引保留在頁面上。
+- C（統計與證據分層）：完成，已上線。
+- 仍開放的限制：歷史案卷中 442 筆的技術說明還沒逐件對照原文，其中 177 筆是同類專利共用的說明；卡片上都有標示。2026-12-29 重讀 20 筆，其中 12 筆改寫、8 筆的權利項頁碼有誤。
+- 之後只在有具體需要時處理單筆，例如新增一家廠商，或讀者回報錯誤。
+
+---
+
 專利地圖資料補完 M1（Legacy 首頁 462/462、US10910561B1 Claim 1 383/383、公司揭露 16 家、待重讀標記 35 筆）— 2026-12-13
 
 隔離工作庫有 845 筆唯一公報：462 筆 legacy 與 383 筆 source-reviewed metadata。本次完成四項核心資料補完：（一）Legacy 剩餘 3 筆首頁核對（GAP-D1，稽核檔 `legacy-front-page-gap-d1-audit.json`）：下載並實測 `US9431127B2`（7,243,294 bytes，SHA-256 `ccc2996c...`）與 `US9460807B2`（8,172,189 bytes，SHA-256 `9ff12000...`）原件，確認兩案首頁僅列 (71)/(72) Shine C. Chung 而未印載 (73) 受讓人，均改為 `identityRole: "inventor"`、`assignee: null`、`printedAssigneeStatus: "not-listed"`，並補上 `frontPageSource`、`metadataReview`（含 `inventors` 與 `printedAssigneeStatus`）及更正原不實 `correctedFrom`／`researchSources` 註記（其中 `US9431127B2` 依第 1 頁 `(63)` 最早印載日更正 `priorityDate` 為 `2011-02-14`；`US9460807B2` 依第 2 頁 `(60)` 續頁驗證 `2010-08-20`）；下載並實測 `US6724241B1`（1,156,900 bytes，SHA-256 `c7f63e4c...`），更正首頁 `(73)` 受讓人為 `Atmel Corporation`、`(75)` 發明人為 `Lorenzo Bedarida; Simone Bartoli; Stefano Sivero`、`(30)` 優先權日為 `2002-10-25`，並保留於 `sst-superflash-family` 附雙語 `attributionNote`。至此 `baseline-legacy` 首頁核對達 **462 / 462（100%）**。（二）`US10910561B1` Claim 1 原文導讀補齊（GAP-D2，稽核檔 `crossbar-us10910561b1-claim1-review-audit.json`）：以 600 dpi 頁面影像（PDF 第 30 頁第 20 欄第 64–65 行）與 Google Patents 官方 XML/HTML 對照，確認第三個切換材料字形明確為 `AlO_x`（`NiO_x, WO_x and AlO_x, where 0<x<2`），補入完整雙語 `claimReview` 並對齊附圖 1–3 與說明書邊界，使 `source-verified` Claim 1 導讀達 **383 / 383（100%）**。（三）補入 `adesto`（2019 Form 10-K，截至 2019-12-31 累計 219 件已授權、50 件待審）與 `macronix`（2025 年報，截至 2025-12-31 累計 9,911 件獲證、>1,100 件申請中）之官方 `companyDisclosures`，釐清 `impinj` 與 `impinj-aeon` 對應，並將 `companyDisclosures.reviewedOn` 與 `asOf` 更新為 `2026-12-13`。（四）交叉比對 L1–L13 題名或發明人實質更正但尚未重讀技術摘要之 `baseline-legacy` 紀錄，於中英文 JSON 同步標記 `summaryReviewStatus: "needs-reread"` 共 35 筆（含 L1/L13 之 7 筆 eMemory、L2 2 筆、L4 6 筆、L6 5 筆、L7 3 筆、L9 4 筆、L10 3 筆與 L11 5 筆；L12 `US9129676B2` 已有 Claim 1 原文摘要及 L3 同義補全字詞未列）。
