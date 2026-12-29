@@ -162,6 +162,11 @@ try {
     const label=`${width}-${lang}`;
     const baseline=await newPage(width,lang,true);
     const oldControls=await controls(baseline.page);
+    // v2.22.2 核准：三個時間滑桿的刻度由 100 改為 1，才停得到 720 與 1000 小時；其餘控制契約照舊比對。
+    for(const id of ['cim-mac-ret-slider','cim-nn-ret-slider','cim-drift-slider']) {
+      const control=oldControls.find(item=>item.id===id);
+      assert.equal(control.step,'100');control.step='1';
+    }
     const oldGeometry={};
     for(const model of models) {
       oldGeometry[model.name]=await geometry(baseline.page,model);

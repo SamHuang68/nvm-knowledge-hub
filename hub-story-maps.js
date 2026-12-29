@@ -44,7 +44,8 @@
         'Choose the constraint first, then read the matrix.',
         '先選約束，再讀矩陣。',
         'Five gates. Each gate lights the matching dimension row. Figures stay architecture-class ranges — not a datasheet.',
-        '五道關卡。每一關只點亮對應維度列。數字仍是架構量級，不是 datasheet。'
+        '五道關卡。每一關只點亮對應維度列。數字仍是架構量級，不是 datasheet。',
+        'h2'
       );
       const steps = [
         { n: '01', en: 'Need class', zh: '需求類型', hintEn: 'OTP · MTP · density', hintZh: '一次性／可重寫／密度', rows: ['7'] },

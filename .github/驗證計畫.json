@@ -2,9 +2,435 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "c35f292a00360bbce8ed252952bbd80add97ae13",
+  "baseCommit": "d9215ca745d55a3ffb806c380b847d28cd88cef4",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "JS 語法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-js-syntax.mjs"
+      ],
+      "targets": [
+        "scripts/check-js-syntax.mjs"
+      ],
+      "changes": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "hub-story-maps.js",
+        "scripts/驗證CiM判讀與導覽.mjs",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "inputs": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "hub-story-maps.js",
+        "scripts/check-js-syntax.mjs",
+        "scripts/驗證CiM判讀與導覽.mjs",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "reason": "改過的程式都能通過語法解析。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "物理模型",
+      "kind": "command",
+      "command": [
+        "node",
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "targets": [
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "changes": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "inputs": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "supply-chain-hardware-trojan-pem-simulator.js",
+        "tests/test-physics-robustness.test.mjs"
+      ],
+      "reason": "說明文字改寫後，模型計算與輸出仍正確。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "scripts/check-retired-claims.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "reason": "改過的頁面沒有帶回已撤回的說法。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "scripts/check-bilingual-purity.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "reason": "改過的頁面維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "快速無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "scripts/quick-a11y-check.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "reason": "改過的頁面維持基本無障礙結構。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "CiM 判讀與導覽",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證CiM判讀與導覽.mjs"
+      ],
+      "targets": [
+        "scripts/驗證CiM判讀與導覽.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "scripts/驗證CiM判讀與導覽.mjs"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證CiM判讀與導覽.mjs"
+      ],
+      "reason": "三個時間滑桿改刻度後，其餘控制、匯出與導覽不變。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "模型匯出邊界",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證續審匯出邊界.mjs"
+      ],
+      "targets": [
+        "scripts/驗證續審匯出邊界.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證續審匯出邊界.mjs"
+      ],
+      "reason": "改刻度後，AI 模型匯出的條件與畫面相同。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "模型數值複製",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證模型數值複製.mjs"
+      ],
+      "targets": [
+        "scripts/驗證模型數值複製.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "iot-mcu-envm.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證模型數值複製.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html"
+      ],
+      "reason": "預設值改變後，複製的數值與畫面相同。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "最新模型匯出",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證最新模型匯出.mjs"
+      ],
+      "targets": [
+        "scripts/驗證最新模型匯出.mjs"
+      ],
+      "changes": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "specialty-nvm.html"
+      ],
+      "inputs": [
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證最新模型匯出.mjs",
+        "specialty-nvm.html"
+      ],
+      "reason": "特殊製程與低溫模型的匯出仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "試算器雙語",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-simulator-bilingual.mjs"
+      ],
+      "targets": [
+        "scripts/verify-simulator-bilingual.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "hub-story-maps.js",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "hub-story-maps.js",
+        "iot-mcu-envm.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-simulator-bilingual.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "reason": "試算器中英文切換與輸出仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "任務搜尋與決策路徑",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-task-search.mjs"
+      ],
+      "targets": [
+        "scripts/verify-task-search.mjs"
+      ],
+      "changes": [
+        "hub-story-maps.js"
+      ],
+      "inputs": [
+        "hub-story-maps.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-task-search.mjs"
+      ],
+      "reason": "決策路徑區塊仍可由任務入口到達，五道關卡都在。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "data/offline-manifest.js",
+        "hub-story-maps.js",
+        "iot-mcu-envm.html",
+        "secure-storage.html",
+        "specialty-nvm.html",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "automotive-nvm.html",
+        "cryo-superconducting-qubit-nvm-simulator.js",
+        "data/offline-manifest.js",
+        "hub-story-maps.js",
+        "iot-mcu-envm.html",
+        "scripts/build-offline-manifest.mjs",
+        "secure-storage.html",
+        "specialty-nvm.html",
+        "supply-chain-hardware-trojan-pem-simulator.js"
+      ],
+      "reason": "改過的檔案都已收進離線清單。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "版本號一致，發布條件都符合。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "版本、來源提交與成品指紋一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }

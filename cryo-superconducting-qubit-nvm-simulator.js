@@ -121,8 +121,8 @@ export function calculateCryoSuperconductingNvm(params = {}) {
     seuCrossSection = sigma0 * (1.0 - Math.exp(-Math.pow(deltaLet / weibullW, weibullS)));
   }
 
-  const summaryZh = `${mat.nameZh}（${tempK.toFixed(3)} K）：臨界電流 $I_c$ 為 ${icMicroAmp.toFixed(1)} µA，單通量量子脈衝寫入能耗僅 ${ejAttoJoule.toFixed(2)} aJ（微波功率耗散 ${dissipationNw.toFixed(2)} nW）。高能重離子 SEU 翻轉截面為 ${seuCrossSection.toFixed(4)} µm²，QND 非破壞讀取保真度達 ${qndFidelity.toFixed(2)}%。`;
-  const summaryEn = `${mat.nameEn} at ${tempK.toFixed(3)} K: Critical current $I_c$ = ${icMicroAmp.toFixed(1)} µA, single-flux-quantum write energy = ${ejAttoJoule.toFixed(2)} aJ (dissipating only ${dissipationNw.toFixed(2)} nW). Cosmic heavy-ion SEU cross-section = ${seuCrossSection.toFixed(4)} µm² with QND readout fidelity of ${qndFidelity.toFixed(2)}%.`;
+  const summaryZh = `${mat.nameZh}（${tempK.toFixed(3)} K）：臨界電流 Ic 為 ${icMicroAmp.toFixed(1)} µA，單通量量子脈衝寫入能耗僅 ${ejAttoJoule.toFixed(2)} aJ（微波功率耗散 ${dissipationNw.toFixed(2)} nW）。高能重離子 SEU 翻轉截面為 ${seuCrossSection.toFixed(4)} µm²，QND 非破壞讀取保真度達 ${qndFidelity.toFixed(2)}%。`;
+  const summaryEn = `${mat.nameEn} at ${tempK.toFixed(3)} K: Critical current Ic = ${icMicroAmp.toFixed(1)} µA, single-flux-quantum write energy = ${ejAttoJoule.toFixed(2)} aJ (dissipating only ${dissipationNw.toFixed(2)} nW). Cosmic heavy-ion SEU cross-section = ${seuCrossSection.toFixed(4)} µm² with QND readout fidelity of ${qndFidelity.toFixed(2)}%.`;
 
   return Object.freeze({
     valid: true,
