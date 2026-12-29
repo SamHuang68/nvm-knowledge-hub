@@ -7,6 +7,8 @@ import {startTestServer} from './test-server.mjs';
 import {validateVendorPatentMaps, renderVendorPatentMaps, vendorPatentMapsMarkdown, patentMapTechnology} from './nvm-vendor-patent-maps-ui.mjs';
 
 const root = path.resolve(import.meta.dirname,'..');
+// 搜尋框停止輸入 250 ms 後才篩選，等篩選套用再斷言。
+async function typeSearch(input,value){await input.fill(value);await input.page().waitForTimeout(400);}
 if(process.argv.includes('--vendors-only')){await checkReviewedVendors();process.exit(0);}
 if(process.argv.includes('--name-only')||process.argv.includes('--dossier-only')){await checkCompanyName();process.exit(0);}
 if(process.argv.includes('--stats-only')){await checkStatistics();process.exit(0);}
@@ -72,11 +74,11 @@ async function checkReviewedVendors(){
         for(const v of selected){
           const f=v.families[0],p=f.patents[0];
           for(const id of new Set([p.id,p.correctedFrom.id])){
-            await search.fill(id);assert.equal(await page.locator(`#vendor-patent-${f.id}-${p.id}`).isVisible(),true);
+            await typeSearch(search,id);assert.equal(await page.locator(`#vendor-patent-${f.id}-${p.id}`).isVisible(),true);
             assert.ok((await page.locator('#nvm-map-results').innerText()).includes(p.id));
           }
         }
-        await search.fill('');await page.locator('#nvm-map-status').selectOption('unverified');
+        await typeSearch(search,'');await page.locator('#nvm-map-status').selectOption('unverified');
         const expected=selected.flatMap(v=>v.families.flatMap(f=>f.patents)).filter(p=>p.legalStatus==='unverified').length;
         assert.equal(await page.locator('[data-map-record]:visible').count(),expected);
         assert.equal(await page.locator('[data-map-record]:visible[data-map-status=active]').count(),0);
@@ -155,15 +157,15 @@ async function checkCompanyName(){
             assert.equal(await area.locator(`a[href="${p.correctedFrom.url}"]`).count(),1);
           }
           for(const id of [p.id,p.correctedFrom.id]){
-            await search.fill(id);assert.equal(await vendor.locator('[data-map-record]:visible').count(),1);
+            await typeSearch(search,id);assert.equal(await vendor.locator('[data-map-record]:visible').count(),1);
             assert.equal(await card.isVisible(),true);
             assert.ok((await page.locator('#nvm-map-results').innerText()).includes(p.id));
           }
-          await search.fill('');
+          await typeSearch(search,'');
           await card.locator('.nvm-patent-claim-row').screenshot({path:path.join(out,`${locale}-${width}-${p.id}-權利項.png`)});
         }
-        await search.fill(locale==='zh'?'上峰科技':'Attopsemi');assert.equal(await vendor.locator('[data-map-record]:visible').count(),2);
-        await search.fill('寬緯科技');assert.equal(await vendor.locator('[data-map-record]:visible').count(),0);await search.fill('');
+        await typeSearch(search,locale==='zh'?'上峰科技':'Attopsemi');assert.equal(await vendor.locator('[data-map-record]:visible').count(),2);
+        await typeSearch(search,'寬緯科技');assert.equal(await vendor.locator('[data-map-record]:visible').count(),0);await typeSearch(search,'');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
         await vendor.locator('.nvm-vendor-profile-header').screenshot({path:path.join(out,`${locale}-${width}-公司.png`)});
         await matrix.screenshot({path:path.join(out,`${locale}-${width}-矩陣.png`)});
@@ -322,14 +324,31 @@ async function checkFolds(page,url){
   await page.goto('about:blank');
   await page.goto(`${url}#patent-maps`);
   const query=page.locator('#nvm-map-query');
-  await query.fill('US6678190B2');
+  await typeSearch(query,'US6678190B2');
   assert.deepEqual(await opened(),['vendor-ememory'],'篩選只展開有符合公報的廠商');
-  await query.fill('');
+  await typeSearch(query,'');
   assert.deepEqual(await opened(),[],'清除篩選後收回自動展開的廠商');
   const summary=page.locator('#vendor-ymc > [data-map-fold] > summary');
   assert.ok((await summary.boundingBox()).height>=44,'展開列的點按高度至少 44px');
   await summary.focus(); await page.keyboard.press('Enter');
   assert.deepEqual(await opened(),['vendor-ymc'],'鍵盤可以展開');
+  const shown=()=>page.locator('#nvm-map-results li:visible').count();
+  const hits=()=>page.locator('#patent-maps [data-map-record]:not([hidden])').count();
+  const all=await hits();
+  await query.pressSequentially('ememory',{delay:30});
+  assert.equal(await hits(),all,'輸入中先不篩選');
+  assert.equal(new URL(page.url()).searchParams.get('pm_q'),'ememory','輸入中網址已更新');
+  await page.waitForFunction(total=>document.querySelectorAll('#patent-maps [data-map-record]:not([hidden])').length<total,all);
+  assert.equal(await shown(),50,'預設列出 50 筆');
+  await page.locator('[data-map-results-more]').click();
+  assert.equal(await shown(),100,'展開到 100 筆');
+  await page.locator('#nvm-map-results li:visible a').nth(74).click();
+  await page.waitForFunction(()=>location.hash.startsWith('#vendor-patent-'));
+  await page.goBack();
+  await page.waitForFunction(()=>!location.hash.startsWith('#vendor-patent-'));
+  assert.equal(await shown(),100,'看完一筆返回後保留已展開的筆數');
+  await query.fill('kilopass'); await query.press('Enter');
+  assert.ok(await shown()<=50,'改變條件後回到預設筆數；Enter 立即篩選');
 }
 const server=await startTestServer(root);
 const browser=await ({chromium,webkit}[engine]).launch();
@@ -429,13 +448,13 @@ try {
     // 舊公報號仍要找得到更正後的案卷，計數依不同公報計算。
     const correctedHits=data[locale].vendors.flatMap(v=>v.families.flatMap(f=>f.patents.filter(p=>p.id==='US10651268B2'||p.correctedFrom?.id==='US10651268B2')));
     const correctedDistinct=new Set(correctedHits.map(p=>p.id)).size;
-    await search.fill('US10651268B2');
+    await typeSearch(search,'US10651268B2');
     assert.equal(await visible(),correctedHits.length,'更正前公報號仍可找到更正後案卷，不漏列');
     assert.ok((await map.locator('#nvm-map-count').innerText()).includes(locale==='en'?`${correctedDistinct} distinct`:`${correctedDistinct} 個不同`),'計數依不同公報計算');
-    await search.fill('eMeMoRy');
+    await typeSearch(search,'eMeMoRy');
     assert.ok(await visible()>=companyRecords.length,'大小寫不影響搜尋，涵蓋 eMemory 與其他提及它的紀錄');
     assert.equal(await map.locator('#vendor-ememory [data-map-record]:visible').count(),companyRecords.length);
-    await search.fill('');
+    await typeSearch(search,'');
     await map.locator('#nvm-map-technology').selectOption('mram');
     // Everspin 另有歸入「NVM (general)」的書目組合，MRAM 筆數改依技術分類推算（與其他篩選一致）。
     assert.equal(await visible(),technologyRecords(locale,'mram'),'MRAM 含主分支新增案卷');
@@ -451,7 +470,7 @@ try {
     await page.goBack();
     await map.locator('#nvm-map-query').waitFor({state:'visible'});
     assert.equal(await map.locator('#nvm-map-technology').inputValue(),'mram','歷史返回保留篩選');
-    await search.fill('找不到的公報-zzzz');
+    await typeSearch(search,'找不到的公報-zzzz');
     assert.equal(await visible(),0);
     assert.ok(await map.locator('#nvm-map-empty').isVisible());
     await map.locator('button[type=reset]').click();
