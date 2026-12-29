@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "2c5d7278e36dcb1d6bc4-106e6f34",
+  "version": "0a556c5281c38ddeda6b-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -190,10 +190,10 @@ self.NVMOfflineManifest = {
   "digests": {
     "404.html": "550f5cc1b1bbfba591f73fe605b75b5d981d15f3db5e4d0bd10e00cf820ede2d",
     "advanced-finfet-gaa-simulator.js": "0b5b73b628b16a4f2759ed79f6a475b2cbf8bc49f054dc2c56800767636378d7",
-    "advanced-packaging-pdks-simulator.js": "acdaf5963b9acfb410fc61bda0e8299729bf61cfe671cc04c87384da8f212828",
+    "advanced-packaging-pdks-simulator.js": "e19502a0bef1eae0d2d9a97df1751d5e4fae8c16850b1ade9707952a9e103778",
     "ai-chiplet-ucie-interconnect-simulator.js": "d8493c6a324c7efed1c80cfa9835f64cb26b34ee977016436bcca8a4965e4f5d",
     "ai-nvm-node.css": "5b48e3edf838929af2c841081564aac19e7d60e22bd430cf8b5469f66a9408af",
-    "ai-nvm-opportunities.html": "a53d64d907c88570743ffe430990e1e93e13ac230125c8c5350b5bf941a3a5dd",
+    "ai-nvm-opportunities.html": "1cdfc288ebffb2c033109a9dad8246624dd28a5bce641e0909ebe770fb46aed4",
     "ai-nvm-tune.css": "93fa9d2a8fc76af79744782454b2e6c828c591edf139516a981bca53db53ae98",
     "ai-nvm.css": "3335132586138697f802591f37045ac545a8345fa499f565cb6d172a1457909a",
     "ai-nvm.js": "a51a6ab74b0e708b54b5d3af200575f275efe0d14e435b02332a300d99cc4654",
@@ -215,7 +215,7 @@ self.NVMOfflineManifest = {
     "automotive-load-dump-clamp-simulator.js": "d301543143dd67c6cd8529b9597a80d4184417d0a442c352bfc59f7f6e9719b6",
     "automotive-mission-profile.js": "e54b5f11a40541ff74966c1d31566b270ad1ce8ab0db8ba15481f0df69139411",
     "automotive-model.js": "91b0a8ef2a623a526d4445caaf8b663c26f8eb15e962c879969cb7975c0c1454",
-    "automotive-nvm.html": "a58aa7f0f1c020b64f6ca31d75e4c66128adf99c25f4757995eeada1d3277d57",
+    "automotive-nvm.html": "49e1fe423a5f3ea973e66fcc65249874b7104e9ff21fe91a37b306724ea0e819",
     "automotive-thermal.js": "66e3e96f7c981406adb1b05c106de454b591b59b41f39b985f7f528ce264ab39",
     "bcd-trimming-simulator.js": "afc42211fa12359c9c7319b9c4f8086887fd1cd6a3d7231a802fbbce11466f6c",
     "briefing/index.html": "baead7f23a0eb53c2ffdcc95d6d0c061efca6c745c570a98ce635de23ce51e09",
@@ -316,11 +316,11 @@ self.NVMOfflineManifest = {
     "pqc-key-storage-simulator.js": "dcd19eda123082f758fe7c7086a723139d997450ea27df9f107efe29b78c138d",
     "pqc-lfi-laser-fault-injection-simulator.js": "592dd415f21d30a1f2bcbe87074ba7d82bbb44c81fe6d37dd152873e87577e0f",
     "pqc-rot-budget-calculator.js": "017e50050a5e79960e5ca00b73f681d3b9bb6f39dd1d5f42a628d35ec1c03b2b",
-    "pqc-rot-dpa-simulator.js": "3e9cf1fb216d12eb51336c74f3e31c1531677b6a47b43946cfcf2eccf35c1a14",
+    "pqc-rot-dpa-simulator.js": "4da9f2136456b17ed5a29d20d9f3cee4ce5eeb01045dccfa8c1c3141bd4466f3",
     "puf-nist-randomness-evaluator.js": "050dc2d14b8fdd162c92c7b2ec5f37e6bc15c46ae55b96e404005b4c3f67e4eb",
     "puf-reconstruction-simulator.js": "f10c68674f36729217a9cedd3df8de674ef900f328984f67ed26fa2777d2c78e",
     "quick-probe.js": "6cf594f222bd4a461b8d389fd0f6083612c99712bc51d65e333b7322e95887db",
-    "rad-hard-nvm-simulator.js": "db5be03b0177e616c44e9dcac2646e862442481502616017061b94fa29093ecf",
+    "rad-hard-nvm-simulator.js": "b7198162f07335d6706ffea22c2a76f0d7f0016c13893a29b8a78d715e629b7b",
     "reading-controls.css": "5fdaf2f82d852d80b0535431d291edadec60b146f8076ba88c209b6966f6dd6a",
     "reading-controls.js": "31ed45e76223dad06c261b6cb792eae26dcb54a5843f4076a5ba41156ae263db",
     "reliability-nvm-model.js": "9a3a0a6efaf84941fed7d88d1c7c42c8f33ba9dd92f5f0452cc43dcc2260aa03",
@@ -331,7 +331,7 @@ self.NVMOfflineManifest = {
     "research.js": "da94952988649b2b9d68f8d8a1399b7e11a61d21ffcc60055d94dbfbd5d16ce9",
     "search-controller.js": "aff68c3e25bb62e17c4026ccd17d17bea702652075f17991aabe9bb1b1f09d1a",
     "secure-storage.html": "a466b51a7151386e3f1d6acd0cb54e963cee90f6281e6fbdbef7ee3251ea2a71",
-    "security-assurance.html": "1d20f56763c99aaebb7093d195792508681cd2d3b07f538e678c4c4ced5ca4b4",
+    "security-assurance.html": "a59310884468be64832d5e68406b2d72cddd05d3da67b33847447a907aab34c2",
     "security-rot-caliptra-opentitan.css": "14bc7bbdfd0a1e399db9369373487acec834ef42d7ae854f6e7aed803657a14d",
     "security-rot-caliptra-opentitan.html": "c96fa2681105b7fb32829df33d74e167bcab5ce66fcdc3fc07e82db539788fa8",
     "site-language.js": "df53242d97788e45a61ea77a45b0f518baeb71ca4596eb61d5e97be977d41184",
@@ -339,7 +339,7 @@ self.NVMOfflineManifest = {
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "4760b719db906d363cd115abb3e96ade3159e9dd7c44d61a717144b0f171acd7",
     "specialty-nvm.css": "594584392b9da5e0c31b88ef06c33e75d53ab5d1975988aa3923857cc3c5c07d",
-    "specialty-nvm.html": "56b9f5963f1256b733a6bf26c891efb04e06c96296edab7c78e20cd5b44db521",
+    "specialty-nvm.html": "0553fda206629c581ca16891310500a00ab04d07f2bc94145da7690f77f3526b",
     "specialty-nvm.js": "169413f960dd92a4bd72a47fbb18d083ea1ae4ca90b01c2af3f5a45064f873af",
     "sram-repair-model.js": "366c04a84d228d736a372308d8adbaf07660683fb6f6d5b453adc5dde8c204a6",
     "sram-repair.css": "fadbdaac73f3921332b45fea1b476cbfbdb36995b2d536d31de2cd3d90dd676c",
@@ -355,7 +355,7 @@ self.NVMOfflineManifest = {
     "surface-radius.css": "77dc7e07f15be8115ed73ff757deb46e947dc7578202cf2e1f96159f884240a1",
     "tddb-weibull-simulator.js": "9a4e24603faa8f629624caa9738de8707f7a6291908e893fca63593ee9d41a78",
     "teaching-model-shared.js": "2fd0e354fcb57fecd742ee9c946f907a06830a91c0b6df35ef1c2f765e7211e4",
-    "technology-comparison.html": "974f88db02efa9f65b00af11fc322d6a733fce531cd437bfff6121e8ae3c4d3a",
+    "technology-comparison.html": "aacae44e1be66fad5ccf435f8bd5cf278d41f92666cbf4438606373e17967f5c",
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "fe61d23beef7b20ba32904ae9d0a2dc4276798d06463defab61e16f32707295f",
@@ -374,5 +374,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44638412
+  "totalBytes": 44638710
 };

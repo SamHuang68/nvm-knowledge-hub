@@ -2796,8 +2796,8 @@
           </div>
 
           <p style="font-size: 13px; line-height: 1.65; color: #0f172a; margin-bottom: 16px;">
-            <span data-lang="zh">記憶體內運算 (Compute-in-Memory, CiM) 透過歐姆定律 (\(I = V \cdot G\)) 與基爾霍夫電流定律 (\(\sum I\))，於突觸交叉陣列原生地完成高維矩陣向量乘加 (MAC)。然而金屬走線寄生電阻引起的 IR-Drop 壓降、突觸材料電導漂移 (\(G(t) = G_0 \cdot t^{-\nu}\)) 與有限 ADC 解析度量化雜訊，會直接侵蝕類比訊噪比 (SNR) 並導致推論精度斷崖式下滑。本工具提供交叉陣列空間熱力圖與能量精度權衡評估。</span>
-            <span data-lang="en">Compute-in-Memory (CiM) leverages Ohm's law (\(I = V \cdot G\)) and Kirchhoff's current law (\(\sum I\)) directly across synaptic crossbar arrays for dense matrix-vector multiplication (MAC). However, metal wire parasitic resistance causes spatial IR-drop degradation, while material conductance drift (\(G(t) = G_0 \cdot t^{-\nu}\)) and finite ADC quantization noise degrade the effective array SNR and neural network inference accuracy. This simulator models crossbar spatial gradients and energy-accuracy tradeoffs.</span>
+            <span data-lang="zh">記憶體內運算 (Compute-in-Memory, CiM) 透過歐姆定律 (I = V &times; G) 與基爾霍夫電流定律 (&sum;I)，於突觸交叉陣列原生地完成高維矩陣向量乘加 (MAC)。然而金屬走線寄生電阻引起的 IR-Drop 壓降、突觸材料電導漂移 (G(t) = G<sub>0</sub> &times; t<sup>&minus;&nu;</sup>) 與有限 ADC 解析度量化雜訊，會直接侵蝕類比訊噪比 (SNR) 並導致推論精度斷崖式下滑。本工具提供交叉陣列空間熱力圖與能量精度權衡評估。</span>
+            <span data-lang="en">Compute-in-Memory (CiM) leverages Ohm's law (I = V &times; G) and Kirchhoff's current law (&sum;I) directly across synaptic crossbar arrays for dense matrix-vector multiplication (MAC). However, metal wire parasitic resistance causes spatial IR-drop degradation, while material conductance drift (G(t) = G<sub>0</sub> &times; t<sup>&minus;&nu;</sup>) and finite ADC quantization noise degrade the effective array SNR and neural network inference accuracy. This simulator models crossbar spatial gradients and energy-accuracy tradeoffs.</span>
           </p>
 
           <!-- 免責橫幅 DISCLAIMER -->
@@ -2819,7 +2819,7 @@
                   <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">突觸儲存介質</span><span data-lang="en">Synaptic Medium</span></th>
                   <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">單元機制與精度</span><span data-lang="en">Cell Mechanism</span></th>
                   <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">光罩道數</span><span data-lang="en">Mask Adders</span></th>
-                  <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">電導漂移係數 (\(\nu\))</span><span data-lang="en">Drift Coeff (\(\nu\))</span></th>
+                  <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">電導漂移係數 (&nu;)</span><span data-lang="en">Drift Coeff (&nu;)</span></th>
                   <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">典型開關比</span><span data-lang="en">On/Off Ratio</span></th>
                   <th scope="col" style="padding: 8px 10px; text-align: left; color: #475569;"><span data-lang="zh">核心優勢與適用場景</span><span data-lang="en">Key Advantage</span></th>
                 </tr>

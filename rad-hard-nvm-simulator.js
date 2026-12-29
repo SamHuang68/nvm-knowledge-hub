@@ -267,6 +267,8 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
   const ctx = labelledContext(canvas);
   if (!ctx) return;
 
+  // 劑量軸平時到 1000 krad；木星情境（2500 krad）才放寬，避免平時的低劑量細節被壓縮。
+  const doseAxisMax = metrics.inputs.tidDoseKrad > 1000 ? 2500 : 1000;
   const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 3) : 1;
   const techs = mode === 'tid_dose_sweep' ? [
     { key: 'antifuse_ohmic', color: '#059669', label: chartText('AntiFuse (Ohmic Invariant)', 'AntiFuse（歐姆特性不變）') },
@@ -344,8 +346,8 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
   ctx.fillStyle = '#475569';
 
   if (mode === 'tid_dose_sweep') {
-    // Mode 1: TID Dose (0 to 1000 krad) vs Remaining Sense Margin (0 to 500 mV)
-    const dMax = 1000; // krad(Si)
+    // Mode 1: TID Dose vs Remaining Sense Margin (0 to 500 mV)
+    const dMax = doseAxisMax; // krad(Si)
     const mMax = 500; // mV
 
     // Y Axis Ticks
@@ -467,7 +469,7 @@ export function drawRadCanvas(canvas, metrics, mode = 'tid_dose_sweep', hoverPos
     // Probe readout badge
     let probeText = '';
     if (mode === 'tid_dose_sweep') {
-      const probeDose = ratioX * 1000;
+      const probeDose = ratioX * doseAxisMax;
       const probeRes = calculateRadMetrics({ presetKey: metrics.preset.id, techKey: metrics.tech.id, tidDoseKrad: probeDose, heavyIonLet: 65 });
       probeText = `Dose: ${probeDose.toFixed(0)} krad | Margin: ${probeRes.remainingMarginMv.toFixed(1)} mV`;
     } else {
