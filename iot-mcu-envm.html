@@ -1530,8 +1530,8 @@
                     <span data-lang="zh">CAM 硬體比對槽位數：</span><span data-lang="en">CAM ENTRY SLOTS:</span>
                   </label>
                   <select id="patch-cam-select" aria-label="CAM Entry Slots" data-aria-en="CAM Entry Slots" data-aria-zh="CAM 硬體比對槽位數" style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #0f172a; background: #f8fafc;">
-                    <option value="8" data-zh="8 筆（面積極小）">8 Entries (Ultra-Low Area)</option>
-                    <option value="16" selected data-zh="16 筆（標準 MCU）">16 Entries (Standard MCU)</option>
+                    <option value="8" selected data-zh="8 筆（面積極小）">8 Entries (Ultra-Low Area)</option>
+                    <option value="16" data-zh="16 筆（標準 MCU）">16 Entries (Standard MCU)</option>
                     <option value="32" data-zh="32 筆（加大型閘道器）">32 Entries (Extended Gateway)</option>
                     <option value="64" data-zh="64 筆（車用級）">64 Entries (Automotive Grade)</option>
                   </select>
@@ -1539,16 +1539,16 @@
                 <div>
                   <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                     <span><span data-lang="zh">CPU 時脈頻率：</span><span data-lang="en">CLOCK FREQ:</span></span>
-                    <span id="patch-clock-val" style="color: #047857; font-weight: 700;">48 MHz</span>
+                    <span id="patch-clock-val" style="color: #047857; font-weight: 700;">16 MHz</span>
                   </div>
-                  <input type="range" id="patch-clock-slider" min="4" max="160" step="4" value="48" aria-label="CPU Clock Frequency" data-aria-en="CPU Clock Frequency" data-aria-zh="CPU 時脈頻率" aria-valuetext="48 MHz" style="width: 100%; accent-color: #059669; cursor: pointer;">
+                  <input type="range" id="patch-clock-slider" min="4" max="160" step="4" value="16" aria-label="CPU Clock Frequency" data-aria-en="CPU Clock Frequency" data-aria-zh="CPU 時脈頻率" aria-valuetext="16 MHz" style="width: 100%; accent-color: #059669; cursor: pointer;">
                 </div>
                 <div>
                   <div style="display: flex; justify-content: space-between; font: 600 12px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; color: #475569; margin-bottom: 4px;">
                     <span><span data-lang="zh">核心供電電壓 VDD：</span><span data-lang="en">CORE VDD:</span></span>
-                    <span id="patch-volt-val" style="color: #047857; font-weight: 700;">1.2 V</span>
+                    <span id="patch-volt-val" style="color: #047857; font-weight: 700;">0.6 V</span>
                   </div>
-                  <input type="range" id="patch-volt-slider" min="0.5" max="3.3" step="0.1" value="1.2" aria-label="Core Supply Voltage Vdd" data-aria-en="Core Supply Voltage Vdd" data-aria-zh="核心供電電壓 VDD" aria-valuetext="1.2 V" style="width: 100%; accent-color: #059669; cursor: pointer;">
+                  <input type="range" id="patch-volt-slider" min="0.5" max="3.3" step="0.1" value="0.6" aria-label="Core Supply Voltage Vdd" data-aria-en="Core Supply Voltage Vdd" data-aria-zh="核心供電電壓 VDD" aria-valuetext="0.6 V" style="width: 100%; accent-color: #059669; cursor: pointer;">
                 </div>
               </div>
 
