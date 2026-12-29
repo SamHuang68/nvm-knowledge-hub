@@ -277,7 +277,7 @@ export class SupplyChainTrojanPemSimulator {
               <span style="font-weight: 600;"><span data-lang="zh">頂層/背面金屬主動遮蔽強度</span><span data-lang="en">Active Shield Attenuation</span></span>
               <span id="trojan-val-shield" style="color: #7e22ce; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-weight: 700;">45 dB</span>
             </div>
-            <input type="range" id="trojan-slide-shield" min="0" max="60" step="2" value="${this.state.opticalShieldDb}" aria-label="Shield Attenuation" data-aria-en="Shield Attenuation" data-aria-zh="金屬主動遮蔽強度" style="width: 100%; accent-color: #9333ea;">
+            <input type="range" id="trojan-slide-shield" min="0" max="60" step="1" value="${this.state.opticalShieldDb}" aria-label="Shield Attenuation" data-aria-en="Shield Attenuation" data-aria-zh="金屬主動遮蔽強度" style="width: 100%; accent-color: #9333ea;">
             <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6b7280;">
               <span><span data-lang="zh">0 dB (無屏蔽)</span><span data-lang="en">0 dB (None)</span></span>
               <span><span data-lang="zh">60 dB (軍規屏蔽網)</span><span data-lang="en">60 dB (Mil-Shield)</span></span>
