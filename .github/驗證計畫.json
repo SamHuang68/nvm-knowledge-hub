@@ -2,65 +2,11 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "2d0680e21c5d11d2bcb304d6df4898c8da260708",
+  "baseCommit": "c58fb227ad10cd250f925748ec41bd81fc887404",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
-    {
-      "id": "JS 語法",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-js-syntax.mjs"
-      ],
-      "targets": [
-        "scripts/check-js-syntax.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "scripts/check-js-syntax.mjs"
-      ],
-      "reason": "改過的程式都能通過語法解析。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "物理模型",
-      "kind": "command",
-      "command": [
-        "node",
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "targets": [
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "reason": "顯示與圖表改寫後，模型計算仍正確。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 120
-    },
     {
       "id": "已撤回說法",
       "kind": "command",
@@ -72,19 +18,13 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "scripts/check-retired-claims.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "scripts/check-retired-claims.mjs"
       ],
       "reason": "改過的頁面沒有帶回已撤回的說法。",
       "prepare": [
@@ -103,19 +43,13 @@
         "scripts/check-bilingual-purity.mjs"
       ],
       "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "scripts/check-bilingual-purity.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "scripts/check-bilingual-purity.mjs"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -134,81 +68,19 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "scripts/quick-a11y-check.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "scripts/quick-a11y-check.mjs"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 120
-    },
-    {
-      "id": "CiM 判讀與導覽",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "targets": [
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "reason": "公式改寫後，AI 頁的控制、匯出與導覽不變。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "工具匯出與互動",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證審查匯出修正.mjs"
-      ],
-      "targets": [
-        "scripts/驗證審查匯出修正.mjs"
-      ],
-      "changes": [
-        "pqc-rot-dpa-simulator.js",
-        "security-assurance.html"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "pqc-rot-dpa-simulator.js",
-        "scripts/test-server.mjs",
-        "scripts/驗證審查匯出修正.mjs",
-        "security-assurance.html"
-      ],
-      "reason": "雜訊滑桿改刻度後，匯出的條件與畫面相同。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
     },
     {
       "id": "模型數值複製",
@@ -221,30 +93,18 @@
         "scripts/驗證模型數值複製.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
         "scripts/test-server.mjs",
-        "scripts/驗證模型數值複製.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "scripts/驗證模型數值複製.mjs"
       ],
-      "reason": "情境值改變後，複製的數值與畫面相同。",
+      "reason": "開頁值改變後，複製的數值與畫面相同。",
       "prepare": [
         "node",
         "browser"
@@ -252,26 +112,53 @@
       "timeoutSeconds": 300
     },
     {
-      "id": "最新模型匯出",
+      "id": "模型曲線與匯出",
       "kind": "command",
       "command": [
         "node",
-        "scripts/驗證最新模型匯出.mjs"
+        "scripts/驗證模型曲線與匯出.mjs"
       ],
       "targets": [
-        "scripts/驗證最新模型匯出.mjs"
+        "scripts/驗證模型曲線與匯出.mjs"
       ],
       "changes": [
-        "specialty-nvm.html"
+        "iot-mcu-envm.html"
       ],
       "inputs": [
+        "iot-mcu-envm.html",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/驗證最新模型匯出.mjs",
-        "specialty-nvm.html"
+        "scripts/驗證模型曲線與匯出.mjs"
       ],
-      "reason": "特殊製程的模型匯出仍正確。",
+      "reason": "IoT 模型的曲線、鍵盤操作與匯出仍正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "穿隧模型契約",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證穿隧與高溫模型契約.mjs"
+      ],
+      "targets": [
+        "scripts/驗證穿隧與高溫模型契約.mjs"
+      ],
+      "changes": [
+        "memory-physics.html"
+      ],
+      "inputs": [
+        "memory-physics.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證穿隧與高溫模型契約.mjs"
+      ],
+      "reason": "穿隧模型的範圍、情境與輸出仍正確。",
       "prepare": [
         "node",
         "browser"
@@ -289,61 +176,18 @@
         "scripts/verify-simulator-bilingual.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
         "scripts/test-server.mjs",
-        "scripts/verify-simulator-bilingual.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "scripts/verify-simulator-bilingual.mjs"
       ],
       "reason": "試算器中英文切換與輸出仍正確。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "安全頁語系",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-security-assurance-locale.mjs"
-      ],
-      "targets": [
-        "scripts/verify-security-assurance-locale.mjs"
-      ],
-      "changes": [
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "security-assurance.html"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "scripts/test-server.mjs",
-        "scripts/verify-security-assurance-locale.mjs",
-        "security-assurance.html"
-      ],
-      "reason": "安全確證頁的中英文內容仍正確。",
       "prepare": [
         "node",
         "browser"
@@ -362,22 +206,18 @@
         "scripts/check-chart-text.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "security-assurance.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
+        "iot-mcu-envm.html",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
-        "rad-hard-nvm-simulator.js",
         "scripts/check-chart-text.mjs",
-        "scripts/test-server.mjs",
-        "security-assurance.html",
-        "technology-comparison.html"
+        "scripts/test-server.mjs"
       ],
-      "reason": "輻射圖橫軸放寬後，圖表文字沒有重疊或溢出。",
+      "reason": "開頁值改變後，圖表文字沒有重疊或溢出。",
       "prepare": [
         "node",
         "browser"
@@ -396,27 +236,15 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "pqc-rot-dpa-simulator.js",
-        "rad-hard-nvm-simulator.js",
-        "scripts/build-offline-manifest.mjs",
-        "security-assurance.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html",
+        "memory-physics.html",
+        "scripts/build-offline-manifest.mjs"
       ],
       "reason": "改過的檔案都已收進離線清單。",
       "prepare": [

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "0a556c5281c38ddeda6b-106e6f34",
+  "version": "bd7478edc1f04af56175-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -274,7 +274,7 @@ self.NVMOfflineManifest = {
     "hybrid-bonding-tsv-kgd-simulator.js": "88dd611d489942412dfaaa3d453b4d0fe04d3c2d311916c1c3fa114520a6a93f",
     "index.html": "eb4dfc805e33af8450ef8fd33e304b92e804b30cd9e04a653c09267e6a9549ef",
     "iot-energy-tradeoff-calculator.js": "18b3c027b9eab6498c8a9148e7ae327516bc1904a205afb68771ca3eaaf56259",
-    "iot-mcu-envm.html": "aba1ffe5ef44471bc192e0bd45293c144cf10cc563cb11c81705ee18db17d16c",
+    "iot-mcu-envm.html": "a2ad590e6946ff0d677091fe042bcfdae7c35de55f587e3bc804f2bdbec823fa",
     "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
     "iot-page-navigation.js": "4f267fc1e9a9721109aa9e3b60a1443666815da8956dd4698a371abf91ac64fa",
     "iot-subthreshold-ser-simulator.js": "06f1cb1101b8d4a895b3daa2ec050150dce7f87587e6f549fabc138e43e270f3",
@@ -291,7 +291,7 @@ self.NVMOfflineManifest = {
     "memory-evidence.html": "88e0f5c335c7295cc3f0879f9023e953943204a3011e5b96bd59fbaf01085a99",
     "memory-physics-contrast.css": "23824057c546cdd749c60300abcfc1201dc1f4edaaae5e7bb9fb9d26f9a812ea",
     "memory-physics-navigation.js": "b8f3a5e7645273ba7f558e13f8071f1291e3784174b069c297ca9e982f36d755",
-    "memory-physics.html": "71a90000bd1a65e7dd3b17d67e110273cd97ee6d888a87c635140c5b2f2b0fd1",
+    "memory-physics.html": "d16b280cdad83fcfaa509f98b7e14906ab047cb67390be050419814d9b9b04d3",
     "model-boundaries.css": "acceac993a2f5914ab2f515b043c1731b8e93e48a9f95bf82066d2f215f23cbe",
     "named-comparison.css": "81746549aa6dd0a855ae0be5730cd691085d355f8f4dae5650db8f0ee895401f",
     "nanosheet-bspdn-nvm-simulator.js": "551b9792beab05080b6a8ff721d14733e21ccf2de0a618bd82f2371589a0e679",
