@@ -617,6 +617,41 @@
     }
     #cam-patch-timing-model th, #cam-patch-timing-model td { padding: 12px; border-bottom: 1px solid #cbd5e1; vertical-align: top; }
     #cam-patch-timing-model th { background: #e2e8f0; }
+    /* 向量修補 CAM 路徑圖；用 id 提高權重，蓋過全站 SVG 文字色 */
+    #camCanvas{container-type:inline-size;--c-ink:#18394f;--c-muted:#526579;--c-teal:#006667;--c-blue:#2f607f;--c-zone:#f1f6f7;--c-sel:#e9f4f3;color:var(--c-ink)}
+    .cam-draw{overflow-x:auto;padding:16px;border:1px solid #cfdee3;border-radius:4px;background:#fff}
+    #camCanvas svg{display:block;width:100%;height:auto;overflow:visible}
+    #camCanvas svg text{stroke:none;fill:var(--c-ink);font-size:12.5px;font-weight:400}
+    #camCanvas svg .t13{font-size:13px;font-weight:500}#camCanvas svg .t14{font-size:14px;font-weight:600}#camCanvas svg .t15{font-size:15px;font-weight:600}
+    #camCanvas svg .mono{font-family:IBM Plex Mono,Consolas,Menlo,Noto Sans TC,PingFang TC,Microsoft JhengHei,monospace}
+    #camCanvas svg .b{font-weight:600}#camCanvas svg .m{text-anchor:middle}#camCanvas svg .e{text-anchor:end}
+    #camCanvas svg .cb{fill:var(--c-blue)}#camCanvas svg .ct{fill:var(--c-teal)}#camCanvas svg .cm{fill:var(--c-muted)}
+    #camCanvas svg .tg{font-size:12px}#camCanvas svg .inv{fill:#fff;font-weight:600}
+    #camCanvas[data-state=miss] .on-hit,#camCanvas[data-state=hit] .on-miss{display:none}
+    #camCanvas .box{fill:#fff;stroke:var(--c-ink);stroke-width:1.5}
+    #camCanvas .slot{fill:var(--c-zone);stroke:none}#camCanvas[data-state=hit] .slot.hot{fill:var(--c-sel);stroke:var(--c-teal);stroke-width:2}
+    #camCanvas .mux{fill:var(--c-zone);stroke:var(--c-ink);stroke-width:2;stroke-linejoin:round}
+    #camCanvas .contact{fill:none;stroke:var(--c-ink);stroke-width:1.5}#camCanvas .pin{fill:#fff;stroke:var(--c-ink);stroke-width:1.5}#camCanvas .node{fill:var(--c-teal)}
+    #camCanvas .lever{stroke:var(--c-teal);stroke-width:3;stroke-linecap:round;transition:transform .25s ease-out}
+    #camCanvas .lever.d{transform-origin:646px 100px}#camCanvas .lever.m{transform-origin:144px 368px}
+    #camCanvas[data-state=miss] .lever.d{transform:rotate(-27.2deg) scaleX(1.125)}#camCanvas[data-state=hit] .lever.d{transform:rotate(27.2deg) scaleX(1.125)}
+    #camCanvas[data-state=miss] .lever.m{transform:rotate(49.9deg) scaleY(1.554)}#camCanvas[data-state=hit] .lever.m{transform:rotate(-49.9deg) scaleY(1.554)}
+    #camCanvas .rl{fill:none;stroke:var(--c-teal);stroke-width:3}#camCanvas .rh{fill:var(--c-teal);stroke:none}
+    #camCanvas[data-state=miss] .route.hit .rl,#camCanvas[data-state=hit] .route.miss .rl{stroke:var(--c-muted);stroke-width:1.5;stroke-dasharray:5 4}
+    #camCanvas[data-state=miss] .route.hit .rh,#camCanvas[data-state=hit] .route.miss .rh{fill:var(--c-muted)}
+    #camCanvas[data-state=miss] svg .lh,#camCanvas[data-state=hit] svg .lm{fill:var(--c-muted);font-weight:400}
+    #camCanvas[data-state=miss] svg .lm,#camCanvas[data-state=hit] svg .lh{fill:var(--c-teal);font-weight:600}
+    #camCanvas[data-state=miss] .dst.miss,#camCanvas[data-state=hit] .dst.hit{stroke:var(--c-teal);stroke-width:3;fill:var(--c-sel)}
+    #camCanvas .ctl{fill:none;stroke:var(--c-blue);stroke-width:1.5}
+    #camCanvas .tagon{fill:var(--c-teal)}#camCanvas .tagoff{fill:#fff;stroke:var(--c-muted);stroke-width:1}
+    #camCanvas .lgt{fill:none;stroke:var(--c-teal);stroke-width:3}#camCanvas .lgth{fill:var(--c-teal)}#camCanvas .lgo{fill:none;stroke:var(--c-muted);stroke-width:1.5;stroke-dasharray:5 4}#camCanvas .lgoh{fill:var(--c-muted)}
+    .cam-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.5}
+    #camCanvas .cam-legend li{font-size:13px;line-height:1.5;display:inline-flex;align-items:center;gap:8px;margin:0}#camCanvas .cam-legend svg{width:34px;height:18px;flex:none}
+    .cam-bound{margin:10px 0 0;font-size:13px;line-height:1.65;max-width:104ch}
+    #camCanvas svg.desk{display:none}#camCanvas svg.mob{min-width:240px;max-width:420px;margin:0 auto}
+    @container (min-width:940px){#camCanvas svg.desk{display:block}#camCanvas svg.mob{display:none}}
+    @container (max-width:480px){.cam-draw{padding:0;border:0;background:none}}
+    @media (prefers-reduced-motion:reduce){#camCanvas .lever{transition:none}}
     #cam-patch-table-scroll:focus-visible { outline: 3px solid #006667; outline-offset: 3px; }
     @media (max-width: 620px) {
       #cam-patch-timing-model { padding: 12px !important; }
@@ -1473,11 +1508,64 @@
               <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                 <span class="meta-code" style="color: #785021;"><span data-lang="en">BUS SNOOP &amp; REDIRECTION EMULATOR</span><span data-lang="zh">匯流排監聽與重新導向模擬器</span></span>
                 <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;">
-                  <span class="meta-code" style="color: #334155;">PC: <b id="camStatusPc" style="color:#b45309;">0x0800_1240</b></span>
+                  <span class="meta-code" style="color: #334155;"><span data-lang="en">EFFECTIVE FETCH ADDRESS:</span><span data-lang="zh">實際取指位址：</span> <b id="camStatusPc" style="color:#b45309;text-transform:none;">0x0800_1240</b></span>
                   <span class="meta-code" style="color: #334155;"><span data-lang="en">STATE:</span><span data-lang="zh">狀態：</span> <b id="camOtpState" style="color:#785021;"><span data-lang="en">IDLE / MONITORING</span><span data-lang="zh">閒置／監控中</span></b></span>
                 </div>
               </div>
-              <p id="iotCamResult" class="model-boundary" aria-live="polite"></p><div class="hub-swipe" style="--swipe-w:560px"><canvas id="camCanvas" role="img" aria-label="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-en="Vector Patch CAM Hardware Redirection Simulation Canvas" data-aria-zh="向量修補 CAM 硬體重定向模擬畫布" tabindex="0" aria-describedby="iotCamResult" width="560" height="170" style="width: 100%; height: auto; background: #f8fafc; border-radius: 4px; border: 1px solid #f1f5f9; display: block;"></canvas></div>
+              <p id="iotCamResult" class="model-boundary" aria-live="polite"></p><div id="camCanvas" class="cam-figure" data-state="miss"><div class="cam-draw" tabindex="0" role="group" aria-label="CAM patch path figure" data-aria-en="CAM patch path figure" data-aria-zh="CAM 補丁路徑圖"><svg class="desk" viewBox="0 0 1084 416" role="img" focusable="false" data-engineering-palette aria-label="CAM miss: the CPU sends fetch address 0x0800_1240, no CAM slot matches, and the MUX connects to Flash for the original instruction; the OTP patch path is not selected" data-aria-zh="CAM 未命中：CPU 送出取指位址 0x0800_1240，CAM 沒有相符槽位，MUX 接到 Flash，取得原始指令；OTP 補丁路徑未選取" data-aria-en="CAM miss: the CPU sends fetch address 0x0800_1240, no CAM slot matches, and the MUX connects to Flash for the original instruction; the OTP patch path is not selected">
+<g class="route always"><path class="rl" d="M186 100H614"/><path class="rh" d="M624 100l-11 -6v12z"/></g>
+<circle class="node" cx="306" cy="100" r="4.5"/>
+<text x="326" y="88" class="t13 ct" data-lang="zh">送出取指位址</text><text x="326" y="88" class="t13 ct" data-lang="en">Sends fetch address</text>
+<path class="ctl" d="M306 100V187"/><path class="ctl" d="M301.5 179L306 187L310.5 179"/>
+<text x="318" y="150" class="cb" data-lang="zh">比對</text><text x="318" y="150" class="cb" data-lang="en">Compare</text>
+<rect class="box" x="1" y="50" width="184" height="100" rx="4"/>
+<text x="17" y="78" class="t15" data-lang="zh">CPU 取指</text><text x="17" y="78" class="t15" data-lang="en">CPU fetch</text><text x="17" y="102" data-lang="zh">取指位址 PC</text><text x="17" y="102" data-lang="en">Fetch address PC</text><text x="17" y="128" class="mono t14">0x0800_1240</text>
+<rect class="box" x="226" y="188" width="334" height="226" rx="4"/>
+<text x="242" y="214" class="t15" data-lang="zh">CAM 比對</text><text x="242" y="214" class="t15" data-lang="en">CAM match</text><text x="544" y="214" class="e cm" data-lang="zh">各槽平行比對</text><text x="544" y="214" class="e cm" data-lang="en">Slots compared in parallel</text>
+<rect class="slot" x="238" y="226" width="310" height="26"/><text x="248" y="243.5" class="mono">SLOT #0</text><text x="334" y="243.5" class="mono">0x0800_1000</text><text x="538" y="243.5" class="e cm" data-lang="zh">不符</text><text x="538" y="243.5" class="e cm" data-lang="en">Differs</text><rect class="slot hot" x="238" y="256" width="310" height="26"/><text x="248" y="273.5" class="mono b">SLOT #1</text><g class="on-miss"><text x="538" y="273.5" class="e cm" data-lang="zh">未命中</text><text x="538" y="273.5" class="e cm" data-lang="en">Miss</text></g><g class="on-hit"><text x="334" y="273.5" class="ct b" data-lang="zh">等於 PC</text><text x="334" y="273.5" class="ct b" data-lang="en">Equals PC</text><text x="538" y="273.5" class="e ct b" data-lang="zh">命中</text><text x="538" y="273.5" class="e ct b" data-lang="en">Hit</text></g><rect class="slot" x="238" y="286" width="310" height="26"/><text x="248" y="303.5" class="mono">SLOT #2</text><text x="334" y="303.5" class="mono">0x0800_1100</text><text x="538" y="303.5" class="e cm" data-lang="zh">不符</text><text x="538" y="303.5" class="e cm" data-lang="en">Differs</text><rect class="slot" x="238" y="316" width="310" height="26"/><text x="248" y="333.5" class="mono">SLOT #3</text><text x="334" y="333.5" class="mono">0x0800_1180</text><text x="538" y="333.5" class="e cm" data-lang="zh">不符</text><text x="538" y="333.5" class="e cm" data-lang="en">Differs</text><rect class="slot" x="238" y="346" width="310" height="26"/><text x="248" y="363.5" class="mono">SLOT #4</text><text x="334" y="363.5" class="mono">0x0800_1200</text><text x="538" y="363.5" class="e cm" data-lang="zh">不符</text><text x="538" y="363.5" class="e cm" data-lang="en">Differs</text><rect class="slot" x="238" y="376" width="310" height="26"/><text x="248" y="393.5" class="mono">SLOT #5</text><text x="334" y="393.5" class="mono">0x0800_1280</text><text x="538" y="393.5" class="e cm" data-lang="zh">不符</text><text x="538" y="393.5" class="e cm" data-lang="en">Differs</text>
+<path class="ctl" d="M560 300H682V153"/><path class="ctl" d="M677.5 158L682 150L686.5 158"/>
+<text x="572" y="322" class="cb" data-lang="zh">比對結果</text><text x="572" y="322" class="cb" data-lang="en">Match result</text>
+<g class="on-miss"><text x="572" y="340" class="cb b" data-lang="zh">未命中</text><text x="572" y="340" class="cb b" data-lang="en">Miss</text></g><g class="on-hit"><text x="572" y="340" class="cb b" data-lang="zh">命中</text><text x="572" y="340" class="cb b" data-lang="en">Hit</text></g>
+<path class="mux" d="M625 66L741 32V168L625 134Z"/>
+<text x="683" y="24" class="m t15" data-lang="zh">MUX 轉向</text><text x="683" y="24" class="m t15" data-lang="en">MUX redirect</text>
+<path class="contact" d="M716 64H741M716 136H741M625 100H646"/>
+<line class="lever d" x1="646" y1="100" x2="716" y2="100"/>
+<circle class="pin" cx="646" cy="100" r="4.5"/><circle class="pin" cx="716" cy="64" r="4.5"/><circle class="pin" cx="716" cy="136" r="4.5"/>
+<g class="route miss"><path class="rl" d="M742 64H862"/><path class="rh" d="M872 64l-11 -6v12z"/></g>
+<g class="route hit"><path class="rl" d="M742 136H796V300H862"/><path class="rh" d="M872 300l-11 -6v12z"/></g>
+<text x="754" y="52" class="t13 lm" data-lang="zh">未命中：讀 Flash</text><text x="754" y="52" class="t13 lm" data-lang="en">Miss: read Flash</text>
+<text x="810" y="196" class="t13 lh" data-lang="zh">命中：讀 OTP 補丁</text><text x="810" y="196" class="t13 lh" data-lang="en">Hit: read OTP patch</text>
+<rect class="box dst miss" x="873" y="10" width="210" height="108" rx="4"/>
+<text x="889" y="38" class="t15">Flash</text><text x="889" y="62" data-lang="zh">原始指令</text><text x="889" y="62" data-lang="en">Original instruction</text><text x="889" y="86" class="mono t14">0x0800_1240</text><g class="on-miss"><rect class="tagon" x="975" y="20" width="98" height="22" rx="3"/><text x="1024" y="35.5" class="m inv tg" data-lang="zh">目前來源</text><text x="1024" y="35.5" class="m inv tg" data-lang="en">Current source</text></g><g class="on-hit"><rect class="tagoff" x="975" y="20" width="98" height="22" rx="3"/><text x="1024" y="35.5" class="m cm tg" data-lang="zh">未選取</text><text x="1024" y="35.5" class="m cm tg" data-lang="en">Not selected</text></g>
+<rect class="box dst hit" x="873" y="246" width="210" height="108" rx="4"/>
+<text x="889" y="274" class="t15" data-lang="zh">OTP 補丁</text><text x="889" y="274" class="t15" data-lang="en">OTP patch</text><text x="889" y="298" data-lang="zh">補丁向量</text><text x="889" y="298" data-lang="en">Patch vector</text><text x="889" y="322" class="mono t14">0x0800_FF00</text><g class="on-hit"><rect class="tagon" x="975" y="256" width="98" height="22" rx="3"/><text x="1024" y="271.5" class="m inv tg" data-lang="zh">目前來源</text><text x="1024" y="271.5" class="m inv tg" data-lang="en">Current source</text></g><g class="on-miss"><rect class="tagoff" x="975" y="256" width="98" height="22" rx="3"/><text x="1024" y="271.5" class="m cm tg" data-lang="zh">未選取</text><text x="1024" y="271.5" class="m cm tg" data-lang="en">Not selected</text></g>
+</svg>
+<svg class="mob" viewBox="0 0 288 560" role="img" focusable="false" data-engineering-palette aria-label="CAM miss: the CPU sends fetch address 0x0800_1240, no CAM slot matches, and the MUX connects to Flash for the original instruction; the OTP patch path is not selected" data-aria-zh="CAM 未命中：CPU 送出取指位址 0x0800_1240，CAM 沒有相符槽位，MUX 接到 Flash，取得原始指令；OTP 補丁路徑未選取" data-aria-en="CAM miss: the CPU sends fetch address 0x0800_1240, no CAM slot matches, and the MUX connects to Flash for the original instruction; the OTP patch path is not selected">
+<rect class="box" x="1" y="1" width="286" height="58" rx="4"/>
+<text x="13" y="24" class="t14" data-lang="zh">CPU 取指</text><text x="13" y="24" class="t14" data-lang="en">CPU fetch</text><text x="13" y="46" data-lang="zh">取指位址 PC</text><text x="13" y="46" data-lang="en">Fetch address PC</text><text x="275" y="46" class="mono t13 e">0x0800_1240</text>
+<g class="route always"><path class="rl" d="M20 60V330H144V344"/><path class="rh" d="M144 354l-6 -11h12z"/></g>
+<circle class="node" cx="20" cy="96" r="4"/>
+<path class="ctl" d="M20 96H87"/><path class="ctl" d="M79 91.5L87 96L79 100.5"/>
+<text x="27" y="88" class="cb" data-lang="zh">比對</text><text x="27" y="88" class="cb" data-lang="en">Compare</text>
+<rect class="box" x="88" y="74" width="199" height="230" rx="4"/>
+<text x="100" y="97" class="t14" data-lang="zh">CAM 比對</text><text x="100" y="97" class="t14" data-lang="en">CAM match</text><text x="100" y="115" class="cm" data-lang="zh">各槽平行比對</text><text x="100" y="115" class="cm" data-lang="en">Slots compared in parallel</text>
+<rect class="slot" x="96" y="124" width="183" height="25"/><text x="106" y="141" class="mono">#0</text><text x="134" y="141" class="mono">0x0800_1000</text><text x="269" y="141" class="e cm" data-lang="zh">不符</text><text x="269" y="141" class="e cm" data-lang="en">Differs</text><rect class="slot hot" x="96" y="153" width="183" height="25"/><text x="106" y="170" class="mono b">#1</text><g class="on-miss"><text x="269" y="170" class="e cm" data-lang="zh">未命中</text><text x="269" y="170" class="e cm" data-lang="en">Miss</text></g><g class="on-hit"><text x="134" y="170" class="ct b" data-lang="zh">等於 PC</text><text x="134" y="170" class="ct b" data-lang="en">Equals PC</text><text x="269" y="170" class="e ct b" data-lang="zh">命中</text><text x="269" y="170" class="e ct b" data-lang="en">Hit</text></g><rect class="slot" x="96" y="182" width="183" height="25"/><text x="106" y="199" class="mono">#2</text><text x="134" y="199" class="mono">0x0800_1100</text><text x="269" y="199" class="e cm" data-lang="zh">不符</text><text x="269" y="199" class="e cm" data-lang="en">Differs</text><rect class="slot" x="96" y="211" width="183" height="25"/><text x="106" y="228" class="mono">#3</text><text x="134" y="228" class="mono">0x0800_1180</text><text x="269" y="228" class="e cm" data-lang="zh">不符</text><text x="269" y="228" class="e cm" data-lang="en">Differs</text><rect class="slot" x="96" y="240" width="183" height="25"/><text x="106" y="257" class="mono">#4</text><text x="134" y="257" class="mono">0x0800_1200</text><text x="269" y="257" class="e cm" data-lang="zh">不符</text><text x="269" y="257" class="e cm" data-lang="en">Differs</text><rect class="slot" x="96" y="269" width="183" height="25"/><text x="106" y="286" class="mono">#5</text><text x="134" y="286" class="mono">0x0800_1280</text><text x="269" y="286" class="e cm" data-lang="zh">不符</text><text x="269" y="286" class="e cm" data-lang="en">Differs</text>
+<path class="ctl" d="M256 304V386H203"/><path class="ctl" d="M209 381.5L201 386L209 390.5"/>
+<g class="on-miss"><text x="249" y="340" class="cb b e" data-lang="zh">未命中</text><text x="249" y="340" class="cb b e" data-lang="en">Miss</text></g><g class="on-hit"><text x="249" y="340" class="cb b e" data-lang="zh">命中</text><text x="249" y="340" class="cb b e" data-lang="en">Hit</text></g><path class="mux" d="M108 355H180L218 419H70Z"/>
+<text x="1" y="382" class="t14">MUX</text><text x="1" y="400" data-lang="zh">轉向</text><text x="1" y="400" data-lang="en">redirect</text>
+<path class="contact" d="M100 405V419M188 405V419M144 355V368"/>
+<line class="lever m" x1="144" y1="368" x2="144" y2="405"/>
+<circle class="pin" cx="144" cy="368" r="4"/><circle class="pin" cx="100" cy="405" r="4"/><circle class="pin" cx="188" cy="405" r="4"/>
+<g class="route miss"><path class="rl" d="M100 420V450"/><path class="rh" d="M100 460l-6 -11h12z"/></g>
+<g class="route hit"><path class="rl" d="M188 420V450"/><path class="rh" d="M188 460l-6 -11h12z"/></g>
+<text x="90" y="443" class="t13 lm e" data-lang="zh">未命中</text><text x="90" y="443" class="t13 lm e" data-lang="en">Miss</text><text x="198" y="443" class="t13 lh" data-lang="zh">命中</text><text x="198" y="443" class="t13 lh" data-lang="en">Hit</text>
+<rect class="box dst miss" x="1" y="461" width="137" height="98" rx="4"/>
+<rect class="box dst hit" x="150" y="461" width="137" height="98" rx="4"/>
+<text x="11" y="483" class="t14">Flash</text><text x="11" y="502" data-lang="zh">原始指令</text><text x="11" y="502" data-lang="en">Original instruction</text><text x="11" y="521" class="mono t13">0x0800_1240</text><g class="on-miss"><rect class="tagon" x="11" y="529" width="100" height="22" rx="3"/><text x="61" y="544.5" class="m inv tg" data-lang="zh">目前來源</text><text x="61" y="544.5" class="m inv tg" data-lang="en">Current source</text></g><g class="on-hit"><rect class="tagoff" x="11" y="529" width="100" height="22" rx="3"/><text x="61" y="544.5" class="m cm tg" data-lang="zh">未選取</text><text x="61" y="544.5" class="m cm tg" data-lang="en">Not selected</text></g>
+<text x="160" y="483" class="t14" data-lang="zh">OTP 補丁</text><text x="160" y="483" class="t14" data-lang="en">OTP patch</text><text x="160" y="502" data-lang="zh">補丁向量</text><text x="160" y="502" data-lang="en">Patch vector</text><text x="160" y="521" class="mono t13">0x0800_FF00</text><g class="on-hit"><rect class="tagon" x="160" y="529" width="100" height="22" rx="3"/><text x="210" y="544.5" class="m inv tg" data-lang="zh">目前來源</text><text x="210" y="544.5" class="m inv tg" data-lang="en">Current source</text></g><g class="on-miss"><rect class="tagoff" x="160" y="529" width="100" height="22" rx="3"/><text x="210" y="544.5" class="m cm tg" data-lang="zh">未選取</text><text x="210" y="544.5" class="m cm tg" data-lang="en">Not selected</text></g>
+</svg></div>
+<ul class="cam-legend"><li><svg viewBox="0 0 34 18" aria-hidden="true" focusable="false"><path d="M1 9H24" class="lgt"/><path d="M33 9l-11 -6v12z" class="lgth"/></svg><span data-lang="zh">目前的取指路徑</span><span data-lang="en">Current fetch path</span></li><li><svg viewBox="0 0 34 18" aria-hidden="true" focusable="false"><path d="M1 9H24" class="lgo"/><path d="M33 9l-11 -6v12z" class="lgoh"/></svg><span data-lang="zh">未選取的路徑</span><span data-lang="en">Path not selected</span></li><li><svg viewBox="0 0 34 18" aria-hidden="true" focusable="false"><path d="M1 9H32M25 4.5L33 9L25 13.5" class="ctl"/></svg><span data-lang="zh">比對與選擇，不搬移指令</span><span data-lang="en">Compare and select; moves no instruction</span></li></ul>
+<p class="cam-bound"><span data-lang="zh">概念圖，未按比例，位址均為示例。只畫前 6 個槽位，槽位數與比對延遲屬實作參數；槽位 1 只標比對結果。實際延遲依記憶體、匯流排、管線與快取配置而定，不能由 OTP 的不可抹除特性推論零等待</span><span data-lang="en">Concept drawing, not to scale; all addresses are examples. Only the first six slots are drawn; slot count and match delay are implementation parameters, and slot 1 shows only its match result. Actual latency depends on memory, bus, pipeline and cache configuration; OTP immutability does not establish zero-wait operation</span></p></div>
               <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
                 <button id="camTriggerBtn" class="button primary" type="button" aria-label="Inject bug vector to trigger CAM hardware redirection" data-aria-en="Inject bug vector to trigger CAM hardware redirection" data-aria-zh="注入缺陷指令以觸發 CAM 硬體重定向" style="padding: 6px 14px; font-size: 0.8125rem;">
                   <span data-lang="zh">注入缺陷指令 (Trigger Bug)</span><span data-lang="en">Inject Bug Vector</span>
@@ -2293,101 +2381,31 @@
         }
       }
 
-      // 3. Vector Patch CAM 匯流排模擬
-      const camCanvas = document.getElementById('camCanvas');
+      // 3. Vector Patch CAM 路徑圖：命中與否只切換狀態，路徑、撥桿與標籤由樣式對應
+      const camFigure = document.getElementById('camCanvas');
       const camTriggerBtn = document.getElementById('camTriggerBtn');
       const camStatusPc = document.getElementById('camStatusPc');
-      const camOtpState = document.getElementById('camOtpState');
 
-      if (camCanvas && camCanvas.getContext) {
-        const ctx2 = camCanvas.getContext('2d');
-        let isPatching = false;
-
-        function drawCamBus(triggered) {
-          const w = camCanvas.width;
-          const h = camCanvas.height;
-          ctx2.fillStyle = '#f8fafc';
-          ctx2.fillRect(0, 0, w, h);
-
-          ctx2.strokeStyle = '#cbd5e1';
-          ctx2.lineWidth = 1;
-          ctx2.beginPath();
-          ctx2.moveTo(35, h * 0.35);
-          ctx2.lineTo(w - 35, h * 0.35);
-          ctx2.moveTo(35, h * 0.75);
-          ctx2.lineTo(w - 35, h * 0.75);
-          ctx2.stroke();
-
-          const nodes = [
-            { x: w * 0.15, label: chartText('CPU PC FETCH', 'CPU 取指') },
-            { x: w * 0.45, label: chartText('CAM MATCH', 'CAM 比對') },
-            { x: w * 0.75, label: chartText('MUX REDIRECT', 'MUX 轉向') },
-            { x: w * 0.90, label: chartText('OTP PATCH', 'OTP 補丁') }
-          ];
-
-          nodes.forEach((n, idx) => {
-            ctx2.fillStyle = '#ffffff';
-            ctx2.strokeStyle = triggered && idx >= 1 ? '#8a6a42' : '#64748b';
-            ctx2.lineWidth = 2;
-            ctx2.beginPath();
-            ctx2.arc(n.x, h * 0.35, 11, 0, Math.PI * 2);
-            ctx2.fill();
-            ctx2.stroke();
-
-            ctx2.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-            ctx2.fillStyle = triggered && idx >= 1 ? '#785021' : '#475569';
-            ctx2.textAlign = 'center';
-            ctx2.fillText(n.label, n.x, h * 0.35 - 16);
+      if (camFigure && camTriggerBtn) {
+        const camLabels = {
+          miss: ['CAM miss: the CPU sends fetch address 0x0800_1240, no CAM slot matches, and the MUX connects to Flash for the original instruction; the OTP patch path is not selected', 'CAM 未命中：CPU 送出取指位址 0x0800_1240，CAM 沒有相符槽位，MUX 接到 Flash，取得原始指令；OTP 補丁路徑未選取'],
+          hit: ['CAM hit: the CPU sends fetch address 0x0800_1240, CAM slot 1 matches, and the MUX steers the fetch to OTP patch vector 0x0800_FF00; the Flash path is not selected', 'CAM 命中：CPU 送出取指位址 0x0800_1240，CAM 槽位 1 相符，MUX 轉向 OTP 補丁向量 0x0800_FF00；Flash 路徑未選取']
+        };
+        camTriggerBtn.addEventListener('click', () => {
+          const state = camFigure.dataset.state === 'miss' ? 'hit' : 'miss';
+          const hit = state === 'hit';
+          camFigure.dataset.state = state;
+          camFigure.querySelectorAll('svg[role="img"]').forEach(svg => {
+            [svg.dataset.ariaEn, svg.dataset.ariaZh] = camLabels[state];
+            svg.setAttribute('aria-label', chartText(...camLabels[state]));
           });
-
-          ctx2.strokeStyle = triggered ? '#d97706' : '#8a6a42';
-          ctx2.lineWidth = 2.5;
-          ctx2.beginPath();
-          ctx2.moveTo(w * 0.15, h * 0.35);
-          if (triggered) {
-            ctx2.lineTo(w * 0.45, h * 0.35);
-            ctx2.lineTo(w * 0.60, h * 0.75);
-            ctx2.lineTo(w * 0.90, h * 0.75);
-          } else {
-            ctx2.lineTo(w * 0.85, h * 0.35);
-          }
-          ctx2.stroke();
-
-          ctx2.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-          ctx2.fillStyle = triggered ? '#b45309' : '#475569';
-          ctx2.textAlign = 'left';
-          ctx2.fillText(
-            triggered
-              ? chartText('>> MATCH: TRAP PC 0x0800_1240 -> STEER TO OTP VECTOR 0x0800_FF00 (0 CYCLES)', '>> 命中：攔截 PC 0x0800_1240 → 轉向 OTP 向量 0x0800_FF00（0 週期）')
-              : chartText('>> SNOOPING: PASS-THROUGH FLASH FETCH (NO CAM MATCH)', '>> 監看中：直接由 Flash 取指（CAM 未命中）'),
-            25,
-            h - 12
-          );
-        }
-
-        drawCamBus(false);
-        window.addEventListener('hub:language-change', () => drawCamBus(isPatching));
-
-        if (camTriggerBtn) {
-          camTriggerBtn.addEventListener('click', () => {
-            isPatching = !isPatching;
-            if (isPatching) {
-              camStatusPc.textContent = '0x0800_FF00 (PATCHED)';
-              camStatusPc.style.color = '#785021';
-              camOtpState.textContent = 'MUX ACTIVE · TIMING TO VERIFY';
-              camOtpState.style.color = '#b45309';
-              camTriggerBtn.innerHTML = '<span data-lang="zh">重設匯流排</span><span data-lang="en">Reset Bus</span>';
-              drawCamBus(true);
-            } else {
-              camStatusPc.textContent = '0x0800_1240';
-              camStatusPc.style.color = '#b45309';
-              camOtpState.textContent = 'IDLE / MONITORING';
-              camOtpState.style.color = '#785021';
-              camTriggerBtn.innerHTML = '<span data-lang="zh">注入缺陷指令</span><span data-lang="en">Inject Bug</span>';
-              drawCamBus(false);
-            }
-          });
-        }
+          // 狀態文字與結果說明由 iot-model-boundaries.js 依位址更新。
+          camStatusPc.textContent = hit ? '0x0800_FF00 (PATCHED)' : '0x0800_1240';
+          camStatusPc.style.color = hit ? '#785021' : '#b45309';
+          camTriggerBtn.innerHTML = hit
+            ? '<span data-lang="zh">重設匯流排</span><span data-lang="en">Reset Bus</span>'
+            : '<span data-lang="zh">注入缺陷指令 (Trigger Bug)</span><span data-lang="en">Inject Bug Vector</span>';
+        });
       }
     });
   </script>
