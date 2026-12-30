@@ -35516,9 +35516,9 @@
               "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
               "assignee": "Yield Microelectronics Corp.",
               "url": "https://patents.google.com/patent/US12575094B2/en",
-              "coreProblem": "The publication states that writing and erasing by the Fowler-Nordheim effect needs a relatively high voltage and is slow, taking more than 1 millisecond.",
-              "mechanism": "Establishes differential bitline sensing with hierarchical segmented wordlines and localized fast-discharge paths, slashing read access times to under 5ns.",
-              "claimFocus": "Claim 1 (Col 16, Line 20 to Col 17, Line 12): A high-speed multi-write ROM array comprising segmented wordline blocks, differential bitline pairs, and local fast-discharge switches eliminating residual bitline charges for high-frequency continuous read.",
+              "coreProblem": "The publication states that existing non-volatile memories read, write and erase at the drain. The high drain voltage during writing and erasing lets electrons enter the gate, which shifts the threshold voltage and reduces the number of writes. Writing and erasing by the Fowler-Nordheim effect needs a relatively high voltage and is slow, generally taking more than 1 millisecond.",
+              "mechanism": "Each memory cell pairs a field-effect transistor with a capacitor structure, and the transistor gate is connected to the capacitor electrode. The capacitor well connects to the word line, the transistor drain to a bit line and the source to a select line. Four cells form a sub-array that shares one word line, with each pair sharing a select line. Reading senses current at the source instead of the high-voltage drain, to reduce the effect on the threshold voltage. The publication says the array can use a lower voltage than Fowler-Nordheim tunneling and write at high speed, but it gives no achieved write or read time.",
+              "claimFocus": "Claim 1 covers an array with parallel word lines, select lines perpendicular to them, and bit lines parallel to the select lines. The first select line lies between the first and second bit lines, and the second select line between the third and fourth. Each sub-array connects to one word line, two select lines and four bit lines, and contains four memory cells, each on its own bit line. The first and second cells connect to the first select line; the third and fourth connect to the second. The claim does not recite differential sensing, discharge switches or a read time.",
               "patentCategory": "Array and Circuit",
               "patentCategoryEn": "Array and Circuit",
               "generation": "Publication-Based Selection",
@@ -35535,7 +35535,7 @@
                   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12575094",
                   "date": "2026-03-10",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; PDF page 19 provides representative Claim 1 reading. Priority date records earliest claimed priority (2023-09-05).",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 from the Google Patents full text. This is a reading guide, not a full claim chart. The earlier note pointed to PDF page 19 (column 16, line 20 to column 17, line 12); the PDF could not be retrieved, so that location was not rechecked. Priority date records earliest claimed priority (2023-09-05).",
                   "pdfSHA256": "97dcc48eda5f89d140abcac94e74b4f56461d2c9c8a98d28556d8454d880455c",
                   "page": 19
                 },
@@ -35604,7 +35604,7 @@
                 "sourceUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12575094",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "needs-reread"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11004857B1",
@@ -50653,9 +50653,9 @@
               "inventors": "Shoji Shukuri; Kazumasa Yanagisawa; Toshifumi Takeda; Kosuke Okuyama; Yasuhiro Taniguchi",
               "assignee": "FLOADIA CORPORATION",
               "url": "https://patents.google.com/patent/US11282878B2/en",
-              "coreProblem": "CMOS image sensors suffer from fixed pattern noise and pixel offset drift, while external memory calibration incurs substantial latency and power penalties.",
-              "mechanism": "Embeds non-volatile SONOS cells beneath column readout circuitry to apply analog offset corrections.",
-              "claimFocus": "Claim 1 (Page 16+): A solid-state imaging device comprising pixel array, column ADC circuits, and embedded non-volatile memory storing column calibration offsets applied during readout.",
+              "coreProblem": "The publication states that camera systems such as drive recorders and security cameras store images on memory cards or optical discs, where users can easily edit, rewrite or erase them. To keep images credible, the invention aims to record a still image without a recording medium.",
+              "mechanism": "In each pixel, a memory transistor and a select transistor are connected in series between the amplifying transistor and the signal output line; the memory transistor has a charge storage layer. The normal mode outputs images as usual. A trigger signal (in the embodiment, an acceleration sensor detecting a collision) starts the save mode: a program voltage on the memory gate stores charge matching the received light in the charge storage layer, where it remains after power-off. The readout mode then outputs an image signal based on that charge. The embodiment may also prohibit a return to the save mode, or require an unlock operation first, to prevent overwriting.",
+              "claimFocus": "Claim 1 covers a solid-state imaging device with a pixel array. Each pixel has a photodiode, a floating diffusion, a transfer transistor, an amplifying transistor whose gate connects to the floating diffusion, and a non-volatile memory section between the signal output line and the amplifying transistor. The memory section includes a memory transistor in series with the amplifying transistor, with a memory gate electrode and a charge storage layer, and a first select transistor in series with the memory transistor. The claim does not recite noise-correction coefficients or column analog-to-digital converters.",
               "patentCategory": "裝置結構項",
               "patentCategoryEn": "Device Structure",
               "generation": "依公報結構選錄",
@@ -50672,9 +50672,9 @@
                   "url": "https://patentimages.storage.googleapis.com/bb/d8/7b/08b434e2372c1b/US11282878.pdf",
                   "date": "2022-03-22",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; PDF page 16 provides representative Claim 1 reading. Earliest claimed priority date: 2018-01-09.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 22 (column 17, lines 29 to 49). This is a reading guide, not a full claim chart; the earlier note pointed to page 16. Earliest claimed priority date: 2018-01-09.",
                   "pdfSHA256": "ee7bb3853472f3710beb3c21d317160d4068220b3a8a1187063f30df8d2fa5b7",
-                  "page": 16
+                  "page": 22
                 },
                 {
                   "title": "US11282878B2 · Index Status Check",
@@ -50741,7 +50741,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/bb/d8/7b/08b434e2372c1b/US11282878.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "needs-reread"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11100989B2",

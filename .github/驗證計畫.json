@@ -2,36 +2,12 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "c165ad2aebc9c3b75bfca3c7968510f61f14a280",
+  "baseCommit": "78849c280a6a1838643e57c1279bd9733e8bc14d",
   "documentation": [
+    "docs/專利地圖修訂紀錄.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
-    {
-      "id": "JS 語法",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-js-syntax.mjs"
-      ],
-      "targets": [
-        "scripts/check-js-syntax.mjs"
-      ],
-      "changes": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "specialty-nvm.js"
-      ],
-      "inputs": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "scripts/check-js-syntax.mjs",
-        "specialty-nvm.js"
-      ],
-      "reason": "改過的程式能通過語法解析。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
     {
       "id": "內容完整性",
       "kind": "command",
@@ -43,29 +19,13 @@
         "tests/test_hub_integrity.py"
       ],
       "changes": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html",
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/index.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html",
-        "tests/test_hub_integrity.py",
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/index.html"
+        "tests/test_hub_integrity.py"
       ],
       "reason": "頁面既有內容與元件維持完整。",
       "prepare": [],
@@ -82,23 +42,27 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/check-retired-claims.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "scripts/check-retired-claims.mjs"
       ],
-      "reason": "改過的頁面沒有帶回已撤回的說法。",
+      "reason": "改過的內容沒有帶回已撤回的說法。",
       "prepare": [
         "node"
       ],
@@ -115,21 +79,13 @@
         "scripts/check-bilingual-purity.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/check-bilingual-purity.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "scripts/check-bilingual-purity.mjs"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -148,21 +104,13 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/quick-a11y-check.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html",
-        "whitepaper/index.html"
+        "scripts/quick-a11y-check.mjs"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
@@ -171,7 +119,7 @@
       "timeoutSeconds": 120
     },
     {
-      "id": "技術全景與專利地圖產生結果",
+      "id": "專利地圖產生結果",
       "kind": "command",
       "command": [
         "node",
@@ -182,253 +130,127 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "data/nvm-comparison-systems-en.json",
-        "data/nvm-comparison-systems.json",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
-        "llms-full.txt",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "technology-comparison.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "data/nvm-comparison-systems-en.json",
-        "data/nvm-comparison-systems.json",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
-        "llms-full.txt",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
         "scripts/build-nvm-atlas.mjs",
-        "technology-comparison.html"
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
-      "reason": "比較表、專利地圖與說明資料和來源資料一致。",
+      "reason": "專利地圖頁面與說明資料和來源資料一致。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 300
     },
     {
-      "id": "白皮書一致性",
+      "id": "專利地圖內容完整性",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-whitepaper-consistency.mjs"
+        "scripts/verify-patent-map-completion.mjs"
       ],
       "targets": [
-        "scripts/verify-whitepaper-consistency.mjs"
+        "scripts/verify-patent-map-completion.mjs"
       ],
       "changes": [
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "scripts/verify-whitepaper-consistency.mjs",
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "reason": "白皮書頁面、程式與來源資料一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "白皮書公開內容",
-      "kind": "command",
-      "command": [
-        "node",
-        "tools/whitepaper-studio/scripts/check-public.mjs"
-      ],
-      "targets": [
-        "tools/whitepaper-studio/scripts/check-public.mjs"
-      ],
-      "changes": [
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "inputs": [
-        "tools/whitepaper-studio/scripts/check-public.mjs",
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "reason": "白皮書公開內容符合發布條件。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "白皮書下載與篩選",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-evidence-whitepaper.mjs"
-      ],
-      "targets": [
-        "scripts/verify-evidence-whitepaper.mjs"
-      ],
-      "changes": [
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
-      ],
-      "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
         "package-lock.json",
         "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/test-server.mjs",
-        "scripts/verify-evidence-whitepaper.mjs",
-        "tools/whitepaper-studio/src/data/nvm_specs.js",
-        "tools/whitepaper-studio/src/data/profiles-zh.js",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/build-manifest.json",
-        "whitepaper/index.html"
+        "scripts/verify-patent-map-completion.mjs"
       ],
-      "reason": "白皮書的篩選與下載維持可用。",
+      "reason": "案卷標示、中英文對應與卡片內容維持完整。",
       "prepare": [
         "node",
         "browser"
       ],
-      "timeoutSeconds": 300
+      "timeoutSeconds": 600
     },
     {
-      "id": "試算器雙語",
+      "id": "專利地圖互動（Chromium）",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-simulator-bilingual.mjs"
+        "scripts/專利地圖驗證.mjs",
+        "--engine=chromium"
       ],
       "targets": [
-        "scripts/verify-simulator-bilingual.mjs"
+        "scripts/專利地圖驗證.mjs"
       ],
       "changes": [
-        "specialty-nvm.html",
-        "specialty-nvm.js"
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
       ],
       "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
         "package-lock.json",
         "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
         "scripts/test-server.mjs",
-        "scripts/verify-simulator-bilingual.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
+        "scripts/專利地圖驗證.mjs"
       ],
-      "reason": "特種製程試算器在中英文下維持可用。",
+      "reason": "專利地圖的篩選、搜尋與直達連結維持可用。",
       "prepare": [
         "node",
         "browser"
       ],
-      "timeoutSeconds": 300
+      "timeoutSeconds": 600
     },
     {
-      "id": "修復模擬器",
+      "id": "站內路由與連結",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-repair-simulator.mjs"
+        "scripts/check-site-ia.mjs"
       ],
       "targets": [
-        "scripts/verify-repair-simulator.mjs"
+        "scripts/check-site-ia.mjs"
       ],
       "changes": [
-        "specialty-nvm.html",
-        "specialty-nvm.js"
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
       ],
       "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
         "package-lock.json",
         "package.json",
-        "scripts/verify-repair-simulator.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
+        "scripts/check-site-ia.mjs",
+        "scripts/test-server.mjs"
       ],
-      "reason": "修復模擬器四步操作與輸出維持正確。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "圖表文字：特種製程頁",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "specialty-nvm.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "reason": "特種製程頁圖表文字沒有切字或重疊。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "具名比較",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-named-comparison.mjs"
-      ],
-      "targets": [
-        "scripts/verify-named-comparison.mjs"
-      ],
-      "changes": [
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "data/named-nvm-comparison.json",
-        "package-lock.json",
-        "package.json",
-        "scripts/build-named-comparison.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-named-comparison.mjs",
-        "technology-comparison.html"
-      ],
-      "reason": "技術比較頁的具名實作比較維持可用。",
+      "reason": "站內連結與錨點維持有效。",
       "prepare": [
         "node",
         "browser"
@@ -447,29 +269,27 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "automotive-nvm.html",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
         "data/offline-manifest.js",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/index.html"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
-        "automotive-hbm4-scrubbing-simulator.js",
-        "automotive-nvm.html",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
         "data/offline-manifest.js",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/build-offline-manifest.mjs",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html",
-        "whitepaper/assets/whitepaper.js",
-        "whitepaper/index.html"
+        "scripts/build-offline-manifest.mjs"
       ],
       "reason": "離線資源與內容版本一致。",
       "prepare": [
