@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "2ce932a532bd2c7cd322-106e6f34",
+  "version": "40f788ef560ef24f76c3-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -215,7 +215,7 @@ self.NVMOfflineManifest = {
     "automotive-load-dump-clamp-simulator.js": "d301543143dd67c6cd8529b9597a80d4184417d0a442c352bfc59f7f6e9719b6",
     "automotive-mission-profile.js": "e54b5f11a40541ff74966c1d31566b270ad1ce8ab0db8ba15481f0df69139411",
     "automotive-model.js": "91b0a8ef2a623a526d4445caaf8b663c26f8eb15e962c879969cb7975c0c1454",
-    "automotive-nvm.html": "49e1fe423a5f3ea973e66fcc65249874b7104e9ff21fe91a37b306724ea0e819",
+    "automotive-nvm.html": "2cbc5b449bb6e5b276afc653bb4d0ea074dd29c5d0ce356b69ce5fd302223abe",
     "automotive-thermal.js": "66e3e96f7c981406adb1b05c106de454b591b59b41f39b985f7f528ce264ab39",
     "bcd-trimming-simulator.js": "afc42211fa12359c9c7319b9c4f8086887fd1cd6a3d7231a802fbbce11466f6c",
     "briefing/index.html": "baead7f23a0eb53c2ffdcc95d6d0c061efca6c745c570a98ce635de23ce51e09",
@@ -274,8 +274,8 @@ self.NVMOfflineManifest = {
     "hybrid-bonding-tsv-kgd-simulator.js": "88dd611d489942412dfaaa3d453b4d0fe04d3c2d311916c1c3fa114520a6a93f",
     "index.html": "eb4dfc805e33af8450ef8fd33e304b92e804b30cd9e04a653c09267e6a9549ef",
     "iot-energy-tradeoff-calculator.js": "18b3c027b9eab6498c8a9148e7ae327516bc1904a205afb68771ca3eaaf56259",
-    "iot-mcu-envm.html": "a2ad590e6946ff0d677091fe042bcfdae7c35de55f587e3bc804f2bdbec823fa",
-    "iot-model-boundaries.js": "e43ed75c6a3d9c3659c70e37b8507ef8214e8e1dbd730eb8add34bbc53aadf06",
+    "iot-mcu-envm.html": "b171f1968350681fbbd2e45367a0a51c1b3b9e6582d89818a770fe3e45194aee",
+    "iot-model-boundaries.js": "35796499b453c3f29c275f3d494c53b39f13a2838f5bbae2b269bac2de0ce7fa",
     "iot-page-navigation.js": "4f267fc1e9a9721109aa9e3b60a1443666815da8956dd4698a371abf91ac64fa",
     "iot-subthreshold-ser-simulator.js": "06f1cb1101b8d4a895b3daa2ec050150dce7f87587e6f549fabc138e43e270f3",
     "ip-architect-arrhenius-auto-extrapolator.js": "631a5b0c864e2c265866c1094378b20a6955b3a61c9afc382b5a9fb9f4b5bab2",
@@ -305,9 +305,9 @@ self.NVMOfflineManifest = {
     "nvm-patent-maps-zh.html": "b5e3a2366eb00938cba59b1da7c2287960fbd315815468ef46d514672aa1f85d",
     "nvm-patent-maps.html": "16b4c0f04aece8824ae97c3bce601c28c6a530208afc6700030d1fcf056616be",
     "nvm-portal-entry.css": "6cab384d44dbd1c06f6f5a5cfffeca170196a38b0ed29811115edb2c6fc1b384",
-    "nvm-technology-atlas-zh.html": "e3a1edaccca80f49de04d8e92760306b5d391d986552e92aa6e53551580bd658",
+    "nvm-technology-atlas-zh.html": "1580efdc94f6e87d2bd98ac9ecce3e7c9634f1873bbe9cb6e1cad3cf17ae720b",
     "nvm-technology-atlas.css": "a24c593669d066ac5863de7c6313a0e926798ab33da0c5b4a159ba3ec0ed85a1",
-    "nvm-technology-atlas.html": "a21e78b3dae7865301e70c8e50cfce8cdc7235cef817c50639d15f759a9406ad",
+    "nvm-technology-atlas.html": "94f7d4428fd747bcdfd3e023e4ac9e0a5dc91b984d9a6098b685bdac8a88b826",
     "nvm-technology-atlas.js": "4014251217fd502410ca59e0f3d9399dd80c107a8ba1603440743e4a85befe0e",
     "nvm-vendor-patent-maps.css": "f570ac3116e4be2e693bc37cf058efa0ae204bf7fef33a963f49f3892bd6f5f8",
     "oip-lifecycle.js": "e9035b966ccfd7fc0942651ecf81049579c72417f9481c1e1dad06863f40c3ea",
@@ -338,9 +338,9 @@ self.NVMOfflineManifest = {
     "site-shell.css": "0836f9dfeefdedc577bf3711316056b2bd0b9441dc0110830331eb9ba1a50dc0",
     "site.webmanifest": "848696dfbe9411704eada9b9fad7701335aab0941bb22853a19aee8ab7bc33a2",
     "space-radiation-hardening-simulator.js": "4760b719db906d363cd115abb3e96ade3159e9dd7c44d61a717144b0f171acd7",
-    "specialty-nvm.css": "594584392b9da5e0c31b88ef06c33e75d53ab5d1975988aa3923857cc3c5c07d",
-    "specialty-nvm.html": "5be4651fff13f21075ab9cf8bbda1d35d9b304119e4220aa536f41f4c5b881e4",
-    "specialty-nvm.js": "169413f960dd92a4bd72a47fbb18d083ea1ae4ca90b01c2af3f5a45064f873af",
+    "specialty-nvm.css": "090d7e76b68468d18e70834265121236cba8d3cf2da32e8fdeafc9df94f008af",
+    "specialty-nvm.html": "48d1fe1667edd539b5f6e2a3b4efc5f0c7396bc6d39f17a32b5991c3c061366f",
+    "specialty-nvm.js": "71ed3f7ab80c2835671957cf13060f65fd05d3152dda838d1bf4a035ce58ae50",
     "sram-repair-model.js": "366c04a84d228d736a372308d8adbaf07660683fb6f6d5b453adc5dde8c204a6",
     "sram-repair.css": "fadbdaac73f3921332b45fea1b476cbfbdb36995b2d536d31de2cd3d90dd676c",
     "sram-repair.html": "61a8357ee5c52008fb0dfeaa8447c0fbf56e8eda1f3f010a29296ffb02b133a2",
@@ -355,7 +355,7 @@ self.NVMOfflineManifest = {
     "surface-radius.css": "77dc7e07f15be8115ed73ff757deb46e947dc7578202cf2e1f96159f884240a1",
     "tddb-weibull-simulator.js": "9a4e24603faa8f629624caa9738de8707f7a6291908e893fca63593ee9d41a78",
     "teaching-model-shared.js": "2fd0e354fcb57fecd742ee9c946f907a06830a91c0b6df35ef1c2f765e7211e4",
-    "technology-comparison.html": "338d7dbfa594ee2306dfc4cb5d9a1affcb1063d3c8dc4cb248a30c1d8ddb57da",
+    "technology-comparison.html": "a347a0871d74105c2bf3b4b86fe6cc1d96324858eba78c2cd9e9d301d97d1f21",
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "fe61d23beef7b20ba32904ae9d0a2dc4276798d06463defab61e16f32707295f",
@@ -374,5 +374,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44641388
+  "totalBytes": 44674846
 };

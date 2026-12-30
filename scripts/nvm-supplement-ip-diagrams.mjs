@@ -235,23 +235,47 @@ function fuseCell(c, { on, bias, migrated = false, heat = false }) {
   if (on) body += c.arrow(170, 134, 390, 134, C.current, 3);
   return body;
 }
-function splitGate(c, { on, sgOn = on, bias, electrons = 0, inject = false, erase = false }) {
-  let body = terminals(c, bias) + well(c);
-  body += `<g data-state="select-gate" data-sg-on="${Boolean(sgOn)}">` + c.rect(100, 96, 68, 52, C.metal) + c.t(134, 127, 'SG', 'middle');
-  body += c.rect(100, 148, 68, 14, C.oxide);
-  body += c.line(134, 54, 134, 96) + c.t(144, 90, sgOn ? 'ON' : 'OFF', 'start', sgOn ? C.current : C.muted) + '</g>';
-  body += c.rect(182, 74, 110, 26, C.metal) + c.t(237, 93, 'CG', 'middle');
-  body += c.rect(182, 100, 110, 12, C.oxide);
-  body += c.rect(182, 112, 110, 36, C.fg) + c.t(208, 134, 'FG', 'middle');
-  body += c.rect(182, 148, 110, 14, C.oxide);
-  body += c.rect(306, 88, 68, 60, C.metal) + c.t(340, 123, 'EG', 'middle');
-  body += c.rect(306, 148, 68, 14, C.oxide);
-  body += c.rect(80, 162, 75, 40, C.doped) + c.text(117, 187, '源極 SL', 'SL', 'middle');
-  body += c.rect(155, 162, 150, 40, C.doped) + c.text(230, 187, '通道', 'Channel', 'middle');
-  body += c.rect(305, 162, 105, 40, C.doped) + c.text(357, 187, '汲極 BL', 'BL', 'middle');
-  for (let i = 0; i < electrons; i++) body += c.charge(240 + i * 20, 130);
-  if (inject) body += c.arrow(160, 175, 205, 135, C.electron, 3) + c.t(148, 155, 'SSI', 'middle', C.electron);
-  if (erase) body += c.arrow(275, 130, 312, 120, C.electron, 3) + c.text(260, 68, 'FN 至 EG', 'FN to EG', 'middle', C.electron) + c.t(355, 78, 'ERS', 'start', C.field);
+// ESF3 剖面：BL 在選擇閘側，SL 在抹除閘下方（依 SST 的 US7868375B2 端子表）。
+function splitGate(c, { on, sgOn = on, bias, electrons = 0, inject = false, erase = false, ready = false }) {
+  const none = '—';
+  const read = on && bias === 'READ';
+  const v = inject ? { BL: none, CG: 'PGM', EG: none, SL: 'PGM' }
+    : erase ? { BL: none, CG: none, EG: 'ERS', SL: none }
+    : read ? { BL: none, CG: 'READ', EG: none, SL: none }
+    : ready ? { BL: none, CG: none, EG: none, SL: none }
+    : { BL: '0', CG: '0', EG: '0', SL: '0' };
+  const pin = (x, name, bottom) => c.t(x, 28, name, 'middle') + c.t(x, 53, v[name], 'middle', v[name] === '0' || v[name] === none ? C.muted : C.field) + c.line(x, 62, x, bottom);
+  let body = c.rect(30, 200, 500, 106, C.silicon) + c.rect(30, 200, 108, 40, C.doped) + c.rect(376, 200, 154, 40, C.doped);
+  body += c.t(62, 228, 'n+', 'middle') + c.t(494, 228, 'n+', 'middle') + c.text(42, 296, 'P 井／基底', 'P-well / Substrate', 'start', C.muted);
+  body += `<path d="M112 200V98H212V74H362V90H470V200Z" fill="${C.oxide}" stroke="${C.ink}" stroke-width="1.4"/>`;
+  body += pin(62, 'BL', 200) + pin(286, 'CG', 84) + pin(415, 'EG', 100) + pin(500, 'SL', 200);
+  body += `<g data-state="select-gate" data-sg-on="${Boolean(sgOn)}">` + c.t(160, 28, 'SG', 'middle') + c.t(160, 53, sgOn ? (read ? 'VDD ON' : 'ON') : '0 OFF', 'middle', sgOn ? C.current : C.muted);
+  body += c.line(160, 62, 160, 108) + c.rect(122, 108, 76, 78, C.metal) + c.t(160, 154, 'SG', 'middle') + '</g>';
+  body += c.rect(222, 84, 112, 32, C.metal) + c.t(278, 108, 'CG', 'middle');
+  body += `<path d="M222 130H340L352 122V186H222Z" fill="${C.fg}" stroke="${C.ink}" stroke-width="1.4"/>` + c.t(240, 154, 'FG');
+  body += c.rect(374, 100, 84, 86, C.metal) + c.t(420, 160, 'EG', 'middle');
+  for (let i = 0; i < electrons; i++) body += c.charge(288 + i * 22, 162);
+  if (read) body += c.path('M138 206H206', C.current, 5) + c.path('M218 200V222', C.ink, 3) + c.text(257, 250, '通道截止', 'Channel Cut Off', 'middle');
+  else body += c.text(300, 230, '通道', 'Channel', 'middle');
+  if (inject) body += c.path('M92 212H184Q210 212 222 184', C.white, 7) + c.path('M92 212H184Q210 212 232 170', C.electron, 3.4, `marker-end="url(#${c.prefix}-electron)"`) + c.path('M196 206A16 11 0 1 0 228 206A16 11 0 1 0 196 206', C.field, 2.4) + c.t(212, 250, 'SSI', 'middle', C.electron);
+  if (erase) body += c.path('M344 130Q364 104 384 124', C.electron, 3.4, `marker-end="url(#${c.prefix}-electron)"`) + c.line(364, 114, 364, 230, C.electron, 1.4) + c.text(364, 262, 'FN 至 EG', 'FN to EG', 'middle', C.electron);
+  return body;
+}
+
+// LEE Fuse ZA：擊穿點與電極剖面未公開，只畫介電層整體的絕緣或導通。
+function undisclosedBreak(c, { on, bias, broken = false }) {
+  const read = on && bias === 'READ';
+  const hidden = y => c.rect(130, y, 260, 44, C.white, 'stroke-dasharray="7 5"') + c.text(260, y + 30, '剖面未公開', 'Undisclosed', 'middle', C.muted);
+  let body = c.line(260, 64, 260, 88) + c.t(260, 54, bias || '0', 'middle', read ? C.current : on ? C.field : C.muted);
+  body += hidden(88) + hidden(204) + c.line(260, 248, 260, 272);
+  body += c.rect(130, 132, 260, 72, C.oxide);
+  if (broken) {
+    body += `<rect x="130" y="132" width="260" height="72" fill="none" stroke="${C.current}" stroke-width="5"/>`;
+    body += c.text(260, 162, '永久導通（LRS）', 'Conducting (LRS)', 'middle', C.current) + c.text(260, 190, '擊穿位置未公開', 'Site Unpublished', 'middle');
+  } else if (on) {
+    body += c.text(260, 175, '承受高壓', 'High Voltage', 'middle') + c.arrow(152, 142, 152, 194, C.field, 3) + c.arrow(368, 142, 368, 194, C.field, 3);
+  } else body += c.text(260, 175, '介電層：絕緣', 'Dielectric: Insulating', 'middle');
+  if (read) body += c.arrow(430, 94, 430, 242, C.current, 6) + c.t(446, 176, 'I_READ', 'start', C.current);
   return body;
 }
 
@@ -286,7 +310,8 @@ function cellBody(id, c, props) {
   if (id === 'actt-cmt') return genericCell(c, { ...props, labelZh: '未公開儲存節點', labelEn: 'Undisclosed Node' });
   if (id === 'nscore-twinbit') return schottkyCell(c, props);
   if (id === 'floadia-zt') return fgCell(c, props);
-  if (id === 'cfx-otp' || id === 'floadia-za') return oxideBreak(c, props);
+  if (id === 'cfx-otp') return oxideBreak(c, props);
+  if (id === 'floadia-za') return undisclosedBreak(c, props);
   if (id === 'attopsemi-ifuse') return fuseCell(c, props);
   if (id === 'floadia-g1') return sonosCell(c, props);
   if (id === 'floadia-g2') return sonosCell(c, { ...props, switches: true });
@@ -306,9 +331,10 @@ function legendFor(id, language) {
   if (id === 'nscore-twinbit') return [...common, item('h+', '紅色圓點表示熱電洞，數量只作狀態示意。', 'Red dots denote hot holes; the count is qualitative.'), item('e−', '藍色圓點表示熱電子，數量只作狀態示意。', 'Blue dots denote hot electrons; the count is qualitative.')];
   if (id === 'chingis-pfusion') return [item('Q', '方塊與 Q 標記表示抽象儲存狀態，不指定載子、井型或通道。', 'Squares and Q labels represent abstract stored states without specifying carriers, wells or channels.'), item('Control / Sense', '連線僅表示控制與感測關係，不是實際材料或端點接線。', 'Connections represent control and sensing relationships, not physical materials or terminal wiring.'), item('ΔVFG = ΔQ / CΣ', '一般浮閘電容模型的電荷關係；不代表已核實 pFusion 採用此結構。', 'Charge relation in a general floating-gate capacitor model; not evidence that pFusion uses that structure.')];
   if (id === 'iotmemory-silvoflash') return [...common, item('VDD', '原廠描述單電源讀取；數值依產品條件。', 'The vendor describes single-supply reading; values depend on product conditions.'), item('e−', '藍色圓點表示儲存電子，數量只作電荷示意。', 'Blue dots denote stored electrons; count is qualitative.')];
-  if (id === 'sst-superflash') return [...common, item('SG', '選擇閘 (Wordline)；負責讀取選取，與抹除閘功能分開；抹除時 0 V 為本圖教學設定。', 'Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.'), item('CG', '頂部控制閘；提供強電容耦合精確調控浮閘電位。', 'Top control gate; provides high capacitive coupling to FG.'), item('EG', '獨立抹除閘；施加抹除偏壓經閘極間 FN 抹除；實際值依 PDK。', 'Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.'), item('SSI', '源側注入；SG 與 FG 間隙強電場高效率注入熱電子。', 'Source-side injection; efficient hot-electron injection at SG-FG gap.')];
+  if (id === 'sst-superflash') return [common[0], common[1], item('—', '本圖未指定該端子的偏壓；PGM、ERS、READ 只表示施加操作偏壓，不代表數值。', 'No bias is assigned to that terminal here; PGM, ERS and READ mark an applied operating bias, not a value.'), item('BL / SL', 'BL 接選擇閘側的擴散區，SL 接抹除閘下方的擴散區；依 SST 的 US7868375B2 端子表。本站未判定該專利對應哪一代產品，實際接點以具名巨集文件為準。', 'BL connects to the diffusion beside the select gate and SL to the diffusion under the erase gate, following the terminal table of SST patent US7868375B2. This site does not map that patent to a product generation; confirm terminals with the named macro documents.'), item('e−', '藍色圓點表示浮閘電子，數量只作狀態示意；藍色箭頭是電子移動路徑。', 'Blue dots denote floating-gate electrons with a qualitative count; blue arrows trace electron movement.'), item('I', '綠色線段表示選擇閘下方通道已開啟；黑色短線表示浮閘下方截止。', 'The green segment marks the channel turned on under the select gate; the black bar marks cutoff under the floating gate.'), item('SG', '選擇閘 (Wordline)；負責讀取選取，與抹除閘功能分開；抹除時 0 V 為本圖教學設定。', 'Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.'), item('CG', '頂部控制閘；提供強電容耦合精確調控浮閘電位。', 'Top control gate; provides high capacitive coupling to FG.'), item('EG', '獨立抹除閘；施加抹除偏壓經閘極間 FN 抹除；實際值依 PDK。', 'Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.'), item('SSI', '源側注入；SG 與 FG 間隙強電場高效率注入熱電子。', 'Source-side injection; efficient hot-electron injection at SG-FG gap.')];
   if (id === 'attopsemi-ifuse') return [...common, item('Fuse', '橘色路徑表示電遷移後的高阻熔絲，不是爆炸缺口。', 'The orange path marks a high-R fuse after electromigration, not an explosive gap.')];
-  if (id === 'cfx-otp' || id === 'floadia-za') return [...common, item('BD', '橘色折線表示介電層擊穿後的導通路徑。', 'The orange polyline marks a conduction path after dielectric breakdown.')];
+  if (id === 'floadia-za') return [common[0], item('I', '橘色箭頭表示介電層承受高壓，綠色箭頭表示讀取電流；都不代表擊穿或導通的位置。', 'Orange arrows mark high voltage across the dielectric and the green arrow marks read current; neither locates the breakdown or conduction site.'), item('LRS', '綠色粗框表示介電層已永久導通；擊穿點位置未公開，因此不畫路徑。', 'The heavy green outline marks a permanently conducting dielectric; the breakdown site is unpublished, so no path is drawn.'), item('Undisclosed', '虛線框表示原廠未公開的電極與剖面。', 'Dashed boxes mark electrodes and cross-section that the vendor has not published.')];
+  if (id === 'cfx-otp') return [...common, item('BD', '橘色折線表示介電層擊穿後的導通路徑。', 'The orange polyline marks a conduction path after dielectric breakdown.')];
   if (id === 'floadia-g1' || id === 'floadia-g2') return [...common, item('SiN', '赭色標示氮化捕捉層；厚度未公開。', 'Terracotta marks the nitride trap layer; thickness is unpublished.')];
   return [...common, item('e−', '藍色圓點表示電子，數量只作電荷狀態示意。', 'Blue dots denote electrons; the count is qualitative.')];
 }
@@ -471,7 +497,7 @@ function framesFor(id, operation, language, sourceIds) {
         [bi('FG 回到抹除態：可電性再次寫入', 'FG Restored to Erased State: Ready for Rewriting'), bi('抹除態', 'Erased'), bi('偏壓為零', 'Bias zero'), bi('單元回到可再次寫入的狀態；循環次數與保持條件須核對具名產品。', 'The cell returns to a reprogrammable state; endurance and retention conditions require named-product evidence.'), {}],
       ],
       read: [
-        [bi('ESF3 單元待讀：4 閘極偏壓就緒', 'ESF3 Cell Awaits Read: 4-Gate Biases Ready'), bi('既有浮閘電荷', 'Existing FG Charge'), bi('核心邏輯供電軌就緒', 'Core Logic Rail Ready'), bi('讀取由字元線 SG 控制選取，CG 提供適度讀取偏壓。', 'Read selects through wordline SG while CG provides optimal read bias.'), { electrons: 3 }],
+        [bi('ESF3 單元待讀：4 閘極偏壓就緒', 'ESF3 Cell Awaits Read: 4-Gate Biases Ready'), bi('既有浮閘電荷', 'Existing FG Charge'), bi('核心邏輯供電軌就緒', 'Core Logic Rail Ready'), bi('讀取由字元線 SG 控制選取，CG 提供適度讀取偏壓。', 'Read selects through wordline SG while CG provides optimal read bias.'), { electrons: 3, ready: true }],
         [bi('SG 在核心邏輯電壓開啟並感測通道', 'SG Turns On at Core Voltage to Sense Channel'), bi('讀取中', 'Reading'), bi('SG = VDD (邏輯電平)', 'SG = VDD (Logic Level)'), bi('若 FG 儲存電子則通道截止，未存電子則導通；感測放大器辨識資料狀態。', 'Channel is cut off if FG stores electrons and conducts if erased; sense amplifier reads data state.'), { on: true, bias: 'READ', electrons: 3 }],
         [bi('資料鎖存完成：SG 關閉回到待機', 'Data Latched: SG Turns Off to Return to Standby'), bi('資料鎖存保留', 'Data Latched'), bi('偏壓為零', 'Bias zero'), bi('具備極低待機漏電，適用於微控制器、智慧卡與車載 MCU 晶片。', 'Offers ultra-low standby leakage, ideal for MCUs, smart cards, and automotive processors.'), { electrons: 3 }],
       ],

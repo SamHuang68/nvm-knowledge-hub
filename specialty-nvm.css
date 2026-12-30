@@ -2202,8 +2202,8 @@ html[data-language="zh"] .data-table thead th {
 .canvas-wrapper canvas {
   max-height: 150px;
 }
-/* 這兩張原圖高 220px，限高會把字與圖形壓扁。 */
-.canvas-wrapper :is(#canvasVref, #canvasCapsule) {
+/* 這三張原圖高 200～220px，限高會把字與圖形壓扁。 */
+.canvas-wrapper :is(#canvasVref, #canvasCapsule, #canvasWaveform) {
   max-height: none;
   margin-inline: auto;
 }
@@ -4159,6 +4159,10 @@ html[data-language="zh"] .data-table thead th {
   border-radius: 4px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .waveform-timing-track .timing-step { white-space: normal; }
 }
 
 .waveform-timing-track .step-shake {

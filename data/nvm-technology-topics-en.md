@@ -1035,9 +1035,9 @@ Floadia LEE Fuse ZA OTP
 Anti-fuse OTP with zero extra mask. The teaching drawing shows dielectric isolation then conduction and does not locate the breakdown site in a gate or capacitor.
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
-- Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
-- BD · The orange polyline marks a conduction path after dielectric breakdown.
+- I · Orange arrows mark high voltage across the dielectric and the green arrow marks read current; neither locates the breakdown or conduction site.
+- LRS · The heavy green outline marks a permanently conducting dielectric; the breakdown site is unpublished, so no path is drawn.
+- Undisclosed · Dashed boxes mark electrodes and cross-section that the vendor has not published.
 
 - [ip-floadia-za: Floadia LEE Fuse ZA](https://floadia.com/product/lee-fuse-za/)
 
@@ -1072,9 +1072,9 @@ Stimulus: High voltage removed
 A DRAM 1xnm production track cannot be extrapolated as the same cross-section on every logic node.
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
-- Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
-- BD · The orange polyline marks a conduction path after dielectric breakdown.
+- I · Orange arrows mark high voltage across the dielectric and the green arrow marks read current; neither locates the breakdown or conduction site.
+- LRS · The heavy green outline marks a permanently conducting dielectric; the breakdown site is unpublished, so no path is drawn.
+- Undisclosed · Dashed boxes mark electrodes and cross-section that the vendor has not published.
 
 The product name is LEE Fuse ZA; a page typo of LEE Flash ZA does not change the mechanism class.
 
@@ -1111,9 +1111,9 @@ Stimulus: Bias zero
 180 nm to sub-10 nm is a vendor node narrative.
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
-- Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
-- BD · The orange polyline marks a conduction path after dielectric breakdown.
+- I · Orange arrows mark high voltage across the dielectric and the green arrow marks read current; neither locates the breakdown or conduction site.
+- LRS · The heavy green outline marks a permanently conducting dielectric; the breakdown site is unpublished, so no path is drawn.
+- Undisclosed · Dashed boxes mark electrodes and cross-section that the vendor has not published.
 
 The product name is LEE Fuse ZA; a page typo of LEE Flash ZA does not change the mechanism class.
 
@@ -1150,9 +1150,9 @@ Stimulus: Bias zero
 Actual specifications follow the licensed target version.
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
-- Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
-- BD · The orange polyline marks a conduction path after dielectric breakdown.
+- I · Orange arrows mark high voltage across the dielectric and the green arrow marks read current; neither locates the breakdown or conduction site.
+- LRS · The heavy green outline marks a permanently conducting dielectric; the breakdown site is unpublished, so no path is drawn.
+- Undisclosed · Dashed boxes mark electrodes and cross-section that the vendor has not published.
 
 The product name is LEE Fuse ZA; a page typo of LEE Flash ZA does not change the mechanism class.
 
@@ -2805,7 +2805,10 @@ SST SuperFlash split-gate evolution: ESF1 (non-self-aligned 2-gate), ESF2 (self-
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
 - Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
+- — · No bias is assigned to that terminal here; PGM, ERS and READ mark an applied operating bias, not a value.
+- BL / SL · BL connects to the diffusion beside the select gate and SL to the diffusion under the erase gate, following the terminal table of SST patent US7868375B2. This site does not map that patent to a product generation; confirm terminals with the named macro documents.
+- e− · Blue dots denote floating-gate electrons with a qualitative count; blue arrows trace electron movement.
+- I · The green segment marks the channel turned on under the select gate; the black bar marks cutoff under the floating gate.
 - SG · Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.
 - CG · Top control gate; provides high capacitive coupling to FG.
 - EG · Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.
@@ -2847,7 +2850,10 @@ Floating-gate charge changes the effective threshold and read window; disturb ma
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
 - Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
+- — · No bias is assigned to that terminal here; PGM, ERS and READ mark an applied operating bias, not a value.
+- BL / SL · BL connects to the diffusion beside the select gate and SL to the diffusion under the erase gate, following the terminal table of SST patent US7868375B2. This site does not map that patent to a product generation; confirm terminals with the named macro documents.
+- e− · Blue dots denote floating-gate electrons with a qualitative count; blue arrows trace electron movement.
+- I · The green segment marks the channel turned on under the select gate; the black bar marks cutoff under the floating gate.
 - SG · Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.
 - CG · Top control gate; provides high capacitive coupling to FG.
 - EG · Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.
@@ -2891,7 +2897,10 @@ The cell returns to a reprogrammable state; endurance and retention conditions r
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
 - Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
+- — · No bias is assigned to that terminal here; PGM, ERS and READ mark an applied operating bias, not a value.
+- BL / SL · BL connects to the diffusion beside the select gate and SL to the diffusion under the erase gate, following the terminal table of SST patent US7868375B2. This site does not map that patent to a product generation; confirm terminals with the named macro documents.
+- e− · Blue dots denote floating-gate electrons with a qualitative count; blue arrows trace electron movement.
+- I · The green segment marks the channel turned on under the select gate; the black bar marks cutoff under the floating gate.
 - SG · Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.
 - CG · Top control gate; provides high capacitive coupling to FG.
 - EG · Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.
@@ -2935,7 +2944,10 @@ Offers ultra-low standby leakage, ideal for MCUs, smart cards, and automotive pr
 
 - Dielectric · Pale yellow marks a dielectric; thickness and material are unspecified.
 - Channel / Well · Blue-gray marks a silicon channel or well function, not a metrology cross-section.
-- Bias / I · Green arrows denote bias or conventional current direction.
+- — · No bias is assigned to that terminal here; PGM, ERS and READ mark an applied operating bias, not a value.
+- BL / SL · BL connects to the diffusion beside the select gate and SL to the diffusion under the erase gate, following the terminal table of SST patent US7868375B2. This site does not map that patent to a product generation; confirm terminals with the named macro documents.
+- e− · Blue dots denote floating-gate electrons with a qualitative count; blue arrows trace electron movement.
+- I · The green segment marks the channel turned on under the select gate; the black bar marks cutoff under the floating gate.
 - SG · Select gate (Wordline); selects reading separately from the erase-gate function; 0 V during erase is a teaching assumption.
 - CG · Top control gate; provides high capacitive coupling to FG.
 - EG · Dedicated erase gate; uses an erase bias for interpoly FN; actual values depend on the PDK.

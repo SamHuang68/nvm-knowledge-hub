@@ -897,6 +897,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const valMacroHeight = document.getElementById('valMacroHeight');
 
   let currentEinkMode = 'mono'; // 'mono', 'esl', 'color'
+  // 與 waveformTimingTrack 標籤相同的 [電壓 V, 時間 ms]；震盪固定 ±15 V、40 ms。
+  const EINK_WAVES = {
+    mono: { clear: [15, 60], drive: [15, 100], driveName: ['C 驅動', 'C Drive'] },
+    esl: { clear: [32, 80], drive: [32, 120], driveName: ['C 色彩驅動', 'C Color Drive'] },
+    color: { clear: [50, 80], drive: [50, 120], driveName: ['C 目標驅動', 'C Target Drive'] }
+  };
   let particles = [];
 
   function initParticles() {
@@ -973,15 +979,21 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#7a5a22';
     ctx.fillText(labText('頂部透明電極 (ITO)', 'TOP TRANSPARENT ELECTRODE (ITO)'), w / 2, 24);
     ctx.fillStyle = '#9a4a12';
-    ctx.fillText(labText('底部像素電極（+40V~50V 脈衝）', 'BOTTOM PIXEL ELECTRODE (+40V~50V PULSE)'), w / 2, h - 18);
+    const driveVolt = EINK_WAVES[currentEinkMode].drive[0];
+    ctx.fillText(labText(`底部像素電極（階段 C：+${driveVolt}V）`, `BOTTOM PIXEL ELECTRODE (PHASE C: +${driveVolt}V)`), w / 2, h - 18);
     ctx.textAlign = 'left';
 
     updateEinkPhysics();
 
     // 繪製粒子
     particles.forEach(p => {
+      // 黑白模式只有白、黑兩種粒子。
+      if (currentEinkMode === 'mono' && p.charge === -2) return;
+      // 依高度縮放水平位置，粒子不超出膠囊外壁。
+      const dy = (p.y - h / 2) * (capsuleRy / 95);
+      const halfWidth = 210 * Math.sqrt(Math.max(0, 1 - (dy / (capsuleRy - 6)) ** 2));
       ctx.beginPath();
-      ctx.arc(p.x, h / 2 + (p.y - h / 2) * (capsuleRy / 95), p.radius, 0, Math.PI * 2);
+      ctx.arc(w / 2 + (p.x - w / 2) * (halfWidth / 215), h / 2 + dy, p.radius, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.fill();
       ctx.strokeStyle = '#061925';
@@ -992,70 +1004,95 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function drawWaveform() {
     if (!canvasWaveform) return;
-    const w = 480;
-    const h = 150;
+    // 窄欄改畫小圖，只標 A／B／C；電壓與毫秒由下方時序標籤說明。
+    const compact = canvasWaveform.parentElement.clientWidth < 400;
+    const w = compact ? Math.max(150, Math.min(240, canvasWaveform.parentElement.clientWidth)) : 480;
+    const h = 200;
     const ctx = setupHiDPICanvas(canvasWaveform, w, h);
+    const { clear, drive, driveName } = EINK_WAVES[currentEinkMode];
+    const SHAKE_MS = 40;
+    const x0 = 44;
+    const right = w - 6;
+    const top = compact ? 24 : 58;
+    const bottom = 172;
+    const zeroY = (top + bottom) / 2;
+    // 三種模式共用 ±50 V 與 0～280 ms 刻度，切換時可直接比較高低與長短。
+    const X = ms => x0 + ms * ((right - x0) / 280);
+    const Y = volt => zeroY - volt * ((bottom - top) / 2 - 5) / 50;
+    const tB = SHAKE_MS;
+    const tC = tB + clear[1];
+    const tEnd = tC + drive[1];
+
     ctx.clearRect(0, 0, w, h);
-
-    // Tektronix 示波器格線
-    drawInstrumentGrid(ctx, w, h, { divX: 40, divY: 25, showSubdivisions: true, centerCrosshair: true });
-
-    // 示波器格線
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let x = 0; x < w; x += 40) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
-    for (let y = 0; y < h; y += 25) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
-    ctx.stroke();
-
-    // 0V 基準線
-    const zeroY = h / 2;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-    ctx.beginPath();
-    ctx.moveTo(0, zeroY);
-    ctx.lineTo(w, zeroY);
-    ctx.stroke();
-
-    // 繪製脈衝波形
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#ff9d5c';
-    ctx.beginPath();
-    ctx.moveTo(10, zeroY);
-
-    if (currentEinkMode === 'mono') {
-      // 15V 方波脈衝
-      ctx.lineTo(60, zeroY);
-      ctx.lineTo(60, zeroY - 40);
-      ctx.lineTo(160, zeroY - 40);
-      ctx.lineTo(160, zeroY + 40);
-      ctx.lineTo(260, zeroY + 40);
-      ctx.lineTo(260, zeroY);
-      ctx.lineTo(460, zeroY);
-    } else if (currentEinkMode === 'esl') {
-      // 32V 多階波形
-      ctx.lineTo(40, zeroY);
-      ctx.lineTo(40, zeroY - 55);
-      ctx.lineTo(120, zeroY - 55);
-      ctx.lineTo(120, zeroY - 25);
-      ctx.lineTo(180, zeroY - 25);
-      ctx.lineTo(180, zeroY + 55);
-      ctx.lineTo(260, zeroY + 55);
-      ctx.lineTo(260, zeroY);
-      ctx.lineTo(460, zeroY);
-    } else {
-      // 50V 高壓精密微脈衝
-      ctx.lineTo(30, zeroY);
-      for (let i = 0; i < 6; i++) {
-        const stepX = 30 + i * 50;
-        ctx.lineTo(stepX, zeroY - 65);
-        ctx.lineTo(stepX + 20, zeroY - 65);
-        ctx.lineTo(stepX + 20, zeroY + 65);
-        ctx.lineTo(stepX + 40, zeroY + 65);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    const phases = [
+      [0, tB, labText('A 震盪', 'A Shake'), '±15V', SHAKE_MS],
+      [tB, tC, labText('B 清除', 'B Clear'), `−${clear[0]}V`, clear[1]],
+      [tC, tEnd, labText(...driveName), `+${drive[0]}V`, drive[1]],
+      [tEnd, 280, labText('靜止', 'Rest'), '0V', null]
+    ];
+    const font = (size, weight = 400) => `${weight} ${size}px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace`;
+    ctx.textAlign = 'center';
+    phases.forEach(([from, to, name, volt, ms], index) => {
+      ctx.fillStyle = index % 2 ? '#ffffff' : '#eef4f6';
+      ctx.fillRect(X(from), 0, X(to) - X(from), bottom);
+      const mid = (X(from) + X(to)) / 2;
+      ctx.fillStyle = '#18394f';
+      ctx.font = font(12, 600);
+      ctx.fillText(compact ? (ms ? name[0] : '') : name, mid, 15);
+      if (compact) return;
+      ctx.fillStyle = '#805423';
+      ctx.fillText(volt, mid, 31);
+      if (ms) {
+        ctx.fillStyle = '#18394f';
+        ctx.font = font(12);
+        ctx.fillText(`${ms}ms`, mid, 47);
       }
-      ctx.lineTo(330, zeroY);
-      ctx.lineTo(460, zeroY);
+    });
+
+    // 電壓刻度與 0 V 基準線
+    ctx.lineWidth = 1;
+    ctx.font = font(11);
+    ctx.textAlign = 'right';
+    [50, 0, -50].forEach(volt => {
+      ctx.strokeStyle = volt ? '#cfdee3' : '#526579';
+      ctx.beginPath();
+      ctx.moveTo(x0, Y(volt));
+      ctx.lineTo(right, Y(volt));
+      ctx.stroke();
+      ctx.fillStyle = '#18394f';
+      ctx.fillText(volt > 0 ? '+50V' : volt < 0 ? '−50V' : '0', x0 - 6, Y(volt) + 4);
+    });
+    // 時間刻度
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = '#526579';
+    [0, tB, tC, tEnd].forEach(ms => {
+      ctx.beginPath();
+      ctx.moveTo(X(ms), bottom);
+      ctx.lineTo(X(ms), bottom + 5);
+      ctx.stroke();
+      ctx.fillText(ms === tEnd ? `${ms} ms` : String(ms), X(ms), bottom + 18);
+    });
+
+    // 波形：±15 V 震盪（次數為示意）→ 負壓清除 → 正壓驅動 → 0 V
+    const points = [[0, 0]];
+    for (let i = 0; i < 6; i++) {
+      const volt = i % 2 ? 15 : -15;
+      points.push([i * SHAKE_MS / 6, volt], [(i + 1) * SHAKE_MS / 6, volt]);
     }
+    points.push([tB, -clear[0]], [tC, -clear[0]], [tC, drive[0]], [tEnd, drive[0]], [tEnd, 0], [280, 0]);
+    ctx.beginPath();
+    points.forEach(([ms, volt], index) => ctx[index ? 'lineTo' : 'moveTo'](X(ms), Y(volt)));
+    ctx.fillStyle = 'rgba(167, 119, 66, 0.16)';
+    ctx.fill();
+    ctx.strokeStyle = '#a8622a';
+    ctx.lineWidth = 2;
     ctx.stroke();
+
+    canvasWaveform.dataset.ariaZh = `驅動波形：階段 A 以 ±15V 震盪 40ms，階段 B 以 −${clear[0]}V 清除 ${clear[1]}ms，階段 C 以 +${drive[0]}V 驅動 ${drive[1]}ms，之後回到 0V；震盪次數為示意`;
+    canvasWaveform.dataset.ariaEn = `Drive waveform: phase A shakes at ±15V for 40ms, phase B clears at −${clear[0]}V for ${clear[1]}ms, phase C drives at +${drive[0]}V for ${drive[1]}ms, then returns to 0V; the shake count is illustrative`;
+    canvasWaveform.setAttribute('aria-label', labText(canvasWaveform.dataset.ariaZh, canvasWaveform.dataset.ariaEn));
   }
 
   // 模式與語言切換共用同一個呈現函式，保留目前實驗狀態。
@@ -1103,6 +1140,11 @@ document.addEventListener('DOMContentLoaded', () => {
       timingTrackEl.querySelectorAll('.timing-step').forEach(step => { step.textContent = timingLabels[step.textContent] || step.textContent; });
     }
     drawWaveform();
+    if (prefersReduced) {
+      // 減少動態時不播放移動過程，直接畫出階段 C 後的位置。
+      for (let i = 0; i < 80; i++) updateEinkPhysics();
+      drawCapsule();
+    }
   }
   modeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
