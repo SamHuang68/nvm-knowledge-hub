@@ -231,7 +231,7 @@ function fuseCell(c, { on, bias, migrated = false, heat = false }) {
   if (heat) body += c.t(400, 132, 'ΔT', 'start', C.field);
   if (migrated) body += c.path('M248 134 C268 118 292 150 312 134', C.field, 3);
   body += c.line(190, 148, 190, 210) + c.line(370, 148, 370, 210);
-  body += c.t(296, 74, on ? 'I_PGM' : '0', 'start', on ? C.current : C.muted);
+  body += c.t(296, 74, on ? (bias === 'READ' ? 'I_READ' : 'I_PGM') : '0', 'start', on ? C.current : C.muted);
   if (on) body += c.arrow(170, 134, 390, 134, C.current, 3);
   return body;
 }

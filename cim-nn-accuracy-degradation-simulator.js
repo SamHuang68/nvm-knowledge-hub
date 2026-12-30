@@ -379,7 +379,7 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
     ctx.fillText("10yr", plotX1 - 18, h - 20);
 
     ctx.fillText(`${baseAcc}%`, 8, Math.max(15, yBaseline + 3));
-    ctx.fillText(`${(baseAcc * 0.8).toFixed(0)}%`, 14, plotY0);
+    ctx.fillText('0%', 24, plotY0); // 曲線以 0–100% 換算座標，底部就是 0%
 
     // Callout text
     ctx.fillStyle = "#0284c7";
