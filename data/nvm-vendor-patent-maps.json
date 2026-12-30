@@ -35516,9 +35516,9 @@
               "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
               "assignee": "Yield Microelectronics Corp.",
               "url": "https://patents.google.com/patent/US12575094B2/en",
-              "coreProblem": "公報指出，以 Fowler-Nordheim 效應寫入與抹除時電壓較高、速度較慢，所需時間超過 1 毫秒。",
-              "mechanism": "建立差動式位元線感測與階層化分段字元線架構，配合高速局部放電回路，將記憶胞讀取存取時間（Access Time）壓縮至 5ns 以內。",
-              "claimFocus": "權利項 1（第 16 欄第 20 行至第 17 欄第 12 行）：限定一種高速多寫入唯讀記憶體陣列，包含分段字元線群組、差動位元線對，以及高速局部放電開關；利用局部放電開關消除位元線殘餘電荷，達成高頻率連續讀取。",
+              "coreProblem": "公報指出，既有非揮發性記憶體的讀取、寫入與抹除都在汲極進行。寫入與抹除時汲極承受高壓，電子容易進入閘極，使臨界電壓改變，也減少可寫入次數。以 Fowler-Nordheim 效應寫入與抹除時電壓較高、速度較慢，所需時間通常超過 1 毫秒。",
+              "mechanism": "每個記憶胞由場效電晶體與電容結構組成，電晶體的導電閘極與電容的電極相連；電容的井區接字元線，電晶體的汲極接位元線、源極接選擇線。四個記憶胞組成一個子陣列，共用一條字元線，並兩兩共用選擇線。讀取時改從源極端取電流，不從承受高壓的汲極端讀取，以減少臨界電壓受到的影響。公報稱所需電壓可低於 Fowler-Nordheim 穿隧，並能高速寫入，但沒有列出達成的寫入或讀取時間。",
+              "claimFocus": "權利項 1 的陣列包含平行的字元線、與字元線垂直的選擇線，以及與選擇線平行的位元線。第一選擇線位於第一、第二位元線之間，第二選擇線位於第三、第四位元線之間。每個子陣列接一條字元線、兩條選擇線與四條位元線，內含四個記憶胞，各接一條位元線；第一、第二記憶胞接第一選擇線，第三、第四記憶胞接第二選擇線。權利項沒有寫差動感測、放電開關或讀取時間。",
               "patentCategory": "陣列與電路項",
               "patentCategoryEn": "Array and Circuit",
               "generation": "依公報結構選錄",
@@ -35535,7 +35535,7 @@
                   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12575094",
                   "date": "2026-03-10",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 19 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2023-09-05）。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 以 Google Patents 全文重讀權利項 1，這是導讀，不是完整權利項對照表。舊註記所指的 PDF 第 19 頁（第 16 欄第 20 行至第 17 欄第 12 行）因公報 PDF 當時無法取得，沒有重新核對。優先權日依公報收錄最早主張日（2023-09-05）。",
                   "pdfSHA256": "97dcc48eda5f89d140abcac94e74b4f56461d2c9c8a98d28556d8454d880455c",
                   "page": 19
                 },
@@ -35604,7 +35604,7 @@
                 "sourceUrl": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12575094",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "needs-reread"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11004857B1",
@@ -50653,9 +50653,9 @@
               "inventors": "Shoji Shukuri; Kazumasa Yanagisawa; Toshifumi Takeda; Kosuke Okuyama; Yasuhiro Taniguchi",
               "assignee": "FLOADIA CORPORATION",
               "url": "https://patents.google.com/patent/US11282878B2/en",
-              "coreProblem": "CMOS 影像感測器（CIS）像素陣列在運作中產生熱雜訊與暗電流不均勻性（Fixed Pattern Noise），傳統外部記憶體校正傳輸延遲高且耗電巨大。",
-              "mechanism": "將非揮發性 SONOS 儲存單元直接整合於像素感測陣列之行讀出電路下方，於類比前端套用像素偏移補償參數。",
-              "claimFocus": "權利項 1（公報第 16 頁起）：界定一種固態影像裝置，包含像素單元陣列、行類比數位轉換電路與嵌入式非揮發記憶體，記憶體單元直接儲存個別像素行之偏移校正係數並於轉換期間即時提供。",
+              "coreProblem": "公報指出，行車記錄器與監視攝影機等相機系統把影像存在記憶卡或光碟，使用者容易編輯、改寫或刪除。為了讓影像可信，發明的目的是不用記錄媒體也能保存靜止影像。",
+              "mechanism": "每個像素的放大電晶體與訊號輸出線之間，串接記憶電晶體與選擇電晶體；記憶電晶體含電荷儲存層。一般模式照常輸出影像。收到觸發訊號（實施例是加速度感測器偵測到碰撞）後進入保存模式，在記憶閘極施加寫入電壓，把與受光量對應的電荷存入電荷儲存層，斷電後仍保留；讀出模式再依電荷量輸出影像訊號。實施例也可設定成保存後不得再次進入保存模式，或須先解鎖，以防止影像被覆寫。",
+              "claimFocus": "權利項 1 的固態攝像裝置有像素陣列，每個像素包含光電二極體、浮動擴散區、轉移電晶體、閘極接浮動擴散區的放大電晶體，以及接在訊號輸出線與放大電晶體之間的非揮發性記憶部。記憶部包含與放大電晶體串聯的記憶電晶體（具記憶閘極與電荷儲存層），以及與記憶電晶體串聯的第一選擇電晶體。權利項沒有寫雜訊校正係數或行類比數位轉換電路。",
               "patentCategory": "裝置結構項",
               "patentCategoryEn": "Device Structure",
               "generation": "依公報結構選錄",
@@ -50672,9 +50672,9 @@
                   "url": "https://patentimages.storage.googleapis.com/bb/d8/7b/08b434e2372c1b/US11282878.pdf",
                   "date": "2022-03-22",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；PDF 第 16 頁為代表權利項 1 導讀，非完整權利項對照表。優先權日依公報收錄最早主張日（2018-01-09）。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 22 頁（第 17 欄第 29 至 49 行）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 16 頁。優先權日依公報收錄最早主張日（2018-01-09）。",
                   "pdfSHA256": "ee7bb3853472f3710beb3c21d317160d4068220b3a8a1187063f30df8d2fa5b7",
-                  "page": 16
+                  "page": 22
                 },
                 {
                   "title": "US11282878B2 · 索引狀態查閱",
@@ -50741,7 +50741,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/bb/d8/7b/08b434e2372c1b/US11282878.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "needs-reread"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11100989B2",
