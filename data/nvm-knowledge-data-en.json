@@ -9568,9 +9568,9 @@
                 "inventors": "Cheng-Te Yang",
                 "assignee": "eMemory Technology Inc.",
                 "url": "https://patents.google.com/patent/US9385596B1/en",
-                "coreProblem": "Conventional floating-gate cells require expensive double-poly processes, inflating wafer costs and blocking seamless logic CMOS integration.",
-                "mechanism": "Employs a patented single-poly capacitive coupling architecture writing via channel hot electron injection (CHEI), achieving zero-mask-adder low-cost OTP macros.",
-                "claimFocus": "Claim 1 (Page 16+): Defines a single-poly NVM cell comprising a floating-gate transistor and capacitor coupling well modulating floating gate charges via CHEI without double-poly layers.",
+                "coreProblem": "As chip supply voltages fall, flash memory still needs higher voltages for programming and erasing, usually from a charge pump. The publication states that earlier charge pumps use complementary clocks, but the clocks are not ideal square waves. Switches can turn on or off unpredictably during transitions, producing reverse current and raising power consumption.",
+                "mechanism": "Each charge pump unit has two capacitors and two series NMOS-PMOS pairs. The gates of each pair are controlled by the capacitor connected to the other pair. The two clocks switch at different times, which staggers the switching and reduces reverse current.",
+                "claimFocus": "Claim 1 covers a charge pump unit with two capacitors, two NMOS transistors and two PMOS transistors. The capacitors receive a first and a second clock. Each NMOS receives an input voltage and is in series with a PMOS that provides an output. Their common node connects to the capacitor on the same side, and both control terminals connect to the capacitor on the other side. The clocks switch at different times, and the rising edge of the first clock leads the respective falling edge of the second. This is a peripheral supply circuit; claim 1 does not recite a memory cell structure.",
                 "patentCategory": "記憶體陣列結構項",
                 "patentCategoryEn": "Memory Array Structure",
                 "generation": "依公報結構選錄",
@@ -9587,9 +9587,9 @@
                     "url": "https://patentimages.storage.googleapis.com/7c/2b/56/8147e672fe9bda/US9385596.pdf",
                     "date": "2016-07-05",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 16). Priority date: 2015-01-07. The earlier note gave 2016-01-05 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 17 (column 13). This is a reading guide, not a full claim chart; the earlier note pointed to page 16. Priority date: 2015-01-07. The earlier note gave 2016-01-05 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "cb6c1520f6bc82c64530f0d308a7574b4f2c7a6b64a0089ad16b4aaa11c1518f",
-                    "page": 16
+                    "page": 17
                   },
                   {
                     "title": "US9385596B1 · Index Status Check",
@@ -9656,7 +9656,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/7c/2b/56/8147e672fe9bda/US9385596.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US10991430B2",
@@ -12692,9 +12692,9 @@
                 "inventors": "Yu-Hsiung Tsai; Chun-Yuan Lo",
                 "assignee": "eMemory Technology Inc.",
                 "url": "https://patents.google.com/patent/US9424939B2/en",
-                "coreProblem": "Traditional embedded EEPROMs require thick tunnel oxides or specialized high-voltage wells, adding masks and precluding standard logic fab portability.",
-                "mechanism": "Combines a single-poly floating gate with on-chip charge pumps and symmetric program/erase gates, achieving over 100k cycles endurance with zero additional masks.",
-                "claimFocus": "Claim 1 (Page 10+): Defines an electrically erasable NVM device comprising a single-poly floating gate, control gate, and erase gate updating data via Fowler-Nordheim tunneling.",
+                "coreProblem": "The publication states that in earlier flash memory all sectors in the same well must be erased together. Erasing a smaller range requires placing sectors in separate wells and adding sector selectors, which increases chip size.",
+                "mechanism": "Several sectors share one well, and a control voltage provider supplies their control lines separately. During erase, the selected sector receives an erase control voltage and the unselected sectors receive a different voltage, so one sector can be erased on its own. In the embodiment the erase control voltage is -6.5 V and the well voltage is 6.5 V.",
+                "claimFocus": "Claim 1 covers multiple memory sectors in the same well and a control voltage provider. During erase, the control lines of the selected sector receive an erase control voltage, and those of the unselected sectors receive a different un-erase control voltage. The un-erase control voltage equals the well voltage minus a threshold voltage. Claim 1 does not recite cell materials, a tunneling method or endurance cycles.",
                 "patentCategory": "記憶體陣列結構項",
                 "patentCategoryEn": "Memory Array Structure",
                 "generation": "依公報結構選錄",
@@ -12711,9 +12711,9 @@
                     "url": "https://patentimages.storage.googleapis.com/f1/e9/85/b7b4b3c88fcad0/US9424939.pdf",
                     "date": "2016-08-23",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 10). Priority date: 2014-04-02. The earlier note gave 2015-10-23 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 13 (column 8). This is a reading guide, not a full claim chart; the earlier note pointed to page 10. Priority date: 2014-04-02. The earlier note gave 2015-10-23 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "495887f8e378565dc15e922fb4d510f68d3c5afa4d794bb9d25b331272baa8c5",
-                    "page": 10
+                    "page": 13
                   },
                   {
                     "title": "US9424939B2 · Index Status Check",
@@ -12780,7 +12780,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/f1/e9/85/b7b4b3c88fcad0/US9424939.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US11055235B2",
@@ -35678,9 +35678,9 @@
                 "inventors": "John M. Callahan; Hemanshu T. Vernenker; Michael D. Fliesler; Glen Arnold Rosendale; Harry Shengwen Luan; Zhongshang Liu",
                 "assignee": "Kilopass Technology, Inc.",
                 "url": "https://patents.google.com/patent/US7173851B1/en",
-                "coreProblem": "Conventional floating-gate memories require 3-5 extra masks and thick oxide steps, inflating foundry wafer costs and stalling nano-scale logic scaling.",
-                "mechanism": "Harnesses ultra-thin CMOS logic gate oxide breakdown under high-field programming to achieve zero-additional-mask 1T antifuse non-volatile storage.",
-                "claimFocus": "Claim 1 (Page 10+): Defines an antifuse memory device comprising intersecting wordlines and bitlines with antifuse cells storing binary states via gate dielectric breakdown.",
+                "coreProblem": "The publication states that nonvolatile memories such as flash need more masks and special structures than a standard CMOS logic process, so their processes tend to lag advanced logic by one or two generations. Antifuses also need dedicated structures and high-voltage circuits. The aim is a nonvolatile cell made in a CMOS logic process.",
+                "mechanism": "Each cell has four devices: a breakdown transistor, a write transistor and two sense transistors. The breakdown transistor counts as a half transistor, hence the name 3.5 transistor. Writing breaks down its gate oxide to form a conducting path. On reading, a programmed cell raises the sense node and turns on the first sense transistor, which discharges the bitline; an unprogrammed cell leaves the bitline charged.",
+                "claimFocus": "Claim 1 covers a cell with a breakdown transistor whose gate connects to a program wordline, and a write transistor in series with it at a sense node, with its gate on a write wordline. The gate of a first sense transistor connects to the sense node. A second sense transistor in series with it has its gate on a read wordline and its source on a column bitline. This is not a single-transistor cross-point array.",
                 "patentCategory": "記憶體陣列結構項",
                 "patentCategoryEn": "Memory Array Structure",
                 "generation": "依公報結構選錄",
@@ -35697,9 +35697,9 @@
                     "url": "https://patentimages.storage.googleapis.com/c1/26/5c/9776c9cf4ef3a6/US7173851.pdf",
                     "date": "2007-02-06",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 10). The front page prints no priority date; the earlier note gave 2005-10-18 (the filing date).",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 14 (column 6). This is a reading guide, not a full claim chart; the earlier note pointed to page 10. The front page prints no priority date; the earlier note gave 2005-10-18 (the filing date).",
                     "pdfSHA256": "f42c0cffd55f7124ca011f14742e863658aebd2115c89fb525292da532110578",
-                    "page": 10
+                    "page": 14
                   },
                   {
                     "title": "US7173851B1 · Index Status Check",
@@ -35766,7 +35766,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/c1/26/5c/9776c9cf4ef3a6/US7173851.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2026-12-31",
                 "termBasis": "front-page-computation"
               },
               {
@@ -47807,9 +47807,9 @@
                 "inventors": "Kazuhiko Oyama",
                 "assignee": "NSCore Inc.",
                 "url": "https://patents.google.com/patent/US8259505B2/en",
-                "coreProblem": "In dense hot-carrier MIS memory arrays, process corners and temperature variations cause reference and data cell current mismatch, degrading sensing margin.",
-                "mechanism": "A current source combining three or more gate-tied FETs sums minute currents from two or more FETs to supply the reference cell, maintaining precise sensing ratios under dramatically reduced standby current.",
-                "claimFocus": "Claim 1 defines a memory device: comprising reference cell transistors, memory cell transistors, and a current source circuit of three or more gate-connected FETs, where currents from two or more FETs are combined to flow through the reference cell.",
+                "coreProblem": "Reading compares the memory-cell current with a reference-cell current. The publication states that a cell storing \"1\" carries a large current, so reading 32 bits at once can draw up to 32 times that current. The aim is to avoid this consumption during reads.",
+                "mechanism": "The current source consists of several field-effect transistors with connected gates. The currents of two or more are combined through the reference cell while another supplies the memory cell, so the memory-cell current is smaller than and proportional to the reference current. Data is read from the drain voltage of that transistor. In an embodiment, an external code selects additional transistors that share the reference-cell current, which changes the fraction supplied to the memory cell.",
+                "claimFocus": "Claim 1 covers one or more reference cell transistors, one or more memory cell transistors and a current source circuit. The source has three or more field-effect transistors with connected gates: currents from two or more combine through the reference cell, and another has its drain connected to a memory cell. Two or more additional transistors have gates connected to the gates of those transistors. An externally applied code selects some of them, and their currents are also combined through the reference cell. Claim 1 does not recite compensation for temperature or process variation.",
                 "patentCategory": "電路結構項",
                 "patentCategoryEn": "Circuit Structure",
                 "generation": "依公報結構選錄",
@@ -47826,9 +47826,9 @@
                     "url": "https://patentimages.storage.googleapis.com/e6/f1/d0/9838b41c4f54c2/US8259505.pdf",
                     "date": "2012-09-04",
                     "dateKind": "published",
-                    "note": "Front page 1: inventor Kazuhiko Oyama and assignee NSCore Inc. PDF page 34: representative claim 1 reading; not an exhaustive claim chart. Earliest claimed priority recorded from publication.",
+                    "note": "Front page 1: inventor Kazuhiko Oyama and assignee NSCore Inc. Claim 1 was reread on 2026-12-31 on PDF page 40 (column 17). This is a reading guide, not a full claim chart; the earlier note pointed to page 34. Earliest claimed priority recorded from publication.",
                     "pdfSHA256": "869670aae0ad998e71b27a35562e4c757c8911930f65dc37dd52b72803f7538a",
-                    "page": 34
+                    "page": 40
                   },
                   {
                     "title": "US8259505B2 · Index Status Check",
@@ -47894,7 +47894,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e6/f1/d0/9838b41c4f54c2/US8259505.pdf",
                   "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established. The front page prints no priority or related-application date; the priority date shown is kept from the earlier record (it equals the printed filing date) and is not part of this review."
                 },
-                "summaryReviewStatus": "needs-reread"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US7630247B2",
@@ -48914,9 +48914,9 @@
                 "inventors": "Takashi Kikuchi",
                 "assignee": "NSCORE, Inc.",
                 "url": "https://patents.google.com/patent/US7542341B2/en",
-                "coreProblem": "Hot-carrier injection saturates over time; over-programming degrades oxide integrity while under-programming degrades read margin, impairing fixed-pulse write yield.",
-                "mechanism": "Integrates incremental step pulse programming with real-time verification (ISPP with Verify), truncating injection pulses instantly once target threshold shifts are verified.",
-                "claimFocus": "Claim 1 (Page 20+): An MIS memory device with verify capability comprising pulse generators, sense verifiers, and abort logic terminating programming pulses upon verified threshold target.",
+                "coreProblem": "This type of memory stores data as a hot-carrier change in a pair of MIS transistors. The publication states that the time needed to create a detectable change differs between transistors, so always allowing for the worst case is inefficient. The aim is to store data in an optimum time.",
+                "mechanism": "A first latch holds the data to be written, and the nonvolatile cell changes one of its transistors according to that data. The control circuit then recalls the cell content into a second latch and compares it with the first latch. If they differ, it repeats the store, recall and verify operations until they match.",
+                "claimFocus": "Claim 1 covers a first latch, a nonvolatile memory cell with two MIS transistors, a second latch, comparison logic and a control circuit. According to the first-latch data, one of the transistors undergoes an irreversible change in characteristics, and the second latch stores the sensed difference. The control circuit repeats store, recall and verify until the two latches hold the same data. Claim 1 does not recite stepped pulses or cutting off current at a target threshold voltage.",
                 "patentCategory": "記憶體讀出電路項",
                 "patentCategoryEn": "Memory Read Circuit",
                 "generation": "依公報結構選錄",
@@ -48933,9 +48933,9 @@
                     "url": "https://patentimages.storage.googleapis.com/14/67/2b/b4a06303e48ce9/US7542341.pdf",
                     "date": "2009-06-02",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; PDF page 20 provides representative Claim 1 reading. The front page prints no priority date; the earlier note gave 2007-08-20 (the filing date).",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 27 (columns 13 to 14). This is a reading guide, not a full claim chart; the earlier note pointed to page 20. The front page prints no priority date; the earlier note gave 2007-08-20 (the filing date).",
                     "pdfSHA256": "9f6b6f6c13c1ee834596ce3ef6899a3ab39e15e8d99e0d4118e16c284402d68d",
-                    "page": 20
+                    "page": 27
                   },
                   {
                     "title": "US7542341B2 · Index Status Check",
@@ -49002,7 +49002,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/14/67/2b/b4a06303e48ce9/US7542341.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "needs-reread"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US7151706B2",
@@ -49015,9 +49015,9 @@
                 "inventors": "Kazuyuki Nakamura",
                 "assignee": "NSCORE Inc.",
                 "url": "https://patents.google.com/patent/US7151706B2/en",
-                "coreProblem": "Pure NMOS hot-carrier memories consume higher current and fail to leverage PMOS low-leakage strengths in pure CMOS logic platforms.",
-                "mechanism": "Innovates complementary CMIS cell coupling NMOS hot-carrier injection with PMOS low-leakage gating to maintain <10pA/cell static standby leakage across temperatures.",
-                "claimFocus": "Claim 1 (Page 10+): A CMIS non-volatile storage circuit comprising complementary-coupled N-type and P-type MIS transistors achieving ultra-low standby leakage.",
+                "coreProblem": "The publication states that EEPROMs need a special floating-gate transistor, while FeRAMs and MRAMs need ferroelectric or ferromagnetic films, all of which raise manufacturing cost. SRAM can be made in a standard CMOS process but loses its data at power-off. The aim is a nonvolatile memory circuit made with CMOS processing alone.",
+                "mechanism": "The threshold-voltage difference between two MIS transistors stores one bit. For writing, the selection line holds the gates at a potential between supply and ground so that one transistor generates hot carriers; some carriers stay in the insulating film and shift its threshold voltage. For reading, the two transistors conduct different currents and a latch circuit resolves the difference into data.",
+                "claimFocus": "Claim 1 covers a selection line, two bit lines, two MIS transistors and a latch circuit. Both gates connect to the selection line, the drains connect to the two bit lines through a first and a second node, and the sources connect to a predetermined potential. The latch stores data according to the signal difference between the nodes. The selection line can supply a write potential that leaves a lingering threshold-voltage change in one of the transistors. Claim 1 gives no leakage-current value.",
                 "patentCategory": "記憶體讀出電路項",
                 "patentCategoryEn": "Memory Read Circuit",
                 "generation": "依公報結構選錄",
@@ -49034,9 +49034,9 @@
                     "url": "https://patentimages.storage.googleapis.com/8b/ed/08/3d435fc5b5b3be/US7151706.pdf",
                     "date": "2006-12-19",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; PDF page 10 provides representative Claim 1 reading. Earliest claimed priority date: 2002-12-19.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 15 (column 10). This is a reading guide, not a full claim chart; the earlier note pointed to page 10. Earliest claimed priority date: 2002-12-19.",
                     "pdfSHA256": "ec5f769e3853ae7ea142539338f79e6e8e54f675a3c33fab33f5b13e933ffac1",
-                    "page": 10
+                    "page": 15
                   },
                   {
                     "title": "US7151706B2 · Index Status Check",
@@ -49103,7 +49103,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/8b/ed/08/3d435fc5b5b3be/US7151706.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "needs-reread",
+                "summaryReviewedOn": "2026-12-31",
                 "termBasis": "front-page-computation"
               },
               {
@@ -49524,9 +49524,9 @@
                 "inventors": "Tadahiko Horiuchi",
                 "assignee": "Nscore Inc.",
                 "url": "https://patents.google.com/patent/US7193888B2/en",
-                "coreProblem": "In wireless IoT sensor nodes, standby quiescent leakage from inactive memory macros exhausts coin-cell batteries.",
-                "mechanism": "Uses asymmetric cells with floating source/drain terminals and gate-to-substrate clamping during standby, eliminating static DC paths for picoampere quiescent leakage.",
-                "claimFocus": "Claim 1 (Page 10+): A non-volatile memory circuit comprising asymmetric MIS memory transistors and standby bias controls maintaining terminals at equipotential to eliminate DC leakage.",
+                "coreProblem": "Earlier work stored one bit as a hot-carrier change in a pair of transistors. The publication notes that the hot-carrier effect is asymmetric between source and drain: when the source and drain used for writing are swapped for reading, the drain current drops much more, a difference of roughly a factor of 10 between the two cases. The patent uses this property to speed up writing.",
+                "mechanism": "Two MIS transistors connect the two latch nodes to a plate line and share a word selecting line at their gates. A driver changes the plate-line potential so that current flows through the transistor in opposite directions for writing and reading. Swapping source and drain in this way makes the hot-carrier change easier to detect.",
+                "claimFocus": "Claim 1 covers a memory circuit with a latch, a plate line, a word selecting line, two MIS transistors and a driver circuit. Each transistor connects one latch node to the plate line, and both gates connect to the word selecting line. In a first operation mode the driver sends current through the first transistor in a first direction and leaves a lingering change in its characteristics; in a second mode the current flows in the opposite direction. Claim 1 does not recite standby bias or leakage current.",
                 "patentCategory": "記憶體讀出電路項",
                 "patentCategoryEn": "Memory Read Circuit",
                 "generation": "依公報結構選錄",
@@ -49543,9 +49543,9 @@
                     "url": "https://patentimages.storage.googleapis.com/66/2a/c2/e73a777d630fea/US7193888.pdf",
                     "date": "2007-03-20",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; PDF page 10 provides representative Claim 1 reading. The front page prints no priority date; the earlier note gave 2005-07-13 (the filing date).",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 16 (column 10). This is a reading guide, not a full claim chart; the earlier note pointed to page 10. The front page prints no priority date; the earlier note gave 2005-07-13 (the filing date).",
                     "pdfSHA256": "fe7c9406c01739d8c4d1b08f42547335d624c834ef03fd3caa1d725d92ce1cbe",
-                    "page": 10
+                    "page": 16
                   },
                   {
                     "title": "US7193888B2 · Index Status Check",
@@ -49612,7 +49612,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/66/2a/c2/e73a777d630fea/US7193888.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "needs-reread",
+                "summaryReviewedOn": "2026-12-31",
                 "termBasis": "front-page-computation"
               },
               {
@@ -51254,9 +51254,9 @@
                 "inventors": "Shine C. Chung",
                 "assignee": "Attopsemi Technology Co., Ltd.",
                 "url": "https://patents.google.com/patent/US11615859B2/en",
-                "coreProblem": "In IoT and edge AI computing chips, conventional DC read sensing in OTP consumes excessive static current, and continuous read voltages applied to antifuse or fuse microfilaments can induce low-field electromigration or resistance drift over time (read disturb).",
-                "mechanism": "Proposes a dynamic charge transfer and transient charge accumulation sensing topology utilizing minute parasitic or integrated capacitors for charge and discharge slopes; limits read bias across the I-fuse resistor to sub-microampere regimes to achieve near-zero static standby power and superior read immunity.",
-                "claimFocus": "Claim 1 defines a one-time programmable memory device: comprising a memory array of OTP cells each with a programmable resistive element and a selector; read control circuitry configured to restrict read voltage across the resistive element well below a programming threshold, and a dynamic charge sense amplifier determining logic states by comparing bitline discharge slopes.",
+                "coreProblem": "Reading a programmable resistive element means converting its resistance into a logic state. The publication states that the conventional method passes current through the element and amplifies the resulting voltage, which needs a relatively high voltage and substantial current. Applications such as IoT call for reading at low voltage and low current.",
+                "mechanism": "Minimum and maximum program voltages are found first, and cells are programmed between them so that the post-program to pre-program resistance ratio exceeds N (the description gives N greater than 50). With a large enough ratio, lower-power methods such as single-ended sensing can be used. Embodiments discharge a capacitor or bitline through the element and judge the resistance from when a comparator output changes.",
+                "claimFocus": "Claim 1 covers an OTP memory with multiple cells, each combining an OTP element and a selector. In at least one cell, the element connects to a first supply line, and the selector has an enable signal and connects to a second supply line. The cell can be programmed to another resistance state between a minimum and a maximum program voltage, with a post-program to pre-program resistance ratio larger than N. Discharge and comparator strobing appear in the description and other claims (for example claims 7 and 18), not in claim 1, which also sets no read-voltage limit.",
                 "patentCategory": "陣列與電路項",
                 "patentCategoryEn": "Array and Circuit",
                 "generation": "依公報結構選錄",
@@ -51273,9 +51273,9 @@
                     "url": "https://patentimages.storage.googleapis.com/3b/12/d7/86a3e65395c8d1/US11615859.pdf",
                     "date": "2023-03-28",
                     "dateKind": "published",
-                    "note": "Front page verifies inventor Shine C. Chung and assignee Attopsemi Technology Co., Ltd.; PDF page 15 onwards provides representative claim 1 interpretation, not an exhaustive claims chart. Priority date reflects earliest claimed date in gazette/index without per-claim priority determination.",
+                    "note": "Front page verifies inventor Shine C. Chung and assignee Attopsemi Technology Co., Ltd.; claim 1 was reread on 2026-12-31 on PDF page 33 (column 19). This is a reading guide, not a full claim chart; the earlier note pointed to page 15. Priority date reflects earliest claimed date in gazette/index without per-claim priority determination.",
                     "pdfSHA256": "b8807cc9ae3513a1c49d287398802d25c8dd9dadaadd46044b699cf739c2b0f0",
-                    "page": 15
+                    "page": 33
                   },
                   {
                     "title": "US11615859B2 · Index Status Review",
@@ -51342,7 +51342,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/3b/12/d7/86a3e65395c8d1/US11615859.pdf",
                   "note": "A Gemini 4 Neon (Google, through Antigravity) reading of the original publication front page (PDF page 1) was compared by Claude root against the page image: document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded and fingerprinted by Claude root from the Google Patents image host. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "needs-reread"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US8917533B2",
@@ -53399,9 +53399,9 @@
                 "inventors": "Shine C. Chung",
                 "assignee": null,
                 "url": "https://patents.google.com/patent/US9385162B2/en",
-                "coreProblem": "Conventional logic OTP memory cells require bulky MOS transistors for high programming currents, consuming excessive silicon area and causing substrate leakage or thermal runaway.",
-                "mechanism": "Utilizes standard CMOS junction diodes as program selectors paired with heat sinks or local heaters to assist electro-migration, drastically reducing cell area while confining thermal fusion.",
-                "claimFocus": "Claim 1 (Page 53+): Defines an OTP memory comprising wordlines, bitlines, and cells with programmable resistive elements and junction diode selectors configured with heat dissipating structures.",
+                "coreProblem": "A programmable resistive element needs a selector that can deliver enough current. The publication states that conventional cells use MOS or bipolar transistors as selectors; for a silicided-polysilicon fuse, the MOS size required makes the cell very large. The aim is to use a standard CMOS logic process while reducing cell size and cost.",
+                "mechanism": "A junction diode available in a standard CMOS process serves as the program selector, formed by P+ and N+ active regions on an N well. The diode is coupled to a reversible resistive element (such as PCM, RRAM or CBRAM). The magnitude, duration and limits of the voltage or current set the element repeatedly to different resistance states.",
+                "claimFocus": "Claim 1 covers a reversible resistive memory in which at least one cell has the following structure. Active region lines along a first direction are separated by a CMOS well and cut by isolation lines into separate regions. At least one of these regions is made from the sources or drains of CMOS devices and doped to form the two terminals of diodes; the second terminal connects to a first supply line. Metal lines along a second direction connect to a second supply line. A contact hole is built where the metal lines cross the isolated regions, and a reversible resistive element in the hole couples the first diode terminal to the metal line. Applying voltages to the two supply lines changes the resistance state reversibly. This is not a one-time programmable memory, and claim 1 does not recite a heat-dissipation structure.",
                 "patentCategory": "裝置結構項",
                 "patentCategoryEn": "Device Structure",
                 "generation": "依公報結構選錄",
@@ -53418,9 +53418,9 @@
                     "url": "https://patentimages.storage.googleapis.com/57/94/51/d64755f2939613/US9385162.pdf",
                     "date": "2016-07-05",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 53). Priority date: 2010-08-20. The earlier note gave 2014-10-06 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 56 (column 26). This is a reading guide, not a full claim chart; the earlier note pointed to page 53. Priority date: 2010-08-20. The earlier note gave 2014-10-06 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "3716099e01954dd94a3dcf1fa7a410394ec5ea569987afd70d5b8fefba759408",
-                    "page": 53
+                    "page": 56
                   },
                   {
                     "title": "US9385162B2 · Index Status Check",
@@ -53489,7 +53489,7 @@
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee (none printed) and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
                 "printedAssigneeStatus": "not-listed",
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US9324447B2",
@@ -53502,9 +53502,9 @@
                 "inventors": "Shine C. Chung",
                 "assignee": null,
                 "url": "https://patents.google.com/patent/US9324447B2/en",
-                "coreProblem": "Traditional logic OTP fuses suffer resistance drift or post-bake relaxation, degrading read sensing margins over high-temperature operating life.",
-                "mechanism": "Employs proprietary I-fuse® electro-migration self-convergent mechanisms forming solid-phase alloy micro-bridges with superior high-temperature retention.",
-                "claimFocus": "Claim 1 (Page 17+): Defines a programmable resistive memory cell forming a permanent low-resistance conductive bridge under controlled current pulses that remains stable under thermal stress.",
+                "coreProblem": "The publication states that programming one fuse bit can take more than 10 mA and 10 microseconds, so programming 256 Kb one bit at a time can take up to 2.56 seconds and makes testing too costly. Programming several bits together raises the current and the voltage drop on the power and ground buses. The aim is a circuit that can program multiple bits concurrently.",
+                "mechanism": "The memory is divided into banks, each with its own select signal. In the embodiment, input data decides whether each bank turns on: high data selects a bitline in that bank and low data does not, so several banks can be programmed at once. Wordlines are split into local and global levels.",
+                "claimFocus": "Claim 1 covers an OTP memory with multiple OTP cells, at least one of which combines an electrical fuse element with a program selector. Local wordlines connect to the selector control terminals, and each global wordline connects to at least one local wordline; the two levels each have their own resistivity. Bitlines are arranged in banks with multiple bank selects. Asserting several bank selects allows multiple OTP cells to be programmed concurrently. Claim 1 does not recite high-temperature retention.",
                 "patentCategory": "裝置結構項",
                 "patentCategoryEn": "Device Structure",
                 "generation": "依公報結構選錄",
@@ -53521,9 +53521,9 @@
                     "url": "https://patentimages.storage.googleapis.com/62/93/dc/b9eadaa540cdf8/US9324447.pdf",
                     "date": "2016-04-26",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 17). Priority date: 2012-11-20. The earlier note gave 2013-11-20 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 20 (columns 9 to 10). This is a reading guide, not a full claim chart; the earlier note pointed to page 17. Priority date: 2012-11-20. The earlier note gave 2013-11-20 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "e8203dc635351ef045ebd4d8bb5b9c961d455ca94cbd9a56f45ac70ba96765dc",
-                    "page": 17
+                    "page": 20
                   },
                   {
                     "title": "US9324447B2 · Index Status Check",
@@ -53592,7 +53592,7 @@
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee (none printed) and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
                 "printedAssigneeStatus": "not-listed",
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US9324849B2",
@@ -64765,9 +64765,9 @@
                 "inventors": "Jeng-Wei Yang; Man-Tang Wu; Chun-Ming Chen; Chien-Sheng Su; Nhan Do",
                 "assignee": "Silicon Storage Technology, Inc.",
                 "url": "https://patents.google.com/patent/US10714634B2/en",
-                "coreProblem": "High-voltage erase control, automotive leakage at high temperatures, and analog in-memory weight precision challenges.",
-                "mechanism": "Employs tip-enhanced tunneling, negative level shifting, and closed-loop pulse tuning for ultra-high energy efficiency.",
-                "claimFocus": "Claim 1 requires a split-gate memory cell, high-voltage switching circuits, sense comparators, and verify controllers.",
+                "coreProblem": "The publication states that conventional split-gate cells stand higher than the logic and high-voltage devices on the same chip, and that reducing their height while keeping performance is challenging. The aim is to form split-gate cells, logic devices and high-voltage devices on the same substrate.",
+                "mechanism": "The substrate surface in the memory cell and high-voltage areas is first recessed below the logic area, and the three device types are then formed. The cell has a polysilicon floating gate, word line gate and erase gate, with a metal control gate. An ONO or high-K dielectric couples the control gate to the floating gate.",
+                "claimFocus": "Claim 1 is a method of making a memory device. It recesses the substrate surface in first and third areas relative to a second area; forms a memory cell in the first area with a polysilicon floating gate, word line gate and erase gate and a metal control gate; forms a logic device with a metal gate in the second area; and forms a high-voltage device with a polysilicon gate in the third area. Claim 1 does not recite sense comparators, a program-verify controller or a high-K dielectric.",
                 "patentCategory": "電路與架構項",
                 "patentCategoryEn": "Circuit and Architecture",
                 "generation": "依公報結構選錄",
@@ -64784,9 +64784,9 @@
                     "url": "https://patentimages.storage.googleapis.com/5c/b8/8b/2f57de6bf3b3be/US10714634.pdf",
                     "date": "2020-07-14",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 21). Priority date: 2017-12-05. The earlier note gave 2018-10-22 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 20 (starting in column 6 and continuing on page 21). This is a reading guide, not a full claim chart; the earlier note pointed to page 21. Priority date: 2017-12-05. The earlier note gave 2018-10-22 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "a95ac387d5eb88e0f2af4ced004591a54498b35c9d7b99182ce591880d23ba38",
-                    "page": 21
+                    "page": 20
                   },
                   {
                     "title": "US10714634B2 · Index Status Check",
@@ -64853,7 +64853,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/5c/b8/8b/2f57de6bf3b3be/US10714634.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US11270771B2",
@@ -80213,9 +80213,9 @@
                 "inventors": "Sanjeev Aggarwal; Sarin A. Deshpande; Kerry Joseph Nagel",
                 "assignee": "Everspin Technologies, Inc.",
                 "url": "https://patents.google.com/patent/US12290001B2/en",
-                "coreProblem": "Trade-offs between thermal stability, write disturb, and read margin in scaled STT/SOT-MRAM under extreme conditions.",
-                "mechanism": "Optimizes stack anisotropy, introducing bidirectional differential biasing and adaptive sensing to eliminate thermal drift.",
-                "claimFocus": "Claim 1 requires a magnetic tunnel junction, bias driver circuitry, reference comparison networks, and timing logic.",
+                "coreProblem": "When a magnetoresistive stack is etched, removed material can redeposit on the bit sidewalls. The publication states that this material contains magnetic and conductive components, which can short the layers together and affect the magnetic property distribution across the bits in the array.",
+                "mechanism": "Etching is split into two stages. The first stops in the intermediate region between the free and fixed regions. Part of the redeposited material is then removed, the remainder is made nonconductive (for example by oxidation or nitridation), and an encapsulant covers the sidewalls before the rest of the stack is etched. The encapsulant separates the material redeposited in the two stages and lowers the chance of a short.",
+                "claimFocus": "Claim 1 is a method of fabricating a magnetoresistive bit: (a) etch a first portion of the stack and stop within the intermediate region, forming sidewalls that carry redeposited material; (b) remove part of that material and make at least a portion of the remainder nonconductive; (c) deposit an encapsulation metal on the sidewalls; (d) treat the metal to form a first encapsulation material; and (e) etch a second portion of the stack. Claim 1 does not recite bias drivers or sensing circuits.",
                 "patentCategory": "裝置結構項",
                 "patentCategoryEn": "Device Structure",
                 "generation": "依公報結構選錄",
@@ -80232,7 +80232,7 @@
                     "url": "https://patentimages.storage.googleapis.com/e1/5a/78/b2c82292df8f7f/US12290001B2.pdf",
                     "date": "2025-04-29",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 24). Priority date: 2017-08-23. The earlier note gave 2023-12-01 (the filing date); corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 24 (column 23). This is a reading guide, not a full claim chart. Priority date: 2017-08-23. The earlier note gave 2023-12-01 (the filing date); corrected on 2026-12-29.",
                     "pdfSHA256": "7e6746c2bbf160f50a76fd6256b39d24e91c76fe06816e85a548be2120a7db91",
                     "page": 24
                   },
@@ -80301,7 +80301,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e1/5a/78/b2c82292df8f7f/US12290001B2.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US12029137B2",
@@ -95115,9 +95115,9 @@
                 "inventors": "Hagop Nazarian; Sung Hyun Jo; Wei Lu",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9620206B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The patent addresses an array architecture built from two-terminal memory cells such as RRAM. The publication states that because cells in the array are interconnected, leakage current during program, erase or read operations can affect neighboring cells.",
+                "mechanism": "Each memory unit has a read transistor, a select transistor and at least one resistive memory cell. One end of the cell connects to a word line and the other to the gate of the read transistor, which connects to the bit line. A programmed cell has low resistance; when read, it turns on the read transistor and current flows on the bit line. Embodiments also use a precharge before programming and nonlinear elements inside the cells, in series with the electrodes and switching medium, to reduce the effect of leakage current.",
+                "claimFocus": "Claim 1 covers a word line along a first direction, a bit line along a second direction and a memory unit. The unit has a read transistor coupled to the bit line, a select transistor, and at least one memory cell formed by a resistive memory device in series with a selector device. The first end of the cell connects to the word line and the second end to the gate of the read transistor. Amorphous silicon, silver electrodes and conductive filaments appear in the description, and amorphous silicon and silver also in dependent claims, but none of them in claim 1.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95134,7 +95134,7 @@
                     "url": "https://patentimages.storage.googleapis.com/04/c0/5f/0ab269ab3956ac/US9620206.pdf",
                     "date": "2017-04-11",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 39). Priority date: 2011-05-31. The earlier note gave 2017-04-11; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2026-12-31 on PDF page 39 (column 20). This is a reading guide, not a full claim chart. Priority date: 2011-05-31. The earlier note gave 2017-04-11; corrected on 2026-12-29.",
                     "pdfSHA256": "ea381da3065edb9cb04d9677af1d3a2302fb3ce7110b7bbe67a08cde090e0244",
                     "page": 39
                   },
@@ -95203,7 +95203,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/04/c0/5f/0ab269ab3956ac/US9620206.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2026-12-31"
               },
               {
                 "id": "US9627443B2",
