@@ -5,6 +5,8 @@ import {chromium} from 'playwright';
 
 const root = path.resolve(import.meta.dirname, '..');
 const MIN = Number(process.env.KEEPOUT || 24);
+// 刻意靠邊的導覽元件各有自己的下限；其餘內容一律用 MIN
+const EDGE_KEEPOUT = [['.hub-rail-nav', 0], ['.nvm-reading-position', 12], ['.theme-toggle', 16]];
 const PANEL_MIN = Number(process.env.PANEL_KEEPOUT || 20);
 const widths = process.argv.includes('--desktop-only') ? [1440] : [1440, 390];
 const routes = [
@@ -69,8 +71,9 @@ try {
     for (const route of routes) {
       await page.goto(base + route, { waitUntil: 'networkidle', timeout: 45000 });
       await page.waitForTimeout(120);
-      const report = await page.evaluate(({ minKeepout, panelMin }) => {
+      const report = await page.evaluate(({ minKeepout: contentKeepout, panelMin, edgeKeepout }) => {
         const vw = innerWidth;
+        const keepoutFor = (el) => edgeKeepout.find(([selector]) => el.closest(selector))?.[1] ?? contentKeepout;
         const skip = (el) => el.closest('.skip-link, .nvm-skip, .sr-only, [hidden], dialog');
         const hidden = (el) => {
           const s = getComputedStyle(el);
@@ -106,6 +109,7 @@ try {
             if (obscured(el, r)) continue;
             minLeft = Math.min(minLeft, r.left);
             minRight = Math.min(minRight, vw - r.right);
+            const minKeepout = keepoutFor(el);
             if (r.left < minKeepout - 0.6 || r.right > vw - (minKeepout - 0.6)) {
               offenders.push({
                 text: node.nodeValue.trim().slice(0, 72),
@@ -125,6 +129,7 @@ try {
           if (obscured(el, r)) continue;
           minLeft = Math.min(minLeft, r.left);
           minRight = Math.min(minRight, vw - r.right);
+          const minKeepout = keepoutFor(el);
           if (r.left < minKeepout - 0.6 || r.right > vw - (minKeepout - 0.6)) {
             offenders.push({
               text: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 72),
@@ -187,7 +192,7 @@ try {
           offenders: uniq.slice(0, 8),
           panelOffenders: panelUniq.slice(0, 8)
         };
-      }, { minKeepout: MIN, panelMin: PANEL_MIN });
+      }, { minKeepout: MIN, panelMin: PANEL_MIN, edgeKeepout: EDGE_KEEPOUT });
       const pass = report.offenders.length === 0 && report.overflow <= 2 && report.panelOffenders.length === 0;
       results.push({ width, route, pass, ...report });
       if (!pass) {

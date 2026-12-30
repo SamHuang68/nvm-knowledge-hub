@@ -5,6 +5,7 @@ test_hub_integrity_v3.py — NVM Knowledge Hub V3.0 架構重構驗證
 import re
 import json
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -20,6 +21,51 @@ def test(name: str, condition: bool, detail: str = "") -> None:
     else:
         FAIL += 1
         print(f"  ❌ {name} — {detail}")
+
+
+def label_for(tag: str, page: str) -> str:
+    """回傳以 for 指向該控制項的 <label> 內容；沒有則為空字串。"""
+    control = re.search(r'\bid="([^"]+)"', tag)
+    label = control and re.search(rf'<label\b[^>]*\bfor="{re.escape(control.group(1))}"[^>]*>([\s\S]*?)</label>', page)
+    return label.group(1) if label else ""
+
+
+def has_bilingual_name(tag: str, page: str) -> bool:
+    """控制項有中英文名稱：data-aria-zh/en，或中英文都有文字的 <label for>。"""
+    if 'data-aria-zh=' in tag and 'data-aria-en=' in tag:
+        return True
+    label = label_for(tag, page)
+    return all(re.search(rf'data-lang="{lang}"[^>]*>\s*[^<\s]', label) for lang in ("zh", "en"))
+
+
+class NamedImageParser(HTMLParser):
+    """找出位在具名 role="img" 容器內的 <svg>；它們的名稱由容器提供。"""
+    VOID = set("area base br col embed hr img input link meta source track wbr".split())
+
+    def __init__(self, page: str) -> None:
+        super().__init__()
+        self.stack, self.covered = [], set()
+        self.line_starts = [0] + [m.end() for m in re.finditer("\n", page)]
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "svg" and any(named for _, named in self.stack):
+            line, column = self.getpos()
+            self.covered.add(self.line_starts[line - 1] + column)
+        if tag not in self.VOID:
+            self.stack.append((tag, attrs.get("role") == "img" and bool((attrs.get("aria-label") or "").strip())))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID:
+            self.stack.pop()
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
 
 
 def run_tests() -> None:
@@ -265,9 +311,10 @@ def run_tests() -> None:
         "security-assurance.html", "ai-nvm-opportunities.html", "iot-mcu-envm.html",
         "automotive-nvm.html", "specialty-nvm.html", "memory-physics.html",
         "memory-evidence.html", "technology-comparison.html", "oip-secure-storage.html",
-        "sram-repair.html", "404.html", "briefing/index.html", "whitepaper/index.html"
+        "sram-repair.html", "404.html", "briefing/index.html", "whitepaper/index.html",
+        "reliability-nvm.html", "security-rot-caliptra-opentitan.html"
     ]
-    test("全站 17 個公開頁面實體存在", all((BASE / p).exists() for p in ALL_SURFACES))
+    test(f"全站 {len(ALL_SURFACES)} 個公開頁面實體存在", all((BASE / p).exists() for p in ALL_SURFACES))
     for p in ALL_SURFACES:
         p_path = BASE / p
         if not p_path.exists():
@@ -277,7 +324,8 @@ def run_tests() -> None:
         test(f"{p} 包含響應式 viewport 與 charset", "viewport" in p_text and "charset" in p_text)
         sliders = re.findall(r'<input[^>]*type=[\x22\x27]range[\x22\x27][^>]*>', p_text)
         for s in sliders:
-            test(f"{p} 滑桿控制項包含 aria-label", "aria-label=" in s)
+            test(f"{p} 滑桿控制項具備名稱 (aria-label 或 <label for>)",
+                 "aria-label=" in s or bool(re.sub(r"<[^>]+>|\s", "", label_for(s, p_text))))
         skip_match = re.search(r'<a class=[\x22\x27]skip-link[\x22\x27][^>]*>([\s\S]*?)</a>', p_text)
         if skip_match:
             test(f"{p} 快速跳轉連結具備雙語 data-lang 標籤", 'data-lang="zh"' in skip_match.group(1) and 'data-lang="en"' in skip_match.group(1))
@@ -317,8 +365,7 @@ def run_tests() -> None:
         sliders = re.findall(r'<input[^>]*type=[\x22\x27]range[\x22\x27][^>]*>', p_text)
         for s in sliders:
             total_sliders += 1
-            test(f"{p} 滑桿具備雙語無障礙 data-aria-zh/en 屬性",
-                 'data-aria-zh=' in s and 'data-aria-en=' in s)
+            test(f"{p} 滑桿具備雙語名稱 (data-aria-zh/en 或雙語 <label for>)", has_bilingual_name(s, p_text))
     test(f"全站共計驗證 {total_sliders} 組互動滑桿無障礙雙語屬性 (>=10)", total_sliders >= 10)
 
     # 2. 驗證所有具備麵包屑的頁面其 nav 標籤具備雙語 ARIA
@@ -340,9 +387,15 @@ def run_tests() -> None:
         for tag in tags:
             if 'id="languageToggle"' in tag or "id='languageToggle'" in tag:
                 continue
+            if 'id="tunneling-band-canvas"' in tag:
+                continue  # 名稱含即時數值，由程式依語言更新；下方另行檢查
             if 'data-aria-zh' not in tag or 'data-aria-en' not in tag:
                 missing_count += 1
         test(f"{p} 所有具備 aria-label 的元件 100% 具備動態雙語 data-aria-zh/en", missing_count == 0)
+    band_label = re.search(r"this\.bandCanvas\.setAttribute\('aria-label', isZh\s*\?([\s\S]*?)\);\n",
+                           (BASE / "tunneling-breakdown-simulator.js").read_text(encoding="utf-8"))
+    test("能帶圖畫布的名稱由程式依語言更新，中英文都有",
+         bool(band_label) and "能帶與剖面：" in band_label.group(1) and "Band diagram and cross-section:" in band_label.group(1))
 
     # ===== TEST 24: 全站 SEO / Canonical / Open Graph / Twitter Cards 與圖片零 CLS 完整性驗證 =====
     print("\n═══ TEST 24: 全站 SEO / Canonical / Open Graph / Twitter Cards 與圖片零 CLS 完整性驗證 ═══")
@@ -442,12 +495,14 @@ def run_tests() -> None:
     for p in ALL_SURFACES:
         p_path = BASE / p
         p_text = p_path.read_text(encoding="utf-8")
-        svgs = re.findall(r'<svg\b([^>]*)>', p_text, re.IGNORECASE)
+        svgs = list(re.finditer(r'<svg\b([^>]*)>', p_text, re.IGNORECASE))
         total_svgs += len(svgs)
-        for attrs in svgs:
+        named_by_container = NamedImageParser(p_text).covered
+        for svg in svgs:
+            attrs = svg.group(1)
             has_a11y = ('aria-hidden=' in attrs or 'aria-label=' in attrs or
                         'aria-labelledby=' in attrs or 'role=' in attrs)
-            if not has_a11y:
+            if not has_a11y and svg.start() not in named_by_container:
                 missing_svg_a11y += 1
 
     test(f"全站 SVG 總數符合規模 (共計 {total_svgs} 個向量圖形元件)", total_svgs >= 1000)
@@ -617,8 +672,8 @@ def run_tests() -> None:
     # 4. 驗證 NVM技術全景 (中英雙語) 具備雙向 Reciprocal Hreflang 連結與 x-default
     en_atlas = (BASE / "nvm-technology-atlas.html").read_text(encoding="utf-8")
     zh_atlas = (BASE / "nvm-technology-atlas-zh.html").read_text(encoding="utf-8")
-    en_href = "https://hub.samhuang68.org/nvm-technology-atlas.html"
-    zh_href = "https://hub.samhuang68.org/nvm-technology-atlas-zh.html"
+    en_href = "https://hub.samhuang68.org/nvm-technology-atlas"
+    zh_href = "https://hub.samhuang68.org/nvm-technology-atlas-zh"
 
     test("nvm-technology-atlas.html 包含 hreflang='en' 參照", f'hreflang="en" href="{en_href}"' in en_atlas)
     test("nvm-technology-atlas.html 包含 hreflang='zh-TW' 雙向參照", f'hreflang="zh-TW" href="{zh_href}"' in en_atlas)
@@ -819,7 +874,7 @@ def run_tests() -> None:
             can_match = re.search(r'<link\s+[^>]*href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']', p_text)
         canonical_map[p] = can_match.group(1) if can_match else ""
 
-    test("sitemap.xml 包含完整 17 個公開頁面 URL 且與全站 Canonical 100% 雙向對齊 (零遺漏、零死連結)",
+    test(f"sitemap.xml 包含完整 {len(sitemap_pages)} 個公開頁面 URL 且與全站 Canonical 100% 雙向對齊 (零遺漏、零死連結)",
          set(sitemap_urls) == set(canonical_map.values()) and len(sitemap_urls) == len(sitemap_pages))
 
     # 3. 驗證 sitemap.xml 中每個 URL 之 lastmod 格式符合 W3C Datetime
@@ -873,6 +928,7 @@ def run_tests() -> None:
     # 6. 驗證全站 14 個 TechArticle 頁面 100% 宣告 datePublished 與 dateModified 標準時間軸
     missing_timeline = 0
     page_modified_dates = {}
+    page_published_dates = {}
     for p in tech_articles:
         p_text = (BASE / p).read_text(encoding="utf-8")
         s_match = re.search(r'<script\s+type=["\']application/ld\+json["\']>(.*?)</script>', p_text, re.DOTALL)
@@ -881,11 +937,13 @@ def run_tests() -> None:
             try:
                 ld = json.loads(s_match.group(1))
                 mod_date = ld.get("dateModified", "")
-                has_timeline = (ld.get("datePublished") == "2026-08-29T00:00:00+08:00" and
+                pub_date = ld.get("datePublished", "")
+                has_timeline = (bool(re.match(r"^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$", pub_date)) and
                                 bool(re.match(r"^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$", mod_date)) and
-                                mod_date >= "2026-08-29T00:00:00+08:00")
+                                mod_date >= pub_date >= "2026-08-29T00:00:00+08:00")
                 if has_timeline:
                     page_modified_dates[p] = mod_date
+                    page_published_dates[p] = pub_date
             except Exception:
                 pass
         if not has_timeline:
@@ -898,7 +956,8 @@ def run_tests() -> None:
     for p in tech_articles:
         p_text = (BASE / p).read_text(encoding="utf-8")
         target_mod = page_modified_dates.get(p, "")
-        has_og_art = ('property="article:published_time" content="2026-08-29T00:00:00+08:00"' in p_text and
+        target_pub = page_published_dates.get(p, "")
+        has_og_art = ((f'property="article:published_time" content="{target_pub}"' in p_text if target_pub else False) and
                       (f'property="article:modified_time" content="{target_mod}"' in p_text if target_mod else False) and
                       'property="article:author" content="NVM Knowledge Hub Editorial Board"' in p_text)
         if not has_og_art:
@@ -968,13 +1027,15 @@ def run_tests() -> None:
     unclassified_svgs = 0
     for p in ALL_SURFACES:
         p_text = (BASE / p).read_text(encoding="utf-8")
-        for block in re.findall(r'<svg\b[\s\S]*?<\/svg>', p_text, re.IGNORECASE):
+        named_by_container = NamedImageParser(p_text).covered
+        for match in re.finditer(r'<svg\b[\s\S]*?<\/svg>', p_text, re.IGNORECASE):
+            block = match.group(0)
             total_svgs += 1
             open_tag = re.match(r'<svg\b[^>]*>', block, re.IGNORECASE).group(0)
             is_hidden = bool(re.search(r'\baria-hidden=["\']true["\']', open_tag, re.IGNORECASE))
             has_label = bool(re.search(r'\b(aria-label|aria-labelledby)=["\'][^"\']+["\']', open_tag, re.IGNORECASE))
             has_title = bool(re.search(r'<title\b', block, re.IGNORECASE))
-            if not (is_hidden or has_label or has_title):
+            if not (is_hidden or has_label or has_title or match.start() in named_by_container):
                 unclassified_svgs += 1
 
     test(f"全站向量圖形總數符合規模 (共計 {total_svgs} 個 <svg> 元素)", total_svgs >= 1000)
@@ -1043,7 +1104,7 @@ def run_tests() -> None:
 
     # 5. 代工廠路線：TSMC/UMC/GF/Samsung 與實體資安責任鏈
     test("technology-comparison.html 具備四大晶圓代工廠最新量產路線圖與多層實體防護責任鏈 (非單週期位元消除)",
-         "2025 年通過 AEC-Q100 Grade 1 (10萬次循環)" in tc_text and "Avalanche" in tc_text and "12LP+ AutoPro150" in tc_text and "SF4A (4nm) 與 SF3 / SF2" in tc_text and "非揮發微絲為永久性物理歐姆結構" in tc_text)
+         "2025 年通過車規 AEC-Q100 Grade 1；另有高耐久選項在 2025 年通過 10 萬次循環資格，兩者是不同的資格範圍" in tc_text and "Avalanche" in tc_text and "12LP+ AutoPro150" in tc_text and "SF4A / SF4 (4nm FinFET) 與 SF3 / SF2 (GAA)" in tc_text and "非揮發微絲為永久性物理歐姆結構" in tc_text)
 
     # 6. 雷達決策器：軸向對齊與硬性排除閘
     test("technology-comparison.html 雷達選型器軸向與 baseProfile 100% 對齊且包含 >1M 次工作 RAM 硬性排除閘",
@@ -1127,7 +1188,7 @@ def run_tests() -> None:
     test("pqc-rot-budget-calculator.js 包含 FIPS 203/204 (ML-KEM, ML-DSA) 與 LMS 演算法規格",
          "ml_kem_768" in pqc_js and "ml_kem_1024" in pqc_js and "ml_dsa_65" in pqc_js and "ml_dsa_87" in pqc_js and "lms_sha256" in pqc_js)
     test("pqc-rot-budget-calculator.js 包含 eFuse (4Kb 上限溢位)、AntiFuse 與 eMRAM 物理可行性評估",
-         "efuseLimitBits" in pqc_js and "antifuseLimitBits" in pqc_js and "mramLimitBits" in pqc_js and "OVERFLOW" in pqc_js)
+         "efuseLimitBits" in pqc_js and "antifuseLimitBits" in pqc_js and "mramLimitBits" in pqc_js and "超出模型容量" in pqc_js and "Exceeds Model Capacity" in pqc_js)
 
     sec_html = (BASE / "secure-storage.html").read_text(encoding="utf-8")
     test("secure-storage.html 整合 pqc-budget-simulator-root 互動面板與模組引用",
@@ -1163,7 +1224,8 @@ def run_tests() -> None:
     test("attack-resistance-evaluator.js 包含 CEM 標準五大因子權重與 AVA_VAN.1~5 映射模型",
          "CEM_SCORING_WEIGHTS" in eval_js and "CC_PRESETS" in eval_js and "AVA_VAN.5" in eval_js and "RESISTANT_MAX" in eval_js)
     test("attack-resistance-evaluator.js 包含 6 大硬體縱深防禦措施加分 (activeMesh, zeroization, scrambling, antifuse, puf, diffRead)",
-         "inputs.activeMesh" in eval_js and "inputs.zeroization" in eval_js and "inputs.scrambling" in eval_js and "inputs.antifuse" in eval_js and "inputs.puf" in eval_js and "inputs.diffRead" in eval_js)
+         all(f"if (safeInputs.{measure}) defenseBonus +=" in eval_js
+             for measure in ("activeMesh", "zeroization", "scrambling", "antifuse", "puf", "diffRead")))
 
     sec_assure_html = (BASE / "security-assurance.html").read_text(encoding="utf-8")
     test("security-assurance.html 整合 attack-resistance-evaluator-root 互動面板與模組腳本引用",
@@ -1793,23 +1855,27 @@ def run_tests() -> None:
     test("ai-nvm-opportunities.html 詳述 Base Die DRAM 轉邏輯製程（三星 4nm、SK 海力士與台積電合作、美光自製）與 2048-bit 超寬 PHY",
          "三星自家代工 4nm" in ai_html and "SK 海力士與台積電合作" in ai_html and "美光 HBM4 的底座邏輯晶粒由自家設計與製造" in ai_html and "2048-bit" in ai_html)
     test("ai-nvm-opportunities.html 包含邏輯相容 AntiFuse 0-Mask、260°C 封裝熱預算零回彈、晶片內幫浦與 TSV/DRAM 壞列修復",
-         "零額外光罩 (0-Mask Adder)" in ai_html and "耐受 260°C 封裝熱預算" in ai_html and "Zero Grow-Back" in ai_html and "晶片內幫浦與多維重映射" in ai_html)
-    test("ai-nvm-opportunities.html 包含晶圓測試採購權轉移與邏輯探針卡生態系（Micronics Japan 轉向旺矽 6223、精測 6510、Technoprobe、FormFactor）",
-         "Micronics Japan" in ai_html and "旺矽 (MPI, 6223)" in ai_html and "中華精測 (CHPT, 6510)" in ai_html and "Technoprobe" in ai_html and "FormFactor" in ai_html)
-    test("ai-nvm-opportunities.html 包含 HBM3E vs HBM4 八大架構維度對比表與法說會觀測指標",
-         'class="hbm4-matrix-table"' in ai_html and "法說會關鍵觀測指標" in ai_html and "Earnings Call Watch" in ai_html)
+         "零額外光罩選項 (0-Mask Adder)" in ai_html and "耐受 260°C 封裝熱預算" in ai_html and "Zero grow-back" in ai_html and "晶片內幫浦與多維重映射" in ai_html)
+    test("ai-nvm-opportunities.html 包含晶圓測試採購權轉移與邏輯探針卡生態系（Micronics Japan、旺矽、中華精測、Technoprobe、FormFactor）",
+         "Micronics Japan" in ai_html and "旺矽科技 (MPI Corp)" in ai_html and "中華精測 (CHPT)" in ai_html and "Technoprobe" in ai_html and "FormFactor" in ai_html)
+    test("ai-nvm-opportunities.html 包含 HBM3E vs HBM4 八大架構維度對比表與測試介面技術觀測指標",
+         'class="hbm4-matrix-table"' in ai_html and "測試介面技術觀測指標" in ai_html)
 
     spec_html = (BASE / "specialty-nvm.html").read_text(encoding="utf-8")
     test("specialty-nvm.html 整合 HBM4 邏輯 Base Die 2048-bit 封裝後修復 (PPR) 與探針卡移轉說明",
-         "HBM4 邏輯 Base Die" in spec_html and "符合 JEDEC DDR5/HBM3e/HBM4" in spec_html and "旺矽 6223" in spec_html and "精測 6510" in spec_html)
+         "HBM4 邏輯 Base Die" in spec_html and "符合 JEDEC DDR5/HBM3e/HBM4" in spec_html and "KGD 晶圓測試探針卡" in spec_html)
 
     tech_html = (BASE / "technology-comparison.html").read_text(encoding="utf-8")
     test("technology-comparison.html 晶圓代工節點標註台積電 12nm 與三星 4nm 之 HBM4 Base Die 代工及邏輯探針卡生態",
-         "16FFC / 12FFC+ (N12e / HBM4 Base Die)" in tech_html and "HBM4 Base Die 代工" in tech_html and "旺矽 6223" in tech_html)
+         "16FFC / 12FFC+ (N12e / HBM4 Base Die)" in tech_html and "HBM4 Base Die 代工" in tech_html and "探針卡（旺矽 MPI" in tech_html)
 
     ev_html = (BASE / "memory-evidence.html").read_text(encoding="utf-8")
     test("memory-evidence.html Evidence V11 納入 HBM4 邏輯 Base Die、0-mask AntiFuse 修復與邏輯探針卡採購轉移",
-         "HBM4 Logic Base Die" in ev_html and "旺矽 6223" in ev_html and "Technoprobe" in ev_html)
+         "先進邏輯 Base Die" in ev_html and "旺矽科技 (MPI Corp)" in ev_html and "Technoprobe" in ev_html)
+    # 2026-10-17 起內容不列股票代碼；數字前後不得相連，以免誤判專利號
+    ticker = re.compile(r"(?<!\d)(?:6223|6510|6871)(?!\d)|TPRO\.MI|FORM\.US")
+    test("HBM4 探針卡相關四頁不再出現股票代碼",
+         not any(ticker.search(page) for page in (ai_html, spec_html, tech_html, ev_html)))
 
     # ════════════════════════════════════════════════════════════
     # TEST 76: HBM4 邏輯 Base Die 複合堆疊良率、eNVM 封裝後修復 (hPPR) 與高針數探針卡測試經濟學模擬器
@@ -1906,8 +1972,9 @@ def run_tests() -> None:
     evidence_html = (BASE / "memory-evidence.html").read_text(encoding="utf-8")
     test("memory-evidence.html 包含 evidence-V20 探針卡五大廠與代工採購權重移轉卡片",
          'id="evidence-V20"' in evidence_html and 'data-type="vendor"' in evidence_html)
-    test("evidence-V20 涵蓋五大探針卡廠 (旺矽 MPI 6223, 精測 CHPT 6510, Technoprobe, FormFactor, MJC 6871)",
-         "6223.TW" in evidence_html and "6510.TW" in evidence_html and "TPRO.MI" in evidence_html and "FORM.US" in evidence_html and "6871.T" in evidence_html)
+    test("evidence-V20 涵蓋五大探針卡廠 (旺矽 MPI, 精測 CHPT, Technoprobe, FormFactor, MJC)",
+         all(vendor in evidence_html for vendor in
+             ("旺矽科技 (MPI Corp)", "中華精測 (CHPT)", "Technoprobe", "FormFactor", "Micronics Japan (MJC)")))
     # 2026-12-30 更正：原斷言要求的號碼多屬其他公司；現列號碼已核對專利權人，並反向確認錯置號碼不再出現。
     v20 = re.search(r'id="evidence-V20"[\s\S]*?</article>', evidence_html).group(0)
     v20_patents = {"旺矽科技 (MPI Corp)": ("TWI603088B", "US10119991B2"), "中華精測 (CHPT)": ("US11209461B2", "US20170315152A1"),
@@ -1934,8 +2001,8 @@ def run_tests() -> None:
 
     test("nvm_specs.js 包含 hbm4_logic_base_die_repair 設定檔且具備 13 個 Profiles",
          'id: \'hbm4_logic_base_die_repair\'' in specs_js and specs_js.count("id: '") == 13)
-    test("hbm4_logic_base_die_repair 涵蓋 0-Mask AntiFuse、TSMC 12FFC+/N3P、Samsung 4nm、Cu-Cu 混合鍵合與探針卡限制",
-         "0-Mask AntiFuse OTP" in specs_js and "TSMC 12FFC+/N3P" in specs_js and "Samsung 4nm LPP" in specs_js and "Cu-Cu" in specs_js and "<=0.35 gf/pin" in specs_js)
+    test("hbm4_logic_base_die_repair 涵蓋 0-Mask AntiFuse、TSMC N12/N3、Samsung SF4、Cu-Cu 混合鍵合與探針卡限制",
+         "0-Mask AntiFuse OTP" in specs_js and "TSMC N12 / N3 options" in specs_js and "Samsung 4nm FinFET (SF4)" in specs_js and "Cu-Cu" in specs_js and "<=0.35 gf/pin" in specs_js)
     test("profiles-zh.js 與 whitepaper-locale.js 包含 hbm4_logic_base_die_repair 繁中翻譯與評審範圍",
          '"hbm4_logic_base_die_repair"' in profiles_zh_js and "HBM4 邏輯 Base Die 0-Mask 反熔絲封裝後修復" in profiles_zh_js and "JEDEC HBM4 標準" in profiles_zh_js)
     test("whitepaper/index.html 包含 hbm4_logic_base_die_repair 決策列與 13 個 Profiles 宣告",
@@ -2117,7 +2184,7 @@ def run_tests() -> None:
     test("technology-comparison.html 整合 sec-3d-cu-hybrid-bonding 章節與 cu-bonding-simulator-root 工作台",
          'id="sec-3d-cu-hybrid-bonding"' in tech_cucu_html and 'id="cu-bonding-simulator-root"' in tech_cucu_html and 'cu-cu-hybrid-bonding-stress-simulator.js' in tech_cucu_html)
     test("technology-comparison.html 包含四大預設按鈕、四大參數控制、四大 KPI 指標卡與 3D 堆疊 eNVM 可靠度對比矩陣表格",
-         'class="cu-btn-preset' in cucu_js and 'id="cu-out-margin"' in cucu_js and 'id="cu-out-stress"' in cucu_js and 'id="cu-out-vth"' in cucu_js and 'id="cu-out-koz"' in cucu_js and 'AntiFuse OTP (0-Mask 微絲)' in tech_cucu_html and 'STT-MRAM (垂直 MTJ)' in tech_cucu_html)
+         'class="cu-btn-preset' in cucu_js and 'id="cu-out-margin"' in cucu_js and 'id="cu-out-stress"' in cucu_js and 'id="cu-out-vth"' in cucu_js and 'id="cu-out-koz"' in cucu_js and 'AntiFuse OTP（依 IP 結構）' in tech_cucu_html and 'STT-MRAM (垂直 MTJ)' in tech_cucu_html)
 
     # ════════════════════════════════════════════════════════════
     # TEST 90: 車規高溫極限與功率半導體整合 (SiC / GaN Gate Driver + High-Tj eNVM at 175°C~250°C) 物理耐受模擬器 (automotive-nvm.html)

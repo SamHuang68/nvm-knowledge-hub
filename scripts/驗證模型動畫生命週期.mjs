@@ -12,7 +12,7 @@ const models = [
   {name:'差動感測', file:'differential-sensing-simulator.js', page:'memory-physics.html', root:'differential-sensing-root', input:'diff-temp-slider', value:'diff-temp-val'},
   {name:'低溫 NVM', file:'cryogenic-nvm-physics-simulator.js', page:'memory-physics.html', root:'cryogenic-nvm-simulator-root', canvas:'cryo-canvas', input:'cryo-bias-slider', value:'cryo-bias-val'},
   {name:'低溫 Qubit', file:'cryo-qubit-readout-simulator.js', page:'memory-physics.html', root:'cryo-qubit-simulator-root', canvas:'cryo-qubit-canvas', input:'cryo-qubit-bfield-slider', value:'cryo-qubit-bfield-val'},
-  {name:'BSPDN', file:'bspdn-envm-ir-drop-simulator.js', page:'memory-physics.html', root:'bspdn-envm-simulator-root', canvas:'bspdn-canvas', input:'bspdn-current-slider', value:'bspdn-current-val'},
+  {name:'BSPDN', 影格合併:1, file:'bspdn-envm-ir-drop-simulator.js', page:'memory-physics.html', root:'bspdn-envm-simulator-root', canvas:'bspdn-canvas', input:'bspdn-current-slider', value:'bspdn-current-val'},
   {name:'Chiplet', file:'chiplet-3d-hetero-nvm-simulator.js', page:'oip-secure-storage.html', root:'chiplet-simulator-root', canvas:'chiplet-hetero-canvas', input:'chiplet-power-slider', value:'chiplet-power-val'}
 ];
 const sources = models.map(model => {
@@ -21,7 +21,7 @@ const sources = models.map(model => {
 });
 const server = process.env.NVM_QA_BASE ? null : await startTestServer(root);
 const base = new URL(process.env.NVM_QA_BASE || server.base);
-const channel = process.env.NVM_QA_CHANNEL || 'msedge';
+const channel = process.env.NVM_QA_CHANNEL || (process.env.NVM_QA_BROWSER === 'chromium' ? 'chromium' : 'msedge');
 const browser = await chromium.launch({headless:true, ...(channel === 'chromium' ? {} : {channel})});
 const results = [];
 
@@ -29,6 +29,11 @@ async function check(name, run, reducedMotion = 'no-preference') {
   if (process.env.NVM_QA_FILTER && !name.includes(process.env.NVM_QA_FILTER)) return;
   const context = await browser.newContext({serviceWorkers:'block', viewport:{width:1440, height:1000}, reducedMotion});
   await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
+  // 穿隧模型以 type="module" 載入，類別不是全域名稱；只在測試的回應末尾匯出，網站檔案不變。
+  await context.route(url => url.pathname.endsWith('/tunneling-breakdown-simulator.js'), async route => {
+    const response = await route.fetch();
+    await route.fulfill({response, body:`${await response.text()}\nwindow.TunnelingSimulator = TunnelingSimulator;`});
+  });
   await context.addInitScript(files => {
     const frames = window.__qaModelFrames = {};
     const draws = window.__qaModelDraws = {};
@@ -120,7 +125,7 @@ async function assertTarget(page) {
 
 try {
   for (const model of models.slice(1)) await check(`${model.name}靜態生命週期`, async page => {
-    assert.equal(sources.find(source => source.檔案 === model.file).rAF呼叫數, 0);
+    assert.equal(sources.find(source => source.檔案 === model.file).rAF呼叫數, model.影格合併 ?? 0); // BSPDN 只用一次性影格合併輸入，不是持續動畫
     assert.equal(sources.find(source => source.檔案 === model.file).計時器呼叫數, 0);
     await visit(page, model);
     const initial = await idle(page, model);
@@ -131,6 +136,8 @@ try {
       element.value = String(current + step <= max ? current + step : Math.max(min, current - step));
       element.dispatchEvent(new Event('input', {bubbles:true}));
     });
+    // 合併到下一個影格的模型，等該影格執行完再讀值
+    if (model.影格合併) await page.waitForFunction(file => window.__qaModelFrames[file]?.callbacks > 0 && window.__qaModelFrames[file].pending === 0, model.file);
     assert.notEqual(await page.locator(`#${model.value}`).innerText(), beforeValue, '實際輸入仍更新既有讀出');
     const visible = await idle(page, model);
     await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));

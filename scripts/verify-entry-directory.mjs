@@ -10,6 +10,8 @@ const catalog=JSON.parse(fs.readFileSync(path.join(root,'data/nvm-knowledge-cata
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/nvm-knowledge-data-en.json'),'utf8'));
 const results=[],failures=[],errors=[];
 const note=(passed,label,detail={})=>{const row={passed:Boolean(passed),label,...detail};results.push(row);if(!passed)failures.push(row);};
+// 中文首頁的全景與專利地圖主題直接連到中文頁
+const localUrl=(url,language)=>language==='zh'?url.replace(/^(nvm-(?:technology-atlas|patent-maps))\.html/,'$1-zh.html'):url;
 const required=['foundations','ip-process','applications','resources'];
 note(catalog.sections.map(section=>section.id).join(',')===required.join(','),'首頁具備四類明確主題');
 note(catalog.sections.find(section=>section.id==='ip-process').items.some(item=>item.url.endsWith('#ip-directory')),'IP 單元為 IP 與製程下的項目');
@@ -30,7 +32,7 @@ for(const language of ['en','zh'])for(const width of [1440,1024,768,390,320]){
   const location=await page.locator('#layer-'+section.id).evaluate(element=>{const box=element.getBoundingClientRect(),nav=document.querySelector('.hub-rail-nav').getBoundingClientRect();return{top:box.top,navBottom:nav.bottom,overflow:document.documentElement.scrollWidth-innerWidth};});
   note(location.top>=location.navBottom-3&&location.overflow<=1,'類別導覽顯示正確區塊且標題不被遮蔽',{language,width,id:section.id,...location});
   note(await page.locator(`.hub-rail-btn[data-target="layer-${section.id}"]`).getAttribute('aria-current')==='location','捲動完成後分類標示仍對應目的地',{language,width,id:section.id});
-  for(const item of section.items)note(await page.locator(`#layer-${section.id} .knowledge-row[href="${item.url}"]`).count()===1,'主題位於正確目錄階層',{language,width,id:item.id});
+  for(const item of section.items)note(await page.locator(`#layer-${section.id} .knowledge-row[href="${localUrl(item.url,language)}"]`).count()===1,'主題位於正確目錄階層',{language,width,id:item.id});
  }
  note(await page.locator('#layer-applications #layer-architecture[href="secure-storage.html"]').count()===1,'舊安全架構錨點保留正確內容',{language,width});
  if([1440,390,320].includes(width)){

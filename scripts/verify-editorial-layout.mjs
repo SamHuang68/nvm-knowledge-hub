@@ -4,6 +4,7 @@ import http from 'node:http';
 import {chromium} from 'playwright';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'qa/editorial-layout-20260910');
 fs.mkdirSync(out,{recursive:true});
+const routeCount=JSON.parse(fs.readFileSync(path.join(root,'data/nvm-knowledge-data-en.json'),'utf8')).research.landscape.length;
 const widths=process.argv.includes('--quick')?[1440,390]:[1440,1361,1360,1280,1101,1100,901,900,800,768,621,620,390,312];
 const checks=[],errors=[],copy=[];
 const check=(pass,label,details={})=>checks.push({pass:Boolean(pass),label,...details});
@@ -23,7 +24,7 @@ async function audit(page,language,width,route,scope){
   const contrast=await page.evaluate(selector=>{
    const rgb=c=>c.match(/[\d.]+/g)?.slice(0,3).map(Number)||[255,255,255];
    const lum=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-   const background=e=>{for(let p=e;p;p=p.parentElement){const c=getComputedStyle(p).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return 'rgb(255,255,255)';};
+   const background=e=>{const layers=[];for(let p=e;p;p=p.parentElement){const c=getComputedStyle(p).backgroundColor.match(/[\d.]+/g).map(Number),alpha=c[3]??1;if(!alpha)continue;layers.push([c,alpha]);if(alpha===1)break;}return `rgb(${layers.reduceRight((under,[c,alpha])=>under.map((v,i)=>c[i]*alpha+v*(1-alpha)),[255,255,255]).map(Math.round).join(', ')})`;};
    const failures=[];let count=0;
    for(const e of document.querySelector(selector).querySelectorAll('p,h1,h2,h3,h4,dt,dd,a,button,small,figcaption,strong,span')){
     if(!e.getClientRects().length||!Array.from(e.childNodes).some(n=>n.nodeType===3&&n.textContent.trim()))continue;
@@ -51,14 +52,15 @@ try{
   check(await physicsLinks.nth(2).getAttribute('href').then(h=>h.endsWith('#topic-antifuse')),'電阻列進入 AntiFuse OTP 專題',{language,width});
   check(/OTP/.test(physicsNote),'物理索引註記 OTP 不是單一物理',{language,width});
   if(width>=1181)check(await physicsLinks.nth(0).locator('small').evaluate(e=>getComputedStyle(e).display!=='none'),'桌面寬度可見電荷／電阻範例標籤',{language,width});
-  check(await page.locator('.knowledge-coverage dd').first().innerText()==='81','首頁涵蓋數由正式資料產生',{language,width});
+  check(await page.locator('.knowledge-coverage dd').first().innerText()===String(routeCount),'首頁涵蓋數由正式資料產生',{language,width});
   if([1440,390].includes(width)){await page.screenshot({path:path.join(out,`${language}-home-${width}.png`)});if(width===1440)copy.push(await page.locator('#main-content').innerText());}
   check(await page.locator('.knowledge-features a').count()===5,'首頁五篇專題有完整導讀入口',{language,width});
   if([1440,390].includes(width))await page.locator('.knowledge-features').screenshot({path:path.join(out,`${language}-features-${width}.png`),style:'.knowledge-header,.hub-rail-nav,.skip-link{visibility:hidden}'});
   if(width===390){
    const details=page.locator('.knowledge-physics');
-   check(await details.getAttribute('open')===null,'手機物理索引預設收合',{language});
-   await details.locator('summary').focus();await page.keyboard.press('Enter');
+   check(await details.getAttribute('open')!==null,'手機物理索引預設展開',{language});
+   await details.locator('summary').focus();await page.keyboard.press('Enter');check(await details.getAttribute('open')===null,'鍵盤可收合預設展開的物理索引',{language});
+   await page.keyboard.press('Enter');
    check(await details.locator('.knowledge-physics-index a').first().isVisible(),'鍵盤可展開物理索引',{language});
    check(await details.locator('small').first().isVisible(),'展開後可見 FG OTP／AntiFuse OTP 範例',{language});
    await page.keyboard.press('Space');check(await details.getAttribute('open')===null,'鍵盤可收合物理索引',{language});
@@ -68,7 +70,7 @@ try{
   for(const route of ['panorama','physics-library','comparison','comparison-logic-ip','benchmark-CMP-BENCH-FRAM','benchmark-CMP-BENCH-OPTANE','comparison-history','ecosystem','research','research-everspin','research-panasonic','research-itri','ip-neoee','topic-stt','topic-stt-storage','topic-stt-tradeoffs','topic-stt-ceilings','topic-vcm','topic-eeprom','ip-directory','ip-group-mtp','system-array','system-array-section-3','system-scm','system-scm-section-5','foundry','foundry-year-2026','sources']){
    await page.evaluate(hash=>{location.hash=hash;},route);await page.waitForFunction(id=>document.getElementById(id)?.checkVisibility(),route);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    await audit(page,language,width,route,'#'+route);
-   if(route.startsWith('research-')){const bounds=await page.evaluate(id=>{const a=document.getElementById(id).getBoundingClientRect(),h=document.querySelector('.nvm-header').getBoundingClientRect();return{top:a.top,headerBottom:h.bottom};},route);check(bounds.top>=bounds.headerBottom&&bounds.top<=bounds.headerBottom+100,'專題錨點緊接固定頁首且不被遮擋',{language,width,route,...bounds});check(await page.evaluate(()=>document.activeElement.tagName==='H3'),'專題焦點落在標題而非整章外框',{language,width,route});}
+   if(route.startsWith('research-')){const bounds=await page.evaluate(id=>{const a=document.getElementById(id).getBoundingClientRect(),h=document.querySelector('.nvm-header').getBoundingClientRect(),nav=document.querySelector('.nvm-reading-position'),navBottom=nav?.getClientRects().length&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().bottom:0;return{top:a.top,headerBottom:Math.max(h.bottom,navBottom)};},route);check(bounds.top>=bounds.headerBottom&&bounds.top<=bounds.headerBottom+100,'專題錨點緊接固定頁首且不被遮擋',{language,width,route,...bounds});check(await page.evaluate(()=>document.activeElement.tagName==='H3'),'專題焦點落在標題而非整章外框',{language,width,route});}
    if([1440,390].includes(width)&&['ecosystem','research','research-everspin','research-panasonic','research-itri'].includes(route)){await page.screenshot({path:path.join(out,`${language}-${route}-${width}.png`)});if(width===1440&&['ecosystem','research'].includes(route))copy.push(await page.locator('#'+route).innerText());}
    if([1440,390].includes(width)&&['panorama','physics-library','comparison','comparison-logic-ip','benchmark-CMP-BENCH-FRAM'].includes(route)){await page.screenshot({path:path.join(out,`${language}-${route}-${width}.png`)});if(width===1440)copy.push(await page.locator('#'+route).innerText());}
    if([1440,390].includes(width)&&['foundry','foundry-year-2026','sources'].includes(route)){await page.screenshot({path:path.join(out,`${language}-${route}-${width}.png`)});if(width===1440)copy.push(await page.locator('#'+route).innerText());}
