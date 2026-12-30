@@ -186,7 +186,7 @@ export const profileZh = {
     "strongestFit": "JEDEC 硬體封裝後修復（hPPR）、200MP 行動裝置 CIS、資料中心 AI 伺服器記憶體",
     "boundary": "受實體備援列／行數量與巨集高度（<250µm）限制",
     "evidenceStatus": "JEDEC JESD79-5 DDR5 · JESD238 HBM3e · 原稿聲稱已量產驗證",
-    "latency": "晶粒內零週期位址重新導向",
+    "latency": "晶粒內位址比對；延遲計入陣列存取時序",
     "busExposure": "內部記憶體位址解碼器覆寫",
     "bomCost": "極低矽面積額外成本（總晶粒面積 <0.5%）",
     "evidenceReview": {
@@ -237,7 +237,7 @@ export const profileZh = {
     "strongestFit": "HBM4 4/8/12/16-Hi 2048-bit 超寬介面（依 JEDEC JESD270-4）、3nm AI 加速器 Base Die、CoWoS/SoIC Cu-Cu 混合鍵合修復",
     "boundary": "探針卡接觸力嚴格受限 (<=0.35 gf/pin，針痕深度 <=2.0 nm) 以保護 CMP 鍵合墊；需驗證至 125°C-150°C Tj 熱裕量",
     "evidenceStatus": "JEDEC JESD270-4 HBM4 參考架構 · TSMC 3DFabric 與 Samsung I-Cube 架構 · 探針卡生態系基準 (旺矽 MPI / 精測 CHPT / FormFactor)",
-    "latency": "晶粒內零週期位址重新映射（純組合邏輯多工解碼）",
+    "latency": "晶粒內位址重新映射（組合邏輯多工解碼）；延遲計入存取時序",
     "busExposure": "無（Base Die 安全信任邊界內之自主晶粒內 BIST/BIRA 解碼器）",
     "bomCost": "零額外光罩（標準純邏輯 CMOS 製程，無需高壓或 eFlash 光罩）",
     "evidenceReview": {

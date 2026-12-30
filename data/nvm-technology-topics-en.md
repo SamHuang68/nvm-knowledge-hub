@@ -21156,7 +21156,7 @@ Legacy dossier · front-page verified · Summary not checked against the patent 
 - **Category & Generation**: Array and Circuit · Publication-Based Selection
 - **Priority / Grant**: 2023-09-05 / 2026-03-10
 - **Assignee**: Yield Microelectronics Corp.
-- **Technical Problem**: Conventional MTP ROMs suffer from large RC parasitic delays on single-ended bitlines during frequent reads, throttling zero-wait-state high-speed CPU execution.
+- **Technical Problem**: The publication states that writing and erasing by the Fowler-Nordheim effect needs a relatively high voltage and is slow, taking more than 1 millisecond.
 - **Product Linkage**: Technical comparison with 'YMC Single-Poly Floating Gate, Shared Terminals & EEPROM'; not certified per-product claim mapping.
 - **Inventors**: Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan
 - **Claim 1 Reading**: Claim 1 (Col 16, Line 20 to Col 17, Line 12): A high-speed multi-write ROM array comprising segmented wordline blocks, differential bitline pairs, and local fast-discharge switches eliminating residual bitline charges for high-frequency continuous read.
@@ -24426,7 +24426,7 @@ Legacy dossier · front-page verified · Summary not checked against the patent 
 - **Inventors**: Shoji Shukuri; Kazumasa Yanagisawa; Toshifumi Takeda; Kosuke Okuyama; Yasuhiro Taniguchi
 - **Claim 1 Reading**: Claim 1 (Page 16+): A solid-state imaging device comprising pixel array, column ADC circuits, and embedded non-volatile memory storing column calibration offsets applied during readout.
 - **Existing FTO Note · Requires Case Review**: This reading does not determine current enforceability or freedom to operate; prosecution, fees, term and related rights require separate review.
-- **Physical Solution**: Embeds non-volatile SONOS cells beneath column readout circuitry to apply real-time analog offset corrections, achieving instant de-noising and ultra-low power sensing.
+- **Physical Solution**: Embeds non-volatile SONOS cells beneath column readout circuitry to apply analog offset corrections.
 ##### [US11100989B2](https://patents.google.com/patent/US11100989B2/en) · Multiplier-accumulator
 
 Legacy dossier · front-page verified · Summary not checked against the patent text

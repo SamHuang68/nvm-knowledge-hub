@@ -95,8 +95,8 @@ export const REPAIR_ARCHITECTURES = {
     repairEfficiency: 0.998,
     spprLatencyNs: 0.8,
     hpprCyclesMax: 512,
-    descZh: '即時運行時以片上 sPPR 暫存器零等待遮蔽單一位元故障；累計多位元嚴重異常時，觸發片內幫浦永久燒斷 AntiFuse 歐姆矽微絲。',
-    descEn: 'Runtime single-bit faults are instantaneously masked by sPPR registers; severe multi-bit errors trigger permanent AntiFuse hPPR.'
+    descZh: '運行時以片上 sPPR 暫存器遮蔽單一位元故障，位址比對延遲仍計入存取時序；累計多位元嚴重異常時，觸發片內幫浦永久燒斷 AntiFuse 歐姆矽微絲。',
+    descEn: 'Runtime single-bit faults are masked by sPPR registers, with the address-compare delay counted in access timing; severe multi-bit errors trigger permanent AntiFuse hPPR.'
   },
   dynamic_sppr_only: {
     id: 'dynamic_sppr_only',
