@@ -692,14 +692,19 @@ try {
 
       // Search inventor on source-verified US10910561B1 (Steven Patrick Maxwell)
       const queryInput = map.locator('#nvm-map-query');
+      // The page filters 250 ms after typing stops, so wait until the other record is hidden before asserting a match.
+      const maxwellCard = map.locator('#vendor-patent-crossbar-reram-publications-family-US10910561B1');
+      const svClaimCard = map.locator(`#vendor-patent-${svWithClaim.family.id}-${svWithClaim.patent.id}`);
       await queryInput.fill('Steven Patrick Maxwell');
-      assert.equal(await map.locator('#vendor-patent-crossbar-reram-publications-family-US10910561B1').isVisible(), true, 'Inventor search must find source-verified US10910561B1');
+      await svClaimCard.waitFor({ state: 'hidden' });
+      assert.equal(await maxwellCard.isVisible(), true, 'Inventor search must find source-verified US10910561B1');
 
       // Search inventor + Claim 1 limitation term on a claim-reviewed source-verified record (per locale)
       const localeClaimTerm = svClaimTermByLocale[lang];
       await queryInput.fill(`${svInventorToken} ${localeClaimTerm}`);
+      await maxwellCard.waitFor({ state: 'hidden' });
       assert.equal(
-        await map.locator(`#vendor-patent-${svWithClaim.family.id}-${svWithClaim.patent.id}`).isVisible(),
+        await svClaimCard.isVisible(),
         true,
         `Combined inventor + ${lang} Claim 1 keyword (${localeClaimTerm}) search must match ${svWithClaim.patent.id}`
       );
