@@ -868,7 +868,7 @@
               <span class="lens-badge">05</span>
               <div class="lens-info">
                 <span class="lens-name"><span data-lang="zh">Vector Patch CAM</span><span data-lang="en">Vector Patch CAM</span></span>
-                <span class="lens-sub"><span data-lang="en">Zero-Cycle Bug Fix</span><span data-lang="zh">零週期錯誤修補</span></span>
+                <span class="lens-sub"><span data-lang="en">Address-Match Patching</span><span data-lang="zh">位址比對修補</span></span>
               </div>
             </a>
             <a class="nav-pill lens-node-item" href="#compare" data-target="lens-06">
@@ -930,7 +930,7 @@
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">03 · HOT PATCH</span><span data-lang="zh">03 · 即時修補</span></span>
                 <h3><span data-lang="zh">向量 CAM 熱修補</span><span data-lang="en">Vector CAM Hot Patch</span></h3>
-                <p><span data-lang="zh">硬體即時重定向匯流排程式計數器，實現不可抹除 OTP 的線上熱修補。</span><span data-lang="en">Hardware bus interception enables zero-cycle firmware hot-patching.</span></p>
+                <p><span data-lang="zh">CAM 比對取指位址，命中時改讀補丁；OTP 位元不會改寫，實際延遲依晶片而定。</span><span data-lang="en">A CAM compares fetch addresses and redirects hits to a patch. OTP bits are not rewritten; latency depends on the chip.</span></p>
               </div>
               <div class="card-compact">
                 <span class="badge-compact"><span data-lang="en">04 · LIFETIME</span><span data-lang="zh">04 · 使用壽命</span></span>
@@ -1475,7 +1475,7 @@
                     <td style="padding: 0.5rem 0.6rem; font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace;">0.45V &sim; 0.65V</td>
                     <td style="padding: 0.5rem 0.6rem; color: #dc2626; font-weight: 600;"><span data-lang="zh">不相容</span><span data-lang="en">Incompatible</span></td>
                     <td style="padding: 0.5rem 0.6rem;"><span data-lang="zh">先進研發試產 / Chiplet</span><span data-lang="en">Advanced R&amp;D / Chiplet</span></td>
-                    <td style="padding: 0.5rem 0.6rem;"><span data-lang="zh">向量 CAM 熱修補 (Zero-Wait)</span><span data-lang="en">Vector CAM Hot Patch (Zero-Wait)</span></td>
+                    <td style="padding: 0.5rem 0.6rem;"><span data-lang="zh">向量 CAM 熱修補（時序待驗證）</span><span data-lang="en">Vector CAM Hot Patch (Timing to Verify)</span></td>
                     <td style="padding: 0.5rem 0.6rem;"><span data-lang="zh">邏輯密度提升 &gt;100% + AON</span><span data-lang="en">&gt;100% Logic Density + AON</span></td>
                   </tr>
                   <tr style="background: #f8fafc;">
@@ -2411,7 +2411,7 @@
   </script>
 <script src="iot-model-boundaries.js"></script>
 <script type="module" src="iot-energy-tradeoff-calculator.js?v=20261102-p2"></script>
-<script type="module" src="mcu-vector-patch-simulator.js?v=20261102-p2"></script>
+<script type="module" src="mcu-vector-patch-simulator.js?v=20261230-v2228"></script>
 <script type="module" src="normally-off-energy-harvesting-simulator.js?v=20261102-p2"></script>
 <script type="module">
   import { initSubthresholdSimulator } from './subthreshold-lowvoltage-nvm-simulator.js';

@@ -104,6 +104,23 @@ try {
     assert.match(await page.locator('#camOtpState').textContent(),language==='zh'?/待驗證/:/TO VERIFY/);
     await overflow();
     results.push({width,language,scenario:'IoT V² assumptions and bounded CAM redirect survive locale changes',passed:true});
+    // 試算器結論要跟著所選後端，等待週期要和圖上一致
+    const verdict=page.locator('#patch-out-verdict');
+    const zh=language==='zh';
+    await page.locator('#patch-workload-select').selectOption('matter_gateway_iot');
+    await page.locator('#patch-backend-select').selectOption('shadow_sram');
+    assert.match(await verdict.textContent(),zh?/開機影子 SRAM 讀取共 2 週期/:/Boot-Time Shadow SRAM fetch takes 2 cycles/);
+    await page.locator('#patch-backend-select').selectOption('ext_spi_nor');
+    assert.match(await verdict.textContent(),zh?/共 12 週期，其中等待 11 週期/:/12 cycles, including 11 wait states/);
+    await page.locator('#patch-backend-select').selectOption('antifuse_direct');
+    assert.match(await verdict.textContent(),zh?/建議改採影子 SRAM/:/Upgrade to Shadow SRAM/);
+    await page.locator('#patch-workload-select').selectOption('ble_beacon_ulp');
+    await page.locator('#patch-backend-select').selectOption('shadow_sram');
+    assert.match(await verdict.textContent(),zh?/不能推論實際晶片零等待/:/does not establish zero-wait/);
+    await page.locator('#languageToggle').click();
+    assert.match(await verdict.textContent(),zh?/does not establish zero-wait/:/不能推論實際晶片零等待/);
+    await page.locator('#languageToggle').click();
+    results.push({width,language,scenario:'Patch workbench verdict names the selected backend, counts wait cycles and follows locale',passed:true});
 
     await open('oip-secure-storage.html');
     const phases=page.locator('.lifecycle-controls button');

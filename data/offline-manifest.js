@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "40f788ef560ef24f76c3-106e6f34",
+  "version": "f55c7ba0c94a0aeef2b9-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -274,7 +274,7 @@ self.NVMOfflineManifest = {
     "hybrid-bonding-tsv-kgd-simulator.js": "88dd611d489942412dfaaa3d453b4d0fe04d3c2d311916c1c3fa114520a6a93f",
     "index.html": "eb4dfc805e33af8450ef8fd33e304b92e804b30cd9e04a653c09267e6a9549ef",
     "iot-energy-tradeoff-calculator.js": "18b3c027b9eab6498c8a9148e7ae327516bc1904a205afb68771ca3eaaf56259",
-    "iot-mcu-envm.html": "b171f1968350681fbbd2e45367a0a51c1b3b9e6582d89818a770fe3e45194aee",
+    "iot-mcu-envm.html": "79e8e2116a1645e11b5d1097c8eaf9cf383daf4fa8d4e5a01f738fb99483e1aa",
     "iot-model-boundaries.js": "35796499b453c3f29c275f3d494c53b39f13a2838f5bbae2b269bac2de0ce7fa",
     "iot-page-navigation.js": "4f267fc1e9a9721109aa9e3b60a1443666815da8956dd4698a371abf91ac64fa",
     "iot-subthreshold-ser-simulator.js": "06f1cb1101b8d4a895b3daa2ec050150dce7f87587e6f549fabc138e43e270f3",
@@ -287,7 +287,7 @@ self.NVMOfflineManifest = {
     "literature-editorial.css": "49cb239778c077932dc83b0d3f20844b2fe76ff2d9b20e6cfb95656366587fc2",
     "literature-paper.js": "f2fb4d51b7d76cd469f2ff813505c1d969e342e999ecb37d0861c6a9286520d7",
     "matrix-interactive.js": "b565d41f0f490a6bade2f1112b6bbf190f828934040a538176e1d5133c08545d",
-    "mcu-vector-patch-simulator.js": "4c02af8229773f0b77fd9459e7a03875889fe4f89c4a00e45135869052c6e2a5",
+    "mcu-vector-patch-simulator.js": "ce7389500138244b3e0b230a5ecdab00a67e956ebd2d9d09a6d77727d674f4ff",
     "memory-evidence.html": "59134b1b895812da482515906b14d9eb0b8faad4d27c7e743ae6ca6365df5b96",
     "memory-physics-contrast.css": "23824057c546cdd749c60300abcfc1201dc1f4edaaae5e7bb9fb9d26f9a812ea",
     "memory-physics-navigation.js": "b8f3a5e7645273ba7f558e13f8071f1291e3784174b069c297ca9e982f36d755",
@@ -374,5 +374,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44674846
+  "totalBytes": 44675753
 };

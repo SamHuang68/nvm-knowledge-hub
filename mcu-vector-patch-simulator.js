@@ -93,8 +93,8 @@ export const PATCH_STORAGE_BACKENDS = Object.freeze({
   },
   shadow_sram: {
     id: "shadow_sram",
-    nameZh: "開機影子 SRAM (Boot-Time OTP 載入 / 零等待週期)",
-    nameEn: "Boot-Time Shadow SRAM (0 Wait-State XIP)",
+    nameZh: "開機影子 SRAM (Boot-Time OTP 載入 / 等待週期依時脈)",
+    nameEn: "Boot-Time Shadow SRAM (Wait States Depend on Clock)",
     readAccessTimeNs: 3.0,
     readEnergyPjPerByte: 3.2,
     waitStatesAt80Mhz: 0,
@@ -650,18 +650,24 @@ export function initMcuVectorPatchSimulator() {
     }
 
     if (outVerdict) {
+      const backendName = (isZh ? res.backendNameZh : res.backendNameEn).split(" (")[0];
+      const waitCycles = res.patchLatencyCycles - 1;
+      // 已選 AntiFuse 時不再建議改用 AntiFuse
+      const advice = res.backendKey === "antifuse_direct"
+        ? (isZh ? "影子 SRAM" : "Shadow SRAM")
+        : (isZh ? "片上 AntiFuse OTP 或影子 SRAM" : "on-chip AntiFuse or Shadow SRAM");
       if (res.isZeroWaitState && res.isNearThreshold) {
         outVerdict.innerHTML = isZh
-          ? `<strong>【近臨界電壓極致超低功耗 (NTV 0.6V)】</strong> CAM 平行比對僅消耗 <strong>${res.pCamDynamicUw} μW</strong>，並達成<strong>零等待週期 (0 Wait-State)</strong> 瞬時重新導向。相較於全晶片 eFlash，節省 <strong>${res.waferCostSavingsPercent}% 晶圓製造成本</strong> 且無需額外光罩。`
-          : `<strong>[NTV 0.6V NEAR-THRESHOLD OPTIMAL]</strong> CAM parallel snoop consumes only <strong>${res.pCamDynamicUw} μW</strong> with <strong>0 Wait-State</strong> instant redirection. Saves <strong>${res.waferCostSavingsPercent}% wafer cost</strong> over full eFlash with 0 mask adders.`;
+          ? `<strong>【近臨界電壓極致超低功耗 (NTV 0.6V)】</strong> CAM 平行比對僅消耗 <strong>${res.pCamDynamicUw} μW</strong>。依本頁模型，後端讀取<strong>不需額外等待週期</strong>，重新導向共 <strong>${res.patchLatencyCycles} 週期</strong>（${res.patchLatencyNs} ns）；匯流排仲裁、快取與管線清空未計入，不能推論實際晶片零等待。相較於全晶片 eFlash，節省 <strong>${res.waferCostSavingsPercent}% 晶圓製造成本</strong> 且無需額外光罩。`
+          : `<strong>[NTV 0.6V NEAR-THRESHOLD OPTIMAL]</strong> CAM parallel snoop consumes only <strong>${res.pCamDynamicUw} μW</strong>. In this model the backend read adds <strong>no wait states</strong>, so redirection takes <strong>${res.patchLatencyCycles} cycle</strong> (${res.patchLatencyNs} ns). Bus arbitration, cache and pipeline flushes are not included, so this does not establish zero-wait operation on a real chip. Saves <strong>${res.waferCostSavingsPercent}% wafer cost</strong> over full eFlash with 0 mask adders.`;
       } else if (res.patchLatencyCycles <= 2) {
         outVerdict.innerHTML = isZh
-          ? `<strong>【高效能平衡型修補架構】</strong> AntiFuse OTP 直接讀取僅需 <strong>${res.patchLatencyCycles} 週期</strong>（延遲 ${res.patchLatencyNs} ns），指令能耗維持在 <strong>${res.patchedInstrPj} pJ</strong>。CAM 槽位裕度足以支援 <strong>${res.remainingYearsCapacity} 年</strong> 現場安全韌體熱修復。`
-          : `<strong>[BALANCED SECURE HOT-PATCHING]</strong> AntiFuse OTP direct fetch completes in <strong>${res.patchLatencyCycles} cycles</strong> (${res.patchLatencyNs} ns), drawing <strong>${res.patchedInstrPj} pJ/instr</strong>. Supports <strong>${res.remainingYearsCapacity} years</strong> of field firmware updates.`;
+          ? `<strong>【高效能平衡型修補架構】</strong> ${backendName} 讀取共 <strong>${res.patchLatencyCycles} 週期</strong>（延遲 ${res.patchLatencyNs} ns），指令能耗維持在 <strong>${res.patchedInstrPj} pJ</strong>。CAM 槽位裕度足以支援 <strong>${res.remainingYearsCapacity} 年</strong> 現場安全韌體熱修復。`
+          : `<strong>[BALANCED SECURE HOT-PATCHING]</strong> ${backendName} fetch takes <strong>${res.patchLatencyCycles} ${waitCycles ? "cycles" : "cycle"}</strong> (${res.patchLatencyNs} ns), drawing <strong>${res.patchedInstrPj} pJ/instr</strong>. Supports <strong>${res.remainingYearsCapacity} years</strong> of field firmware updates.`;
       } else {
         outVerdict.innerHTML = isZh
-          ? `<strong>【匯流排等待週期警訊】</strong> 所選後端儲存（如晶片外 SPI Flash）需高達 <strong>${res.patchLatencyCycles} 個等待週期</strong>（延遲 ${res.patchLatencyNs} ns），將造成 CPU 管線停頓並增加能耗（${res.patchedInstrPj} pJ）。建議改採<strong>片上 AntiFuse OTP 或影子 SRAM</strong>。`
-          : `<strong>[BUS WAIT-STATE PENALTY ALERT]</strong> Selected backend requires <strong>${res.patchLatencyCycles} wait states</strong> (${res.patchLatencyNs} ns), stalling the CPU pipeline and inflating instruction energy (${res.patchedInstrPj} pJ). Upgrade to <strong>on-chip AntiFuse or Shadow SRAM</strong>.`;
+          ? `<strong>【匯流排等待週期警訊】</strong> ${backendName} 讀取共 <strong>${res.patchLatencyCycles} 週期，其中等待 ${waitCycles} 週期</strong>（延遲 ${res.patchLatencyNs} ns），將造成 CPU 管線停頓並增加能耗（${res.patchedInstrPj} pJ）。建議改採<strong>${advice}</strong>。`
+          : `<strong>[BUS WAIT-STATE PENALTY ALERT]</strong> ${backendName} fetch takes <strong>${res.patchLatencyCycles} cycles, including ${waitCycles} wait states</strong> (${res.patchLatencyNs} ns), stalling the CPU pipeline and inflating instruction energy (${res.patchedInstrPj} pJ). Upgrade to <strong>${advice}</strong>.`;
       }
     }
 
