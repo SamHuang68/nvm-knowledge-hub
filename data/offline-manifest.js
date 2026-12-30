@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "bd7478edc1f04af56175-106e6f34",
+  "version": "75f929cb738135506803-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -193,7 +193,7 @@ self.NVMOfflineManifest = {
     "advanced-packaging-pdks-simulator.js": "e19502a0bef1eae0d2d9a97df1751d5e4fae8c16850b1ade9707952a9e103778",
     "ai-chiplet-ucie-interconnect-simulator.js": "d8493c6a324c7efed1c80cfa9835f64cb26b34ee977016436bcca8a4965e4f5d",
     "ai-nvm-node.css": "5b48e3edf838929af2c841081564aac19e7d60e22bd430cf8b5469f66a9408af",
-    "ai-nvm-opportunities.html": "1cdfc288ebffb2c033109a9dad8246624dd28a5bce641e0909ebe770fb46aed4",
+    "ai-nvm-opportunities.html": "a0d31073347ab3b353293a5dbe68c589d8b2008a636721f06b282adb99a8441e",
     "ai-nvm-tune.css": "93fa9d2a8fc76af79744782454b2e6c828c591edf139516a981bca53db53ae98",
     "ai-nvm.css": "3335132586138697f802591f37045ac545a8345fa499f565cb6d172a1457909a",
     "ai-nvm.js": "a51a6ab74b0e708b54b5d3af200575f275efe0d14e435b02332a300d99cc4654",
@@ -288,7 +288,7 @@ self.NVMOfflineManifest = {
     "literature-paper.js": "f2fb4d51b7d76cd469f2ff813505c1d969e342e999ecb37d0861c6a9286520d7",
     "matrix-interactive.js": "b565d41f0f490a6bade2f1112b6bbf190f828934040a538176e1d5133c08545d",
     "mcu-vector-patch-simulator.js": "4c02af8229773f0b77fd9459e7a03875889fe4f89c4a00e45135869052c6e2a5",
-    "memory-evidence.html": "88e0f5c335c7295cc3f0879f9023e953943204a3011e5b96bd59fbaf01085a99",
+    "memory-evidence.html": "59134b1b895812da482515906b14d9eb0b8faad4d27c7e743ae6ca6365df5b96",
     "memory-physics-contrast.css": "23824057c546cdd749c60300abcfc1201dc1f4edaaae5e7bb9fb9d26f9a812ea",
     "memory-physics-navigation.js": "b8f3a5e7645273ba7f558e13f8071f1291e3784174b069c297ca9e982f36d755",
     "memory-physics.html": "d16b280cdad83fcfaa509f98b7e14906ab047cb67390be050419814d9b9b04d3",
@@ -374,5 +374,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 44638710
+  "totalBytes": 44640729
 };

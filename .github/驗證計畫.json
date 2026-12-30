@@ -2,9 +2,279 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "c26e1cc78d94198492acfc94ac74993c70d8f23e",
+  "baseCommit": "c15857dfd8fdb33777827765bcafc9ec7027ce73",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "reason": "改過的頁面沒有帶回已撤回的說法。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "改過的頁面維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "快速無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "reason": "改過的頁面維持基本無障礙結構。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "證據摘要一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/sync-evidence-summary.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/sync-evidence-summary.mjs"
+      ],
+      "changes": [
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "memory-evidence.html",
+        "scripts/sync-evidence-summary.mjs"
+      ],
+      "reason": "證據卡片數量與摘要一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "證據頁操作",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-evidence-workbench.mjs"
+      ],
+      "targets": [
+        "scripts/verify-evidence-workbench.mjs"
+      ],
+      "changes": [
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "memory-evidence.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-evidence-workbench.mjs"
+      ],
+      "reason": "證據頁在桌面與手機、中英文下的搜尋與篩選維持可用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "AI 頁內容一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-ai-nvm-integrity.mjs"
+      ],
+      "targets": [
+        "scripts/check-ai-nvm-integrity.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "scripts/check-ai-nvm-integrity.mjs"
+      ],
+      "reason": "AI 頁的連結、雙語與來源對應維持一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "更新日期與網站地圖",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "targets": [
+        "scripts/check-sitemap-headers.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html",
+        "sitemap.xml"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "memory-evidence.html",
+        "scripts/check-sitemap-headers.mjs",
+        "sitemap.xml"
+      ],
+      "reason": "兩頁的修訂日期與網站地圖一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "內容斷言語法",
+      "kind": "syntax",
+      "targets": [
+        "tests/test_hub_integrity.py"
+      ],
+      "changes": [
+        "tests/test_hub_integrity.py"
+      ],
+      "inputs": [
+        "tests/test_hub_integrity.py"
+      ],
+      "reason": "改過的斷言檔能通過語法解析；整支測試另有 38 項既有失敗，已在紀錄與 PR 說明。",
+      "prepare": [],
+      "timeoutSeconds": 30
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "ai-nvm-opportunities.html",
+        "data/offline-manifest.js",
+        "memory-evidence.html"
+      ],
+      "inputs": [
+        "ai-nvm-opportunities.html",
+        "data/offline-manifest.js",
+        "memory-evidence.html",
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "reason": "離線清單與改過的公開檔案一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "版本更新後仍符合發布規則。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "發布來源紀錄對應這次的內容提交。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    }
+  ]
 }

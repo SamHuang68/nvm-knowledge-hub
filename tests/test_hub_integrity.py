@@ -1908,8 +1908,18 @@ def run_tests() -> None:
          'id="evidence-V20"' in evidence_html and 'data-type="vendor"' in evidence_html)
     test("evidence-V20 涵蓋五大探針卡廠 (旺矽 MPI 6223, 精測 CHPT 6510, Technoprobe, FormFactor, MJC 6871)",
          "6223.TW" in evidence_html and "6510.TW" in evidence_html and "TPRO.MI" in evidence_html and "FORM.US" in evidence_html and "6871.T" in evidence_html)
-    test("evidence-V20 涵蓋核心專利 (US 10,845,392, US 11,209,461, EP 3,456,789, US 9,876,543, JP 6,112,894)",
-         "10,845,392" in evidence_html and "11,209,461" in evidence_html and "3,456,789" in evidence_html and "9,876,543" in evidence_html and "6,112,894" in evidence_html)
+    # 2026-12-30 更正：原斷言要求的號碼多屬其他公司；現列號碼已核對專利權人，並反向確認錯置號碼不再出現。
+    v20 = re.search(r'id="evidence-V20"[\s\S]*?</article>', evidence_html).group(0)
+    v20_patents = {"旺矽科技 (MPI Corp)": ("TWI603088B", "US10119991B2"), "中華精測 (CHPT)": ("US11209461B2", "US20170315152A1"),
+                   "Technoprobe": ("EP3622304B1", "US12019111B2"), "FormFactor": ("US8115504B2", "US7498829B2"), "(MJC)": ("US9146257B2",)}
+    v20_rows = re.findall(r'<tr\b[\s\S]*?</tr>', v20)[1:]
+    test("evidence-V20 五家廠商各列所屬專利並附連結 (2026-12-30 核對專利權人)",
+         len(v20_rows) == 5 and all(vendor in row and re.findall(r'patents\.google\.com/patent/(\w+)/', row) == list(ids)
+                                    for row, (vendor, ids) in zip(v20_rows, v20_patents.items())))
+    test("evidence-V20 不再出現錯置的專利號",
+         not any(n in v20.replace(",", "").replace(" ", "") for n in ("10845392", "3456789", "10725071", "9876543", "10488438", "6112894", "8922234")))
+    test("MJC 不再誤稱為日本電子材料 (另一家公司 JEM)",
+         "Micronics Japan (MJC)" in v20 and not any("日本電子材料" in p.read_text(encoding="utf-8") for p in BASE.glob("*.html")))
     test("evidence-V20 涵蓋微接觸力 (0.28-0.40 gf/pin) 與 CMP 針痕深度 (≤2.0 nm) 與混合鍵合平坦度預算",
          "0.28 gf/pin" in evidence_html and "0.35 gf/pin" in evidence_html and "0.40 gf/pin" in evidence_html and "CMP dishing" in evidence_html)
 
