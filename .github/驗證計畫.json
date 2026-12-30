@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "69418daba4f6de8a121da15c86df042d7888137f",
+  "baseCommit": "6667843aa967d2d3ed893e9adbe9953485911452",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
@@ -18,15 +18,13 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "iot-model-boundaries.js",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "specialty-nvm.js"
+        "mcu-vector-patch-simulator.js",
+        "scripts/verify-model-boundaries.mjs"
       ],
       "inputs": [
-        "iot-model-boundaries.js",
+        "mcu-vector-patch-simulator.js",
         "scripts/check-js-syntax.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "specialty-nvm.js"
+        "scripts/verify-model-boundaries.mjs"
       ],
       "reason": "改過的程式能通過語法解析。",
       "prepare": [
@@ -45,20 +43,12 @@
         "tests/test_hub_integrity.py"
       ],
       "changes": [
-        "automotive-nvm.html",
         "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "mcu-vector-patch-simulator.js"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.html",
-        "technology-comparison.html",
+        "mcu-vector-patch-simulator.js",
         "tests/test_hub_integrity.py"
       ],
       "reason": "頁面既有內容與元件維持完整。",
@@ -76,21 +66,11 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/check-retired-claims.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "scripts/check-retired-claims.mjs"
       ],
       "reason": "改過的頁面沒有帶回已撤回的說法。",
       "prepare": [
@@ -109,21 +89,11 @@
         "scripts/check-bilingual-purity.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/check-bilingual-purity.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "scripts/check-bilingual-purity.mjs"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -142,143 +112,17 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
-        "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "iot-mcu-envm.html"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "iot-mcu-envm.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/quick-a11y-check.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html"
+        "scripts/quick-a11y-check.mjs"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 120
-    },
-    {
-      "id": "技術全景產生結果",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-nvm-atlas.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-nvm-atlas.mjs"
-      ],
-      "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "reason": "產生的頁面與資料和來源一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "IP 單元",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-ip-cells.mjs",
-        "--units=sst-superflash,floadia-za,cfx-otp"
-      ],
-      "targets": [
-        "scripts/verify-ip-cells.mjs"
-      ],
-      "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-ip-cells.mjs"
-      ],
-      "reason": "ESF3、ZA 與創飛芯的圖在五種寬度、中英文都可讀、可放大與下載。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 400
-    },
-    {
-      "id": "圖解狀態",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證審查圖解狀態.mjs"
-      ],
-      "targets": [
-        "scripts/驗證審查圖解狀態.mjs"
-      ],
-      "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/nvm-emerging-ip-diagrams.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "scripts/test-server.mjs",
-        "scripts/驗證審查圖解狀態.mjs"
-      ],
-      "reason": "ESF3 各步驟的選通狀態與步進演示正確。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
     },
     {
       "id": "模型界線",
@@ -292,83 +136,19 @@
       ],
       "changes": [
         "iot-mcu-envm.html",
-        "iot-model-boundaries.js"
+        "mcu-vector-patch-simulator.js",
+        "scripts/verify-model-boundaries.mjs"
       ],
       "inputs": [
         "iot-mcu-envm.html",
         "iot-model-boundaries.js",
+        "mcu-vector-patch-simulator.js",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
         "scripts/verify-model-boundaries.mjs"
       ],
-      "reason": "CAM 圖的注入操作與結果文字維持可用。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "試算器雙語",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-simulator-bilingual.mjs"
-      ],
-      "targets": [
-        "scripts/verify-simulator-bilingual.mjs"
-      ],
-      "changes": [
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-simulator-bilingual.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "reason": "電子紙實驗室中英文切換與操作維持可用。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "圖表文字：特種製程頁",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "specialty-nvm.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js"
-      ],
-      "reason": "圖上的字在桌面與手機、中英文都沒有切掉或重疊。",
+      "reason": "試算器結論寫出所選後端，總週期與等待週期正確，並隨中英文切換；CAM 圖操作維持可用。",
       "prepare": [
         "node",
         "browser"
@@ -387,29 +167,15 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "automotive-nvm.html",
         "data/offline-manifest.js",
         "iot-mcu-envm.html",
-        "iot-model-boundaries.js",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html"
+        "mcu-vector-patch-simulator.js"
       ],
       "inputs": [
-        "automotive-nvm.html",
         "data/offline-manifest.js",
         "iot-mcu-envm.html",
-        "iot-model-boundaries.js",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-offline-manifest.mjs",
-        "specialty-nvm.css",
-        "specialty-nvm.html",
-        "specialty-nvm.js",
-        "technology-comparison.html"
+        "mcu-vector-patch-simulator.js",
+        "scripts/build-offline-manifest.mjs"
       ],
       "reason": "離線資源與內容版本一致。",
       "prepare": [
