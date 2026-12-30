@@ -14,7 +14,7 @@
 .nvm-op-drawing{padding:8px 3px;background:white}
 .nvm-op-drawing>svg{display:block;width:100%;height:auto;color:#14334b}
 .nvm-op-drawing>svg text:not([fill]),.nvm-ip-structure-drawing>svg text:not([fill]),.nvm-engineering-dialog svg text:not([fill]){fill:#163449}
-.nvm-op-drawing>svg text.bc-ion,.nvm-op-drawing>svg [data-charge]+text{fill:#ffffff!important}
+.nvm-op-drawing>svg text.bc-ion,.nvm-op-drawing>svg [data-charge]+text[fill="#ffffff" i],.nvm-op-drawing>svg [data-charge]+text[fill="#fff" i]{fill:#ffffff!important}
 .nvm-op-caption{padding:0 16px 12px;font-size:15px;line-height:1.65;flex:1;color:#1e293b}
 .nvm-op-caption>dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 10px;margin:9px 0 12px;font-size:14px}
 .nvm-op-caption dt{font-weight:700;color:#0f172a}

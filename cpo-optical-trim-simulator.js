@@ -230,6 +230,7 @@ export function calculateCpoTrimMetrics(presetKey = 'cpo_switch_51t_coupe', poli
     deltaTC: dt,
     dacBits: nDac,
     channelCount: nCh,
+    centerWavelengthNm: preset.centerWavelengthNm,
     wavelengthDriftNm,
     rawPhaseDriftRad,
     residualPhaseErrorRad,
@@ -295,7 +296,9 @@ export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang
       ctx.stroke();
     }
 
-    const driftNorm = Math.min(0.4, Math.max(-0.4, (metrics.wavelengthDriftNm / 5.0) * 0.4));
+    // 橫軸半寬（nm）隨漂移量放大；峰位與軸標籤共用同一比例。
+    const halfSpanNm = [2.5, 5, 7.5, 10, 12.5, 15].find(v => metrics.wavelengthDriftNm <= v * 0.8) || Math.ceil(metrics.wavelengthDriftNm / 0.8);
+    const driftNorm = metrics.wavelengthDriftNm / (2 * halfSpanNm);
     const compNorm = driftNorm * (1.0 - (metrics.residualPhaseErrorRad / (Math.PI * 0.5)));
 
     function drawPeak(centerRatio, color, label, isDashed = false) {
@@ -341,9 +344,9 @@ export function drawCpoTrimCanvas(canvas, metrics, mode = 'spectrum_shift', lang
     ctx.fillText('0.0 (T)', padding.left - 45, padding.top + chartH);
     ctx.fillText('1.0 (T)', padding.left - 45, padding.top + 8);
 
-    ctx.fillText('-2.5 nm', padding.left, height - 12);
-    ctx.fillText('λ0 (1310 nm)', padding.left + chartW * 0.5 - 28, height - 12);
-    ctx.fillText('+2.5 nm', padding.left + chartW - 35, height - 12);
+    ctx.fillText(`-${halfSpanNm} nm`, padding.left, height - 12);
+    ctx.fillText(`λ0 (${metrics.centerWavelengthNm} nm)`, padding.left + chartW * 0.5 - 28, height - 12);
+    ctx.fillText(`+${halfSpanNm} nm`, padding.left + chartW - 35, height - 12);
 
   } else {
     // Mode 2: DAC Resolution vs Extinction Ratio & Power Tradeoff

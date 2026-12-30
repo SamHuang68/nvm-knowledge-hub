@@ -103,7 +103,7 @@ const powerStates = {
   on: {
     tag: localized("受控窗口", "CONTROLLED WINDOW"), title: localized("根金鑰已重建", "Root key is reconstructed"),
     text: localized("上電後，同一顆晶片在 secure boundary 內重建相同 root，再衍生工作金鑰保護 OTP 存取。", "At power-up, the same device reconstructs the same root inside the secure boundary and derives working keys to protect OTP access."),
-    power: localized("上電", "POWER UP"), key: localized("已重建", "RECONSTRUCTED"), result: localized("授權存取", "AUTHORIZED ACCESS")
+    power: localized("上電", "POWER UP"), key: localized("已重建", "RECONSTRUCTED"), result: localized("控制鏈成立時仍預期為密文；金鑰時窗另須驗證", "EXPECTED CIPHERTEXT IF CONTROLS HOLD; VERIFY KEY WINDOW")
   }
 };
 

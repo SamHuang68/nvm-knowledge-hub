@@ -289,7 +289,7 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
       const bw = Math.min(64.0, (1.0 / (2.2 * Math.max(1e-12, tau * 1e-12))) * 1e-9);
       const isCurrent = p.id === metrics.preset.id;
       return {
-        name: p.nameEn.split(' ')[0] || p.id,
+        name: p.nameEn.split(' ')[1] || p.id,
         tau: parseFloat(tau.toFixed(1)),
         bw: parseFloat(bw.toFixed(1)),
         fillColor: isCurrent ? '#0284c7' : (is3D ? '#a855f7' : '#38bdf8'),
@@ -298,19 +298,21 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
       };
     });
 
+    // 縱軸上限隨最大延遲放大（60、80、100、120、200…），長條不得被截成同高。
+    const maxTau = Math.max(...candidates.map(c => c.tau));
+    const step = 10 ** Math.floor(Math.log10(Math.max(maxTau, 60)));
+    const axisMax = maxTau <= 60 ? 60 : [1, 1.2, 2, 4, 6, 8, 10].map(n => n * step).find(v => v >= maxTau);
     ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
-    ctx.fillText('60 ps', padLeft - 8, padTop + 4);
-    ctx.fillText('45 ps', padLeft - 8, padTop + plotH * 0.25 + 4);
-    ctx.fillText('30 ps', padLeft - 8, padTop + plotH * 0.50 + 4);
-    ctx.fillText('15 ps', padLeft - 8, padTop + plotH * 0.75 + 4);
-    ctx.fillText('0 ps', padLeft - 8, padTop + plotH + 4);
+    for (let i = 0; i <= 4; i++) {
+      ctx.fillText(`${Math.round(axisMax * (4 - i) / 4)} ps`, padLeft - 8, padTop + plotH * i / 4 + 4);
+    }
 
     const barW = Math.min(42, plotW / 6);
     candidates.forEach((c, idx) => {
       const x = padLeft + (plotW / 5) * idx + (plotW / 5 - barW) / 2;
-      const barH = Math.min(plotH, (c.tau / 60.0) * plotH);
+      const barH = (c.tau / axisMax) * plotH;
       const y = padTop + plotH - barH;
 
       ctx.fillStyle = c.fillColor;
