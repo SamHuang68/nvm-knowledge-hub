@@ -135,7 +135,7 @@ const draftProfiles = [
     strongestFit: 'JEDEC Hard Post-Package Repair (hPPR), 200MP Mobile CIS, Datacenter AI Server Memories',
     boundary: 'Limited by physical spare row/column availability and macro height (<250µm)',
     evidenceStatus: 'JEDEC JESD79-5 DDR5 · JESD238 HBM3e · Mass Production Proven',
-    latency: 'Zero-cycle address redirection on-die',
+    latency: 'On-die address compare; delay counted in array timing',
     busExposure: 'Internal memory address decoder override',
     bomCost: 'Ultra-low silicon overhead (<0.5% total die area)'
   },
@@ -177,7 +177,7 @@ const draftProfiles = [
     strongestFit: 'HBM4 4/8/12/16-Hi 2048-bit Wide-IO (per JEDEC JESD270-4), 3nm AI Accelerator Base Dies, CoWoS/SoIC Cu-Cu Hybrid Bonding Repair',
     boundary: 'Probe card contact force strictly bounded (<=0.35 gf/pin, scrub depth <=2.0 nm) to protect CMP pads; thermal margin verified up to 125°C-150°C Tj',
     evidenceStatus: 'JEDEC JESD270-4 HBM4 Reference · TSMC 3DFabric / Samsung I-Cube Architecture · Probe Card Consortium Baseline (MPI / CHPT / FormFactor)',
-    latency: 'Zero-cycle on-die address remapping (pure combinational mux decode)',
+    latency: 'On-die address remapping (combinational mux decode); delay counted in access timing',
     busExposure: 'None (Autonomous on-die BIST/BIRA decoders within Base Die secure trust boundary)',
     bomCost: 'Zero mask adder (Standard pure logic CMOS process without HV/eFlash masks)'
   }

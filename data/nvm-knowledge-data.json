@@ -3774,7 +3774,7 @@
             },
             "maskrom": {
               "val": "超高速直讀（~5-15ns）",
-              "note": "直接靜態 1T 陣列，支援 100MHz+ 匯流排無等待直讀"
+              "note": "直接靜態 1T 陣列，支援 100MHz+ 匯流排直讀；是否需等待依讀取時間與時脈"
             },
             "antifuse": {
               "val": "中速直讀（~25-40ns）",
@@ -3794,7 +3794,7 @@
             },
             "sst": {
               "val": "高速直讀（~15-25ns）",
-              "note": "分離閘極讀取電流大，支援 80~133MHz 零等待 XIP 執行"
+              "note": "分離閘極讀取電流大，支援 80~133MHz XIP 執行；以 15-25ns 讀取計，需等待週期、預取或快取"
             },
             "sonos": {
               "val": "中高速直讀（~20-35ns）",
@@ -3802,7 +3802,7 @@
             },
             "mram": {
               "val": "類 SRAM 級（~10-25ns）",
-              "note": "TMR 感測快速，支援 100MHz+ 高速無等待隨機 XIP"
+              "note": "TMR 感測快速，支援 100MHz+ 高速隨機 XIP；是否需等待依讀取時間與時脈"
             },
             "reram": {
               "val": "高速直讀（~10-20ns）",
@@ -44003,7 +44003,7 @@
                 "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
                 "assignee": "Yield Microelectronics Corp.",
                 "url": "https://patents.google.com/patent/US12575094B2/en",
-                "coreProblem": "傳統多重寫入 ROM（MTP）在頻繁讀取模式下，單端感測位元線寄生電阻電容（RC）延遲顯著，限制了 CPU 零等待狀態（Zero-Wait-State）高速程式碼執行。",
+                "coreProblem": "公報指出，以 Fowler-Nordheim 效應寫入與抹除時電壓較高、速度較慢，所需時間超過 1 毫秒。",
                 "mechanism": "建立差動式位元線感測與階層化分段字元線架構，配合高速局部放電回路，將記憶胞讀取存取時間（Access Time）壓縮至 5ns 以內。",
                 "claimFocus": "權利項 1（第 16 欄第 20 行至第 17 欄第 12 行）：限定一種高速多寫入唯讀記憶體陣列，包含分段字元線群組、差動位元線對，以及高速局部放電開關；利用局部放電開關消除位元線殘餘電荷，達成高頻率連續讀取。",
                 "patentCategory": "陣列與電路項",
@@ -59141,7 +59141,7 @@
                 "assignee": "FLOADIA CORPORATION",
                 "url": "https://patents.google.com/patent/US11282878B2/en",
                 "coreProblem": "CMOS 影像感測器（CIS）像素陣列在運作中產生熱雜訊與暗電流不均勻性（Fixed Pattern Noise），傳統外部記憶體校正傳輸延遲高且耗電巨大。",
-                "mechanism": "將非揮發性 SONOS 儲存單元直接整合於像素感測陣列之行讀出電路下方，於類比前端即時套用像素偏移補償參數，達成零延遲即時降噪與超低功耗常關閉感測。",
+                "mechanism": "將非揮發性 SONOS 儲存單元直接整合於像素感測陣列之行讀出電路下方，於類比前端套用像素偏移補償參數。",
                 "claimFocus": "權利項 1（公報第 16 頁起）：界定一種固態影像裝置，包含像素單元陣列、行類比數位轉換電路與嵌入式非揮發記憶體，記憶體單元直接儲存個別像素行之偏移校正係數並於轉換期間即時提供。",
                 "patentCategory": "裝置結構項",
                 "patentCategoryEn": "Device Structure",

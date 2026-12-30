@@ -3132,7 +3132,7 @@
           </td>
           <td class="td-tech-val" data-tech-id="maskrom" data-tech-cat="foundry">
             <div class="cell-val-primary"><span data-lang="zh">超高速直讀（~5-15ns）</span><span data-lang="en">Ultra-Fast XIP (~5-15ns)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">直接靜態 1T 陣列，支援 100MHz+ 匯流排無等待直讀</span><span data-lang="en">Static 1T array, supports 100MHz+ zero-wait XIP execution</span></div>
+            <div class="cell-val-note"><span data-lang="zh">直接靜態 1T 陣列，支援 100MHz+ 匯流排直讀；是否需等待依讀取時間與時脈</span><span data-lang="en">Static 1T array, supports 100MHz+ XIP execution; wait states depend on access time and clock</span></div>
           </td>
           <td class="td-tech-val td-highlight-ip" data-tech-id="antifuse" data-tech-cat="otp">
             <div class="cell-val-primary"><span data-lang="zh">中速直讀（~25-40ns）</span><span data-lang="en">Direct XIP (~25-40ns)</span></div>
@@ -3152,7 +3152,7 @@
           </td>
           <td class="td-tech-val" data-tech-id="sst" data-tech-cat="eflash">
             <div class="cell-val-primary"><span data-lang="zh">高速直讀（~15-25ns）</span><span data-lang="en">High-Speed XIP (~15-25ns)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">分離閘極讀取電流大，支援 80~133MHz 零等待 XIP 執行</span><span data-lang="en">Split-gate high current, 80~133MHz zero-wait XIP MCU code</span></div>
+            <div class="cell-val-note"><span data-lang="zh">分離閘極讀取電流大，支援 80~133MHz XIP 執行；以 15-25ns 讀取計，需等待週期、預取或快取</span><span data-lang="en">Split-gate high current, 80~133MHz XIP MCU code; at 15-25ns this needs wait states, prefetch or cache</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="sonos" data-tech-cat="eflash">
             <div class="cell-val-primary"><span data-lang="zh">中高速直讀（~20-35ns）</span><span data-lang="en">Direct XIP (~20-35ns)</span></div>
@@ -3160,7 +3160,7 @@
           </td>
           <td class="td-tech-val" data-tech-id="mram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">類 SRAM 級（~10-25ns）</span><span data-lang="en">SRAM-like XIP (~10-25ns)</span></div>
-            <div class="cell-val-note"><span data-lang="zh">TMR 感測快速，支援 100MHz+ 高速無等待隨機 XIP</span><span data-lang="en">Fast TMR sensing, 100MHz+ zero-wait random XIP execution</span></div>
+            <div class="cell-val-note"><span data-lang="zh">TMR 感測快速，支援 100MHz+ 高速隨機 XIP；是否需等待依讀取時間與時脈</span><span data-lang="en">Fast TMR sensing, 100MHz+ random XIP execution; wait states depend on access time and clock</span></div>
           </td>
           <td class="td-tech-val" data-tech-id="reram" data-tech-cat="emerging">
             <div class="cell-val-primary"><span data-lang="zh">高速直讀（~10-20ns）</span><span data-lang="en">Fast Direct Read (~10-20ns)</span></div>

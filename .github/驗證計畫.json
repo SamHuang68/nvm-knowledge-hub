@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "6667843aa967d2d3ed893e9adbe9953485911452",
+  "baseCommit": "c165ad2aebc9c3b75bfca3c7968510f61f14a280",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
@@ -18,13 +18,13 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "mcu-vector-patch-simulator.js",
-        "scripts/verify-model-boundaries.mjs"
+        "automotive-hbm4-scrubbing-simulator.js",
+        "specialty-nvm.js"
       ],
       "inputs": [
-        "mcu-vector-patch-simulator.js",
+        "automotive-hbm4-scrubbing-simulator.js",
         "scripts/check-js-syntax.mjs",
-        "scripts/verify-model-boundaries.mjs"
+        "specialty-nvm.js"
       ],
       "reason": "改過的程式能通過語法解析。",
       "prepare": [
@@ -43,13 +43,29 @@
         "tests/test_hub_integrity.py"
       ],
       "changes": [
-        "iot-mcu-envm.html",
-        "mcu-vector-patch-simulator.js"
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "specialty-nvm.js",
+        "technology-comparison.html",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/index.html"
       ],
       "inputs": [
-        "iot-mcu-envm.html",
-        "mcu-vector-patch-simulator.js",
-        "tests/test_hub_integrity.py"
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "specialty-nvm.js",
+        "technology-comparison.html",
+        "tests/test_hub_integrity.py",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/index.html"
       ],
       "reason": "頁面既有內容與元件維持完整。",
       "prepare": [],
@@ -66,11 +82,21 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "inputs": [
-        "iot-mcu-envm.html",
-        "scripts/check-retired-claims.mjs"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/check-retired-claims.mjs",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "reason": "改過的頁面沒有帶回已撤回的說法。",
       "prepare": [
@@ -89,11 +115,21 @@
         "scripts/check-bilingual-purity.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "inputs": [
-        "iot-mcu-envm.html",
-        "scripts/check-bilingual-purity.mjs"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/check-bilingual-purity.mjs",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -112,11 +148,21 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "inputs": [
-        "iot-mcu-envm.html",
-        "scripts/quick-a11y-check.mjs"
+        "automotive-nvm.html",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/quick-a11y-check.mjs",
+        "specialty-nvm.html",
+        "technology-comparison.html",
+        "whitepaper/index.html"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
@@ -125,30 +171,264 @@
       "timeoutSeconds": 120
     },
     {
-      "id": "模型界線",
+      "id": "技術全景與專利地圖產生結果",
       "kind": "command",
       "command": [
         "node",
-        "scripts/verify-model-boundaries.mjs"
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
       ],
       "targets": [
-        "scripts/verify-model-boundaries.mjs"
+        "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "iot-mcu-envm.html",
-        "mcu-vector-patch-simulator.js",
-        "scripts/verify-model-boundaries.mjs"
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "llms-full.txt",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "technology-comparison.html"
       ],
       "inputs": [
-        "iot-mcu-envm.html",
-        "iot-model-boundaries.js",
-        "mcu-vector-patch-simulator.js",
+        "data/nvm-comparison-systems-en.json",
+        "data/nvm-comparison-systems.json",
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "llms-full.txt",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-nvm-atlas.mjs",
+        "technology-comparison.html"
+      ],
+      "reason": "比較表、專利地圖與說明資料和來源資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "白皮書一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "targets": [
+        "scripts/verify-whitepaper-consistency.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "scripts/verify-whitepaper-consistency.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "reason": "白皮書頁面、程式與來源資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "白皮書公開內容",
+      "kind": "command",
+      "command": [
+        "node",
+        "tools/whitepaper-studio/scripts/check-public.mjs"
+      ],
+      "targets": [
+        "tools/whitepaper-studio/scripts/check-public.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
+        "tools/whitepaper-studio/scripts/check-public.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "reason": "白皮書公開內容符合發布條件。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "白皮書下載與篩選",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-evidence-whitepaper.mjs"
+      ],
+      "targets": [
+        "scripts/verify-evidence-whitepaper.mjs"
+      ],
+      "changes": [
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
+      ],
+      "inputs": [
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
-        "scripts/verify-model-boundaries.mjs"
+        "scripts/verify-evidence-whitepaper.mjs",
+        "tools/whitepaper-studio/src/data/nvm_specs.js",
+        "tools/whitepaper-studio/src/data/profiles-zh.js",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/build-manifest.json",
+        "whitepaper/index.html"
       ],
-      "reason": "試算器結論寫出所選後端，總週期與等待週期正確，並隨中英文切換；CAM 圖操作維持可用。",
+      "reason": "白皮書的篩選與下載維持可用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "試算器雙語",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-simulator-bilingual.mjs"
+      ],
+      "targets": [
+        "scripts/verify-simulator-bilingual.mjs"
+      ],
+      "changes": [
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-simulator-bilingual.mjs",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "reason": "特種製程試算器在中英文下維持可用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "修復模擬器",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-repair-simulator.mjs"
+      ],
+      "targets": [
+        "scripts/verify-repair-simulator.mjs"
+      ],
+      "changes": [
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/verify-repair-simulator.mjs",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "reason": "修復模擬器四步操作與輸出維持正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "圖表文字：特種製程頁",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "chromium",
+        "390,1440",
+        "specialty-nvm.html"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-chart-text.mjs",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs",
+        "specialty-nvm.css",
+        "specialty-nvm.html",
+        "specialty-nvm.js"
+      ],
+      "reason": "特種製程頁圖表文字沒有切字或重疊。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "具名比較",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-named-comparison.mjs"
+      ],
+      "targets": [
+        "scripts/verify-named-comparison.mjs"
+      ],
+      "changes": [
+        "technology-comparison.html"
+      ],
+      "inputs": [
+        "data/named-nvm-comparison.json",
+        "package-lock.json",
+        "package.json",
+        "scripts/build-named-comparison.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-named-comparison.mjs",
+        "technology-comparison.html"
+      ],
+      "reason": "技術比較頁的具名實作比較維持可用。",
       "prepare": [
         "node",
         "browser"
@@ -167,15 +447,29 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "iot-mcu-envm.html",
-        "mcu-vector-patch-simulator.js"
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "specialty-nvm.html",
+        "specialty-nvm.js",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/index.html"
       ],
       "inputs": [
+        "automotive-hbm4-scrubbing-simulator.js",
+        "automotive-nvm.html",
         "data/offline-manifest.js",
-        "iot-mcu-envm.html",
-        "mcu-vector-patch-simulator.js",
-        "scripts/build-offline-manifest.mjs"
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-offline-manifest.mjs",
+        "specialty-nvm.html",
+        "specialty-nvm.js",
+        "technology-comparison.html",
+        "whitepaper/assets/whitepaper.js",
+        "whitepaper/index.html"
       ],
       "reason": "離線資源與內容版本一致。",
       "prepare": [

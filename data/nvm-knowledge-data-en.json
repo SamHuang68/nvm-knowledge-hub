@@ -3774,7 +3774,7 @@
             },
             "maskrom": {
               "val": "Ultra-Fast XIP (~5-15ns)",
-              "note": "Static 1T array, supports 100MHz+ zero-wait XIP execution"
+              "note": "Static 1T array, supports 100MHz+ XIP execution; wait states depend on access time and clock"
             },
             "antifuse": {
               "val": "Direct XIP (~25-40ns)",
@@ -3794,7 +3794,7 @@
             },
             "sst": {
               "val": "High-Speed XIP (~15-25ns)",
-              "note": "Split-gate high current, 80~133MHz zero-wait XIP MCU code"
+              "note": "Split-gate high current, 80~133MHz XIP MCU code; at 15-25ns this needs wait states, prefetch or cache"
             },
             "sonos": {
               "val": "Direct XIP (~20-35ns)",
@@ -3802,7 +3802,7 @@
             },
             "mram": {
               "val": "SRAM-like XIP (~10-25ns)",
-              "note": "Fast TMR sensing, 100MHz+ zero-wait random XIP execution"
+              "note": "Fast TMR sensing, 100MHz+ random XIP execution; wait states depend on access time and clock"
             },
             "reram": {
               "val": "Fast Direct Read (~10-20ns)",
@@ -44003,7 +44003,7 @@
                 "inventors": "Yu-Ting Huang; Chi-Pei Wu; Ya-Ting Fan",
                 "assignee": "Yield Microelectronics Corp.",
                 "url": "https://patents.google.com/patent/US12575094B2/en",
-                "coreProblem": "Conventional MTP ROMs suffer from large RC parasitic delays on single-ended bitlines during frequent reads, throttling zero-wait-state high-speed CPU execution.",
+                "coreProblem": "The publication states that writing and erasing by the Fowler-Nordheim effect needs a relatively high voltage and is slow, taking more than 1 millisecond.",
                 "mechanism": "Establishes differential bitline sensing with hierarchical segmented wordlines and localized fast-discharge paths, slashing read access times to under 5ns.",
                 "claimFocus": "Claim 1 (Col 16, Line 20 to Col 17, Line 12): A high-speed multi-write ROM array comprising segmented wordline blocks, differential bitline pairs, and local fast-discharge switches eliminating residual bitline charges for high-frequency continuous read.",
                 "patentCategory": "Array and Circuit",
@@ -59141,7 +59141,7 @@
                 "assignee": "FLOADIA CORPORATION",
                 "url": "https://patents.google.com/patent/US11282878B2/en",
                 "coreProblem": "CMOS image sensors suffer from fixed pattern noise and pixel offset drift, while external memory calibration incurs substantial latency and power penalties.",
-                "mechanism": "Embeds non-volatile SONOS cells beneath column readout circuitry to apply real-time analog offset corrections, achieving instant de-noising and ultra-low power sensing.",
+                "mechanism": "Embeds non-volatile SONOS cells beneath column readout circuitry to apply analog offset corrections.",
                 "claimFocus": "Claim 1 (Page 16+): A solid-state imaging device comprising pixel array, column ADC circuits, and embedded non-volatile memory storing column calibration offsets applied during readout.",
                 "patentCategory": "裝置結構項",
                 "patentCategoryEn": "Device Structure",

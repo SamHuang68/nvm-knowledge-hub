@@ -715,7 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statDieYield.className = 'stat-val text-green';
         updateFuseboxMap('BURNED', spareRows, true);
 
-        logTerminal('✓ [ATE_VERIFY] 硬體 CAM 位址重導已啟用，已驗證 0 週期額外讀取延遲。', '✓ [ATE_VERIFY] HARDWARE CAM REDIRECTION ACTIVE. 0-CYCLE READ DELAY VERIFIED.');
+        logTerminal('✓ [ATE_VERIFY] 硬體 CAM 位址重導已啟用（示範）；額外讀取延遲須在實際設計量測。', '✓ [ATE_VERIFY] HARDWARE CAM REDIRECTION ACTIVE (DEMO). MEASURE ADDED READ DELAY ON THE REAL DESIGN.');
         logTerminal('✓ [ATE_CHECKLIST_SIM] 所有熔絲暫存器已永久鎖定（教學模擬，非量產簽核）。晶粒良率回復：0% ➔ 100%！', '✓ [ATE_CHECKLIST_SIM] ALL FUSE REGISTERS HARD-LOCKED (demo sim — not a production sign-off). DIE YIELD RESCUED: 0% ➔ 100%!');
       }, 500);
     });

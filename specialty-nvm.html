@@ -973,7 +973,7 @@
 <span class="deck-bus-label"><span data-lang="zh">中央交叉開關</span><span data-lang="en">CENTRAL CROSSBAR</span></span>
 <div class="deck-signals">
 <span class="signal-chip cyan"><span data-lang="zh">核心：32 位元 RISC-V／Cortex</span><span data-lang="en">CORE: 32-BIT RISC-V / CORTEX</span></span>
-<span class="signal-chip cyan"><span data-lang="zh">匯流排：零等待 AHB／APB 矩陣</span><span data-lang="en">BUS: ZERO-WAIT AHB/APB MATRIX</span></span>
+<span class="signal-chip cyan"><span data-lang="zh">匯流排：AHB／APB 矩陣</span><span data-lang="en">BUS: AHB/APB MATRIX</span></span>
 <span class="signal-chip amber">NVM: 16KB - 64KB (128Kb - 512Kb) MTP / OTP</span>
 <span class="signal-chip green"><span data-lang="zh">功率：40V–85V 整合式 LDMOS</span><span data-lang="en">POWER: 40V-85V INTEGRATED LDMOS</span></span>
 </div>
@@ -1019,14 +1019,14 @@
 <div class="deck-visual-stage">
 <div style="font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace; font-size: 12px; color: #b45309; display: flex; align-items: center; gap: 4px;">
 <span><span data-lang="zh">SVPWM 三相</span><span data-lang="en">SVPWM 3-PHASE</span></span>
-<span style="padding: 1px 4px; background: #fef3c7; border-radius: 2px; color: #92400e;"><span data-lang="zh">零等待</span><span data-lang="en">ZERO-WAIT</span></span>
+<span style="padding: 1px 4px; background: #fef3c7; border-radius: 2px; color: #92400e;"><span data-lang="zh">查表換相</span><span data-lang="en">LUT READ</span></span>
 </div>
 </div>
 <div class="deck-metric-callout">
 <span class="deck-metric-val"><span data-lang="zh">三相閘極驅動器</span><span data-lang="en">3-Phase Gate Driver</span></span>
 <span class="deck-metric-lbl"><span data-lang="zh">換相角度 LUT</span><span data-lang="en">COMMUTATION ANGLE LUT</span></span>
 </div>
-<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">架構</span><span data-lang="en">INTEGRATION</span></span><span class="chip-v cyan"><span data-lang="zh">單晶片整合三相驅動</span><span data-lang="en">MCU + 3-PHASE DRIVER</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">效能</span><span data-lang="en">LATENCY</span></span><span class="chip-v green"><span data-lang="zh">零等待匯流排呼叫換相</span><span data-lang="en">ZERO-WAIT AHB LUT</span></span></div></div>
+<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">架構</span><span data-lang="en">INTEGRATION</span></span><span class="chip-v cyan"><span data-lang="zh">單晶片整合三相驅動</span><span data-lang="en">MCU + 3-PHASE DRIVER</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">效能</span><span data-lang="en">LATENCY</span></span><span class="chip-v green"><span data-lang="zh">AHB 查表；等待依時脈</span><span data-lang="en">AHB LUT; WAITS PER CLOCK</span></span></div></div>
 </div>
 <div class="deck-rail-connector">
 <div class="deck-connector-line"></div>
@@ -1875,7 +1875,7 @@
 <span class="deck-metric-val"><span data-lang="zh">R_FIL 依設計而異</span><span data-lang="en">R_FIL: design-dependent</span></span>
 <span class="deck-metric-lbl"><span data-lang="zh">再生長風險須實測</span><span data-lang="en">GROW-BACK RISK: MEASURE</span></span>
 </div>
-<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">延遲</span><span data-lang="en">LATENCY</span></span><span class="chip-v cyan"><span data-lang="zh">0-Cycle 硬體 CAM 攔截</span><span data-lang="en">0-CYCLE CAM MATCH</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">留存</span><span data-lang="en">RETENTION</span></span><span class="chip-v green"><span data-lang="zh">AntiFuse 資料保存選型目標：15 年以上 @ 175°C Tj，依特定 IP 規格書驗證</span><span data-lang="en">AntiFuse retention target: 15+ yrs @ 175°C Tj; verify named IP datasheet</span></span></div></div>
+<div class="deck-chip-grid"><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">延遲</span><span data-lang="en">LATENCY</span></span><span class="chip-v cyan"><span data-lang="zh">硬體 CAM 比對；時序依設計</span><span data-lang="en">CAM MATCH; PER DESIGN</span></span></div><div class="deck-chip-row"><span class="chip-k"><span data-lang="zh">留存</span><span data-lang="en">RETENTION</span></span><span class="chip-v green"><span data-lang="zh">AntiFuse 資料保存選型目標：15 年以上 @ 175°C Tj，依特定 IP 規格書驗證</span><span data-lang="en">AntiFuse retention target: 15+ yrs @ 175°C Tj; verify named IP datasheet</span></span></div></div>
 </div>
 </div>
 </div>
@@ -1951,7 +1951,7 @@
 <div class="abstract-truth-strip">
 <div class="truth-pill"><span class="pill-k"><span data-lang="zh">卜瓦松良率回復</span><span data-lang="en">POISSON RECOVERY</span></span><span class="pill-v"><span data-lang="zh">+55.8% 良率提升</span><span data-lang="en">+55.8% YIELD GAIN</span></span></div>
 <div class="truth-pill"><span class="pill-k"><span data-lang="zh">晶粒額外面積</span><span data-lang="en">DIE OVERHEAD</span></span><span class="pill-v"><span data-lang="zh">&lt; 0.18% 矽面積</span><span data-lang="en">&lt; 0.18% SILICON AREA</span></span></div>
-<div class="truth-pill"><span class="pill-k"><span data-lang="zh">額外延遲</span><span data-lang="en">LATENCY PENALTY</span></span><span class="pill-v"><span data-lang="zh">0 週期 CAM 比對</span><span data-lang="en">0-CYCLE CAM MATCH</span></span></div>
+<div class="truth-pill"><span class="pill-k"><span data-lang="zh">額外延遲</span><span data-lang="en">LATENCY PENALTY</span></span><span class="pill-v"><span data-lang="zh">依 CAM 與陣列時序</span><span data-lang="en">PER CAM AND ARRAY TIMING</span></span></div>
 <div class="truth-pill"><span class="pill-k"><span data-lang="zh">可靠度</span><span data-lang="en">RELIABILITY</span></span><span class="pill-v"><span data-lang="zh">無再生長（hPPR）</span><span data-lang="en">ZERO RE-GROWTH (hPPR)</span></span></div>
 </div>
 </div>
@@ -1982,10 +1982,10 @@
               </div>
               <div class="contract-truth-card">
                 <div class="contract-card-code"><span data-lang="zh">設計約定 #03 · 確定性</span><span data-lang="en">CONTRACT #03 · DETERMINISM</span></div>
-                <div class="contract-kpi"><span data-lang="zh">0-Cycle 確定性硬體解碼</span><span data-lang="en">0-CYCLE HARDWARE CAM</span></div>
+                <div class="contract-kpi"><span data-lang="zh">固定路徑硬體解碼</span><span data-lang="en">FIXED-PATH HARDWARE CAM</span></div>
                 <div class="contract-spec-tags">
                   <span><span data-lang="zh">延遲嚴格一致 (&lt;1.2ns)</span><span data-lang="en">&lt;1.2ns LATENCY</span></span>
-                  <span><span data-lang="zh">零系統停頓</span><span data-lang="en">ZERO SYSTEM STALL</span></span>
+                  <span><span data-lang="zh">停頓須驗證時序</span><span data-lang="en">STALL: VERIFY TIMING</span></span>
                 </div>
               </div>
               <div class="contract-truth-card">
@@ -4860,7 +4860,7 @@
   <!-- ai-media-note:start --><p class="ai-media-note" data-ai-media-note style="margin:12px 0 0;font-size:13px;line-height:1.6;color:#4b5f6b"><span data-lang="zh">本頁分享預覽圖為 AI 生成示意圖（Google generative AI (Antigravity, SynthID watermark)・2026-09-03），不是照片或量測。</span><span data-lang="en">This page's share-preview image is AI-generated (Google generative AI (Antigravity, SynthID watermark), 2026-09-03); not a photograph or measurement.</span></p><!-- ai-media-note:end -->
 </footer>
 <script src="hub.js?v=20260929-v5"></script>
-<script src="specialty-nvm.js?v=20261102-p2"></script>
+<script src="specialty-nvm.js?v=20261230-v2229"></script>
   <script>
     // Studio Layout Vertical Rail Scroll Spy
     document.addEventListener('DOMContentLoaded', () => {

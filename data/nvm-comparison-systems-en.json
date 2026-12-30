@@ -1567,7 +1567,7 @@
           },
           "maskrom": {
             "val": "Ultra-Fast XIP (~5-15ns)",
-            "note": "Static 1T array, supports 100MHz+ zero-wait XIP execution"
+            "note": "Static 1T array, supports 100MHz+ XIP execution; wait states depend on access time and clock"
           },
           "antifuse": {
             "val": "Direct XIP (~25-40ns)",
@@ -1587,7 +1587,7 @@
           },
           "sst": {
             "val": "High-Speed XIP (~15-25ns)",
-            "note": "Split-gate high current, 80~133MHz zero-wait XIP MCU code"
+            "note": "Split-gate high current, 80~133MHz XIP MCU code; at 15-25ns this needs wait states, prefetch or cache"
           },
           "sonos": {
             "val": "Direct XIP (~20-35ns)",
@@ -1595,7 +1595,7 @@
           },
           "mram": {
             "val": "SRAM-like XIP (~10-25ns)",
-            "note": "Fast TMR sensing, 100MHz+ zero-wait random XIP execution"
+            "note": "Fast TMR sensing, 100MHz+ random XIP execution; wait states depend on access time and clock"
           },
           "reram": {
             "val": "Fast Direct Read (~10-20ns)",
