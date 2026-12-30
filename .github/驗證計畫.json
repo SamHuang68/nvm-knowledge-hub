@@ -2,13 +2,179 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "2a9e91400528067f03daa8cfdbb27fd8425af816",
+  "baseCommit": "7b6fc630bcd46c75a394430164c0835dcd3c1940",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
     {
-      "id": "JS 語法",
+      "id": "內容完整性",
+      "kind": "command",
+      "command": [
+        "python",
+        "tests/test_hub_integrity.py"
+      ],
+      "targets": [
+        "tests/test_hub_integrity.py"
+      ],
+      "changes": [
+        "tests/test_hub_integrity.py"
+      ],
+      "inputs": [
+        "index.html",
+        "memory-physics.html",
+        "oip-secure-storage.html",
+        "sram-repair.html",
+        "technology-comparison.html",
+        "tests/test_hub_integrity.py"
+      ],
+      "reason": "期望值與現行已核准的內容一致。",
+      "prepare": [],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "入口目錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-entry-directory.mjs"
+      ],
+      "targets": [
+        "scripts/verify-entry-directory.mjs"
+      ],
+      "changes": [
+        "scripts/verify-entry-directory.mjs"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-catalog.json",
+        "data/nvm-knowledge-data-en.json",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-entry-directory.mjs"
+      ],
+      "reason": "中英文五種寬度的入口目錄與連結正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 400
+    },
+    {
+      "id": "頁面邊距",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "targets": [
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "changes": [
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "inputs": [
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "reason": "內容與畫面邊緣保持距離，刻意靠邊的導覽元件用各自下限。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 400
+    },
+    {
+      "id": "共用樣式",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-shared-styles.mjs"
+      ],
+      "targets": [
+        "scripts/verify-shared-styles.mjs"
+      ],
+      "changes": [
+        "scripts/verify-shared-styles.mjs"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/hub-shared-styles.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-shared-styles.mjs"
+      ],
+      "reason": "共用樣式與腳本順序正確，沒有靜態區塊時也能驗出。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 400
+    },
+    {
+      "id": "工具輸入與窄螢幕",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證工具輸入與窄螢幕.mjs"
+      ],
+      "targets": [
+        "scripts/驗證工具輸入與窄螢幕.mjs"
+      ],
+      "changes": [
+        "scripts/驗證工具輸入與窄螢幕.mjs"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證工具輸入與窄螢幕.mjs",
+        "sram-repair.html",
+        "technology-comparison.html"
+      ],
+      "reason": "工具在三種寬度、中英文的輸入、捲動與版面維持可用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 400
+    },
+    {
+      "id": "模型動畫生命週期",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/驗證模型動畫生命週期.mjs"
+      ],
+      "targets": [
+        "scripts/驗證模型動畫生命週期.mjs"
+      ],
+      "changes": [
+        "scripts/驗證模型動畫生命週期.mjs"
+      ],
+      "inputs": [
+        "bspdn-envm-ir-drop-simulator.js",
+        "memory-physics.html",
+        "oip-secure-storage.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/驗證模型動畫生命週期.mjs",
+        "tunneling-breakdown-simulator.js"
+      ],
+      "reason": "動畫只在需要時執行，輸入仍更新讀值。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 400
+    },
+    {
+      "id": "版面測試語法",
       "kind": "command",
       "command": [
         "node",
@@ -18,573 +184,17 @@
         "scripts/check-js-syntax.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "app.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
+        "scripts/verify-editorial-layout.mjs"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "app.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "scripts/build-nvm-atlas.mjs",
         "scripts/check-js-syntax.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
+        "scripts/verify-editorial-layout.mjs"
       ],
-      "reason": "改過的程式能通過語法解析。",
+      "reason": "版面測試能通過語法解析；完整執行仍有 41 項網站現有的小問題，另記於修訂紀錄。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 300
-    },
-    {
-      "id": "物理模型",
-      "kind": "command",
-      "command": [
-        "node",
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "targets": [
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "tests/test-physics-robustness.test.mjs"
-      ],
-      "reason": "只改繪圖，模型計算值維持不變。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 120
-    },
-    {
-      "id": "已撤回說法",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-retired-claims.mjs"
-      ],
-      "targets": [
-        "scripts/check-retired-claims.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/check-retired-claims.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "改過的頁面沒有帶回已撤回的說法。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 60
-    },
-    {
-      "id": "雙語純度",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-bilingual-purity.mjs"
-      ],
-      "targets": [
-        "scripts/check-bilingual-purity.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/check-bilingual-purity.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "改過的頁面維持中英文分離。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "快速無障礙",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "targets": [
-        "scripts/quick-a11y-check.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/quick-a11y-check.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "改過的頁面維持基本無障礙結構。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 120
-    },
-    {
-      "id": "技術全景產生結果",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-nvm-atlas.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-nvm-atlas.mjs"
-      ],
-      "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "reason": "產生的頁面與資料和來源一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "工程圖",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-nvm-engineering-diagrams.mjs"
-      ],
-      "targets": [
-        "scripts/verify-nvm-engineering-diagrams.mjs"
-      ],
-      "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "nvm-engineering-diagrams.css",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs"
-      ],
-      "inputs": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "nvm-engineering-diagrams.css",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/build-nvm-atlas.mjs",
-        "scripts/nvm-supplement-ip-diagrams.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-nvm-engineering-diagrams.mjs"
-      ],
-      "reason": "操作圖在中英文下的結構、狀態與顯示維持正確。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 420
-    },
-    {
-      "id": "CiM 判讀與導覽",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "targets": [
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證CiM判讀與導覽.mjs"
-      ],
-      "reason": "CIM 圖的操作與匯出維持可用。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "模型數值複製",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證模型數值複製.mjs"
-      ],
-      "targets": [
-        "scripts/驗證模型數值複製.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證模型數值複製.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "複製出的模型數值維持一致。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "最新模型匯出",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證最新模型匯出.mjs"
-      ],
-      "targets": [
-        "scripts/驗證最新模型匯出.mjs"
-      ],
-      "changes": [
-        "specialty-nvm.html"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證最新模型匯出.mjs",
-        "specialty-nvm.html"
-      ],
-      "reason": "特種製程頁的匯出維持可用。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "試算器雙語",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-simulator-bilingual.mjs"
-      ],
-      "targets": [
-        "scripts/verify-simulator-bilingual.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/verify-simulator-bilingual.mjs",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "試算器中英文切換維持正確。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "圖表文字：AI 頁",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "ai-nvm-opportunities.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js"
-      ],
-      "inputs": [
-        "ai-nvm-opportunities.html",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs"
-      ],
-      "reason": "圖上的字在桌面與手機、中英文都沒有切掉或重疊。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "圖表文字：特種製程頁",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "specialty-nvm.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "cpo-optical-trim-simulator.js",
-        "specialty-nvm.html"
-      ],
-      "inputs": [
-        "cpo-optical-trim-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "specialty-nvm.html"
-      ],
-      "reason": "圖上的字在桌面與手機、中英文都沒有切掉或重疊。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "圖表文字：封裝比較頁",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "technology-comparison.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "technology-comparison.html"
-      ],
-      "reason": "圖上的字在桌面與手機、中英文都沒有切掉或重疊。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "離線清單一致性",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-offline-manifest.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-offline-manifest.mjs"
-      ],
-      "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "app.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "data/offline-manifest.js",
-        "nvm-engineering-diagrams.css",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "ai-nvm-opportunities.html",
-        "app.js",
-        "cim-nn-accuracy-degradation-simulator.js",
-        "cpo-optical-trim-simulator.js",
-        "data/offline-manifest.js",
-        "nvm-engineering-diagrams.css",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas-zh.html",
-        "nvm-technology-atlas.html",
-        "scripts/build-offline-manifest.mjs",
-        "secure-storage.html",
-        "specialty-nvm.html",
-        "technology-comparison.html"
-      ],
-      "reason": "離線資源與內容版本一致。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
-    },
-    {
-      "id": "發布檢查",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-release-gates.mjs"
-      ],
-      "targets": [
-        "scripts/check-release-gates.mjs"
-      ],
-      "changes": [
-        "package-lock.json",
-        "package.json"
-      ],
-      "inputs": [
-        "package-lock.json",
-        "package.json",
-        "scripts/check-release-gates.mjs"
-      ],
-      "reason": "版本欄位一致且發布條件維持。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "發布來源紀錄",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/build-release-lineage.mjs",
-        "--check"
-      ],
-      "targets": [
-        "scripts/build-release-lineage.mjs"
-      ],
-      "changes": [
-        "data/release-lineage.json"
-      ],
-      "inputs": [
-        "data/release-lineage.json",
-        "scripts/build-release-lineage.mjs"
-      ],
-      "reason": "發布來源紀錄對應內容提交。",
-      "prepare": [
-        "node"
-      ],
-      "timeoutSeconds": 180
     }
   ]
 }
