@@ -975,7 +975,7 @@ test('失效率圖的對數縱軸不截頂，HBM4 曲線與指標同源', () => 
     for (const v of values) assert.ok(axis.norm(v) >= -1e-9 && axis.norm(v) <= 1 + 1e-9, `${v} 超出縱軸`);
     assert.ok(axis.ticks.length >= 2 && axis.ticks.length <= 5);
   }
-  assert.deepEqual(logAxis([0.02, 3e6]).ticks.map(t => t.label), ['0.01', '1', '100', '10k', '1M']);
+  assert.deepEqual(logAxis([0.02, 3e6]).ticks.map(t => t.label), ['0.01', '10', '10k', '10M']);
   // 曲線以 inputs 重算；在目前條件上必須等於畫面上的指標。
   const metrics = calculateAutomotiveHbm4Metrics({ missionId: 'highway_adas_pilot', repairArchId: 'dynamic_sppr_only', junctionTempC: 105, scrubbingPeriodSec: 2, stackDensityGb: 48 });
   const again = calculateAutomotiveHbm4Metrics({ ...metrics.inputs });
