@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "2a3f81d6dae751bbeb56-106e6f34",
+  "version": "8d091cf51d0be29536f6-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -346,7 +346,7 @@ self.NVMOfflineManifest = {
     "secure-storage.html": "641cb870e88b8e5f1275990b451d3cd1c0cb697d55af6c6717063592cb5861df",
     "security-assurance.html": "5456e590dc6e3ba65a87aa26a2b6ac13499111bf48508077d6d3c5013d4f9610",
     "security-rot-caliptra-opentitan.css": "9e9804075220d8248fda066a7fa4d69e32b933769a4664dcbb88c81d30f59fa2",
-    "security-rot-caliptra-opentitan.html": "801f7b281cacd67922b8388aa7cc91b3c2ddf21b294f366ddf74a916bcd6f16e",
+    "security-rot-caliptra-opentitan.html": "afcf5b1ed44e11fa342bcc70e3a5455b323fdb833d5c59262669bdd08a0be6aa",
     "security-rot-key-ladder.css": "0768afcaae0696c4d3cc7108cb5fbc6e77b5d27372f034f95f4cd800d9196ab4",
     "site-language.js": "df53242d97788e45a61ea77a45b0f518baeb71ca4596eb61d5e97be977d41184",
     "site-shell.css": "0836f9dfeefdedc577bf3711316056b2bd0b9441dc0110830331eb9ba1a50dc0",
