@@ -36,7 +36,7 @@
  * Standard Automotive Mission Profiles (ISO 26262 ASIL targets)
  * @type {Record<string, AutomotiveMissionProfile>}
  */
-import { labelledContext, chartText } from './chart-labels.js';
+import { labelledContext, chartText, logAxis } from './chart-labels.js';
 import { THRESHOLD_LABELS } from './teaching-model-shared.js';
 export const AUTO_MISSION_PROFILES = {
   powertrain_inverter_asild: {
@@ -370,24 +370,52 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let i = 0; i <= 4; i++) {
-    const y = padTop + (plotH / 4) * i;
-    ctx.moveTo(padLeft, y);
-    ctx.lineTo(padLeft + plotW, y);
-  }
-  for (let i = 0; i <= 4; i++) {
     const x = padLeft + (plotW / 4) * i;
     ctx.moveTo(x, padTop);
     ctx.lineTo(x, padTop + plotH);
   }
   ctx.stroke();
 
+  // 縱軸：曲線、目前位置與門檻線共用同一個對數刻度。
+  const drawFitAxis = values => {
+    const axis = logAxis(values);
+    const getY = fit => padTop + plotH * (1.0 - axis.norm(fit));
+    ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
+    ctx.fillStyle = '#475569';
+    ctx.textAlign = 'right';
+    axis.ticks.forEach(({ value, label }) => {
+      const y = getY(value);
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(padLeft + plotW, y);
+      ctx.stroke();
+      ctx.fillText(label, padLeft - 6, y + 3);
+    });
+    ctx.textAlign = 'left';
+    ctx.fillText(chartText('FIT (log scale)', 'FIT（對數刻度）'), 8, 13);
+    return getY;
+  };
+
   if (mode === 'scrub_period_vs_residual_fit') {
     // Mode 1: Memory Scrubbing Period (1s to 3600s, log scale) vs Residual FIT Rate
     const tMinLog = 0.0; // 10^0 = 1 sec
     const tMaxLog = 3.6; // 10^3.6 ~ 4000 sec
 
+    const samples = [];
+    for (let xPix = 0; xPix <= plotW; xPix++) {
+      samples.push(calculateAutomotiveAsilMetrics({
+        missionId: metrics.mission.id,
+        nvmId: metrics.nvm.id,
+        eccId: metrics.ecc.id,
+        arrayCapacityMb: metrics.arrayCapacityMb,
+        scrubbingPeriodSec: Math.pow(10, tMinLog + (xPix / plotW) * (tMaxLog - tMinLog)),
+        customAltitudeM: metrics.altitudeM
+      }).residualFit);
+    }
+    const getY = drawFitAxis([...samples, metrics.residualFit, 10.0, 20.0]); // 門檻上方留一段，標籤才不會壓線
+
     // ASIL-D threshold line at 10 FIT
-    const asilDY = padTop + plotH * (1.0 - Math.min(1.0, 10.0 / 100.0));
+    const asilDY = getY(10.0);
     ctx.strokeStyle = '#dc2626';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
@@ -402,32 +430,16 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
     ctx.lineWidth = 2.5;
     ctx.beginPath();
 
-    for (let xPix = 0; xPix <= plotW; xPix++) {
-      const logSec = tMinLog + (xPix / plotW) * (tMaxLog - tMinLog);
-      const sec = Math.pow(10, logSec);
-
-      const testRes = calculateAutomotiveAsilMetrics({
-        missionId: metrics.mission.id,
-        nvmId: metrics.nvm.id,
-        eccId: metrics.ecc.id,
-        arrayCapacityMb: metrics.arrayCapacityMb,
-        scrubbingPeriodSec: sec,
-        customAltitudeM: metrics.altitudeM
-      });
-
-      // Map 0 to 50 FIT
-      const normY = Math.max(0, Math.min(1, testRes.residualFit / 50.0));
-      const yPix = padTop + plotH * (1.0 - normY);
-      if (xPix === 0) ctx.moveTo(padLeft + xPix, yPix);
-      else ctx.lineTo(padLeft + xPix, yPix);
-    }
+    samples.forEach((fit, xPix) => {
+      if (xPix === 0) ctx.moveTo(padLeft, getY(fit));
+      else ctx.lineTo(padLeft + xPix, getY(fit));
+    });
     ctx.stroke();
 
     // Current point
     const currentLog = Math.log10(Math.max(1, metrics.scrubbingPeriodSec));
     const currentX = padLeft + ((currentLog - tMinLog) / (tMaxLog - tMinLog)) * plotW;
-    const currentNormY = Math.max(0, Math.min(1, metrics.residualFit / 50.0));
-    const currentY = padTop + plotH * (1.0 - currentNormY);
+    const currentY = getY(metrics.residualFit);
 
     ctx.fillStyle = metrics.residualFit <= 10 ? '#059669' : '#dc2626';
     ctx.beginPath();
@@ -454,35 +466,31 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
     const altMin = 0.0;
     const altMax = 12000.0;
 
-    ctx.strokeStyle = '#0284c7';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-
+    const samples = [];
     for (let xPix = 0; xPix <= plotW; xPix++) {
-      const alt = altMin + (xPix / plotW) * (altMax - altMin);
-      const testRes = calculateAutomotiveAsilMetrics({
+      samples.push(calculateAutomotiveAsilMetrics({
         missionId: metrics.mission.id,
         nvmId: metrics.nvm.id,
         eccId: metrics.ecc.id,
         arrayCapacityMb: metrics.arrayCapacityMb,
         scrubbingPeriodSec: metrics.scrubbingPeriodSec,
-        customAltitudeM: alt
-      });
-
-      // Map 0 to max FIT scale
-      const maxFitScale = Math.max(100.0, metrics.rawTotalFit * 1.5);
-      const normY = Math.max(0, Math.min(1, testRes.rawTotalFit / maxFitScale));
-      const yPix = padTop + plotH * (1.0 - normY);
-      if (xPix === 0) ctx.moveTo(padLeft + xPix, yPix);
-      else ctx.lineTo(padLeft + xPix, yPix);
+        customAltitudeM: altMin + (xPix / plotW) * (altMax - altMin)
+      }).rawTotalFit);
     }
+    const getY = drawFitAxis([...samples, metrics.rawTotalFit]);
+
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    samples.forEach((fit, xPix) => {
+      if (xPix === 0) ctx.moveTo(padLeft, getY(fit));
+      else ctx.lineTo(padLeft + xPix, getY(fit));
+    });
     ctx.stroke();
 
     // Current point
     const currentX = padLeft + ((metrics.altitudeM - altMin) / (altMax - altMin)) * plotW;
-    const maxFitScale = Math.max(100.0, metrics.rawTotalFit * 1.5);
-    const currentNormY = Math.max(0, Math.min(1, metrics.rawTotalFit / maxFitScale));
-    const currentY = padTop + plotH * (1.0 - currentNormY);
+    const currentY = getY(metrics.rawTotalFit);
 
     ctx.fillStyle = '#0284c7';
     ctx.beginPath();
@@ -499,8 +507,11 @@ export function drawAutomotiveAsilCanvas(canvas, metrics, mode = 'scrub_period_v
     ctx.fillText(chartText('4000m (Alpine)', '4000m（高山）'), padLeft + plotW * 0.33, height - 10);
     ctx.fillText(chartText('12,000m (Aviation)', '12,000m（航空）'), padLeft + plotW - 90, height - 10);
 
+    // 曲線往右上走，說明放右下空白處。
+    ctx.textAlign = 'right';
     ctx.fillStyle = '#0369a1';
-    ctx.fillText(chartText(`Raw SER @ ${metrics.altitudeM}m: ${metrics.rawTotalFit.toFixed(1)} FIT (${metrics.neutronFluxFactor.toFixed(1)}x Neutron Flux)`, `原始 SER @ ${metrics.altitudeM}m：${metrics.rawTotalFit.toFixed(1)} FIT（中子通量 ${metrics.neutronFluxFactor.toFixed(1)} 倍）`), padLeft + 6, padTop + 14);
+    ctx.fillText(chartText(`Raw SER @ ${metrics.altitudeM}m: ${metrics.rawTotalFit.toFixed(1)} FIT | ${metrics.neutronFluxFactor.toFixed(1)}x Neutron Flux`, `原始 SER @ ${metrics.altitudeM}m：${metrics.rawTotalFit.toFixed(1)} FIT | 中子通量 ${metrics.neutronFluxFactor.toFixed(1)} 倍`), padLeft + plotW - 4, padTop + plotH - 20);
+    ctx.textAlign = 'left';
   }
 
   ctx.restore();

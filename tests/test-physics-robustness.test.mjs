@@ -14,6 +14,7 @@ import { calculateAdvancedFinfetGaa } from '../advanced-finfet-gaa-simulator.js'
 import { calculatePackagingPdkMetrics } from '../advanced-packaging-pdks-simulator.js';
 import { calculateAutomotiveAsilMetrics } from '../automotive-asild-ecc-simulator.js';
 import { calculateAutomotiveHbm4Metrics } from '../automotive-hbm4-scrubbing-simulator.js';
+import { logAxis } from '../chart-labels.js';
 import { calculateAutomotiveLoadDumpClamp } from '../automotive-load-dump-clamp-simulator.js';
 import { calculateBcdTrimming } from '../bcd-trimming-simulator.js';
 import { calculateBspdnMetrics } from '../bspdn-envm-ir-drop-simulator.js';
@@ -966,4 +967,18 @@ test('v2.20.0 更正：手算期望值', () => {
   assert.equal(rad.crossSectionVsEflash.toExponential(1), '3.8e-5');
   assert.equal(calculateRadMetrics({ techKey: 'commercial_eflash', heavyIonLet: 65 }).crossSectionVsEflash, 1);
   assert.equal(calculateRadMetrics({ techKey: 'antifuse_ohmic', heavyIonLet: 5 }).crossSectionVsEflash, null, 'eFlash 也不翻轉時沒有倍數');
+});
+
+test('失效率圖的對數縱軸不截頂，HBM4 曲線與指標同源', () => {
+  for (const values of [[0.0187, 10], [2.33, 10, 20], [0.000233, 483000], [10, 10], [4500, 147000]]) {
+    const axis = logAxis(values);
+    for (const v of values) assert.ok(axis.norm(v) >= -1e-9 && axis.norm(v) <= 1 + 1e-9, `${v} 超出縱軸`);
+    assert.ok(axis.ticks.length >= 2 && axis.ticks.length <= 5);
+  }
+  assert.deepEqual(logAxis([0.02, 3e6]).ticks.map(t => t.label), ['0.01', '1', '100', '10k', '1M']);
+  // 曲線以 inputs 重算；在目前條件上必須等於畫面上的指標。
+  const metrics = calculateAutomotiveHbm4Metrics({ missionId: 'highway_adas_pilot', repairArchId: 'dynamic_sppr_only', junctionTempC: 105, scrubbingPeriodSec: 2, stackDensityGb: 48 });
+  const again = calculateAutomotiveHbm4Metrics({ ...metrics.inputs });
+  assert.equal(again.rawSerFit, metrics.rawSerFit);
+  assert.equal(again.totalResidualFit, metrics.totalResidualFit);
 });

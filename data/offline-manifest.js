@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "8d091cf51d0be29536f6-106e6f34",
+  "version": "b6137cb2cea90832f9df-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -217,10 +217,10 @@ self.NVMOfflineManifest = {
     "assurance.js": "bc05c8a3ce11618ed6720484567fa17b50585d7cd144bd4d9a82802aee0024e1",
     "atlas-diagram-loader.js": "6c7bcc1a49afd8731768a16b0dfb6365f8e0c4a9eb73bf7aa02d8a308a3fdf9e",
     "attack-resistance-evaluator.js": "9d79748deac777f23a59d772464b8dcb2e0fc6a9670cdbebac624f5d14bd258b",
-    "automotive-asild-ecc-simulator.js": "d39e8a4603be83bf6445ce56a843267490c1849ce91adafea73e6517918b0862",
+    "automotive-asild-ecc-simulator.js": "3df072950bba11999e71459c6e49a6509034aac90aa2e1eacc944845406b91c0",
     "automotive-blackbox-journal-calculator.js": "84ee820cc1f20d39e692633beb4e536ea7a6238e2ce6c4ee055b5478bbc57031",
     "automotive-ecc.js": "c72a03db0474ae872b90d6f243ac611b9c80dcfe9432cabc871fa1e4b41b1c02",
-    "automotive-hbm4-scrubbing-simulator.js": "868600b719530504759ca0b7c84abea0dfe108fac2d5d1b137dd389feff7e2af",
+    "automotive-hbm4-scrubbing-simulator.js": "331c8023dc3b7d3b3b485ba228426ac60ee7c4219de82c0b59540d0056c24161",
     "automotive-high-temp-sic-gan-simulator.js": "e8e6d599fa90094fdfeb34beb17b1f6c0edbb5fb4cfa856da4b254af21687367",
     "automotive-load-dump-clamp-simulator.js": "d301543143dd67c6cd8529b9597a80d4184417d0a442c352bfc59f7f6e9719b6",
     "automotive-mission-profile.js": "e54b5f11a40541ff74966c1d31566b270ad1ce8ab0db8ba15481f0df69139411",
@@ -232,13 +232,13 @@ self.NVMOfflineManifest = {
     "bspdn-backside-power-thermal-simulator.js": "e9b4a54c968e465070459adae413e91312b4b5f0b7e2443019da508e741f1c9e",
     "bspdn-envm-ir-drop-simulator.js": "6bce1592fedd0fc25ff56517e19ce73e285699ec599abbda29b4791b85a59100",
     "chapter-lens.css": "b4ba11b86abb5cc0ac1377d95b8f0d751e0da3dd202d325fa62ebcb2958ca890",
-    "chart-labels.js": "2a309d6a63a64872a6ce9f2ed76ecf9e3a8197081864fd61d8bfe393ab356217",
+    "chart-labels.js": "2024807ee12a255a23eaa928af5d5eee78de12deed5c26e4faad2fd388df810b",
     "chiplet-3d-hetero-nvm-simulator.js": "d1236c2ef6779eb1c86f5f213d7c76c45d48340ed5ad231d594c51e7b2df9eeb",
     "chiplet-ucie-nvm-simulator.js": "52ffd82791505eb55f0aef6b1d6cf48f8e9da1cdb931fc2aa659792c62a9db6d",
     "cim-analog-mac-simulator.js": "7cb3f64a512d4dafaf9f1bf1c020c9acf3209db3d0ae2b1774aa03921bcd7742",
     "cim-efficiency-calculator.js": "6adefdada0b07042afed42de80ec249a4e803e947a1a6223f95a260451bae6ae",
     "cim-neuromorphic-mac-simulator.js": "2a05be3a69c82edb0787f9b2230ebc77848859b895c20a5d936522402fa7c632",
-    "cim-nn-accuracy-degradation-simulator.js": "8dab8ae9a5133eac5c4f1adc17c68deb620917756e5ef9c4ce2265b03dbaee01",
+    "cim-nn-accuracy-degradation-simulator.js": "c7a5453b6aa578277620e75c42329ddb7929e25c9097c08b30cd9f1ba75422d8",
     "claim-scope.js": "afb8bc4df1c94c77e07707f184f1efd188970c384ccf70a598b45a503bd5f91e",
     "command-palette-hud.js": "afb6669b0420740e62c06d44b43cf44bc35c9849b95a5c8b35bf1192f977f952",
     "cpo-optical-trim-simulator.js": "d1fa70571451e5764cd0434bb342f22dce21adbd6ca07a5b260c4e0963e9617b",
@@ -388,5 +388,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45020134
+  "totalBytes": 45020116
 };

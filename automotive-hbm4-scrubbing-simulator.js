@@ -1,4 +1,4 @@
-import { labelledContext, chartText } from './chart-labels.js';
+import { labelledContext, chartText, logAxis } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -286,6 +286,8 @@ export function calculateAutomotiveHbm4Metrics(params = {}) {
     `utilizing ${hpprUsagePercent.toFixed(1)}% of Base Die AntiFuse hPPR budget. Metrics: ${asilRating}. Only SPFM and residual FIT are compared; the latent-fault metric (LFM) is left out, so this cannot assign an ASIL.`;
 
   return {
+    // 畫圖時用同一組條件重算曲線，與上方指標同源。
+    inputs: { missionId, repairArchId, junctionTempC, scrubbingPeriodSec, stackDensityGb },
     rawSerFit,
     baseHardFailureFit,
     totalRawFailures,
@@ -347,10 +349,12 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
   const headerFont = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
   const headerItems = mode === 'scrubbing_period_vs_residual_fit'
     ? [
-      { text: isZh ? '--- 無修復純 ECC' : '--- Baseline ECC Only', color: '#dc2626' },
-      { text: isZh ? '— sPPR + AntiFuse hPPR 混合修復' : '— Hybrid sPPR + AntiFuse hPPR', color: '#0e7490' }
+      { text: isZh ? '— 無修復純 ECC' : '— Baseline ECC Only', color: '#dc2626' },
+      { text: isZh ? '— sPPR + AntiFuse hPPR 混合修復' : '— Hybrid sPPR + AntiFuse hPPR', color: '#0e7490' },
+      { text: isZh ? '--- ASIL-D 門檻 (< 10 FIT)' : '--- ASIL-D limit < 10 FIT', color: '#047857' },
+      { text: isZh ? '對數刻度' : 'Log scale', color: '#475569' }
     ]
-    : [{ text: isZh ? '■ Arrhenius 接面溫度熱活化失效率加速曲線 (Ea = 0.65 eV)' : '■ Arrhenius Thermal Acceleration vs Junction Temp (Ea = 0.65 eV)', color: '#b45309' }];
+    : [{ text: isZh ? '■ Arrhenius 接面溫度熱活化失效率加速曲線 (Ea = 0.65 eV)' : '■ Arrhenius Thermal Acceleration vs Junction Temp (Ea = 0.65 eV)', color: '#b45309' }, { text: isZh ? '縱軸：原始軟錯誤率，對數刻度' : 'Y axis: raw soft-error rate, log scale', color: '#475569' }];
   const headerX = width < 480 ? 8 : padLeft + 10;
   ctx.font = headerFont;
   const header = layoutCanvasLegend(ctx, headerItems, headerX, 20, width - headerX - 8, 13, 24);
@@ -358,30 +362,46 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
   const plotH = height - padTop - padBottom;
   const tickBaseline = height - padBottom + 16;
 
-  // Grid
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const y = padTop + (plotH / 4) * i;
-    ctx.beginPath();
-    ctx.moveTo(padLeft, y);
-    ctx.lineTo(padLeft + plotW, y);
-    ctx.stroke();
-  }
-
-  if (mode === 'scrubbing_period_vs_residual_fit') {
-    // Mode 1: Scrubbing Interval (0.01s to 10s) vs Residual Dual-Bit FIT
+  // 縱軸：由曲線與門檻的實際數值決定範圍，不截頂。
+  const drawFitAxis = values => {
+    const axis = logAxis(values);
+    const getY = fit => padTop + plotH * (1.0 - axis.norm(fit));
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
     ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
-    ctx.fillText('100 FIT', padLeft - 8, padTop + 4);
-    ctx.fillText('75 FIT', padLeft - 8, padTop + plotH * 0.25 + 4);
-    ctx.fillText('50 FIT', padLeft - 8, padTop + plotH * 0.50 + 4);
-    ctx.fillText('25 FIT', padLeft - 8, padTop + plotH * 0.75 + 4);
-    ctx.fillText('0 FIT', padLeft - 8, padTop + plotH + 4);
+    axis.ticks.forEach(({ value, label }) => {
+      const y = getY(value);
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(padLeft + plotW, y);
+      ctx.stroke();
+      ctx.fillText(`${label} FIT`, padLeft - 8, y + 4);
+    });
+    return getY;
+  };
+  const drawCurve = (points, getX, getY, color, lineWidth) => {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    points.forEach(([x, fit], i) => {
+      if (i === 0) ctx.moveTo(getX(x), getY(fit));
+      else ctx.lineTo(getX(x), getY(fit));
+    });
+    ctx.stroke();
+  };
 
+  if (mode === 'scrubbing_period_vs_residual_fit') {
+    // Mode 1: Scrubbing Interval (0.01s to 10s) vs Residual Dual-Bit FIT
+    const residualOver = repairArchId => Array.from({ length: 100 }, (_, i) => {
+      const s = (i + 1) / 10;
+      return [s, calculateAutomotiveHbm4Metrics({ ...metrics.inputs, repairArchId, scrubbingPeriodSec: s }).totalResidualFit];
+    });
+    const unmanaged = residualOver('legacy_ecc_unmanaged');
+    const hybrid = residualOver('hybrid_tier_scrubbing');
     const getX = sec => padLeft + plotW * (sec / 10.0);
-    const getY = fit => padTop + plotH * (1.0 - Math.min(100.0, fit) / 100.0);
+    const getY = drawFitAxis([...unmanaged, ...hybrid].map(([, fit]) => fit).concat(10.0));
 
     // ASIL-D 10 FIT Safety Limit Line
     const yAsilD = getY(10.0);
@@ -394,42 +414,8 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '700 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillStyle = '#047857';
-    ctx.textAlign = 'right';
-    // 門檻標籤限制在 plot 寬度內，放不下時往上換行，不再蓋到左側 y 軸刻度。
-    const asilLines = wrapCanvasText(ctx, isZh ? 'ASIL-D 門檻 (< 10 FIT)' : 'ASIL-D Target (< 10 FIT)', plotW - 20);
-    asilLines.forEach((line, i) => {
-      ctx.fillText(line, padLeft + plotW - 10, yAsilD - 6 - (asilLines.length - 1 - i) * 12);
-    });
-
-    // Unmanaged Curve (Red)
-    ctx.beginPath();
-    ctx.strokeStyle = '#dc2626';
-    ctx.lineWidth = 2.0;
-    for (let s = 0.1; s <= 10.0; s += 0.5) {
-      const collision = Math.pow(metrics.rawSerFit * 1e-4, 2) * s;
-      const fit = Math.min(250.0, collision * (1.0 - 0.72) * 8.5 + (metrics.baseHardFailureFit * (1.0 - 0.72)));
-      const x = getX(s);
-      const y = getY(fit);
-      if (s === 0.1) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Hybrid sPPR + AntiFuse hPPR Curve (Emerald Cyan)
-    ctx.beginPath();
-    ctx.strokeStyle = '#0891b2';
-    ctx.lineWidth = 2.5;
-    for (let s = 0.1; s <= 10.0; s += 0.5) {
-      const collision = Math.pow(metrics.rawSerFit * 1e-4, 2) * s;
-      const fit = Math.min(250.0, collision * (1.0 - 0.998) * 8.5 + metrics.residualHardFit);
-      const x = getX(s);
-      const y = getY(fit);
-      if (s === 0.1) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+    drawCurve(unmanaged, getX, getY, '#dc2626', 2.0);
+    drawCurve(hybrid, getX, getY, '#0891b2', 2.5);
 
     ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
@@ -441,34 +427,15 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
 
   } else {
     // Mode 2: Junction Temp (70C to 135C) vs Lifetime Failure Rate
-    ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillStyle = '#475569';
-    ctx.textAlign = 'right';
-    ctx.fillText('500 FIT', padLeft - 8, padTop + 4);
-    ctx.fillText('375 FIT', padLeft - 8, padTop + plotH * 0.25 + 4);
-    ctx.fillText('250 FIT', padLeft - 8, padTop + plotH * 0.50 + 4);
-    ctx.fillText('125 FIT', padLeft - 8, padTop + plotH * 0.75 + 4);
-    ctx.fillText('0 FIT', padLeft - 8, padTop + plotH + 4);
-
     const tMin = 70;
     const tMax = 135;
     const getX = t => padLeft + plotW * ((t - tMin) / (tMax - tMin));
-    const getY = fit => padTop + plotH * (1.0 - Math.min(500.0, fit) / 500.0);
+    // 曲線與上方「原始累積失效率」用同一個模型；過去寫死係數，和指標差了一個數量級以上。
+    const points = [];
+    for (let temp = tMin; temp <= tMax; temp += 1) points.push([temp, calculateAutomotiveHbm4Metrics({ ...metrics.inputs, junctionTempC: temp }).rawSerFit]);
+    const getY = drawFitAxis(points.map(([, fit]) => fit));
 
-    // Temperature degradation curve (Amber)
-    ctx.beginPath();
-    ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 2.5;
-    for (let t = tMin; t <= tMax; t += 5) {
-      // 原本引用未定義的 ea / kb，ReferenceError 被 try/catch 吞掉，曲線、刻度與標題都沒畫出；改用模型同一個 Arrhenius 公式。
-      const accel = serThermalAcceleration(t);
-      const fit = Math.min(500.0, 1.8 * 64 * accel * 0.05);
-      const x = getX(t);
-      const y = getY(fit);
-      if (t === tMin) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+    drawCurve(points, getX, getY, '#d97706', 2.5);
 
     ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';

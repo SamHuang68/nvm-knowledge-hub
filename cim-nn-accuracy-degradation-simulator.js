@@ -408,9 +408,9 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
 
     const sigma = Math.max(0.01, metrics.sigmaTotal);
     for (let i = 0; i < numBins; i++) {
-      const xVal = -3.0 + (i / (numBins - 1)) * 6.0; // -3 sigma to +3 sigma
-      const prob = (1.0 / (Math.sqrt(2 * Math.PI) * sigma)) * Math.exp(-0.5 * Math.pow(xVal * 0.1 / sigma, 2));
-      const barH = Math.min(55, prob * 35);
+      // 橫軸是固定的權重誤差 ±0.3，不是 ±3σ；高度以峰值為 1，σ 小的元件不再被截平。
+      const error = -0.3 + (i / (numBins - 1)) * 0.6;
+      const barH = 55 * Math.exp(-0.5 * Math.pow(error / sigma, 2));
       const bx = plotX0 + i * binWidth;
       ctx.fillRect(bx, plotMidY - barH, binWidth - 2, barH * 2);
       ctx.strokeRect(bx, plotMidY - barH, binWidth - 2, barH * 2);
@@ -428,9 +428,9 @@ export function drawCimDegradationCanvas(canvas, metrics, mode = "curve") {
 
     ctx.fillStyle = "#475569";
     ctx.font = "9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
-    ctx.fillText(isZh ? "−3σ 示意" : "−3σ model", plotX0, h - 10);
+    ctx.fillText(isZh ? "−0.3 誤差" : "−0.3 error", plotX0, h - 10);
     ctx.fillText(isZh ? "0（目標）" : "0 (Target)", centerX - 24, h - 10);
-    ctx.fillText(isZh ? "+3σ 示意" : "+3σ model", plotX1 - 45, h - 10);
+    ctx.fillText(isZh ? "+0.3 誤差" : "+0.3 error", plotX1 - 45, h - 10);
 
     ctx.fillStyle = "#b45309";
     ctx.font = "10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace";
