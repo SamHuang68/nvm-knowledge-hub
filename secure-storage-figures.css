@@ -58,7 +58,7 @@
 .pw-fig .pw-rl { stroke:var(--red); } .pw-fig .pw-rf { fill:var(--red); }
 .pw-fig .pw-kl { stroke:var(--ink); } .pw-fig .pw-kf { fill:var(--ink); }
 .pw-fig .pw-tl { stroke:var(--teal); } .pw-fig .pw-tf { fill:var(--teal); }
-@container (max-width:1119px) { .pw-fig .pw-pair { grid-template-columns:minmax(0,1fr); } .pw-fig .pw-wide { max-width:760px; margin:0 auto; } }
+@container (max-width:1119px) { .pw-fig .pw-pair { grid-template-columns:minmax(0,1fr); } .pw-fig svg.pw-wide { max-width:640px; margin:0 auto; } }
 @container (max-width:599px) {
   .pw-fig .pw-side { padding:10px 8px 0; }
   .pw-fig .pw-side h4 { gap:2px 8px; margin-bottom:8px; }
@@ -68,7 +68,7 @@
   .pw-fig .pw-legend { display:grid; gap:6px; }
   .pw-fig .pw-legend span { font-size:13px; line-height:1.45; }
   .pw-fig .pw-wide { display:none; }
-  .pw-fig .pw-narrow { display:block; max-width:340px; margin:0 auto; }
+  .pw-fig svg.pw-narrow { display:block; max-width:340px; margin:0 auto; }
   .pw-fig .pw-narrow .pw-n, .pw-fig .pw-narrow .pw-h { font-size:12.5px; }
   .pw-fig .pw-narrow .pw-b { font-size:13.5px; }
   .pw-fig .pw-narrow .pw-s { font-size:11.6px; }

@@ -9,7 +9,8 @@
 .kl-fig [data-project="caliptra"] .kl-proj { color:#235b86; }
 .kl-fig [data-project="opentitan"] .kl-proj { color:#006667; }
 .kl-fig .kl-wide, .kl-fig .kl-narrow { display:block; width:100%; height:auto; margin:14px auto 0; overflow:visible; }
-.kl-fig .kl-wide { max-width:700px; }
+/* 選擇器帶 svg，才蓋得過 styles.css 對 svg 的 max-width:100% */
+.kl-fig svg.kl-wide { max-width:620px; }
 .kl-fig .kl-panel .kl-narrow { display:none; }
 .kl-fig svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh,"Noto Sans TC","Microsoft JhengHei",sans-serif); font-size:12.5px; font-weight:400; }
 .kl-fig svg .kl-sub { font-size:12px; }
@@ -51,8 +52,15 @@
 .kl-fig .kl-legend li { display:inline-flex; align-items:center; gap:8px; margin:0; }
 .kl-fig .kl-legend svg { width:40px; height:18px; flex:none; }
 .kl-fig .kl-bound { margin:10px 0 0; font-size:13px; line-height:1.65; max-width:none; }
-@container (min-width:1130px) {
-  .kl-fig .kl-pair { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; }
+@container (min-width:1110px) {
+  .kl-fig .kl-pair { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; }
+}
+@container (min-width:1160px) { .kl-fig .kl-pair { gap:48px; } }
+/* 放不下兩張圖並排時：圖在左、逐項說明在右，不把圖放大成整頁高 */
+@container (min-width:860px) and (max-width:1109.98px) {
+  .kl-fig .kl-panel { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(240px,36%); align-items:start; }
+  .kl-fig .kl-panel .kl-wide { grid-column:1/3; }
+  .kl-fig .kl-panel .kl-list { grid-column:3; grid-row:2; margin:14px 0 0 32px; padding:0 0 0 24px; border-top:0; border-left:1px solid var(--frame); }
 }
 @container (max-width:599.98px) {
   .kl-fig .kl-panel .kl-wide { display:none; }
