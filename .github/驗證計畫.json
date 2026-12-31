@@ -154,6 +154,7 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
+        ".gitattributes",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
@@ -164,18 +165,20 @@
         "nvm-patent-maps.html"
       ],
       "inputs": [
+        ".gitattributes",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "llms-full.txt",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
         "scripts/build-nvm-atlas.mjs",
         "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
-      "reason": "專利地圖頁面與說明資料和來源資料一致。",
+      "reason": "專利地圖頁面、說明資料與 llms-full.txt 和來源資料一致；換行格式固定為 LF。",
       "prepare": [
         "node"
       ],
