@@ -1,0 +1,59 @@
+/* memory-physics.html：純 OTP 與安全儲存的攻擊路徑圖（ap-） */
+/* memory-physics.html 攻擊路徑圖：共同起點分出純 OTP 與安全儲存兩路。ap- 類別只給這張圖使用。 */
+.ap-fig { --ink:#18394f; --muted:#526579; --copper:#a77742; --copper-ink:#805423; --red:#b91c1c; --surface:#fff; --zone:#f1f6f7; --frame:#cfdee3; --sans-zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",Consolas,Menlo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace; }
+.ap-fig { margin:28px 0 0; color:var(--ink); font:400 14px/1.65 var(--sans-zh); container-type:inline-size; }
+.ap-fig svg { display:block; width:100%; height:auto; }
+.ap-fig .ap-title { margin:0 0 14px; padding:0; border:0; text-align:left; font-family:var(--sans-zh); font-size:16px; line-height:1.5; font-weight:600; color:var(--ink); text-wrap:pretty; }
+.ap-fig svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh); font-size:13px; font-weight:400; letter-spacing:0; }
+.ap-fig svg .ap-b { font-size:15px; font-weight:600; }
+.ap-fig .ap-cn text { font-size:12.4px; }
+.ap-fig .ap-cn .ap-b { font-size:13px; }
+.ap-fig svg .ap-mono { font-family:var(--mono); }
+.ap-fig svg .ap-cm { fill:var(--muted); }
+.ap-fig svg .ap-cr { fill:var(--red); }
+.ap-fig svg .ap-cc { fill:var(--copper-ink); }
+.ap-fig .ap-zone { fill:var(--zone); stroke:var(--frame); stroke-width:1; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-bx, .ap-fig .ap-chip { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-chip { stroke:var(--copper); }
+.ap-fig .ap-bit { fill:var(--surface); stroke:var(--muted); stroke-width:1; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-end { fill:var(--surface); stroke:var(--ink); stroke-width:3; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-gate { fill:var(--surface); stroke:var(--ink); stroke-width:2; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-gate2 { fill:none; stroke:var(--ink); stroke-width:1; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-not { fill:var(--surface); stroke:var(--muted); stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-win { fill:#fdf7ee; stroke:var(--copper); stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-grid { fill:none; stroke:#7f93a0; stroke-width:1; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-aim, .ap-fig .ap-ln { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-main { fill:none; stroke:var(--ink); stroke-width:2.5; stroke-linejoin:miter; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-dash { fill:none; stroke:var(--ink); stroke-width:2; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-red { fill:none; stroke:var(--red); stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-pwr { fill:none; stroke:var(--copper); stroke-width:2.5; stroke-linejoin:miter; vector-effect:non-scaling-stroke; }
+.ap-fig .ap-hd { fill:var(--ink); stroke:none; }
+.ap-fig .ap-cn { display:none; }
+.ap-fig .ap-notes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:16px 0 0; padding:0; list-style:none; }
+.ap-fig .ap-notes li { margin:0; padding:2px 18px; border-left:1px solid var(--frame); }
+.ap-fig .ap-notes li:first-child { padding-left:0; border-left:0; }
+.ap-fig .ap-notes p { margin:0; font-size:13.5px; line-height:1.65; color:var(--ink); }
+.ap-fig .ap-notes .ap-k { font-size:13px; font-weight:600; color:var(--muted); }
+.ap-fig .ap-notes .ap-h { min-height:0; margin:2px 0 4px; padding:0; color:var(--ink); font-family:var(--sans-zh); letter-spacing:0; font-size:15px; line-height:1.45; font-weight:600; }
+.ap-fig .ap-legend { display:flex; flex-wrap:wrap; gap:6px 24px; margin:16px 0 0; padding:0; list-style:none; font-size:13px; line-height:1.5; }
+.ap-fig .ap-legend li { display:inline-flex; align-items:center; gap:8px; margin:0; }
+.ap-fig .ap-legend li, .ap-fig .ap-legend li span { font-size:13px; line-height:1.5; }
+.ap-fig .ap-legend svg { width:38px; height:18px; flex:none; }
+.ap-fig .ap-bound { margin:10px 0 0; font-size:13px; line-height:1.65; color:var(--ink); text-wrap:pretty; }
+@container (max-width:1019px) {
+  .ap-fig .ap-body { display:grid; grid-template-columns:320px minmax(0,1fr); gap:28px; }
+  .ap-fig .ap-cw { display:none; }
+  .ap-fig .ap-cn { display:block; }
+  .ap-fig .ap-notes { grid-template-columns:1fr; align-content:space-around; gap:18px; margin:0; }
+  .ap-fig .ap-notes li, .ap-fig .ap-notes li:first-child { padding:0 0 0 14px; border-left:2px solid var(--frame); }
+}
+@container (max-width:619px) {
+  .ap-fig .ap-body { display:block; }
+  .ap-fig .ap-draw { max-width:320px; margin-inline:auto; }
+  .ap-fig .ap-notes { margin-top:18px; gap:14px; }
+}
+@media (forced-colors:active) {
+  .ap-fig { --ink:CanvasText; --muted:CanvasText; --copper:CanvasText; --copper-ink:CanvasText; --red:CanvasText; --surface:Canvas; --zone:Canvas; --frame:CanvasText; }
+  .ap-fig .ap-win { fill:Canvas; }
+}
+@media print { .ap-fig .ap-draw, .ap-fig .ap-notes li { break-inside:avoid; } }

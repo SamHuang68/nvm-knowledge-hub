@@ -1,0 +1,58 @@
+/* ai-nvm-opportunities.html：光引擎狀態契約圖（oc-） */
+/* ai-nvm-opportunities.html 光引擎狀態契約：領域 A（持久基線候選）與領域 B（揮發控制）的雙泳道迴路。
+   oc- 類別只給這張圖使用；容器寬 1050px 以上用橫式，以下改用直式。 */
+.oc-fig { --ink:#18394f; --muted:#526579; --teal:#006667; --blue:#2f607f; --copper:#a77742; --surface:#fff; --zone:#f1f6f7; --frame:#cfdee3; --sans-zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",Consolas,Menlo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace; }
+.oc-fig { margin:0; color:var(--ink); font:400 14px/1.65 var(--sans-zh); container-type:inline-size; }
+.oc-fig svg { display:block; width:100%; height:auto; }
+.oc-fig svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh); font-size:13px; font-weight:400; letter-spacing:0; }
+.oc-fig svg .oc-b { font-weight:600; }
+.oc-fig svg .oc-mono { font-family:var(--mono); font-size:13px; }
+.oc-fig svg .oc-s13 { font-size:13px; }
+.oc-fig svg .oc-s14 { font-size:14px; }
+.oc-fig svg .oc-s15 { font-size:15px; }
+.oc-fig svg .oc-s16 { font-size:16px; }
+.oc-fig svg .oc-cm { fill:var(--muted); }
+.oc-fig svg .oc-ct { fill:var(--teal); }
+.oc-fig svg .oc-cb { fill:var(--blue); }
+.oc-fig .oc-lane { fill:var(--zone); stroke:var(--frame); stroke-width:1; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-per { fill:var(--surface); stroke:var(--ink); stroke-width:2; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-vol { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-st { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-stc { stroke:var(--copper); stroke-width:2.5; }
+.oc-fig .oc-hr { fill:none; stroke:var(--frame); stroke-width:1; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-bd { fill:none; stroke:var(--ink); stroke-width:2; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-loop, .oc-fig .oc-lh { fill:none; stroke:var(--blue); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-ln { fill:none; stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.oc-fig .oc-t { stroke:var(--teal); }
+.oc-fig .oc-n { stroke:var(--ink); }
+.oc-fig .oc-c { stroke:var(--copper); stroke-width:4; }
+.oc-fig .oc-ft { fill:var(--teal); stroke:none; }
+.oc-fig .oc-fn { fill:var(--ink); stroke:none; }
+.oc-fig .oc-fc { fill:var(--copper); stroke:none; }
+.oc-fig .oc-title { margin:0 0 14px; max-width:none; color:var(--ink); font-size:16px; line-height:1.5; font-weight:600; text-wrap:balance; }
+.oc-fig .oc-sn, .oc-fig .oc-cap { display:none; }
+.oc-fig .oc-title span span { display:inline-block; }
+.oc-fig dl { margin:0; padding:0; }
+.oc-fig dt { margin:0; color:var(--ink); font-size:14px; line-height:1.5; font-weight:600; }
+.oc-fig dd { margin:2px 0 0; color:var(--ink); font-size:14px; line-height:1.65; text-wrap:pretty; }
+.oc-fig .oc-legend { display:flex; flex-wrap:wrap; gap:6px 22px; margin:14px 0 0; padding:0; list-style:none; color:var(--ink); font-size:13px; line-height:1.5; }
+.oc-fig .oc-legend li { display:inline-flex; align-items:center; gap:8px; margin:0; }
+.oc-fig .oc-legend svg { width:40px; height:18px; flex:none; }
+.oc-fig .oc-bound { margin:8px 0 0; max-width:none; color:var(--ink); font-size:13px; line-height:1.6; }
+.oc-fig .oc-more { display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:28px; align-items:center; margin-top:20px; padding-top:20px; border-top:1px solid var(--frame); }
+.oc-fig .oc-art img { display:block; width:100%; height:auto; border:1px solid var(--frame); border-radius:4px; }
+.oc-fig .oc-art p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 16px; margin:8px 0 0; max-width:none; color:var(--ink); font-size:12px; line-height:1.6; }
+.oc-fig .oc-art b { font-weight:600; }
+.oc-fig .oc-notes { display:grid; gap:14px; }
+@container (max-width:1049.98px) {
+  .oc-fig .oc-sw { display:none; }
+  .oc-fig .oc-sn { display:block; max-width:340px; margin-inline:auto; }
+  .oc-fig .oc-cap { display:grid; gap:10px; margin-top:14px; }
+  .oc-fig .oc-more { grid-template-columns:minmax(0,1fr); gap:18px; }
+}
+@container (min-width:640px) and (max-width:1049.98px) {
+  .oc-fig .oc-sn { float:left; width:300px; }
+  .oc-fig .oc-side { margin-left:332px; }
+  .oc-fig .oc-cap { margin-top:0; }
+  .oc-fig::after { content:""; display:block; clear:both; }
+}
