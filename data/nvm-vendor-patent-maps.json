@@ -676,9 +676,9 @@
               "inventors": "Kuan-Hsun Chen; Ming-Shan Lo; Ting-Ting Su",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US10083757B2/en",
-              "coreProblem": "傳統浮閘單元需要昂貴雙層多晶矽（Double-Poly）製程，顯著提高晶圓成本且無法與純邏輯 CMOS 平台無縫整合。",
-              "mechanism": "採用專利單層多晶矽（Single-Poly）電容耦合架構，以源極側通道熱電子注入（CHEI）高效注入電子，達成邏輯製程零光罩增加之超低成本 OTP 宏單元。",
-              "claimFocus": "權利項 1（第 8 頁起）：界定一種單層多晶矽非揮發記憶胞，包含浮閘電晶體與電容耦合控制井，在無第二層多晶矽之條件下經由熱電子注入改變浮閘電荷狀態。",
+              "coreProblem": "單層多晶矽非揮發性記憶體與一般 CMOS 製程相容，應用於嵌入式記憶體。公報指出，業界一直希望記憶體能以低電壓、低功耗燒錄，並有良好的燒錄效能。",
+              "mechanism": "記憶胞由選擇電晶體與浮閘電晶體串聯而成，實施例兩顆都用 PMOS。第一實施例在浮閘電晶體汲極側的間隙壁下方不做輕摻雜區，改為濃度與 N 井相同的延伸修改區，形成不對稱結構。燒錄時可產生較多電子電洞對，讓更多電子進入浮閘；也可以改為降低燒錄電壓。",
+              "claimFocus": "權利項 1 的記憶胞包含半導體基板、離子井，以及串聯的選擇電晶體與浮閘電晶體，兩者共用一個摻雜區。選擇電晶體兩側各有輕摻雜區，浮閘電晶體的輕摻雜區則與共用摻雜區相連。間隙壁下方靠近汲極處有延伸修改區，源極上有自對準矽化物層，另有矽化物阻擋層直接覆蓋浮閘。權利項 1 沒有寫控制井，也沒有寫電子注入的方式。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -695,9 +695,9 @@
                   "url": "https://patentimages.storage.googleapis.com/05/72/5e/95ea9287403f4c/US10083757.pdf",
                   "date": "2018-09-25",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 8 頁）。優先權日為 2015-10-16；舊註記曾寫 2016-10-14（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 11 頁（第 11 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 8 頁。優先權日為 2015-10-16；舊註記曾寫 2016-10-14（申請日），2026-12-29 更正。",
                   "pdfSHA256": "27a9e41d6dcfb2f328ec42b91babb8455a45f0b500263d55ac055c66608ec439",
-                  "page": 8
+                  "page": 11
                 },
                 {
                   "title": "US10083757B2 · 索引狀態查閱",
@@ -764,7 +764,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/05/72/5e/95ea9287403f4c/US10083757.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US7551494B2",
@@ -777,9 +777,9 @@
               "inventors": "Chrong-Jung Lin; Hsin-Ming Chen; Shih-Jye Shen; Ya-Chin King; Ching-Hsiang Hsu",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US7551494B2/en",
-              "coreProblem": "傳統浮閘單元需要昂貴雙層多晶矽（Double-Poly）製程，顯著提高晶圓成本且無法與純邏輯 CMOS 平台無縫整合。",
-              "mechanism": "採用專利單層多晶矽（Single-Poly）電容耦合架構，以源極側通道熱電子注入（CHEI）高效注入電子，達成邏輯製程零光罩增加之超低成本 OTP 宏單元。",
-              "claimFocus": "權利項 1（第 15 頁起）：界定一種單層多晶矽非揮發記憶胞，包含浮閘電晶體與電容耦合控制井，在無第二層多晶矽之條件下經由熱電子注入改變浮閘電荷狀態。",
+              "coreProblem": "公報指出，單層多晶矽浮閘記憶胞面積大，燒錄也需要至少約 8～10 V 的耦合井電壓。90 奈米製程的輸出入電晶體閘極氧化層只有 50～60 埃，低於浮閘長期保存電荷所需的 70 埃。目標是改用低電壓、不靠浮閘的做法。",
+              "mechanism": "記憶胞是一顆 P 通道電晶體，把電荷存在閘極側壁的氧化物／氮化物／氧化物（ONO）間隙壁，由其中的氮化矽層捕捉電子。間隙壁下方的通道不受閘極直接控制，電荷量會改變這段通道的導通能力，藉此分辨 0 與 1。公報列出多種抹除方式；權利項 1 採用的方式，是以注入的熱電洞消除被捕捉的電子。",
+              "claimFocus": "權利項 1 是抹除方法，不是記憶胞結構。對象是 N 井內的 P 通道記憶單元：閘極介電層只位於第一通道區上，其上為控制閘；電荷捕捉介質位於控制閘側壁的間隙壁內，正下方是與第一通道區相鄰的第二通道區。步驟是將源極接地、汲極接負電壓、N 井接正電壓、控制閘接負電壓，再以「通道引發二次電洞注入」（CHISHI）抹除被捕捉的電子。權利項 1 沒有寫浮閘，也沒有列出電壓數值。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -796,9 +796,9 @@
                   "url": "https://patentimages.storage.googleapis.com/2c/02/d8/bb87d38d9e065e/US7551494.pdf",
                   "date": "2009-06-23",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 15 頁）。優先權日為 2005-11-17；舊註記曾寫 2008-05-22（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 17 頁（第 10 欄，續至第 18 頁第 11 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 15 頁。優先權日為 2005-11-17；舊註記曾寫 2008-05-22（申請日），2026-12-29 更正。",
                   "pdfSHA256": "2f0a3279ba9a7ec438e1e0db7f9fafb04ef7caac8fad194725532516c47c5b59",
-                  "page": 15
+                  "page": 17
                 },
                 {
                   "title": "US7551494B2 · 索引狀態查閱",
@@ -865,7 +865,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/2c/02/d8/bb87d38d9e065e/US7551494.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template",
+              "summaryReviewedOn": "2026-12-31",
               "termBasis": "front-page-computation"
             },
             {
@@ -879,9 +879,9 @@
               "inventors": "Hong-Ping Tsai; Ching-Yuan Lin",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US7663928B2/en",
-              "coreProblem": "傳統浮閘單元需要昂貴雙層多晶矽（Double-Poly）製程，顯著提高晶圓成本且無法與純邏輯 CMOS 平台無縫整合。",
-              "mechanism": "採用專利單層多晶矽（Single-Poly）電容耦合架構，以源極側通道熱電子注入（CHEI）高效注入電子，達成邏輯製程零光罩增加之超低成本 OTP 宏單元。",
-              "claimFocus": "權利項 1（第 10 頁起）：界定一種單層多晶矽非揮發記憶胞，包含浮閘電晶體與電容耦合控制井，在無第二層多晶矽之條件下經由熱電子注入改變浮閘電荷狀態。",
+              "coreProblem": "公報的先前技術以兩側電流充電的快慢來觸發閂鎖。它不需要很大的電流差，抗雜訊能力也高；但在閂鎖完成前，閂鎖兩端的節點先是同被拉到高電位，接著又浮接，邏輯狀態不確定。目標是讓閂鎖兩側在讀取過程中一直保持互補且確定。",
+              "mechanism": "以對應權利項 1 的 NMOS 實施例為例，讀取分兩步。第一步先把閂鎖的一側拉低，另一側經反相器成為高電位，兩側立即互補。第二步以電流鏡比較兩個記憶單元的電流，使一顆電晶體的閘極電位上升或下降；電位夠高時電晶體導通並翻轉閂鎖，否則維持原狀。",
+              "claimFocus": "權利項 1 的感測放大器包含一個閂鎖、兩顆電晶體與一個電流鏡。兩顆電晶體分別把閂鎖的兩端接到低偏壓；第一顆的閘極接電流鏡，第二顆的閘極接收控制訊號。電流鏡有接收第一電流的端點，閂鎖則由兩個首尾相接的反相器組成。這是感測電路，權利項 1 沒有寫記憶胞的結構。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -898,9 +898,9 @@
                   "url": "https://patentimages.storage.googleapis.com/87/66/8f/87a098b3d69232/US7663928.pdf",
                   "date": "2010-02-16",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 10 頁）。首頁未印載優先權日；舊註記曾列 2007-10-09（申請日）。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 11 頁（第 8 欄，續至第 12 頁第 9 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 10 頁。首頁未印載優先權日；舊註記曾列 2007-10-09（申請日）。",
                   "pdfSHA256": "c93b161131ede60b1062e82d77397dad77b1406d06399aced903aae132b630d2",
-                  "page": 10
+                  "page": 11
                 },
                 {
                   "title": "US7663928B2 · 索引狀態查閱",
@@ -967,7 +967,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/87/66/8f/87a098b3d69232/US7663928.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9792968B2",
@@ -980,9 +980,9 @@
               "inventors": "Chih-Chun Chen; Chun-Hung Lin; Cheng-Da Huang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9792968B2/en",
-              "coreProblem": "傳統浮閘單元需要昂貴雙層多晶矽（Double-Poly）製程，顯著提高晶圓成本且無法與純邏輯 CMOS 平台無縫整合。",
-              "mechanism": "採用專利單層多晶矽（Single-Poly）電容耦合架構，以源極側通道熱電子注入（CHEI）高效注入電子，達成邏輯製程零光罩增加之超低成本 OTP 宏單元。",
-              "claimFocus": "權利項 1（第 7 頁起）：界定一種單層多晶矽非揮發記憶胞，包含浮閘電晶體與電容耦合控制井，在無第二層多晶矽之條件下經由熱電子注入改變浮閘電荷狀態。",
+              "coreProblem": "讀取前要先把位元線上累積的電荷放掉。公報指出，實際所需的放電時間並不固定，傳統做法為了涵蓋所有情況而設定較長的固定時間，拖慢存取。",
+              "mechanism": "電路內另做一段追蹤區塊，由多個串接的單元組成，複製外部裝置的結構。重置訊號讓外部裝置與追蹤區塊一起放電；追蹤區塊的電位降到門檻時，送出回授訊號結束重置，因此不必等滿固定時間。",
+              "claimFocus": "權利項 1 的重置脈衝產生器包含正反器、追蹤區塊與追蹤電路。正反器依輸入訊號與回授訊號輸出重置訊號，供外部裝置重置。追蹤區塊由多個串接的複製單元組成，複製外部裝置中的結構。追蹤電路受重置訊號觸發，從第一端對追蹤區塊放電，並在第二端感測電位；電位小於或等於預定門檻時，回授訊號轉態，使重置訊號跟著改變。這是週邊時序電路，權利項 1 沒有寫記憶胞的結構。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -999,9 +999,9 @@
                   "url": "https://patentimages.storage.googleapis.com/e1/16/ca/53823e30ee633e/US9792968.pdf",
                   "date": "2017-10-17",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 7 頁）。優先權日為 2016-01-19；舊註記曾寫 2017-01-16（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 9 頁（第 7 至 8 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 7 頁。優先權日為 2016-01-19；舊註記曾寫 2017-01-16（申請日），2026-12-29 更正。",
                   "pdfSHA256": "312069479f0a831de5ad50c8c18831220b1c008af899b7ffff14dfa474b95abd",
-                  "page": 7
+                  "page": 9
                 },
                 {
                   "title": "US9792968B2 · 索引狀態查閱",
@@ -1068,7 +1068,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/e1/16/ca/53823e30ee633e/US9792968.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9385596B1",
@@ -2679,9 +2679,9 @@
               "inventors": "Yung-Jui Chen",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US9786383B2/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 22 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "反熔絲 OTP 以單元電流的大小分辨是否已燒錄。公報描述的舊讀法比較兩條感測線的電壓，判讀前必須先把位元線與感測線隔開。這件專利提出另一種讀取流程。",
+              "mechanism": "先把未選取的位元線預充到較高的電壓，選取的位元線則接到資料線，並放電到較低的重置電壓。接著由單元電流把資料線往上充電，電流越大，上升越快。最後以感測放大器比較資料線與比較電壓，判斷資料。實施例可在一個時脈週期內比較多次，降低誤判機會。",
+              "claimFocus": "權利項 1 的 OTP 記憶體包含記憶體陣列、控制電路、行選擇器、預充電路、重置電路與感測放大器。行選擇器把一條選取的位元線接到資料線；預充電路可依行解碼訊號，對未選取的位元線提供預充電壓；重置電路對資料線提供重置電壓，而預充電壓高於重置電壓。感測放大器依資料線與比較電壓的至少一次比較結果輸出訊號。權利項 1 沒有寫反熔絲單元的結構，也沒有漏電流數值。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -2698,9 +2698,9 @@
                   "url": "https://patentimages.storage.googleapis.com/ac/25/d8/064de0f29340ae/US9786383.pdf",
                   "date": "2017-10-10",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 22 頁）。優先權日為 2015-02-25；舊註記曾寫 2017-03-06（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 23 頁（第 19 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 22 頁。優先權日為 2015-02-25；舊註記曾寫 2017-03-06（申請日），2026-12-29 更正。",
                   "pdfSHA256": "7c93350f5e729dfcccfdb0bec0fd9edd77ef6da5ce28e7ff052de25ca8184f03",
-                  "page": 22
+                  "page": 23
                 },
                 {
                   "title": "US9786383B2 · 索引狀態查閱",
@@ -2767,7 +2767,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/ac/25/d8/064de0f29340ae/US9786383.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9224497B2",
@@ -2780,9 +2780,9 @@
               "inventors": "Meng-Yi Wu; Chih-Hao Huang; Hsin-Ming Chen",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9224497B2/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 17 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "燒錄反熔絲時，閘極氧化層的擊穿位置不易控制。公報指出，若擊穿發生在通道附近，漏電流會較大，可能造成讀取變慢或記憶胞動作錯誤。",
+              "mechanism": "記憶胞由選擇電晶體、跟隨電晶體與反熔絲可變電容串聯。實施例讓可變電容的閘極下方是源汲極延伸區，沒有通道，因此擊穿會落在延伸區上，減少電流從通道流失。跟隨電晶體可降低禁止燒錄時的接面漏電。",
+              "claimFocus": "權利項 1 的 OTP 記憶胞包含選擇電晶體、跟隨電晶體與反熔絲可變電容，三者依序相接。可變電容的閘極一部分在淺溝槽隔離區正上方，其餘部分在第三源汲極延伸區正上方。選擇電晶體的延伸區為第一深度；跟隨電晶體與可變電容的延伸區為第二深度，比第一深度更深。權利項 1 沒有寫漏電流數值。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -2799,9 +2799,9 @@
                   "url": "https://patentimages.storage.googleapis.com/74/63/dd/c4cf71d89b324b/US9224497.pdf",
                   "date": "2015-12-29",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 17 頁）。優先權日為 2013-05-16；舊註記曾寫 2015-04-28（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 19 頁（第 7 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 17 頁。優先權日為 2013-05-16；舊註記曾寫 2015-04-28（申請日），2026-12-29 更正。",
                   "pdfSHA256": "419e6e32aefdd7a525c6a24ae7aa7341d5031be04b0dcd91fb659028950fc6d2",
-                  "page": 17
+                  "page": 19
                 },
                 {
                   "title": "US9224497B2 · 索引狀態查閱",
@@ -2868,7 +2868,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/74/63/dd/c4cf71d89b324b/US9224497.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11610103B2",
@@ -2881,9 +2881,9 @@
               "inventors": "Wein-Town Sun; Woan-Yun Hsiao",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US11610103B2/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 11 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "低溫多晶矽（LTPS）薄膜電晶體常用於顯示面板。公報指出，這種製程的通道長約 3 μm、閘極介電層厚約 500～1000 埃，若做成浮閘電晶體，注入電子需要很高的偏壓，可能損壞元件。",
+              "mechanism": "改用多晶矽二極體儲存資料。燒錄時對二極體施加反向高電壓，使接面崩潰，特性永久改變。讀取時同樣加反向電壓，以電流大小判斷。實施例在 −5 V 下，燒錄前約 0.8 μA，燒錄後約 6.0 μA。",
+              "claimFocus": "權利項 1 的 OTP 記憶胞做在玻璃基板上，包含儲存元件與開關元件。儲存元件是第一多晶矽層中 P 型與 N 型摻雜區構成的二極體，開關元件是第二多晶矽層構成的 P 型薄膜電晶體，兩者共用第一金屬層。燒錄與讀取時二極體都處於反向偏壓；燒錄使二極體由第一儲存狀態轉為第二儲存狀態，讀取時產生讀取電流。這不是閘極氧化層擊穿的反熔絲。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -2900,9 +2900,9 @@
                   "url": "https://patentimages.storage.googleapis.com/23/b1/7c/1440b454d3f1d7/US11610103.pdf",
                   "date": "2023-03-21",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 11 頁）。優先權日為 2020-02-12；舊註記曾寫 2021-01-19（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 13 頁（第 11 至 12 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 11 頁。優先權日為 2020-02-12；舊註記曾寫 2021-01-19（申請日），2026-12-29 更正。",
                   "pdfSHA256": "eec829d7088d4cb6688aeb644d8dbf7787cf2f9baf07065517b9bbb339ff7200",
-                  "page": 11
+                  "page": 13
                 },
                 {
                   "title": "US11610103B2 · 索引狀態查閱",
@@ -2969,7 +2969,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/23/b1/7c/1440b454d3f1d7/US11610103.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9653177B1",
@@ -2982,9 +2982,9 @@
               "inventors": "Yung-Jui Chen; Chih-Hao Huang",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US9653177B1/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 13 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "公報描述的舊讀法在判讀反熔絲 OTP 前，必須先把位元線與感測線隔開。這件專利提出以位元線對讀取的流程，由一對位元線的電壓差判斷資料。",
+              "mechanism": "每個記憶胞分成兩個單元，儲存狀態可以互補，分別接到一對位元線。讀取前先把所有位元線預充到較高的電壓；選定記憶胞後，把該對位元線接到資料線與參考線，並放電到較低的重置電壓。兩股單元電流再分別充電，由感測放大器比較兩條線的電壓。",
+              "claimFocus": "權利項 1 的 OTP 記憶體包含 M×N 個記憶胞、N 對位元線、控制電路、預充電路、行選擇器、重置電路與感測放大器。預充電路對全部 2N 條位元線提供預充電壓。行選擇器選出一對位元線，一條接資料線，另一條接參考線。重置電路對這兩條線提供重置電壓，而預充電壓高於重置電壓。感測放大器比較兩條線的電壓後輸出訊號。權利項 1 沒有寫反熔絲單元的結構，也沒有漏電流數值。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -3001,9 +3001,9 @@
                   "url": "https://patentimages.storage.googleapis.com/5a/84/2b/9c3b4a7c6dce73/US9653177.pdf",
                   "date": "2017-05-16",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 13 頁）。優先權日為 2015-02-25；舊註記曾寫 2017-01-18（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 15 頁（第 14 欄，續至第 16 頁第 15 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 13 頁。優先權日為 2015-02-25；舊註記曾寫 2017-01-18（申請日），2026-12-29 更正。",
                   "pdfSHA256": "35bf668a5f5c42fc86db5ba002e8bda33354bda9b69a30573a79bcc737e5b7a9",
-                  "page": 13
+                  "page": 15
                 },
                 {
                   "title": "US9653177B1 · 索引狀態查閱",
@@ -3070,7 +3070,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/5a/84/2b/9c3b4a7c6dce73/US9653177.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9312009B2",
@@ -3083,9 +3083,9 @@
               "inventors": "Tzu-Neng Lai; Chih-Hao Huang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9312009B2/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 14 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "燒錄時記憶胞電流很大，行解碼器需要大尺寸的開關電晶體。公報指出，這些電晶體的寄生電容也大，讀取時若走同一條路徑，充電會變慢，感測電路無法很快判斷資料。",
+              "mechanism": "把行解碼器分成燒錄與讀取兩套，都接到所有位元線。燒錄解碼器用大尺寸開關承受大電流，讀取解碼器用小尺寸開關降低寄生電容。實施例的讀取開關寬 2 μm、長 0.2 μm。兩套不同時啟用，因此讀取可以加快，燒錄不受影響。",
+              "claimFocus": "權利項 1 的非揮發性記憶體包含記憶體陣列、列解碼器、行解碼器、寫入緩衝器與感測電路。行解碼器分為燒錄解碼器與讀取解碼器，兩者的輸入端都直接接到 n 條位元線。燒錄時只啟用前者，單元電流經燒錄資料線流到寫入緩衝器；讀取時只啟用後者，單元電流經讀取資料線流到感測電路。權利項 1 沒有寫開關尺寸，也沒有限定為反熔絲。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -3102,9 +3102,9 @@
                   "url": "https://patentimages.storage.googleapis.com/2f/2b/18/c99991728160ae/US9312009.pdf",
                   "date": "2016-04-12",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 14 頁）。優先權日為 2014-07-08；舊註記曾寫 2015-01-08（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 16 頁（第 13 至 14 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 14 頁。優先權日為 2014-07-08；舊註記曾寫 2015-01-08（申請日），2026-12-29 更正。",
                   "pdfSHA256": "7eaf8d1896a7355437cac595385826e8b310a2e2edd3a99a446f7e17133a78aa",
-                  "page": 14
+                  "page": 16
                 },
                 {
                   "title": "US9312009B2 · 索引狀態查閱",
@@ -3171,7 +3171,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/2f/2b/18/c99991728160ae/US9312009.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US8604538B2",
@@ -3184,9 +3184,9 @@
               "inventors": "Hau-Yan Lu; Shih-Chen Wang; Ching-Sung Yang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US8604538B2/en",
-              "coreProblem": "在 FinFET 與奈米片等高深寬比三維微縮架構下，高壓擊穿編程容易引發寄生雙極性電晶體（BJT）效應與非預期漏電擊穿。",
-              "mechanism": "採用自限制編程驅動電路與裂通道/雙閘極隔離架構，將電場精確侷限於超薄閘氧化層微區，防止載子注入基板並實現超緊湊巨集佈局。",
-              "claimFocus": "權利項 1（第 10 頁起）：界定一種抗熔絲非揮發性記憶胞，包含選通電晶體與反熔絲電容，其閘極介電質在受控編程脈衝下形成局限性擊穿導電絲且待機漏電流小於 1 pA。",
+              "coreProblem": "電荷可以存在閘極旁的介電層，用一般 CMOS 製程製作記憶胞。公報指出，先前這類記憶胞速度慢、效率低。",
+              "mechanism": "在選擇閘的同一側加入兩個額外閘極，三者之間的空隙由電荷儲存層填滿，例如自對準的氮化物。燒錄用通道熱電子注入，抹除用帶對帶穿隧產生的熱電洞。兩個額外閘極可把電壓耦合到儲存層旁的側壁，提高燒錄與抹除時的電流密度。",
+              "claimFocus": "權利項 1 的記憶裝置包含基板與主動區、完整位於主動區上的選擇閘，以及部分位於主動區上的第一閘與第二閘。第一閘與第二閘位於選擇閘的同一側，與選擇閘的間距相同，彼此之間也留有間距；電荷儲存層填在三個閘極之間。兩個擴散區分別位於電荷儲存層的兩側，其中一個與電荷儲存層隔著選擇閘。這是電荷儲存型記憶胞，權利項 1 沒有寫反熔絲，也沒有寫氧化層擊穿。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -3203,9 +3203,9 @@
                   "url": "https://patentimages.storage.googleapis.com/3f/11/66/c86b2de510baad/US8604538.pdf",
                   "date": "2013-12-10",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 10 頁）。優先權日為 2009-07-30；舊註記曾寫 2012-12-24（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 13 頁（第 8 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 10 頁。優先權日為 2009-07-30；舊註記曾寫 2012-12-24（申請日），2026-12-29 更正。",
                   "pdfSHA256": "c4b6c39822807eb13cf0f12886e8a1696f7d792c1497352d2dc5e1aeff2be575",
-                  "page": 10
+                  "page": 13
                 },
                 {
                   "title": "US8604538B2 · 索引狀態查閱",
@@ -3272,7 +3272,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/3f/11/66/c86b2de510baad/US8604538.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9013910B2",
@@ -5428,9 +5428,9 @@
               "inventors": "Chun-Yuan Lo; Shih-Chen Wang; Wen-Hao Ching; Chih-Hsin Chen; Wei-Ren Chen",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US11164880B2/en",
-              "coreProblem": "多次可程式化（MTP）記憶體在寫入循環過程中容易因熱電子捕捉劣化穿隧介電層，導致資料保持時間隨擦寫次數劇烈衰退。",
-              "mechanism": "引入輔助閘極（Assist Gate）調節通道載子橫向電場分佈，降低編程電壓並減緩閘介電質應力疲勞，同時支援類比乘加運算（MAC）多階電阻權重儲存。",
-              "claimFocus": "權利項 1（第 10 頁起）：界定一種多重可程式記憶裝置，包含具備主控制閘與輔助控制閘之記憶胞，藉由輔助閘極偏置抑制通道熱載子過衝並精確寫入目標導通態。",
+              "coreProblem": "多次可程式化（MTP）記憶體以浮閘保存電子，抹除時要把電子拉出浮閘。公報的背景只介紹 OTP 與 MTP 的差別，沒有列出具體缺點；實施例的重點是加快抹除，並提高抹除效率。",
+              "mechanism": "抹除元件包含浮閘的一段。讓這段位於閘極氧化層上方的浮閘，至少有一部分是 N 型。公報指出，電子離開 N 型浮閘要越過約 3.1 eV 的氧化層能障，離開 P 型浮閘則約 4.1 eV，因此大部分電子會從 N 型部分經閘極氧化層移到下方的井區。氧化層下方則至少有一部分 P 型區，用來提供電洞。",
+              "claimFocus": "權利項 1 的 MTP 記憶體包含彼此串接的選擇電晶體與浮閘電晶體，以及接到抹除線的抹除元件。抹除元件包含 N 井、井表面的閘極氧化層，以及氧化層上方的浮閘；這段浮閘分成 N 型與 P 型兩部分。兩個摻雜區都在 N 井內，N 型摻雜區在 N 型浮閘旁，P 型摻雜區在 P 型浮閘旁。摘要提到的開關電晶體與電容沒有寫進權利項 1，權利項 1 也沒有寫輔助閘極。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -5447,9 +5447,9 @@
                   "url": "https://patentimages.storage.googleapis.com/e9/cd/bc/c48f02e08de3a2/US11164880.pdf",
                   "date": "2021-11-02",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 10 頁）。優先權日為 2018-06-27；舊註記曾寫 2019-03-29（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 13 頁（第 12 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 10 頁。優先權日為 2018-06-27；舊註記曾寫 2019-03-29（申請日），2026-12-29 更正。",
                   "pdfSHA256": "028d2fbc05a75a7edd939a458efa5618c42c2848a4500dccf961a6e1394cadd2",
-                  "page": 10
+                  "page": 13
                 },
                 {
                   "title": "US11164880B2 · 索引狀態查閱",
@@ -5516,7 +5516,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/e9/cd/bc/c48f02e08de3a2/US11164880.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11521050B2",
@@ -5529,9 +5529,9 @@
               "inventors": "Chia-Fu Chang; Cheng-Heng Chung; Ching-Yuan Lin",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US11521050B2/en",
-              "coreProblem": "多次可程式化（MTP）記憶體在寫入循環過程中容易因熱電子捕捉劣化穿隧介電層，導致資料保持時間隨擦寫次數劇烈衰退。",
-              "mechanism": "引入輔助閘極（Assist Gate）調節通道載子橫向電場分佈，降低編程電壓並減緩閘介電質應力疲勞，同時支援類比乘加運算（MAC）多階電阻權重儲存。",
-              "claimFocus": "權利項 1（第 12 頁起）：界定一種多重可程式記憶裝置，包含具備主控制閘與輔助控制閘之記憶胞，藉由輔助閘極偏置抑制通道熱載子過衝並精確寫入目標導通態。",
+              "coreProblem": "類神經網路需要大量乘法累加運算。公報指出，若由中央處理器反覆從記憶體取資料計算，會降低效能並增加功耗。先前的乘法累加電路則先用數位類比轉換器，把每個神經元值轉成類比輸入電壓，再由可變電阻產生電流相加。這件專利改用二進位位元直接控制字元線。",
+              "mechanism": "每個神經元值是 L 位元的二進位碼，存在暫存器中。電路每次取出各值的同一個位元去控制字元線。實施例中，位元為 1 時單元導通並產生電流，各單元電流在位元線上相加。重複 L 次後，由處理器依位元權重合併，得到下一層的神經元值。",
+              "claimFocus": "權利項 1 的控制電路包含乘法累加電路、神經元值儲存電路與處理器。乘法累加電路有 n 個憶阻單元，第一端接供應電壓，第二端共接一條位元線，控制端各接一條字元線。儲存電路以 n 個暫存器存放 L 位元的神經元值，應用階段分 L 次，每次送出各值的一個位元來控制字元線；處理器依 L 次輸出電流產生下一層的神經元值。權利項 1 沒有限定憶阻單元為浮閘電晶體，也沒有寫輔助閘極。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -5548,9 +5548,9 @@
                   "url": "https://patentimages.storage.googleapis.com/13/f3/b9/d714304dd0e982/US11521050B2.pdf",
                   "date": "2022-12-06",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 12 頁）。優先權日為 2019-05-22；舊註記曾寫 2020-05-15（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 14 頁（第 13 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 12 頁。優先權日為 2019-05-22；舊註記曾寫 2020-05-15（申請日），2026-12-29 更正。",
                   "pdfSHA256": "2d37fc4a46d72ec99e3a1025557a8144fd64434af64552721a1bf49c0f9c2541",
-                  "page": 12
+                  "page": 14
                 },
                 {
                   "title": "US11521050B2 · 索引狀態查閱",
@@ -5617,7 +5617,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/13/f3/b9/d714304dd0e982/US11521050B2.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11508720B2",
@@ -5630,9 +5630,9 @@
               "inventors": "Chia-Jung Hsu; Wei-Ren Chen; Wein-Town Sun",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US11508720B2/en",
-              "coreProblem": "多次可程式化（MTP）記憶體在寫入循環過程中容易因熱電子捕捉劣化穿隧介電層，導致資料保持時間隨擦寫次數劇烈衰退。",
-              "mechanism": "引入輔助閘極（Assist Gate）調節通道載子橫向電場分佈，降低編程電壓並減緩閘介電質應力疲勞，同時支援類比乘加運算（MAC）多階電阻權重儲存。",
-              "claimFocus": "權利項 1（第 10 頁起）：界定一種多重可程式記憶裝置，包含具備主控制閘與輔助控制閘之記憶胞，藉由輔助閘極偏置抑制通道熱載子過衝並精確寫入目標導通態。",
+              "coreProblem": "公報指出，記憶體既要延長資料保存時間，也要提高燒錄、抹除與讀取的可控性，降低操作失敗的機會。",
+              "mechanism": "在浮閘上覆蓋阻擋層，減少電子流失；阻擋層上再加一層很薄的多晶矽對準層。對準層把阻擋層與接觸蝕刻停止層隔開，有助於提高良率。電壓也能經接觸與對準層耦合到浮閘，不必只靠被浮閘部分覆蓋的抹除線摻雜區，因此可縮短操作時間，也更容易控制。",
+              "claimFocus": "權利項 1 的記憶裝置包含第一井、兩個閘極層、位於兩個閘極層之間的摻雜區、阻擋層與對準層。阻擋層蓋住第一閘極層、摻雜區與第二閘極層的一部分，用來避免電子過度流失；對準層在阻擋層上，比阻擋層與兩個閘極層都薄。對準層厚度小於第一閘極層的 25%，阻擋層厚度大於第一閘極層的 25%。權利項 1 沒有寫輔助閘極，也沒有寫類比運算。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -5649,9 +5649,9 @@
                   "url": "https://patentimages.storage.googleapis.com/6f/3e/09/39e163311bfb1c/US11508720.pdf",
                   "date": "2022-11-22",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 10 頁）。優先權日為 2019-05-13；舊註記曾寫 2020-05-12（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 12 頁（第 7 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 10 頁。優先權日為 2019-05-13；舊註記曾寫 2020-05-12（申請日），2026-12-29 更正。",
                   "pdfSHA256": "2a53cbe14f62ffeacc1c7f876126801b03665e8eee25a72e570af4201515903c",
-                  "page": 10
+                  "page": 12
                 },
                 {
                   "title": "US11508720B2 · 索引狀態查閱",
@@ -5718,7 +5718,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/6f/3e/09/39e163311bfb1c/US11508720.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US10714155B2",
@@ -5731,9 +5731,9 @@
               "inventors": "Wu-Chang Chang; Cheng-Te Yang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US10714155B2/en",
-              "coreProblem": "多次可程式化（MTP）記憶體在寫入循環過程中容易因熱電子捕捉劣化穿隧介電層，導致資料保持時間隨擦寫次數劇烈衰退。",
-              "mechanism": "引入輔助閘極（Assist Gate）調節通道載子橫向電場分佈，降低編程電壓並減緩閘介電質應力疲勞，同時支援類比乘加運算（MAC）多階電阻權重儲存。",
-              "claimFocus": "權利項 1（第 12 頁起）：界定一種多重可程式記憶裝置，包含具備主控制閘與輔助控制閘之記憶胞，藉由輔助閘極偏置抑制通道熱載子過衝並精確寫入目標導通態。",
+              "coreProblem": "電荷幫浦把低電源電壓升高，供快閃記憶體燒錄或抹除使用。公報指出，互補時脈若沒有剛好相差 180 度，會產生反向電流並增加功耗；多級串接時若時脈控制不當，還會出現很高的峰值電流。",
+              "mechanism": "在每個幫浦單元內，為反相器較少的時脈路徑加上延遲元件，讓兩個互補時脈同時轉換，減少反向電流。各級之間再把主時脈依序延遲，使各級不在同一時間充電，降低峰值電流。",
+              "claimFocus": "權利項 1 的電荷幫浦電路包含多個串接的幫浦單元、時脈源與時脈延遲元件。每個單元有兩顆 N 型電晶體、兩顆 P 型電晶體與兩個電容；一個電容經 P 個反相器接收時脈，另一個經 Q 個反相器與 R 個延遲元件接收，Q 小於 P 且兩者相差奇數。時脈延遲元件把主時脈延遲後，供至少一個幫浦單元使用。第一級接收主時脈，其上升緣早於最後一級時脈的上升緣，下降緣則晚於該上升緣。這是升壓電路，權利項 1 沒有寫記憶胞或輔助閘極。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -5750,9 +5750,9 @@
                   "url": "https://patentimages.storage.googleapis.com/68/63/b7/484a568369ff29/US10714155.pdf",
                   "date": "2020-07-14",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 12 頁）。優先權日為 2016-05-25；舊註記曾寫 2019-01-15（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 14 頁（第 9 至 10 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 12 頁。優先權日為 2016-05-25；舊註記曾寫 2019-01-15（申請日），2026-12-29 更正。",
                   "pdfSHA256": "a7b18a213df362b3ff8c32c1695169bf59c2ea8cc0d2c460a4b0a7945866e829",
-                  "page": 12
+                  "page": 14
                 },
                 {
                   "title": "US10714155B2 · 索引狀態查閱",
@@ -5819,7 +5819,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/68/63/b7/484a568369ff29/US10714155.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US9305611B2",
@@ -5832,9 +5832,9 @@
               "inventors": "Che-Wei Chang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9305611B2/en",
-              "coreProblem": "多次可程式化（MTP）記憶體在寫入循環過程中容易因熱電子捕捉劣化穿隧介電層，導致資料保持時間隨擦寫次數劇烈衰退。",
-              "mechanism": "引入輔助閘極（Assist Gate）調節通道載子橫向電場分佈，降低編程電壓並減緩閘介電質應力疲勞，同時支援類比乘加運算（MAC）多階電阻權重儲存。",
-              "claimFocus": "權利項 1（第 12 頁起）：界定一種多重可程式記憶裝置，包含具備主控制閘與輔助控制閘之記憶胞，藉由輔助閘極偏置抑制通道熱載子過衝並精確寫入目標導通態。",
+              "coreProblem": "讀取時要比較記憶胞電流與參考電流。公報指出，傳統做法讓兩股電流在同一節點拉扯；兩者差距很小時，節點電壓變化很慢，判讀時間會拉長。目標是縮短判讀時間，並讓時間保持穩定。",
+              "mechanism": "把記憶胞電流與參考電流各複製一份，分別對兩個電容放電。記憶胞側的電壓決定資料訊號，參考側的電壓則決定何時鎖住資料。公報指出，判讀時間主要取決於複製的記憶胞電流對電容放電的時間，與兩股電流的差距無關。",
+              "claimFocus": "權利項 1 的感測放大器包含記憶胞電流產生器、參考電流產生器、兩個充放電元件、兩個電壓觸發電路與一個資料保持電路。兩個充放電元件先充到系統參考電壓，再分別由複製的記憶胞電流與參考電流放電。第一觸發電路接在記憶胞側，輸出資料訊號；第二觸發電路接在參考側，輸出保持控制訊號。保持控制訊號轉態時，資料保持電路鎖住資料訊號的電位。權利項 1 沒有寫記憶胞的結構或輔助閘極。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -5851,7 +5851,7 @@
                   "url": "https://patentimages.storage.googleapis.com/da/10/26/7013bce94ffdca/US9305611.pdf",
                   "date": "2016-04-05",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 12 頁）。優先權日為 2014-07-07；舊註記曾寫 2015-06-11（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 12 頁（第 12 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2014-07-07；舊註記曾寫 2015-06-11（申請日），2026-12-29 更正。",
                   "pdfSHA256": "cc196a0a0008f40a0e508ccbebef802cef1e9f96f53b97510e2e6cc64d061305",
                   "page": 12
                 },
@@ -5920,7 +5920,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/da/10/26/7013bce94ffdca/US9305611.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US8625350B2",
@@ -6854,9 +6854,9 @@
               "inventors": "Hsin-Ming Chen; Meng-Yi Wu; Po-Hao Huang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US10177924B1/en",
-              "coreProblem": "傳統 SRAM PUF 需繁重輔助資料（Helper Data）及 ECC 演算法修復開機誤碼，且在極端高溫下熵源容易退化。",
-              "mechanism": "利用標準 CMOS 閘極氧化層在特定電場下產生之隨機初始量子穿隧路徑，構建零誤碼率（Zero-BER）之原生硬體指紋，具備絕佳抗物理探測與側通道攻擊能力。",
-              "claimFocus": "權利項 1（第 7 頁起）：界定一種 PUF 亂數碼產生電路，包含複數對反熔絲記憶單元，經由差動感測放大器偵測未完全擊穿狀態下之微觀量子穿隧電流差輸出不可預測之二元密鑰。",
+              "coreProblem": "物理不可複製函數（PUF）利用製程差異產生晶片專屬的位元。公報指出，傳統 PUF 單元用兩個元件存放互補資料；若採浮閘技術，攻擊者可用電子束掃描，比較兩者影像的明暗，讀出秘密位元。",
+              "mechanism": "只用一顆反熔絲電晶體。註冊時在閘極加高電壓，源極與汲極同接參考電壓，氧化層會在靠近其中一端的位置擊穿；擊穿後壓力解除，通常只形成一條路徑。讀取時比較兩端的電流。公報指出，資料只表現在同一顆電晶體的氧化層狀態，因此難以用電壓對比或探針分辨。",
+              "claimFocus": "權利項 1 的 PUF 單元包含一顆反熔絲電晶體與一個控制電路。註冊時，控制電路對閘極施加註冊電壓，對第一端與第二端施加參考電壓；註冊電壓高於參考電壓，足以在閘極到第一端或閘極到第二端之間形成擊穿路徑。權利項 1 沒有寫感測電路，也沒有寫錯誤率。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -6873,9 +6873,9 @@
                   "url": "https://patentimages.storage.googleapis.com/7b/df/2e/bb409e02ce053e/US10177924.pdf",
                   "date": "2019-01-08",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 7 頁）。優先權日為 2017-09-12；舊註記曾寫 2018-07-17（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 9 頁（第 6 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 7 頁。優先權日為 2017-09-12；舊註記曾寫 2018-07-17（申請日），2026-12-29 更正。",
                   "pdfSHA256": "e44f125a42697ef626f541a3bfb67f3f85b398fd88beb3b155b4453e682e3611",
-                  "page": 7
+                  "page": 9
                 },
                 {
                   "title": "US10177924B1 · 索引狀態查閱",
@@ -6942,7 +6942,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/7b/df/2e/bb409e02ce053e/US10177924.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US10475491B2",
@@ -6955,9 +6955,9 @@
               "inventors": "Yung-Jui Chen; Chih-Hao Huang",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US10475491B2/en",
-              "coreProblem": "傳統 SRAM PUF 需繁重輔助資料（Helper Data）及 ECC 演算法修復開機誤碼，且在極端高溫下熵源容易退化。",
-              "mechanism": "利用標準 CMOS 閘極氧化層在特定電場下產生之隨機初始量子穿隧路徑，構建零誤碼率（Zero-BER）之原生硬體指紋，具備絕佳抗物理探測與側通道攻擊能力。",
-              "claimFocus": "權利項 1（第 16 頁起）：界定一種 PUF 亂數碼產生電路，包含複數對反熔絲記憶單元，經由差動感測放大器偵測未完全擊穿狀態下之微觀量子穿隧電流差輸出不可預測之二元密鑰。",
+              "coreProblem": "反熔絲差動單元燒錄後，理想上只有一顆電晶體的氧化層擊穿，由哪一顆擊穿決定一個隨機位元。公報指出，有時兩顆都會擊穿，讀取電流都很大，電路就難以正確判讀。",
+              "mechanism": "讀取時先從兩股單元電流各扣掉一股偏壓電流，抵銷記憶體陣列的漏電流，再用剩下的電流分別對位元線與反相位元線充電，提高判讀準確度。實施例假設漏電流為 0.5 μA，因此 12 μA 與 1 μA 各扣 0.5 μA。感測電路接著以正回授把電壓較低的一側放電，拉大兩線的電壓差。",
+              "claimFocus": "權利項 1 的隨機碼產生器包含反熔絲差動單元陣列與感測電路。感測電路有兩個電流槽，各由兩顆串聯電晶體組成，產生第一與第二偏壓電流。讀取電流減去偏壓電流後，分別對位元線與反相位元線充電；電壓較低的一側會被放電以加大差距，感測電路再依電壓差決定一個隨機位元。權利項 1 沒有寫錯誤率。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -6974,9 +6974,9 @@
                   "url": "https://patentimages.storage.googleapis.com/0b/0f/91/744711f16a929d/US10475491.pdf",
                   "date": "2019-11-12",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 16 頁）。優先權日為 2017-04-27；舊註記曾寫 2018-04-20（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 17 頁（第 13 至 14 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 16 頁。優先權日為 2017-04-27；舊註記曾寫 2018-04-20（申請日），2026-12-29 更正。",
                   "pdfSHA256": "37b2dc03822644fa49527abf3a9123a8730c311f3fdd17336dd49a42b46eb031",
-                  "page": 16
+                  "page": 17
                 },
                 {
                   "title": "US10475491B2 · 索引狀態查閱",
@@ -7043,7 +7043,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/0b/0f/91/744711f16a929d/US10475491.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11404958B2",
@@ -7056,9 +7056,9 @@
               "inventors": "Ching-Hsiang Hsu",
               "assignee": "EMEMORY TECHNOLOGY INC.",
               "url": "https://patents.google.com/patent/US11404958B2/en",
-              "coreProblem": "傳統 SRAM PUF 需繁重輔助資料（Helper Data）及 ECC 演算法修復開機誤碼，且在極端高溫下熵源容易退化。",
-              "mechanism": "利用標準 CMOS 閘極氧化層在特定電場下產生之隨機初始量子穿隧路徑，構建零誤碼率（Zero-BER）之原生硬體指紋，具備絕佳抗物理探測與側通道攻擊能力。",
-              "claimFocus": "權利項 1（第 7 頁起）：界定一種 PUF 亂數碼產生電路，包含複數對反熔絲記憶單元，經由差動感測放大器偵測未完全擊穿狀態下之微觀量子穿隧電流差輸出不可預測之二元密鑰。",
+              "coreProblem": "PUF 利用製程差異產生晶片專屬的隨機碼。公報指出，不論製程多精密，相鄰記憶胞之間都有微小且隨機的差異。這件專利用電路把差異放大，再由感測電路判讀。",
+              "mechanism": "同時對兩個記憶胞施加電壓。電流較大的一個，電阻下降得較快，電流因而更大，並使電源電壓下降；另一個的電流隨之減少，電阻大致維持不變。結果一個成為低電阻，另一個保持高電阻，讀取時比較兩者即可得到一個位元。實施例可用電阻式或電容式記憶胞。",
+              "claimFocus": "權利項 1 是產生隨機碼的方法。兩個記憶胞各由電源線供電、各接一條位元線，並共用一條字元線。註冊時字元線開啟，兩條電源線同時接收供應電壓。兩個感測放大器分別監看電流；任一記憶胞的電流超過門檻，就確認註冊完成，再依註冊後兩者的電阻差決定隨機碼。權利項 1 沒有限定為反熔絲，也沒有寫錯誤率。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -7075,9 +7075,9 @@
                   "url": "https://patentimages.storage.googleapis.com/45/bb/81/914c087c81a1cd/US11404958.pdf",
                   "date": "2022-08-02",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 7 頁）。優先權日為 2018-05-29；舊註記曾寫 2019-05-24（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 10 頁（第 9 至 10 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 7 頁。優先權日為 2018-05-29；舊註記曾寫 2019-05-24（申請日），2026-12-29 更正。",
                   "pdfSHA256": "58a56ecaefc5d1eca1d06f22f23552d660ddbce5ddf816682744567e4adb7cd9",
-                  "page": 7
+                  "page": 10
                 },
                 {
                   "title": "US11404958B2 · 索引狀態查閱",
@@ -7144,7 +7144,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/45/bb/81/914c087c81a1cd/US11404958.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US11057223B2",
@@ -7157,9 +7157,9 @@
               "inventors": "Meng-Yi Wu; Hsin-Ming Chen",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US11057223B2/en",
-              "coreProblem": "傳統 SRAM PUF 需繁重輔助資料（Helper Data）及 ECC 演算法修復開機誤碼，且在極端高溫下熵源容易退化。",
-              "mechanism": "利用標準 CMOS 閘極氧化層在特定電場下產生之隨機初始量子穿隧路徑，構建零誤碼率（Zero-BER）之原生硬體指紋，具備絕佳抗物理探測與側通道攻擊能力。",
-              "claimFocus": "權利項 1（第 10 頁起）：界定一種 PUF 亂數碼產生電路，包含複數對反熔絲記憶單元，經由差動感測放大器偵測未完全擊穿狀態下之微觀量子穿隧電流差輸出不可預測之二元密鑰。",
+              "coreProblem": "公報指出，競爭者可以記錄並分析晶片之間的通訊，再用仿製晶片模擬原晶片的行為。傳統驗證方式簡單，而且只在通訊開始時做一次，仍可能被預測與模擬。",
+              "mechanism": "在通訊緩衝器內放入 PUF 裝置，由它產生金鑰。通訊端先向緩衝器索取金鑰，用金鑰加密傳輸資料後送出，緩衝器再用同一把金鑰還原。實施例可把緩衝器做在接收端內部，讓還原後的資料不經過外部匯流排。",
+              "claimFocus": "權利項 1 的通訊系統包含通訊緩衝器與第一通訊端。緩衝器內的 PUF 裝置由多個單元組成，每個單元有兩顆選擇電晶體與兩顆反熔絲電晶體，註冊時反熔絲控制線處於燒錄電壓。第一通訊端送出索取金鑰的請求，用取得的金鑰加密資料並傳給緩衝器，緩衝器再依金鑰還原資料。這是通訊系統，權利項 1 沒有寫差動感測，也沒有寫錯誤率。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -7176,9 +7176,9 @@
                   "url": "https://patentimages.storage.googleapis.com/23/06/e1/8035314feb779d/US11057223.pdf",
                   "date": "2021-07-06",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 10 頁）。優先權日為 2017-11-24；舊註記曾寫 2018-10-11（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 11 頁（第 7 至 8 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 10 頁。優先權日為 2017-11-24；舊註記曾寫 2018-10-11（申請日），2026-12-29 更正。",
                   "pdfSHA256": "e7700084941472073ed190dc8f40d5f62c2b5fbd83cefa89e7ccce6d1b5f9ca8",
-                  "page": 10
+                  "page": 11
                 },
                 {
                   "title": "US11057223B2 · 索引狀態查閱",
@@ -7245,7 +7245,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/23/06/e1/8035314feb779d/US11057223.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US10685728B2",
@@ -7258,9 +7258,9 @@
               "inventors": "Wei-Zhe Wong; Ching-Sung Yang; Ching-Hsiang Hsu",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US10685728B2/en",
-              "coreProblem": "傳統 SRAM PUF 需繁重輔助資料（Helper Data）及 ECC 演算法修復開機誤碼，且在極端高溫下熵源容易退化。",
-              "mechanism": "利用標準 CMOS 閘極氧化層在特定電場下產生之隨機初始量子穿隧路徑，構建零誤碼率（Zero-BER）之原生硬體指紋，具備絕佳抗物理探測與側通道攻擊能力。",
-              "claimFocus": "權利項 1（第 9 頁起）：界定一種 PUF 亂數碼產生電路，包含複數對反熔絲記憶單元，經由差動感測放大器偵測未完全擊穿狀態下之微觀量子穿隧電流差輸出不可預測之二元密鑰。",
+              "coreProblem": "電子裝置需要識別碼，每次讀取都必須相同；有時也需要亂數碼。公報要解決的是如何用有效率的硬體提供這兩種碼。",
+              "mechanism": "先用預定電壓燒錄多個 OTP 單元，各單元的讀取電流會因氧化層厚度等製程差異而不同。讀取時把單元電流與參考電流比較，得到輸出碼。參考電流設在一個範圍內，該範圍包含單元數最多時所對應的電流。用於識別碼時選較分散的電流分布；用於亂數碼時選較集中的分布與較窄的範圍，讓重複讀取的結果不固定。",
+              "claimFocus": "權利項 1 的碼產生裝置包含接在第一位元線上的多個 OTP 單元、參考訊號提供器與感測放大器。至少一個單元依預定偏壓送出讀取電流，感測放大器把它與參考訊號比較後產生輸出碼。參考訊號的電流值設在一個範圍內，該範圍由單元數最多時所對應的電流決定。輸出碼是使用者不能修改的安全碼，由單元的製造差異決定。權利項 1 沒有寫成對的差動單元，也沒有寫錯誤率。",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -7277,9 +7277,9 @@
                   "url": "https://patentimages.storage.googleapis.com/98/58/dd/f2755605ea0475/US10685728.pdf",
                   "date": "2020-06-16",
                   "dateKind": "published",
-                  "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 9 頁）。優先權日為 2015-08-18；舊註記曾寫 2018-11-23（申請日），2026-12-29 更正。",
+                  "note": "首頁第 1 頁核對發明人及受讓人；2026-12-31 重讀 PDF 第 11 頁（第 8 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 9 頁。優先權日為 2015-08-18；舊註記曾寫 2018-11-23（申請日），2026-12-29 更正。",
                   "pdfSHA256": "2a141d2c8402f97549e8211b9abbd264c1fed2e9d9ba965647f84985dd53c0dc",
-                  "page": 9
+                  "page": 11
                 },
                 {
                   "title": "US10685728B2 · 索引狀態查閱",
@@ -7346,7 +7346,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/98/58/dd/f2755605ea0475/US10685728.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2026-12-31"
             },
             {
               "id": "US10020268B2",
