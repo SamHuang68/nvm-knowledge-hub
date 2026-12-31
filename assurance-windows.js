@@ -16,8 +16,8 @@
 
   // 泳道歸屬：每格只引用同一階段的 asset、method、key。
   const lanes = () => [
-    { id:'persistent', name:L('持久資料', 'Persistent data') },
-    { id:'puf', name:L('PUF 回應與\n重建中間值', 'PUF response and\nintermediate'), at:{ boot:parts(phases.boot.asset) } },
+    { id:'persistent', name:L('持久項目', 'Persistent items') },
+    { id:'puf', name:L('PUF 回應與\n重建中間值', 'PUF response and\nreconstruction\nintermediate'), at:{ boot:parts(phases.boot.asset) } },
     { id:'keys', name:L('根金鑰與\n工作金鑰', 'Root and\nworking keys'), at:{ derive:parts(phases.derive.asset), zeroize:parts(phases.zeroize.asset) } },
     { id:'data', name:L('明文、存取政策\n與匯流排資料', 'Plaintext,\naccess policy\nand bus data'), at:{ access:parts(phases.access.asset) } },
     { id:'attack', name:L('攻擊方法', 'Attack methods') }
@@ -62,7 +62,7 @@
       const top = y, yy = y + padY;
       let h = 0;
       if (lane.id === 'persistent') {
-        // 四項持久資料合成一條：首段列名稱，延伸段只標一次。
+        // 四項持久項目合成一條：首段列名稱，延伸段只標一次。
         const lines = joinItems(parts(phases.off.asset), textMax), bh = lines.length * LH + 10;
         const x0 = col(0) + pad, x1 = col(1), x2 = col(5) - pad;
         marks += `<rect x="${x1}" y="${yy}" width="${x2 - x1}" height="${bh}" fill="${C.persist}" stroke="${C.ink}" stroke-width="1.5"/>`
@@ -133,25 +133,25 @@
         if (lane.id === 'attack') value = parts(phases[id].method).map(m => `<span class="aw-chip aw-attack">${threatIcon}${esc(m)}</span>`).join('');
         else if (lane.id === 'keys') value = chips([t(L('狀態：', 'State: ')) + t(phases[id].key)], phases[id].active ? 'window' : 'none') + chips(lane.at[id] || [], 'window');
         else if (lane.at?.[id]) value = chips(lane.at[id], 'window');
-        // 持久資料只在最上方列一次，左側直條貫穿全程。
+        // 持久項目只在最上方列一次，左側直條貫穿全程。
         return value && `<div class="aw-row"><dt>${esc(t(lane.name)).replace(/\n/g, language === 'zh' ? '<br>' : ' ')}</dt><dd>${value}</dd></div>`;
       }).join('');
       buttons[i].insertAdjacentHTML('afterend', `<div class="aw-card" role="group" aria-label="${esc(t(phases[id].number))}" data-card="${id}"><dl>${rows}</dl></div>`);
     });
-    $('#attackPersist').innerHTML = `<p><b>${t(L('持久資料', 'Persistent data'))}</b>${esc(parts(phases.off.asset).join(' · '))}</p><p>${t(L('斷電階段列出；02–05 延伸自架構圖＊', 'Listed for Power-off; 02–05 extended from the architecture figure *'))}</p>`;
+    $('#attackPersist').innerHTML = `<p><b>${t(L('持久項目', 'Persistent items'))}</b>${esc(parts(phases.off.asset).join(' · '))}</p><p>${t(L('斷電階段列出；02–05 延伸自架構圖＊', 'Listed for Power-off; 02–05 extended from the architecture figure *'))}</p>`;
   }
 
   function renderLegend() {
     const swatch = (fill, stroke, extra) => `<svg data-engineering-palette width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="13" rx="2" fill="${fill}" stroke="${stroke}" ${extra}/></svg>`;
     $('#attackLegend').innerHTML = [
-      [swatch(C.ink, C.ink, 'stroke-width="1.5"'), L('持久資料：本階段列出的資產', 'Persistent data: assets listed for this phase')],
-      [swatch(C.persist, C.ink, 'stroke-width="1.5"'), L('持久資料延伸＊', 'Persistent data, extended *')],
+      [swatch(C.ink, C.ink, 'stroke-width="1.5"'), L('持久項目：本階段列出的資產', 'Persistent items: assets listed for this phase')],
+      [swatch(C.persist, C.ink, 'stroke-width="1.5"'), L('持久項目延伸＊', 'Persistent items, extended *')],
       [swatch(C.copperFill, C.copper, 'stroke-width="2"'), L('敏感時窗', 'Sensitive window')],
       [swatch(C.white, C.ink, 'stroke-width="1.5" stroke-dasharray="5 4"'), L('未通電；不代表絕無殘留', 'Not powered; does not mean zero residue')],
       [threatIcon, L('此階段面對的攻擊方法，不表示已擋下', 'Attack method faced in this phase, not one already blocked')],
       ['', L('空白格：該階段未列出', 'Blank cell: not listed for that phase'), 'aw-wide-only'],
       ['', L('階段順序：只表示順序，不表示時間長短', 'Phase order: shows order only, not duration'), 'aw-wide-only'],
-      ['', L('左側直條：深色與較淺的延伸段＊為持久資料，銅色為重建根金鑰的敏感時窗，虛線為未通電', 'Left bars: navy and the lighter extension * are persistent data, copper is the sensitive window of the reconstructed root, dashed is not powered'), 'aw-narrow-only'],
+      ['', L('左側直條：深色與較淺的延伸段＊為持久項目，銅色為重建根金鑰的敏感時窗，虛線為未通電', 'Left bars: navy and the lighter extension * are persistent items, copper is the sensitive window of the reconstructed root, dashed is not powered'), 'aw-narrow-only'],
       ['', L('卡片未出現的項目：該階段未列出', 'Items missing from a card: not listed for that phase'), 'aw-narrow-only']
     ].map(([icon, text, kind]) => `<li class="${kind || ''}">${icon}<span>${esc(t(text))}</span></li>`).join('');
   }

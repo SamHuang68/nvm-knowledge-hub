@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "13dc35525544c6e613c7-106e6f34",
+  "version": "cad497a90f4aef96286e-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -212,7 +212,7 @@ self.NVMOfflineManifest = {
     "assets/icon-192.png": "73c9f6c56e99f3e9095a322bba24629efdffae147307cc629a6d0c93f1859ae8",
     "assets/icon-512.png": "9ddd2e12fd965cc636e9f1581da23e0734c7ee8a629c83c84af0939a5f5714b5",
     "assurance-windows.css": "93660748414bcce62fee82cad48ea3370191abdf932d7b683da4d01fa668aec2",
-    "assurance-windows.js": "7644b520f930303260fc68bfd6bcae7bd9e52da4e49247bd5916405117a01c71",
+    "assurance-windows.js": "c8385aa02e4846b00c284443adf765d74a27a6ea55198cdb898336d59b63a27b",
     "assurance.css": "cc293e1442eca08c725698bbec6151ddcc96d34b362309fbe10a60be5737cf1c",
     "assurance.js": "bc05c8a3ce11618ed6720484567fa17b50585d7cd144bd4d9a82802aee0024e1",
     "atlas-diagram-loader.js": "6c7bcc1a49afd8731768a16b0dfb6365f8e0c4a9eb73bf7aa02d8a308a3fdf9e",
@@ -303,7 +303,7 @@ self.NVMOfflineManifest = {
     "memory-physics-contrast.css": "23824057c546cdd749c60300abcfc1201dc1f4edaaae5e7bb9fb9d26f9a812ea",
     "memory-physics-navigation.js": "d6286dca3e5970eca1ccaa4dd23d793022efe26a05e7175e74e4f89ac10c558f",
     "memory-physics-state-matrix.css": "dd8d4e50ccac3768c7a350e9da8fd226b218812d369e2090aa1c37d6ce91924f",
-    "memory-physics.html": "328e219c7831199ad6889729b9f08d596a17fef6858813d7a70bf2086b5263ba",
+    "memory-physics.html": "28e42fc147d908919d77615f5bd4e0574b5623fc027feb2e583fbe964d4dfc86",
     "model-boundaries.css": "acceac993a2f5914ab2f515b043c1731b8e93e48a9f95bf82066d2f215f23cbe",
     "named-comparison.css": "81746549aa6dd0a855ae0be5730cd691085d355f8f4dae5650db8f0ee895401f",
     "nanosheet-bspdn-nvm-simulator.js": "551b9792beab05080b6a8ff721d14733e21ccf2de0a618bd82f2371589a0e679",
@@ -346,7 +346,7 @@ self.NVMOfflineManifest = {
     "secure-storage.html": "641cb870e88b8e5f1275990b451d3cd1c0cb697d55af6c6717063592cb5861df",
     "security-assurance.html": "5456e590dc6e3ba65a87aa26a2b6ac13499111bf48508077d6d3c5013d4f9610",
     "security-rot-caliptra-opentitan.css": "9e9804075220d8248fda066a7fa4d69e32b933769a4664dcbb88c81d30f59fa2",
-    "security-rot-caliptra-opentitan.html": "cfb0ba789cc60e5993604379982844c7ec048a639766507fa78f1ecd407babf0",
+    "security-rot-caliptra-opentitan.html": "801f7b281cacd67922b8388aa7cc91b3c2ddf21b294f366ddf74a916bcd6f16e",
     "security-rot-key-ladder.css": "d526a50f5b038be9f00fa054331334c25c5ef2594b7a2247dcd7324992648750",
     "site-language.js": "df53242d97788e45a61ea77a45b0f518baeb71ca4596eb61d5e97be977d41184",
     "site-shell.css": "0836f9dfeefdedc577bf3711316056b2bd0b9441dc0110830331eb9ba1a50dc0",
@@ -388,5 +388,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45019095
+  "totalBytes": 45019499
 };
