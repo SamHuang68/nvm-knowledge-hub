@@ -17,6 +17,19 @@ export function chartText(en, zh) {
   return lang.startsWith('zh') ? zh : en;
 }
 
+// 數值跨好幾個數量級的縱軸：以 10 的次方為界，涵蓋所有傳入的值，不截頂。
+export function logAxis(values) {
+  const logs = values.filter(v => v > 0 && Number.isFinite(v)).map(Math.log10);
+  if (!logs.length) logs.push(0);
+  const lo = Math.floor(Math.min(...logs) + 1e-9);
+  const span = Math.max(1, Math.ceil(Math.max(...logs) - 1e-9) - lo);
+  const step = Math.ceil(span / 4);
+  const hi = lo + Math.ceil(span / step) * step; // 對齊刻度，頂端一定有標示
+  const ticks = [];
+  for (let k = lo; k <= hi; k += step) ticks.push({ value: 10 ** k, label: k >= 6 ? `${10 ** (k - 6)}M` : k >= 3 ? `${10 ** (k - 3)}k` : `${Number((10 ** k).toPrecision(1))}` });
+  return { norm: v => v > 0 ? (Math.log10(v) - lo) / (hi - lo) : 0, ticks };
+}
+
 // 先在「|」分段，再依空白、括號前或中文字之間斷行；沒有可斷處才拆字。
 export function wrapChartText(ctx, text, maxWidth, font) {
   if (font) ctx.font = font;
