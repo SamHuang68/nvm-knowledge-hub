@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "44f0ea5105c229d633976db768bec67c29702387",
+  "baseCommit": "811c370c0ca133ac01ad3c5492cb2773eeaa074c",
   "documentation": [
-    "docs/專利地圖修訂紀錄.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
@@ -20,8 +19,6 @@
       ],
       "changes": [
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -48,15 +45,7 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -92,8 +81,6 @@
       ],
       "changes": [
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -123,8 +110,6 @@
       ],
       "changes": [
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -154,15 +139,7 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        ".gitattributes",
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        ".gitattributes"
       ],
       "inputs": [
         ".gitattributes",
@@ -185,41 +162,6 @@
       "timeoutSeconds": 300
     },
     {
-      "id": "專利地圖內容完整性",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "targets": [
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
-      ],
-      "inputs": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/nvm-vendor-patent-maps-ui.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "reason": "案卷標示、中英文對應與卡片內容維持完整。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
       "id": "專利地圖互動（Chromium）",
       "kind": "command",
       "command": [
@@ -231,10 +173,6 @@
         "scripts/專利地圖驗證.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "scripts/專利地圖驗證.mjs"
       ],
       "inputs": [
@@ -268,8 +206,6 @@
       ],
       "changes": [
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.html"
       ],
@@ -388,18 +324,10 @@
         "assurance-windows.js",
         "assurance.css",
         "assurance.js",
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
         "data/offline-manifest.js",
         "memory-physics-navigation.js",
         "memory-physics-state-matrix.css",
         "memory-physics.html",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
         "security-assurance.html",
         "security-rot-caliptra-opentitan.css",
         "security-rot-caliptra-opentitan.html"
