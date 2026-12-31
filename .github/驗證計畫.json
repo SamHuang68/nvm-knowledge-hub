@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "b787a622000d97e76b2ad860e2b0f06c6255950c",
+  "baseCommit": "44f0ea5105c229d633976db768bec67c29702387",
   "documentation": [
     "docs/專利地圖修訂紀錄.md",
     "docs/網站分階段優化紀錄-20261008.md"
@@ -171,8 +171,7 @@
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
         "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "scripts/verify-patent-map-completion.mjs"
+        "nvm-patent-maps.html"
       ],
       "inputs": [
         "data/nvm-vendor-patent-maps-en.json",
@@ -186,7 +185,7 @@
         "scripts/test-server.mjs",
         "scripts/verify-patent-map-completion.mjs"
       ],
-      "reason": "案卷標示、中英文對應與卡片內容維持完整；搜尋檢查等篩選生效後才判斷。",
+      "reason": "案卷標示、中英文對應與卡片內容維持完整。",
       "prepare": [
         "node",
         "browser"
