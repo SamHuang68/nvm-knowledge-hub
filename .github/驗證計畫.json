@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "44f0ea5105c229d633976db768bec67c29702387",
+  "baseCommit": "811c370c0ca133ac01ad3c5492cb2773eeaa074c",
   "documentation": [
-    "docs/專利地圖修訂紀錄.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
   "cases": [
@@ -19,12 +18,16 @@
         "tests/test_hub_integrity.py"
       ],
       "changes": [
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html",
         "tests/test_hub_integrity.py"
       ],
       "reason": "頁面既有內容與元件維持完整。",
@@ -42,14 +45,9 @@
         "scripts/check-retired-claims.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
         "data/nvm-knowledge-data-en.json",
@@ -58,9 +56,12 @@
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/check-retired-claims.mjs"
+        "scripts/check-retired-claims.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "reason": "改過的內容沒有帶回已撤回的說法。",
       "prepare": [
@@ -79,13 +80,17 @@
         "scripts/check-bilingual-purity.mjs"
       ],
       "changes": [
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/check-bilingual-purity.mjs"
+        "scripts/check-bilingual-purity.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "reason": "改過的頁面維持中英文分離。",
       "prepare": [
@@ -104,13 +109,17 @@
         "scripts/quick-a11y-check.mjs"
       ],
       "changes": [
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/quick-a11y-check.mjs"
+        "scripts/quick-a11y-check.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "reason": "改過的頁面維持基本無障礙結構。",
       "prepare": [
@@ -130,67 +139,27 @@
         "scripts/build-nvm-atlas.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        ".gitattributes"
       ],
       "inputs": [
+        ".gitattributes",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
         "data/nvm-technology-topics.md",
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
+        "llms-full.txt",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
         "scripts/build-nvm-atlas.mjs",
         "scripts/nvm-vendor-patent-maps-ui.mjs"
       ],
-      "reason": "專利地圖頁面與說明資料和來源資料一致。",
+      "reason": "專利地圖頁面、說明資料與 llms-full.txt 和來源資料一致；換行格式固定為 LF。",
       "prepare": [
         "node"
       ],
       "timeoutSeconds": 300
-    },
-    {
-      "id": "專利地圖內容完整性",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "targets": [
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
-      ],
-      "inputs": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html",
-        "nvm-technology-atlas.js",
-        "package-lock.json",
-        "package.json",
-        "scripts/nvm-vendor-patent-maps-ui.mjs",
-        "scripts/test-server.mjs",
-        "scripts/verify-patent-map-completion.mjs"
-      ],
-      "reason": "案卷標示、中英文對應與卡片內容維持完整。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
     },
     {
       "id": "專利地圖互動（Chromium）",
@@ -204,10 +173,7 @@
         "scripts/專利地圖驗證.mjs"
       ],
       "changes": [
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "scripts/專利地圖驗證.mjs"
       ],
       "inputs": [
         "data/nvm-vendor-patent-maps-en.json",
@@ -239,16 +205,20 @@
         "scripts/check-site-ia.mjs"
       ],
       "changes": [
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
         "package-lock.json",
         "package.json",
         "scripts/check-site-ia.mjs",
-        "scripts/test-server.mjs"
+        "scripts/test-server.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.html"
       ],
       "reason": "站內連結與錨點維持有效。",
       "prepare": [
@@ -256,6 +226,87 @@
         "browser"
       ],
       "timeoutSeconds": 300
+    },
+    {
+      "id": "安全保證頁雙語與互動",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-security-assurance-locale.mjs"
+      ],
+      "targets": [
+        "scripts/verify-security-assurance-locale.mjs"
+      ],
+      "changes": [
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
+        "security-assurance.html"
+      ],
+      "inputs": [
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/bilingual-surface-contract.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-security-assurance-locale.mjs",
+        "security-assurance.html"
+      ],
+      "reason": "階段切換、雙語內容與切換語言後的選取維持正確。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "頁面邊距與橫向溢出",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "targets": [
+        "scripts/verify-page-keepout.mjs"
+      ],
+      "changes": [
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
+        "memory-physics-navigation.js",
+        "memory-physics-state-matrix.css",
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.css",
+        "security-rot-caliptra-opentitan.html"
+      ],
+      "inputs": [
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
+        "memory-physics-navigation.js",
+        "memory-physics-state-matrix.css",
+        "memory-physics.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/test-server.mjs",
+        "scripts/verify-page-keepout.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.css",
+        "security-rot-caliptra-opentitan.html"
+      ],
+      "reason": "改過的頁面在桌機與手機不超出寬度。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
     },
     {
       "id": "離線清單一致性",
@@ -269,17 +320,23 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "data/nvm-knowledge-data-en.json",
-        "data/nvm-knowledge-data.json",
-        "data/nvm-technology-topics-en.md",
-        "data/nvm-technology-topics.md",
-        "data/nvm-vendor-patent-maps-en.json",
-        "data/nvm-vendor-patent-maps.json",
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
         "data/offline-manifest.js",
-        "nvm-patent-maps-zh.html",
-        "nvm-patent-maps.html"
+        "memory-physics-navigation.js",
+        "memory-physics-state-matrix.css",
+        "memory-physics.html",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.css",
+        "security-rot-caliptra-opentitan.html"
       ],
       "inputs": [
+        "assurance-windows.css",
+        "assurance-windows.js",
+        "assurance.css",
+        "assurance.js",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
@@ -287,9 +344,15 @@
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
         "data/offline-manifest.js",
+        "memory-physics-navigation.js",
+        "memory-physics-state-matrix.css",
+        "memory-physics.html",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "scripts/build-offline-manifest.mjs"
+        "scripts/build-offline-manifest.mjs",
+        "security-assurance.html",
+        "security-rot-caliptra-opentitan.css",
+        "security-rot-caliptra-opentitan.html"
       ],
       "reason": "離線資源與內容版本一致。",
       "prepare": [

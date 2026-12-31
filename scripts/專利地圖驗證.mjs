@@ -335,9 +335,14 @@ async function checkFolds(page,url){
   const shown=()=>page.locator('#nvm-map-results li:visible').count();
   const hits=()=>page.locator('#patent-maps [data-map-record]:not([hidden])').count();
   const all=await hits();
+  // 停住頁面時鐘再輸入，停筆 200 ms 仍不得篩選：結果只看頁面計時器，不受測試機快慢影響。
+  await page.clock.install();
+  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
   await query.pressSequentially('ememory',{delay:30});
+  await page.clock.runFor(200);
   assert.equal(await hits(),all,'輸入中先不篩選');
   assert.equal(new URL(page.url()).searchParams.get('pm_q'),'ememory','輸入中網址已更新');
+  await page.clock.resume();
   await page.waitForFunction(total=>document.querySelectorAll('#patent-maps [data-map-record]:not([hidden])').length<total,all);
   assert.equal(await shown(),50,'預設列出 50 筆');
   await page.locator('[data-map-results-more]').click();
