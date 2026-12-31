@@ -970,15 +970,21 @@ test('v2.20.0 更正：手算期望值', () => {
 });
 
 test('失效率圖的對數縱軸不截頂，HBM4 曲線與指標同源', () => {
-  for (const values of [[0.0187, 10], [2.33, 10, 20], [0.000233, 483000], [10, 10], [4500, 147000]]) {
+  for (const values of [[0.0187, 10], [2.33, 10, 20], [0.000233, 483000], [10, 10], [4500, 147000], [0.056, 766], [10, 2.91e7]]) {
     const axis = logAxis(values);
     for (const v of values) assert.ok(axis.norm(v) >= -1e-9 && axis.norm(v) <= 1 + 1e-9, `${v} 超出縱軸`);
     assert.ok(axis.ticks.length >= 2 && axis.ticks.length <= 5);
+    assert.ok(axis.ticks.at(-1).value >= Math.max(...values), '頂端刻度要涵蓋最大值');
   }
   assert.deepEqual(logAxis([0.02, 3e6]).ticks.map(t => t.label), ['0.01', '10', '10k', '10M']);
+  for (const values of [[], [0], [-1, NaN], [1, Infinity]]) {
+    const axis = logAxis(values);
+    assert.ok(axis.ticks.every(t => Number.isFinite(t.value)));
+    assert.ok([0, -1, 1].every(v => Number.isFinite(axis.norm(v))));
+  }
   // 曲線以 inputs 重算；在目前條件上必須等於畫面上的指標。
   const metrics = calculateAutomotiveHbm4Metrics({ missionId: 'highway_adas_pilot', repairArchId: 'dynamic_sppr_only', junctionTempC: 105, scrubbingPeriodSec: 2, stackDensityGb: 48 });
   const again = calculateAutomotiveHbm4Metrics({ ...metrics.inputs });
-  assert.equal(again.rawSerFit, metrics.rawSerFit);
+  assert.equal(again.totalRawFailures, metrics.totalRawFailures);
   assert.equal(again.totalResidualFit, metrics.totalResidualFit);
 });

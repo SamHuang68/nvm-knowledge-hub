@@ -354,7 +354,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
       { text: isZh ? '--- ASIL-D 門檻 (< 10 FIT)' : '--- ASIL-D limit < 10 FIT', color: '#047857' },
       { text: isZh ? '對數刻度' : 'Log scale', color: '#475569' }
     ]
-    : [{ text: isZh ? '■ Arrhenius 接面溫度熱活化失效率加速曲線 (Ea = 0.65 eV)' : '■ Arrhenius Thermal Acceleration vs Junction Temp (Ea = 0.65 eV)', color: '#b45309' }, { text: isZh ? '縱軸：原始軟錯誤率，對數刻度' : 'Y axis: raw soft-error rate, log scale', color: '#475569' }];
+    : [{ text: isZh ? '■ Arrhenius 接面溫度熱活化失效率加速曲線 (Ea = 0.65 eV)' : '■ Arrhenius Thermal Acceleration vs Junction Temp (Ea = 0.65 eV)', color: '#b45309' }, { text: isZh ? '縱軸：原始累積失效率，對數刻度' : 'Y axis: raw accumulated FIT, log scale', color: '#475569' }];
   const headerX = width < 480 ? 8 : padLeft + 10;
   ctx.font = headerFont;
   const header = layoutCanvasLegend(ctx, headerItems, headerX, 20, width - headerX - 8, 13, 24);
@@ -432,7 +432,7 @@ export function drawAutomotiveHbm4Canvas(canvas, metrics, mode = 'scrubbing_peri
     const getX = t => padLeft + plotW * ((t - tMin) / (tMax - tMin));
     // 曲線與上方「原始累積失效率」用同一個模型；過去寫死係數，和指標差了一個數量級以上。
     const points = [];
-    for (let temp = tMin; temp <= tMax; temp += 1) points.push([temp, calculateAutomotiveHbm4Metrics({ ...metrics.inputs, junctionTempC: temp }).rawSerFit]);
+    for (let temp = tMin; temp <= tMax; temp += 1) points.push([temp, calculateAutomotiveHbm4Metrics({ ...metrics.inputs, junctionTempC: temp }).totalRawFailures]);
     const getY = drawFitAxis(points.map(([, fit]) => fit));
 
     drawCurve(points, getX, getY, '#d97706', 2.5);

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "b6137cb2cea90832f9df-106e6f34",
+  "version": "cc0832150053ab30fc27-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -220,7 +220,7 @@ self.NVMOfflineManifest = {
     "automotive-asild-ecc-simulator.js": "3df072950bba11999e71459c6e49a6509034aac90aa2e1eacc944845406b91c0",
     "automotive-blackbox-journal-calculator.js": "84ee820cc1f20d39e692633beb4e536ea7a6238e2ce6c4ee055b5478bbc57031",
     "automotive-ecc.js": "c72a03db0474ae872b90d6f243ac611b9c80dcfe9432cabc871fa1e4b41b1c02",
-    "automotive-hbm4-scrubbing-simulator.js": "331c8023dc3b7d3b3b485ba228426ac60ee7c4219de82c0b59540d0056c24161",
+    "automotive-hbm4-scrubbing-simulator.js": "0a597e77b631327199f62fbf6a745e55847ec6a7394ee1007baee85f0c0bb1cb",
     "automotive-high-temp-sic-gan-simulator.js": "e8e6d599fa90094fdfeb34beb17b1f6c0edbb5fb4cfa856da4b254af21687367",
     "automotive-load-dump-clamp-simulator.js": "d301543143dd67c6cd8529b9597a80d4184417d0a442c352bfc59f7f6e9719b6",
     "automotive-mission-profile.js": "e54b5f11a40541ff74966c1d31566b270ad1ce8ab0db8ba15481f0df69139411",
@@ -232,7 +232,7 @@ self.NVMOfflineManifest = {
     "bspdn-backside-power-thermal-simulator.js": "e9b4a54c968e465070459adae413e91312b4b5f0b7e2443019da508e741f1c9e",
     "bspdn-envm-ir-drop-simulator.js": "6bce1592fedd0fc25ff56517e19ce73e285699ec599abbda29b4791b85a59100",
     "chapter-lens.css": "b4ba11b86abb5cc0ac1377d95b8f0d751e0da3dd202d325fa62ebcb2958ca890",
-    "chart-labels.js": "2024807ee12a255a23eaa928af5d5eee78de12deed5c26e4faad2fd388df810b",
+    "chart-labels.js": "ef601a05ed95ed43c5a28eb6563aa0fe4409e7d860c575f73e7db961f4fc70ec",
     "chiplet-3d-hetero-nvm-simulator.js": "d1236c2ef6779eb1c86f5f213d7c76c45d48340ed5ad231d594c51e7b2df9eeb",
     "chiplet-ucie-nvm-simulator.js": "52ffd82791505eb55f0aef6b1d6cf48f8e9da1cdb931fc2aa659792c62a9db6d",
     "cim-analog-mac-simulator.js": "7cb3f64a512d4dafaf9f1bf1c020c9acf3209db3d0ae2b1774aa03921bcd7742",
@@ -388,5 +388,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45020116
+  "totalBytes": 45020280
 };
