@@ -1,0 +1,72 @@
+/* security-rot-caliptra-opentitan.html：金鑰階梯圖（kl-） */
+.kl-fig { --ink:#18394f; --muted:#526579; --cu:#a77742; --cut:#805423; --cub:#faf3ea; --blue:#2f607f; --surface:#fff; --band:#f1f6f7; --pill:#dfeaee; --frame:#cfdee3; container-type:inline-size; margin:0; color:var(--ink); }
+.kl-fig .kl-lead { margin:0 0 16px; font-size:16px; line-height:1.5; font-weight:600; max-width:none; text-wrap:balance; }
+.kl-fig .kl-lead span span { display:inline-block; }
+.kl-fig .kl-pair { display:grid; grid-template-columns:minmax(0,1fr); gap:36px; }
+.kl-fig .kl-panel { min-width:0; }
+.kl-fig .kl-panel h3 { display:inline; margin:0; font-size:17px; line-height:1.5; font-weight:600; }
+.kl-fig .kl-proj { display:inline-block; margin:0 10px 0 0; padding:1px 9px; border:1px solid; border-radius:3px; background:var(--surface); font-size:13px; line-height:1.6; font-weight:600; }
+.kl-fig [data-project="caliptra"] .kl-proj { color:#235b86; }
+.kl-fig [data-project="opentitan"] .kl-proj { color:#006667; }
+.kl-fig .kl-wide, .kl-fig .kl-narrow { display:block; width:100%; height:auto; margin:14px auto 0; overflow:visible; }
+.kl-fig .kl-wide { max-width:700px; }
+.kl-fig .kl-panel .kl-narrow { display:none; }
+.kl-fig svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh,"Noto Sans TC","Microsoft JhengHei",sans-serif); font-size:12.5px; font-weight:400; }
+.kl-fig svg .kl-sub { font-size:12px; }
+.kl-fig svg .kl-n { font-size:14px; font-weight:600; }
+.kl-fig svg .kl-b { font-weight:600; }
+.kl-fig svg .kl-h { font-size:13px; font-weight:600; }
+.kl-fig svg .kl-mut, .kl-fig svg .kl-gy { fill:var(--muted); }
+.kl-fig svg .kl-cu { fill:var(--cut); font-weight:600; }
+.kl-fig svg .kl-bl { fill:var(--blue); }
+.kl-fig svg rect, .kl-fig svg path, .kl-fig svg circle { vector-effect:non-scaling-stroke; }
+.kl-fig .kl-box, .kl-fig .kl-in, .kl-fig .kl-src { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; }
+.kl-fig .kl-in { stroke-width:1; }
+.kl-fig .kl-src { stroke:var(--cu); }
+.kl-fig .kl-gate, .kl-fig .kl-ca, .kl-fig .kl-doc { fill:var(--surface); stroke:var(--blue); stroke-width:1.5; }
+.kl-fig .kl-fold { fill:none; stroke:var(--blue); stroke-width:1.5; }
+.kl-fig .kl-pill { fill:var(--pill); stroke:var(--ink); stroke-width:1.5; }
+.kl-fig .kl-km { fill:var(--band); stroke:var(--frame); stroke-width:1; }
+.kl-fig .kl-off { fill:var(--surface); stroke:var(--muted); stroke-width:1.5; stroke-dasharray:5 4; }
+.kl-fig .kl-hot { fill:var(--cub); stroke:none; }
+.kl-fig .kl-hotbar { fill:var(--cu); stroke:none; }
+.kl-fig .kl-derive { fill:none; stroke:var(--ink); stroke-width:2.5; }
+.kl-fig .kl-derive-h, .kl-fig .kl-mix-h, .kl-fig .kl-dot { fill:var(--ink); stroke:none; }
+.kl-fig .kl-mix, .kl-fig .kl-tie { fill:none; stroke:var(--ink); stroke-width:1.5; }
+.kl-fig .kl-tie { stroke-width:1; }
+.kl-fig .kl-adv { fill:none; stroke:var(--muted); stroke-width:1.5; }
+.kl-fig .kl-adv-h { fill:var(--muted); stroke:none; }
+.kl-fig .kl-burn { fill:none; stroke:var(--cu); stroke-width:3; }
+.kl-fig .kl-burn-h { fill:var(--cu); stroke:none; }
+.kl-fig .kl-cert, .kl-fig .kl-ctl { fill:none; stroke:var(--blue); stroke-width:1.5; }
+.kl-fig .kl-cert-h { fill:var(--surface); stroke:var(--blue); stroke-width:1.5; }
+.kl-fig .kl-list { display:grid; gap:10px; margin:20px 0 0; padding:16px 0 0; border-top:1px solid var(--frame); list-style:none; font-size:13.5px; line-height:1.6; }
+.kl-fig .kl-list li { display:grid; grid-template-columns:62px minmax(0,1fr); gap:0 12px; margin:0; }
+.kl-fig .kl-lv { font-weight:600; color:var(--muted); }
+.kl-fig .kl-bd { min-width:0; }
+.kl-fig .kl-bd strong { display:block; font-weight:600; color:var(--ink); }
+.kl-fig .kl-bd p { margin:0; font-size:inherit; line-height:inherit; overflow-wrap:anywhere; }
+.kl-fig sub { font-size:12px; line-height:0; }
+.kl-fig .kl-legend { display:flex; flex-wrap:wrap; gap:6px 22px; margin:22px 0 0; padding:0; list-style:none; font-size:13px; line-height:1.5; }
+.kl-fig .kl-legend li { display:inline-flex; align-items:center; gap:8px; margin:0; }
+.kl-fig .kl-legend svg { width:40px; height:18px; flex:none; }
+.kl-fig .kl-bound { margin:10px 0 0; font-size:13px; line-height:1.65; max-width:none; }
+@container (min-width:1130px) {
+  .kl-fig .kl-pair { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; }
+}
+@container (max-width:599.98px) {
+  .kl-fig .kl-panel .kl-wide { display:none; }
+  .kl-fig .kl-panel .kl-narrow { display:block; max-width:440px; }
+  .kl-fig .kl-narrow text { font-size:13px; }
+  .kl-fig .kl-narrow .kl-n { font-size:14.5px; }
+  .kl-fig .kl-narrow .kl-sub { font-size:13px; }
+  .kl-fig .kl-list { font-size:14px; }
+  .kl-fig .kl-list li { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width:289.98px) {
+  .kl-fig .kl-narrow text, .kl-fig .kl-narrow .kl-sub { font-size:13.6px; }
+}
+@media (forced-colors:active) {
+  .kl-fig { --ink:CanvasText; --muted:CanvasText; --cu:CanvasText; --cut:CanvasText; --blue:CanvasText; --surface:Canvas; --band:Canvas; --pill:Canvas; --cub:Canvas; --frame:CanvasText; }
+}
+@media print { .kl-fig .kl-panel { break-inside:avoid; } }

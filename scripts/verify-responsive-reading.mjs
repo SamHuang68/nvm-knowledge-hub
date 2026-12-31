@@ -14,7 +14,7 @@ const browser=await chromium.launch({headless:true,...(channel==='chromium'?{}:{
 const results=[],errors=[];
 const cases=[
   {file:'iot-mcu-envm.html',selectors:['.hero-content','#hub-fail-closed','#hub-fail-closed .hub-story-step']},
-  {file:'secure-storage.html',selectors:['.enterprise-signing-case','.case-intro','.case-flow','.case-flow article','.threat-coverage','.threat-coverage > div']},
+  {file:'secure-storage.html',selectors:['.dg-fig','.dg-flow','.dg-card','.threat-coverage','.threat-coverage > div']},
   {file:'technology-comparison.html',selectors:['.matrix-view-presets','.matrix-view-presets .matrix-view-btn']},
   {file:'briefing/index.html',selectors:['.site-breadcrumb','.site-header','.header-actions']}
 ];
