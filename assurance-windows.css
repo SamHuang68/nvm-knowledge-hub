@@ -1,0 +1,85 @@
+/* security-assurance.html 根金鑰時窗圖。桌機是五階段泳道 SVG，960 px 以下改為階段卡。
+   aw- 類別只給這張圖使用；色塊一律用淺底，深色底會被 literature-paper.js 換掉。 */
+
+.window-layout { --ink:#18394f; --deep:#006667; --copper:#a77742; --copper-ink:#805423; --copper-fill:#f8f0e6; --danger:#b91c1c; --line:#cfdee3; --zone:#f1f6f7; --persist:#e3ebf0; --surface:#fff; --sans-zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",Consolas,Menlo,"Noto Sans TC","Microsoft JhengHei",monospace; --label:132px; }
+.window-layout h3, .window-layout p, .window-layout ul { margin:0; }
+.window-layout .model-boundary { margin-top:6px; padding:4px 16px; border-left:3px solid #967348; background:#f1f5f9; color:#334155; font-size:14px; }
+.window-layout { color:var(--ink); font:400 15px/1.7 var(--sans-zh); }
+.window-layout .aw-chart { position:relative; background:var(--surface); border:1px solid var(--line); border-bottom:0; border-radius:4px 4px 0 0; }
+.window-layout .phase-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-left:var(--label); }
+.window-layout .phase-tabs button { display:flex; align-items:baseline; justify-content:center; gap:8px; min-height:44px; padding:9px 8px; border:0; border-left:1px solid var(--line); background:var(--zone); color:var(--ink); font:650 15px/1.5 var(--sans-zh); cursor:pointer; }
+.window-layout .phase-tabs button b { font:650 13px/1 var(--mono); color:var(--copper-ink); }
+.window-layout .phase-tabs button:hover { background:#e3edef; }
+.window-layout button:focus-visible { outline:3px solid var(--deep); outline-offset:3px; z-index:2; }
+.window-layout .aw-lanes svg { display:block; width:100%; height:auto; cursor:pointer; }
+.window-layout .aw-selection { position:absolute; top:-1px; bottom:0; left:calc(var(--label) + (100% - var(--label))*var(--at,0)/5); width:calc((100% - var(--label))/5); border:3px solid var(--ink); border-bottom:0; border-radius:4px 4px 0 0; pointer-events:none; transition:left .22s ease; }
+.window-layout .aw-legend { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:10px; padding:0; list-style:none; font-size:13px; line-height:1.6; }
+.window-layout .aw-legend li { display:flex; align-items:center; gap:8px; }
+.window-layout .aw-legend li span { font-size:13px; line-height:1.6; }
+.window-layout .aw-legend li svg { flex:none; }
+.window-layout .aw-source { margin-top:4px; font-size:13px; line-height:1.7; }
+.window-layout .aw-detail { display:grid; grid-template-columns:minmax(0,1fr) 270px; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--ink); border-radius:0 0 4px 4px; }
+.window-layout .window-detail { padding:10px 20px 12px; }
+.window-layout .window-detail .state { font:600 13px/1.4 var(--mono); color:var(--copper-ink); }
+.window-layout .window-detail h3 { margin-top:0; font-size:19px; line-height:1.45; font-weight:650; text-wrap:balance; }
+.window-layout .window-detail>p { margin-top:2px; max-width:none; font-size:14.5px; line-height:1.6; }
+.window-layout .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
+.window-layout small { display:block; font-size:13px; line-height:1.5; font-weight:400; color:#425667; }
+.window-layout .detail-grid b { display:block; font-size:14.5px; font-weight:600; line-height:1.55; }
+.window-layout .window-visual { padding:12px 18px; border-left:1px solid var(--line); background:var(--zone); }
+.window-layout .window-visual strong { display:inline-block; margin-top:6px; padding:4px 12px; border:1.5px dashed var(--ink); border-radius:4px; background:#fff; font-size:16px; line-height:1.5; }
+.window-layout .window-visual.active strong { border:2px solid var(--copper); background:var(--copper-fill); }
+.window-layout .result { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.window-layout .result b { display:block; margin-top:2px; font-size:16px; color:var(--deep); font-weight:650; }
+.window-layout .result p { margin-top:6px; font-size:13px; line-height:1.6; }
+.window-layout .aw-card, .window-layout .aw-rails, .window-layout .aw-persist, .window-layout .aw-legend .aw-narrow-only { display:none; }
+@media(max-width:960px) {
+  .window-layout .model-boundary { padding:10px 14px; }
+  .window-layout .aw-chart { border:0; background:none; }
+  .window-layout .aw-lanes, .window-layout .aw-selection, .window-layout .aw-legend .aw-wide-only { display:none; }
+  .window-layout .phase-tabs { display:block; margin-left:28px; }
+  .window-layout .phase-tabs button { width:100%; justify-content:flex-start; min-height:46px; padding:9px 14px; border:1px solid var(--line); border-radius:4px 4px 0 0; position:relative; }
+  .window-layout .phase-tabs button { scroll-margin-top:12px; position:relative; }
+  .window-layout .phase-tabs button[aria-pressed=true] { border-color:var(--ink); }
+  .window-layout .aw-legend .aw-narrow-only { display:flex; }
+  .window-layout .aw-persist { display:block; margin-bottom:12px; padding:9px 12px; border:1.5px solid var(--ink); border-left-width:8px; border-radius:4px; background:var(--persist); color:var(--ink); font-size:13px; line-height:1.6; }
+  .window-layout .aw-persist b { display:block; font-weight:650; }
+  .window-layout .aw-persist p+p { margin-top:4px; }
+  .window-layout .aw-rails { display:block; }
+  .window-layout .aw-rails i { position:absolute; width:8px; box-sizing:border-box; }
+  .window-layout .aw-rails .aw-p0 { left:0; border-left:8px solid var(--ink); }
+  .window-layout .aw-rails .aw-p1 { left:0; background:var(--persist); border:1.5px solid var(--ink); }
+  .window-layout .aw-rails .aw-k0 { left:12px; background:#fff; border:1.5px dashed var(--ink); }
+  .window-layout .aw-rails .aw-k1 { left:12px; border-left:8px solid var(--copper); }
+  .window-layout .aw-rails .aw-p1 { border-radius:0 0 3px 3px; }
+  .window-layout .aw-card { display:block; margin:0 0 12px; padding:0; background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 4px 4px; }
+  .window-layout .aw-card dl { margin:0; }
+  .window-layout .aw-card.aw-current { display:none; }
+  .window-layout .aw-row { display:grid; grid-template-columns:98px minmax(0,1fr); gap:4px 8px; padding:7px 12px; border-top:1px solid var(--line); font-size:13px; line-height:1.55; }
+  .window-layout .aw-row:first-child { border-top:0; }
+  .window-layout .aw-row dt { font-weight:650; }
+  .window-layout .aw-row dd { margin:0; display:flex; flex-wrap:wrap; align-items:flex-start; gap:5px; }
+  .window-layout .aw-chip { padding:2px 8px; font-size:13.5px; border-radius:3px; border:1.5px solid var(--ink); line-height:1.5; }
+  .window-layout .aw-chip.aw-window { border:2px solid var(--copper); background:var(--copper-fill); }
+  .window-layout .aw-chip.aw-none { border-style:dashed; }
+  .window-layout .aw-chip.aw-attack { border:0; padding:2px 0; color:var(--danger); font-weight:600; display:flex; gap:6px; width:100%; }
+  .window-layout .aw-chip.aw-attack svg { flex:none; margin-top:3px; }
+  .window-layout .aw-detail { grid-template-columns:minmax(0,1fr); margin:0 0 12px; border:3px solid var(--ink); border-top:1px solid var(--line); border-radius:0 0 4px 4px; }
+  .window-layout .window-detail { padding:12px 14px 14px; }
+  .window-layout .window-detail h3 { font-size:17px; }
+  .window-layout .detail-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .window-layout .window-visual { padding:12px 14px; border-left:0; border-top:1px solid var(--line); }
+}
+@media(max-width:359px) {
+  .window-layout .aw-row { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .window-layout .aw-selection { transition:none; }
+}
+@media(forced-colors:active) {
+  .window-layout .aw-selection { border-color:Highlight; }
+  .window-layout .phase-tabs button[aria-pressed=true] { outline:3px solid Highlight; outline-offset:-3px; }
+}
+@media print {
+  .window-layout .aw-selection { display:none; }
+}

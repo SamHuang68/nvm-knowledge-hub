@@ -73,13 +73,13 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
 .rot-page [data-project="opentitan"] { --rot-accent: var(--editorial-teal, #006f70); --rot-accent-tint: #e6f1f1; --rot-accent-line: #99c5c6; }
 
 /* Shared surfaces and pills. :where() keeps their specificity at the page class, so each component can override a side. */
-.rot-page :where(.rot-pair-card, .rot-chain > li, .rot-states, .rot-table-scroll) {
+.rot-page :where(.rot-pair-card, .rot-states, .rot-table-scroll) {
   border: 1px solid var(--rot-line-strong);
   border-radius: 12px;
   background: var(--rot-card);
 }
 
-.rot-page :where(.rot-chain-stage, .rot-state, .rot-ladder-level) {
+.rot-page :where(.rot-state, .rot-ladder-level) {
   border: 1px solid var(--rot-accent-line);
   border-radius: 999px;
   background: var(--rot-accent-tint);
@@ -100,7 +100,7 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
 .rot-page .rot-list li::marker { color: var(--rot-accent); }
 
 /* The site shows anchors as plain text, so links in running text, lists and tables get colour and an underline. */
-.rot-page :is(.rot-prose, .rot-list, .rot-pair-card, .rot-table, .rot-chain, .paper-note, .correction-card p) a:not(.rot-cite) {
+.rot-page :is(.rot-prose, .rot-list, .rot-pair-card, .rot-table, .paper-note, .correction-card p) a:not(.rot-cite) {
   color: var(--rot-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -222,77 +222,98 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
   .rot-page .correction-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Boot chain: horizontal with arrows on wide screens, vertical with down arrows below 72rem ---------- */
+/* ---------- Boot flow figure: one swimlane drawing per chain (wide and narrow drawings), legend and numbered steps.
+   The bf- classes belong to this figure only. ---------- */
 
-.rot-page .rot-chain {
-  --rot-gap: 2.25rem;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--rot-gap);
-  margin: 1.25rem 0 2rem;
-  padding: 0;
-  list-style: none;
+.rot-page .boot-fig { --ink:#18394f; --muted:#526579; --teal:#006667; --blue:#2f607f; --red:#b91c1c; --surface:#fff; --band:#dfeaee; --frame:#cfdee3; --sans-zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif; }
+.rot-page .boot-fig { margin:0; }
+.rot-page .boot-fig svg { display:block; width:100%; height:auto; overflow:visible; }
+.rot-page .boot-fig svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh); font-size:12px; font-weight:400; }
+.rot-page .boot-fig svg .bf-t13 { font-size:13px; font-weight:500; }
+.rot-page .boot-fig svg .bf-t14 { font-size:14px; font-weight:600; }
+.rot-page .boot-fig svg .bf-b { font-weight:600; }
+.rot-page .boot-fig svg .bf-cb { fill:var(--blue); }
+.rot-page .boot-fig svg .bf-ct { fill:var(--teal); }
+.rot-page .boot-fig svg .bf-cr { fill:var(--red); }
+.rot-page .boot-fig svg .bf-sb { font-size:11px; }
+.rot-page .boot-fig .bf-ln { fill:none; stroke:var(--ink); stroke-width:1.5; stroke-linecap:butt; stroke-linejoin:miter; vector-effect:non-scaling-stroke; }
+.rot-page .boot-fig .bf-hd { stroke:none; fill:var(--ink); }
+.rot-page .boot-fig .bf-teal { stroke:var(--teal); stroke-width:2.5; }
+.rot-page .boot-fig .bf-teal-f { fill:var(--teal); }
+.rot-page .boot-fig .bf-navy { stroke:var(--ink); stroke-width:2.5; }
+.rot-page .boot-fig .bf-navy-f { fill:var(--ink); }
+.rot-page .boot-fig .bf-navyd { stroke:var(--ink); stroke-width:2.5; stroke-dasharray:5 4; }
+.rot-page .boot-fig .bf-navyd-f { fill:var(--ink); }
+.rot-page .boot-fig .bf-thin { stroke:var(--ink); stroke-width:1.5; }
+.rot-page .boot-fig .bf-thin-f { fill:var(--ink); }
+.rot-page .boot-fig .bf-blue { stroke:var(--blue); stroke-width:1.5; }
+.rot-page .boot-fig .bf-red { stroke:var(--red); stroke-width:2; }
+.rot-page .boot-fig .bf-nodash { stroke-dasharray:none; }
+.rot-page .boot-fig .bf-box { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.rot-page .boot-fig .bf-gate { fill:var(--surface); stroke:var(--ink); stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.rot-page .boot-fig .bf-dash { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.rot-page .boot-fig .bf-tag { fill:var(--surface); stroke:var(--muted); stroke-width:1; vector-effect:non-scaling-stroke; }
+.rot-page .boot-fig .bf-num { fill:var(--ink); }
+.rot-page .boot-fig svg .bf-numt { fill:var(--surface); font-size:13px; font-weight:600; }
+.rot-page .boot-fig .bf-legend { display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 0; padding:0; list-style:none; font-size:13px; line-height:1.5; }
+.rot-page .boot-fig .bf-legend li { display:inline-flex; align-items:center; gap:8px; }
+.rot-page .boot-fig .bf-legend svg { width:34px; height:18px; flex:none; }
+.rot-page .boot-fig .bf-bound { margin:10px 0 0; font-size:13px; line-height:1.65; max-width:100ch; }
+@media (forced-colors:active) {
+  .rot-page .boot-fig { --ink:CanvasText; --muted:CanvasText; --teal:CanvasText; --blue:CanvasText; --red:CanvasText; --surface:Canvas; --band:Canvas; --frame:CanvasText; }
 }
+.rot-page .boot-fig svg .bf-inv { fill:var(--surface); font-weight:600; }
+.rot-page .boot-fig svg .bf-n { font-weight:400; }
 
-.rot-page .rot-chain > li { position: relative; min-width: 0; padding: 1rem 1.1rem 1.1rem; border-top: 3px solid var(--rot-accent); }
-.rot-page .rot-chain > li p { margin: 0; font-size: 0.95rem; line-height: 1.6; }
-
-.rot-page .rot-chain-stage {
-  display: inline-block;
-  max-width: 100%;
-  margin: 0 0 0.6rem;
-  padding: 0.2rem 0.7rem;
-  color: var(--rot-accent);
-  font-size: var(--rot-small);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
+.rot-page .boot-fig .bf-srcband { fill:var(--band); }
+.rot-page .boot-fig .bf-lane { fill:var(--surface); }
+.rot-page .boot-fig .bf-bar { fill:var(--ink); }
+.rot-page .boot-fig .bf-srctag { fill:var(--ink); }
+.rot-page .boot-fig .bf-sep { stroke:var(--frame); stroke-width:1; }
+.rot-page .boot-fig .bf-outer { fill:none; stroke:var(--frame); stroke-width:1; }
+.rot-page .boot-fig .bf-blk { margin:22px 0 0; scroll-margin-top:16px; }
+.rot-page .boot-fig .bf-blk .rot-subhead { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0 0 10px; font-size:17px; line-height:1.4; font-weight:600; }
+.rot-page .boot-fig .bf-pid { padding:1px 9px; border:1px solid; border-radius:3px; font-size:13px; font-weight:600; background:var(--surface); }
+.rot-page .boot-fig .bf-pid.bf-c { color:#235b86; }
+.rot-page .boot-fig .bf-pid.bf-o { color:#006667; }
+.rot-page .boot-fig .bf-mob { display:none; }
+.rot-page .boot-fig .bf-mob svg { border:1px solid var(--frame); background:var(--surface); }
+.rot-page .boot-fig .bf-lists { display:grid; grid-template-columns:1fr 1fr; gap:0 40px; margin-top:20px; padding-top:16px; border-top:1px solid var(--frame); }
+.rot-page .boot-fig .bf-lists h4 { margin:0 0 8px; font-size:15px; line-height:1.4; font-weight:600; }
+.rot-page .boot-fig .bf-steps { display:grid; gap:10px; margin:0; padding:0; list-style:none; font-size:13.5px; line-height:1.6; }
+.rot-page .boot-fig .bf-steps li { display:grid; grid-template-columns:128px minmax(0,1fr); gap:0 12px; }
+.rot-page .boot-fig .bf-steps p { margin:0; }
+.rot-page .boot-fig .bf-steps .bf-s { display:flex; align-items:flex-start; gap:6px; font-size:13.5px; font-weight:600; }
+.rot-page .boot-fig .bf-steps .bf-n { display:inline-grid; place-items:center; width:22px; height:22px; border:1.5px solid var(--ink); border-radius:50%; background:var(--surface); font-size:13px; line-height:1; flex:none; }
+.rot-page .boot-fig sub { font-size:12px; line-height:0; }
+@media (forced-colors:active) {
+  .rot-page .boot-fig .bf-srctag, .rot-page .boot-fig .bf-num, .rot-page .boot-fig .bf-steps .bf-n { fill:Canvas; stroke:CanvasText; border:1px solid CanvasText; }
+  .rot-page .boot-fig svg .bf-inv, .rot-page .boot-fig svg .bf-numt { fill:CanvasText; }
 }
-
-/* Connector: ::before is the shaft, ::after the arrowhead; both are borders so they survive forced colours. */
-.rot-page .rot-chain > li + li::before {
-  content: "";
-  position: absolute;
-  top: 1.75rem;
-  right: calc(100% + 1px);
-  width: var(--rot-gap);
-  border-top: 2px solid var(--rot-accent);
+@media (max-width:1040px) {
+  .rot-page .boot-fig .bf-desk { display:none; }
+  .rot-page .boot-fig .bf-mob { display:block; max-width:520px; margin:0 auto; }
 }
-
-.rot-page .rot-chain > li + li::after {
-  content: "";
-  position: absolute;
-  top: calc(1.75rem - 4px);
-  right: calc(100% + 1px);
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 7px solid var(--rot-accent);
+@media (max-width:1040px) {
+  .rot-page .boot-fig .bf-lists { grid-template-columns:1fr; gap:22px; }
+  .rot-page .boot-fig .bf-steps { font-size:14px; }
+}
+@media (max-width:520px) {
+  .rot-page .boot-fig .bf-steps li { grid-template-columns:1fr; gap:4px; }
+}
+@media (max-width:359px) {
+  .rot-page .boot-fig .bf-mob { margin-inline:-16px; }
+  .rot-page .boot-fig .bf-mob svg { border-inline:0; }
+  .rot-page .boot-fig .bf-mob svg text { font-size:12.4px; }
+  .rot-page .boot-fig .bf-mob svg .bf-t13 { font-size:13px; }
+  .rot-page .boot-fig .bf-mob svg .bf-t14 { font-size:14px; }
+}
+@media print {
+  .rot-page .boot-fig .bf-blk { break-inside:avoid; }
 }
 
 @media (max-width: 54rem) {
   .rot-page .rot-pair { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* four stages across need about 18rem each; below 72rem a stage column held only some 20 Latin characters a line */
-@media (max-width: 71.99rem) {
-  .rot-page .rot-chain { --rot-gap: 1.75rem; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
-
-  .rot-page .rot-chain > li + li::before {
-    inset: auto auto calc(100% + 3px) 1.6rem;
-    width: 0;
-    height: var(--rot-gap);
-    border-top: 0;
-    border-left: 2px solid var(--rot-accent);
-  }
-
-  .rot-page .rot-chain > li + li::after {
-    inset: auto auto calc(100% + 3px) calc(1.6rem - 4px);
-    border: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 7px solid var(--rot-accent);
-  }
 }
 
 /* ---------- Key ladder: level label on the left, a connector line running down between the levels ---------- */
@@ -467,7 +488,6 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
   .rot-page .rot-ladder { --rot-level-col: 4.5rem; }
   .rot-page .rot-ladder > li { column-gap: 0.7rem; }
   .rot-page .rot-pair-card { padding: 1.1rem 1rem; }
-  .rot-page .rot-chain > li { padding: 0.9rem 1rem 1rem; }
   .rot-page .rot-state-group { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
 
   .rot-page .rot-table th,
@@ -523,5 +543,5 @@ html body.rot-page main .paper-section[id] { scroll-margin-top: 0 !important; }
 
   .rot-page .rot-table-sticky :is(thead, tbody) th:first-child,
   .rot-page .rot-caption { position: static; width: auto; }
-  .rot-page :is(.rot-table tr, .rot-pair-card, .rot-chain > li) { break-inside: avoid; }
+  .rot-page :is(.rot-table tr, .rot-pair-card) { break-inside: avoid; }
 }

@@ -100,8 +100,16 @@
     });
     schedulePosition();
   }
-  document.querySelector('.state-lab-copy').setAttribute('aria-live', 'polite');
-  document.querySelector('.state-lab-copy').setAttribute('aria-atomic', 'true');
+  // 讀取路徑圖：三個階段同時可見，按鈕只移動醒目框。
+  const stateButtons = [...document.querySelectorAll('#stateMatrix button[data-phase]')];
+  const selectState = button => {
+    document.querySelector('#stateMatrix').dataset.phase = button.dataset.phase;
+    stateButtons.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+      item.closest('.sm-phase').classList.toggle('active', item === button);
+    });
+  };
+  stateButtons.forEach(button => button.addEventListener('click', () => selectState(button)));
   window.addEventListener('hub:language-change', localize);
   document.addEventListener('DOMContentLoaded', localize);
   localize();

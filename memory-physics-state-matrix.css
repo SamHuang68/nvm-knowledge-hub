@@ -1,0 +1,134 @@
+/* memory-physics.html 讀取路徑圖：斷電、狀態表達、電性讀取三階段並排。寬版為 4 欄表，窄版改為三張階段卡。
+   sm- 類別只給這張圖使用；除了目前階段的按鈕（aria-pressed 不受影響），底色一律用淺色；其他深色塊會被 literature-paper.js 換掉。 */
+
+.state-matrix { --ink:#18394f; --muted:#526579; --teal:#006667; --blue:#2f607f; --copper:#a77742; --copper-ink:#805423; --surface:#fff; --zone:#f1f6f7; --frame:#cfdee3; --focus:#267997; --sans-zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",Consolas,Menlo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace; }
+.state-matrix { margin:0; color:var(--ink); font:400 15px/1.65 var(--sans-zh); container-type:inline-size; }
+.state-matrix svg { display:block; width:100%; height:auto; }
+.state-matrix svg text { stroke:none; fill:var(--ink); font-family:var(--sans-zh); font-size:12.5px; font-weight:400; }
+.state-matrix svg .sm-b { font-weight:600; }
+.state-matrix svg .sm-mono { font-family:var(--mono); }
+.state-matrix .sm-ln { fill:none; stroke:var(--ink); stroke-width:1.5; stroke-linejoin:miter; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-legend { display:flex; flex-wrap:wrap; gap:6px 22px; margin:14px 0 0; padding:0; list-style:none; font-size:13px; line-height:1.5; }
+.state-matrix .sm-legend li { display:inline-flex; align-items:center; gap:8px; }
+.state-matrix .sm-legend svg { width:36px; height:18px; flex:none; }
+.state-matrix .sm-bound { margin:12px 0 0; font-size:13px; line-height:1.65; max-width:980px; text-wrap:pretty; }
+.state-matrix .sm-cw text { font-size:13px; }
+.state-matrix svg .sm-mono { font-family:var(--mono); }
+.state-matrix .sm-cw .sm-v { font-size:17px; }
+.state-matrix .sm-cn .sm-v { font-size:14px; }
+.state-matrix .sm-cn text { font-size:11.5px; }
+.state-matrix svg .sm-ct { fill:var(--teal); }
+.state-matrix svg .sm-cb { fill:var(--blue); }
+.state-matrix svg .sm-cc { fill:var(--copper-ink); }
+.state-matrix svg .sm-cm { fill:var(--muted); }
+.state-matrix .sm-tl { stroke:var(--teal); stroke-width:2.5; }
+.state-matrix .sm-tf { fill:var(--teal); }
+.state-matrix .sm-bl { stroke:var(--blue); }
+.state-matrix .sm-mt { stroke:#7f93a0; stroke-width:1.5; }
+.state-matrix .sm-dsh { stroke:#7f93a0; stroke-dasharray:5 4; }
+.state-matrix .sm-inv0 { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-inv0.sm-dsh { stroke:#7f93a0; }
+.state-matrix .sm-nd { fill:#e0efed; stroke:var(--teal); stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-nd0 { fill:var(--surface); stroke:#7f93a0; stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-pon { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; }
+.state-matrix .sm-poff { fill:var(--surface); stroke:#7f93a0; stroke-width:1.5; stroke-dasharray:5 4; }
+.state-matrix .sm-son { fill:var(--surface); stroke:var(--teal); stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-soff { fill:var(--surface); stroke:#7f93a0; stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-ref { fill:var(--surface); stroke:var(--blue); stroke-width:1.5; }
+.state-matrix .sm-ref0 { fill:var(--surface); stroke:#7f93a0; stroke-width:1.5; }
+.state-matrix .sm-cop { stroke:var(--copper); stroke-width:4; }
+.state-matrix .sm-cf { fill:var(--copper); }
+.state-matrix .sm-mg { fill:#7d9fbb; }
+.state-matrix .sm-mo { fill:#f3e2af; }
+.state-matrix .sm-ms { fill:#bed1e2; }
+.state-matrix .sm-lay { stroke-width:1; }
+.state-matrix .sm-fr { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.state-matrix .sm-path { fill:var(--teal); }
+.state-matrix .sm-hd { stroke:none; }
+.state-matrix .sm-nw { white-space:nowrap; }
+.state-matrix .sm-lab { display:grid; grid-template-columns:132px repeat(3,minmax(0,1fr)); grid-template-rows:auto auto auto auto; border:1px solid var(--frame); border-radius:4px; background:var(--surface); }
+.state-matrix .sm-phase { display:contents; }
+.state-matrix .sm-phase:nth-of-type(1)>* { grid-column:2; }
+.state-matrix .sm-phase:nth-of-type(2)>* { grid-column:3; }
+.state-matrix .sm-phase:nth-of-type(3)>* { grid-column:4; }
+.state-matrix .sm-phase>button { grid-row:1; }
+.state-matrix .sm-cell.sm-sram { grid-row:2; }
+.state-matrix .sm-cell.sm-af { grid-row:3; }
+.state-matrix .sm-copy { grid-row:4; }
+.state-matrix .sm-side { grid-column:1; display:flex; flex-direction:column; padding:16px 10px 0 14px; font-size:13px; line-height:1.45; }
+.state-matrix .sm-side.sm-sram { grid-row:2; }
+.state-matrix .sm-side.sm-af { grid-row:3; border-top:1px solid var(--frame); }
+.state-matrix .sm-side b { font-size:15px; font-weight:600; }
+.state-matrix .sm-side .sm-tag { margin-top:4px; }
+.state-matrix .sm-side p { margin:0; }
+.state-matrix .sm-so { margin-top:auto!important; height:44px; display:flex; align-items:center; }
+.state-matrix .sm-sp { height:42px; display:flex; align-items:center; }
+.state-matrix .sm-phase>button { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 14px; border:0; border-bottom:1px solid var(--frame); border-left:1px solid var(--frame); background:var(--zone); color:var(--ink); font:600 15px/1.4 var(--sans-zh); text-align:left; cursor:pointer; }
+.state-matrix .sm-phase>button i { font:600 13px/1 var(--mono); padding:4px 6px; border:1px solid var(--ink); border-radius:3px; background:var(--surface); }
+.state-matrix .sm-phase>button:hover { background:#e3ecf0; }
+.state-matrix .sm-phase.active>button { background:var(--ink); color:var(--surface); }
+.state-matrix .sm-phase.active>button i { color:var(--ink); }
+.state-matrix .sm-phase>button:focus-visible { outline:3px solid var(--focus); outline-offset:-5px; }
+.state-matrix .sm-phase.active>button:focus-visible { outline-color:#fff; }
+.state-matrix .sm-cell { position:relative; border-left:1px solid var(--frame); padding-top:10px; }
+.state-matrix .sm-cell.sm-af { border-top:1px solid var(--frame); }
+.state-matrix .sm-mname { display:none; }
+.state-matrix .sm-cn { display:none; }
+.state-matrix .sm-cw { padding:0 6px; }
+.state-matrix .sm-obs { height:44px; display:flex; align-items:center; justify-content:center; margin:4px 0 0 -1px; padding:0 10px; background:#d9ecea; border-block:1.5px solid var(--teal); color:var(--ink); text-align:center; line-height:1.3; }
+.state-matrix .sm-phy>.sm-sr, .state-matrix .sm-obs small { position:absolute; padding:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.state-matrix .sm-obs strong { font-size:14px; font-weight:600; }
+.state-matrix .sm-obs.sm-none { background:var(--surface); color:var(--ink); border:1.5px dashed #6f8593; margin:4px 6px 0 5px; height:44px; }
+/* 橫線代表斷電後仍在的物理來源；用偽元素畫，背景漸層會被 literature-paper.js 移除 */
+.state-matrix .sm-phy { position:relative; min-height:42px; margin-left:-1px; display:flex; align-items:center; justify-content:center; font-size:13px; }
+.state-matrix .sm-phy::before { content:""; position:absolute; inset:50% 0 auto; border-top:3px solid var(--ink); transform:translateY(-50%); }
+.state-matrix .sm-phy>span { position:relative; background:var(--surface); padding:0 10px; }
+.state-matrix .sm-copy { border-top:1px solid var(--frame); border-left:1px solid var(--frame); padding:14px 14px 16px; }
+.state-matrix .sm-copy h3 { margin:0 0 6px; font-size:15px; line-height:1.45; font-weight:600; }
+.state-matrix .sm-copy p { margin:0; font-size:13.5px; line-height:1.65; }
+.state-matrix .sm-phase.active .sm-cell::after, .state-matrix .sm-phase.active .sm-copy::after { content:""; position:absolute; inset:0; border:3px solid var(--ink); border-width:0 3px; pointer-events:none; z-index:2; }
+.state-matrix .sm-copy { position:relative; }
+.state-matrix .sm-phase.active .sm-copy::after { border-bottom-width:3px; }
+.state-matrix .sm-lt { fill:#d9ecea; stroke:var(--teal); stroke-width:1.5; }
+.state-matrix .sm-lz { fill:var(--surface); stroke:#6f8593; stroke-width:1.5; stroke-dasharray:5 4; }
+.state-matrix .sm-lp { stroke:var(--ink); stroke-width:3; fill:none; }
+@container (max-width:939px) {
+  .state-matrix .sm-lab { display:block; border:0; background:none; max-width:560px; }
+  .state-matrix .sm-side { display:none; }
+  .state-matrix .sm-phase { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; border:1px solid var(--frame); border-radius:4px; background:var(--surface); margin:0 0 14px; position:relative; }
+  .state-matrix .sm-phase:nth-of-type(n)>* { grid-column:auto; grid-row:auto; }
+  .state-matrix .sm-phase:nth-of-type(n)>button, .state-matrix .sm-phase:nth-of-type(n)>.sm-copy { grid-column:1/-1; }
+  .state-matrix .sm-phase>button, .state-matrix .sm-copy { border-left:0; }
+  .state-matrix .sm-cell.sm-sram { border-left:0; }
+  .state-matrix .sm-cell.sm-af { border-top:0; }
+  .state-matrix .sm-cw { display:none; }
+  .state-matrix .sm-cn { display:block; width:min(100%,190px); margin-inline:auto; }
+  .state-matrix .sm-cell { display:flex; flex-direction:column; padding-top:8px; }
+  .state-matrix .sm-mname { display:flex; flex-direction:column; margin:0 0 6px; padding:0 8px; font-size:13px; line-height:1.4; }
+  .state-matrix .sm-mname b { font-size:14px; font-weight:600; }
+  .state-matrix .sm-obs { flex-direction:column; height:auto; min-height:62px; flex:1; padding:6px 4px; margin:6px 0 0; }
+  .state-matrix .sm-obs small { position:static; width:auto; height:auto; overflow:visible; clip-path:none; white-space:normal; font-size:12px; }
+  .state-matrix .sm-obs strong { font-size:13.5px; }
+  .state-matrix .sm-obs.sm-none { margin:6px 5px 0; height:auto; }
+  .state-matrix .sm-phy { margin:0; min-height:34px; font-size:12px; }
+  .state-matrix .sm-phy>span { padding:0 5px; }
+  .state-matrix .sm-phase.active .sm-cell::after, .state-matrix .sm-phase.active .sm-copy::after { content:none; }
+  .state-matrix .sm-phase.active::after { content:""; position:absolute; inset:-1px; border:3px solid var(--ink); border-radius:4px; pointer-events:none; }
+}
+/* 320 px 手機：兩種記憶體改為上下排，圖內文字才不會小於 11 px */
+@container (max-width:279px) {
+  .state-matrix .sm-phase { grid-template-columns:1fr; }
+  .state-matrix .sm-cn { width:160px; }
+  .state-matrix .sm-cell.sm-af { border-left:0; border-top:1px solid var(--frame); }
+}
+@media (forced-colors:active) {
+  .state-matrix { --ink:CanvasText; --muted:CanvasText; --teal:CanvasText; --blue:CanvasText; --copper:CanvasText; --copper-ink:CanvasText; --surface:Canvas; --zone:Canvas; --frame:CanvasText; }
+  .state-matrix .sm-obs { border:3px solid CanvasText; color:CanvasText; }
+  .state-matrix .sm-obs.sm-none { border:1.5px dashed CanvasText; }
+  .state-matrix .sm-phase.active>button { outline:3px solid Highlight; outline-offset:-3px; color:CanvasText; }
+  .state-matrix .sm-mg, .state-matrix .sm-mo, .state-matrix .sm-ms, .state-matrix .sm-nd { fill:Canvas; }
+}
+@media print {
+  .state-matrix .sm-phase { break-inside:avoid; }
+  .state-matrix .sm-obs, .state-matrix .sm-phy { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
