@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "29d6c8ee17b639599b92-106e6f34",
+  "version": "bef0e4bb334405c2b074-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -371,7 +371,7 @@ self.NVMOfflineManifest = {
     "tddb-weibull-simulator.js": "9a4e24603faa8f629624caa9738de8707f7a6291908e893fca63593ee9d41a78",
     "teaching-model-shared.js": "2fd0e354fcb57fecd742ee9c946f907a06830a91c0b6df35ef1c2f765e7211e4",
     "technology-comparison-figures.css": "bb2edd11ed0e27a2c30d59635c4cee19a1aa6fd8297e6da113aed2c5f0877988",
-    "technology-comparison.html": "1316f8bfdfb7444dcdc1217b67f3375418ad6c443b6fa8f7a7394595c9f2c636",
+    "technology-comparison.html": "b41f5170e298f62ca6aed726b938f8fac3cda1619ec485b9daca7872b6aac11f",
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "fe61d23beef7b20ba32904ae9d0a2dc4276798d06463defab61e16f32707295f",
