@@ -1212,12 +1212,7 @@
     .physics-svg path,
     .physics-svg rect,
     .physics-svg polygon,
-    .physics-svg circle,
-    .pipeline-flow-svg line,
-    .pipeline-flow-svg path,
-    .pipeline-flow-svg rect,
-    .pipeline-flow-svg polygon,
-    .pipeline-flow-svg circle {
+    .physics-svg circle {
       vector-effect: non-scaling-stroke !important;
     }
 
@@ -1410,20 +1405,6 @@
     }
 
     /* 10. Section 6: 決策簽核管線 (Decision Pipeline) */
-    .pipeline-flow-wrap {
-      width: 100% !important;
-      margin: 1.25rem 0 2rem !important;
-      background: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      border-radius: 12px !important;
-      overflow: hidden !important;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
-    }
-    .pipeline-flow-svg {
-      display: block !important;
-      width: 100% !important;
-      height: auto !important;
-    }
     .pipeline-step-grid {
       display: grid !important;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
@@ -2065,7 +2046,7 @@
 [data-hub-pick].hub-pick-ready:not(.is-all) > .rm-card.is-picked :is(.rm-principle, .rm-details-list) { max-width: 88ch; }
 [data-hub-pick].hub-pick-ready:not(.is-all) > .foundry-card.is-picked > .foundry-node-tiles { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important; align-items: start; }
 [data-hub-pick].hub-pick-ready:not(.is-all) > :is(#rm-single, #rm-redundant, #rm-differential, #rm-diff-red)[hidden] { border-top: 0 !important; }
-</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --></head>
+</style><!-- hub-shared-styles:tail:start --><link rel="stylesheet" href="global-search.css?v=20260929-v5" data-hub-shared-style="global-search.css"><link rel="stylesheet" href="hub-story-maps.css?v=20260929-v5" data-hub-shared-style="hub-story-maps.css"><link rel="stylesheet" href="literature-editorial.css?v=20261102-p2" data-hub-shared-style="literature-editorial.css"><link rel="stylesheet" href="global-reading-system.css?v=20261209-theme" data-hub-shared-style="global-reading-system.css"><link rel="stylesheet" href="chapter-lens.css?v=20260929-v5" data-hub-shared-style="chapter-lens.css"><!-- hub-shared-styles:tail:end --><link rel="stylesheet" href="technology-comparison-figures.css"></head>
 <body class="specialty-page hub-literature-paper" data-pov-contract-id="POV-NVM-WEB-2026-08-29" data-pov-scope-id="POV-NVM-HUB-NEUTRAL-2026-08-29" data-artifact-mode="neutral-editorial" data-accountable-owner-key="sam-huang">
   <a class="skip-link" href="#main-content">
     <span data-lang="zh">跳至主要內容</span>
@@ -4170,84 +4151,42 @@
           <div class="formula-box-math" data-math-latex="J_{\text{FN}} = A_{\text{FN}} \cdot E_{\text{ox}}^2 \cdot \exp\left(-\frac{B_{\text{FN}}}{E_{\text{ox}}}\right)" aria-label="Equation: J_FN = A_FN * E_ox^2 * exp(-B_FN / E_ox)" data-aria-en="Equation: J_FN = A_FN * E_ox^2 * exp(-B_FN / E_ox)" data-aria-zh="方程式：J_FN = A_FN * E_ox^2 * exp(-B_FN / E_ox)">
             <em>J</em><sub>FN</sub> = <em>A</em><sub>FN</sub> · <em>E</em><sub>ox</sub><sup>2</sup> · exp(−<em>B</em><sub>FN</sub> / <em>E</em><sub>ox</sub>)
           </div>
-          <div class="physics-svg-wrap hub-swipe" style="--swipe-w:760px">
-            <svg class="physics-svg" viewBox="0 0 480 150" role="img" aria-label="Fowler-Nordheim Tunneling and 4-Stage Filament Breakdown Diagram" data-aria-en="Fowler-Nordheim Tunneling and 4-Stage Filament Breakdown Diagram" data-aria-zh="FN 穿隧與四階段局域矽微絲擊穿物理圖解">
-              <rect x="0" y="0" width="480" height="150" fill="#ffffff" rx="6"/>
-
-              <!-- LEFT: ENERGY BAND & FN TUNNELING -->
-              <text x="14" y="16" fill="#0f172a" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">A · FN TUNNELING (TRIANGULAR BARRIER)</tspan><tspan data-lang="zh">A · FN 穿隧（三角位障）</tspan></text>
-
-              <rect x="14" y="24" width="52" height="98" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-              <text x="40" y="98" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">Poly Gate</tspan><tspan data-lang="zh">多晶矽閘極</tspan></text>
-
-              <rect x="68" y="24" width="76" height="98" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3 2"/>
-              <text x="106" y="34" text-anchor="middle" fill="#0284c7" font-size="7" font-weight="700"><tspan data-lang="en">SiO2 Oxide (tox)</tspan><tspan data-lang="zh">SiO2 氧化層（tox）</tspan></text>
-
-              <rect x="146" y="24" width="72" height="98" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-              <text x="182" y="75" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">Si Substrate</tspan><tspan data-lang="zh">Si 基板</tspan></text>
-
-              <!-- Poly side Ec flat at y=58 -->
-              <line x1="20" y1="58" x2="68" y2="58" stroke="#d97706" stroke-width="1.5"/>
-              <text x="18" y="68" fill="#b45309" font-size="6.6" font-weight="700">Ec (Poly)</text>
-
-              <!-- Oxide Barrier Top: tilts steeply to y=106 at x=146 -->
-              <polygon points="68,36 146,106 146,118 68,118" fill="rgba(245, 158, 11, 0.12)"/>
-              <line x1="68" y1="36" x2="146" y2="106" stroke="#d97706" stroke-width="1.8"/>
-
-              <!-- Barrier height ΦB label -->
-              <line x1="64" y1="58" x2="64" y2="36" stroke="#0284c7" stroke-width="1.2"/>
-              <text x="61" y="46" text-anchor="end" fill="#0284c7" font-size="6.4" font-weight="700">&Phi;B=3.15eV</text>
-
-              <!-- Effective tunneling distance xt -->
-              <line x1="68" y1="58" x2="92" y2="58" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 1"/>
-              <text x="80" y="68" text-anchor="middle" fill="#047857" font-size="6.5" font-weight="700">xt=&Phi;B/(qEox)</text>
-
-              <!-- Electron wavepacket tunneling through barrier -->
-              <path d="M 46 58 Q 58 54 68 58 Q 80 60 92 58" fill="none" stroke="#0284c7" stroke-width="1.5"/>
-              <circle cx="50" cy="58" r="2.5" fill="#0284c7"/>
-              <path d="M 92 58 L 152 58" fill="none" stroke="#059669" stroke-width="1.5"/>
-              <polygon points="150,55 155,58 150,61" fill="#059669"/>
-              <text x="158" y="61" fill="#047857" font-size="7.5" font-weight="800">J_FN</text>
-
-              <text x="14" y="136" fill="#475569" font-size="6.5" font-weight="600">Direct (tox &le; 3nm) vs FN (Vox &gt; &Phi;B/q) Triangular</text>
-
-              <line x1="228" y1="12" x2="228" y2="138" stroke="#cbd5e1" stroke-width="1"/>
-
-              <!-- RIGHT: 4-STAGE FILAMENT PERCOLATION -->
-              <text x="238" y="16" fill="#0f172a" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">B · 4-STAGE RECRYSTALLIZED SILICON FILAMENT</tspan><tspan data-lang="zh">B · 再結晶矽細絲的四個階段</tspan></text>
-
-              <rect x="238" y="26" width="106" height="36" rx="4" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
-              <text x="244" y="39" fill="#0369a1" font-size="7.2" font-weight="700"><tspan data-lang="en">1. Stress &amp; Traps</tspan><tspan data-lang="zh">1. 應力與陷阱</tspan></text>
-              <text x="244" y="50" fill="#334155" font-size="6.5" font-weight="500"><tspan data-lang="en">Oxygen vacancy defects</tspan><tspan data-lang="zh">氧空缺缺陷</tspan></text>
-              <text x="244" y="58" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">E' centers accumulation</tspan><tspan data-lang="zh">E' 中心累積</tspan></text>
-
-              <path d="M 344 44 L 356 44" fill="none" stroke="#d97706" stroke-width="1.4"/>
-              <polygon points="354,41 358,44 354,47" fill="#d97706"/>
-
-              <rect x="360" y="26" width="106" height="36" rx="4" fill="#fffbeb" stroke="#fed7aa" stroke-width="1.2"/>
-              <text x="366" y="39" fill="#b45309" font-size="7.2" font-weight="700"><tspan data-lang="en">2. Percolation (SBD)</tspan><tspan data-lang="zh">2. 滲流（SBD）</tspan></text>
-              <text x="366" y="50" fill="#334155" font-size="6.5" font-weight="600">N_bd &approx; 10^19~10^20 cm&minus;3</text>
-              <text x="366" y="58" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">Soft breakdown onset</tspan><tspan data-lang="zh">軟擊穿起始</tspan></text>
-
-              <rect x="238" y="72" width="106" height="38" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-              <text x="244" y="85" fill="#b91c1c" font-size="7.2" font-weight="700"><tspan data-lang="en">3. Thermal Runaway</tspan><tspan data-lang="zh">3. 熱失控</tspan></text>
-              <text x="244" y="96" fill="#334155" font-size="6.5" font-weight="600">Local T &gt; 1400&deg;C (HBD)</text>
-              <text x="244" y="105" fill="#dc2626" font-size="6" font-weight="500"><tspan data-lang="en">Molten Si atom migration</tspan><tspan data-lang="zh">熔融 Si 原子遷移</tspan></text>
-
-              <path d="M 344 91 L 356 91" fill="none" stroke="#059669" stroke-width="1.4"/>
-              <polygon points="354,88 358,91 354,94" fill="#059669"/>
-
-              <rect x="360" y="72" width="106" height="38" rx="4" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
-              <text x="366" y="85" fill="#047857" font-size="7.2" font-weight="700"><tspan data-lang="en">4. Recrystallized Si</tspan><tspan data-lang="zh">4. 再結晶 Si</tspan></text>
-              <text x="366" y="96" fill="#334155" font-size="6.5" font-weight="600">&empty; 5~10nm Si Filament</text>
-              <text x="366" y="105" fill="#059669" font-size="6" font-weight="500"><tspan data-lang="en">Permanent Phase Change</tspan><tspan data-lang="zh">永久相變</tspan></text>
-
-              <rect x="238" y="118" width="228" height="20" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-              <text x="246" y="131.5" fill="#dc2626" font-size="7" font-weight="700">HRS &gt;10^11 &Omega;</text>
-              <text x="316" y="131.5" fill="#475569" font-size="7" font-weight="600">&rarr; Irreversible &rarr;</text>
-              <text x="394" y="131.5" fill="#047857" font-size="7" font-weight="700">LRS &approx; 10^2 &Omega; (Ohmic)</text>
-            </svg>
-          </div>
+          <figure class="tb-fig" aria-labelledby="tb-title">
+<div class="tb-in">
+<p class="tb-title" id="tb-title"><span data-lang="zh">強電場削薄位障讓電子穿隧，<span class="tb-nb">陷阱連通後</span><span class="tb-nb">留下永久的矽細絲</span></span><span data-lang="en">A strong field thins the barrier so electrons tunnel; linked traps leave a permanent silicon filament</span></p>
+<div class="tb-a">
+<p class="tb-ph"><b>A</b><span data-lang="zh">氧化層壓降決定位障形狀</span><span data-lang="en">Oxide voltage sets the barrier shape</span></p>
+<div class="tb-pair">
+<div class="tb-p1"><p class="tb-bh"><b><span data-lang="zh">直接穿隧（梯形位障）</span><span data-lang="en">Direct tunneling (trapezoidal barrier)</span></b><span><span data-lang="zh"><span class="tb-nb"><em>V</em><sub>ox</sub> &lt; Φ<sub>B</sub>/<em>q</em>（約 3.15 V）</span>，且 <span class="tb-nb"><em>t</em><sub>ox</sub> ≤ 3.0 nm</span></span><span data-lang="en"><span class="tb-nb"><em>V</em><sub>ox</sub> &lt; Φ<sub>B</sub>/<em>q</em> (~3.15 V)</span>, <span class="tb-nb"><em>t</em><sub>ox</sub> ≤ 3.0 nm</span></span></span></p>
+<svg data-engineering-palette class="tb-band tb-w" viewBox="0 0 530 264" role="img" aria-label="Trapezoidal barrier: the oxide voltage does not bring the oxide conduction band down to the electron energy, so the electron crosses the whole oxide thickness" data-aria-en="Trapezoidal barrier: the oxide voltage does not bring the oxide conduction band down to the electron energy, so the electron crosses the whole oxide thickness" data-aria-zh="梯形位障：氧化層壓降不足以讓氧化層傳導帶降到電子能量，電子須穿過整層氧化層"><path d="M0 0H146V208H0Z" class="tb-zg"/><path d="M146 0H360V208H146Z" class="tb-zo"/><path d="M360 0H530V208H360Z" class="tb-zs"/><path d="M146 78V22L360 50V78Z" class="tb-bar"/><path d="M360 78H530" class="tb-ref"/><path d="M0 78H146V22L360 50V106H530" class="tb-edge"/><path d="M129 22h8M129 75h8M133 22V75" class="tb-dim"/><text x="123" y="53" class="tb-t tb-b" text-anchor="end"><tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> = 3.15 eV</text><text x="8" y="97" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（多晶矽）</text><text x="8" y="97" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Poly)</text><path d="M510 78h8M510 106h8M514 78V106" class="tb-cop"/><text x="506" y="97" class="tb-t tb-b tb-cc" text-anchor="end"><tspan class="tb-i">q</tspan><tspan class="tb-i">V</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="370" y="124" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Si 基板）</text><text x="370" y="124" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Si substrate)</text><text x="113" y="102" class="tb-t tb-ce tb-b" text-anchor="middle" data-lang="zh">電子</text><text x="108" y="102" class="tb-t tb-ce tb-b" text-anchor="middle" data-lang="en">Electron</text><text x="253" y="65" class="tb-t " text-anchor="middle" data-lang="zh">位障</text><text x="253" y="65" class="tb-t " text-anchor="middle" data-lang="en">Barrier</text><path d="M108 78H395" class="tb-tun"/><path d="M404 78L391 72V84Z" class="tb-eh"/><text x="372" y="65" class="tb-t tb-b tb-ce" data-lang="zh">直接到達基板</text><text x="372" y="65" class="tb-t tb-b tb-ce" data-lang="en">Reaches the substrate</text><circle cx="360" cy="78" r="4.5" class="tb-exit"/><circle cx="108" cy="78" r="8" class="tb-elec"/><path d="M104 78h8" class="tb-minus"/><rect x="0" y="208" width="146" height="26" class="tb-g"/><rect x="146" y="208" width="214" height="26" class="tb-o"/><rect x="360" y="208" width="170" height="26" class="tb-s"/><text x="73" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">多晶矽閘極</text><text x="73" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Poly gate</text><text x="253" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> 氧化層（<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>）</text><text x="253" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> oxide (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="445" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si 基板</text><text x="445" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si substrate</text><path d="M146 247v10M360 247v10M146 252H360" class="tb-dist"/><text x="137" y="256.5" class="tb-t tb-b tb-ce" text-anchor="end" data-lang="zh">穿隧距離</text><text x="137" y="256.5" class="tb-t tb-b tb-ce" text-anchor="end" data-lang="en">Tunnel distance</text><text x="370" y="256.5" class="tb-t tb-b tb-ce">= <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+<svg data-engineering-palette class="tb-band tb-n" viewBox="0 0 224 229" role="img" aria-label="Trapezoidal barrier: the oxide voltage does not bring the oxide conduction band down to the electron energy, so the electron crosses the whole oxide thickness" data-aria-en="Trapezoidal barrier: the oxide voltage does not bring the oxide conduction band down to the electron energy, so the electron crosses the whole oxide thickness" data-aria-zh="梯形位障：氧化層壓降不足以讓氧化層傳導帶降到電子能量，電子須穿過整層氧化層"><path d="M0 0H64V142H0Z" class="tb-zg"/><path d="M64 0H151V142H64Z" class="tb-zo"/><path d="M151 0H224V142H151Z" class="tb-zs"/><path d="M64 78V22L151 50V78Z" class="tb-bar"/><path d="M151 78H224" class="tb-ref"/><path d="M0 78H64V22L151 50V106H224" class="tb-edge"/><path d="M52 22h8M52 75h8M56 22V75" class="tb-dim"/><text x="49" y="33" class="tb-t tb-b" text-anchor="end"><tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> =</text><text x="49" y="52" class="tb-t tb-b" text-anchor="end">3.15 eV</text><text x="2" y="97" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Poly）</text><text x="2" y="97" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Poly)</text><path d="M211 78h8M211 106h8M215 78V106" class="tb-cop"/><text x="207" y="97" class="tb-t tb-b tb-cc" text-anchor="end"><tspan class="tb-i">q</tspan><tspan class="tb-i">V</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="159" y="124" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Si）</text><text x="159" y="124" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Si)</text><text x="32" y="71" class="tb-t tb-ce tb-b" text-anchor="end" data-lang="zh">電子</text><text x="32" y="71" class="tb-t tb-ce tb-b" text-anchor="end" data-lang="en">e⁻</text><path d="M45 78H179" class="tb-tun"/><path d="M188 78L175 72V84Z" class="tb-eh"/><text x="157" y="65" class="tb-t tb-b tb-ce" data-lang="zh">到達基板</text><text x="157" y="65" class="tb-t tb-b tb-ce" data-lang="en">Into Si</text><circle cx="151" cy="78" r="4.5" class="tb-exit"/><circle cx="45" cy="78" r="8" class="tb-elec"/><path d="M41 78h8" class="tb-minus"/><rect x="0" y="142" width="64" height="44" class="tb-g"/><rect x="64" y="142" width="87" height="44" class="tb-o"/><rect x="151" y="142" width="73" height="44" class="tb-s"/><text x="32" y="159" class="tb-t tb-b" text-anchor="middle" data-lang="zh">多晶矽</text><text x="32" y="178" class="tb-t tb-b" text-anchor="middle" data-lang="zh">閘極</text><text x="32" y="159" class="tb-t tb-b" text-anchor="middle" data-lang="en">Poly</text><text x="32" y="178" class="tb-t tb-b" text-anchor="middle" data-lang="en">gate</text><text x="107.5" y="159" class="tb-t tb-b" text-anchor="middle">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="107.5" y="178" class="tb-t tb-b" text-anchor="middle" data-lang="zh">氧化層 (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="107.5" y="178" class="tb-t tb-b" text-anchor="middle" data-lang="en">oxide (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="187.5" y="169" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si 基板</text><text x="187.5" y="159" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si</text><text x="187.5" y="178" class="tb-t tb-b" text-anchor="middle" data-lang="en">substrate</text><path d="M64 194v10M151 194v10M64 199H151" class="tb-dist"/><text x="64" y="221" class="tb-t tb-b tb-ce" data-lang="zh">穿隧距離 = <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="64" y="221" class="tb-t tb-b tb-ce" data-lang="en">Tunnel distance = <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg></div>
+<div class="tb-p2"><p class="tb-bh"><b><span data-lang="zh">FN 穿隧（三角位障）</span><span data-lang="en">FN tunneling (triangular barrier)</span></b><span><span data-lang="zh"><span class="tb-nb"><em>V</em><sub>ox</sub> &gt; Φ<sub>B</sub>/<em>q</em></span></span><span data-lang="en"><span class="tb-nb"><em>V</em><sub>ox</sub> &gt; Φ<sub>B</sub>/<em>q</em></span></span></span></p>
+<svg data-engineering-palette class="tb-band tb-w" viewBox="0 0 530 264" role="img" aria-label="Triangular barrier: the electron leaves the poly conduction band at constant energy, exits after x_t inside the oxide, enters the oxide conduction band and moves on to the silicon substrate as J_FN" data-aria-en="Triangular barrier: the electron leaves the poly conduction band at constant energy, exits after x_t inside the oxide, enters the oxide conduction band and moves on to the silicon substrate as J_FN" data-aria-zh="三角位障：電子以固定能量穿過 x_t 後，在氧化層中途進入傳導帶，再往 Si 基板移動，形成 J_FN"><path d="M0 0H146V208H0Z" class="tb-zg"/><path d="M146 0H360V208H146Z" class="tb-zo"/><path d="M360 0H530V208H360Z" class="tb-zs"/><path d="M146 78V22L265.8 78Z" class="tb-bar"/><path d="M265.8 78H530" class="tb-ref"/><path d="M0 78H146V22L360 122V178H530" class="tb-edge"/><path d="M129 22h8M129 75h8M133 22V75" class="tb-dim"/><text x="123" y="53" class="tb-t tb-b" text-anchor="end"><tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> = 3.15 eV</text><text x="8" y="97" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（多晶矽）</text><text x="8" y="97" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Poly)</text><path d="M510 78h8M510 178h8M514 78V178" class="tb-cop"/><text x="506" y="142" class="tb-t tb-b tb-cc" text-anchor="end"><tspan class="tb-i">q</tspan><tspan class="tb-i">V</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="370" y="196" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Si 基板）</text><text x="370" y="196" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Si substrate)</text><text x="113" y="102" class="tb-t tb-ce tb-b" text-anchor="middle" data-lang="zh">電子</text><text x="108" y="102" class="tb-t tb-ce tb-b" text-anchor="middle" data-lang="en">Electron</text><text x="155" y="69" class="tb-t " data-lang="zh">位障</text><text x="155" y="69" class="tb-t " data-lang="en">Barrier</text><path d="M108 78H260.8" class="tb-tun"/><path d="M270.7 79.1L393.2 106.4" class="tb-run"/><path d="M402 108.4L389.1 111.1L391.5 100.4Z" class="tb-eh"/><text x="412" y="113.4" class="tb-t tb-b tb-ce"><tspan class="tb-i">J</tspan><tspan class="tb-sb" dy="3.5">FN</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="273.8" y="65" class="tb-t tb-b tb-ce" data-lang="zh">穿隧出口：進入氧化層傳導帶</text><text x="273.8" y="65" class="tb-t tb-b tb-ce" data-lang="en">Exit: enters oxide conduction band</text><circle cx="265.8" cy="78" r="4.5" class="tb-exit"/><circle cx="108" cy="78" r="8" class="tb-elec"/><path d="M104 78h8" class="tb-minus"/><rect x="0" y="208" width="146" height="26" class="tb-g"/><rect x="146" y="208" width="214" height="26" class="tb-o"/><rect x="360" y="208" width="170" height="26" class="tb-s"/><text x="73" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">多晶矽閘極</text><text x="73" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Poly gate</text><text x="253" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> 氧化層（<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>）</text><text x="253" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan> oxide (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="445" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si 基板</text><text x="445" y="226" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si substrate</text><path d="M146 247v10M265.8 247v10M146 252H265.8" class="tb-dist"/><path d="M265.8 84V208" class="tb-drop"/><text x="137" y="256.5" class="tb-t tb-b tb-ce" text-anchor="end" data-lang="zh">穿隧距離</text><text x="137" y="256.5" class="tb-t tb-b tb-ce" text-anchor="end" data-lang="en">Tunnel distance</text><text x="275.8" y="256.5" class="tb-t tb-b tb-ce" data-lang="zh"><tspan class="tb-i">x</tspan><tspan class="tb-sb" dy="3.5">t</tspan><tspan dy="-3.5">&#8203;</tspan> = <tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> / (<tspan class="tb-i">q</tspan><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)，短於 <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="275.8" y="256.5" class="tb-t tb-b tb-ce" data-lang="en"><tspan class="tb-i">x</tspan><tspan class="tb-sb" dy="3.5">t</tspan><tspan dy="-3.5">&#8203;</tspan> = <tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> / (<tspan class="tb-i">q</tspan><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>), shorter than <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg>
+<svg data-engineering-palette class="tb-band tb-n" viewBox="0 0 224 327" role="img" aria-label="Triangular barrier: the electron leaves the poly conduction band at constant energy, exits after x_t inside the oxide, enters the oxide conduction band and moves on to the silicon substrate as J_FN" data-aria-en="Triangular barrier: the electron leaves the poly conduction band at constant energy, exits after x_t inside the oxide, enters the oxide conduction band and moves on to the silicon substrate as J_FN" data-aria-zh="三角位障：電子以固定能量穿過 x_t 後，在氧化層中途進入傳導帶，再往 Si 基板移動，形成 J_FN"><path d="M0 0H64V204H0Z" class="tb-zg"/><path d="M64 0H151V204H64Z" class="tb-zo"/><path d="M151 0H224V204H151Z" class="tb-zs"/><path d="M64 78V22L112.7 78Z" class="tb-bar"/><path d="M112.7 78H224" class="tb-ref"/><path d="M0 78H64V22L151 122V178H224" class="tb-edge"/><path d="M52 22h8M52 75h8M56 22V75" class="tb-dim"/><text x="49" y="33" class="tb-t tb-b" text-anchor="end"><tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> =</text><text x="49" y="52" class="tb-t tb-b" text-anchor="end">3.15 eV</text><text x="2" y="97" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Poly）</text><text x="2" y="97" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Poly)</text><path d="M211 78h8M211 178h8M215 78V178" class="tb-cop"/><text x="207" y="150" class="tb-t tb-b tb-cc" text-anchor="end"><tspan class="tb-i">q</tspan><tspan class="tb-i">V</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="159" y="196" class="tb-t tb-m1" data-lang="zh"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan>（Si）</text><text x="159" y="196" class="tb-t tb-m1" data-lang="en"><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">C</tspan><tspan dy="-3.5">&#8203;</tspan> (Si)</text><text x="32" y="71" class="tb-t tb-ce tb-b" text-anchor="end" data-lang="zh">電子</text><text x="32" y="71" class="tb-t tb-ce tb-b" text-anchor="end" data-lang="en">e⁻</text><path d="M45 78H107.7" class="tb-tun"/><path d="M117.3 79.9L169.7 101.8" class="tb-run"/><path d="M178 105.3L164.8 105.7L169 95.6Z" class="tb-eh"/><text x="182" y="110.3" class="tb-t tb-b tb-ce"><tspan class="tb-i">J</tspan><tspan class="tb-sb" dy="3.5">FN</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="116.7" y="33" class="tb-t tb-b tb-ce" data-lang="zh">穿隧出口</text><text x="116.7" y="50" class="tb-t tb-ce" data-lang="zh">進入氧化層</text><text x="116.7" y="67" class="tb-t tb-ce" data-lang="zh">傳導帶</text><text x="116.7" y="33" class="tb-t tb-b tb-ce" data-lang="en">Tunnel exit</text><text x="116.7" y="50" class="tb-t tb-ce" data-lang="en">enters oxide</text><text x="116.7" y="67" class="tb-t tb-ce" data-lang="en">conduction band</text><circle cx="112.7" cy="78" r="4.5" class="tb-exit"/><circle cx="45" cy="78" r="8" class="tb-elec"/><path d="M41 78h8" class="tb-minus"/><rect x="0" y="204" width="64" height="44" class="tb-g"/><rect x="64" y="204" width="87" height="44" class="tb-o"/><rect x="151" y="204" width="73" height="44" class="tb-s"/><text x="32" y="221" class="tb-t tb-b" text-anchor="middle" data-lang="zh">多晶矽</text><text x="32" y="240" class="tb-t tb-b" text-anchor="middle" data-lang="zh">閘極</text><text x="32" y="221" class="tb-t tb-b" text-anchor="middle" data-lang="en">Poly</text><text x="32" y="240" class="tb-t tb-b" text-anchor="middle" data-lang="en">gate</text><text x="107.5" y="221" class="tb-t tb-b" text-anchor="middle">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="107.5" y="240" class="tb-t tb-b" text-anchor="middle" data-lang="zh">氧化層 (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="107.5" y="240" class="tb-t tb-b" text-anchor="middle" data-lang="en">oxide (<tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="187.5" y="231" class="tb-t tb-b" text-anchor="middle" data-lang="zh">Si 基板</text><text x="187.5" y="221" class="tb-t tb-b" text-anchor="middle" data-lang="en">Si</text><text x="187.5" y="240" class="tb-t tb-b" text-anchor="middle" data-lang="en">substrate</text><path d="M64 256v10M112.7 256v10M64 261H112.7" class="tb-dist"/><path d="M112.7 84V204" class="tb-drop"/><text x="64" y="283" class="tb-t tb-b tb-ce" data-lang="zh">穿隧距離</text><text x="64" y="283" class="tb-t tb-b tb-ce" data-lang="en">Tunnel distance</text><text x="64" y="301" class="tb-t tb-b tb-ce"><tspan class="tb-i">x</tspan><tspan class="tb-sb" dy="3.5">t</tspan><tspan dy="-3.5">&#8203;</tspan> = <tspan>Φ</tspan><tspan class="tb-sb" dy="3.5">B</tspan><tspan dy="-3.5">&#8203;</tspan> / (<tspan class="tb-i">q</tspan><tspan class="tb-i">E</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan>)</text><text x="64" y="319" class="tb-t " data-lang="zh">短於 <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="64" y="319" class="tb-t " data-lang="en">shorter than <tspan class="tb-i">t</tspan><tspan class="tb-sb" dy="3.5">ox</tspan><tspan dy="-3.5">&#8203;</tspan></text></svg></div>
+</div>
+</div>
+<div class="tb-b2">
+<p class="tb-ph"><b>B</b><span data-lang="zh">再結晶矽細絲的四個階段</span><span data-lang="en">Four stages of the recrystallized silicon filament</span></p>
+<div class="tb-bd">
+<ol class="tb-stages">
+<li class="tb-st"><p class="tb-sh"><i aria-hidden="true">1</i><b><span data-lang="zh">應力與陷阱</span><span data-lang="en">Stress &amp; traps</span></b></p><svg data-engineering-palette class="tb-sec" viewBox="0 0 212 124" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Stage 1: scattered, unconnected traps in the oxide" data-aria-en="Stage 1: scattered, unconnected traps in the oxide" data-aria-zh="階段 1：氧化層內只有零星、互不相連的陷阱"><rect x="0" y="0" width="212" height="32" class="tb-g0"/><rect x="0" y="32" width="212" height="60" class="tb-o0"/><rect x="0" y="92" width="212" height="32" class="tb-s0"/><circle cx="62" cy="47" r="5.5" class="tb-trap"/><circle cx="150" cy="43" r="5.5" class="tb-trap"/><circle cx="88" cy="66" r="5.5" class="tb-trap"/><circle cx="170" cy="60" r="5.5" class="tb-trap"/><circle cx="66" cy="80" r="5.5" class="tb-trap"/><circle cx="142" cy="79" r="5.5" class="tb-trap"/><circle cx="175" cy="82" r="5.5" class="tb-trap"/><path d="M112 58L94.5 63.6" class="tb-ld"/><text x="115" y="62" class="tb-t tb-b" data-lang="zh">陷阱</text><text x="115" y="62" class="tb-t tb-b" data-lang="en">Trap</text><path d="M0 32H212M0 92H212" class="tb-if"/><text x="9" y="21" class="tb-t tb-b" data-lang="zh">多晶矽閘極</text><text x="9" y="21" class="tb-t tb-b" data-lang="en">Poly gate</text><text x="9" y="66" class="tb-t tb-b">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="9" y="113" class="tb-t tb-b" data-lang="zh">Si 基板</text><text x="9" y="113" class="tb-t tb-b" data-lang="en">Si substrate</text></svg><div class="tb-tx"><b><span data-lang="zh">氧空缺缺陷</span><span data-lang="en">Oxygen vacancy defects</span></b><div><span data-lang="zh">E' 中心累積</span><span data-lang="en">E' centers accumulation</span></div></div></li>
+<li class="tb-ar"><svg data-engineering-palette class="tb-h" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M-3000 7H-10"/><path class="tb-tip" d="M0 7L-13 1V13Z"/></svg></svg><svg data-engineering-palette class="tb-v" aria-hidden="true" focusable="false"><svg y="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M7 -3000V-10"/><path class="tb-tip" d="M7 0L1 -13H13Z"/></svg></svg><span><span data-lang="zh">陷阱連通</span><span data-lang="en">Traps link up</span></span></li>
+<li class="tb-st"><p class="tb-sh"><i aria-hidden="true">2</i><b><span data-lang="zh">滲流（SBD）</span><span data-lang="en">Percolation (SBD)</span></b></p><svg data-engineering-palette class="tb-sec" viewBox="0 0 212 124" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Stage 2: more traps; one chain links gate to substrate" data-aria-en="Stage 2: more traps; one chain links gate to substrate" data-aria-zh="階段 2：陷阱增多，其中一串從閘極連到基板"><rect x="0" y="0" width="212" height="32" class="tb-g0"/><rect x="0" y="32" width="212" height="60" class="tb-o0"/><rect x="0" y="92" width="212" height="32" class="tb-s0"/><circle cx="62" cy="47" r="5.5" class="tb-trap"/><circle cx="146" cy="43" r="5.5" class="tb-trap"/><circle cx="84" cy="63" r="5.5" class="tb-trap"/><circle cx="165" cy="62" r="5.5" class="tb-trap"/><circle cx="60" cy="80" r="5.5" class="tb-trap"/><circle cx="140" cy="79" r="5.5" class="tb-trap"/><circle cx="176" cy="80" r="5.5" class="tb-trap"/><circle cx="88" cy="83" r="5.5" class="tb-trap"/><circle cx="150" cy="61" r="5.5" class="tb-trap"/><circle cx="176" cy="44" r="5.5" class="tb-trap"/><circle cx="111" cy="37" r="6.2" class="tb-on"/><circle cx="117" cy="47" r="6.2" class="tb-on"/><circle cx="109" cy="57" r="6.2" class="tb-on"/><circle cx="116" cy="67" r="6.2" class="tb-on"/><circle cx="109" cy="77" r="6.2" class="tb-on"/><circle cx="114" cy="87" r="6.2" class="tb-on"/><path d="M0 32H212M0 92H212" class="tb-if"/><text x="9" y="21" class="tb-t tb-b" data-lang="zh">多晶矽閘極</text><text x="9" y="21" class="tb-t tb-b" data-lang="en">Poly gate</text><text x="9" y="66" class="tb-t tb-b">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="9" y="113" class="tb-t tb-b" data-lang="zh">Si 基板</text><text x="9" y="113" class="tb-t tb-b" data-lang="en">Si substrate</text></svg><div class="tb-tx"><b><span data-lang="zh"><em>N</em><sub>bd</sub> ≈ <span class="tb-nb">10<sup>19</sup>～10<sup>20</sup> cm<sup>−3</sup></span></span><span data-lang="en"><em>N</em><sub>bd</sub> ≈ <span class="tb-nb">10<sup>19</sup>–10<sup>20</sup> cm<sup>−3</sup></span></span></b><div><span data-lang="zh">軟擊穿起始</span><span data-lang="en">Soft breakdown onset</span></div></div></li>
+<li class="tb-ar"><svg data-engineering-palette class="tb-h" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M-3000 7H-10"/><path class="tb-tip" d="M0 7L-13 1V13Z"/></svg></svg><svg data-engineering-palette class="tb-v" aria-hidden="true" focusable="false"><svg y="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M7 -3000V-10"/><path class="tb-tip" d="M7 0L1 -13H13Z"/></svg></svg><span><span data-lang="zh">焦耳熱集中</span><span data-lang="en">Joule heating</span></span></li>
+<li class="tb-st"><p class="tb-sh"><i aria-hidden="true">3</i><b><span data-lang="zh">熱失控（HBD）</span><span data-lang="en">Thermal runaway (HBD)</span></b></p><svg data-engineering-palette class="tb-sec" viewBox="0 0 212 124" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Stage 3: a local hot zone at the path, with molten silicon atoms" data-aria-en="Stage 3: a local hot zone at the path, with molten silicon atoms" data-aria-zh="階段 3：通路處出現局部高溫區，內有熔融 Si 原子"><rect x="0" y="0" width="212" height="32" class="tb-g0"/><rect x="0" y="32" width="212" height="60" class="tb-o0"/><rect x="0" y="92" width="212" height="32" class="tb-s0"/><path d="M0 32H212M0 92H212" class="tb-if"/><circle cx="62" cy="47" r="5.5" class="tb-trap"/><circle cx="158" cy="50" r="5.5" class="tb-trap"/><circle cx="60" cy="80" r="5.5" class="tb-trap"/><circle cx="158" cy="81" r="5.5" class="tb-trap"/><circle cx="175" cy="80" r="5.5" class="tb-trap"/><circle cx="176" cy="42" r="5.5" class="tb-trap"/><path d="M91 26C82 46 82 78 91 98H133C142 78 142 46 133 26Z" class="tb-hot"/><path d="M100 31C96 48 96 76 100 93H124C128 76 128 48 124 31Z" class="tb-melt"/><circle cx="107" cy="40" r="3.6" class="tb-atom"/><circle cx="118" cy="46" r="3.6" class="tb-atom"/><circle cx="108" cy="54" r="3.6" class="tb-atom"/><circle cx="118" cy="62" r="3.6" class="tb-atom"/><circle cx="107" cy="69" r="3.6" class="tb-atom"/><circle cx="117" cy="77" r="3.6" class="tb-atom"/><circle cx="108" cy="85" r="3.6" class="tb-atom"/><text x="9" y="21" class="tb-t tb-b" data-lang="zh">多晶矽閘極</text><text x="9" y="21" class="tb-t tb-b" data-lang="en">Poly gate</text><text x="9" y="66" class="tb-t tb-b">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="9" y="113" class="tb-t tb-b" data-lang="zh">Si 基板</text><text x="9" y="113" class="tb-t tb-b" data-lang="en">Si substrate</text><text x="143" y="21" class="tb-t tb-b" data-lang="zh">高溫</text><text x="143" y="21" class="tb-t tb-b" data-lang="en">Hot</text></svg><div class="tb-tx"><b><span data-lang="zh">局部溫度 <span class="tb-nb">&gt; 1400°C</span></span><span data-lang="en">Local T <span class="tb-nb">&gt; 1400°C</span></span></b><div><span data-lang="zh">熔融 Si 原子遷移</span><span data-lang="en">Molten Si atom migration</span></div></div></li>
+<li class="tb-ar"><svg data-engineering-palette class="tb-h" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M-3000 7H-10"/><path class="tb-tip" d="M0 7L-13 1V13Z"/></svg></svg><svg data-engineering-palette class="tb-v" aria-hidden="true" focusable="false"><svg y="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M7 -3000V-10"/><path class="tb-tip" d="M7 0L1 -13H13Z"/></svg></svg><span><span data-lang="zh">凝固再結晶</span><span data-lang="en">Solidifies</span></span></li>
+<li class="tb-st"><p class="tb-sh"><i aria-hidden="true">4</i><b><span data-lang="zh">再結晶 Si</span><span data-lang="en">Recrystallized Si</span></b></p><svg data-engineering-palette class="tb-sec" viewBox="0 0 212 124" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Stage 4: one recrystallized silicon filament crosses the oxide and joins gate and substrate" data-aria-en="Stage 4: one recrystallized silicon filament crosses the oxide and joins gate and substrate" data-aria-zh="階段 4：一根再結晶矽細絲貫穿氧化層，連接閘極與基板"><rect x="0" y="0" width="212" height="32" class="tb-g0"/><rect x="0" y="32" width="212" height="60" class="tb-o0"/><rect x="0" y="92" width="212" height="32" class="tb-s0"/><circle cx="62" cy="47" r="5.5" class="tb-trap"/><circle cx="158" cy="50" r="5.5" class="tb-trap"/><circle cx="60" cy="80" r="5.5" class="tb-trap"/><circle cx="158" cy="81" r="5.5" class="tb-trap"/><circle cx="175" cy="80" r="5.5" class="tb-trap"/><circle cx="176" cy="42" r="5.5" class="tb-trap"/><rect x="99" y="31" width="26" height="62" class="tb-s0"/><path d="M99 52L125 42M99 68L125 58M99 84L125 74" class="tb-gr"/><path d="M99 32V92M125 32V92" class="tb-fw"/><path d="M0 32H99M125 32H212M0 92H99M125 92H212" class="tb-if"/><text x="9" y="21" class="tb-t tb-b" data-lang="zh">多晶矽閘極</text><text x="9" y="21" class="tb-t tb-b" data-lang="en">Poly gate</text><text x="9" y="66" class="tb-t tb-b">Si<tspan>O</tspan><tspan class="tb-sb" dy="3.5">2</tspan><tspan dy="-3.5">&#8203;</tspan></text><text x="9" y="113" class="tb-t tb-b" data-lang="zh">Si 基板</text><text x="9" y="113" class="tb-t tb-b" data-lang="en">Si substrate</text></svg><div class="tb-tx"><b><span data-lang="zh">矽細絲直徑 <span class="tb-nb">5～10 nm</span></span><span data-lang="en">Si filament <span class="tb-nb">∅ 5–10 nm</span></span></b><div><span data-lang="zh">永久相變</span><span data-lang="en">Permanent phase change</span></div></div></li>
+</ol>
+<div class="tb-res">
+<p class="tb-r"><b><span class="tb-nb">HRS &gt; 10<sup>11</sup> Ω</span></b><span><span data-lang="zh">高阻態（擊穿前）</span><span data-lang="en">High resistance (before breakdown)</span></span></p>
+<div class="tb-ir"><span><span data-lang="zh">不可逆</span><span data-lang="en">Irreversible</span></span><svg data-engineering-palette class="tb-h" aria-hidden="true" focusable="false"><svg x="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M-3000 7H-10"/><path class="tb-tip" d="M0 7L-13 1V13Z"/></svg></svg><svg data-engineering-palette class="tb-v" aria-hidden="true" focusable="false"><svg y="100%" overflow="visible" aria-hidden="true"><path class="tb-go" d="M7 -3000V-10"/><path class="tb-tip" d="M7 0L1 -13H13Z"/></svg></svg></div>
+<p class="tb-r tb-lo"><b><span class="tb-nb">LRS ≈ 10<sup>2</sup> Ω</span></b><span><span data-lang="zh">低阻態，歐姆導通</span><span data-lang="en">Low resistance, ohmic</span></span></p>
+</div>
+</div>
+</div>
+<p class="tb-bound"><span data-lang="zh">概念圖，未按比例，陷阱與原子數量只作示意。適用於 core 閘氧 AntiFuse（含 CFX 教學路徑），不套用於 Floadia LEE Fuse ZA。</span><span data-lang="en">Concept drawing, not to scale; trap and atom counts are illustrative. Applies to core-GOX AntiFuse, including the CFX teaching route; not to Floadia LEE Fuse ZA.</span></p>
+</div>
+</figure>
           <div class="formula-notes">
             <span data-lang="zh">
               • <strong>穿隧係數理論解</strong>：<em>A</em><sub>FN</sub> = <em>q</em><sup>2</sup>(<em>m</em><sub>0</sub>/<em>m</em>*) / (8&pi; <em>h</em> &Phi;<sub>B</sub>) &approx; 1.2&times;10<sup>&minus;6</sup> A/V<sup>2</sup>；<em>B</em><sub>FN</sub> = 4&radic;(2<em>m</em>*<em>q</em>) &Phi;<sub>B</sub><sup>3/2</sup> / (3&hbar;) = 8&pi;&radic;(2<em>m</em>*<em>q</em>) &Phi;<sub>B</sub><sup>3/2</sup> / (3<em>h</em>)。<br>
@@ -5593,46 +5532,6 @@
         .tag-blue { background: #dfede8 !important; color: #0f172a !important; border: 1px solid #a7d9ce !important; }
         .tag-purple { background: #f3e8ff !important; color: #6b21a8 !important; border: 1px solid #e9d5ff !important; }
 
-        .rm-svg-wrap {
-          background: #f8fafc !important;
-          border: 1px solid #cddbdc !important;
-          border-radius: 8px !important;
-          padding: 12px 14px !important;
-          position: relative !important;
-          overflow: hidden !important;
-          box-shadow: none !important;
-        }
-        .rm-svg-wrap::after {
-          display: none !important;
-        }
-        .rm-svg {
-          width: 100% !important;
-          height: auto !important;
-          display: block !important;
-          position: relative !important;
-          z-index: 1 !important;
-          fill: none !important;
-          stroke: none !important;
-          stroke-width: 0 !important;
-          overflow: visible !important;
-        }
-        .rm-svg text {
-          fill: currentColor !important;
-          stroke: none !important;
-          stroke-width: 0 !important;
-          paint-order: fill !important;
-          font-family: IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace !important;
-          -webkit-font-smoothing: antialiased !important;
-          -moz-osx-font-smoothing: grayscale !important;
-          text-rendering: geometricPrecision !important;
-        }
-        .rm-svg line,
-        .rm-svg path,
-        .rm-svg rect,
-        .rm-svg polygon,
-        .rm-svg circle {
-          vector-effect: non-scaling-stroke !important;
-        }
         .rm-body {
           display: flex !important;
           flex-direction: column !important;
@@ -5778,8 +5677,53 @@
         }
       </style>
 
+      <figure class="rt-fig" aria-label="Four read modes side by side: cells per bit and what the sense amp compares against" data-aria-en="Four read modes side by side: cells per bit and what the sense amp compares against" data-aria-zh="四種讀取模式並排：每位元用幾顆胞，以及感測放大器跟誰比較">
+<figcaption><span data-lang="zh">四種讀取模式差在每位元用幾顆胞，以及感測放大器跟誰比較</span><span data-lang="en">The four read modes differ in cells per bit and in what the sense amp compares against</span></figcaption>
+<div class="rt-grid">
+<div class="rt-lab" aria-hidden="true"><div class="rt-lay"><span><span data-lang="zh">位元胞</span><span data-lang="en">Bitcells</span></span><span><span data-lang="zh">位元線與參考線</span><span data-lang="en">Bitlines and reference</span></span><span><span data-lang="zh">感測放大器比較 +／−</span><span data-lang="en">Sense amp compares +/−</span></span><span><span data-lang="zh">輸出</span><span data-lang="en">Output</span></span></div>
+<div><span data-lang="zh">每位元幾顆胞</span><span data-lang="en">Cells per bit</span></div><div><span data-lang="zh">跟誰比較</span><span data-lang="en">Compared with</span></div><div><span data-lang="zh">一階 DPA 波形</span><span data-lang="en">First-order DPA trace</span><small><span data-lang="zh">電流隨時間，定性示意，無刻度</span><span data-lang="en">Current over time, qualitative, no scale</span></small></div></div>
+<p class="rt-grp rt-g1"><strong><span data-lang="zh">跟外部參考比較</span><span data-lang="en">Compared with an external reference</span></strong><span data-lang="zh">負端接 Vref</span><span data-lang="en">− input takes Vref</span></p>
+<article class="rt-mode rt-m1" aria-labelledby="rt-h1">
+<p class="rt-h" id="rt-h1"><b>01</b><span data-lang="zh">單端讀取</span><span data-lang="en">Single-ended</span></p>
+<div class="rt-pic"><svg data-engineering-palette class="rt-topo" viewBox="0 -9 256 301" role="img" aria-label="Single-ended read: one cell per logical bit drives the + input over bitline BL; an external bandgap drives the − input over Vref; output is data 0 or 1" data-aria-zh="單端讀取電路：一個邏輯位元用一顆位元胞，經位元線 BL 接感測放大器正端；外部能隙基準經 Vref 接負端；輸出資料 0 或 1" data-aria-en="Single-ended read: one cell per logical bit drives the + input over bitline BL; an external bandgap drives the − input over Vref; output is data 0 or 1"><text data-lang="zh" x="2" y="8.5" class="rt-n">邏輯位元（單單元）</text><text data-lang="en" x="2" y="8.5" class="rt-n">Logical bit (1 cell)</text><rect class="rt-bit" x="2" y="17" width="129" height="101" rx="4"/><path class="rt-bl" d="M66 108V174"/><text data-lang="zh" x="66" y="54" class="rt-c">實體位元 1</text><text data-lang="en" x="66" y="54" class="rt-c">Physical bit 1</text><text data-lang="zh" x="66" y="70" class="rt-c">1T</text><text data-lang="en" x="66" y="70" class="rt-c">1T</text><rect class="rt-cell" x="44" y="78" width="44" height="30" rx="2"/><text x="66" y="98.5" class="rt-c rt-d">D</text><path class="rt-ref" d="M190 108V174"/><rect class="rt-refbox" x="138" y="64" width="104" height="44" rx="2"/><text x="190" y="82.5" class="rt-c rt-n">Vref / Iref</text><text data-lang="zh" x="190" y="99.5" class="rt-c">外部能隙基準</text><text data-lang="en" x="190" y="99.5" class="rt-c">Bandgap, ext.</text><text x="198" y="147" class="rt-n rt-bluet">Vref</text><text x="58" y="147" class="rt-e rt-n rt-tealt">BL</text><text x="58" y="162" class="rt-e rt-tealt">(I_cell)</text><path class="rt-amp" d="M20 174H236L128 252Z"/><text x="66" y="195" class="rt-c rt-d">+</text><text x="190" y="195" class="rt-c rt-d">−</text><text data-lang="zh" x="128" y="195" class="rt-c rt-a">感測放大器</text><text data-lang="en" x="128" y="195" class="rt-c rt-a">Sense amp</text><path class="rt-wire" d="M128 252V264"/><rect class="rt-out" x="58" y="264" width="140" height="26" rx="4"/><text data-lang="zh" x="128" y="281.5" class="rt-c rt-n">資料輸出（0／1）</text><text data-lang="en" x="128" y="281.5" class="rt-c rt-n">Data out (0/1)</text></svg></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">每位元幾顆胞</span><span data-lang="en">Cells per bit</span></p><p class="rt-v"><span class="rt-sq" aria-hidden="true"><i></i></span><strong><span data-lang="zh">1 顆</span><span data-lang="en">1 cell</span></strong></p><small><span data-lang="zh">1T 單元</span><span data-lang="en">1T cell</span></small></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">跟誰比較</span><span data-lang="en">Compared with</span></p><p class="rt-v"><strong><span data-lang="zh">外部參考 Vref／Iref</span><span data-lang="en">External Vref/Iref</span></strong></p><small><span data-lang="zh">能隙、參考單元或其他片上產生器</span><span data-lang="en">Bandgap, ref cell or on-chip generator</span></small><small class="rt-eq"><span data-lang="zh">感測式</span><span data-lang="en">Sensing</span> <span class="rt-f">ΔV = V<sub>BL</sub> − V<sub>ref</sub></span></small></div>
+<div class="rt-row rt-dpa"><p class="rt-k"><span data-lang="zh">一階 DPA 波形（定性示意，無刻度）</span><span data-lang="en">First-order DPA trace (qualitative, no scale)</span></p><svg data-engineering-palette class="rt-wave" viewBox="0 -4 256 90" role="img" aria-label="Qualitative trace: read-current peaks clearly differ between the two data values" data-aria-zh="定性波形：兩種資料值的讀取電流峰值明顯不同" data-aria-en="Qualitative trace: read-current peaks clearly differ between the two data values"><path class="rt-axis" d="M6 66H250M128 4V66"/><text data-lang="zh" x="66" y="82" class="rt-c">一種資料值</text><text data-lang="en" x="66" y="82" class="rt-c">One data value</text><text data-lang="zh" x="190" y="82" class="rt-c">另一種資料值</text><text data-lang="en" x="190" y="82" class="rt-c">The other value</text><path class="rt-cur" d="M12 62H32C44 62 38 35 52 35H80C94 35 88 62 100 62H156C168 62 162 56 176 56H204C218 56 212 62 224 62H244"/></svg><small><span data-lang="zh">非對稱峰值，0 與 1 直觀可辨</span><span data-lang="en">Asymmetric peak, 0 and 1 easy to tell</span></small></div>
+</article>
+<article class="rt-mode rt-m2" aria-labelledby="rt-h2">
+<p class="rt-h" id="rt-h2"><b>02</b><span data-lang="zh">單端並聯冗餘</span><span data-lang="en">Redundant single-ended</span></p>
+<div class="rt-pic"><svg data-engineering-palette class="rt-topo" viewBox="0 -9 256 301" role="img" aria-label="Redundant single-ended read: a primary and a redundant cell of the same polarity share BL into the + input; an external bandgap drives the − input over Vref; fault-safe output" data-aria-zh="單端並聯冗餘讀取電路：主要與冗餘兩顆同極性位元胞並聯到同一條 BL 接正端；外部能隙基準經 Vref 接負端；故障安全輸出" data-aria-en="Redundant single-ended read: a primary and a redundant cell of the same polarity share BL into the + input; an external bandgap drives the − input over Vref; fault-safe output"><text data-lang="zh" x="2" y="8.5" class="rt-n">邏輯位元（並聯）</text><text data-lang="en" x="2" y="8.5" class="rt-n">Logical bit (parallel)</text><rect class="rt-bit" x="2" y="17" width="129" height="101" rx="4"/><path class="rt-bl" d="M35 108V129H97V108M66 129V174"/><circle class="rt-dot" cx="66" cy="129" r="3.5"/><text data-lang="en" x="35" y="38" class="rt-c">Physical</text><text data-lang="zh" x="35" y="54" class="rt-c">實體位元</text><text data-lang="en" x="35" y="54" class="rt-c">bit 1</text><text data-lang="zh" x="35" y="70" class="rt-c">1 主要</text><text data-lang="en" x="35" y="70" class="rt-c">(pri)</text><rect class="rt-cell" x="13" y="78" width="44" height="30" rx="2"/><text x="35" y="98.5" class="rt-c rt-d">D</text><text data-lang="en" x="97" y="38" class="rt-c">Physical</text><text data-lang="zh" x="97" y="54" class="rt-c">實體位元</text><text data-lang="en" x="97" y="54" class="rt-c">bit 2</text><text data-lang="zh" x="97" y="70" class="rt-c">2 冗餘</text><text data-lang="en" x="97" y="70" class="rt-c">(red)</text><rect class="rt-cell" x="75" y="78" width="44" height="30" rx="2"/><text x="97" y="98.5" class="rt-c rt-d">D</text><path class="rt-ref" d="M190 108V174"/><rect class="rt-refbox" x="138" y="64" width="104" height="44" rx="2"/><text x="190" y="82.5" class="rt-c rt-n">Vref / Iref</text><text data-lang="zh" x="190" y="99.5" class="rt-c">外部能隙基準</text><text data-lang="en" x="190" y="99.5" class="rt-c">Bandgap, ext.</text><text x="198" y="147" class="rt-n rt-bluet">Vref</text><text x="58" y="147" class="rt-e rt-n rt-tealt">BL</text><text x="58" y="162" class="rt-e rt-tealt">(1||2)</text><path class="rt-amp" d="M20 174H236L128 252Z"/><text x="66" y="195" class="rt-c rt-d">+</text><text x="190" y="195" class="rt-c rt-d">−</text><text data-lang="zh" x="128" y="195" class="rt-c rt-a">感測放大器</text><text data-lang="en" x="128" y="195" class="rt-c rt-a">Sense amp</text><text data-lang="zh" x="128" y="212" class="rt-c">缺陷容忍</text><text data-lang="en" x="128" y="212" class="rt-c">Defect tolerant</text><path class="rt-wire" d="M128 252V264"/><rect class="rt-out" x="58" y="264" width="140" height="26" rx="4"/><text data-lang="zh" x="128" y="281.5" class="rt-c rt-n">故障安全輸出</text><text data-lang="en" x="128" y="281.5" class="rt-c rt-n">Fault-safe out</text></svg></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">每位元幾顆胞</span><span data-lang="en">Cells per bit</span></p><p class="rt-v"><span class="rt-sq" aria-hidden="true"><i></i><i></i></span><strong><span data-lang="zh">≥2 顆，同極性並聯</span><span data-lang="en">≥2 in parallel</span></strong></p><small><span data-lang="zh">良率保護：缺陷容忍、細絲旁路</span><span data-lang="en">Same polarity. Yield shield: defect tolerant, filament bypass</span></small></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">跟誰比較</span><span data-lang="en">Compared with</span></p><p class="rt-v"><strong><span data-lang="zh">外部參考 Vref／Iref</span><span data-lang="en">External Vref/Iref</span></strong></p><small><span data-lang="zh">能隙基準，仍受全域 Vref 溫漂綁定</span><span data-lang="en">Bandgap; still bound to global Vref temperature drift</span></small></div>
+<div class="rt-row rt-dpa"><p class="rt-k"><span data-lang="zh">一階 DPA 波形（定性示意，無刻度）</span><span data-lang="en">First-order DPA trace (qualitative, no scale)</span></p><svg data-engineering-palette class="rt-wave" viewBox="0 -4 256 90" role="img" aria-label="Qualitative trace: the currents of two same-polarity cells add up to a higher peak; the two data values still clearly differ" data-aria-zh="定性波形：兩顆同極性胞的電流疊加，峰值更高，兩種資料值仍明顯不同" data-aria-en="Qualitative trace: the currents of two same-polarity cells add up to a higher peak; the two data values still clearly differ"><path class="rt-axis" d="M6 66H250M128 4V66"/><text data-lang="zh" x="66" y="82" class="rt-c">一種資料值</text><text data-lang="en" x="66" y="82" class="rt-c">One data value</text><text data-lang="zh" x="190" y="82" class="rt-c">另一種資料值</text><text data-lang="en" x="190" y="82" class="rt-c">The other value</text><path class="rt-add2" d="M12 62H32C44 62 38 8 52 8H80C94 8 88 62 100 62H156C168 62 162 50 176 50H204C218 50 212 62 224 62H244Z"/><path class="rt-add1" d="M12 62H32C44 62 38 35 52 35H80C94 35 88 62 100 62H156C168 62 162 56 176 56H204C218 56 212 62 224 62H244Z"/><path class="rt-cur" d="M12 62H32C44 62 38 8 52 8H80C94 8 88 62 100 62H156C168 62 162 50 176 50H204C218 50 212 62 224 62H244"/><text x="66" y="55" class="rt-c rt-n">1</text><text x="66" y="28" class="rt-c rt-n">2</text></svg><small><span data-lang="zh">同極性疊加，電流峰值甚至放大</span><span data-lang="en">Same polarity adds up, peak can rise</span></small></div>
+</article>
+<p class="rt-grp rt-g2"><strong><span data-lang="zh">跟同一位元的互補胞比較</span><span data-lang="en">Compared with its own complement</span></strong><span data-lang="zh">負端接 /BL，不需外部參考</span><span data-lang="en">− input takes /BL, no external ref</span></p>
+<article class="rt-mode rt-m3" aria-labelledby="rt-h3">
+<p class="rt-h" id="rt-h3"><b>03</b><span data-lang="zh">互補差動讀取</span><span data-lang="en">Complementary differential</span></p>
+<div class="rt-pic"><svg data-engineering-palette class="rt-topo" viewBox="0 -9 256 301" role="img" aria-label="Complementary differential read: the true cell drives + over BL and the complement cell drives − over /BL; the two are compared with each other, zero VREF; secure bit output" data-aria-zh="互補差動讀取電路：正相胞經 BL 接正端，互補胞經 /BL 接負端，兩者互相比較，零 VREF；安全位元輸出" data-aria-en="Complementary differential read: the true cell drives + over BL and the complement cell drives − over /BL; the two are compared with each other, zero VREF; secure bit output"><text data-lang="zh" x="2" y="8.5" class="rt-n">邏輯位元（互補對）</text><text data-lang="en" x="2" y="8.5" class="rt-n">Logical bit (comp pair)</text><rect class="rt-bit" x="2" y="17" width="252" height="101" rx="4"/><path class="rt-bl" d="M66 108V174"/><path class="rt-bl" d="M190 108V174"/><text data-lang="zh" x="66" y="38" class="rt-c">實體位元 1</text><text data-lang="en" x="66" y="38" class="rt-c">Physical bit 1</text><text data-lang="zh" x="66" y="54" class="rt-c">（正相）</text><text data-lang="en" x="66" y="54" class="rt-c">(true)</text><text data-lang="zh" x="66" y="70" class="rt-c">狀態：D [0／1]</text><text data-lang="en" x="66" y="70" class="rt-c">State: D [0/1]</text><rect class="rt-cell" x="44" y="78" width="44" height="30" rx="2"/><text x="66" y="98.5" class="rt-c rt-d">D</text><text data-lang="zh" x="190" y="38" class="rt-c">實體位元 2</text><text data-lang="en" x="190" y="38" class="rt-c">Physical bit 2</text><text data-lang="zh" x="190" y="54" class="rt-c">（互補）</text><text data-lang="en" x="190" y="54" class="rt-c">(comp)</text><text data-lang="zh" x="190" y="70" class="rt-c">狀態：/D [1／0]</text><text data-lang="en" x="190" y="70" class="rt-c">State: /D [1/0]</text><rect class="rt-cell rt-comp" x="168" y="78" width="44" height="30" rx="2"/><text x="190" y="98.5" class="rt-c rt-d">/D</text><text x="58" y="147" class="rt-e rt-n rt-tealt">BL</text><text data-lang="zh" x="58" y="162" class="rt-e rt-tealt">（正相）</text><text data-lang="en" x="58" y="162" class="rt-e rt-tealt">(true)</text><text x="198" y="147" class="rt-n rt-tealt">/BL</text><text data-lang="zh" x="198" y="162" class="rt-tealt">（互補）</text><text data-lang="en" x="198" y="162" class="rt-tealt">(comp)</text><text data-lang="zh" x="128" y="147" class="rt-c rt-n">零 VREF</text><text data-lang="en" x="128" y="147" class="rt-c rt-n">Zero VREF</text><text data-lang="zh" x="128" y="162" class="rt-c">（自我參考）</text><text data-lang="en" x="128" y="162" class="rt-c">(self-ref)</text><path class="rt-amp" d="M20 174H236L128 252Z"/><text x="66" y="195" class="rt-c rt-d">+</text><text x="190" y="195" class="rt-c rt-d">−</text><text data-lang="zh" x="128" y="195" class="rt-c rt-a">差動放大器</text><text data-lang="en" x="128" y="195" class="rt-c rt-a">Diff amp</text><path class="rt-wire" d="M128 252V264"/><rect class="rt-out" x="58" y="264" width="140" height="26" rx="4"/><text data-lang="zh" x="128" y="281.5" class="rt-c rt-n">安全位元輸出</text><text data-lang="en" x="128" y="281.5" class="rt-c rt-n">Secure bit out</text></svg></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">每位元幾顆胞</span><span data-lang="en">Cells per bit</span></p><p class="rt-v"><span class="rt-sq" aria-hidden="true"><i></i><i class="rt-comp">/</i></span><strong><span data-lang="zh">2 顆，互補成對</span><span data-lang="en">2, complementary</span></strong></p><small><span data-lang="zh">必有一通一斷</span><span data-lang="en">One conducts, the other does not</span></small></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">跟誰比較</span><span data-lang="en">Compared with</span></p><p class="rt-v"><strong><span data-lang="zh">同一位元的 /BL</span><span data-lang="en">/BL of the same bit</span></strong></p><small><span data-lang="zh">自洽比較，零外部參考</span><span data-lang="en">Self-referenced, zero external ref</span></small><small class="rt-eq"><span data-lang="zh">感測式</span><span data-lang="en">Sensing</span> <span class="rt-f">ΔV = V<sub>BL</sub> − V<sub>/BL</sub></span></small></div>
+<div class="rt-row rt-dpa"><p class="rt-k"><span data-lang="zh">一階 DPA 波形（定性示意，無刻度）</span><span data-lang="en">First-order DPA trace (qualitative, no scale)</span></p><svg data-engineering-palette class="rt-wave" viewBox="0 -4 256 90" role="img" aria-label="Qualitative trace: BL and /BL currents are complementary, so total current I_tot is roughly constant" data-aria-zh="定性波形：BL 與 /BL 電流互補，總電流 I_tot 約為定值" data-aria-en="Qualitative trace: BL and /BL currents are complementary, so total current I_tot is roughly constant"><path class="rt-axis" d="M6 66H250M128 30V66"/><text data-lang="zh" x="66" y="82" class="rt-c">一種資料值</text><text data-lang="en" x="66" y="82" class="rt-c">One data value</text><text data-lang="zh" x="190" y="82" class="rt-c">另一種資料值</text><text data-lang="en" x="190" y="82" class="rt-c">The other value</text><path class="rt-cur" d="M37 22H244"/><path class="rt-rail" d="M37 36H112C124 36 132 52 144 52H244M37 52H112C124 52 132 36 144 36H244"/><text x="32" y="26" class="rt-e rt-tealt">I_tot</text><text x="32" y="40" class="rt-e">BL</text><text x="32" y="56" class="rt-e">/BL</text><text x="139" y="14" class="rt-c rt-n">I_tot ≈ Const</text></svg><small><span data-lang="zh">DPA 平坦波形，CMRR（定性）</span><span data-lang="en">DPA flat wave, CMRR (qualitative)</span></small></div>
+</article>
+<article class="rt-mode rt-m4" aria-labelledby="rt-h4">
+<p class="rt-h" id="rt-h4"><b>04</b><span data-lang="zh">互補差動並聯冗餘</span><span data-lang="en">Differential + redundant</span></p>
+<div class="rt-pic"><svg data-engineering-palette class="rt-topo" viewBox="0 -9 256 301" role="img" aria-label="Differential plus redundant read: D1 and D2 share BL into the + input, complement cells /D1 and /D2 share /BL into the − input, and the two sides are compared; teaching output" data-aria-zh="互補差動並聯冗餘讀取電路：D1 與 D2 並聯到 BL 接正端，互補的 /D1 與 /D2 並聯到 /BL 接負端，兩側互相比較；教學輸出" data-aria-en="Differential plus redundant read: D1 and D2 share BL into the + input, complement cells /D1 and /D2 share /BL into the − input, and the two sides are compared; teaching output"><text data-lang="zh" x="2" y="8.5" class="rt-n">邏輯位元（4T 四單元矩陣）</text><text data-lang="en" x="2" y="8.5" class="rt-n">Logical bit (4T quad-matrix)</text><rect class="rt-bit" x="2" y="17" width="252" height="101" rx="4"/><path class="rt-bl" d="M35 108V129H97V108M66 129V174"/><circle class="rt-dot" cx="66" cy="129" r="3.5"/><path class="rt-bl" d="M159 108V129H221V108M190 129V174"/><circle class="rt-dot" cx="190" cy="129" r="3.5"/><text data-lang="zh" x="35" y="70" class="rt-c">主要</text><text data-lang="en" x="35" y="70" class="rt-c">(pri)</text><rect class="rt-cell" x="13" y="78" width="44" height="30" rx="2"/><text x="35" y="98.5" class="rt-c rt-d">D1</text><text data-lang="zh" x="97" y="70" class="rt-c">冗餘</text><text data-lang="en" x="97" y="70" class="rt-c">(red)</text><rect class="rt-cell" x="75" y="78" width="44" height="30" rx="2"/><text x="97" y="98.5" class="rt-c rt-d">D2</text><text data-lang="zh" x="159" y="70" class="rt-c">主要</text><text data-lang="en" x="159" y="70" class="rt-c">(pri)</text><rect class="rt-cell rt-comp" x="137" y="78" width="44" height="30" rx="2"/><text x="159" y="98.5" class="rt-c rt-d">/D1</text><text data-lang="zh" x="221" y="70" class="rt-c">冗餘</text><text data-lang="en" x="221" y="70" class="rt-c">(red)</text><rect class="rt-cell rt-comp" x="199" y="78" width="44" height="30" rx="2"/><text x="221" y="98.5" class="rt-c rt-d">/D2</text><text x="58" y="147" class="rt-e rt-n rt-tealt">BL</text><text x="58" y="162" class="rt-e rt-tealt">(1||2)</text><text x="198" y="147" class="rt-n rt-tealt">/BL</text><text x="198" y="162" class="rt-tealt">(1||2)</text><path class="rt-amp" d="M20 174H236L128 252Z"/><text x="66" y="195" class="rt-c rt-d">+</text><text x="190" y="195" class="rt-c rt-d">−</text><text data-lang="zh" x="128" y="195" class="rt-c rt-a">差動放大器</text><text data-lang="en" x="128" y="195" class="rt-c rt-a">Diff amp</text><text data-lang="zh" x="128" y="212" class="rt-c">最高可靠度</text><text data-lang="en" x="128" y="212" class="rt-c">Max-rel</text><path class="rt-wire" d="M128 252V264"/><rect class="rt-out" x="58" y="264" width="140" height="26" rx="4"/><text data-lang="zh" x="128" y="281.5" class="rt-c rt-n">教學輸出</text><text data-lang="en" x="128" y="281.5" class="rt-c rt-n">Teaching output</text></svg></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">每位元幾顆胞</span><span data-lang="en">Cells per bit</span></p><p class="rt-v"><span class="rt-sq" aria-hidden="true"><i></i><i></i><i class="rt-comp">/</i><i class="rt-comp">/</i></span><strong><span data-lang="zh">≥4 顆，雙軌各並聯</span><span data-lang="en">≥4, dual-rail parallel</span></strong></p><small><span data-lang="zh">雙旁路。僅限特定案例：關鍵任務、XSC 特定製程配方</span><span data-lang="en">Dual bypass. Named-case only: mission-critical, XSC special recipe</span></small></div>
+<div class="rt-row"><p class="rt-k"><span data-lang="zh">跟誰比較</span><span data-lang="en">Compared with</span></p><p class="rt-v"><strong><span data-lang="zh">同一位元的 /BL</span><span data-lang="en">/BL of the same bit</span></strong></p><small><span data-lang="zh">自洽比較，零外部參考</span><span data-lang="en">Self-referenced, zero external ref</span></small></div>
+<div class="rt-row rt-dpa"><p class="rt-k"><span data-lang="zh">一階 DPA 波形（定性示意，無刻度）</span><span data-lang="en">First-order DPA trace (qualitative, no scale)</span></p><svg data-engineering-palette class="rt-wave" viewBox="0 -4 256 90" role="img" aria-label="Qualitative trace: BL and /BL currents cancel in the total current I_tot, with redundant smoothing" data-aria-zh="定性波形：BL 與 /BL 電流在總電流 I_tot 中互補對消，加上冗餘平滑" data-aria-en="Qualitative trace: BL and /BL currents cancel in the total current I_tot, with redundant smoothing"><path class="rt-axis" d="M6 66H250M128 30V66"/><text data-lang="zh" x="66" y="82" class="rt-c">一種資料值</text><text data-lang="en" x="66" y="82" class="rt-c">One data value</text><text data-lang="zh" x="190" y="82" class="rt-c">另一種資料值</text><text data-lang="en" x="190" y="82" class="rt-c">The other value</text><path class="rt-cur" d="M37 22H244"/><path class="rt-rail" d="M37 36H112C124 36 132 52 144 52H244M37 52H112C124 52 132 36 144 36H244"/><text x="32" y="26" class="rt-e rt-tealt">I_tot</text><text x="32" y="40" class="rt-e">BL</text><text x="32" y="56" class="rt-e">/BL</text><text data-lang="zh" x="139" y="14" class="rt-c rt-n">對消＋冗餘平滑</text><text data-lang="en" x="139" y="14" class="rt-c rt-n">Cancel + redundant smoothing</text></svg><small><span data-lang="zh">冗餘＋差動（具名案例）</span><span data-lang="en">Redundant + diff (named cases)</span></small></div>
+</article>
+</div>
+<ul class="rt-legend">
+<li><svg data-engineering-palette viewBox="0 0 36 18" aria-hidden="true"><rect class="rt-cell" x="7" y="1.5" width="22" height="15" rx="2"/></svg><span data-lang="zh">真值（正相）胞 D</span><span data-lang="en">True cell D</span></li>
+<li><svg data-engineering-palette viewBox="0 0 36 18" aria-hidden="true"><rect class="rt-cell rt-comp" x="7" y="1.5" width="22" height="15" rx="2"/><path class="rt-slash" d="M15 14L21 4"/></svg><span data-lang="zh">互補胞 /D</span><span data-lang="en">Complement cell /D</span></li>
+<li><svg data-engineering-palette viewBox="0 0 36 18" aria-hidden="true"><rect class="rt-bit" x="2" y="2" width="32" height="14" rx="3"/></svg><span data-lang="zh">一個邏輯位元的範圍</span><span data-lang="en">Boundary of one logical bit</span></li>
+<li><svg data-engineering-palette viewBox="0 0 36 18" aria-hidden="true"><path class="rt-bl" d="M2 9H34"/></svg><span data-lang="zh">位元線 BL、/BL</span><span data-lang="en">Bitlines BL, /BL</span></li>
+<li><svg data-engineering-palette viewBox="0 0 36 18" aria-hidden="true"><path class="rt-ref" d="M2 9H34"/></svg><span data-lang="zh">外部參考線 Vref</span><span data-lang="en">External reference line Vref</span></li>
+</ul>
+<p class="rt-bound"><span data-lang="zh">概念圖，非特定產品，未按比例。並聯以兩顆為例，波形中的 1、2 對應實體位元 1、2。</span><span data-lang="en">Concept drawing, not a specific product, not to scale. Two parallel cells shown; 1 and 2 in the trace are physical bits 1 and 2. pri = primary, red = redundant, comp = complement.</span></p>
+</figure>
       <!-- 4-CARD READ MODE ARCHITECTURAL GRID -->
-      <div class="rm-grid" data-hub-pick data-pick-kicker=".rm-tag" data-pick-label-zh="四種讀取模式並排比較，選一種展開架構圖與特性" data-pick-label-en="Four read modes side by side — pick one to open its diagram and properties">
+      <div class="rm-grid" data-hub-pick data-pick-kicker=".rm-tag" data-pick-label-zh="四種讀取模式並排比較，選一種展開原理與特性" data-pick-label-en="Four read modes side by side — pick one to open its principle and properties">
         <!-- MODE 01: SINGLE-ENDED READ -->
         <article class="rm-card" id="rm-single" data-pick-item>
           <div class="rm-card-head">
@@ -5791,59 +5735,6 @@
               <span data-lang="zh">1T 單元 · 外部參考源</span>
               <span data-lang="en">1T Cell · External Ref</span>
             </span>
-          </div>
-          <div class="rm-svg-wrap hub-swipe" style="--swipe-w:660px">
-            <svg class="rm-svg" viewBox="0 0 420 145" role="img" aria-label="Single-ended read silicon architecture infographic" data-aria-zh="單端讀取微架構視覺圖示" data-aria-en="Single-ended read silicon architecture infographic">
-              <!-- Logical Bit Boundary Container (Left) -->
-              <rect x="16" y="16" width="124" height="52" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="24" y="30" fill="#92400e" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">LOGICAL BIT (1-CELL)</tspan><tspan data-lang="zh">邏輯位元（單單元）</tspan></text>
-
-              <!-- 1T Physical Bitcell Node -->
-              <rect x="24" y="36" width="106" height="26" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
-              <circle cx="35" cy="49" r="2.5" fill="#d97706"/>
-              <text x="41" y="52.5" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">Physical Bit 1</tspan><tspan data-lang="zh">實體位元 1</tspan></text>
-              <text x="125" y="52.5" text-anchor="end" fill="#b45309" font-size="7" font-weight="700">1T</text>
-
-              <!-- External Bandgap Voltage Ref Node -->
-              <rect x="24" y="86" width="106" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
-              <circle cx="35" cy="103" r="2.5" fill="#64748b"/>
-              <text x="43" y="99" fill="#0f172a" font-size="8.5" font-weight="700">Vref / Iref</text>
-              <text x="43" y="112" fill="#475569" font-size="7.5" font-weight="600"><tspan data-lang="en">Bandgap Ext</tspan><tspan data-lang="zh">外部能隙基準</tspan></text>
-
-              <!-- Signal Interconnect: Bitline BL -->
-              <path d="M 130 49 H 195" fill="none" stroke="#d97706" stroke-width="1.8"/>
-              <circle cx="162" cy="49" r="3" fill="#d97706"/>
-              <text x="162" y="41" text-anchor="middle" fill="#b45309" font-size="8" font-weight="700">BL (I_cell)</text>
-
-              <!-- Signal Interconnect: Reference Line -->
-              <path d="M 130 103 H 195" fill="none" stroke="#64748b" stroke-width="1.8"/>
-              <circle cx="162" cy="103" r="3" fill="#64748b"/>
-              <text x="162" y="116" text-anchor="middle" fill="#475569" font-size="8" font-weight="700">Vref</text>
-
-              <!-- Triangle Sense Amplifier Core (Center) -->
-              <polygon points="195,26 195,126 270,76" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
-              <text x="203" y="44" fill="#b45309" font-size="11" font-weight="700">+</text>
-              <text x="203" y="114" fill="#475569" font-size="11" font-weight="700">-</text>
-              <text x="228" y="71" text-anchor="middle" fill="#581c87" font-size="9" font-weight="700"><tspan data-lang="en">SENSE</tspan><tspan data-lang="zh">感測</tspan></text>
-              <text x="228" y="82" text-anchor="middle" fill="#581c87" font-size="9" font-weight="700"><tspan data-lang="en">AMP</tspan><tspan data-lang="zh">放大器</tspan></text>
-              <text x="228" y="95" text-anchor="middle" fill="#6d28d9" font-size="6.8" font-weight="700">ΔV = V_BL - V_ref</text>
-
-              <!-- Output Interconnect -->
-              <path d="M 270 76 H 298" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
-
-              <!-- Right: 1st DPA Leakage Trace & Data Output Window -->
-              <rect x="298" y="20" width="108" height="106" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-              <text x="352" y="34" text-anchor="middle" fill="#b91c1c" font-size="8" font-weight="700"><tspan data-lang="en">1ST DPA TRACE</tspan><tspan data-lang="zh">一階 DPA 波形</tspan></text>
-              
-              <!-- Asymmetric Current Peak Waveform -->
-              <path d="M 306 62 H 318 L 332 42 L 344 72 L 358 58 L 368 62 H 398" fill="none" stroke="#dc2626" stroke-width="1.8"/>
-              <circle cx="332" cy="42" r="2.5" fill="#dc2626"/>
-              <text x="352" y="80" text-anchor="middle" fill="#991b1b" font-size="7" font-weight="600"><tspan data-lang="en">Asymmetric Peak</tspan><tspan data-lang="zh">非對稱峰值</tspan></text>
-
-              <!-- Data Latch Box -->
-              <rect x="312" y="90" width="80" height="24" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
-              <text x="352" y="105.5" text-anchor="middle" fill="#b45309" font-size="8.5" font-weight="700"><tspan data-lang="en">DATA OUT (0/1)</tspan><tspan data-lang="zh">資料輸出（0／1）</tspan></text>
-            </svg>
           </div>
           <div class="rm-body">
             <p class="rm-principle">
@@ -5884,62 +5775,6 @@
               <span data-lang="en">≥2 Parallel · External Ref</span>
             </span>
           </div>
-          <div class="rm-svg-wrap hub-swipe" style="--swipe-w:660px">
-            <svg class="rm-svg" viewBox="0 0 420 145" role="img" aria-label="Redundant single-ended read silicon architecture infographic" data-aria-zh="單端冗餘讀取微架構視覺圖示" data-aria-en="Redundant single-ended read silicon architecture infographic">
-              <!-- Logical Bit Boundary Container (Left) -->
-              <rect x="16" y="12" width="130" height="74" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="24" y="24" fill="#047857" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">LOGICAL BIT (PARALLEL)</tspan><tspan data-lang="zh">邏輯位元（並聯）</tspan></text>
-
-              <!-- Parallel Physical Bitcells -->
-              <rect x="24" y="28" width="112" height="24" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-              <circle cx="34" cy="40" r="2.5" fill="#059669"/>
-              <text x="42" y="44.5" fill="#0f172a" font-size="8.5" font-weight="700"><tspan data-lang="en">Physical Bit 1 (Pri)</tspan><tspan data-lang="zh">實體位元 1（主要）</tspan></text>
-
-              <rect x="24" y="56" width="112" height="24" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-              <circle cx="34" cy="68" r="2.5" fill="#059669"/>
-              <text x="42" y="72.5" fill="#0f172a" font-size="8.5" font-weight="700"><tspan data-lang="en">Physical Bit 2 (Red)</tspan><tspan data-lang="zh">實體位元 2（冗餘）</tspan></text>
-
-              <!-- Parallel Wiring Junction -->
-              <path d="M 136 40 H 152 V 68 H 136" fill="none" stroke="#059669" stroke-width="1.6"/>
-              <circle cx="152" cy="54" r="2.5" fill="#059669"/>
-              <path d="M 152 54 H 195" fill="none" stroke="#059669" stroke-width="1.8"/>
-              <text x="174" y="45" text-anchor="middle" fill="#047857" font-size="7.5" font-weight="700">BL (1||2)</text>
-
-              <!-- External Bandgap Voltage Ref Node -->
-              <rect x="24" y="96" width="112" height="32" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
-              <circle cx="34" cy="112" r="2.5" fill="#64748b"/>
-              <text x="42" y="108" fill="#0f172a" font-size="8.5" font-weight="700">Vref / Iref</text>
-              <text x="42" y="120" fill="#475569" font-size="7" font-weight="600"><tspan data-lang="en">Bandgap Ext</tspan><tspan data-lang="zh">外部能隙基準</tspan></text>
-
-              <path d="M 136 112 H 195" fill="none" stroke="#64748b" stroke-width="1.8"/>
-              <circle cx="165" cy="112" r="2.5" fill="#64748b"/>
-              <text x="165" y="123" text-anchor="middle" fill="#475569" font-size="7.5" font-weight="700">Vref</text>
-
-              <!-- Triangle Sense Amplifier Core (Center) -->
-              <polygon points="195,26 195,126 270,76" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
-              <text x="203" y="44" fill="#047857" font-size="11" font-weight="700">+</text>
-              <text x="203" y="114" fill="#475569" font-size="11" font-weight="700">-</text>
-              <text x="228" y="70" text-anchor="middle" fill="#065f46" font-size="9" font-weight="700"><tspan data-lang="en">SENSE</tspan><tspan data-lang="zh">感測</tspan></text>
-              <text x="228" y="81" text-anchor="middle" fill="#065f46" font-size="9" font-weight="700"><tspan data-lang="en">AMP</tspan><tspan data-lang="zh">放大器</tspan></text>
-              <text x="228" y="94" text-anchor="middle" fill="#047857" font-size="6.5" font-weight="700"><tspan data-lang="en">Defect Tolerant</tspan><tspan data-lang="zh">缺陷容忍</tspan></text>
-
-              <!-- Output Interconnect -->
-              <path d="M 270 76 H 298" fill="none" stroke="#059669" stroke-width="1.8"/>
-
-              <!-- Right: Yield Shield & Fault-Safe Output Window -->
-              <rect x="298" y="20" width="108" height="106" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
-              <text x="352" y="34" text-anchor="middle" fill="#047857" font-size="8" font-weight="700"><tspan data-lang="en">YIELD SHIELD</tspan><tspan data-lang="zh">良率保護</tspan></text>
-
-              <!-- Shield Icon Graphic -->
-              <path d="M 352 42 L 368 49 V 62 C 368 73 352 81 352 81 C 352 81 336 73 336 62 V 49 Z" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-              <circle cx="352" cy="59" r="3" fill="#059669"/>
-              <text x="352" y="88" text-anchor="middle" fill="#047857" font-size="7" font-weight="600"><tspan data-lang="en">Filament Bypass</tspan><tspan data-lang="zh">細絲旁路</tspan></text>
-
-              <!-- Fault-Safe Latch Box -->
-              <rect x="312" y="94" width="80" height="22" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
-              <text x="352" y="108.5" text-anchor="middle" fill="#047857" font-size="8" font-weight="700"><tspan data-lang="en">FAULT-SAFE OUT</tspan><tspan data-lang="zh">故障安全輸出</tspan></text>
-            </svg>
-          </div>
           <div class="rm-body">
             <p class="rm-principle">
               <span data-lang="zh"><strong>運作原理：</strong>在同一條位元線上並聯兩個或更多同極性實體單元（Parallel Replicas），共同注入感測放大器輸入端並與 Vref 比較。只要其中一個單元成功導通即可建立狀態。</span>
@@ -5979,68 +5814,6 @@
               <span data-lang="en">BL vs /BL · Zero External Ref</span>
             </span>
           </div>
-          <div class="rm-svg-wrap hub-swipe" style="--swipe-w:660px">
-            <svg class="rm-svg" viewBox="0 0 420 145" role="img" aria-label="Complementary differential read silicon architecture infographic" data-aria-zh="互補差動讀取微架構視覺圖示" data-aria-en="Complementary differential read silicon architecture infographic">
-              <!-- Logical Bit Boundary Container (Left) -->
-              <rect x="16" y="14" width="128" height="114" rx="7" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="24" y="27" fill="#0369a1" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">LOGICAL BIT (COMP PAIR)</tspan><tspan data-lang="zh">邏輯位元（互補對）</tspan></text>
-
-              <!-- Complementary Physical Bitcells (True vs Comp) -->
-              <rect x="24" y="32" width="112" height="28" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-              <circle cx="34" cy="46" r="2.5" fill="#0284c7"/>
-              <text x="42" y="47" fill="#0f172a" font-size="8.5" font-weight="700"><tspan data-lang="en">Physical Bit 1 (True)</tspan><tspan data-lang="zh">實體位元 1（正相）</tspan></text>
-              <text x="42" y="56" fill="#0284c7" font-size="7" font-weight="600"><tspan data-lang="en">State: D [0/1]</tspan><tspan data-lang="zh">狀態：D [0／1]</tspan></text>
-
-              <!-- Central Zero Vref Balance Anchor -->
-              <g transform="translate(38, 65)">
-                <rect x="0" y="0" width="84" height="14" rx="3" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="2 2"/>
-                <text x="42" y="10" text-anchor="middle" fill="#0369a1" font-size="6.8" font-weight="700"><tspan data-lang="en">ZERO VREF (Self-Ref)</tspan><tspan data-lang="zh">零 VREF（自我參考）</tspan></text>
-              </g>
-
-              <rect x="24" y="84" width="112" height="28" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-              <circle cx="34" cy="98" r="2.5" fill="#0284c7"/>
-              <text x="42" y="99" fill="#0f172a" font-size="8.5" font-weight="700"><tspan data-lang="en">Physical Bit 2 (Comp)</tspan><tspan data-lang="zh">實體位元 2（互補）</tspan></text>
-              <text x="42" y="108" fill="#0284c7" font-size="7" font-weight="600"><tspan data-lang="en">State: /D [1/0]</tspan><tspan data-lang="zh">狀態：/D [1／0]</tspan></text>
-
-              <!-- Differential Signal Interconnects -->
-              <path d="M 136 46 H 195" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-              <circle cx="165" cy="46" r="2.5" fill="#0284c7"/>
-              <text x="165" y="38" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="700"><tspan data-lang="en">BL (True)</tspan><tspan data-lang="zh">BL（正相）</tspan></text>
-
-              <path d="M 136 98 H 195" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-              <circle cx="165" cy="98" r="2.5" fill="#0284c7"/>
-              <text x="165" y="112" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="700"><tspan data-lang="en">/BL (Comp)</tspan><tspan data-lang="zh">/BL（互補）</tspan></text>
-
-              <!-- Triangle Differential Sense Amplifier Core (Center) -->
-              <polygon points="195,26 195,126 270,76" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-              <text x="203" y="44" fill="#0369a1" font-size="11" font-weight="700">+</text>
-              <text x="203" y="114" fill="#0369a1" font-size="11" font-weight="700">-</text>
-              <text x="228" y="70" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="700"><tspan data-lang="en">DIFF</tspan><tspan data-lang="zh">差動</tspan></text>
-              <text x="228" y="81" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="700"><tspan data-lang="en">AMP</tspan><tspan data-lang="zh">放大器</tspan></text>
-              <text x="228" y="93" text-anchor="middle" fill="#0284c7" font-size="6.5" font-weight="700">ΔV = V_BL - V_/BL</text>
-
-              <!-- Output Interconnect -->
-              <path d="M 270 76 H 298" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-
-              <!-- Right: DPA Flat Current Wave & Secure Bit Output Window -->
-              <rect x="298" y="20" width="108" height="106" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
-              <text x="352" y="34" text-anchor="middle" fill="#047857" font-size="8" font-weight="700"><tspan data-lang="en">DPA FLAT WAVE</tspan><tspan data-lang="zh">DPA 平坦波形</tspan></text>
-
-              <!-- Complementary Balanced Current Waveform -->
-              <path d="M 306 48 Q 318 40 330 48 T 354 48 T 378 48 T 398 48" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2 1" opacity="0.8"/>
-              <path d="M 306 48 Q 318 56 330 48 T 354 48 T 378 48 T 398 48" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="2 1" opacity="0.8"/>
-              
-              <!-- Total Current Constant Sum Line -->
-              <line x1="306" y1="62" x2="398" y2="62" stroke="#059669" stroke-width="2"/>
-              <circle cx="352" cy="62" r="2.5" fill="#059669"/>
-              <text x="352" y="74" text-anchor="middle" fill="#065f46" font-size="7" font-weight="700">I_tot ≈ Const</text>
-              <text x="352" y="84" text-anchor="middle" fill="#047857" font-size="6.8" font-weight="600"><tspan data-lang="en">CMRR (qualitative)</tspan><tspan data-lang="zh">CMRR（定性）</tspan></text>
-
-              <!-- Secure Bit Latch Box -->
-              <rect x="312" y="92" width="80" height="24" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
-              <text x="352" y="107" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="700"><tspan data-lang="en">SECURE BIT OUT</tspan><tspan data-lang="zh">安全位元輸出</tspan></text>
-            </svg>
-          </div>
           <div class="rm-body">
             <p class="rm-principle">
               <span data-lang="zh"><strong>運作原理：</strong>每個邏輯位元由成對的互補實體單元編碼（真值單元與補值單元必有一通一斷）。差動感測放大器直接量測 BL 與 /BL 之電壓差，完全自洽比較，無需外部參考電壓。</span>
@@ -6079,61 +5852,6 @@
               <span data-lang="zh">4T 四元陣列 · 教學冗餘 · 零外部參考</span>
               <span data-lang="en">4T Cell · Teaching redundancy · Zero-Ref</span>
             </span>
-          </div>
-          <div class="rm-svg-wrap hub-swipe" style="--swipe-w:660px">
-            <svg class="rm-svg" viewBox="0 0 420 145" role="img" aria-label="Differential redundant read silicon architecture infographic" data-aria-zh="互補差動冗餘讀取微架構視覺圖示" data-aria-en="Differential redundant read silicon architecture infographic">
-              <!-- Logical Bit Boundary Container (Left) -->
-              <rect x="14" y="12" width="138" height="118" rx="7" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="22" y="24" fill="#6d28d9" font-size="7.5" font-weight="700" letter-spacing="0.05em"><tspan data-lang="en">LOGICAL BIT (4T QUAD-MATRIX)</tspan><tspan data-lang="zh">邏輯位元（4T 四單元矩陣）</tspan></text>
-
-              <!-- Upper Rail: True Pair (D1 || D2) -->
-              <rect x="22" y="28" width="56" height="20" rx="3.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
-              <text x="50" y="42" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">D1 (Pri)</tspan><tspan data-lang="zh">D1（主要）</tspan></text>
-
-              <rect x="82" y="28" width="56" height="20" rx="3.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
-              <text x="110" y="42" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">D2 (Red)</tspan><tspan data-lang="zh">D2（冗餘）</tspan></text>
-
-              <path d="M 50 48 V 56 H 110 V 48" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
-              <circle cx="80" cy="56" r="2.5" fill="#7c3aed"/>
-              <path d="M 80 56 H 195" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
-              <text x="168" y="48" text-anchor="middle" fill="#6d28d9" font-size="7.5" font-weight="700">BL (1||2)</text>
-
-              <!-- Lower Rail: Comp Pair (/D1 || /D2) -->
-              <rect x="22" y="78" width="56" height="20" rx="3.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
-              <text x="50" y="92" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">/D1 (Pri)</tspan><tspan data-lang="zh">/D1（主要）</tspan></text>
-
-              <rect x="82" y="78" width="56" height="20" rx="3.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
-              <text x="110" y="92" text-anchor="middle" fill="#0f172a" font-size="7.5" font-weight="700"><tspan data-lang="en">/D2 (Red)</tspan><tspan data-lang="zh">/D2（冗餘）</tspan></text>
-
-              <path d="M 50 98 V 106 H 110 V 98" fill="none" stroke="#0284c7" stroke-width="1.4"/>
-              <circle cx="80" cy="106" r="2.5" fill="#0284c7"/>
-              <path d="M 80 106 H 195" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-              <text x="168" y="118" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="700">/BL (1||2)</text>
-
-              <!-- Triangle Max-Rel Sense Amplifier Core (Center) -->
-              <polygon points="195,26 195,126 270,76" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
-              <text x="203" y="44" fill="#6d28d9" font-size="11" font-weight="700">+</text>
-              <text x="203" y="114" fill="#0369a1" font-size="11" font-weight="700">-</text>
-              <text x="228" y="68" text-anchor="middle" fill="#581c87" font-size="8.5" font-weight="700"><tspan data-lang="en">MAX-REL</tspan><tspan data-lang="zh">最高可靠度</tspan></text>
-              <text x="228" y="79" text-anchor="middle" fill="#581c87" font-size="8.5" font-weight="700"><tspan data-lang="en">DIFF AMP</tspan><tspan data-lang="zh">差動放大器</tspan></text>
-              <text x="228" y="91" text-anchor="middle" fill="#6d28d9" font-size="6.5" font-weight="700"><tspan data-lang="en">Dual Bypass</tspan><tspan data-lang="zh">雙旁路</tspan></text>
-
-              <!-- Output Interconnect -->
-              <path d="M 270 76 H 298" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
-
-              <!-- Right: ASIL-D / EAL6+ Sovereign Shield & 0-ppm Output Window -->
-              <rect x="298" y="16" width="108" height="114" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.3"/>
-              <text x="352" y="30" text-anchor="middle" fill="#6d28d9" font-size="8" font-weight="700"><tspan data-lang="en">NAMED-CASE ONLY</tspan><tspan data-lang="zh">僅限特定案例</tspan></text>
-
-              <!-- Sovereign Star/Shield Emblem -->
-              <polygon points="352,36 356,45 366,47 359,54 361,63 352,58 343,63 345,54 338,47 348,45" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
-              <text x="352" y="74" text-anchor="middle" fill="#475569" font-size="7" font-weight="700"><tspan data-lang="en">Mission-Critical</tspan><tspan data-lang="zh">關鍵任務</tspan></text>
-              <text x="352" y="84" text-anchor="middle" fill="#64748b" font-size="6.5" font-weight="600"><tspan data-lang="en">XSC Special Recipe</tspan><tspan data-lang="zh">XSC 特定製程配方</tspan></text>
-
-              <!-- 0-ppm Data Latch Box -->
-              <rect x="310" y="92" width="84" height="24" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
-              <text x="352" y="107" text-anchor="middle" fill="#6d28d9" font-size="8.5" font-weight="700"><tspan data-lang="en">TEACHING OUTPUT</tspan><tspan data-lang="zh">教學輸出</tspan></text>
-            </svg>
           </div>
           <div class="rm-body">
             <p class="rm-principle">
@@ -6367,158 +6085,628 @@
       </div>
 
       <!-- SILICON ARCHITECTURAL DECISION PIPELINE INFOGRAPHIC -->
-      <div class="pipeline-flow-wrap" style="background: #ffffff; border: 1px solid #cddbdc; border-radius: 8px; padding: 18px 20px; margin: 1.25rem 0 2rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
-        <svg class="pipeline-flow-svg" viewBox="0 0 980 230" role="img" aria-label="Architectural NVM Selection Pipeline Flow Diagram" data-aria-en="Architectural NVM Selection Pipeline Flow Diagram" data-aria-zh="架構師 NVM 決策簽核流水線視覺流程圖">
-          <defs>
-            <pattern id="pipe-grid-pat" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="0.75" fill="#e2e8f0"/>
-            </pattern>
-          </defs>
-
-          <!-- Sub-pixel Grid Background -->
-          <rect x="0" y="0" width="980" height="230" fill="url(#pipe-grid-pat)" rx="6"/>
-
-          <!-- ==================== GATE 1: AUDIT ==================== -->
-          <rect x="14" y="14" width="300" height="202" rx="7" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4"/>
-          <rect x="24" y="24" width="95" height="18" rx="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
-          <text x="71.5" y="36.5" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="700" letter-spacing="0.06em"><tspan data-lang="en">GATE 1 · AUDIT</tspan><tspan data-lang="zh">關卡 1 · 稽核</tspan></text>
-          <text x="128" y="37" fill="#334155" font-size="8" font-weight="700" letter-spacing="0.04em"><tspan data-lang="en">STATE CONTRACT &amp; LIFE-CYCLE</tspan><tspan data-lang="zh">狀態契約與生命週期</tspan></text>
-
-          <!-- System Requirements Input Node -->
-          <rect x="24" y="98" width="62" height="34" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-          <text x="55" y="112" text-anchor="middle" fill="#0284c7" font-size="7.5" font-weight="700"><tspan data-lang="en">SYS SPECS</tspan><tspan data-lang="zh">系統規格</tspan></text>
-          <text x="55" y="123" text-anchor="middle" fill="#475569" font-size="7" font-weight="600"><tspan data-lang="en">Requirements</tspan><tspan data-lang="zh">需求</tspan></text>
-
-          <!-- Input branching wires -->
-          <path d="M 86 110 L 102 110 L 102 68 L 114 68" fill="none" stroke="#0284c7" stroke-width="1.4"/>
-          <polygon points="112,65 117,68 112,71" fill="#0284c7"/>
-          <path d="M 86 120 L 102 120 L 102 162 L 114 162" fill="none" stroke="#d97706" stroke-width="1.4"/>
-          <polygon points="112,159 117,162 112,165" fill="#d97706"/>
-
-          <!-- Branch A: Write-Once / Immutable -->
-          <rect x="116" y="52" width="98" height="32" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
-          <text x="122" y="65" fill="#0369a1" font-size="7.5" font-weight="700"><tspan data-lang="en">WRITE-ONCE</tspan><tspan data-lang="zh">一次寫入</tspan></text>
-          <text x="122" y="76" fill="#0284c7" font-size="7" font-weight="600"><tspan data-lang="en">Immutable ID / Trim</tspan><tspan data-lang="zh">不可變更識別碼／微調</tspan></text>
-
-          <path d="M 214 68 L 226 68" fill="none" stroke="#0284c7" stroke-width="1.4"/>
-          <polygon points="224,65 229,68 224,71" fill="#0284c7"/>
-
-          <!-- Chip Node A: 0-Mask OTP -->
-          <rect x="228" y="49" width="76" height="38" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-          <text x="266" y="63" text-anchor="middle" fill="#0284c7" font-size="8" font-weight="700"><tspan data-lang="en">0-MASK OTP</tspan><tspan data-lang="zh">零額外光罩 OTP</tspan></text>
-          <text x="266" y="74" text-anchor="middle" fill="#334155" font-size="6.8" font-weight="600">AntiFuse · I-fuse</text>
-          <text x="266" y="82" text-anchor="middle" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">FG-OTP Split</tspan><tspan data-lang="zh">FG-OTP 分類</tspan></text>
-
-          <!-- Branch B: Multi-Write / OTA -->
-          <rect x="116" y="146" width="98" height="32" rx="4" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
-          <text x="122" y="159" fill="#92400e" font-size="7.5" font-weight="700"><tspan data-lang="en">MULTI-WRITE</tspan><tspan data-lang="zh">多次寫入</tspan></text>
-          <text x="122" y="170" fill="#b45309" font-size="7" font-weight="600"><tspan data-lang="en">Firmware OTA / Patch</tspan><tspan data-lang="zh">韌體 OTA／修補</tspan></text>
-
-          <path d="M 214 162 L 226 162" fill="none" stroke="#d97706" stroke-width="1.4"/>
-          <polygon points="224,159 229,162 224,165" fill="#d97706"/>
-
-          <!-- Chip Node B: Logic MTP / eFlash -->
-          <rect x="228" y="143" width="76" height="38" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
-          <text x="266" y="157" text-anchor="middle" fill="#b45309" font-size="8" font-weight="700"><tspan data-lang="en">LOGIC MTP</tspan><tspan data-lang="zh">邏輯 MTP</tspan></text>
-          <text x="266" y="168" text-anchor="middle" fill="#334155" font-size="6.8" font-weight="600">FN/FN · TwinBit</text>
-          <text x="266" y="176" text-anchor="middle" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">eFlash Option</tspan><tspan data-lang="zh">eFlash 選項</tspan></text>
-
-          <!-- Gate 1 Bottom Footer -->
-          <rect x="24" y="194" width="280" height="16" rx="3" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
-          <text x="164" y="205" text-anchor="middle" fill="#0369a1" font-size="7" font-weight="700" letter-spacing="0.03em"><tspan data-lang="en">CRITERION: 0-Overhead Retention · Zero Bus Leak</tspan><tspan data-lang="zh">準則：零額外資料保存成本 · 零匯流排洩漏</tspan></text>
-
-          <!-- Inter-Stage Wire: Gate 1 -> Gate 2 -->
-          <path d="M 314 115 L 340 115" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2"/>
-          <polygon points="337,111 343,115 337,119" fill="#0284c7"/>
-
-          <!-- ==================== GATE 2: BUDGET ==================== -->
-          <rect x="340" y="14" width="300" height="202" rx="7" fill="#fffbeb" stroke="#fed7aa" stroke-width="1.4"/>
-          <rect x="350" y="24" width="98" height="18" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
-          <text x="399" y="36.5" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="700" letter-spacing="0.06em"><tspan data-lang="en">GATE 2 · BUDGET</tspan><tspan data-lang="zh">關卡 2 · 預算</tspan></text>
-          <text x="456" y="37" fill="#334155" font-size="8" font-weight="700" letter-spacing="0.04em"><tspan data-lang="en">PROCESS NODE &amp; THERMAL</tspan><tspan data-lang="zh">製程節點與熱預算</tspan></text>
-
-          <!-- Node Decision Core -->
-          <rect x="350" y="52" width="108" height="42" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
-          <text x="404" y="66" text-anchor="middle" fill="#b45309" font-size="7.8" font-weight="700"><tspan data-lang="en">FOUNDRY PDK</tspan><tspan data-lang="zh">晶圓代工 PDK</tspan></text>
-          <text x="404" y="77" text-anchor="middle" fill="#334155" font-size="7" font-weight="600"><tspan data-lang="en">Named node / device stack</tspan><tspan data-lang="zh">具名節點／元件堆疊</tspan></text>
-          <text x="404" y="87" text-anchor="middle" fill="#64748b" font-size="6.5" font-weight="500">SST eFlash / Single-Poly</text>
-
-          <path d="M 404 94 L 404 112" fill="none" stroke="#ef4444" stroke-width="1.4"/>
-          <polygon points="401,110 404,115 407,110" fill="#ef4444"/>
-
-          <!-- Process integration checkpoint -->
-          <rect x="350" y="115" width="108" height="34" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="3 2"/>
-          <text x="404" y="128" text-anchor="middle" fill="#b91c1c" font-size="7.5" font-weight="700"><tspan data-lang="en">28 nm: CHECK PDK</tspan><tspan data-lang="zh">28 nm：核對 PDK</tspan></text>
-          <text x="404" y="139" text-anchor="middle" fill="#dc2626" font-size="6.5" font-weight="600"><tspan data-lang="en">No universal cutoff</tspan><tspan data-lang="zh">非普遍截止線</tspan></text>
-
-          <!-- Scaling Breakthrough Options -->
-          <path d="M 458 126 L 478 126 L 478 72 L 488 72" fill="none" stroke="#059669" stroke-width="1.4"/>
-          <polygon points="486,69 491,72 486,75" fill="#059669"/>
-
-          <path d="M 458 138 L 478 138 L 478 160 L 488 160" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
-          <polygon points="486,157 491,160 486,163" fill="#7c3aed"/>
-
-          <!-- Option A: 0-Mask Advanced Logic NVM -->
-          <rect x="490" y="54" width="140" height="36" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-          <text x="498" y="67" fill="#047857" font-size="7.5" font-weight="700"><tspan data-lang="en">0-MASK ADVANCED</tspan><tspan data-lang="zh">零額外光罩先進製程</tspan></text>
-          <text x="498" y="77" fill="#334155" font-size="6.8" font-weight="600">TwinBit (22nm) · I-fuse (22FDX)</text>
-          <text x="498" y="85" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">ZA (sub-10nm dielectric)</tspan><tspan data-lang="zh">ZA（小於 10nm 的介電層）</tspan></text>
-
-          <!-- Option B: BEOL / Novel NVM Adders -->
-          <rect x="490" y="142" width="140" height="36" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
-          <text x="498" y="155" fill="#6d28d9" font-size="7.5" font-weight="700"><tspan data-lang="en">BEOL / LOW-ADDER</tspan><tspan data-lang="zh">BEOL／少量額外光罩</tspan></text>
-          <text x="498" y="165" fill="#334155" font-size="6.8" font-weight="600"><tspan data-lang="en">STT-MRAM (3~5 Adders)</tspan><tspan data-lang="zh">STT-MRAM（額外 3～5 道光罩）</tspan></text>
-          <text x="498" y="173" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">SONOS G1/G2 (+2~4 Adders)</tspan><tspan data-lang="zh">SONOS G1/G2（額外 2～4 道光罩）</tspan></text>
-
-          <!-- Gate 2 Bottom Footer -->
-          <rect x="350" y="194" width="280" height="16" rx="3" fill="#fef3c7" stroke="#fed7aa" stroke-width="1"/>
-          <text x="490" y="205" text-anchor="middle" fill="#92400e" font-size="7" font-weight="700" letter-spacing="0.03em"><tspan data-lang="en">CRITERION: Named stack · supply · thermal budget</tspan><tspan data-lang="zh">準則：具名堆疊 · 供電 · 熱預算</tspan></text>
-
-          <!-- Inter-Stage Wire: Gate 2 -> Gate 3 -->
-          <path d="M 640 115 L 666 115" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/>
-          <polygon points="663,111 669,115 663,119" fill="#059669"/>
-
-          <!-- ==================== GATE 3: SIGN-OFF ==================== -->
-          <rect x="666" y="14" width="300" height="202" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.4"/>
-          <rect x="676" y="24" width="105" height="18" rx="4" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1"/>
-          <text x="728.5" y="36.5" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="700" letter-spacing="0.06em"><tspan data-lang="en">GATE 3 · SIGN-OFF</tspan><tspan data-lang="zh">關卡 3 · 簽核</tspan></text>
-          <text x="789" y="37" fill="#334155" font-size="8" font-weight="700" letter-spacing="0.04em"><tspan data-lang="en">PHYSICAL VERIFICATION</tspan><tspan data-lang="zh">實體驗證</tspan></text>
-
-          <!-- Verification Check 1: Auto Grade 0 -->
-          <rect x="676" y="52" width="138" height="38" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-          <text x="684" y="66" fill="#047857" font-size="7.5" font-weight="700">AEC-Q100 GRADE 0</text>
-          <text x="684" y="77" fill="#334155" font-size="6.8" font-weight="600">175&deg;C Tj &middot; HTOL 1000h</text>
-          <text x="684" y="85" fill="#64748b" font-size="6" font-weight="500">ELFR 2,400 units c=0</text>
-
-          <!-- Verification Check 2: Physical Security -->
-          <rect x="676" y="100" width="138" height="38" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-          <text x="684" y="114" fill="#0369a1" font-size="7.5" font-weight="700"><tspan data-lang="en">LAYERED ANTI-TAMPER</tspan><tspan data-lang="zh">分層防竄改</tspan></text>
-          <text x="684" y="125" fill="#334155" font-size="6.8" font-weight="600"><tspan data-lang="en">TEM Filament Attenuation</tspan><tspan data-lang="zh">降低 TEM 細絲訊號</tspan></text>
-          <text x="684" y="133" fill="#64748b" font-size="6" font-weight="500"><tspan data-lang="en">Active Top-Mesh Zeroize</tspan><tspan data-lang="zh">主動頂層網格清除</tspan></text>
-
-          <!-- Convergence Wires to Tape-Out Release Badge -->
-          <path d="M 814 71 L 828 71 L 828 95 L 836 95" fill="none" stroke="#059669" stroke-width="1.4"/>
-          <polygon points="834,92 839,95 834,98" fill="#059669"/>
-          <path d="M 814 119 L 828 119 L 828 95 L 836 95" fill="none" stroke="#059669" stroke-width="1.4"/>
-
-          <!-- Master Tape-Out Release Badge -->
-          <rect x="840" y="52" width="116" height="86" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
-          <circle cx="898" cy="74" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
-          <polygon points="898,64 908,70 908,80 898,86 888,80 888,70" fill="none" stroke="#059669" stroke-width="1.2"/>
-          <polyline points="894,74 897,77 903,71" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          
-          <text x="898" y="98" text-anchor="middle" fill="#047857" font-size="7" font-weight="700" letter-spacing="0.06em"><tspan data-lang="en">TAPE-OUT RELEASE</tspan><tspan data-lang="zh">下線發布</tspan></text>
-          <text x="898" y="109" text-anchor="middle" fill="#065f46" font-size="9" font-weight="800" letter-spacing="0.04em"><tspan data-lang="en">APPROVED</tspan><tspan data-lang="zh">已核准</tspan></text>
-          <text x="898" y="121" text-anchor="middle" fill="#b45309" font-size="6.8" font-weight="700"><tspan data-lang="en">Closure after silicon</tspan><tspan data-lang="zh">矽晶量測後結案</tspan></text>
-
-          <!-- Gate 3 Bottom Footer -->
-          <rect x="676" y="194" width="280" height="16" rx="3" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1"/>
-          <text x="816" y="205" text-anchor="middle" fill="#047857" font-size="7" font-weight="700" letter-spacing="0.03em">CRITERION: TEM Attenuation &middot; Grade 0 Validation</text>
-        </svg>
-        <!-- 手機直式版：文字與上方 SVG 相同，760px 以下取代它。 -->
-        <div class="pipeline-phone" style="display:none"><section style="--gate-bg:#f0f9ff;--gate-line:#bae6fd;--gate-ink:#0369a1"><h3><span data-lang="en">GATE 1 · AUDIT</span><span data-lang="zh">關卡 1 · 稽核</span><small><span data-lang="en">State contract &amp; life-cycle</span><span data-lang="zh">狀態契約與生命週期</span></small></h3><p><b><span data-lang="en">System specs</span><span data-lang="zh">系統規格</span></b><span data-lang="en">Requirements</span><span data-lang="zh">需求</span></p><div class="route"><p><b><span data-lang="en">Write-once</span><span data-lang="zh">一次寫入</span></b><span data-lang="en">Immutable ID / Trim</span><span data-lang="zh">不可變更識別碼／微調</span></p><i aria-hidden="true">→</i><p><b><span data-lang="en">0-mask OTP</span><span data-lang="zh">零額外光罩 OTP</span></b>AntiFuse · I-fuse<br><span data-lang="en">FG-OTP Split</span><span data-lang="zh">FG-OTP 分類</span></p></div><div class="route"><p><b><span data-lang="en">Multi-write</span><span data-lang="zh">多次寫入</span></b><span data-lang="en">Firmware OTA / Patch</span><span data-lang="zh">韌體 OTA／修補</span></p><i aria-hidden="true">→</i><p><b><span data-lang="en">Logic MTP</span><span data-lang="zh">邏輯 MTP</span></b>FN/FN · TwinBit<br><span data-lang="en">eFlash Option</span><span data-lang="zh">eFlash 選項</span></p></div><p class="rule"><span data-lang="en">Criterion: 0-Overhead Retention · Zero Bus Leak</span><span data-lang="zh">準則：零額外資料保存成本 · 零匯流排洩漏</span></p></section><div class="down" aria-hidden="true">↓</div><section style="--gate-bg:#fffbeb;--gate-line:#fed7aa;--gate-ink:#92400e"><h3><span data-lang="en">GATE 2 · BUDGET</span><span data-lang="zh">關卡 2 · 預算</span><small><span data-lang="en">Process node &amp; thermal</span><span data-lang="zh">製程節點與熱預算</span></small></h3><p><b><span data-lang="en">Foundry PDK</span><span data-lang="zh">晶圓代工 PDK</span></b><span data-lang="en">Named node / device stack</span><span data-lang="zh">具名節點／元件堆疊</span><br>SST eFlash / Single-Poly</p><div class="down" aria-hidden="true">↓</div><p><b><span data-lang="en">28 nm: check PDK</span><span data-lang="zh">28 nm：核對 PDK</span></b><span data-lang="en">No universal cutoff</span><span data-lang="zh">非普遍截止線</span></p><div class="down" aria-hidden="true">↓</div><p><b><span data-lang="en">0-mask advanced</span><span data-lang="zh">零額外光罩先進製程</span></b>TwinBit (22nm) · I-fuse (22FDX)<br><span data-lang="en">ZA (sub-10nm dielectric)</span><span data-lang="zh">ZA（小於 10nm 的介電層）</span></p><p><b><span data-lang="en">BEOL / low-adder</span><span data-lang="zh">BEOL／少量額外光罩</span></b><span data-lang="en">STT-MRAM (3~5 Adders)</span><span data-lang="zh">STT-MRAM（額外 3～5 道光罩）</span><br><span data-lang="en">SONOS G1/G2 (+2~4 Adders)</span><span data-lang="zh">SONOS G1/G2（額外 2～4 道光罩）</span></p><p class="rule"><span data-lang="en">Criterion: Named stack · supply · thermal budget</span><span data-lang="zh">準則：具名堆疊 · 供電 · 熱預算</span></p></section><div class="down" aria-hidden="true">↓</div><section style="--gate-bg:#ecfdf5;--gate-line:#a7f3d0;--gate-ink:#047857"><h3><span data-lang="en">GATE 3 · SIGN-OFF</span><span data-lang="zh">關卡 3 · 簽核</span><small><span data-lang="en">Physical verification</span><span data-lang="zh">實體驗證</span></small></h3><p><b>AEC-Q100 Grade 0</b>175&deg;C Tj &middot; HTOL 1000h<br>ELFR 2,400 units c=0</p><p><b><span data-lang="en">Layered anti-tamper</span><span data-lang="zh">分層防竄改</span></b><span data-lang="en">TEM Filament Attenuation</span><span data-lang="zh">降低 TEM 細絲訊號</span><br><span data-lang="en">Active Top-Mesh Zeroize</span><span data-lang="zh">主動頂層網格清除</span></p><div class="down" aria-hidden="true">↓</div><p><b><span data-lang="en">Tape-out release: approved</span><span data-lang="zh">下線發布：已核准</span></b><span data-lang="en">Closure after silicon</span><span data-lang="zh">矽晶量測後結案</span></p><p class="rule"><span data-lang="en">Criterion: TEM Attenuation &middot; Grade 0 Validation</span><span data-lang="zh">準則：降低 TEM 訊號 &middot; Grade 0 驗證</span></p></section></div>
-      </div>
-
+      <figure class="dp-fig">
+<figcaption class="dp-head"><h3><span data-lang="zh"><span class="dp-nw">關卡 1 分出寫入路線，</span><span class="dp-nw">兩條路線都要過三道關卡</span></span><span data-lang="en">Gate 1 Splits the Write Route; Both Routes Clear All Three Gates</span></h3></figcaption>
+<svg data-engineering-palette class="dp-wide" viewBox="0 0 1288 526" role="img" aria-label="Architectural NVM Selection Pipeline Flow Diagram" data-aria-en="Architectural NVM Selection Pipeline Flow Diagram" data-aria-zh="架構師 NVM 決策簽核流水線視覺流程圖" aria-describedby="dp-desc" focusable="false"><rect class="dp-zone" x="0" y="0" width="366" height="526" rx="4"/>
+<text class="dp-g" x="14" y="29" data-lang="zh">關卡 1 · 稽核</text>
+<text class="dp-g" x="14" y="29" data-lang="en">Gate 1 · Audit</text>
+<text class="dp-b dp-end" x="352" y="29" data-lang="zh">狀態契約與生命週期</text>
+<text class="dp-b dp-end" x="352" y="29" data-lang="en">State contract &amp; life-cycle</text>
+<rect class="dp-crit" x="14" y="466" width="338" height="46" rx="4"/>
+<text class="dp-t dp-mid" x="183.0" y="484.54" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="183.0" y="503.54" data-lang="zh">零額外資料保存成本 · 零匯流排洩漏</text>
+<text class="dp-t dp-mid" x="183.0" y="484.54" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="183.0" y="503.54" data-lang="en">0-Overhead Retention · Zero Bus Leak</text>
+<rect class="dp-zone" x="414" y="0" width="424" height="526" rx="4"/>
+<text class="dp-g" x="428" y="29" data-lang="zh">關卡 2 · 預算</text>
+<text class="dp-g" x="428" y="29" data-lang="en">Gate 2 · Budget</text>
+<text class="dp-b dp-end" x="824" y="29" data-lang="zh">製程節點與熱預算</text>
+<text class="dp-b dp-end" x="824" y="29" data-lang="en">Process node &amp; thermal</text>
+<rect class="dp-crit" x="428" y="466" width="396" height="46" rx="4"/>
+<text class="dp-t dp-mid" x="626.0" y="484.54" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="626.0" y="503.54" data-lang="zh">具名堆疊 · 供電 · 熱預算</text>
+<text class="dp-t dp-mid" x="626.0" y="484.54" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="626.0" y="503.54" data-lang="en">Named stack · supply · thermal budget</text>
+<rect class="dp-zone" x="882" y="0" width="406" height="526" rx="4"/>
+<text class="dp-g" x="896" y="29" data-lang="zh">關卡 3 · 簽核</text>
+<text class="dp-g" x="896" y="29" data-lang="en">Gate 3 · Sign-off</text>
+<text class="dp-b dp-end" x="1274" y="29" data-lang="zh">實體驗證</text>
+<text class="dp-b dp-end" x="1274" y="29" data-lang="en">Physical verification</text>
+<rect class="dp-crit" x="896" y="466" width="378" height="46" rx="4"/>
+<text class="dp-t dp-mid" x="1085.0" y="484.54" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="1085.0" y="503.54" data-lang="zh">降低 TEM 訊號 · Grade 0 驗證</text>
+<text class="dp-t dp-mid" x="1085.0" y="484.54" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="1085.0" y="503.54" data-lang="en">TEM Attenuation · Grade 0 Validation</text>
+<rect class="dp-grp" x="428" y="60" width="170" height="306" rx="4"/>
+<rect class="dp-box" x="14" y="100" width="130" height="50" rx="4"/>
+<text class="dp-t" x="23" y="120.54" data-lang="zh">系統規格</text>
+<text class="dp-b" x="23" y="139.54" data-lang="zh">需求</text>
+<text class="dp-t" x="23" y="120.54" data-lang="en">System specs</text>
+<text class="dp-b" x="23" y="139.54" data-lang="en">Requirements</text>
+<path class="dp-f" d="M79 150L79 178"/>
+<path class="dp-fh" d="M79 186L73.78 177L84.22 177Z"/>
+<path class="dp-m" d="M120 256L162 256L162 271L179 271"/>
+<path class="dp-core" d="M120 256L162 256L162 271L179 271"/>
+<path class="dp-mh" d="M190 271L178 264.04L178 277.96Z"/>
+<path class="dp-o" d="M120 224L162 224L162 87L179 87"/>
+<path class="dp-oh" d="M190 87L178 80.04L178 93.96Z"/>
+<path class="dp-ask" d="M14 240L79 186L144 240L79 294Z"/>
+<text class="dp-t dp-mid" x="79.0" y="235.54" data-lang="zh">需要</text>
+<text class="dp-t dp-mid" x="79.0" y="254.54" data-lang="zh">多次寫入？</text>
+<text class="dp-t dp-mid" x="79.0" y="235.54" data-lang="en">Multiple</text>
+<text class="dp-t dp-mid" x="79.0" y="254.54" data-lang="en">writes?</text>
+<text class="dp-lab dp-end" x="152" y="186" data-lang="zh">否</text>
+<text class="dp-lab dp-end" x="152" y="186" data-lang="en">No</text>
+<text class="dp-lab dp-end" x="152" y="288" data-lang="zh">是</text>
+<text class="dp-lab dp-end" x="152" y="288" data-lang="en">Yes</text>
+<rect class="dp-ob" x="190" y="60" width="162" height="54" rx="4"/>
+<text class="dp-t" x="199" y="82.54" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="199" y="101.54" data-lang="zh">不可變更識別碼／微調</text>
+<text class="dp-t" x="199" y="82.54" data-lang="en">Write-once</text>
+<text class="dp-b" x="199" y="101.54" data-lang="en">Immutable ID / Trim</text>
+<path class="dp-o" d="M271 114L271 131"/>
+<path class="dp-oh" d="M271 142L264.04 130L277.96 130Z"/>
+<text class="dp-lab" x="284" y="133" data-lang="zh">評估</text>
+<text class="dp-lab" x="284" y="133" data-lang="en">Evaluate</text>
+<rect class="dp-ob" x="190" y="142" width="162" height="72" rx="4"/>
+<text class="dp-t" x="199" y="164.04" data-lang="zh">零額外光罩 OTP</text>
+<text class="dp-b" x="199" y="183.04" data-lang="zh">AntiFuse · I-fuse</text>
+<text class="dp-b" x="199" y="202.04" data-lang="zh">FG-OTP 分類</text>
+<text class="dp-t" x="199" y="164.04" data-lang="en">0-mask OTP</text>
+<text class="dp-b" x="199" y="183.04" data-lang="en">AntiFuse · I-fuse</text>
+<text class="dp-b" x="199" y="202.04" data-lang="en">FG-OTP Split</text>
+<rect class="dp-mb" x="190" y="244" width="162" height="54" rx="4"/>
+<text class="dp-t" x="199" y="266.54" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="199" y="285.54" data-lang="zh">韌體 OTA／修補</text>
+<text class="dp-t" x="199" y="266.54" data-lang="en">Multi-write</text>
+<text class="dp-b" x="199" y="285.54" data-lang="en">Firmware OTA / Patch</text>
+<path class="dp-m" d="M271 298L271 311"/>
+<path class="dp-core" d="M271 298L271 311"/>
+<path class="dp-mh" d="M271 322L264.04 310L277.96 310Z"/>
+<text class="dp-lab" x="284" y="315" data-lang="zh">評估</text>
+<text class="dp-lab" x="284" y="315" data-lang="en">Evaluate</text>
+<rect class="dp-mb" x="190" y="322" width="162" height="72" rx="4"/>
+<text class="dp-t" x="199" y="344.04" data-lang="zh">邏輯 MTP</text>
+<text class="dp-b" x="199" y="363.04" data-lang="zh">FN/FN · TwinBit</text>
+<text class="dp-b" x="199" y="382.04" data-lang="zh">eFlash 選項</text>
+<text class="dp-t" x="199" y="344.04" data-lang="en">Logic MTP</text>
+<text class="dp-b" x="199" y="363.04" data-lang="en">FN/FN · TwinBit</text>
+<text class="dp-b" x="199" y="382.04" data-lang="en">eFlash Option</text>
+<path class="dp-o" d="M352 162L427 162"/>
+<path class="dp-oh" d="M438 162L426 155.04L426 168.96Z"/>
+<path class="dp-m" d="M352 338L390 338L390 200L427 200"/>
+<path class="dp-core" d="M352 338L390 338L390 200L427 200"/>
+<path class="dp-mh" d="M438 200L426 193.04L426 206.96Z"/>
+<text class="dp-lab dp-mid" x="390" y="151" data-lang="zh">通過</text>
+<text class="dp-lab dp-mid" x="390" y="151" data-lang="en">Pass</text>
+<text class="dp-lab dp-mid" x="390" y="360" data-lang="zh">通過</text>
+<text class="dp-lab dp-mid" x="390" y="360" data-lang="en">Pass</text>
+<text class="dp-lab" x="440" y="83" data-lang="zh">兩條路線都要核對</text>
+<text class="dp-lab" x="440" y="83" data-lang="en">Both routes check</text>
+<rect class="dp-box" x="438" y="112" width="150" height="114" rx="4"/>
+<text class="dp-t" x="447" y="145.54" data-lang="zh">晶圓代工 PDK</text>
+<text class="dp-b" x="447" y="164.54" data-lang="zh">具名節點／元件堆疊</text>
+<text class="dp-b" x="447" y="183.54" data-lang="zh">SST eFlash /</text>
+<text class="dp-b" x="447" y="202.54" data-lang="zh">Single-Poly</text>
+<text class="dp-t" x="447" y="136.04" data-lang="en">Foundry PDK</text>
+<text class="dp-b" x="447" y="155.04" data-lang="en">Named node /</text>
+<text class="dp-b" x="447" y="174.04" data-lang="en">device stack</text>
+<text class="dp-b" x="447" y="193.04" data-lang="en">SST eFlash /</text>
+<text class="dp-b" x="447" y="212.04" data-lang="en">Single-Poly</text>
+<path class="dp-f" d="M513 226L513 262"/>
+<path class="dp-fh" d="M513 270L507.78 261L518.22 261Z"/>
+<rect class="dp-box" x="438" y="270" width="150" height="80" rx="4"/>
+<text class="dp-t" x="447" y="305.54" data-lang="zh">28 nm：核對 PDK</text>
+<text class="dp-b" x="447" y="324.54" data-lang="zh">非普遍截止線</text>
+<text class="dp-t" x="447" y="305.54" data-lang="en">28 nm: check PDK</text>
+<text class="dp-b" x="447" y="324.54" data-lang="en">No universal cutoff</text>
+<rect class="dp-grp" x="632" y="60" width="192" height="390" rx="4"/>
+<path class="dp-div" d="M632 249H824"/>
+<path class="dp-o" d="M588 292L607 292L607 139L621 139"/>
+<path class="dp-oh" d="M632 139L620 132.04L620 145.96Z"/>
+<path class="dp-m" d="M588 326L621 326M616 326L616 215L621 215"/>
+<path class="dp-core" d="M588 326L621 326M616 326L616 215L621 215"/>
+<path class="dp-mh" d="M632 326L620 319.04L620 332.96ZM632 215L620 208.04L620 221.96Z"/>
+<text class="dp-t" x="646" y="83" data-lang="zh">零額外光罩先進製程</text>
+<text class="dp-t" x="646" y="83" data-lang="en">0-mask advanced</text>
+<rect class="dp-ob" x="646" y="94" width="166" height="90" rx="4"/>
+<text class="dp-t" x="655" y="115.54" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="655" y="134.54" data-lang="zh">I-fuse (22FDX)</text>
+<text class="dp-b" x="655" y="153.54" data-lang="zh">ZA（介電層導通，</text>
+<text class="dp-b" x="655" y="172.54" data-lang="zh">製程至 sub-10 nm）</text>
+<text class="dp-t" x="655" y="115.54" data-lang="en">Write-once</text>
+<text class="dp-b" x="655" y="134.54" data-lang="en">I-fuse (22FDX)</text>
+<text class="dp-b" x="655" y="153.54" data-lang="en">ZA (dielectric type,</text>
+<text class="dp-b" x="655" y="172.54" data-lang="en">down to sub-10 nm)</text>
+<rect class="dp-mb" x="646" y="192" width="166" height="46" rx="4"/>
+<text class="dp-t" x="655" y="210.54" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="655" y="229.54" data-lang="zh">TwinBit (22nm)</text>
+<text class="dp-t" x="655" y="210.54" data-lang="en">Multi-write</text>
+<text class="dp-b" x="655" y="229.54" data-lang="en">TwinBit (22nm)</text>
+<text class="dp-t" x="646" y="272" data-lang="zh">BEOL／少量額外光罩</text>
+<text class="dp-t" x="646" y="272" data-lang="en">BEOL / low-adder</text>
+<rect class="dp-mb" x="646" y="282" width="166" height="68" rx="4"/>
+<text class="dp-t" x="655" y="302.04" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="655" y="321.04" data-lang="zh">SONOS G1/G2</text>
+<text class="dp-b" x="655" y="340.04" data-lang="zh">（額外 2～4 道光罩）</text>
+<text class="dp-t" x="655" y="302.04" data-lang="en">Multi-write</text>
+<text class="dp-b" x="655" y="321.04" data-lang="en">SONOS G1/G2</text>
+<text class="dp-b" x="655" y="340.04" data-lang="en">(+2~4 Adders)</text>
+<rect class="dp-mb" x="646" y="358" width="166" height="82" rx="4"/>
+<text class="dp-t" x="655" y="375.54" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="655" y="394.54" data-lang="zh">STT-MRAM</text>
+<text class="dp-b" x="655" y="413.54" data-lang="zh">（新興記憶體，</text>
+<text class="dp-b" x="655" y="432.54" data-lang="zh">額外 3～5 道光罩）</text>
+<text class="dp-t" x="655" y="375.54" data-lang="en">Multi-write</text>
+<text class="dp-b" x="655" y="394.54" data-lang="en">STT-MRAM</text>
+<text class="dp-b" x="655" y="413.54" data-lang="en">(emerging,</text>
+<text class="dp-b" x="655" y="432.54" data-lang="en">3~5 Adders)</text>
+<path class="dp-o" d="M824 162L864 162L864 232L881 232"/>
+<path class="dp-oh" d="M892 232L880 225.04L880 238.96Z"/>
+<path class="dp-m" d="M824 215L845 215L845 264L881 264M824 322L845 322L845 264L881 264"/>
+<path class="dp-core" d="M824 215L845 215L845 264L881 264M824 322L845 322L845 264L881 264"/>
+<path class="dp-mh" d="M892 264L880 257.04L880 270.96ZM892 264L880 257.04L880 270.96Z"/>
+<text class="dp-lab dp-mid" x="860" y="151" data-lang="zh">通過</text>
+<text class="dp-lab dp-mid" x="860" y="151" data-lang="en">Pass</text>
+<text class="dp-lab dp-mid" x="861" y="345" data-lang="zh">通過</text>
+<text class="dp-lab dp-mid" x="861" y="345" data-lang="en">Pass</text>
+<rect class="dp-grp" x="892" y="108" width="204" height="278" rx="4"/>
+<text class="dp-lab" x="902" y="131" data-lang="zh">檢核清單，不分先後</text>
+<text class="dp-lab" x="902" y="131" data-lang="en">Checklist, any order</text>
+<rect class="dp-item" x="900" y="144" width="188" height="106" rx="4"/>
+<text class="dp-t" x="930" y="173.54">AEC-Q100 Grade 0</text>
+<text class="dp-b" x="930" y="192.54">175°C Tj</text>
+<text class="dp-b" x="930" y="211.54">HTOL 1000h</text>
+<text class="dp-b" x="930" y="230.54">ELFR 2,400 units c=0</text>
+<rect class="dp-sq" x="908" y="189.0" width="15" height="15" rx="2"/>
+<rect class="dp-item" x="900" y="258" width="188" height="120" rx="4"/>
+<text class="dp-t" x="930" y="304.04" data-lang="zh">分層防竄改</text>
+<text class="dp-b" x="930" y="323.04" data-lang="zh">降低 TEM 細絲訊號</text>
+<text class="dp-b" x="930" y="342.04" data-lang="zh">主動頂層網格清除</text>
+<text class="dp-t" x="930" y="285.04" data-lang="en">Layered anti-tamper</text>
+<text class="dp-b" x="930" y="304.04" data-lang="en">TEM Filament</text>
+<text class="dp-b" x="930" y="323.04" data-lang="en">Attenuation</text>
+<text class="dp-b" x="930" y="342.04" data-lang="en">Active Top-Mesh</text>
+<text class="dp-b" x="930" y="361.04" data-lang="en">Zeroize</text>
+<rect class="dp-sq" x="908" y="310.0" width="15" height="15" rx="2"/>
+<path class="dp-s" d="M1096 180L1157 180"/>
+<path class="dp-sh" d="M1165 180L1156 174.78L1156 185.22Z"/>
+<text class="dp-lab dp-mid" x="1130.5" y="168" data-lang="zh">簽核</text>
+<text class="dp-lab dp-mid" x="1130.5" y="168" data-lang="en">Sign off</text>
+<rect class="dp-done" x="1165" y="128" width="109" height="104" rx="4"/>
+<circle class="dp-tick" cx="1219.5" cy="152" r="12"/><path class="dp-tick" d="M1214.1 152L1218.3 156.8L1225.5 147.2"/>
+<text class="dp-t dp-mid" x="1219.5" y="193.54" data-lang="zh">下線發布</text>
+<text class="dp-b dp-mid" x="1219.5" y="212.54" data-lang="zh">已核准</text>
+<text class="dp-t dp-mid" x="1219.5" y="184.04" data-lang="en">Tape-out</text>
+<text class="dp-t dp-mid" x="1219.5" y="203.04" data-lang="en">release</text>
+<text class="dp-b dp-mid" x="1219.5" y="222.04" data-lang="en">Approved</text>
+<path class="dp-p" d="M1219.5 232L1219.5 278"/>
+<path class="dp-ph" d="M1219.5 286L1214.28 277L1224.72 277Z"/>
+<rect class="dp-pend" x="1165" y="286" width="109" height="92" rx="4"/>
+<text class="dp-t dp-mid" x="1219.5" y="318.04" data-lang="zh">矽晶量測後</text>
+<text class="dp-t dp-mid" x="1219.5" y="337.04" data-lang="zh">結案</text>
+<text class="dp-b dp-mid" x="1219.5" y="356.04" data-lang="zh">尚待完成</text>
+<text class="dp-t dp-mid" x="1219.5" y="318.04" data-lang="en">Closure after</text>
+<text class="dp-t dp-mid" x="1219.5" y="337.04" data-lang="en">silicon</text>
+<text class="dp-b dp-mid" x="1219.5" y="356.04" data-lang="en">Pending</text></svg>
+<svg data-engineering-palette class="dp-midw" viewBox="0 0 640 1466" role="img" aria-label="Architectural NVM Selection Pipeline Flow Diagram" data-aria-en="Architectural NVM Selection Pipeline Flow Diagram" data-aria-zh="架構師 NVM 決策簽核流水線視覺流程圖" aria-describedby="dp-desc" focusable="false"><rect class="dp-zone" x="0" y="0" width="640" height="464" rx="4"/>
+<rect class="dp-zone" x="0" y="500" width="640" height="584" rx="4"/>
+<rect class="dp-zone" x="0" y="1128" width="640" height="338" rx="4"/>
+<text class="dp-g" x="16" y="24" data-lang="zh">關卡 1 · 稽核</text>
+<text class="dp-g" x="16" y="24" data-lang="en">Gate 1 · Audit</text>
+<text class="dp-b dp-end" x="624" y="24" data-lang="zh">狀態契約與生命週期</text>
+<text class="dp-b dp-end" x="624" y="24" data-lang="en">State contract &amp; life-cycle</text>
+<rect class="dp-box" x="220.0" y="42" width="200" height="54" rx="4"/>
+<text class="dp-t dp-mid" x="320.0" y="64.04" data-lang="zh">系統規格</text>
+<text class="dp-b dp-mid" x="320.0" y="84.04" data-lang="zh">需求</text>
+<text class="dp-t dp-mid" x="320.0" y="64.04" data-lang="en">System specs</text>
+<text class="dp-b dp-mid" x="320.0" y="84.04" data-lang="en">Requirements</text>
+<path class="dp-f" d="M320 96L320 110"/>
+<path class="dp-fh" d="M320.0 118L314.78 109L325.22 109Z"/>
+<path class="dp-ask" d="M230 164.0L320.0 118L410 164.0L320.0 210Z"/>
+<text class="dp-t dp-mid" x="320.0" y="159.04" data-lang="zh">需要</text>
+<text class="dp-t dp-mid" x="320.0" y="179.04" data-lang="zh">多次寫入？</text>
+<text class="dp-t dp-mid" x="320.0" y="159.04" data-lang="en">Multiple</text>
+<text class="dp-t dp-mid" x="320.0" y="179.04" data-lang="en">writes?</text>
+<path class="dp-o" d="M230 164L161 164L161 199"/>
+<path class="dp-oh" d="M161.0 210L154.04 198L167.96 198Z"/>
+<path class="dp-m" d="M410 164L479 164L479 199"/>
+<path class="dp-core" d="M410 164L479 164L479 199"/>
+<path class="dp-mh" d="M479.0 210L472.04 198L485.96 198Z"/>
+<text class="dp-lab" x="172.0" y="188" data-lang="zh">否</text>
+<text class="dp-lab" x="172.0" y="188" data-lang="en">No</text>
+<text class="dp-lab dp-end" x="468.0" y="188" data-lang="zh">是</text>
+<text class="dp-lab dp-end" x="468.0" y="188" data-lang="en">Yes</text>
+<rect class="dp-ob" x="14" y="210" width="294.0" height="54" rx="4"/>
+<text class="dp-t" x="23" y="232.04" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="23" y="252.04" data-lang="zh">不可變更識別碼／微調</text>
+<text class="dp-t" x="23" y="232.04" data-lang="en">Write-once</text>
+<text class="dp-b" x="23" y="252.04" data-lang="en">Immutable ID / Trim</text>
+<rect class="dp-mb" x="332.0" y="210" width="294.0" height="54" rx="4"/>
+<text class="dp-t" x="341.0" y="232.04" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="341.0" y="252.04" data-lang="zh">韌體 OTA／修補</text>
+<text class="dp-t" x="341.0" y="232.04" data-lang="en">Multi-write</text>
+<text class="dp-b" x="341.0" y="252.04" data-lang="en">Firmware OTA / Patch</text>
+<path class="dp-o" d="M161 264L161 287"/>
+<path class="dp-oh" d="M161.0 298L154.04 286L167.96 286Z"/>
+<path class="dp-m" d="M479 264L479 287"/>
+<path class="dp-core" d="M479 264L479 287"/>
+<path class="dp-mh" d="M479.0 298L472.04 286L485.96 286Z"/>
+<text class="dp-lab" x="173.0" y="285" data-lang="zh">評估</text>
+<text class="dp-lab" x="173.0" y="285" data-lang="en">Evaluate</text>
+<text class="dp-lab dp-end" x="467.0" y="285" data-lang="zh">評估</text>
+<text class="dp-lab dp-end" x="467.0" y="285" data-lang="en">Evaluate</text>
+<rect class="dp-ob" x="14" y="298" width="294.0" height="74" rx="4"/>
+<text class="dp-t" x="23" y="320.04" data-lang="zh">零額外光罩 OTP</text>
+<text class="dp-b" x="23" y="340.04" data-lang="zh">AntiFuse · I-fuse</text>
+<text class="dp-b" x="23" y="360.04" data-lang="zh">FG-OTP 分類</text>
+<text class="dp-t" x="23" y="320.04" data-lang="en">0-mask OTP</text>
+<text class="dp-b" x="23" y="340.04" data-lang="en">AntiFuse · I-fuse</text>
+<text class="dp-b" x="23" y="360.04" data-lang="en">FG-OTP Split</text>
+<rect class="dp-mb" x="332.0" y="298" width="294.0" height="74" rx="4"/>
+<text class="dp-t" x="341.0" y="320.04" data-lang="zh">邏輯 MTP</text>
+<text class="dp-b" x="341.0" y="340.04" data-lang="zh">FN/FN · TwinBit</text>
+<text class="dp-b" x="341.0" y="360.04" data-lang="zh">eFlash 選項</text>
+<text class="dp-t" x="341.0" y="320.04" data-lang="en">Logic MTP</text>
+<text class="dp-b" x="341.0" y="340.04" data-lang="en">FN/FN · TwinBit</text>
+<text class="dp-b" x="341.0" y="360.04" data-lang="en">eFlash Option</text>
+<path class="dp-o" d="M161 372L161 387"/>
+<path class="dp-oh" d="M161.0 398L154.04 386L167.96 386Z"/>
+<path class="dp-m" d="M479 372L479 387"/>
+<path class="dp-core" d="M479 372L479 387"/>
+<path class="dp-mh" d="M479.0 398L472.04 386L485.96 386Z"/>
+<rect class="dp-crit" x="14" y="398" width="612" height="52" rx="4"/>
+<text class="dp-t dp-mid" x="320.0" y="419.04" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="320.0" y="439.04" data-lang="zh">零額外資料保存成本 · 零匯流排洩漏</text>
+<text class="dp-t dp-mid" x="320.0" y="419.04" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="320.0" y="439.04" data-lang="en">0-Overhead Retention · Zero Bus Leak</text>
+<path class="dp-o" d="M161 450L161 489"/>
+<path class="dp-oh" d="M161.0 500L154.04 488L167.96 488Z"/>
+<path class="dp-m" d="M479 450L479 489"/>
+<path class="dp-core" d="M479 450L479 489"/>
+<path class="dp-mh" d="M479.0 500L472.04 488L485.96 488Z"/>
+<text class="dp-lab" x="173.0" y="487" data-lang="zh">通過</text>
+<text class="dp-lab" x="173.0" y="487" data-lang="en">Pass</text>
+<text class="dp-lab dp-end" x="467.0" y="487" data-lang="zh">通過</text>
+<text class="dp-lab dp-end" x="467.0" y="487" data-lang="en">Pass</text>
+<text class="dp-g" x="16" y="524" data-lang="zh">關卡 2 · 預算</text>
+<text class="dp-g" x="16" y="524" data-lang="en">Gate 2 · Budget</text>
+<text class="dp-b dp-end" x="624" y="524" data-lang="zh">製程節點與熱預算</text>
+<text class="dp-b dp-end" x="624" y="524" data-lang="en">Process node &amp; thermal</text>
+<rect class="dp-grp" x="14" y="542" width="612" height="188" rx="4"/>
+<rect class="dp-box" x="22" y="570" width="596" height="74" rx="4"/>
+<text class="dp-t" x="31" y="592.04" data-lang="zh">晶圓代工 PDK</text>
+<text class="dp-b" x="31" y="612.04" data-lang="zh">具名節點／元件堆疊</text>
+<text class="dp-b" x="31" y="632.04" data-lang="zh">SST eFlash / Single-Poly</text>
+<text class="dp-t" x="31" y="592.04" data-lang="en">Foundry PDK</text>
+<text class="dp-b" x="31" y="612.04" data-lang="en">Named node / device stack</text>
+<text class="dp-b" x="31" y="632.04" data-lang="en">SST eFlash / Single-Poly</text>
+<path class="dp-f" d="M320 644L320 660"/>
+<path class="dp-fh" d="M320.0 668L314.78 659L325.22 659Z"/>
+<rect class="dp-box" x="22" y="668" width="596" height="54" rx="4"/>
+<text class="dp-t" x="31" y="690.04" data-lang="zh">28 nm：核對 PDK</text>
+<text class="dp-b" x="31" y="710.04" data-lang="zh">非普遍截止線</text>
+<text class="dp-t" x="31" y="690.04" data-lang="en">28 nm: check PDK</text>
+<text class="dp-b" x="31" y="710.04" data-lang="en">No universal cutoff</text>
+<text class="dp-lab" x="24" y="562" data-lang="zh">兩條路線都要核對</text>
+<text class="dp-lab" x="24" y="562" data-lang="en">Both routes check</text>
+<path class="dp-o" d="M161 730L161 749"/>
+<path class="dp-oh" d="M161.0 760L154.04 748L167.96 748Z"/>
+<path class="dp-m" d="M479 730L479 749"/>
+<path class="dp-core" d="M479 730L479 749"/>
+<path class="dp-mh" d="M479.0 760L472.04 748L485.96 748Z"/>
+<rect class="dp-grp" x="14" y="760" width="612" height="230" rx="4"/>
+<text class="dp-t" x="24" y="783" data-lang="zh">零額外光罩先進製程</text>
+<text class="dp-t" x="24" y="783" data-lang="en">0-mask advanced</text>
+<rect class="dp-ob" x="22" y="792" width="292.0" height="74" rx="4"/>
+<text class="dp-t" x="31" y="814.04" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="31" y="834.04" data-lang="zh">I-fuse (22FDX)</text>
+<text class="dp-b" x="31" y="854.04" data-lang="zh">ZA（介電層導通，製程至 sub-10 nm）</text>
+<text class="dp-t" x="31" y="814.04" data-lang="en">Write-once</text>
+<text class="dp-b" x="31" y="834.04" data-lang="en">I-fuse (22FDX)</text>
+<text class="dp-b" x="31" y="854.04" data-lang="en">ZA (dielectric type, to sub-10 nm)</text>
+<rect class="dp-mb" x="326.0" y="792" width="292.0" height="74" rx="4"/>
+<text class="dp-t" x="335.0" y="824.04" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="335.0" y="844.04" data-lang="zh">TwinBit (22nm)</text>
+<text class="dp-t" x="335.0" y="824.04" data-lang="en">Multi-write</text>
+<text class="dp-b" x="335.0" y="844.04" data-lang="en">TwinBit (22nm)</text>
+<path class="dp-div" d="M14 876H626"/>
+<text class="dp-t" x="24" y="899" data-lang="zh">BEOL／少量額外光罩</text>
+<text class="dp-t" x="24" y="899" data-lang="en">BEOL / low-adder</text>
+<rect class="dp-mb" x="22" y="908" width="292.0" height="74" rx="4"/>
+<text class="dp-t" x="31" y="930.04" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="31" y="950.04" data-lang="zh">SONOS G1/G2</text>
+<text class="dp-b" x="31" y="970.04" data-lang="zh">（額外 2～4 道光罩）</text>
+<text class="dp-t" x="31" y="930.04" data-lang="en">Multi-write</text>
+<text class="dp-b" x="31" y="950.04" data-lang="en">SONOS G1/G2</text>
+<text class="dp-b" x="31" y="970.04" data-lang="en">(+2~4 Adders)</text>
+<rect class="dp-mb" x="326.0" y="908" width="292.0" height="74" rx="4"/>
+<text class="dp-t" x="335.0" y="930.04" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="335.0" y="950.04" data-lang="zh">STT-MRAM</text>
+<text class="dp-b" x="335.0" y="970.04" data-lang="zh">（新興記憶體，額外 3～5 道光罩）</text>
+<text class="dp-t" x="335.0" y="930.04" data-lang="en">Multi-write</text>
+<text class="dp-b" x="335.0" y="950.04" data-lang="en">STT-MRAM</text>
+<text class="dp-b" x="335.0" y="970.04" data-lang="en">(emerging, 3~5 Adders)</text>
+<path class="dp-f" d="M320 990L320 1010"/>
+<path class="dp-fh" d="M320.0 1018L314.78 1009L325.22 1009Z"/>
+<rect class="dp-crit" x="14" y="1018" width="612" height="52" rx="4"/>
+<text class="dp-t dp-mid" x="320.0" y="1039.04" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="320.0" y="1059.04" data-lang="zh">具名堆疊 · 供電 · 熱預算</text>
+<text class="dp-t dp-mid" x="320.0" y="1039.04" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="320.0" y="1059.04" data-lang="en">Named stack · supply · thermal budget</text>
+<path class="dp-o" d="M161 1070L161 1098L302 1098L302 1117"/>
+<path class="dp-oh" d="M302.0 1128L295.04 1116L308.96 1116Z"/>
+<path class="dp-m" d="M479 1070L479 1098L338 1098L338 1117"/>
+<path class="dp-core" d="M479 1070L479 1098L338 1098L338 1117"/>
+<path class="dp-mh" d="M338.0 1128L331.04 1116L344.96 1116Z"/>
+<text class="dp-lab dp-end" x="290.0" y="1119" data-lang="zh">通過</text>
+<text class="dp-lab dp-end" x="290.0" y="1119" data-lang="en">Pass</text>
+<text class="dp-lab" x="350.0" y="1119" data-lang="zh">通過</text>
+<text class="dp-lab" x="350.0" y="1119" data-lang="en">Pass</text>
+<text class="dp-g" x="16" y="1152" data-lang="zh">關卡 3 · 簽核</text>
+<text class="dp-g" x="16" y="1152" data-lang="en">Gate 3 · Sign-off</text>
+<text class="dp-b dp-end" x="624" y="1152" data-lang="zh">實體驗證</text>
+<text class="dp-b dp-end" x="624" y="1152" data-lang="en">Physical verification</text>
+<rect class="dp-grp" x="14" y="1170" width="612" height="112" rx="4"/>
+<rect class="dp-item" x="24" y="1198" width="291.0" height="74" rx="4"/>
+<text class="dp-t" x="54" y="1220.04">AEC-Q100 Grade 0</text>
+<text class="dp-b" x="54" y="1240.04">175°C Tj · HTOL 1000h</text>
+<text class="dp-b" x="54" y="1260.04">ELFR 2,400 units c=0</text>
+<rect class="dp-sq" x="32" y="1227.0" width="15" height="15" rx="2"/>
+<rect class="dp-item" x="325.0" y="1198" width="291.0" height="74" rx="4"/>
+<text class="dp-t" x="355.0" y="1220.04" data-lang="zh">分層防竄改</text>
+<text class="dp-b" x="355.0" y="1240.04" data-lang="zh">降低 TEM 細絲訊號</text>
+<text class="dp-b" x="355.0" y="1260.04" data-lang="zh">主動頂層網格清除</text>
+<text class="dp-t" x="355.0" y="1220.04" data-lang="en">Layered anti-tamper</text>
+<text class="dp-b" x="355.0" y="1240.04" data-lang="en">TEM Filament Attenuation</text>
+<text class="dp-b" x="355.0" y="1260.04" data-lang="en">Active Top-Mesh Zeroize</text>
+<rect class="dp-sq" x="333.0" y="1227.0" width="15" height="15" rx="2"/>
+<text class="dp-lab" x="24" y="1190" data-lang="zh">檢核清單，不分先後</text>
+<text class="dp-lab" x="24" y="1190" data-lang="en">Checklist, any order</text>
+<path class="dp-s" d="M320 1282L320 1298"/>
+<path class="dp-sh" d="M320.0 1306L314.78 1297L325.22 1297Z"/>
+<rect class="dp-crit" x="14" y="1306" width="612" height="52" rx="4"/>
+<text class="dp-t dp-mid" x="320.0" y="1327.04" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="320.0" y="1347.04" data-lang="zh">降低 TEM 訊號 · Grade 0 驗證</text>
+<text class="dp-t dp-mid" x="320.0" y="1327.04" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="320.0" y="1347.04" data-lang="en">TEM Attenuation · Grade 0 Validation</text>
+<path class="dp-s" d="M149 1358L149 1384"/>
+<path class="dp-sh" d="M149.0 1392L143.78 1383L154.22 1383Z"/>
+<text class="dp-lab" x="161.0" y="1378" data-lang="zh">簽核</text>
+<text class="dp-lab" x="161.0" y="1378" data-lang="en">Sign off</text>
+<rect class="dp-done" x="24.0" y="1392" width="250" height="60" rx="4"/>
+<circle class="dp-tick" cx="50.0" cy="1422.0" r="12"/><path class="dp-tick" d="M44.6 1422.0L48.8 1426.8L56 1417.2"/>
+<text class="dp-t" x="74.0" y="1417.04" data-lang="zh">下線發布</text>
+<text class="dp-b" x="74.0" y="1437.04" data-lang="zh">已核准</text>
+<text class="dp-t" x="74.0" y="1417.04" data-lang="en">Tape-out release</text>
+<text class="dp-b" x="74.0" y="1437.04" data-lang="en">Approved</text>
+<path class="dp-p" d="M274 1422L358 1422"/>
+<path class="dp-ph" d="M366 1422.0L357 1416.78L357 1427.22Z"/>
+<rect class="dp-pend" x="366" y="1392" width="250" height="60" rx="4"/>
+<text class="dp-t" x="382" y="1417.04" data-lang="zh">矽晶量測後結案</text>
+<text class="dp-b" x="382" y="1437.04" data-lang="zh">尚待完成</text>
+<text class="dp-t" x="382" y="1417.04" data-lang="en">Closure after silicon</text>
+<text class="dp-b" x="382" y="1437.04" data-lang="en">Pending</text></svg>
+<svg data-engineering-palette class="dp-phone" viewBox="0 0 280 1904" role="img" aria-label="Architectural NVM Selection Pipeline Flow Diagram" data-aria-en="Architectural NVM Selection Pipeline Flow Diagram" data-aria-zh="架構師 NVM 決策簽核流水線視覺流程圖" aria-describedby="dp-desc" focusable="false"><rect class="dp-zone" x="0" y="0" width="280" height="554" rx="4"/>
+<rect class="dp-zone" x="0" y="590" width="280" height="786" rx="4"/>
+<rect class="dp-zone" x="0" y="1420" width="280" height="484" rx="4"/>
+<text class="dp-g" x="10" y="24" data-lang="zh">關卡 1 · 稽核</text>
+<text class="dp-g" x="10" y="24" data-lang="en">Gate 1 · Audit</text>
+<text class="dp-b" x="10" y="45" data-lang="zh">狀態契約與生命週期</text>
+<text class="dp-b" x="10" y="45" data-lang="en">State contract &amp; life-cycle</text>
+<rect class="dp-box" x="75.0" y="58" width="130" height="52" rx="4"/>
+<text class="dp-t dp-mid" x="140.0" y="79.4" data-lang="zh">系統規格</text>
+<text class="dp-b dp-mid" x="140.0" y="99.4" data-lang="zh">需求</text>
+<text class="dp-t dp-mid" x="140.0" y="79.4" data-lang="en">System specs</text>
+<text class="dp-b dp-mid" x="140.0" y="99.4" data-lang="en">Requirements</text>
+<path class="dp-f" d="M140 110L140 124"/>
+<path class="dp-fh" d="M140.0 132L134.78 123L145.22 123Z"/>
+<path class="dp-ask" d="M65 178.0L140.0 132L215 178.0L140.0 224Z"/>
+<text class="dp-t dp-mid" x="140.0" y="173.4" data-lang="zh">需要</text>
+<text class="dp-t dp-mid" x="140.0" y="193.4" data-lang="zh">多次寫入？</text>
+<text class="dp-t dp-mid" x="140.0" y="173.4" data-lang="en">Multiple</text>
+<text class="dp-t dp-mid" x="140.0" y="193.4" data-lang="en">writes?</text>
+<path class="dp-o" d="M65 178L34 178L34 219"/>
+<path class="dp-oh" d="M34 230L27.04 218L40.96 218Z"/>
+<path class="dp-m" d="M215 178L246 178L246 219"/>
+<path class="dp-core" d="M215 178L246 178L246 219"/>
+<path class="dp-mh" d="M246 230L239.04 218L252.96 218Z"/>
+<text class="dp-lab" x="45" y="202" data-lang="zh">否</text>
+<text class="dp-lab" x="45" y="202" data-lang="en">No</text>
+<text class="dp-lab dp-end" x="235" y="202" data-lang="zh">是</text>
+<text class="dp-lab dp-end" x="235" y="202" data-lang="en">Yes</text>
+<rect class="dp-ob" x="8" y="230" width="128.0" height="72" rx="4"/>
+<text class="dp-t" x="17" y="251.4" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="17" y="271.4" data-lang="zh">不可變更</text>
+<text class="dp-b" x="17" y="291.4" data-lang="zh">識別碼／微調</text>
+<text class="dp-t" x="17" y="251.4" data-lang="en">Write-once</text>
+<text class="dp-b" x="17" y="271.4" data-lang="en">Immutable ID /</text>
+<text class="dp-b" x="17" y="291.4" data-lang="en">Trim</text>
+<rect class="dp-mb" x="144.0" y="230" width="128.0" height="72" rx="4"/>
+<text class="dp-t" x="153.0" y="251.4" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="153.0" y="271.4" data-lang="zh">韌體 OTA／</text>
+<text class="dp-b" x="153.0" y="291.4" data-lang="zh">修補</text>
+<text class="dp-t" x="153.0" y="251.4" data-lang="en">Multi-write</text>
+<text class="dp-b" x="153.0" y="271.4" data-lang="en">Firmware OTA /</text>
+<text class="dp-b" x="153.0" y="291.4" data-lang="en">Patch</text>
+<path class="dp-o" d="M34 302L34 325"/>
+<path class="dp-oh" d="M34 336L27.04 324L40.96 324Z"/>
+<path class="dp-m" d="M246 302L246 325"/>
+<path class="dp-core" d="M246 302L246 325"/>
+<path class="dp-mh" d="M246 336L239.04 324L252.96 324Z"/>
+<text class="dp-lab" x="46" y="323" data-lang="zh">評估</text>
+<text class="dp-lab" x="46" y="323" data-lang="en">Evaluate</text>
+<text class="dp-lab dp-end" x="234" y="323" data-lang="zh">評估</text>
+<text class="dp-lab dp-end" x="234" y="323" data-lang="en">Evaluate</text>
+<rect class="dp-ob" x="8" y="336" width="128.0" height="112" rx="4"/>
+<text class="dp-t" x="17" y="357.4" data-lang="zh">零額外光罩</text>
+<text class="dp-t" x="17" y="377.4" data-lang="zh">OTP</text>
+<text class="dp-b" x="17" y="397.4" data-lang="zh">AntiFuse ·</text>
+<text class="dp-b" x="17" y="417.4" data-lang="zh">I-fuse</text>
+<text class="dp-b" x="17" y="437.4" data-lang="zh">FG-OTP 分類</text>
+<text class="dp-t" x="17" y="367.4" data-lang="en">0-mask OTP</text>
+<text class="dp-b" x="17" y="387.4" data-lang="en">AntiFuse ·</text>
+<text class="dp-b" x="17" y="407.4" data-lang="en">I-fuse</text>
+<text class="dp-b" x="17" y="427.4" data-lang="en">FG-OTP Split</text>
+<rect class="dp-mb" x="144.0" y="336" width="128.0" height="112" rx="4"/>
+<text class="dp-t" x="153.0" y="367.4" data-lang="zh">邏輯 MTP</text>
+<text class="dp-b" x="153.0" y="387.4" data-lang="zh">FN/FN ·</text>
+<text class="dp-b" x="153.0" y="407.4" data-lang="zh">TwinBit</text>
+<text class="dp-b" x="153.0" y="427.4" data-lang="zh">eFlash 選項</text>
+<text class="dp-t" x="153.0" y="367.4" data-lang="en">Logic MTP</text>
+<text class="dp-b" x="153.0" y="387.4" data-lang="en">FN/FN ·</text>
+<text class="dp-b" x="153.0" y="407.4" data-lang="en">TwinBit</text>
+<text class="dp-b" x="153.0" y="427.4" data-lang="en">eFlash Option</text>
+<path class="dp-o" d="M34 448L34 463"/>
+<path class="dp-oh" d="M34 474L27.04 462L40.96 462Z"/>
+<path class="dp-m" d="M246 448L246 463"/>
+<path class="dp-core" d="M246 448L246 463"/>
+<path class="dp-mh" d="M246 474L239.04 462L252.96 462Z"/>
+<rect class="dp-crit" x="8" y="474" width="264" height="72" rx="4"/>
+<text class="dp-t dp-mid" x="140.0" y="505.4" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="140.0" y="525.4" data-lang="zh">零額外資料保存成本 · 零匯流排洩漏</text>
+<text class="dp-t dp-mid" x="140.0" y="495.4" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="140.0" y="515.4" data-lang="en">0-Overhead Retention ·</text>
+<text class="dp-b dp-mid" x="140.0" y="535.4" data-lang="en">Zero Bus Leak</text>
+<path class="dp-o" d="M34 546L34 579"/>
+<path class="dp-oh" d="M34 590L27.04 578L40.96 578Z"/>
+<path class="dp-m" d="M246 546L246 579"/>
+<path class="dp-core" d="M246 546L246 579"/>
+<path class="dp-mh" d="M246 590L239.04 578L252.96 578Z"/>
+<text class="dp-lab" x="46" y="577" data-lang="zh">通過</text>
+<text class="dp-lab" x="46" y="577" data-lang="en">Pass</text>
+<text class="dp-lab dp-end" x="234" y="577" data-lang="zh">通過</text>
+<text class="dp-lab dp-end" x="234" y="577" data-lang="en">Pass</text>
+<text class="dp-g" x="10" y="614" data-lang="zh">關卡 2 · 預算</text>
+<text class="dp-g" x="10" y="614" data-lang="en">Gate 2 · Budget</text>
+<text class="dp-b" x="10" y="635" data-lang="zh">製程節點與熱預算</text>
+<text class="dp-b" x="10" y="635" data-lang="en">Process node &amp; thermal</text>
+<rect class="dp-grp" x="8" y="648" width="264" height="184" rx="4"/>
+<rect class="dp-box" x="16" y="676" width="248" height="72" rx="4"/>
+<text class="dp-t" x="25" y="697.4" data-lang="zh">晶圓代工 PDK</text>
+<text class="dp-b" x="25" y="717.4" data-lang="zh">具名節點／元件堆疊</text>
+<text class="dp-b" x="25" y="737.4" data-lang="zh">SST eFlash / Single-Poly</text>
+<text class="dp-t" x="25" y="697.4" data-lang="en">Foundry PDK</text>
+<text class="dp-b" x="25" y="717.4" data-lang="en">Named node / device stack</text>
+<text class="dp-b" x="25" y="737.4" data-lang="en">SST eFlash / Single-Poly</text>
+<path class="dp-f" d="M140 748L140 764"/>
+<path class="dp-fh" d="M140.0 772L134.78 763L145.22 763Z"/>
+<rect class="dp-box" x="16" y="772" width="248" height="52" rx="4"/>
+<text class="dp-t" x="25" y="793.4" data-lang="zh">28 nm：核對 PDK</text>
+<text class="dp-b" x="25" y="813.4" data-lang="zh">非普遍截止線</text>
+<text class="dp-t" x="25" y="793.4" data-lang="en">28 nm: check PDK</text>
+<text class="dp-b" x="25" y="813.4" data-lang="en">No universal cutoff</text>
+<text class="dp-lab" x="18" y="668" data-lang="zh">兩條路線都要核對</text>
+<text class="dp-lab" x="18" y="668" data-lang="en">Both routes check</text>
+<path class="dp-o" d="M34 832L34 851"/>
+<path class="dp-oh" d="M34 862L27.04 850L40.96 850Z"/>
+<path class="dp-m" d="M246 832L246 851"/>
+<path class="dp-core" d="M246 832L246 851"/>
+<path class="dp-mh" d="M246 862L239.04 850L252.96 850Z"/>
+<rect class="dp-grp" x="8" y="862" width="264" height="406" rx="4"/>
+<text class="dp-t" x="18" y="885" data-lang="zh">零額外光罩先進製程</text>
+<text class="dp-t" x="18" y="885" data-lang="en">0-mask advanced</text>
+<rect class="dp-ob" x="16" y="894" width="248" height="92" rx="4"/>
+<text class="dp-t" x="25" y="915.4" data-lang="zh">一次寫入</text>
+<text class="dp-b" x="25" y="935.4" data-lang="zh">I-fuse (22FDX)</text>
+<text class="dp-b" x="25" y="955.4" data-lang="zh">ZA（介電層導通，</text>
+<text class="dp-b" x="25" y="975.4" data-lang="zh">製程至 sub-10 nm）</text>
+<text class="dp-t" x="25" y="915.4" data-lang="en">Write-once</text>
+<text class="dp-b" x="25" y="935.4" data-lang="en">I-fuse (22FDX)</text>
+<text class="dp-b" x="25" y="955.4" data-lang="en">ZA (dielectric type,</text>
+<text class="dp-b" x="25" y="975.4" data-lang="en">down to sub-10 nm)</text>
+<rect class="dp-mb" x="16" y="994" width="248" height="52" rx="4"/>
+<text class="dp-t" x="25" y="1015.4" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="25" y="1035.4" data-lang="zh">TwinBit (22nm)</text>
+<text class="dp-t" x="25" y="1015.4" data-lang="en">Multi-write</text>
+<text class="dp-b" x="25" y="1035.4" data-lang="en">TwinBit (22nm)</text>
+<path class="dp-div" d="M8 1056H272"/>
+<text class="dp-t" x="18" y="1079" data-lang="zh">BEOL／少量額外光罩</text>
+<text class="dp-t" x="18" y="1079" data-lang="en">BEOL / low-adder</text>
+<rect class="dp-mb" x="16" y="1088" width="248" height="72" rx="4"/>
+<text class="dp-t" x="25" y="1109.4" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="25" y="1129.4" data-lang="zh">SONOS G1/G2</text>
+<text class="dp-b" x="25" y="1149.4" data-lang="zh">（額外 2～4 道光罩）</text>
+<text class="dp-t" x="25" y="1109.4" data-lang="en">Multi-write</text>
+<text class="dp-b" x="25" y="1129.4" data-lang="en">SONOS G1/G2</text>
+<text class="dp-b" x="25" y="1149.4" data-lang="en">(+2~4 Adders)</text>
+<rect class="dp-mb" x="16" y="1168" width="248" height="92" rx="4"/>
+<text class="dp-t" x="25" y="1189.4" data-lang="zh">多次寫入</text>
+<text class="dp-b" x="25" y="1209.4" data-lang="zh">STT-MRAM</text>
+<text class="dp-b" x="25" y="1229.4" data-lang="zh">（新興記憶體，</text>
+<text class="dp-b" x="25" y="1249.4" data-lang="zh">額外 3～5 道光罩）</text>
+<text class="dp-t" x="25" y="1199.4" data-lang="en">Multi-write</text>
+<text class="dp-b" x="25" y="1219.4" data-lang="en">STT-MRAM</text>
+<text class="dp-b" x="25" y="1239.4" data-lang="en">(emerging, 3~5 Adders)</text>
+<path class="dp-f" d="M140 1268L140 1288"/>
+<path class="dp-fh" d="M140.0 1296L134.78 1287L145.22 1287Z"/>
+<rect class="dp-crit" x="8" y="1296" width="264" height="72" rx="4"/>
+<text class="dp-t dp-mid" x="140.0" y="1327.4" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="140.0" y="1347.4" data-lang="zh">具名堆疊 · 供電 · 熱預算</text>
+<text class="dp-t dp-mid" x="140.0" y="1317.4" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="140.0" y="1337.4" data-lang="en">Named stack ·</text>
+<text class="dp-b dp-mid" x="140.0" y="1357.4" data-lang="en">supply · thermal budget</text>
+<path class="dp-o" d="M34 1368L34 1390L126 1390L126 1409"/>
+<path class="dp-oh" d="M126.0 1420L119.04 1408L132.96 1408Z"/>
+<path class="dp-m" d="M246 1368L246 1390L154 1390L154 1409"/>
+<path class="dp-core" d="M246 1368L246 1390L154 1390L154 1409"/>
+<path class="dp-mh" d="M154.0 1420L147.04 1408L160.96 1408Z"/>
+<text class="dp-lab dp-end" x="114.0" y="1411" data-lang="zh">通過</text>
+<text class="dp-lab dp-end" x="114.0" y="1411" data-lang="en">Pass</text>
+<text class="dp-lab" x="166.0" y="1411" data-lang="zh">通過</text>
+<text class="dp-lab" x="166.0" y="1411" data-lang="en">Pass</text>
+<text class="dp-g" x="10" y="1444" data-lang="zh">關卡 3 · 簽核</text>
+<text class="dp-g" x="10" y="1444" data-lang="en">Gate 3 · Sign-off</text>
+<text class="dp-b" x="10" y="1465" data-lang="zh">實體驗證</text>
+<text class="dp-b" x="10" y="1465" data-lang="en">Physical verification</text>
+<rect class="dp-grp" x="8" y="1478" width="264" height="188" rx="4"/>
+<rect class="dp-item" x="16" y="1506" width="248" height="72" rx="4"/>
+<text class="dp-t" x="46" y="1527.4">AEC-Q100 Grade 0</text>
+<text class="dp-b" x="46" y="1547.4">175°C Tj · HTOL 1000h</text>
+<text class="dp-b" x="46" y="1567.4">ELFR 2,400 units c=0</text>
+<rect class="dp-sq" x="24" y="1534.0" width="15" height="15" rx="2"/>
+<rect class="dp-item" x="16" y="1586" width="248" height="72" rx="4"/>
+<text class="dp-t" x="46" y="1607.4" data-lang="zh">分層防竄改</text>
+<text class="dp-b" x="46" y="1627.4" data-lang="zh">降低 TEM 細絲訊號</text>
+<text class="dp-b" x="46" y="1647.4" data-lang="zh">主動頂層網格清除</text>
+<text class="dp-t" x="46" y="1607.4" data-lang="en">Layered anti-tamper</text>
+<text class="dp-b" x="46" y="1627.4" data-lang="en">TEM Filament Attenuation</text>
+<text class="dp-b" x="46" y="1647.4" data-lang="en">Active Top-Mesh Zeroize</text>
+<rect class="dp-sq" x="24" y="1614.0" width="15" height="15" rx="2"/>
+<text class="dp-lab" x="18" y="1498" data-lang="zh">檢核清單，不分先後</text>
+<text class="dp-lab" x="18" y="1498" data-lang="en">Checklist, any order</text>
+<path class="dp-s" d="M140 1666L140 1682"/>
+<path class="dp-sh" d="M140.0 1690L134.78 1681L145.22 1681Z"/>
+<rect class="dp-crit" x="8" y="1690" width="264" height="72" rx="4"/>
+<text class="dp-t dp-mid" x="140.0" y="1721.4" data-lang="zh">準則</text>
+<text class="dp-b dp-mid" x="140.0" y="1741.4" data-lang="zh">降低 TEM 訊號 · Grade 0 驗證</text>
+<text class="dp-t dp-mid" x="140.0" y="1711.4" data-lang="en">Criterion</text>
+<text class="dp-b dp-mid" x="140.0" y="1731.4" data-lang="en">TEM Attenuation ·</text>
+<text class="dp-b dp-mid" x="140.0" y="1751.4" data-lang="en">Grade 0 Validation</text>
+<path class="dp-s" d="M65 1762L65 1788"/>
+<path class="dp-sh" d="M65.0 1796L59.78 1787L70.22 1787Z"/>
+<text class="dp-lab" x="77.0" y="1782" data-lang="zh">簽核</text>
+<text class="dp-lab" x="77.0" y="1782" data-lang="en">Sign off</text>
+<rect class="dp-done" x="8.0" y="1796" width="114" height="100" rx="4"/>
+<circle class="dp-tick" cx="65.0" cy="1814" r="11"/><path class="dp-tick" d="M60.05 1814L63.9 1818.4L70.5 1809.6"/>
+<text class="dp-t dp-mid" x="65.0" y="1856.4" data-lang="zh">下線發布</text>
+<text class="dp-b dp-mid" x="65.0" y="1876.4" data-lang="zh">已核准</text>
+<text class="dp-t dp-mid" x="65.0" y="1846.4" data-lang="en">Tape-out</text>
+<text class="dp-t dp-mid" x="65.0" y="1866.4" data-lang="en">release</text>
+<text class="dp-b dp-mid" x="65.0" y="1886.4" data-lang="en">Approved</text>
+<path class="dp-p" d="M122 1846L150 1846"/>
+<path class="dp-ph" d="M158 1846.0L149 1840.78L149 1851.22Z"/>
+<rect class="dp-pend" x="158" y="1796" width="114" height="100" rx="4"/>
+<text class="dp-t dp-mid" x="215.0" y="1831.4" data-lang="zh">矽晶量測後</text>
+<text class="dp-t dp-mid" x="215.0" y="1851.4" data-lang="zh">結案</text>
+<text class="dp-b dp-mid" x="215.0" y="1871.4" data-lang="zh">尚待完成</text>
+<text class="dp-t dp-mid" x="215.0" y="1831.4" data-lang="en">Closure</text>
+<text class="dp-t dp-mid" x="215.0" y="1851.4" data-lang="en">after silicon</text>
+<text class="dp-b dp-mid" x="215.0" y="1871.4" data-lang="en">Pending</text></svg>
+<p class="dp-sr" id="dp-desc"><span data-lang="zh">系統規格先判斷是否需要多次寫入。否：一次寫入（不可變更識別碼／微調），評估零額外光罩 OTP（AntiFuse、I-fuse、FG-OTP 分類）。是：多次寫入（韌體 OTA／修補），評估邏輯 MTP（FN/FN、TwinBit、eFlash 選項）。兩條路線通過關卡 1 後，都在關卡 2 先看晶圓代工 PDK，再核對 28 nm PDK（非普遍截止線）。選項有兩組：零額外光罩先進製程，一次寫入為 I-fuse (22FDX) 與 ZA（介電層導通，製程至 sub-10 nm），多次寫入為 TwinBit (22nm)；BEOL／少量額外光罩，多次寫入為 SONOS G1/G2（額外 2～4 道光罩）與新興記憶體 STT-MRAM（額外 3～5 道光罩）。兩條路線收斂到關卡 3，檢核 AEC-Q100 Grade 0 與分層防竄改，不分先後；簽核後下線發布已核准，矽晶量測後結案尚待完成。準則：關卡 1 為零額外資料保存成本、零匯流排洩漏；關卡 2 為具名堆疊、供電、熱預算；關卡 3 為降低 TEM 訊號、Grade 0 驗證。</span><span data-lang="en">System specs first decide whether multiple writes are needed. No: write-once (immutable ID / trim), evaluate 0-mask OTP (AntiFuse, I-fuse, FG-OTP split). Yes: multi-write (firmware OTA / patch), evaluate logic MTP (FN/FN, TwinBit, eFlash option). After Gate 1, both routes check the foundry PDK and then check the PDK at 28 nm (no universal cutoff) in Gate 2. Two option groups follow. 0-mask advanced: write-once I-fuse (22FDX) and ZA (dielectric type, down to sub-10 nm); multi-write TwinBit (22nm). BEOL / low-adder: multi-write SONOS G1/G2 (+2~4 adders) and emerging STT-MRAM (3~5 adders). Both routes converge on Gate 3, where AEC-Q100 Grade 0 and layered anti-tamper are checked in any order. After sign-off, tape-out release is approved; closure after silicon is pending. Criteria: Gate 1, 0-overhead retention and zero bus leak; Gate 2, named stack, supply and thermal budget; Gate 3, TEM attenuation and Grade 0 validation.</span></p>
+<ul class="dp-key" aria-label="Legend" data-aria-en="Legend" data-aria-zh="圖例"><li><svg data-engineering-palette viewBox="0 0 36 16" width="36" height="16" aria-hidden="true" focusable="false"><path class="dp-o" d="M1 8H25"/><path class="dp-oh" d="M36 8L24 1V15Z"/></svg><span data-lang="zh">一次寫入路線（OTP，單實線）</span><span data-lang="en">Write-once route (OTP, single line)</span></li><li><svg data-engineering-palette viewBox="0 0 36 16" width="36" height="16" aria-hidden="true" focusable="false"><path class="dp-m" d="M1 8H25"/><path class="dp-core" d="M1 8H25"/><path class="dp-mh" d="M36 8L24 1V15Z"/></svg><span data-lang="zh">多次寫入路線（MTP／eFlash／MRAM，雙線）</span><span data-lang="en">Multi-write route (MTP / eFlash / MRAM, double line)</span></li><li><svg data-engineering-palette viewBox="0 0 36 16" width="36" height="16" aria-hidden="true" focusable="false"><rect class="dp-pend" x="2" y="2" width="32" height="12" rx="3"/></svg><span data-lang="zh">尚待完成</span><span data-lang="en">Pending</span></li></ul>
+<p class="dp-note"><span data-lang="zh">概念流程圖。關卡 2 標有「一次寫入」或「多次寫入」的框，框線顏色對應路線。列出的技術是待核對的候選，不是必經選項，也不代表已通過關卡。</span><span data-lang="en">Conceptual flow. In Gate 2, boxes marked Write-once or Multi-write use the border color of their route. Listed technologies are candidates to check, not required picks or cleared results.</span></p>
+</figure>
       <div class="pipeline-step-grid">
         <div class="pipeline-step-card" style="border-top: 4px solid #f1f5f9;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
