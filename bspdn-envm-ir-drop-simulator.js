@@ -323,8 +323,44 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
   if (mode === 'transient_waveform') {
     // Mode 1: Transient Voltage Waveform (0 to 6 ns)
     const tMax = 6.0; // ns
-    const vMin = 1.30; // V
     const vMax = 1.75; // V
+
+    // Waveform Simulation:
+    // Voltage drop formula vs time: V(t) = V_nom - Drop * f_transient(t)
+    // f_transient(t): Rise from 0 to 1 with overshoot/ringing then steady state
+    const samples = [];
+    const tRise = metrics.inputs.pulseRiseTime;
+
+    const sampleSteps = 120;
+    for (let s = 0; s <= sampleSteps; s++) {
+      const t = (s / sampleSteps) * tMax;
+      let shapeFspdn = 0;
+      let shapeBspdn = 0;
+
+      if (t >= 0.5) {
+        const tau = t - 0.5;
+        if (tau < tRise) {
+          const norm = tau / tRise;
+          shapeFspdn = norm + 0.35 * Math.sin(norm * Math.PI); // Strong inductive ringing
+          shapeBspdn = norm + 0.08 * Math.sin(norm * Math.PI); // Damped ringing
+        } else {
+          const decay = Math.exp(-(tau - tRise) / 0.8);
+          shapeFspdn = 1.0 + 0.28 * Math.cos((tau - tRise) * 12) * decay;
+          shapeBspdn = 1.0 + 0.05 * Math.cos((tau - tRise) * 16) * decay;
+        }
+      }
+
+      samples.push({
+        t,
+        vFspdn: metrics.fspdnBaseline.nominalVdd - (metrics.totalDropBaselineMv / 1000) * shapeFspdn,
+        vBspdn: metrics.preset.nominalVdd - (metrics.totalDropCurrentMv / 1000) * shapeBspdn
+      });
+    }
+
+    // 縱軸下限隨最深的瞬降放大（每格 0.10–0.30 V），波形不截底。
+    const vLowest = Math.min(...samples.flatMap(p => [p.vFspdn, p.vBspdn]));
+    const vStep = [0.1, 0.15, 0.2, 0.25, 0.3].find(step => vMax - step * numYGrids <= vLowest) || vMax / numYGrids;
+    const vMin = vMax - vStep * numYGrids;
 
     // Y Axis Ticks
     for (let j = 0; j <= numYGrids; j++) {
@@ -351,49 +387,10 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#ef4444';
-    drawLabel(chartText('Min V_write (','最低 V_write (') + metrics.preset.targetVwriteMin.toFixed(2) + 'V)',padLeft + 10,yVcrit - 5,plotWidth - 20);
 
-    // Waveform Simulation:
-    // Voltage drop formula vs time: V(t) = V_nom - Drop * f_transient(t)
-    // f_transient(t): Rise from 0 to 1 with overshoot/ringing then steady state
-    const pointsFspdn = [];
-    const pointsBspdn = [];
-    const tRise = metrics.inputs.pulseRiseTime;
-
-    const sampleSteps = 120;
-    for (let s = 0; s <= sampleSteps; s++) {
-      const t = (s / sampleSteps) * tMax;
-      let shapeFspdn = 0;
-      let shapeBspdn = 0;
-
-      if (t < 0.5) {
-        shapeFspdn = 0;
-        shapeBspdn = 0;
-      } else {
-        const tau = t - 0.5;
-        if (tau < tRise) {
-          const norm = tau / tRise;
-          shapeFspdn = norm + 0.35 * Math.sin(norm * Math.PI); // Strong inductive ringing
-          shapeBspdn = norm + 0.08 * Math.sin(norm * Math.PI); // Damped ringing
-        } else {
-          const decay = Math.exp(-(tau - tRise) / 0.8);
-          shapeFspdn = 1.0 + 0.28 * Math.cos((tau - tRise) * 12) * decay;
-          shapeBspdn = 1.0 + 0.05 * Math.cos((tau - tRise) * 16) * decay;
-        }
-      }
-
-      // Convert to voltage
-      const vFspdn = metrics.fspdnBaseline.nominalVdd - (metrics.totalDropBaselineMv / 1000) * shapeFspdn;
-      const vBspdn = metrics.preset.nominalVdd - (metrics.totalDropCurrentMv / 1000) * shapeBspdn;
-
-      const px = padLeft + (t / tMax) * plotWidth;
-      const pyF = padTop + Math.max(0, Math.min(plotHeight, ((vMax - vFspdn) / (vMax - vMin)) * plotHeight));
-      const pyB = padTop + Math.max(0, Math.min(plotHeight, ((vMax - vBspdn) / (vMax - vMin)) * plotHeight));
-
-      pointsFspdn.push({ x: px, y: pyF });
-      pointsBspdn.push({ x: px, y: pyB });
-    }
+    const toPoint = (t, v) => ({ x: padLeft + (t / tMax) * plotWidth, y: padTop + ((vMax - v) / (vMax - vMin)) * plotHeight });
+    const pointsFspdn = samples.map(p => toPoint(p.t, p.vFspdn));
+    const pointsBspdn = samples.map(p => toPoint(p.t, p.vBspdn));
 
     // Draw FSPDN Baseline Curve (Amber / Warning Red)
     ctx.strokeStyle = '#d97706';
@@ -414,6 +411,17 @@ export function drawBspdnCanvas(canvas, metrics, mode = 'transient_waveform') {
       else ctx.lineTo(pt.x, pt.y);
     });
     ctx.stroke();
+
+    // 門檻文字放右側線下；波形末段剛好經過時改放線上。最後才畫並墊白邊，不被曲線劃過。
+    const critText = chartText('Min V_write (','最低 V_write (') + metrics.preset.targetVwriteMin.toFixed(2) + 'V)';
+    const endsBelow = [pointsFspdn, pointsBspdn].some(points => points.at(-1).y > yVcrit && points.at(-1).y < yVcrit + 16);
+    const critX = padLeft + plotWidth - ctx.measureText(critText).width;
+    const critY = endsBelow ? yVcrit - 5 : yVcrit + 11;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 3;
+    ctx.strokeText(critText,critX,critY);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillText(critText,critX,critY);
 
   } else {
     // Mode 2: Thermal Junction Profile & Thermal Trapping Analysis

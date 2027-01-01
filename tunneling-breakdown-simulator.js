@@ -488,8 +488,9 @@ class TunnelingSimulator {
     // Coordinate mapping
     const vMin = 0.0;
     const vMax = 10.0;
-    const logJMin = -16.0;
-    const logJMax = 4.0;
+    // 與 calculateTunnelingBreakdownMetrics 的計算上下限一致，曲線不會跑出圖框。
+    const logJMin = -18.0;
+    const logJMax = 6.0;
 
     const toX = (v) => padL + ((v - vMin) / (vMax - vMin)) * plotW;
     const toY = (logJ) => padT + ((logJMax - logJ) / (logJMax - logJMin)) * plotH;
@@ -528,7 +529,7 @@ class TunnelingSimulator {
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
 
-    for (let logJ = logJMin; logJ <= logJMax; logJ += 4) {
+    for (let logJ = logJMin; logJ <= logJMax; logJ += 3) {
       const y = toY(logJ);
       ctx.beginPath();
       ctx.moveTo(padL, y);
@@ -589,6 +590,21 @@ class TunnelingSimulator {
     }
     ctx.stroke();
 
+    // 碰到計算上下限的水平段不是物理飽和，直接在圖上說明。
+    const narrow = plotW < 360; // 手機寬度時移到曲線下方的空白處
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+    if (this.calculateLogJ(vMax, this.tox) >= logJMax) {
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText(chartText('Model cap: 10⁶', '模型上限 10⁶'), padL + plotW - 8, padT + (narrow ? plotH * 0.35 : 8));
+    }
+    if (this.calculateLogJ(0.5, this.tox) <= logJMin) {
+      ctx.textAlign = narrow ? 'right' : 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(chartText('Model floor: 10⁻¹⁸', '模型下限 10⁻¹⁸'), narrow ? padL + plotW - 4 : padL + 8, padT + plotH - 30);
+    }
+
     // Plot operating point
     const curX = toX(this.vox);
     const curLogJ = this.calculateLogJ(this.vox, this.tox);
@@ -617,9 +633,10 @@ class TunnelingSimulator {
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.textAlign = curX > w - 120 ? 'right' : 'left';
-    ctx.textBaseline = curY < padT + 40 ? 'bottom' : 'top';
+    const above = curY < padT + 40 || curY > padT + plotH - 30; // 靠近上下緣時寫在點的上方，不壓線
+    ctx.textBaseline = above ? 'bottom' : 'top';
     const offsetX = curX > w - 120 ? -10 : 10;
-    const offsetY = curY < padT + 40 ? -8 : 8;
+    const offsetY = above ? -8 : 8;
     ctx.fillText(`(${this.vox.toFixed(1)}V, ${formatCurrentDensity(curLogJ)})`, curX + offsetX, curY + offsetY);
 
     // Axis titles

@@ -1,4 +1,4 @@
-import { labelledContext, chartText } from './chart-labels.js';
+import { labelledContext, chartText, logAxis } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -140,6 +140,10 @@ export const CRYO_NVM_TECHS = {
   }
 };
 
+// 指標與曲線共用：讀出功耗吃掉冷卻預算後剩下的百分比，降到 0 為止。
+const coherenceMargin = (powerUw, limitUw) =>
+  Math.max(0.0, Math.min(100.0, 100.0 - (powerUw / Math.max(0.001, limitUw)) * 100.0));
+
 /**
  * First-Principles Physical Metrics Calculator for Cryogenic CMOS & Quantum Interface eNVM
  *
@@ -206,7 +210,7 @@ export function calculateCryoNvmMetrics(params = {}) {
   // 5. Cryogenic Refrigerator Cooling Budget & Qubit Thermal Coherence Margin:
   // Heat dissipation margin = 100% - (P_read_uW / maxReadoutPowerUw * 100%)
   const coolingBudgetConsumedPct = (readPowerUw / Math.max(0.001, preset.maxReadoutPowerUw)) * 100.0;
-  const coherenceMarginPct = Math.max(0.0, Math.min(100.0, 100.0 - coolingBudgetConsumedPct));
+  const coherenceMarginPct = coherenceMargin(readPowerUw, preset.maxReadoutPowerUw);
 
   // 6. Architectural Grading
   const isRoomTemp = tempK >= 273;
@@ -380,36 +384,67 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     ctx.fillText(chartText('100% Margin', '裕度 100%'), padX - 44, padY + 6);
     ctx.fillText('50%', padX - 24, padY + plotH * 0.5);
     ctx.fillText('0%', padX - 18, padY + plotH);
-    ctx.fillText('0.1 nW', padX, padY + plotH + 14);
-    ctx.fillText('1 uW', padX + plotW * 0.5, padY + plotH + 14);
-    ctx.fillText('10 uW', padX + plotW - 25, padY + plotH + 14);
 
-    // Curve: Power Sweep vs Coherence
-    ctx.strokeStyle = '#7c3aed';
-    ctx.lineWidth = 2;
+    // 功耗跨好幾個數量級，橫軸用對數；範圍涵蓋偏壓掃描與功耗上限兩側。
+    const powerAt = mv => calculateCryoNvmMetrics({
+      presetKey: metrics.preset.id,
+      techKey: metrics.tech.id,
+      customTempK: metrics.tempK,
+      readBiasMv: mv
+    }).readPowerUw;
+    const limitUw = metrics.preset.maxReadoutPowerUw;
+    const sweepMin = powerAt(50);
+    const sweepMax = powerAt(1000);
+    const axis = logAxis([sweepMin, sweepMax, metrics.readPowerUw, limitUw / 50, limitUw * 2]);
+    const toX = uw => padX + axis.norm(uw) * plotW;
+    const powerLabel = uw => {
+      const [value, unit] = uw >= 1000 ? [uw / 1000, 'mW'] : uw >= 1 ? [uw, 'µW'] : [uw * 1000, 'nW'];
+      return `${Number(value.toPrecision(3))} ${unit}`;
+    };
+    ctx.textAlign = 'center';
+    axis.ticks.forEach(({ value }) => ctx.fillText(powerLabel(value), toX(value), padY + plotH + 14));
+    ctx.textAlign = 'left';
+
+    // 功耗上限：裕度在這裡降到 0
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
     ctx.beginPath();
-
-    for (let i = 0; i <= 50; i++) {
-      const vSweep = 50.0 + (i / 50.0) * 1150.0;
-      const sim = calculateCryoNvmMetrics({
-        presetKey: metrics.preset.id,
-        techKey: metrics.tech.id,
-        customTempK: metrics.tempK,
-        readBiasMv: vSweep
-      });
-
-      const maxUw = Math.max(1.0, metrics.preset.maxReadoutPowerUw * 2.0);
-      const x = padX + (Math.min(maxUw, sim.readPowerUw) / maxUw) * plotW;
-      const y = padY + plotH - (sim.coherenceMarginPct / 100.0) * plotH;
-
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
+    ctx.moveTo(toX(limitUw), padY);
+    ctx.lineTo(toX(limitUw), padY + plotH);
     ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#b91c1c';
+    const limitText = chartText(`Limit ${powerLabel(limitUw)}`, `上限 ${powerLabel(limitUw)}`);
+    const limitOnLeft = toX(limitUw) + 5 + ctx.measureText(limitText).width > padX + plotW + 10; // 右邊放不下就寫在線的左下方，避開曲線
+    ctx.textAlign = limitOnLeft ? 'right' : 'left';
+    ctx.fillText(limitText, toX(limitUw) + (limitOnLeft ? -5 : 5), limitOnLeft ? padY + plotH - 8 : padY + 8);
+
+    const roomOnRight = axis.norm(limitUw) < 0.5;
+    ctx.fillStyle = '#6d28d9';
+    ctx.textAlign = roomOnRight ? 'right' : 'left';
+    ctx.fillText(chartText('Bold: 50–1000 mV bias', '粗線：偏壓 50–1000 mV'), roomOnRight ? padX + plotW - 6 : padX + 8, padY + plotH * 0.55);
+    ctx.textAlign = 'left';
+
+    // 曲線：整條是功耗與裕度的關係，粗線是偏壓滑桿 50–1000 mV 內的範圍
+    const drawMargin = (from, to, color, lineWidth) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const uw = from * Math.pow(to / from, i / 120);
+        const x = toX(uw);
+        const y = padY + plotH - (coherenceMargin(uw, limitUw) / 100.0) * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+    drawMargin(axis.ticks[0].value, axis.ticks.at(-1).value, '#a78bfa', 1.2);
+    drawMargin(sweepMin, sweepMax, '#7c3aed', 3);
 
     // Operating point
-    const maxUw = Math.max(1.0, metrics.preset.maxReadoutPowerUw * 2.0);
-    const curX = padX + (Math.min(maxUw, metrics.readPowerUw) / maxUw) * plotW;
+    const curX = toX(metrics.readPowerUw);
     const curY = padY + plotH - (metrics.coherenceMarginPct / 100.0) * plotH;
 
     ctx.fillStyle = metrics.gradeColor;
@@ -422,7 +457,7 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText(`P=${metrics.readPowerNw.toFixed(1)} nW (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, `P=${metrics.readPowerNw.toFixed(1)} nW（裕度：${metrics.coherenceMarginPct.toFixed(1)}%）`), Math.min(width - 165, curX + 8), Math.max(padY + 15, curY - 6));
+    ctx.fillText(chartText(`P=${powerLabel(metrics.readPowerUw)} (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, `P=${powerLabel(metrics.readPowerUw)}（裕度：${metrics.coherenceMarginPct.toFixed(1)}%）`), Math.min(width - 165, curX + 8), Math.max(padY + 15, curY - 6));
   }
 }
 

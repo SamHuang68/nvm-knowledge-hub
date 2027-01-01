@@ -51,12 +51,12 @@ async function observeTunneling(page,record,label,language) {
   for(let i=0;i<151;i++) {
     const voltage=i/150*10,metrics=tunneling({tox:actual.tox,vox:voltage});
     sameNumber(curve.座標[i][0],60+voltage/10*(寬-90),`${label} 第 ${i} 點電壓`);
-    sameNumber(curve.座標[i][1],30+(4-metrics.logJ)/20*(高-75),`${label} 第 ${i} 點電流`);
+    sameNumber(curve.座標[i][1],30+(6-metrics.logJ)/24*(高-75),`${label} 第 ${i} 點電流`);
   }
   const point=actual.圖面.操作點.find(item=>item[2]===4);
   assert.ok(point,'保留目前操作點');
   sameNumber(point[0],60+actual.vox/10*(寬-90),`${label} 操作點電壓`);
-  sameNumber(point[1],30+(4-expected.logJ)/20*(高-75),`${label} 操作點電流`);
+  sameNumber(point[1],30+(6-expected.logJ)/24*(高-75),`${label} 操作點電流`);
   assert.ok(actual.圖面.文字.includes(`(${actual.vox.toFixed(1)}V, ${formatCurrentDensity(expected.logJ)})`),`${label} 操作點標註須為科學記號`);
   // 三視圖：能帶與剖面讀同一組滑桿值，形狀、厚度與穿隧距離和模型一致。
   const geometry=barrier({tox:actual.tox,vox:actual.vox}),tunnel=`${geometry.tunnelNm.toFixed(1)} nm`;

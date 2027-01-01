@@ -350,17 +350,19 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
     ctx.font = '600 11px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
-    ctx.fillText('120°C', padLeft - 8, padTop + 4);
-    ctx.fillText('90°C', padLeft - 8, padTop + plotH * 0.25 + 4);
-    ctx.fillText('60°C', padLeft - 8, padTop + plotH * 0.50 + 4);
-    ctx.fillText('30°C', padLeft - 8, padTop + plotH * 0.75 + 4);
-    ctx.fillText('0°C', padLeft - 8, padTop + plotH + 4);
+    // 上限涵蓋最差組合：800 W × 0.20 K/W = 160°C。
+    const maxTemp = 160.0;
+    for (let i = 0; i <= 4; i++) {
+      ctx.fillText(`${maxTemp * (4 - i) / 4}°C`, padLeft - 8, padTop + plotH * i / 4 + 4);
+    }
+
+    ctx.textAlign = 'left';
+    ctx.fillText(chartText('Junction temp rise (ambient excluded)', '接面溫升（不含環境溫度）'), padLeft + 8, padTop + 14);
 
     const pMin = 100;
     const pMax = 800;
-    const maxTemp = 120.0;
     const getX = p => padLeft + plotW * ((p - pMin) / (pMax - pMin));
-    const getY = t => padTop + plotH * (1.0 - Math.min(maxTemp, t) / maxTemp);
+    const getY = t => padTop + plotH * (1.0 - t / maxTemp);
 
     // Thermal throttling safety limit at 85°C
     const yLimit = getY(85.0);
@@ -397,7 +399,8 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
     ctx.stroke();
 
     // Reference Comparison Curve (0.03 for 3D or 0.18 for 2.5D baseline)
-    const thetaRef = metrics.preset.packagingClass === '3D_Hybrid_Bond' ? 0.18 : 0.03;
+    const is3D = metrics.preset.packagingClass === '3D_Hybrid_Bond';
+    const thetaRef = is3D ? 0.18 : 0.03;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.strokeStyle = '#64748b';
@@ -421,17 +424,17 @@ export function drawPackagingCanvas(canvas, metrics, mode = 'interconnect_latenc
 
     ctx.textAlign = 'left';
     ctx.font = '700 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillStyle = '#dc2626';
+    // 圖例跟著目前選項走：藍實線是選到的封裝，灰虛線是另一類封裝的參考值。
+    const name = (isZh ? metrics.preset.nameZh : metrics.preset.nameEn).split(' (')[0];
+    ctx.fillStyle = '#0369a1';
+    ctx.fillText(`— ${isZh ? '目前選項：' : 'Selected: '}${name} (${thetaCurrent} K/W)`, padLeft, 18);
+    ctx.fillStyle = '#475569';
     ctx.fillText(
-      isZh ? '--- 2.5D 傳統微凸塊 (0.18 K/W)' : '--- 2.5D Micro-bump (0.18 K/W)',
+      is3D
+        ? (isZh ? '--- 參考：2.5D 傳統微凸塊 (0.18 K/W)' : '--- Reference: 2.5D Micro-bump (0.18 K/W)')
+        : (isZh ? '--- 參考：3D Cu-Cu 混合鍵合 (0.03 K/W)' : '--- Reference: 3D Cu-Cu Hybrid Bonding (0.03 K/W)'),
       padLeft,
-      22
-    );
-    ctx.fillStyle = '#0284c7';
-    ctx.fillText(
-      isZh ? '— 3D Cu-Cu 混合鍵合 (0.03 K/W)' : '— 3D Cu-Cu Hybrid Bonding (0.03 K/W)',
-      padLeft + 230,
-      22
+      34
     );
   }
 

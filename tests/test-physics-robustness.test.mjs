@@ -988,3 +988,135 @@ test('失效率圖的對數縱軸不截頂，HBM4 曲線與指標同源', () => 
   assert.equal(again.totalRawFailures, metrics.totalRawFailures);
   assert.equal(again.totalResidualFit, metrics.totalResidualFit);
 });
+
+// 以假畫布收集繪圖座標：兩端條件下曲線與目前位置都要落在圖框內，也不能貼著上下框線壓平。
+test('九張曾超出範圍的試算圖：曲線留在圖框內且不被刻度截平', async () => {
+  const [packaging, nanosheet, cryo, sic, bspdn, deepSpace, chiplet] = await Promise.all([
+    'advanced-packaging-pdks',
+    'nanosheet-bspdn-nvm',
+    'cryo-cmos-quantum-nvm',
+    'automotive-high-temp-sic-gan',
+    'bspdn-envm-ir-drop',
+    'deep-space-sel-retention',
+    'chiplet-3d-hetero-nvm'
+  ].map(name => import(`../${name}-simulator.js`)));
+  const W = 640, H = 320;
+  const record = draw => {
+    const paths = [];
+    paths.texts = [];
+    let path = [], starts = 0;
+    const ctx = new Proxy({}, {
+      get: (_, key) => ({
+        beginPath: () => { path = []; starts = 0; },
+        moveTo: (x, y) => { path.push([x, y]); starts++; },
+        lineTo: (x, y) => path.push([x, y]),
+        arc: (x, y) => paths.push([[x, y]]),
+        fillText: (text, x, y) => paths.texts.push([String(text), y]),
+        stroke: () => { if (path.length > 6 && starts === 1) paths.push(path); }, // 一筆畫多段的是格線
+        createLinearGradient: () => ({ addColorStop() {} }),
+        measureText: text => ({ width: String(text).length * 6 })
+      })[key] || (key === 'getTransform' ? undefined : () => {}), // 沒有 getTransform 時標籤排版工具直接略過
+      set: () => true
+    });
+    const canvas = {
+      width: W, height: H, clientWidth: W, clientHeight: H, style: {}, parentElement: { style: {} },
+      getBoundingClientRect: () => ({ width: W, height: H }), getContext: () => ctx
+    };
+    draw(canvas);
+    return paths;
+  };
+  const inside = (name, paths, top, bottom) => {
+    assert.ok(paths.some(p => p.length > 6), `${name} 沒有畫出曲線`);
+    for (const p of paths) {
+      for (const [x, y] of p) assert.ok(x >= -0.01 && x <= W + 0.01 && y >= top - 0.01 && y <= bottom + 0.01, `${name} 超出圖框：${x}, ${y}`);
+      for (const edge of [top, bottom]) assert.ok(p.filter(([, y]) => Math.abs(y - edge) < 0.01).length < 3, `${name} 被刻度截平`);
+    }
+  };
+
+  // 刻度文字的位置必須等於同一數值換算出的座標（文字基線比刻度線低幾個像素）。
+  const ticks = (name, paths, expected, toY, baseline) => {
+    for (const [text, value] of expected) {
+      const found = paths.texts.filter(([t]) => t === text).map(([, y]) => y - baseline);
+      assert.ok(found.some(y => Math.abs(y - toY(value)) < 0.01), `${name} 的刻度「${text}」位置不符：${found} / ${toY(value)}`);
+    }
+  };
+  const hour = 1 / 8766, second = hour / 3600;
+
+  const savedWindow = globalThis.window, savedDocument = globalThis.document;
+  globalThis.window = { devicePixelRatio: 1, HubLanguage: { get: () => 'zh' } };
+  globalThis.document = { documentElement: { lang: 'zh' } };
+  try {
+    for (const presetId of Object.keys(packaging.PACKAGING_PRESETS)) {
+      const m = packaging.calculatePackagingPdkMetrics({ presetId, diePowerWatts: 800 });
+      inside(`先進封裝散熱 ${presetId}`, record(c => packaging.drawPackagingCanvas(c, m, 'thermal_resistance_gradient', true)), 50, H - 48);
+    }
+    for (const techKey of ['embedded_stt_mram_beol', 'embedded_reram_oxram', 'nanosheet_sram_macro', 'antifuse_nanosheet_logic']) {
+      for (const nodeKey of Object.keys(nanosheet.ADVANCED_NODE_PRESETS)) for (const pct of [1, 15, 50, 100]) {
+        const m = nanosheet.calculateNanosheetBspdnNvm({ nodeKey, techKey, customArrayMb: 16, customActivityRatePct: pct });
+        for (const mode of ['thermal_ir_profile', 'interconnect_rc_delay']) inside(`奈米片 ${mode} ${nodeKey} ${techKey} ${pct}%`, record(c => nanosheet.drawNanosheetBspdnCanvas(c, m, mode)), 24, H - 30);
+      }
+    }
+    for (const techKey of Object.keys(cryo.CRYO_NVM_TECHS)) for (const presetKey of Object.keys(cryo.CRYO_SYSTEM_PRESETS)) for (const readBiasMv of [50, 1000]) {
+      const m = cryo.calculateCryoNvmMetrics({ presetKey, techKey, customTempK: cryo.CRYO_SYSTEM_PRESETS[presetKey].targetTempK, readBiasMv });
+      // 裕度 0% 與 100% 是模型本身的上下限，只檢查位置：功耗不同時橫軸位置也必須不同。
+      const paths = record(c => cryo.drawCryoCanvas(c, m, 'cryo_power_decoherence'));
+      for (const p of paths) for (const [x, y] of p) assert.ok(x >= 45 - 0.01 && x <= W - 20 + 0.01 && y >= 25 - 0.01 && y <= H - 30 + 0.01, `低溫讀出 ${presetKey} ${techKey}`);
+      for (const p of paths.filter(q => q.length > 6)) assert.ok(p.at(-1)[0] > p.at(-2)[0], `低溫讀出 ${presetKey} ${techKey} 停在右緣`);
+    }
+    const sicPrototype = sic.AutomotiveHighTempSicGanSimulator.prototype;
+    for (const tech of Object.keys(sic.AUTOMOTIVE_HIGH_TEMP_TECH_PROFILES)) for (const junctionTemp of [125, 250]) {
+      const state = { junctionTemp, surgeTemp: 200, busVoltage: 800, tech };
+      const m = sic.calculateAutomotiveHighTempSicGanMetrics(state);
+      const paths = record(c => sicPrototype.renderCanvasArrhenius.call({ state, kB: 8.617333262145e-5, container: { querySelector: () => c } }, m));
+      inside(`車用 SiC ${tech} ${junctionTemp}°C`, paths, 25, H - 35);
+      const marker = paths.find(p => p.length === 1)[0][1], toY = years => 25 + (H - 60) * (4 - Math.log10(years)) / 8;
+      assert.ok(Math.abs(marker - toY(m.lifetimeYears)) < 0.01);
+      ticks('車用 SiC', paths, [['1y', 1], ['10y', 10], ['100y', 100], ['1ky', 1e3], ['10ky', 1e4]], toY, 3);
+      for (const [text, years] of [['0.9h', 0.9 * hour], ['9h', 9 * hour], ['4d', 96 * hour]]) {
+        const y = paths.texts.find(([t]) => t === text)[1] - 3;
+        assert.ok(Math.abs(y - toY(years)) < 2, `車用 SiC 的刻度「${text}」`); // 文字是四捨五入後的時間
+      }
+    }
+    for (const presetKey of Object.keys(bspdn.BSPDN_PRESETS)) for (const peakWriteCurrent of [5, 12, 25]) for (const pulseRiseTime of [0.1, 0.5, 2]) {
+      const m = bspdn.calculateBspdnMetrics({ presetKey, peakWriteCurrent, pulseRiseTime, ambientTemp: 25 });
+      inside(`背面供電瞬降 ${presetKey} ${peakWriteCurrent} mA ${pulseRiseTime} ns`, record(c => bspdn.drawBspdnCanvas(c, m, 'transient_waveform')), 30, 140);
+    }
+    for (const techId of Object.keys(deepSpace.DEEP_SPACE_TECH_PROFILES)) for (const targetTempC of [-150, 125, 475]) {
+      const m = deepSpace.calculateDeepSpaceMetrics({ techId, targetTempC, peakLetMev: 40, missionYears: 25 });
+      const paths = record(c => deepSpace.drawDeepSpaceCanvas(c, m, 'arrhenius_high_temp_retention'));
+      const [over, drawn] = paths.filter(p => p.length > 6);
+      // 超過 1 萬年的一段另畫虛線停在頂端；其餘曲線不得貼框。
+      assert.ok(over.every(([, y]) => Math.abs(y - 24) < 0.01));
+      const toY = years => 24 + (H - 52) * (4 - Math.log10(years)) / 15;
+      ticks('深太空', paths, [['1 萬年', 1e4], ['10 年', 10]], toY, 3);
+      for (const [text, years] of [['3.7 天', 3.7 * 24 * hour], ['5 分鐘', 300 * second], ['0.3 秒', 0.3 * second], ['0.3 毫秒', 3e-4 * second]]) {
+        const y = paths.texts.find(([t]) => t === text)[1] - 3;
+        assert.ok(Math.abs(y - toY(years)) < 2, `深太空的刻度「${text}」`);
+      }
+      inside(`深太空 ${techId} ${targetTempC}°C`, [drawn, ...paths.filter(p => p.length === 1)], 24, H - 28);
+      assert.ok(paths.filter(p => p.length === 1).every(([[x]]) => x >= 52 - 0.01 && x <= W - 24 + 0.01), `深太空 ${targetTempC}°C 的位置在圖框外`);
+    }
+    for (const presetId of Object.keys(chiplet.CHIPLET_PACKAGING_PRESETS)) for (const topologyId of Object.keys(chiplet.CHIPLET_NVM_TOPOLOGIES)) {
+      const m = chiplet.calculateChipletHeteroMetrics({ presetId, topologyId, customComputePowerW: 300, customDeltaTempC: 30 });
+      const paths = record(c => chiplet.drawChipletHeteroCanvas(c, m, 'thermal_stress_profile', 'zh'));
+      inside(`3D 小晶片 ${presetId} ${topologyId}`, paths, 35, H - 45);
+      const toY = share => 35 + (H - 80) * (1 - share), marker = paths.find(p => p.length === 1)[0][1];
+      assert.ok(Math.abs(marker - toY(m.totalJunctionTempC / 250)) < 0.01);
+      ticks('3D 小晶片溫度', paths, [['250 °C', 1], ['100 °C', 0.4], ['0 °C', 0]], toY, 4);
+      // 右軸：300 W 時的應力 = 目前應力 × (40 + 300 × 0.35) / 目前溫差
+      const stress = m.interfaceShearStressMpa * 145 / m.deltaTempC;
+      assert.ok(paths.some(p => p.length > 6 && Math.abs(p.at(-1)[1] - toY(stress / 100)) < 0.01));
+      ticks('3D 小晶片應力', paths, [['100', 1], ['40', 0.4], ['0', 0]], toY, 4);
+    }
+  } finally {
+    globalThis.window = savedWindow;
+    globalThis.document = savedDocument;
+  }
+
+  // 穿隧圖的刻度必須與模型的計算上下限一致。
+  assert.equal(calculateTunnelingBreakdownMetrics({ tox: 1, vox: 10 }).logJ, 6);
+  assert.equal(calculateTunnelingBreakdownMetrics({ tox: 6, vox: 0.1 }).logJ, -18);
+  const { readFileSync } = await import('node:fs');
+  const tunneling = readFileSync(new URL('../tunneling-breakdown-simulator.js', import.meta.url), 'utf8');
+  assert.match(tunneling, /const logJMin = -18\.0;\s+const logJMax = 6\.0;/);
+});
