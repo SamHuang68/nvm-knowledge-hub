@@ -1124,6 +1124,41 @@ test('九張曾超出範圍的試算圖：曲線留在圖框內且不被刻度�
   assert.match(tunneling, /const logJMin = -18\.0;\s+const logJMax = 6\.0;/);
 });
 
+test('低溫讀出功耗圖的標題在手機寬度只佔一行，也不蓋住曲線', async () => {
+  const cryo = await import('../cryo-cmos-quantum-nvm-simulator.js');
+  const savedWindow = globalThis.window, savedDocument = globalThis.document;
+  globalThis.document = { documentElement: { lang: 'zh' } };
+  try {
+    for (const [lang, title] of [['en', 'READOUT POWER VS QUBIT COHERENCE MARGIN'], ['zh', '讀出功耗對量子相干裕度']]) for (const width of [245, 320, 640]) {
+      globalThis.window = { devicePixelRatio: 1, HubLanguage: { get: () => lang } };
+      // 等寬字每字約 0.6 em、中文 1 em；寬度跟著字級變，才驗得到縮字。
+      const state = { font: '10px monospace' }, drawn = [];
+      const measure = text => [...text].reduce((sum, ch) => sum + (ch > '\u2fff' ? 1 : 0.6), 0) * parseFloat(state.font.match(/([\d.]+)px/)[1]);
+      const ctx = new Proxy(state, {
+        get: (target, key) => key === 'font' ? target.font : ({
+          measureText: text => ({ width: measure(String(text)) }),
+          fillText: (text, x, y) => drawn.push({ text: String(text), x, y, width: measure(String(text)), px: parseFloat(target.font.match(/([\d.]+)px/)[1]) }),
+          createLinearGradient: () => ({ addColorStop() {} })
+        })[key] || (key === 'getTransform' ? undefined : () => {}),
+        set: (target, key, value) => { if (key === 'font') target.font = value; return true; }
+      });
+      cryo.drawCryoCanvas({
+        width, height: H, clientWidth: width, clientHeight: H, style: {}, parentElement: { style: {} },
+        getBoundingClientRect: () => ({ width, height: H }), getContext: () => ctx
+      }, cryo.calculateCryoNvmMetrics({}), 'cryo_power_decoherence');
+      const found = drawn.filter(item => item.text === title);
+      assert.equal(found.length, 1, `${lang} ${width}px 的標題應完整畫一次`);
+      // 共用排版工具在左右各留 4 px，超過就會折行。
+      assert.ok(found[0].x >= 4 && found[0].x + found[0].width <= width - 4, `${lang} ${width}px 的標題放不下一行：${found[0].x} + ${found[0].width}`);
+      assert.ok(found[0].y + found[0].px * 0.2 <= 25, `${lang} ${width}px 的標題蓋到圖框`);
+      assert.ok(found[0].px >= 8, `${lang} ${width}px 的標題字級過小：${found[0].px}`);
+    }
+  } finally {
+    globalThis.window = savedWindow;
+    globalThis.document = savedDocument;
+  }
+});
+
 test('六張影響較小的試算圖：滑桿與選單能到的數值都畫在刻度內', async () => {
   const [laser, space, harvest, radhard, qubit, ucie] = await Promise.all([
     'cpo-siph-nvm', 'space-radiation-hardening', 'normally-off-energy-harvesting',
@@ -1188,6 +1223,15 @@ test('六張影響較小的試算圖：滑桿與選單能到的數值都畫在�
       const max = Number(paths.texts.find(([t]) => / V$/.test(t))[0].split(' ')[0]), toY = v => 35 + (H - 80) * (1 - v / max);
       assert.ok(m.topology.baseVdd <= max && m.effectiveMargin < max && m.effectiveVth < max, `${topologyId} 超出縱軸`);
       onCurve(paths, [dot(paths)[0], toY(m.effectiveVth)], `閾值電壓 ${topologyId} ${customTempK}K ${customTidKrad}krad`);
+      // 整條曲線逐點對照模型，不只看目前溫度。
+      const curves = paths.filter(p => p.length === 61);
+      assert.equal(curves.length, 2, `${topologyId} 應有閾值電壓與感測裕度兩條曲線`);
+      for (let j = 0; j <= 60; j++) {
+        const at = radhard.calculateCryoRadhardMetrics({ topologyId, customTempK: 4 + 446 * j / 60, customTidKrad });
+        for (const [curve, value, label] of [[curves[0], at.effectiveVth, '閾值電壓'], [curves[1], at.effectiveMargin, '感測裕度']]) {
+          assert.ok(Math.abs(curve[j][1] - toY(value)) < 0.5, `${label} ${topologyId} ${at.tempK}K ${customTidKrad}krad：${curve[j][1]} / ${toY(value)}`);
+        }
+      }
       near(dot(paths)[1], toY(m.effectiveMargin), `感測裕度 ${topologyId} ${customTempK}K`);
       onCurve(paths, dot(paths), `感測裕度 ${topologyId} ${customTempK}K ${customTidKrad}krad`);
       assert.ok(paths.lines.some(([a, b]) => a[1] === b[1] && Math.abs(a[1] - toY(m.topology.baseVdd)) < 0.01), `${topologyId} 的 VDD 線`);
