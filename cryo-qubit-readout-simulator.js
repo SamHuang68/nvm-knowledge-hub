@@ -328,7 +328,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
   const axisHeight = Math.max(...axisLines.map(lines => lines.length)) * 12 + 12;
   const legendItems = mode === "bfield_sweep" ? references : [
     {color:"#0284c7",label:chartText(`Sense Level: +${metrics.deltaVSenseMv} mV`, `感測準位：+${metrics.deltaVSenseMv} mV`)},
-    {color:"#d97706",label:chartText(`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz, own scale)`, `射頻耦合雜訊：±${metrics.vRfMv} mV (${metrics.rfFreqGhz}GHz，另用比例)`)},
+    {color:"#d97706",label:chartText(`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz, own scale, cycles illustrative)`, `射頻耦合雜訊：±${metrics.vRfMv} mV (${metrics.rfFreqGhz}GHz，另用比例，週期為示意)`)},
   ];
   const legendRows = legendItems.map(item => ({...item,lines:wrapText(item.label,width - 44,"10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace")}));
   const legendHeight = legendRows.reduce((sum,item) => sum + item.lines.length * 12 + 6,0);
@@ -501,7 +501,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
       const px = plotX0 + (i / steps) * plotW;
       // Pulse envelope centered between 4ns and 16ns
       const envelope = Math.exp(-Math.pow((t - 10) / 4.0, 2));
-      const oscillation = Math.sin(t * (metrics.rfFreqGhz * 1.5));
+      const oscillation = Math.sin(t * (metrics.rfFreqGhz * 1.5)); // 週期為示意：照實際頻率，20 ns 會有約 100 週，無法辨識
       const py = centerY + envelope * oscillation * vRfAmp;
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "7d0d71af8a7aabb52068-106e6f34",
+  "version": "2e8ae4cf50ef40c3de8a-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -246,8 +246,8 @@ self.NVMOfflineManifest = {
     "cpo-photonic-thermal-tuning-nvm-simulator.js": "d6734ab531c2bfbd407460f35801e2390d57d65dac8bd7ad20c09ccd59dbd25f",
     "cpo-siph-nvm-simulator.js": "ab476de725f184ff53aabaac74238c66fa6eaf166906983f89ac19921089aa6e",
     "cryo-cmos-quantum-nvm-simulator.js": "672795313fce440f9abb5cdf727021139b1968c5908daf30e863935408c68741",
-    "cryo-qubit-readout-simulator.js": "eef165425bb9fde2085232703db810007b0614ae3c7f24a001a95a99b65542a2",
-    "cryo-radhard-nvm-simulator.js": "98f9ea010a581d586e61e97b3519582d0838467bcb4afb74fcd7a710740399e3",
+    "cryo-qubit-readout-simulator.js": "b60d8fbc866e3eeea7e3d0ab94f76534b9f00580d33fdb37eb93785f8dbab26e",
+    "cryo-radhard-nvm-simulator.js": "2bee061e266d9de3e007040806ab32abc503deaae8a98fa626b8226ca3da868b",
     "cryo-superconducting-qubit-nvm-simulator.js": "9507736597a6466cbdc7e3e34a9072020f1d5f048e89082dc6ad3d38cf133f85",
     "cryogenic-nvm-physics-simulator.js": "ae4a6f85eab97ace0f60231c2f4d8ab3739396a887f7da946944886647a7d720",
     "cu-cu-hybrid-bonding-stress-simulator.js": "6768a15a8b8065000cf6dab5eb0d43ee2d9a6142357f4c44e9bde2872437e286",
@@ -308,7 +308,7 @@ self.NVMOfflineManifest = {
     "model-boundaries.css": "acceac993a2f5914ab2f515b043c1731b8e93e48a9f95bf82066d2f215f23cbe",
     "named-comparison.css": "81746549aa6dd0a855ae0be5730cd691085d355f8f4dae5650db8f0ee895401f",
     "nanosheet-bspdn-nvm-simulator.js": "8ed48a0223e4f0925fc3ba23cc798e6e71bd630786a326c92adaf12629ed1067",
-    "normally-off-energy-harvesting-simulator.js": "e8d6ab518921d14e010294bae814cf2ca376c6a4c9876011b4f3a93be4b9481f",
+    "normally-off-energy-harvesting-simulator.js": "df90d5530ce4a5e5d88a98c3f46f8466aaee16184206762cc7c98cc8639aaadf",
     "nvm-bitcell-figures.css": "9bea00b71cc4c736d2cff97e3a87ae0056fbaa6e7991cf5531cd3dfbbda12c1c",
     "nvm-engineering-diagrams.css": "168b37e53d5377ddfaa0fd2156a25a08325606bbf150bf8d7f1d8c224296b595",
     "nvm-engineering-diagrams.js": "9ed012d9b96353e1547fe46192e3b35e1a260950cff33783f937f7aa48cbbddf",
@@ -390,5 +390,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45106897
+  "totalBytes": 45107150
 };

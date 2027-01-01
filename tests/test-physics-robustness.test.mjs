@@ -1168,26 +1168,36 @@ test('六張影響較小的試算圖：滑桿與選單能到的數值都畫在�
       assert.ok(paths.texts.some(([t, y]) => t === `${max / 2}` && y === 24 + (H - 54) / 2 + 4), `採集功率中間刻度 ${sourceKey}`);
       onCurve(paths, dot(paths), `平均功率 ${sourceKey}`);
     }
-    for (const [memoryKey, volt, max] of [['antifuse_normally_off', 0.75, 1.5], ['eflash_charge_pump', 1.6, 2]]) {
+    for (const [memoryKey, volt, max, boots] of [['antifuse_normally_off', 0.75, 1.5, true], ['__proto__', 0.75, 1.5, true], ['sram_dvs_sleep', 0.9, 1.5, true], ['fram_ferroelectric', 1.2, 1.5, false], ['eflash_charge_pump', 1.6, 2, false]]) {
       const m = harvest.calculateNormallyOffEnergy({ memoryKey });
       const paths = record(c => harvest.drawNormallyOffCanvas(c, m, 'voltage_trace'));
       const toY = v => 24 + (H - 54) * (1 - v / max);
       near(paths.lines.find(([a, b]) => a[0] === 55 && a[1] === b[1])[0][1], toY(volt), `截止電壓 ${memoryKey}`);
-      near(Math.min(...paths.find(p => p.length > 6).map(([, y]) => y)), toY(1.2), `${memoryKey} 的波形最高只到 1.2 V`);
+      assert.ok(paths.texts.some(([t]) => t === `V_cut = ${volt}V`), `截止電壓標籤 ${memoryKey}`);
+      const wave = paths.find(p => p.length > 6).map(([, y]) => y);
+      near(Math.min(...wave), toY(1.2), `${memoryKey} 的波形最高只到 1.2 V`);
+      // 模型判定突波過大時，波形掉到 0 V；否則只放電到截止電壓。
+      assert.equal(m.isInrushSafe, boots, `${memoryKey} 的突波判定`);
+      near(Math.max(...wave), toY(boots ? volt : 0), `${memoryKey} 的波形最低點`);
       assert.ok(paths.texts.some(([t, y]) => t === `${max.toFixed(1)}V` && y === 28));
       assert.ok(paths.texts.some(([t, y]) => parseFloat(t) === max / 2 && /V$/.test(t) && y === 24 + (H - 54) / 2 + 4), `電容電壓中間刻度 ${memoryKey}`);
     }
     for (const topologyId of Object.keys(radhard.CRYO_NVM_TOPOLOGIES)) for (const customTempK of [4, 300, 450]) for (const customTidKrad of [0, 1000]) {
-      // eFlash 的曲線沒有套用模型的劑量係數，是已知落差，待決定後再納入。
-      if (topologyId === 'eflash_split_gate' && customTidKrad > 0) continue;
       const m = radhard.calculateCryoRadhardMetrics({ topologyId, customTempK, customTidKrad });
       const paths = record(c => radhard.drawCryoRadhardCanvas(c, m, 'temp_voltage_window', 'zh'));
       const max = Number(paths.texts.find(([t]) => / V$/.test(t))[0].split(' ')[0]), toY = v => 35 + (H - 80) * (1 - v / max);
-      assert.ok(m.topology.baseVdd <= max && m.effectiveMargin < max, `${topologyId} 超出縱軸`);
+      assert.ok(m.topology.baseVdd <= max && m.effectiveMargin < max && m.effectiveVth < max, `${topologyId} 超出縱軸`);
+      onCurve(paths, [dot(paths)[0], toY(m.effectiveVth)], `閾值電壓 ${topologyId} ${customTempK}K ${customTidKrad}krad`);
       near(dot(paths)[1], toY(m.effectiveMargin), `感測裕度 ${topologyId} ${customTempK}K`);
       onCurve(paths, dot(paths), `感測裕度 ${topologyId} ${customTempK}K ${customTidKrad}krad`);
       assert.ok(paths.lines.some(([a, b]) => a[1] === b[1] && Math.abs(a[1] - toY(m.topology.baseVdd)) < 0.01), `${topologyId} 的 VDD 線`);
     }
+    for (const [lang, note] of [['zh', '週期為示意'], ['en', 'cycles illustrative']]) {
+      globalThis.window.HubLanguage.get = () => lang;
+      const paths = record(c => qubit.drawCryoQubitCanvas(c, qubit.calculateCryoQubitReadout({}), 'pulse_waveform'));
+      assert.ok(paths.texts.map(([t]) => t).join(' ').includes(note), `射頻波形圖例應註明「${note}」`);
+    }
+    globalThis.window.HubLanguage.get = () => 'zh';
     const senseGap = [];
     for (const techKey of Object.keys(qubit.CRYO_MEMORY_TOPOLOGIES)) {
       const m = qubit.calculateCryoQubitReadout({ techKey, customBFieldTesla: 0, customRfPowerDbm: -40 });

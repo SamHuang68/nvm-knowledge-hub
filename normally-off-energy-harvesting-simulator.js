@@ -299,7 +299,7 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.fillText("5.0s", plotX1 - 25, plotY1 + 16);
 
     // Draw Cutoff Voltage Threshold Line
-    const vCut = metrics.memoryKey === "antifuse_normally_off" ? 0.75 : (metrics.memoryKey === "eflash_charge_pump" ? 1.6 : 0.9);
+    const vCut = MCU_MEMORY_POWER_PROFILES[Object.hasOwn(MCU_MEMORY_POWER_PROFILES, metrics.memoryKey) ? metrics.memoryKey : "antifuse_normally_off"].coldBootThresholdV;
     const maxV = vCut > 1.5 ? 2.0 : 1.5; // eFlash 的 1.6 V 門檻也要畫得下
     const toY = volt => plotY1 - (volt / maxV) * plotH;
 
@@ -327,7 +327,7 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
 
     const periods = 3;
     const periodWidth = plotW / periods;
-    const collapses = !metrics.isInrushSafe && metrics.memoryKey === "eflash_charge_pump";
+    const collapses = !metrics.isInrushSafe;
 
     for (let p = 0; p < periods; p++) {
       const startX = plotX0 + p * periodWidth;
