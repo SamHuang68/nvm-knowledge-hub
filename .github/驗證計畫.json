@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "46d9d5b27c0498ed4c508b5e797a697baa16f3fb",
+  "baseCommit": "28b228200d2946ce417e29987fa01c78a20d8b7b",
   "documentation": [
     "docs/網站分階段優化紀錄-20261008.md"
   ],
@@ -18,27 +18,25 @@
         "tests/test_hub_integrity.py"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "automotive-high-temp-sic-gan-simulator.js",
-        "bspdn-envm-ir-drop-simulator.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js",
-        "nanosheet-bspdn-nvm-simulator.js",
-        "tunneling-breakdown-simulator.js"
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "space-radiation-hardening-simulator.js"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "automotive-high-temp-sic-gan-simulator.js",
-        "bspdn-envm-ir-drop-simulator.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js",
-        "nanosheet-bspdn-nvm-simulator.js",
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
-        "tests/test_hub_integrity.py",
-        "tunneling-breakdown-simulator.js"
+        "space-radiation-hardening-simulator.js",
+        "tests/test_hub_integrity.py"
       ],
       "reason": "頁面既有內容與元件維持完整。",
       "prepare": [],
@@ -56,15 +54,14 @@
         "tests/test-physics-robustness.test.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "automotive-high-temp-sic-gan-simulator.js",
-        "bspdn-envm-ir-drop-simulator.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js",
-        "nanosheet-bspdn-nvm-simulator.js",
-        "tests/test-physics-robustness.test.mjs",
-        "tunneling-breakdown-simulator.js"
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
+        "space-radiation-hardening-simulator.js",
+        "tests/test-physics-robustness.test.mjs"
       ],
       "inputs": [
         "advanced-finfet-gaa-simulator.js",
@@ -134,44 +131,9 @@
         "wafer-cost-tco-calculator.js",
         "模型數值複製.js"
       ],
-      "reason": "九張圖在可操作範圍內不截頂、不出框，既有模型數值不變。",
+      "reason": "各圖在可操作範圍內不截頂、不出框，既有模型數值不變。",
       "prepare": [
         "node"
-      ],
-      "timeoutSeconds": 300
-    },
-    {
-      "id": "穿隧與高溫模型契約",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/驗證穿隧與高溫模型契約.mjs"
-      ],
-      "targets": [
-        "scripts/驗證穿隧與高溫模型契約.mjs"
-      ],
-      "changes": [
-        "automotive-high-temp-sic-gan-simulator.js",
-        "scripts/驗證穿隧與高溫模型契約.mjs",
-        "tunneling-breakdown-simulator.js"
-      ],
-      "inputs": [
-        "automotive-high-temp-sic-gan-simulator.js",
-        "automotive-nvm.html",
-        "chart-labels.js",
-        "memory-physics.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/test-server.mjs",
-        "scripts/驗證穿隧與高溫模型契約.mjs",
-        "teaching-model-shared.js",
-        "tunneling-breakdown-simulator.js",
-        "visual-tokens.js"
-      ],
-      "reason": "目前位置與曲線使用新刻度，頁面數字與操作不變。",
-      "prepare": [
-        "node",
-        "browser"
       ],
       "timeoutSeconds": 300
     },
@@ -186,15 +148,14 @@
         "scripts/驗證特種製程匯出.mjs"
       ],
       "changes": [
+        "chiplet-ucie-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js"
+        "scripts/驗證特種製程匯出.mjs"
       ],
       "inputs": [
         "chart-labels.js",
         "chiplet-ucie-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js",
-        "oip-secure-storage.html",
         "package-lock.json",
         "package.json",
         "scripts/test-server.mjs",
@@ -202,7 +163,7 @@
         "specialty-nvm.html",
         "模型數值複製.js"
       ],
-      "reason": "特種製程頁的匯出與圖表邊界維持。",
+      "reason": "匯出與圖表邊界維持，延遲長條與門檻線同一比例。",
       "prepare": [
         "node",
         "browser"
@@ -210,37 +171,36 @@
       "timeoutSeconds": 300
     },
     {
-      "id": "圖表文字（技術比較頁）",
+      "id": "低溫與供電圖表",
       "kind": "command",
       "command": [
         "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "technology-comparison.html"
+        "scripts/驗證低溫與供電圖表.mjs"
       ],
       "targets": [
-        "scripts/check-chart-text.mjs"
+        "scripts/驗證低溫與供電圖表.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js"
+        "cryo-qubit-readout-simulator.js",
+        "scripts/驗證低溫與供電圖表.mjs"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
+        "bspdn-envm-ir-drop-simulator.js",
         "chart-labels.js",
+        "cryo-qubit-readout-simulator.js",
+        "cryogenic-nvm-physics-simulator.js",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
         "scripts/test-server.mjs",
-        "technology-comparison.html"
+        "scripts/驗證低溫與供電圖表.mjs"
       ],
-      "reason": "技術比較頁每張圖的文字沒有切掉或重疊。",
+      "reason": "物理頁既有內容、模型數值與三張圖的標籤維持。",
       "prepare": [
         "node",
         "browser"
       ],
-      "timeoutSeconds": 600
+      "timeoutSeconds": 300
     },
     {
       "id": "圖表文字（AI 頁）",
@@ -256,12 +216,12 @@
         "scripts/check-chart-text.mjs"
       ],
       "changes": [
-        "nanosheet-bspdn-nvm-simulator.js"
+        "cpo-siph-nvm-simulator.js"
       ],
       "inputs": [
         "ai-nvm-opportunities.html",
         "chart-labels.js",
-        "nanosheet-bspdn-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "package-lock.json",
         "package.json",
         "scripts/check-chart-text.mjs",
@@ -269,41 +229,6 @@
         "scripts/test-server.mjs"
       ],
       "reason": "AI 頁每張圖的文字沒有切掉或重疊。",
-      "prepare": [
-        "node",
-        "browser"
-      ],
-      "timeoutSeconds": 600
-    },
-    {
-      "id": "圖表文字（物理頁）",
-      "kind": "command",
-      "command": [
-        "node",
-        "scripts/check-chart-text.mjs",
-        "chromium",
-        "390,1440",
-        "memory-physics.html"
-      ],
-      "targets": [
-        "scripts/check-chart-text.mjs"
-      ],
-      "changes": [
-        "bspdn-envm-ir-drop-simulator.js",
-        "tunneling-breakdown-simulator.js"
-      ],
-      "inputs": [
-        "bspdn-envm-ir-drop-simulator.js",
-        "chart-labels.js",
-        "memory-physics.html",
-        "package-lock.json",
-        "package.json",
-        "scripts/check-chart-text.mjs",
-        "scripts/public-routes.mjs",
-        "scripts/test-server.mjs",
-        "tunneling-breakdown-simulator.js"
-      ],
-      "reason": "物理頁每張圖的文字沒有切掉或重疊。",
       "prepare": [
         "node",
         "browser"
@@ -324,21 +249,56 @@
         "scripts/check-chart-text.mjs"
       ],
       "changes": [
+        "chiplet-ucie-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js"
+        "space-radiation-hardening-simulator.js"
       ],
       "inputs": [
         "chart-labels.js",
+        "chiplet-ucie-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
-        "deep-space-sel-retention-simulator.js",
         "package-lock.json",
         "package.json",
         "scripts/check-chart-text.mjs",
         "scripts/public-routes.mjs",
         "scripts/test-server.mjs",
+        "space-radiation-hardening-simulator.js",
         "specialty-nvm.html"
       ],
       "reason": "特種製程頁每張圖的文字沒有切掉或重疊。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "圖表文字（IoT 頁）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-chart-text.mjs",
+        "chromium",
+        "390,1440",
+        "iot-mcu-envm.html"
+      ],
+      "targets": [
+        "scripts/check-chart-text.mjs"
+      ],
+      "changes": [
+        "normally-off-energy-harvesting-simulator.js"
+      ],
+      "inputs": [
+        "chart-labels.js",
+        "iot-mcu-envm.html",
+        "normally-off-energy-harvesting-simulator.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/check-chart-text.mjs",
+        "scripts/public-routes.mjs",
+        "scripts/test-server.mjs"
+      ],
+      "reason": "IoT 頁每張圖的文字沒有切掉或重疊。",
       "prepare": [
         "node",
         "browser"
@@ -359,12 +319,12 @@
         "scripts/check-chart-text.mjs"
       ],
       "changes": [
-        "automotive-high-temp-sic-gan-simulator.js"
+        "cryo-radhard-nvm-simulator.js"
       ],
       "inputs": [
-        "automotive-high-temp-sic-gan-simulator.js",
         "automotive-nvm.html",
         "chart-labels.js",
+        "cryo-radhard-nvm-simulator.js",
         "package-lock.json",
         "package.json",
         "scripts/check-chart-text.mjs",
@@ -379,32 +339,32 @@
       "timeoutSeconds": 600
     },
     {
-      "id": "圖表文字（安全儲存頁）",
+      "id": "圖表文字（物理頁）",
       "kind": "command",
       "command": [
         "node",
         "scripts/check-chart-text.mjs",
         "chromium",
         "390,1440",
-        "oip-secure-storage.html"
+        "memory-physics.html"
       ],
       "targets": [
         "scripts/check-chart-text.mjs"
       ],
       "changes": [
-        "chiplet-3d-hetero-nvm-simulator.js"
+        "cryo-qubit-readout-simulator.js"
       ],
       "inputs": [
         "chart-labels.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
-        "oip-secure-storage.html",
+        "cryo-qubit-readout-simulator.js",
+        "memory-physics.html",
         "package-lock.json",
         "package.json",
         "scripts/check-chart-text.mjs",
         "scripts/public-routes.mjs",
         "scripts/test-server.mjs"
       ],
-      "reason": "安全儲存頁每張圖的文字沒有切掉或重疊。",
+      "reason": "物理頁每張圖的文字沒有切掉或重疊。",
       "prepare": [
         "node",
         "browser"
@@ -423,22 +383,21 @@
         "scripts/build-offline-manifest.mjs"
       ],
       "changes": [
-        "advanced-packaging-pdks-simulator.js",
-        "automotive-high-temp-sic-gan-simulator.js",
-        "bspdn-envm-ir-drop-simulator.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
         "data/offline-manifest.js",
-        "deep-space-sel-retention-simulator.js",
-        "nanosheet-bspdn-nvm-simulator.js",
-        "tunneling-breakdown-simulator.js"
+        "normally-off-energy-harvesting-simulator.js",
+        "space-radiation-hardening-simulator.js"
       ],
       "inputs": [
-        "advanced-packaging-pdks-simulator.js",
-        "automotive-high-temp-sic-gan-simulator.js",
-        "bspdn-envm-ir-drop-simulator.js",
-        "chiplet-3d-hetero-nvm-simulator.js",
+        "chiplet-ucie-nvm-simulator.js",
+        "cpo-siph-nvm-simulator.js",
         "cryo-cmos-quantum-nvm-simulator.js",
+        "cryo-qubit-readout-simulator.js",
+        "cryo-radhard-nvm-simulator.js",
         "data/nvm-knowledge-data-en.json",
         "data/nvm-knowledge-data.json",
         "data/nvm-technology-topics-en.md",
@@ -446,12 +405,11 @@
         "data/nvm-vendor-patent-maps-en.json",
         "data/nvm-vendor-patent-maps.json",
         "data/offline-manifest.js",
-        "deep-space-sel-retention-simulator.js",
-        "nanosheet-bspdn-nvm-simulator.js",
+        "normally-off-energy-harvesting-simulator.js",
         "nvm-patent-maps-zh.html",
         "nvm-patent-maps.html",
         "scripts/build-offline-manifest.mjs",
-        "tunneling-breakdown-simulator.js"
+        "space-radiation-hardening-simulator.js"
       ],
       "reason": "離線資源與內容版本一致。",
       "prepare": [

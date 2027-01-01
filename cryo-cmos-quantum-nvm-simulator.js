@@ -368,7 +368,12 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     // Mode 2: Readout Power vs Cooling Budget & Coherence Margin
     ctx.fillStyle = '#059669';
     ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText('READOUT POWER VS QUBIT COHERENCE MARGIN', '讀出功耗對量子相干裕度'), padX, 16);
+    const title = chartText('READOUT POWER VS QUBIT COHERENCE MARGIN', '讀出功耗對量子相干裕度');
+    // 窄螢幕放不下一行時先靠左、再縮字，不折行蓋住曲線。
+    const titleX = Math.max(6, Math.min(padX, width - 6 - ctx.measureText(title).width));
+    const titleScale = Math.min(1, (width - 6 - titleX) / ctx.measureText(title).width);
+    if (titleScale < 1) ctx.font = ctx.font.replace(/[\d.]+px/, `${(10.5 * titleScale).toFixed(2)}px`);
+    ctx.fillText(title, titleX, 16);
 
     // Axes
     ctx.strokeStyle = '#cbd5e1';

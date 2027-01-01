@@ -396,6 +396,8 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
     // Mode 1: Temperature (4K to 450K) vs Sense Margin & Threshold Voltage
     const minT = 4.0;
     const maxT = 450.0;
+    const maxV = metrics.topology.baseVdd > 1.5 ? 2.5 : 1.5; // eFlash 的 VDD 是 1.8 V，4 K、1000 krad 時 Vth 約 2.12 V
+    const toY = volt => padTop + plotH * (1.0 - Math.min(maxV, Math.max(0.0, volt)) / maxV);
 
     // Draw Axis Labels
     ctx.fillStyle = '#475569';
@@ -409,7 +411,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
 
     ctx.textAlign = 'right';
     for (let i = 0; i <= 5; i++) {
-      const v = (1.5 * (1 - i / 5)).toFixed(2);
+      const v = (maxV * (1 - i / 5)).toFixed(2);
       const y = padTop + (plotH / 5) * i + 4;
       ctx.fillText(`${v} V`, padLeft - 8, y);
     }
@@ -428,21 +430,23 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
     ctx.strokeStyle = 'rgba(2, 132, 199, 0.4)';
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
-    const vddY = padTop + plotH * (1.0 - metrics.topology.baseVdd / 1.5);
+    const vddY = toY(metrics.topology.baseVdd);
     ctx.moveTo(padLeft, vddY);
     ctx.lineTo(padLeft + plotW, vddY);
     ctx.stroke();
     ctx.setLineDash([]);
 
     // Curve 2: Vth(T) profile across temperatures
+    // 由模型算出的 Vth 推到其他溫度，劑量影響（含 eFlash 的係數）與模型一致
+    const vthAt = temp => metrics.effectiveVth + 0.0011 * (metrics.tempK - temp);
     ctx.strokeStyle = '#b45309';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let j = 0; j <= 60; j++) {
       const curT = minT + (maxT - minT) * (j / 60);
       const x = padLeft + (plotW / 60) * j;
-      const curVth = 0.42 + 0.0011 * (300.0 - curT) + metrics.deltaVthTid;
-      const y = padTop + plotH * (1.0 - Math.min(1.5, Math.max(0.0, curVth)) / 1.5);
+      const curVth = vthAt(curT);
+      const y = toY(curVth);
       if (j === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -455,9 +459,8 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
     for (let j = 0; j <= 60; j++) {
       const curT = minT + (maxT - minT) * (j / 60);
       const x = padLeft + (plotW / 60) * j;
-      const curVth = 0.42 + 0.0011 * (300.0 - curT) + metrics.deltaVthTid;
-      const curMargin = Math.max(0.0, metrics.topology.baseVdd - curVth);
-      const y = padTop + plotH * (1.0 - Math.min(1.5, curMargin) / 1.5);
+      const curVth = vthAt(curT);
+      const y = toY(metrics.topology.baseVdd - curVth);
       if (j === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -465,7 +468,7 @@ export function drawCryoRadhardCanvas(canvas, metrics, mode, lang = 'zh') {
 
     // Current Operating Point Marker
     const opX = padLeft + plotW * ((metrics.tempK - minT) / (maxT - minT));
-    const opY = padTop + plotH * (1.0 - Math.min(1.5, metrics.effectiveMargin) / 1.5);
+    const opY = toY(metrics.effectiveMargin);
 
     ctx.fillStyle = '#059669';
     ctx.beginPath();

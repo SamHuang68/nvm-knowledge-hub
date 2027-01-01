@@ -7,8 +7,8 @@ import { chromium } from 'playwright';
 import { startTestServer } from './test-server.mjs';
 
 // 僅驗證三個物理工作台；舊版只載入記憶體，本機頁面阻擋外部資源。
-// 公式回歸沿用 1.2.1（修正前，保留 MRAM NaN 原失敗）；頁面保留以 2.0.2 發布版為基準，快取參數 ?v= 不算內容。
-const root=process.cwd(),baseline='9d5caa86cef8cdea190fb8b0a39d2009897a08f7',pageBaseline='f8f09ae95787a0626178c64477d05cce02401d9f';
+// 公式回歸沿用 1.2.1（修正前，保留 MRAM NaN 原失敗）；頁面保留以 2.22.17 發布版為基準，快取參數 ?v= 不算內容。
+const root=process.cwd(),baseline='9d5caa86cef8cdea190fb8b0a39d2009897a08f7',pageBaseline='28b228200d2946ce417e29987fa01c78a20d8b7b';
 const evidence=path.join(root,'qa','延伸收斂-物理工具');
 fs.mkdirSync(evidence,{recursive:true});
 const report={基準版本:baseline,頁面基準版本:pageBaseline,外部阻擋:true,案例:[],純函式組數:0,圖面組數:0,鍵盤組數:0};
@@ -63,7 +63,7 @@ report.案例.push({名稱:'原 ID／連結／SVG 與全文保留',通過:true,I
 const roots=['cryogenic-nvm-simulator-root','cryo-qubit-simulator-root','bspdn-envm-simulator-root'];
 const canvasIds=['cryo-canvas','cryo-qubit-canvas','bspdn-canvas'];
 const sliders=[['cryo-bias-slider','cryo-bias-val'],['cryo-time-slider','cryo-time-val'],['cryo-qubit-bfield-slider','cryo-qubit-bfield-val'],['cryo-qubit-rf-slider','cryo-qubit-rf-val'],['bspdn-current-slider','bspdn-current-val'],['bspdn-rise-slider','bspdn-rise-val'],['bspdn-temp-slider','bspdn-temp-val']];
-const server=await startTestServer(root),browser=await chromium.launch({headless:true,channel:'msedge'});
+const server=await startTestServer(root),browser=await chromium.launch({headless:true,...(process.env.NVM_QA_BROWSER==='chromium'?{}:{channel:'msedge'})});
 try {
   for(const width of [320,390,1440])for(const language of ['zh','en']) {
     const errors=[],timers=[];
@@ -114,7 +114,7 @@ try {
     const sram=await capture('MRAM 未定義與 SRAM 280 mV 操作點');
     assert.equal(await page.locator('#cryo-out-vbd').innerText(),language==='zh'?'N/A · 未定義':'N/A · Undefined');
     const qubit=sram.畫布.find(v=>v.識別==='cryo-qubit-canvas'),joined=qubit.文字.map(v=>v.文字).join('').replace(/\s+/g,'');
-    assert.match(joined,/ΔV:280mV/);assert.equal(await page.locator('#cryo-qubit-out-deltav').innerText(),'280 mV');
+    assert.match(joined,language==='zh'?/ΔV：280mV/:/ΔV:280mV/);assert.equal(await page.locator('#cryo-qubit-out-deltav').innerText(),'280 mV');
     for(const color of ['#dc2626','#d97706','#7c3aed','#0284c7'])assert.equal(qubit.曲線.some(v=>v.顏色===color&&v.點數===51),true,'四條參考曲線必須完整');
     for(const label of language==='zh'?['平面MRAM','垂直STT-MRAM','8TSRAM','AntiFuse微絲']:['In-PlaneMRAM','p-STT-MRAM','8TSRAM','AntiFuseFilament'])assert.equal(joined.includes(label),true,'四技術圖例必須完整');
     await set('bspdn-preset-select','fspdn_3nm_baseline');await set('bspdn-current-slider',25);await set('bspdn-rise-slider',.1);await set('bspdn-temp-slider',175);

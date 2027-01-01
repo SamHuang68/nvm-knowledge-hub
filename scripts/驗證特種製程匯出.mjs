@@ -93,9 +93,12 @@ async function checkCharts(page,language) {
           const bars = chart.records.filter(item => item.method === 'fillRect').slice(1);
           assert.equal(bars.length,3,'全部三段延遲比例保留');
           const metrics = calculateChipletUcieNvm({topologyKey:topology});
+          // 全寬取總延遲與門檻中較大者，門檻線才會落在真正的位置。
+          const spanNs = Math.max(metrics.totalReadLatencyNs,metrics.acceptableLatencyBudgetNs);
           for (const [index,value] of [metrics.tauArrayNs,metrics.tauRoundTripD2dNs,metrics.tauControllerNs].entries()) {
-            assert.ok(Math.abs(bars[index].width/chart.drawPlotWidth-value/metrics.totalReadLatencyNs) < 1e-9,'延遲圖的既有比例不變');
+            assert.ok(Math.abs(bars[index].width/chart.drawPlotWidth-value/spanNs) < 1e-9,'三段延遲依同一比例畫出');
           }
+          assert.ok(Math.abs(bars.reduce((sum,bar) => sum+bar.width,0)/chart.drawPlotWidth-metrics.totalReadLatencyNs/spanNs) < 0.01,'三段相加等於總延遲');
         }
       }
     }
