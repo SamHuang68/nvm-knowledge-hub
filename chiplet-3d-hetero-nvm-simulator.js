@@ -322,8 +322,8 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
 
   const dpr = window.devicePixelRatio || 1;
   const legend = mode === 'thermal_stress_profile' ? [
-    { line: true, color: '#b45309', text: '#b45309', label: lang === 'zh' ? '接面溫升 Tj' : 'Junction Temp Tj' },
-    { line: true, color: '#0284c7', text: '#0369a1', label: lang === 'zh' ? '界面剪切應力 τ' : 'Shear Stress τ' },
+    { line: true, color: '#b45309', text: '#b45309', label: lang === 'zh' ? '接面溫度 Tj' : 'Junction Temp Tj' },
+    { line: true, color: '#0284c7', text: '#0369a1', label: lang === 'zh' ? '界面剪切應力 τ（右軸）' : 'Shear Stress τ (right axis)' },
     { line: true, dash: [4, 3], color: '#dc2626', text: '#dc2626', label: `${lang === 'zh' ? '最高上限' : 'Max Limit'}: ${metrics.topology.maxJunctionTempC}°C` }
   ] : [
     { line: true, color: '#047857', text: '#047857', label: `${lang === 'zh' ? '目前架構' : 'Active'}: ${lang === 'zh' ? metrics.preset.zh.name : metrics.preset.en.name}` },
@@ -351,7 +351,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
   ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
 
   const padLeft = 70;
-  const padRight = 30;
+  const padRight = mode === 'thermal_stress_profile' ? 44 : 30; // 溫度圖右側留給應力刻度
   const padTop = 35;
   const padBottom = 45;
   const plotW = width - padLeft - padRight;
@@ -378,6 +378,8 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     // Mode 1: Compute Die Power (0W to 300W) vs Junction Temperature (°C) & Shear Stress (MPa)
     const minP = 0.0;
     const maxP = 300.0;
+    const maxTj = 250.0; // 上限涵蓋最差組合（有機基板、300 W，約 220°C）
+    const maxStress = 100.0; // 右軸；模型最大約 27 MPa，留白讓兩條線分開
 
     ctx.fillStyle = '#475569';
     ctx.font = '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
@@ -390,9 +392,13 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
 
     ctx.textAlign = 'right';
     for (let i = 0; i <= 5; i++) {
-      const t = Math.round(200 * (1 - i / 5)); // 0 to 200°C
       const y = padTop + (plotH / 5) * i + 4;
-      ctx.fillText(`${t} °C`, padLeft - 8, y);
+      ctx.fillStyle = '#475569';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${maxTj * (5 - i) / 5} °C`, padLeft - 8, y);
+      ctx.fillStyle = '#0369a1';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${maxStress * (5 - i) / 5}`, padLeft + plotW + 8, y);
     }
 
     ctx.fillStyle = '#b45309';
@@ -401,10 +407,13 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
     ctx.fillText(lang === 'zh' ? '接面溫度 Tj (°C)' : 'Junction Temp Tj (°C)', padLeft, padTop - 12);
 
     ctx.textAlign = 'right';
+    ctx.fillStyle = '#0369a1';
+    ctx.fillText(lang === 'zh' ? '剪切應力 τ (MPa)' : 'Shear τ (MPa)', width - 8, padTop - 12);
+    ctx.fillStyle = '#b45309';
     ctx.fillText(lang === 'zh' ? '頂層算力功耗 (Watts)' : 'Compute Power (Watts)', width - padRight, height - 12);
 
     // Safe Temp Ceiling Line
-    const safeCeilY = padTop + plotH * (1.0 - metrics.topology.maxJunctionTempC / 200.0);
+    const safeCeilY = padTop + plotH * (1.0 - metrics.topology.maxJunctionTempC / maxTj);
     ctx.strokeStyle = 'rgba(220, 38, 38, 0.6)';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([4, 4]);
@@ -422,13 +431,13 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
       const curP = minP + (maxP - minP) * (j / 60);
       const curTj = 45.0 + curP * metrics.preset.thermalResistanceCPerW + 1.5;
       const x = padLeft + (plotW / 60) * j;
-      const y = padTop + plotH * (1.0 - Math.min(200.0, curTj) / 200.0);
+      const y = padTop + plotH * (1.0 - curTj / maxTj);
       if (j === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    // Curve 2: Shear Stress (scaled to 0-200 MPa range)
+    // Curve 2: Shear Stress（右軸）
     ctx.strokeStyle = '#0284c7';
     ctx.lineWidth = 2.0;
     ctx.beginPath();
@@ -437,7 +446,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
       const deltaT = 40.0 + curP * 0.35;
       const curStress = metrics.interfaceShearStressMpa * (deltaT / Math.max(1.0, metrics.deltaTempC));
       const x = padLeft + (plotW / 60) * j;
-      const y = padTop + plotH * (1.0 - Math.min(200.0, curStress) / 200.0);
+      const y = padTop + plotH * (1.0 - curStress / maxStress);
       if (j === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -445,7 +454,7 @@ export function drawChipletHeteroCanvas(canvas, metrics, mode, lang = 'zh') {
 
     // Current Operating Point Marker
     const opX = padLeft + plotW * ((metrics.computePowerW - minP) / (maxP - minP));
-    const opY = padTop + plotH * (1.0 - Math.min(200.0, metrics.totalJunctionTempC) / 200.0);
+    const opY = padTop + plotH * (1.0 - metrics.totalJunctionTempC / maxTj);
 
     ctx.fillStyle = metrics.totalJunctionTempC > metrics.topology.maxJunctionTempC ? '#dc2626' : '#059669';
     ctx.beginPath();

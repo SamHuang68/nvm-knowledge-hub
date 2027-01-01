@@ -1,4 +1,4 @@
-import { labelledContext, chartText } from './chart-labels.js';
+import { labelledContext, chartText, drawChartLegend } from './chart-labels.js';
 import { syncMetricCopy } from './模型數值複製.js';
 
 /**
@@ -309,6 +309,17 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
   const plotW = plotX1 - plotX0;
   const plotH = plotY1 - plotY0;
 
+  // 四條曲線的圖例；實線是目前選項，虛線是比較用。
+  const drawTechLegend = () => drawChartLegend(ctx, [
+    ["embedded_stt_mram_beol", "#dc2626", "STT-MRAM"],
+    ["embedded_reram_oxram", "#d97706", "ReRAM"],
+    ["nanosheet_sram_macro", "#7c3aed", "SRAM"],
+    ["antifuse_nanosheet_logic", "#0284c7", "AntiFuse"],
+  ].map(([id, color, label]) => ({ line: true, dash: id === metrics.techKey ? [] : [4, 3], color, label })), {
+    x: w - 4, y: 1, maxWidth: w - 72, right: true,
+    font: (w < 420 ? "9px" : "10px") + " IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace",
+  });
+
   if (mode === "thermal_ir_profile") {
     // Mode A: Cross-Section Silicon Stack & Thermal / IR-Drop Profile
     // Visualizing Backside Metal -> Substrate -> GAA Nanosheet Channels -> Frontside BEOL
@@ -328,9 +339,13 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.fillText(chartText("Nanosheet Ch.", "奈米片通道"), plotX0 + plotW * 0.65 - 20, plotY1 + 16);
     ctx.fillText(chartText("Frontside", "正面"), plotX1 - 45, plotY1 + 16);
 
-    const maxTemp = 140.0;
-    ctx.fillText("140°C", plotX0 - 32, plotY0 + 4);
-    ctx.fillText("80°C", plotX0 - 28, plotY0 + plotH * 0.5 + 4);
+    // 上限隨四種技術的最高峰值放大；最差組合（STT-MRAM、活動率 100%）約 205°C。
+    const hottest = Math.max(...Object.keys(NANOSHEET_NVM_TOPOLOGIES).map(techKey => calculateNanosheetBspdnNvm({
+      nodeKey: metrics.nodeKey, techKey, customArrayMb: metrics.arrayMb, customActivityRatePct: metrics.activityPct,
+    }).junctionTempC));
+    const maxTemp = [125, 165].find(t => t >= hottest) || 225;
+    ctx.fillText(`${maxTemp}°C`, plotX0 - 32, plotY0 + 4);
+    ctx.fillText(`${(maxTemp + 25) / 2}°C`, plotX0 - 32, plotY0 + plotH * 0.5 + 4);
     ctx.fillText("25°C", plotX0 - 28, plotY1 + 4);
 
     // Draw Temperature Gradient Across Stack
@@ -360,9 +375,8 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
           layerT = peakT - (peakT - (baseT + 10)) * ((frac - 0.65) / 0.35);
         }
 
-        const clampedT = Math.min(maxTemp, layerT);
         const px = plotX0 + frac * plotW;
-        const py = plotY1 - ((clampedT - 25.0) / (maxTemp - 25.0)) * plotH;
+        const py = plotY1 - ((layerT - 25.0) / (maxTemp - 25.0)) * plotH;
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
@@ -374,6 +388,7 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     drawTempStack("embedded_reram_oxram", "#d97706", "ReRAM", metrics.techKey === "embedded_reram_oxram");
     drawTempStack("nanosheet_sram_macro", "#7c3aed", "SRAM", metrics.techKey === "nanosheet_sram_macro");
     drawTempStack("antifuse_nanosheet_logic", "#0284c7", "AntiFuse", metrics.techKey === "antifuse_nanosheet_logic");
+    drawTechLegend();
 
     // Current Operating Peak Callout
     const markerX = plotX0 + 0.65 * plotW;
@@ -408,7 +423,7 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     ctx.fillText("8.0 Mb", plotX0 + plotW * 0.5 - 15, plotY1 + 16);
     ctx.fillText("16 Mb", plotX1 - 30, plotY1 + 16);
 
-    const maxLat = 6.0;
+    const maxLat = 12.0; // 上限涵蓋最差組合（ReRAM、16 Mb，約 10.8 ns）
     ctx.fillText(`${maxLat} ns`, plotX0 - 32, plotY0 + 4);
     ctx.fillText(`${maxLat / 2} ns`, plotX0 - 32, plotY0 + plotH * 0.5 + 4);
     ctx.fillText("0 ns", plotX0 - 24, plotY1 + 4);
@@ -433,9 +448,8 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
         });
         // RC delay scales with sqrt(arrayMb) due to wirelength
         const totalLat = sim.realizedReadLatencyNs * (1.0 + 0.35 * Math.sqrt(mb / 1.0));
-        const clampedLat = Math.min(maxLat, totalLat);
         const px = plotX0 + (mb / maxMb) * plotW;
-        const py = plotY1 - (clampedLat / maxLat) * plotH;
+        const py = plotY1 - (totalLat / maxLat) * plotH;
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
@@ -447,12 +461,13 @@ export function drawNanosheetBspdnCanvas(canvas, metrics, mode = "thermal_ir_pro
     drawLatencyCurve("embedded_stt_mram_beol", "#dc2626", "STT-MRAM", metrics.techKey === "embedded_stt_mram_beol");
     drawLatencyCurve("antifuse_nanosheet_logic", "#0284c7", "AntiFuse", metrics.techKey === "antifuse_nanosheet_logic");
     drawLatencyCurve("nanosheet_sram_macro", "#7c3aed", "SRAM", metrics.techKey === "nanosheet_sram_macro");
+    drawTechLegend();
 
     // Current Operating Point
     const currMb = Math.min(maxMb, metrics.arrayMb);
     const currLat = metrics.realizedReadLatencyNs * (1.0 + 0.35 * Math.sqrt(currMb / 1.0));
     const markerX = plotX0 + (currMb / maxMb) * plotW;
-    const markerY = plotY1 - (Math.min(maxLat, currLat) / maxLat) * plotH;
+    const markerY = plotY1 - (currLat / maxLat) * plotH;
 
     ctx.fillStyle = "#0284c7";
     ctx.beginPath();

@@ -617,25 +617,18 @@ export class AutomotiveHighTempSicGanSimulator {
     ctx.fillText(chartText('Lifetime (Log Years)', '壽命（年，對數）'), 5, padTop - 10);
     ctx.fillText(chartText('Junction Temp Tj (°C)', '接面溫度 Tj (°C)'), padLeft + plotW / 2 - 50, padTop + plotH + 28);
 
-    // Y axis: Log10 Lifetime from 1e-3 years (~9 hours) to 1e2 years (100 years)
-    // logMin = -3, logMax = 2 -> range = 5
-    const logMin = -3;
-    const logMax = 2;
+    // 縱軸 10⁻⁴ 年（約 0.9 小時）到 10⁴ 年，涵蓋四種架構在 125–250°C 的全部結果（約 5 小時到 3,500 年）。
+    const logMin = -4;
+    const logMax = 4;
+    const yearLabels = ['0.9h', '9h', '4d', '1mo', '1y', '10y', '100y', '1ky', '10ky'];
     const logRange = logMax - logMin;
 
-    for (let logY = -3; logY <= 2; logY++) {
+    for (let logY = logMin; logY <= logMax; logY++) {
       const y = padTop + plotH - ((logY - logMin) / logRange) * plotH;
       ctx.beginPath(); ctx.moveTo(padLeft - 3, y); ctx.lineTo(padLeft, y); ctx.stroke();
-      let label = '1 yr';
-      if (logY === -3) label = '8h';
-      else if (logY === -2) label = '3d';
-      else if (logY === -1) label = '1mo';
-      else if (logY === 0) label = '1y';
-      else if (logY === 1) label = '10y';
-      else if (logY === 2) label = '100y';
       ctx.fillStyle = '#475569';
       ctx.font = '9px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-      ctx.fillText(label, padLeft - 28, y + 3);
+      ctx.fillText(yearLabels[logY - logMin], padLeft - 28, y + 3);
 
       ctx.strokeStyle = '#e2e8f0';
       ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(padLeft + plotW, y); ctx.stroke();
@@ -681,7 +674,7 @@ export class AutomotiveHighTempSicGanSimulator {
       const exp = (p.tech.activationEnergyEa / this.kB) * ((1 / T_base_K) - (1 / tK));
       const af = Math.exp(Math.max(-50, Math.min(50, exp)));
       const life = p.tech.baseLifetimeYears / af;
-      const logLife = Math.max(logMin, Math.min(logMax, Math.log10(life)));
+      const logLife = Math.log10(life);
 
       const x = padLeft + ((t - minT) / (maxT - minT)) * plotW;
       const y = padTop + plotH - ((logLife - logMin) / logRange) * plotH;
@@ -692,7 +685,7 @@ export class AutomotiveHighTempSicGanSimulator {
 
     // Mark current operating point
     const curX = padLeft + ((this.state.junctionTemp - minT) / (maxT - minT)) * plotW;
-    const curLogLife = Math.max(logMin, Math.min(logMax, Math.log10(p.lifetimeYears)));
+    const curLogLife = Math.log10(p.lifetimeYears);
     const curY = padTop + plotH - ((curLogLife - logMin) / logRange) * plotH;
 
     ctx.fillStyle = p.lifetimeYears >= 15 ? '#059669' : '#dc2626';

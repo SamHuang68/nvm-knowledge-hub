@@ -298,8 +298,9 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  for (let i = 0; i <= 4; i++) {
-    const y = padTop + (plotH / 4) * i;
+  const gridRows = mode === 'sel_cross_section_let' ? 4 : 5;
+  for (let i = 0; i <= gridRows; i++) {
+    const y = padTop + (plotH / gridRows) * i;
     ctx.moveTo(padLeft, y);
     ctx.lineTo(padLeft + plotW, y);
   }
@@ -378,21 +379,15 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
       : `${isZh ? '假設 SEL 門檻' : 'Assumed SEL Threshold'}: ${metrics.tech.letThreshold} MeV·cm²/mg`, padLeft + 6, padTop + 14);
 
   } else {
-    // Mode 2: Temperature (-50°C to 475°C) vs Arrhenius Retention Years (Log scale 0.001 to 1000 yrs)
-    const tMin = -50.0;
+    // Mode 2：溫度（與滑桿同為 -150 到 475°C）對保存年限。縱軸為對數，10⁻¹¹ 年（約 0.3 毫秒）到 1 萬年；
+    // 低溫端外推可到 10¹⁵ 年，沒有判讀意義，超過 1 萬年的一段改畫虛線並註明。
+    const tMin = -150.0;
     const tMax = 475.0;
+    const capYears = 1e4;
+    const getLogNormY = years => (Math.log10(Math.min(capYears, years)) + 11.0) / 15.0;
+    const toX = t => padLeft + ((t - tMin) / (tMax - tMin)) * plotW;
 
-    ctx.strokeStyle = '#059669';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-
-    const getLogNormY = (years) => {
-      // Log10 span from -3 (0.001 yr = ~8 hrs) to 4 (10,000 yrs) -> total 7 decades
-      const clamped = Math.max(0.001, Math.min(10000.0, years));
-      const logVal = Math.log10(clamped); // -3 to 4
-      return (logVal - (-3.0)) / 7.0; // 0 to 1
-    };
-
+    const points = [];
     for (let xPix = 0; xPix <= plotW; xPix++) {
       const t = tMin + (xPix / plotW) * (tMax - tMin);
       const tK = Math.max(1.0, t + 273.15);
@@ -401,12 +396,19 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
       const af = Math.exp(Math.max(-50, Math.min(50, expTerm)));
       const retYrs = metrics.tech.baseRetentionYears125C / Math.max(1e-12, af);
 
-      const normY = getLogNormY(retYrs);
-      const yPix = padTop + plotH * (1.0 - normY);
-      if (xPix === 0) ctx.moveTo(padLeft + xPix, yPix);
-      else ctx.lineTo(padLeft + xPix, yPix);
+      points.push({ x: padLeft + xPix, y: padTop + plotH * (1.0 - getLogNormY(retYrs)), over: retYrs > capYears });
     }
-    ctx.stroke();
+    const drawPart = (part, dash) => {
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      part.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    drawPart(points.filter(p => p.over), [5, 5]);
+    drawPart(points.filter(p => !p.over), []);
 
     // Mission line (e.g. 20 years line)
     const missionNormY = getLogNormY(metrics.missionYears);
@@ -421,7 +423,7 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
     ctx.setLineDash([]);
 
     // Current operating point
-    const currentX = padLeft + ((metrics.targetTempC - tMin) / (tMax - tMin)) * plotW;
+    const currentX = toX(metrics.targetTempC);
     const currentNormY = getLogNormY(metrics.estimatedRetentionYears);
     const currentY = padTop + plotH * (1.0 - currentNormY);
 
@@ -436,12 +438,21 @@ export function drawDeepSpaceCanvas(canvas, metrics, mode = 'sel_cross_section_l
     // Labels
     ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
-    ctx.fillText('-50°C', padLeft, height - 10);
-    ctx.fillText('200°C', padLeft + plotW * 0.47, height - 10);
+    ctx.fillText('-150°C', padLeft, height - 10);
+    ctx.textAlign = 'center';
+    ctx.fillText('0°C', toX(0), height - 10);
+    ctx.fillText('200°C', toX(200), height - 10);
+    ctx.textAlign = 'right';
+    [['10k yr', '1 萬年'], ['10 yr', '10 年'], ['3.7 d', '3.7 天'], ['5 min', '5 分鐘'], ['0.3 s', '0.3 秒'], ['0.3 ms', '0.3 毫秒']]
+      .forEach(([en, zh], i) => ctx.fillText(chartText(en, zh), padLeft - 5, padTop + plotH * i / 5 + 3));
+    ctx.textAlign = 'left';
+    ctx.fillText(chartText('Dashed: >10k yr (capped)', '虛線：超過 1 萬年，不再往上畫'), padLeft + 6, padTop + plotH - 8);
     ctx.fillText(chartText('460°C (Venus)', '460°C（金星）'), padLeft + plotW - 74, height - 10);
 
     ctx.fillStyle = '#b45309';
-    ctx.fillText(chartText(`Mission: ${metrics.missionYears} yrs | Retention @ ${metrics.targetTempC}°C: ${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(2)} yrs`, `任務：${metrics.missionYears} 年 | 留存 @ ${metrics.targetTempC}°C：${metrics.estimatedRetentionYears >= 100 ? '>100' : metrics.estimatedRetentionYears.toFixed(2)} 年`), padLeft + 6, padTop + 14);
+    const kept = metrics.estimatedRetentionYears;
+    const keptText = kept >= 100 ? '>100' : kept < 0.01 ? '<0.01' : kept.toFixed(2);
+    ctx.fillText(chartText(`Mission: ${metrics.missionYears} yrs | Retention @ ${metrics.targetTempC}°C: ${keptText} yrs`, `任務：${metrics.missionYears} 年 | 留存 @ ${metrics.targetTempC}°C：${keptText} 年`), padLeft + 6, plotW < 360 && currentY < padTop + plotH / 2 ? padTop + plotH - 36 : padTop + 14); // 手機上避開目前位置
   }
 
   ctx.restore();

@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "58acf7bb3876a0456f1c-106e6f34",
+  "version": "b5c7b1d1feef4905bb8d-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -198,7 +198,7 @@ self.NVMOfflineManifest = {
   "digests": {
     "404.html": "550f5cc1b1bbfba591f73fe605b75b5d981d15f3db5e4d0bd10e00cf820ede2d",
     "advanced-finfet-gaa-simulator.js": "0b5b73b628b16a4f2759ed79f6a475b2cbf8bc49f054dc2c56800767636378d7",
-    "advanced-packaging-pdks-simulator.js": "2880f966265af719621fd2a0d91fc50ae2e3624b84addba61009fd40058bf46e",
+    "advanced-packaging-pdks-simulator.js": "0c72cc1ff2c6fa9d7a5802847162d39b7eccf6f8e17576f4c345ac3d0b16e34c",
     "ai-chiplet-ucie-interconnect-simulator.js": "d8493c6a324c7efed1c80cfa9835f64cb26b34ee977016436bcca8a4965e4f5d",
     "ai-nvm-node.css": "5b48e3edf838929af2c841081564aac19e7d60e22bd430cf8b5469f66a9408af",
     "ai-nvm-opportunities.html": "9cb2cd8a93c6dd16c33025a1dc5216285d33a842029f26b1cbb60ab4662d4c51",
@@ -222,7 +222,7 @@ self.NVMOfflineManifest = {
     "automotive-blackbox-journal-calculator.js": "84ee820cc1f20d39e692633beb4e536ea7a6238e2ce6c4ee055b5478bbc57031",
     "automotive-ecc.js": "c72a03db0474ae872b90d6f243ac611b9c80dcfe9432cabc871fa1e4b41b1c02",
     "automotive-hbm4-scrubbing-simulator.js": "0a597e77b631327199f62fbf6a745e55847ec6a7394ee1007baee85f0c0bb1cb",
-    "automotive-high-temp-sic-gan-simulator.js": "e8e6d599fa90094fdfeb34beb17b1f6c0edbb5fb4cfa856da4b254af21687367",
+    "automotive-high-temp-sic-gan-simulator.js": "1df0b33cff18ed2e7f54713ee6c5a05080ed62b55fecd70cc7fb28dcd090ab8d",
     "automotive-load-dump-clamp-simulator.js": "d301543143dd67c6cd8529b9597a80d4184417d0a442c352bfc59f7f6e9719b6",
     "automotive-mission-profile.js": "e54b5f11a40541ff74966c1d31566b270ad1ce8ab0db8ba15481f0df69139411",
     "automotive-model.js": "91b0a8ef2a623a526d4445caaf8b663c26f8eb15e962c879969cb7975c0c1454",
@@ -231,10 +231,10 @@ self.NVMOfflineManifest = {
     "bcd-trimming-simulator.js": "afc42211fa12359c9c7319b9c4f8086887fd1cd6a3d7231a802fbbce11466f6c",
     "briefing/index.html": "baead7f23a0eb53c2ffdcc95d6d0c061efca6c745c570a98ce635de23ce51e09",
     "bspdn-backside-power-thermal-simulator.js": "e9b4a54c968e465070459adae413e91312b4b5f0b7e2443019da508e741f1c9e",
-    "bspdn-envm-ir-drop-simulator.js": "6bce1592fedd0fc25ff56517e19ce73e285699ec599abbda29b4791b85a59100",
+    "bspdn-envm-ir-drop-simulator.js": "ebeff7e9a3a115c7221f61b562247662a1065d3dd2c5d49c9a2b2e3ab6f8fa04",
     "chapter-lens.css": "b4ba11b86abb5cc0ac1377d95b8f0d751e0da3dd202d325fa62ebcb2958ca890",
     "chart-labels.js": "ef601a05ed95ed43c5a28eb6563aa0fe4409e7d860c575f73e7db961f4fc70ec",
-    "chiplet-3d-hetero-nvm-simulator.js": "d1236c2ef6779eb1c86f5f213d7c76c45d48340ed5ad231d594c51e7b2df9eeb",
+    "chiplet-3d-hetero-nvm-simulator.js": "3c758db7a1aa77a6783c0a73d84371528b664e276fb767e4d3945c1b60953522",
     "chiplet-ucie-nvm-simulator.js": "52ffd82791505eb55f0aef6b1d6cf48f8e9da1cdb931fc2aa659792c62a9db6d",
     "cim-analog-mac-simulator.js": "7cb3f64a512d4dafaf9f1bf1c020c9acf3209db3d0ae2b1774aa03921bcd7742",
     "cim-efficiency-calculator.js": "6adefdada0b07042afed42de80ec249a4e803e947a1a6223f95a260451bae6ae",
@@ -245,7 +245,7 @@ self.NVMOfflineManifest = {
     "cpo-optical-trim-simulator.js": "d1fa70571451e5764cd0434bb342f22dce21adbd6ca07a5b260c4e0963e9617b",
     "cpo-photonic-thermal-tuning-nvm-simulator.js": "d6734ab531c2bfbd407460f35801e2390d57d65dac8bd7ad20c09ccd59dbd25f",
     "cpo-siph-nvm-simulator.js": "1f7f2469c8a05cf1d57764d74ea7229571f8535e3d80c5061bca972ad6a031c4",
-    "cryo-cmos-quantum-nvm-simulator.js": "2d8bada6a3763fd2c5323bd1e4f2ba37383395a83163516feeec4971fd93d1bd",
+    "cryo-cmos-quantum-nvm-simulator.js": "da8a000e85f6039999bbbfdcecb8f0d759a27a5097e0853b0108ea3d8b24154d",
     "cryo-qubit-readout-simulator.js": "7eb9e9a6bf121b425ed62e988fc9207b97f4956950e81f828ff01c32ad04b84c",
     "cryo-radhard-nvm-simulator.js": "b5e105f4a7832e3ee1eb062a799c68975b7ac79eec9390a4c2d7615bcdfe35c1",
     "cryo-superconducting-qubit-nvm-simulator.js": "9507736597a6466cbdc7e3e34a9072020f1d5f048e89082dc6ad3d38cf133f85",
@@ -255,7 +255,7 @@ self.NVMOfflineManifest = {
     "data/ai-nvm-opportunities-knowledge.json": "59d32fe8e88e96654440951b1ec176161e28855a21019162d3c58cd17d4108a1",
     "data/named-nvm-comparison.json": "69f18cd39e195164c8139e9079d4c8df2647a8c74b3ff826c667304f12330de1",
     "data/nvm-search-index.js": "bea0b43f56fa3823bc476ebce9dbbb8210b40bb0fd05b13096837494bae3ada6",
-    "deep-space-sel-retention-simulator.js": "eeff3c61d564ee496776000c765713134dc25d979d4deada79f04577d9645fd3",
+    "deep-space-sel-retention-simulator.js": "9a8c98b7acbd34a1eca51dec6f5f7a56b8d77b8a7fae3e18eb3b6ca1a2e10361",
     "deferred-backgrounds.js": "a74dc489a74403e27ade20c4d0d16306d4d2f00c0f697cbff9662908ce0371a4",
     "demura-lut-calculator.js": "5ebd9793e7acd334099b803d20a5103e8f02eb73621c6f395d11a909ccbfe27b",
     "differential-sensing-simulator.js": "f6ac9d71903393f99077679995a67e5d9ecdfd302e83b0e803789c65f414346a",
@@ -307,7 +307,7 @@ self.NVMOfflineManifest = {
     "memory-physics.html": "2353daedb1ad5c8218484bebc3f718dcdab593bf7b3abae71dc74884bf5119e5",
     "model-boundaries.css": "acceac993a2f5914ab2f515b043c1731b8e93e48a9f95bf82066d2f215f23cbe",
     "named-comparison.css": "81746549aa6dd0a855ae0be5730cd691085d355f8f4dae5650db8f0ee895401f",
-    "nanosheet-bspdn-nvm-simulator.js": "551b9792beab05080b6a8ff721d14733e21ccf2de0a618bd82f2371589a0e679",
+    "nanosheet-bspdn-nvm-simulator.js": "8ed48a0223e4f0925fc3ba23cc798e6e71bd630786a326c92adaf12629ed1067",
     "normally-off-energy-harvesting-simulator.js": "6a52c62ce9e60d0d40ab3e7fc78ccacde6b11323109778ff69881ab81d0ced8d",
     "nvm-bitcell-figures.css": "9bea00b71cc4c736d2cff97e3a87ae0056fbaa6e7991cf5531cd3dfbbda12c1c",
     "nvm-engineering-diagrams.css": "168b37e53d5377ddfaa0fd2156a25a08325606bbf150bf8d7f1d8c224296b595",
@@ -375,7 +375,7 @@ self.NVMOfflineManifest = {
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "fe61d23beef7b20ba32904ae9d0a2dc4276798d06463defab61e16f32707295f",
-    "tunneling-breakdown-simulator.js": "36a090adf8bb2ee59e4a644cb58c4aafd8d8176860b10570ab7dde927d3e7aea",
+    "tunneling-breakdown-simulator.js": "d4991ab578b3c8bb39a6d0746887a7a78ae5da775d7e9940e25312710421cc5b",
     "vertical-3d-nvm-simulator.js": "c0ec43d0ff70521d5f7d40ffbc85ed4c04bb8ea477388cccede98bef7fcd8c56",
     "visual-tokens.js": "0522770983bb52577428db943e1ee5c61f3c09fa0ebb5e278b83382a8ce567a9",
     "wafer-cost-tco-calculator.js": "546f9cc1f35056a2fd76287462e2c15cb91678a7801181c0aa2ea8e87157899d",
@@ -390,5 +390,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45099768
+  "totalBytes": 45105907
 };
