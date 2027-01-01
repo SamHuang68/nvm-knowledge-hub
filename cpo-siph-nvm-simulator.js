@@ -1,4 +1,4 @@
-import { labelledContext, chartText } from './chart-labels.js';
+import { labelledContext, chartText, drawChartLegend } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 import {ANTIFUSE_RETENTION, antifuseRetentionYears, formatYears, THRESHOLD_LABELS} from './teaching-model-shared.js';
 
@@ -319,7 +319,14 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
 
   const padLeft = 48;
   const padRight = 24;
-  const padTop = 24;
+  // 微環圖的圖例放在圖框上方，窄螢幕換成兩列也不壓到曲線。虛線是溫升為零的位置，也就是目前的環境溫度。
+  const legend = mode === 'mrr_resonance_shift' ? [
+    { label: chartText(`Ambient (${metrics.ambientTempC}°C)`, `環境溫度 (${metrics.ambientTempC}°C)`), color: '#0284c7', text: '#0369a1', line: true, dash: [4, 3] },
+    { label: chartText(`Hot (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`, `高溫 (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`), color: '#e11d48', text: '#be123c', line: true }
+  ] : null;
+  const legendX = width < 460 ? 6 : padLeft;
+  const legendSpot = { x: legendX, y: 4, maxWidth: width - legendX - 6, font: '10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace' };
+  const padTop = legend ? drawChartLegend(ctx, legend, legendSpot) + 10 : 24;
   const padBottom = 28;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
@@ -356,7 +363,7 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
       return 1.0 - (0.85 * notch);
     };
 
-    // Draw baseline spectrum (Cold / Nominal)
+    // Draw baseline spectrum (no temperature rise)
     ctx.strokeStyle = '#0284c7';
     ctx.lineWidth = 2;
     ctx.setLineDash([4, 4]);
@@ -408,12 +415,6 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     ctx.fillText('1308nm', padLeft, height - 10);
     ctx.fillText('1310nm', padLeft + plotW * 0.5 - 18, height - 10);
     ctx.fillText('1312nm', padLeft + plotW - 36, height - 10);
-
-    ctx.fillStyle = '#0284c7';
-    ctx.fillText(chartText('Cold (25°C)', '低溫 (25°C)'), padLeft + 6, padTop + 14);
-    ctx.fillStyle = '#e11d48';
-    ctx.fillText(chartText(`Hot (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`, `高溫 (+${metrics.deltaT.toFixed(0)}°C, Δλ=${metrics.wavelengthDriftNm.toFixed(2)}nm)`), padLeft + 80, padTop + 14);
-
   } else {
     // Mode 2: Laser Power vs Junction Temp & Arrhenius Retention
     // Sweep laser power from 20mW to 200mW

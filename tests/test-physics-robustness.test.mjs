@@ -1159,6 +1159,82 @@ test('低溫讀出功耗圖的標題在手機寬度只佔一行，也不蓋住�
   }
 });
 
+test('光引擎、次臨界擺幅與讀出功耗圖：標示對得上數值，也不伸進曲線', async () => {
+  const [laser, cryo] = await Promise.all(['cpo-siph-nvm', 'cryo-cmos-quantum-nvm'].map(name => import(`../${name}-simulator.js`)));
+  const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 0.01, `${label}：${actual} / ${expected}`);
+  // 字寬跟著字級變、記下對齊方式，才驗得到文字左右緣。
+  const draw = (run, width) => {
+    const state = { font: '10px monospace', textAlign: 'left' }, out = { texts: [], curves: [], dots: [] };
+    let path = [];
+    const measure = text => [...String(text)].reduce((sum, ch) => sum + (ch > '\u2fff' ? 1 : 0.6), 0) * parseFloat(state.font.match(/([\d.]+)px/)[1]);
+    const ctx = new Proxy(state, {
+      get: (target, key) => key in target ? target[key] : ({
+        measureText: text => ({ width: measure(text) }),
+        fillText: (text, x, y) => {
+          const w = measure(text), left = target.textAlign === 'right' ? x - w : target.textAlign === 'center' ? x - w / 2 : x;
+          out.texts.push({ text: String(text), y, left, right: left + w, mid: left + w / 2 });
+        },
+        beginPath: () => { path = []; }, moveTo: (x, y) => path.push([x, y]), lineTo: (x, y) => path.push([x, y]),
+        arc: (x, y) => out.dots.push([x, y]), stroke: () => { if (path.length > 20) out.curves.push(path); },
+        createLinearGradient: () => ({ addColorStop() {} })
+      })[key] || (['getTransform', 'fixedText'].includes(key) ? undefined : () => {}),
+      set: (target, key, value) => { target[key] = value; return true; }
+    });
+    run({ width, height: H, clientWidth: width, clientHeight: H, style: {}, parentElement: { style: {} }, getBoundingClientRect: () => ({ width, height: H }), getContext: () => ctx });
+    out.find = text => { const hit = out.texts.find(item => item.text === text); assert.ok(hit, `${width}px 缺少「${text}」`); return hit; };
+    return out;
+  };
+  const savedWindow = globalThis.window, savedDocument = globalThis.document;
+  globalThis.document = { documentElement: { lang: 'zh' } };
+  try {
+    for (const lang of ['zh', 'en']) for (const width of [205, 290, 640]) {
+      globalThis.window = { devicePixelRatio: 1, HubLanguage: { get: () => lang } };
+      const pick = (zh, en) => lang === 'zh' ? zh : en, where = `${lang} ${width}px`;
+
+      // 虛線是零溫升的位置（1310 nm），標籤要跟著環境溫度滑桿走，圖例整個留在曲線上方
+      for (const ambientTempC of [25, 45, 85]) {
+        const m = laser.calculateCpoSiphMetrics({ ambientTempC });
+        const chart = draw(c => laser.drawCpoSiphCanvas(c, m, 'mrr_resonance_shift'), width);
+        const cold = chart.find(pick(`環境溫度 (${ambientTempC}°C)`, `Ambient (${ambientTempC}°C)`));
+        const hot = chart.find(pick(`高溫 (+${m.deltaT.toFixed(0)}°C, Δλ=${m.wavelengthDriftNm.toFixed(2)}nm)`, `Hot (+${m.deltaT.toFixed(0)}°C, Δλ=${m.wavelengthDriftNm.toFixed(2)}nm)`));
+        const top = Math.min(...chart.curves.flat().map(([, y]) => y));
+        for (const label of [cold, hot]) assert.ok(label.y < top && label.right <= width, `${where} 光引擎圖例壓到曲線或超出圖框`);
+        const dip = chart.curves[0].reduce((low, point) => point[1] > low[1] ? point : low);
+        assert.ok(Math.abs(dip[0] - (48 + (width - 72) / 2)) <= 1, `${where} 虛線應停在 1310 nm`);
+      }
+
+      // 次臨界擺幅：每個刻度都在自己的數值上；曲線框頂由 80 的刻度回推
+      for (const customTempK of [4.2, 77, 300]) {
+        const m = cryo.calculateCryoNvmMetrics({ customTempK });
+        const chart = draw(c => cryo.drawCryoCanvas(c, m, 'temperature_sweep_ss'), width);
+        const zero = H - 30, top = chart.find('80').y - 3;
+        for (const ss of [80, 40, 8, 0]) near(chart.find(`${ss}`).y - 3, zero - (ss / 80) * (zero - top), `${where} 擺幅刻度 ${ss}`);
+        for (const k of [4, 77, 300]) near(chart.find(`${k}K`).mid, 45 + (k / 300) * (width - 65), `${where} 溫度刻度 ${k}K`);
+        near(chart.dots[0][1], zero - (m.effectiveSsMvPerDec / 80) * (zero - top), `${where} ${customTempK}K 的目前位置`);
+        for (const text of ['80', '40', '8', '0', 'mV/dec']) assert.ok(chart.find(text).left >= 4 && chart.find(text).right <= 45, `${where} 刻度「${text}」伸進圖框`);
+        const title = chart.texts.filter(item => item.y < top);
+        assert.equal(title.map(item => item.text).join('').replace(/\s/g, ''), pick('次臨界擺幅 (SS) 對溫度（4K–300K）', 'SUBTHRESHOLD SWING (SS) VS TEMP (4K - 300K)').replace(/\s/g, ''), `${where} 標題不完整或蓋到圖框`);
+        assert.ok(title.every(item => item.right <= width - 4), `${where} 標題超出圖框`);
+      }
+
+      // 讀出功耗：左側刻度不伸進曲線；手機上數值與說明都在圖框外
+      for (const readBiasMv of [50, 400, 1000]) {
+        const m = cryo.calculateCryoNvmMetrics({ techKey: 'floating_gate_charge_trap', readBiasMv });
+        const chart = draw(c => cryo.drawCryoCanvas(c, m, 'cryo_power_decoherence'), width);
+        const zero = H - 30, top = chart.find('100%').y - 3;
+        for (const pct of [100, 50, 0]) near(chart.find(`${pct}%`).y - 3, zero - (pct / 100) * (zero - top), `${where} 裕度刻度 ${pct}%`);
+        for (const text of ['100%', '50%', '0%', pick('裕度', 'Margin')]) assert.ok(chart.find(text).left >= 4 && chart.find(text).right <= 45, `${where} 刻度「${text}」伸進曲線`);
+        const value = chart.texts.find(item => item.text.startsWith('P=')), bold = chart.find(pick('粗線：偏壓 50–1000 mV', 'Bold: 50–1000 mV bias'));
+        for (const item of [value, bold]) assert.ok(item.left >= 4 && item.right <= width - 4, `${where}「${item.text}」超出圖框`);
+        if (width < 300) assert.ok(value.y < top && bold.y > zero, `${where} 的數值或說明壓在圖框內`);
+      }
+    }
+  } finally {
+    globalThis.window = savedWindow;
+    globalThis.document = savedDocument;
+  }
+});
+
 test('六張影響較小的試算圖：滑桿與選單能到的數值都畫在刻度內', async () => {
   const [laser, space, harvest, radhard, qubit, ucie] = await Promise.all([
     'cpo-siph-nvm', 'space-radiation-hardening', 'normally-off-energy-harvesting',
