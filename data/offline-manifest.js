@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "2e8ae4cf50ef40c3de8a-106e6f34",
+  "version": "22e1111092b875b34005-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -244,8 +244,8 @@ self.NVMOfflineManifest = {
     "command-palette-hud.js": "afb6669b0420740e62c06d44b43cf44bc35c9849b95a5c8b35bf1192f977f952",
     "cpo-optical-trim-simulator.js": "d1fa70571451e5764cd0434bb342f22dce21adbd6ca07a5b260c4e0963e9617b",
     "cpo-photonic-thermal-tuning-nvm-simulator.js": "d6734ab531c2bfbd407460f35801e2390d57d65dac8bd7ad20c09ccd59dbd25f",
-    "cpo-siph-nvm-simulator.js": "ab476de725f184ff53aabaac74238c66fa6eaf166906983f89ac19921089aa6e",
-    "cryo-cmos-quantum-nvm-simulator.js": "672795313fce440f9abb5cdf727021139b1968c5908daf30e863935408c68741",
+    "cpo-siph-nvm-simulator.js": "c518f0d9e6ef00a466f058d62ca041f2843da56e9c414a264947cdea5cb0c855",
+    "cryo-cmos-quantum-nvm-simulator.js": "203f099d4a414fded0598f7c23c2caac70f1c4d48ac7c8d0fd903375f4a8aa1a",
     "cryo-qubit-readout-simulator.js": "b60d8fbc866e3eeea7e3d0ab94f76534b9f00580d33fdb37eb93785f8dbab26e",
     "cryo-radhard-nvm-simulator.js": "2bee061e266d9de3e007040806ab32abc503deaae8a98fa626b8226ca3da868b",
     "cryo-superconducting-qubit-nvm-simulator.js": "9507736597a6466cbdc7e3e34a9072020f1d5f048e89082dc6ad3d38cf133f85",
@@ -390,5 +390,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45107150
+  "totalBytes": 45108860
 };

@@ -1,4 +1,4 @@
-import { labelledContext, chartText, logAxis } from './chart-labels.js';
+import { labelledContext, chartText, logAxis, wrapChartText } from './chart-labels.js';
 import {syncMetricCopy} from './模型數值複製.js';
 
 /**
@@ -295,15 +295,23 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
   ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
 
   const padX = 45;
-  const padY = 25;
+  let padY = 25;
   const plotW = width - 65;
-  const plotH = height - 55;
+  let plotH = height - 55;
+  // 登記曲線經過的位置，數值標籤會自動讓開。
+  const keepCurveClear = (x, y) => ctx.keepClear?.(x - 2, y - 2, 4, 4);
 
   if (mode === 'temperature_sweep_ss') {
     // Mode 1: Temperature Sweep 4K -> 300K vs Subthreshold Swing (SS)
     ctx.fillStyle = '#0284c7';
     ctx.font = '600 10.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText('SUBTHRESHOLD SWING (SS) & BANDGAP VS TEMP (4K - 300K)', '次臨界擺幅 (SS) 與能隙對溫度（4K–300K）'), padX, 16);
+    const title = chartText('SUBTHRESHOLD SWING (SS) VS TEMP (4K - 300K)', '次臨界擺幅 (SS) 對溫度（4K–300K）');
+    // 窄螢幕放不下一行時靠左折行，圖框跟著下移，標題不蓋到刻度與曲線。
+    const titleX = padX + ctx.measureText(title).width <= width - 6 ? padX : 6;
+    const titleLines = wrapChartText(ctx, title, width - 6 - titleX);
+    titleLines.forEach((line, i) => ctx.fillText(line, titleX, 16 + i * 13));
+    padY += (titleLines.length - 1) * 13;
+    plotH -= (titleLines.length - 1) * 13;
 
     // Axes
     ctx.strokeStyle = '#cbd5e1';
@@ -317,20 +325,22 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     // Labels
     ctx.fillStyle = '#475569';
     ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText('80 mV/dec', padX - 42, padY + 6);
-    ctx.fillText('40', padX - 22, padY + plotH * 0.5);
-    ctx.fillText('8', padX - 16, padY + plotH - 4);
-    ctx.fillText('4K', padX, padY + plotH + 14);
-    ctx.fillText('77K', padX + plotW * 0.25, padY + plotH + 14);
-    ctx.fillText('300K', padX + plotW - 25, padY + plotH + 14);
+    const maxT = 300.0;
+    const maxSs = 80.0;
+    const toX = t => padX + (t / maxT) * plotW;
+    const toY = ss => padY + plotH - (ss / maxSs) * plotH;
+    ctx.textAlign = 'right';
+    for (const ss of [80, 40, 8, 0]) ctx.fillText(`${ss}`, padX - 5, toY(ss) + 3);
+    ctx.fillText('mV/dec', padX - 5, toY(80) + 14);
+    ctx.textAlign = 'center';
+    for (const t of [4, 77, 300]) ctx.fillText(`${t}K`, toX(t), padY + plotH + 14);
+    ctx.textAlign = 'left';
 
     // Curve: SS vs Temperature
     ctx.strokeStyle = '#0284c7';
     ctx.lineWidth = 2;
     ctx.beginPath();
 
-    const maxT = 300.0;
-    const maxSs = 80.0;
     for (let i = 0; i <= 60; i++) {
       const t = 1.0 + (i / 60) * maxT;
       const sim = calculateCryoNvmMetrics({
@@ -340,8 +350,9 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
         readBiasMv: metrics.vBiasMv
       });
 
-      const x = padX + (t / maxT) * plotW;
-      const y = padY + plotH - (sim.effectiveSsMvPerDec / maxSs) * plotH;
+      const x = toX(t);
+      const y = toY(sim.effectiveSsMvPerDec);
+      keepCurveClear(x, y);
 
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
@@ -349,8 +360,8 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     ctx.stroke();
 
     // Operating point
-    const curX = padX + (metrics.tempK / maxT) * plotW;
-    const curY = padY + plotH - (metrics.effectiveSsMvPerDec / maxSs) * plotH;
+    const curX = toX(metrics.tempK);
+    const curY = toY(metrics.effectiveSsMvPerDec);
 
     ctx.fillStyle = metrics.gradeColor;
     ctx.beginPath();
@@ -362,7 +373,9 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(`@${metrics.tempK}K: SS=${metrics.effectiveSsMvPerDec.toFixed(1)} mV/dec`, Math.min(width - 150, curX + 8), Math.max(padY + 15, curY - 6));
+    const point = `@${metrics.tempK}K: SS=${metrics.effectiveSsMvPerDec.toFixed(1)} mV/dec`;
+    ctx.keepClear?.(curX - 6, curY - 6, 12, 12);
+    ctx.fillText(point, Math.min(width - 6 - ctx.measureText(point).width, curX + 8), Math.max(padY + 15, curY - 6));
 
   } else {
     // Mode 2: Readout Power vs Cooling Budget & Coherence Margin
@@ -374,6 +387,9 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
     const titleScale = Math.min(1, (width - 6 - titleX) / ctx.measureText(title).width);
     if (titleScale < 1) ctx.font = ctx.font.replace(/[\d.]+px/, `${(10.5 * titleScale).toFixed(2)}px`);
     ctx.fillText(title, titleX, 16);
+    // 手機上圖框太小，目前數值改放標題下一列、粗線說明放圖底，都不壓到曲線。
+    const narrow = width < 300;
+    if (narrow) { padY += 13; plotH -= 13; }
 
     // Axes
     ctx.strokeStyle = '#cbd5e1';
@@ -386,9 +402,11 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     ctx.fillStyle = '#475569';
     ctx.font = '500 8.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText('100% Margin', '裕度 100%'), padX - 44, padY + 6);
-    ctx.fillText('50%', padX - 24, padY + plotH * 0.5);
-    ctx.fillText('0%', padX - 18, padY + plotH);
+    // 刻度靠右對齊軸線，「裕度」寫在 100% 下方，不伸進曲線。
+    ctx.textAlign = 'right';
+    for (const pct of [100, 50, 0]) ctx.fillText(`${pct}%`, padX - 5, padY + plotH * (1 - pct / 100) + 3);
+    ctx.fillText(chartText('Margin', '裕度'), padX - 5, padY + 14);
+    ctx.textAlign = 'left';
 
     // 功耗跨好幾個數量級，橫軸用對數；範圍涵蓋偏壓掃描與功耗上限兩側。
     const powerAt = mv => calculateCryoNvmMetrics({
@@ -427,8 +445,8 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     const roomOnRight = axis.norm(limitUw) < 0.5;
     ctx.fillStyle = '#6d28d9';
-    ctx.textAlign = roomOnRight ? 'right' : 'left';
-    ctx.fillText(chartText('Bold: 50–1000 mV bias', '粗線：偏壓 50–1000 mV'), roomOnRight ? padX + plotW - 6 : padX + 8, padY + plotH * 0.55);
+    ctx.textAlign = !narrow && roomOnRight ? 'right' : 'left';
+    ctx.fillText(chartText('Bold: 50–1000 mV bias', '粗線：偏壓 50–1000 mV'), narrow ? padX : roomOnRight ? padX + plotW - 6 : padX + 8, narrow ? height - 4 : padY + plotH * 0.55);
     ctx.textAlign = 'left';
 
     // 曲線：整條是功耗與裕度的關係，粗線是偏壓滑桿 50–1000 mV 內的範圍
@@ -440,6 +458,7 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
         const uw = from * Math.pow(to / from, i / 120);
         const x = toX(uw);
         const y = padY + plotH - (coherenceMargin(uw, limitUw) / 100.0) * plotH;
+        keepCurveClear(x, y);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -462,7 +481,9 @@ export function drawCryoCanvas(canvas, metrics, mode = 'temperature_sweep_ss') {
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '600 9.5px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
-    ctx.fillText(chartText(`P=${powerLabel(metrics.readPowerUw)} (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, `P=${powerLabel(metrics.readPowerUw)}（裕度：${metrics.coherenceMarginPct.toFixed(1)}%）`), Math.min(width - 165, curX + 8), Math.max(padY + 15, curY - 6));
+    const point = chartText(`P=${powerLabel(metrics.readPowerUw)} (Margin: ${metrics.coherenceMarginPct.toFixed(1)}%)`, `P=${powerLabel(metrics.readPowerUw)}（裕度：${metrics.coherenceMarginPct.toFixed(1)}%）`);
+    if (narrow) ctx.fillText(point, 6, 30);
+    else ctx.fillText(point, Math.min(width - 6 - ctx.measureText(point).width, curX + 8), Math.max(padY + 15, curY - 6));
   }
 }
 
