@@ -1,5 +1,5 @@
 self.NVMOfflineManifest = {
-  "version": "cc0832150053ab30fc27-106e6f34",
+  "version": "58acf7bb3876a0456f1c-106e6f34",
   "assets": [
     "404.html",
     "advanced-finfet-gaa-simulator.js",
@@ -175,6 +175,7 @@ self.NVMOfflineManifest = {
     "surface-radius.css",
     "tddb-weibull-simulator.js",
     "teaching-model-shared.js",
+    "technology-comparison-figures.css",
     "technology-comparison.html",
     "tools/whitepaper-studio/index.html",
     "topic-menu-navigation.js",
@@ -369,7 +370,8 @@ self.NVMOfflineManifest = {
     "surface-radius.css": "77dc7e07f15be8115ed73ff757deb46e947dc7578202cf2e1f96159f884240a1",
     "tddb-weibull-simulator.js": "9a4e24603faa8f629624caa9738de8707f7a6291908e893fca63593ee9d41a78",
     "teaching-model-shared.js": "2fd0e354fcb57fecd742ee9c946f907a06830a91c0b6df35ef1c2f765e7211e4",
-    "technology-comparison.html": "69a5c2f0764dbbf727effeed258b927ec83ee03cf753f4001cd01e269f9d021f",
+    "technology-comparison-figures.css": "4e5c09d330473f39f4d44a52ae6c8882b593d60479f109b76a0387ff74ce8d77",
+    "technology-comparison.html": "512aa6ed5053d66c7d6c44899b9e1db7426a6f02284004349115e2d1b5cbd5ac",
     "tools/whitepaper-studio/index.html": "f8bfb6b034f924317e0dabf6c47752734ad12a5e469c4721c3e57fae3a107e33",
     "topic-menu-navigation.js": "5375432195ff834da7d536a8d3f523e1dc1060e7bc38b38c844b733d0d57ee21",
     "tunneling-breakdown-simulator.css": "fe61d23beef7b20ba32904ae9d0a2dc4276798d06463defab61e16f32707295f",
@@ -388,5 +390,5 @@ self.NVMOfflineManifest = {
     "生命週期圖解.css": "5e085489675722f6ff5fde7f0c02bcfb5d808c373c1f05a3a7249378df9d8fb1",
     "章節閱讀導覽.css": "6de1c925540d8a2a4f55950cac6bb8c151f12dd64607dacb1bf118ef79a2a1a9"
   },
-  "totalBytes": 45020280
+  "totalBytes": 45099768
 };
