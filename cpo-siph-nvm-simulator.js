@@ -419,6 +419,10 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     // Sweep laser power from 20mW to 200mW
     const pMin = 20;
     const pMax = 200;
+    // 滑桿範圍內接面溫度約 25–96°C
+    const tjMin = 20;
+    const tjMax = 140; // 上方留給說明文字
+    const toY = tj => padTop + plotH * (1 - Math.max(0, Math.min(1, (tj - tjMin) / (tjMax - tjMin))));
 
     // Draw Temp line
     ctx.strokeStyle = '#d97706';
@@ -432,9 +436,7 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
       const testTotalHeatW = testDissW + (metrics.preset.asicThermalPowerW * 0.15);
       const testTj = metrics.ambientTempC + (testTotalHeatW * metrics.preset.thermalResistanceKPerW);
 
-      // Map 40°C - 140°C to plotH
-      const normY = Math.max(0, Math.min(1, (testTj - 40.0) / 100.0));
-      const yPix = padTop + plotH * (1.0 - normY);
+      const yPix = toY(testTj);
       if (xPix === 0) ctx.moveTo(padLeft + xPix, yPix);
       else ctx.lineTo(padLeft + xPix, yPix);
     }
@@ -442,8 +444,7 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
 
     // Draw current operating point
     const currentX = padLeft + ((metrics.laserPowerMw - pMin) / (pMax - pMin)) * plotW;
-    const currentNormY = Math.max(0, Math.min(1, (metrics.junctionTempC - 40.0) / 100.0));
-    const currentY = padTop + plotH * (1.0 - currentNormY);
+    const currentY = toY(metrics.junctionTempC);
 
     ctx.fillStyle = '#059669';
     ctx.beginPath();
@@ -456,8 +457,13 @@ export function drawCpoSiphCanvas(canvas, metrics, mode = 'mrr_resonance_shift')
     // Labels
     ctx.font = '600 10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace';
     ctx.fillStyle = '#475569';
+    ctx.textAlign = 'right';
+    for (const tj of [20, 80, 140]) ctx.fillText(`${tj}°C`, padLeft - 6, toY(tj) + 4);
+    ctx.textAlign = 'left';
     ctx.fillText('20mW', padLeft, height - 10);
-    ctx.fillText(chartText('100mW (Laser/Ch)', '100mW（每通道雷射）'), padLeft + plotW * 0.4, height - 10);
+    ctx.textAlign = 'center';
+    ctx.fillText(chartText('100mW (Laser/Ch)', '100mW（每通道雷射）'), padLeft + plotW * (100 - pMin) / (pMax - pMin), height - 10);
+    ctx.textAlign = 'left';
     ctx.fillText('200mW', padLeft + plotW - 32, height - 10);
 
     ctx.fillStyle = '#d97706';

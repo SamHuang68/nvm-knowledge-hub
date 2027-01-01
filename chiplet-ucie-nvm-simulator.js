@@ -388,11 +388,12 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
     // Mode 2: Latency Decomposition Stacked Bar
     const barY = padTop + plotH * 0.35;
     const barHeight = 28;
-    const totalNs = results.totalReadLatencyNs;
+    // 全寬取總延遲與門檻中較大的一個，門檻線才會落在真正的位置。
+    const spanNs = Math.max(results.totalReadLatencyNs, results.acceptableLatencyBudgetNs);
 
-    const wArray = (results.tauArrayNs / totalNs) * plotW;
-    const wD2d = (results.tauRoundTripD2dNs / totalNs) * plotW;
-    const wCtrl = (results.tauControllerNs / totalNs) * plotW;
+    const wArray = (results.tauArrayNs / spanNs) * plotW;
+    const wD2d = (results.tauRoundTripD2dNs / spanNs) * plotW;
+    const wCtrl = (results.tauControllerNs / spanNs) * plotW;
 
     // Array segment (Green)
     ctx.fillStyle = "#059669";
@@ -407,7 +408,7 @@ export function drawChipletUcieCanvas(canvas, results, mode = "package_view", is
     ctx.fillRect(padLeft + wArray + wD2d, barY, wCtrl, barHeight);
 
     // Budget line marker
-    const budgetX = padLeft + Math.min(plotW, (results.acceptableLatencyBudgetNs / totalNs) * plotW);
+    const budgetX = padLeft + (results.acceptableLatencyBudgetNs / spanNs) * plotW;
     ctx.strokeStyle = "#dc2626";
     ctx.lineWidth = 2;
     ctx.setLineDash([4, 3]);

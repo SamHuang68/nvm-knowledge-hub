@@ -328,7 +328,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
   const axisHeight = Math.max(...axisLines.map(lines => lines.length)) * 12 + 12;
   const legendItems = mode === "bfield_sweep" ? references : [
     {color:"#0284c7",label:chartText(`Sense Level: +${metrics.deltaVSenseMv} mV`, `感測準位：+${metrics.deltaVSenseMv} mV`)},
-    {color:"#d97706",label:chartText(`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz)`, `射頻耦合雜訊：±${metrics.vRfMv} mV (${metrics.rfFreqGhz}GHz)`)},
+    {color:"#d97706",label:chartText(`RF Cross-Coupled Noise: ±${metrics.vRfMv} mV (freq=${metrics.rfFreqGhz}GHz, own scale)`, `射頻耦合雜訊：±${metrics.vRfMv} mV (${metrics.rfFreqGhz}GHz，另用比例)`)},
   ];
   const legendRows = legendItems.map(item => ({...item,lines:wrapText(item.label,width - 44,"10px IBM Plex Mono, Consolas, Menlo, Noto Sans TC, PingFang TC, Microsoft JhengHei, monospace")}));
   const legendHeight = legendRows.reduce((sum,item) => sum + item.lines.length * 12 + 6,0);
@@ -495,7 +495,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     const steps = 120;
-    const vRfAmp = Math.min(plotH * 0.35, (metrics.vRfMv / 15.0) * (plotH * 0.35));
+    const vRfAmp = Math.min(1, metrics.vRfMv / 30.0) * plotH * 0.48; // 滑桿上限約 28 mV
     for (let i = 0; i <= steps; i++) {
       const t = (i / steps) * 20.0; // 0 to 20 ns
       const px = plotX0 + (i / steps) * plotW;
@@ -509,7 +509,7 @@ export function drawCryoQubitCanvas(canvas, metrics, mode = "bfield_sweep") {
     ctx.stroke();
 
     // Draw Differential Sense Window Rail (Top rail)
-    const senseY = centerY - Math.min(plotH * 0.45, (metrics.deltaVSenseMv / 180.0) * (plotH * 0.45));
+    const senseY = centerY - Math.min(1, metrics.deltaVSenseMv / 300.0) * plotH * 0.45; // 8T SRAM 最高 280 mV
     ctx.strokeStyle = "#0284c7";
     ctx.lineWidth = 2.5;
     ctx.beginPath();

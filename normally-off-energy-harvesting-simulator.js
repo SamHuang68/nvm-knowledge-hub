@@ -298,15 +298,16 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.fillText("2.5s", plotX0 + plotW * 0.5 - 10, plotY1 + 16);
     ctx.fillText("5.0s", plotX1 - 25, plotY1 + 16);
 
-    ctx.fillText("1.5V", plotX0 - 28, plotY0 + 4);
-    ctx.fillText("0.75V", plotX0 - 32, plotY0 + plotH * 0.5 + 4);
-    ctx.fillText("0.0V", plotX0 - 28, plotY1 + 4);
-
-    const maxV = 1.5;
-
     // Draw Cutoff Voltage Threshold Line
     const vCut = metrics.memoryKey === "antifuse_normally_off" ? 0.75 : (metrics.memoryKey === "eflash_charge_pump" ? 1.6 : 0.9);
-    const cutY = plotY1 - (Math.min(maxV, vCut) / maxV) * plotH;
+    const maxV = vCut > 1.5 ? 2.0 : 1.5; // eFlash 的 1.6 V 門檻也要畫得下
+    const toY = volt => plotY1 - (volt / maxV) * plotH;
+
+    ctx.fillText(`${maxV.toFixed(1)}V`, plotX0 - 28, plotY0 + 4);
+    ctx.fillText(maxV === 2 ? '1.0V' : '0.75V', plotX0 - 32, plotY0 + plotH * 0.5 + 4);
+    ctx.fillText("0.0V", plotX0 - 28, plotY1 + 4);
+
+    const cutY = toY(vCut);
     ctx.strokeStyle = "rgba(225, 29, 72, 0.6)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -326,21 +327,22 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
 
     const periods = 3;
     const periodWidth = plotW / periods;
+    const collapses = !metrics.isInrushSafe && metrics.memoryKey === "eflash_charge_pump";
 
     for (let p = 0; p < periods; p++) {
       const startX = plotX0 + p * periodWidth;
       const chargeEndX = startX + periodWidth * 0.85;
       const dischargeEndX = startX + periodWidth;
 
-      const yStart = cutY;
-      const yPeak = plotY0 + (plotH * 0.2); // 1.2V target
+      const yStart = collapses ? plotY1 : cutY; // 崩潰後從 0 V 重新充電
+      const yPeak = toY(1.2); // 1.2V target
 
       if (p === 0) ctx.moveTo(startX, yStart);
       // Charging ramp
       ctx.lineTo(chargeEndX, yPeak);
 
       // Active Burst Discharge
-      if (!metrics.isInrushSafe && metrics.memoryKey === "eflash_charge_pump") {
+      if (collapses) {
         // Severe inrush collapses below cutoff
         ctx.lineTo(chargeEndX + periodWidth * 0.05, plotY1);
         ctx.lineTo(dischargeEndX, plotY1);
@@ -371,13 +373,13 @@ export function drawNormallyOffCanvas(canvas, metrics, mode = "voltage_trace") {
     ctx.fillText("2.5%", plotX0 + plotW * 0.5 - 10, plotY1 + 16);
     ctx.fillText("5.0%", plotX1 - 25, plotY1 + 16);
 
-    const maxPower = 50.0;
+    const maxPower = metrics.pSourceUw > 50 ? 80 : 50; // 壓電採集 65 µW
     ctx.fillText(`${maxPower}`, plotX0 - 24, plotY0 + 4);
     ctx.fillText(`${maxPower / 2}`, plotX0 - 24, plotY0 + plotH * 0.5 + 4);
     ctx.fillText("0", plotX0 - 16, plotY1 + 4);
 
     // Draw Harvester Power Generation Rail (Horizontal line)
-    const harvestY = plotY1 - (Math.min(maxPower, metrics.pSourceUw) / maxPower) * plotH;
+    const harvestY = plotY1 - (metrics.pSourceUw / maxPower) * plotH;
     ctx.strokeStyle = "#0284c7";
     ctx.setLineDash([4, 3]);
     ctx.beginPath();

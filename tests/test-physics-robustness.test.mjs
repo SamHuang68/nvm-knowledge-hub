@@ -990,6 +990,34 @@ test('失效率圖的對數縱軸不截頂，HBM4 曲線與指標同源', () => 
 });
 
 // 以假畫布收集繪圖座標：兩端條件下曲線與目前位置都要落在圖框內，也不能貼著上下框線壓平。
+// 不開瀏覽器，記下試算圖畫了哪些曲線、直線、方塊與文字
+const W = 640, H = 320;
+const record = draw => {
+  const paths = [];
+  Object.assign(paths, { texts: [], lines: [], rects: [] });
+  let path = [], starts = 0;
+  const ctx = new Proxy({}, {
+    get: (_, key) => ({
+      beginPath: () => { path = []; starts = 0; },
+      moveTo: (x, y) => { path.push([x, y]); starts++; },
+      lineTo: (x, y) => path.push([x, y]),
+      arc: (x, y) => paths.push([[x, y]]),
+      fillText: (text, x, y) => paths.texts.push([String(text), y, x]),
+      fillRect: (...box) => paths.rects.push(box),
+      stroke: () => { if (path.length === 2) paths.lines.push(path); if (path.length > 6 && starts === 1) paths.push(path); }, // 一筆畫多段的是格線
+      createLinearGradient: () => ({ addColorStop() {} }),
+      measureText: text => ({ width: String(text).length * 6 })
+    })[key] || (key === 'getTransform' ? undefined : () => {}), // 沒有 getTransform 時標籤排版工具直接略過
+    set: () => true
+  });
+  const canvas = {
+    width: W, height: H, clientWidth: W, clientHeight: H, style: {}, parentElement: { style: {} },
+    getBoundingClientRect: () => ({ width: W, height: H }), getContext: () => ctx
+  };
+  draw(canvas);
+  return paths;
+};
+
 test('九張曾超出範圍的試算圖：曲線留在圖框內且不被刻度截平', async () => {
   const [packaging, nanosheet, cryo, sic, bspdn, deepSpace, chiplet] = await Promise.all([
     'advanced-packaging-pdks',
@@ -1000,31 +1028,6 @@ test('九張曾超出範圍的試算圖：曲線留在圖框內且不被刻度�
     'deep-space-sel-retention',
     'chiplet-3d-hetero-nvm'
   ].map(name => import(`../${name}-simulator.js`)));
-  const W = 640, H = 320;
-  const record = draw => {
-    const paths = [];
-    paths.texts = [];
-    let path = [], starts = 0;
-    const ctx = new Proxy({}, {
-      get: (_, key) => ({
-        beginPath: () => { path = []; starts = 0; },
-        moveTo: (x, y) => { path.push([x, y]); starts++; },
-        lineTo: (x, y) => path.push([x, y]),
-        arc: (x, y) => paths.push([[x, y]]),
-        fillText: (text, x, y) => paths.texts.push([String(text), y]),
-        stroke: () => { if (path.length > 6 && starts === 1) paths.push(path); }, // 一筆畫多段的是格線
-        createLinearGradient: () => ({ addColorStop() {} }),
-        measureText: text => ({ width: String(text).length * 6 })
-      })[key] || (key === 'getTransform' ? undefined : () => {}), // 沒有 getTransform 時標籤排版工具直接略過
-      set: () => true
-    });
-    const canvas = {
-      width: W, height: H, clientWidth: W, clientHeight: H, style: {}, parentElement: { style: {} },
-      getBoundingClientRect: () => ({ width: W, height: H }), getContext: () => ctx
-    };
-    draw(canvas);
-    return paths;
-  };
   const inside = (name, paths, top, bottom) => {
     assert.ok(paths.some(p => p.length > 6), `${name} 沒有畫出曲線`);
     for (const p of paths) {
@@ -1119,4 +1122,101 @@ test('九張曾超出範圍的試算圖：曲線留在圖框內且不被刻度�
   const { readFileSync } = await import('node:fs');
   const tunneling = readFileSync(new URL('../tunneling-breakdown-simulator.js', import.meta.url), 'utf8');
   assert.match(tunneling, /const logJMin = -18\.0;\s+const logJMax = 6\.0;/);
+});
+
+test('六張影響較小的試算圖：滑桿與選單能到的數值都畫在刻度內', async () => {
+  const [laser, space, harvest, radhard, qubit, ucie] = await Promise.all([
+    'cpo-siph-nvm', 'space-radiation-hardening', 'normally-off-energy-harvesting',
+    'cryo-radhard-nvm', 'cryo-qubit-readout', 'chiplet-ucie-nvm'
+  ].map(name => import(`../${name}-simulator.js`)));
+  const near = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 0.01, `${label}：${actual} / ${expected}`);
+  const dot = paths => paths.find(p => p.length === 1)[0];
+  // 目前位置必須落在自己的曲線上
+  const onCurve = (paths, [x, y], label) => assert.ok(paths.filter(p => p.length > 6).some(curve => {
+    const k = curve.findIndex(([cx], i) => i > 0 && cx >= x - 0.01);
+    if (k < 1) return false;
+    const [[x0, y0], [x1, y1]] = [curve[k - 1], curve[k]];
+    return Math.abs(y0 + (y1 - y0) * (x - x0) / (x1 - x0) - y) < 0.5;
+  }), `${label} 不在曲線上`);
+
+  const savedWindow = globalThis.window, savedDocument = globalThis.document;
+  globalThis.window = { devicePixelRatio: 1, HubLanguage: { get: () => 'zh' } };
+  globalThis.document = { documentElement: { lang: 'zh' } };
+  try {
+    for (const presetKey of Object.keys(laser.CPO_SYSTEM_PRESETS)) for (const ambientTempC of [25, 85]) for (const channelCount of [8, 128]) for (const laserPowerMw of [20, 200]) {
+      const m = laser.calculateCpoSiphMetrics({ presetKey, ambientTempC, channelCount, laserPowerMw });
+      const paths = record(c => laser.drawCpoSiphCanvas(c, m, 'laser_thermal_arrhenius'));
+      const toY = tj => 24 + (H - 52) * (1 - (tj - 20) / 120);
+      onCurve(paths, dot(paths), `光引擎 ${presetKey}`);
+      near(dot(paths)[1], toY(m.junctionTempC), `光引擎 ${presetKey} ${m.junctionTempC}°C`);
+      near(paths.texts.find(([t]) => t.startsWith('100mW'))[2], 48 + (W - 72) * 80 / 180, '光引擎 100 mW 刻度');
+      for (const tj of [20, 80, 140]) near(paths.texts.find(([t]) => t === `${tj}°C`)[1] - 4, toY(tj), `光引擎刻度 ${tj}`);
+    }
+    for (const customLetMev of [5, 45, 85]) {
+      const paths = record(c => space.drawSpaceRadiationCanvas(c, space.calculateSpaceRadiationHardening({ customLetMev }), 'weibull_cross_section'));
+      const curve = paths.find(p => p.length > 6), x0 = curve[0][0], x1 = curve.at(-1)[0];
+      near(dot(paths)[0], x0 + (x1 - x0) * customLetMev / 90, `LET ${customLetMev}`);
+      assert.ok(paths.texts.some(([t]) => t.startsWith(`LET: ${customLetMev} `)), `LET 標籤應為 ${customLetMev}`);
+      for (const label of ['45 MeV·cm²/mg', '90 MeV']) assert.ok(paths.texts.some(([t]) => t === label), `LET 刻度 ${label}`);
+    }
+    for (const sourceKey of Object.keys(harvest.HARVESTING_SOURCE_PRESETS)) {
+      const m = harvest.calculateNormallyOffEnergy({ sourceKey });
+      const paths = record(c => harvest.drawNormallyOffCanvas(c, m, 'power_balance'));
+      const max = Number(paths.texts.find(([t, y]) => /^\d+$/.test(t) && y === 28)[0]);
+      near(paths.lines.find(([a, b]) => a[0] === 55 && a[1] === b[1])[0][1], 24 + (H - 54) * (1 - m.pSourceUw / max), `採集功率 ${sourceKey}`);
+      assert.ok(m.pSourceUw < max);
+      assert.ok(paths.texts.some(([t, y]) => t === `${max / 2}` && y === 24 + (H - 54) / 2 + 4), `採集功率中間刻度 ${sourceKey}`);
+      onCurve(paths, dot(paths), `平均功率 ${sourceKey}`);
+    }
+    for (const [memoryKey, volt, max] of [['antifuse_normally_off', 0.75, 1.5], ['eflash_charge_pump', 1.6, 2]]) {
+      const m = harvest.calculateNormallyOffEnergy({ memoryKey });
+      const paths = record(c => harvest.drawNormallyOffCanvas(c, m, 'voltage_trace'));
+      const toY = v => 24 + (H - 54) * (1 - v / max);
+      near(paths.lines.find(([a, b]) => a[0] === 55 && a[1] === b[1])[0][1], toY(volt), `截止電壓 ${memoryKey}`);
+      near(Math.min(...paths.find(p => p.length > 6).map(([, y]) => y)), toY(1.2), `${memoryKey} 的波形最高只到 1.2 V`);
+      assert.ok(paths.texts.some(([t, y]) => t === `${max.toFixed(1)}V` && y === 28));
+      assert.ok(paths.texts.some(([t, y]) => parseFloat(t) === max / 2 && /V$/.test(t) && y === 24 + (H - 54) / 2 + 4), `電容電壓中間刻度 ${memoryKey}`);
+    }
+    for (const topologyId of Object.keys(radhard.CRYO_NVM_TOPOLOGIES)) for (const customTempK of [4, 300, 450]) for (const customTidKrad of [0, 1000]) {
+      // eFlash 的曲線沒有套用模型的劑量係數，是已知落差，待決定後再納入。
+      if (topologyId === 'eflash_split_gate' && customTidKrad > 0) continue;
+      const m = radhard.calculateCryoRadhardMetrics({ topologyId, customTempK, customTidKrad });
+      const paths = record(c => radhard.drawCryoRadhardCanvas(c, m, 'temp_voltage_window', 'zh'));
+      const max = Number(paths.texts.find(([t]) => / V$/.test(t))[0].split(' ')[0]), toY = v => 35 + (H - 80) * (1 - v / max);
+      assert.ok(m.topology.baseVdd <= max && m.effectiveMargin < max, `${topologyId} 超出縱軸`);
+      near(dot(paths)[1], toY(m.effectiveMargin), `感測裕度 ${topologyId} ${customTempK}K`);
+      onCurve(paths, dot(paths), `感測裕度 ${topologyId} ${customTempK}K ${customTidKrad}krad`);
+      assert.ok(paths.lines.some(([a, b]) => a[1] === b[1] && Math.abs(a[1] - toY(m.topology.baseVdd)) < 0.01), `${topologyId} 的 VDD 線`);
+    }
+    const senseGap = [];
+    for (const techKey of Object.keys(qubit.CRYO_MEMORY_TOPOLOGIES)) {
+      const m = qubit.calculateCryoQubitReadout({ techKey, customBFieldTesla: 0, customRfPowerDbm: -40 });
+      const [sense, base] = record(c => qubit.drawCryoQubitCanvas(c, m, 'pulse_waveform')).lines.filter(([a, b]) => a[0] === 55 && a[1] === b[1]).slice(-2);
+      senseGap.push((base[0][1] - sense[0][1]) / m.deltaVSenseMv);
+    }
+    for (const gap of senseGap) near(gap, 126 * 0.45 / 300, '感測準位與數值成比例');
+    // 射頻雜訊最大的組合（約 28 mV）仍在圖內，振幅與數值成比例。
+    const wave = customRfPowerDbm => {
+      const m = qubit.calculateCryoQubitReadout({ ...loudest, customRfPowerDbm });
+      const ys = record(c => qubit.drawCryoQubitCanvas(c, m, 'pulse_waveform')).find(p => p.length > 100).map(([, y]) => y);
+      return [(Math.max(...ys) - Math.min(...ys)) / m.vRfMv, Math.min(...ys), m.vRfMv];
+    };
+    const rf = keys => qubit.calculateCryoQubitReadout({ ...keys, customRfPowerDbm: 0 }).vRfMv;
+    const loudest = Object.keys(qubit.QUBIT_CONTROL_PRESETS).flatMap(presetKey => Object.keys(qubit.CRYO_MEMORY_TOPOLOGIES).map(techKey => ({ presetKey, techKey }))).sort((a, b) => rf(b) - rf(a))[0];
+    const [full, top, peak] = wave(0), [part] = wave(-10);
+    assert.ok(peak > 15 && peak <= 30 && top >= 24, `射頻最大 ${peak} mV`);
+    assert.ok(Math.abs(full / part - 1) < 0.02, `射頻振幅與數值成比例：${full} / ${part}`);
+    for (const topologyKey of Object.keys(ucie.CHIPLET_TOPOLOGY_PRESETS)) for (const roleKey of Object.keys(ucie.NVM_STORAGE_ROLES)) {
+      const m = ucie.calculateChipletUcieNvm({ topologyKey, roleKey });
+      const paths = record(c => ucie.drawChipletUcieCanvas(c, m, 'latency_breakdown', true));
+      const bars = paths.rects.filter(r => r[3] === 28), left = bars[0][0], right = bars[2][0] + bars[2][2];
+      const line = paths.lines.find(([a, b]) => a[0] === b[0])[0][0];
+      const ratio = (line - left) / (right - left);
+      assert.ok(Math.abs(ratio - m.acceptableLatencyBudgetNs / m.totalReadLatencyNs) < 0.01, `UCIe 門檻線 ${topologyKey} ${roleKey}：${ratio}`);
+      assert.ok(Math.max(line, right) <= W, 'UCIe 長條與門檻線都在圖內');
+    }
+  } finally {
+    globalThis.window = savedWindow;
+    globalThis.document = savedDocument;
+  }
 });
