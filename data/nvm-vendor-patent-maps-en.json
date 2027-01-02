@@ -4104,9 +4104,9 @@
               "inventors": "Wen-Hao Ching; Yen-Hsin Lai; Shih-Chen Wang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9666279B2/en",
-              "coreProblem": "Traditional embedded EEPROMs require thick tunnel oxides or specialized high-voltage wells, adding masks and precluding standard logic fab portability.",
-              "mechanism": "Combines a single-poly floating gate with on-chip charge pumps and symmetric program/erase gates, achieving over 100k cycles endurance with zero additional masks.",
-              "claimFocus": "Claim 1 (Page 23+): Defines an electrically erasable NVM device comprising a single-poly floating gate, control gate, and erase gate updating data via Fowler-Nordheim tunneling.",
+              "coreProblem": "The publication notes that in existing cells the read device often shares a diffusion region with the erase or program device. Repeated programming and erasing then degrades the read characteristics and limits how many cycles the cell can endure.",
+              "mechanism": "Reading, programming and erasing are assigned to different devices, and the read current does not pass through the program or erase device, so the cycling counts of the three operations are separated. The coupling, floating gate and erase devices share one floating gate and sit on three wells. Programming injects electrons into the floating gate by Fowler-Nordheim tunneling, and the erase device ejects them. The publication says the cell endures more program cycles but gives no figure.",
+              "claimFocus": "Claim 1 covers a cell with five devices. A coupling device on a first well connects to a source line. A read device connects directly to the coupling device and a first bit line. A floating gate device and a program device sit on a second well, and the program device connects to a second bit line. An erase device sits on a third well. The coupling, floating gate and erase devices are coupled by a common floating gate, and the read current path runs between the first bit line and the source line. The gate of the coupling device has a larger area than that of the floating gate device. Claim 1 does not recite a charge pump or a cycle count.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -4123,9 +4123,9 @@
                   "url": "https://patentimages.storage.googleapis.com/f4/93/da/6318ce73d89a0e/US9666279.pdf",
                   "date": "2017-05-30",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 23). Priority date: 2013-09-27. The earlier note gave 2016-06-26 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 17, continuing in column 18). This is a reading guide, not a full claim chart; the earlier note pointed to page 23. Priority date: 2013-09-27. The earlier note gave 2016-06-26 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "05155380effec5cf63745431d4f79e2bd0cbb2a63883ef36c2591f0955780a8d",
-                  "page": 23
+                  "page": 26
                 },
                 {
                   "title": "US9666279B2 · Index Status Check",
@@ -4192,7 +4192,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/f4/93/da/6318ce73d89a0e/US9666279.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9424939B2",
@@ -4306,9 +4306,9 @@
               "inventors": "Wein-Town Sun; Ching-Hsiang Hsu",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US11055235B2/en",
-              "coreProblem": "Traditional embedded EEPROMs require thick tunnel oxides or specialized high-voltage wells, adding masks and precluding standard logic fab portability.",
-              "mechanism": "Combines a single-poly floating gate with on-chip charge pumps and symmetric program/erase gates, achieving over 100k cycles endurance with zero additional masks.",
-              "claimFocus": "Claim 1 (Page 12+): Defines an electrically erasable NVM device comprising a single-poly floating gate, control gate, and erase gate updating data via Fowler-Nordheim tunneling.",
+              "coreProblem": "The publication notes that physical and side-channel attacks are becoming cheaper, and that a physical unclonable function (PUF) can generate security keys. When SRAM is used as the PUF, the random number sits in a volatile latch and must be regenerated at every power-up.",
+              "mechanism": "Two charge-trapping transistors, such as SONOS devices, connect through a common node to one selection circuit. Enrollment programs both together. Unpredictable differences in their physical structure and characteristics make hot electron injection start in one of them first, which pulls down the common node and keeps the other from trapping electrons. Which transistor is programmed first is recorded as a random bit. The publication says the bit can also be erased when required.",
+              "claimFocus": "Claim 1 covers a storage cell with a selection circuit and first and second memory transistors. A first selection transistor in the selection circuit connects the source line to a common node. Each memory transistor has one terminal on the common node, another on its own bit line, and a control terminal on a shared control line. Both are two-dimensional or three-dimensional charge-trapping devices. The channel width of the first selection transistor is smaller than the sum of the channel widths of the two memory transistors. Claim 1 does not recite a floating gate, a random number or a PUF.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -4325,9 +4325,9 @@
                   "url": "https://patentimages.storage.googleapis.com/0c/b8/6e/c386a997ed0345/US11055235.pdf",
                   "date": "2021-07-06",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 12). Priority date: 2019-01-13. The earlier note gave 2019-12-05 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 13 (column 7, continuing in column 8). This is a reading guide, not a full claim chart; the earlier note pointed to page 12. Priority date: 2019-01-13. The earlier note gave 2019-12-05 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "1f1225644cfb7141c5c3a1ceaf00c94c66db11c3118106f567df69ea52e01312",
-                  "page": 12
+                  "page": 13
                 },
                 {
                   "title": "US11055235B2 · Index Status Check",
@@ -4394,7 +4394,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/0c/b8/6e/c386a997ed0345/US11055235.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9466392B2",
@@ -4407,9 +4407,9 @@
               "inventors": "Wei-Chen Chang; Wen-Hao Ching; Chih-Hsin Chen; Shih-Chen Wang; Ching-Sung Yang",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9466392B2/en",
-              "coreProblem": "Traditional embedded EEPROMs require thick tunnel oxides or specialized high-voltage wells, adding masks and precluding standard logic fab portability.",
-              "mechanism": "Combines a single-poly floating gate with on-chip charge pumps and symmetric program/erase gates, achieving over 100k cycles endurance with zero additional masks.",
-              "claimFocus": "Claim 1 (Page 15+): Defines an electrically erasable NVM device comprising a single-poly floating gate, control gate, and erase gate updating data via Fowler-Nordheim tunneling.",
+              "coreProblem": "The publication notes that operating memory cells in different pages can require complicated control signals on different lines, which reduces flexibility and takes up considerable area for line connections.",
+              "mechanism": "Cells in one page share a word line, select gate line, control line and erase line, but receive different bit line and source line signals. While one cell is programmed, the bit line and source line of an unselected cell in the same page are held at a different voltage to inhibit programming. Other embodiments let two pages share the word and select gate lines, or the control and erase lines. Pages can also be arranged in two directions: pages along one direction share the word and select gate lines, and pages along the other share bit line and source line signals.",
+              "claimFocus": "Claim 1 covers a memory array with a memory page that has one word line, one select gate line, one control line, one erase line and a plurality of memory cells. All the cells connect to those four lines, while their bit line nodes and source line nodes receive different signals. During programming of a selected cell, its bit line signal and its source line signal are each at a different voltage from those of an unselected cell in the page. Sharing lines between two pages appears in other claims, and claim 1 does not recite a floating gate.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -4426,9 +4426,9 @@
                   "url": "https://patentimages.storage.googleapis.com/77/72/b6/becbf71e44685f/US9466392.pdf",
                   "date": "2016-10-11",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 15). Priority date: 2014-10-14. The earlier note gave 2015-10-13 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 16 (column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 15. Priority date: 2014-10-14. The earlier note gave 2015-10-13 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "c1c30d5fd58893047c8506f2480be217fe4efa488bb5cf2ed14e32b854d85b70",
-                  "page": 15
+                  "page": 16
                 },
                 {
                   "title": "US9466392B2 · Index Status Check",
@@ -4495,7 +4495,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/77/72/b6/becbf71e44685f/US9466392.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9941011B2",
@@ -4508,9 +4508,9 @@
               "inventors": "Tsung-Mu Lai; Wen-Hao Ching; Chen-Hao Po",
               "assignee": "eMemory Technology Inc.",
               "url": "https://patents.google.com/patent/US9941011B2/en",
-              "coreProblem": "Traditional embedded EEPROMs require thick tunnel oxides or specialized high-voltage wells, adding masks and precluding standard logic fab portability.",
-              "mechanism": "Combines a single-poly floating gate with on-chip charge pumps and symmetric program/erase gates, achieving over 100k cycles endurance with zero additional masks.",
-              "claimFocus": "Claim 1 (Page 17+): Defines an electrically erasable NVM device comprising a single-poly floating gate, control gate, and erase gate updating data via Fowler-Nordheim tunneling.",
+              "coreProblem": "The publication notes that cells in different pages must be controlled independently and are usually placed in isolated regions. Spacing rules require gaps between those regions, and no elements can be placed in the gaps, so the area is wasted.",
+              "mechanism": "All memory pages are placed in one deep doped region, such as a deep N-well or an N-type buried layer, so the spacing rule between deep doped regions no longer limits the area. Each cell has a floating gate module, a control element and an erase element in three separate wells. With the region shared, programming, program inhibit and erasing are still controlled by the combination of line voltages; in some embodiments all cells share one erase line and are erased together.",
+              "claimFocus": "Claim 1 covers a memory array with a plurality of pages. In each cell the floating gate module is in a first well, the erase element in a second well and the control element in a third well; the three wells and the cells of all pages are in the same deep doped region. Control elements of cells in one page share the same third well. The body terminal of the erase element receives a first voltage during programming and program inhibit, and a second voltage during erasing. The control line is at the first voltage during programming, and the erase line is at the second voltage during erasing. Claim 1 gives no voltage values.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -4527,9 +4527,9 @@
                   "url": "https://patentimages.storage.googleapis.com/e4/2f/33/63170820a9637a/US9941011.pdf",
                   "date": "2018-04-10",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 17). Priority date: 2016-01-19. The earlier note gave 2016-11-16 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 20 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 17. Priority date: 2016-01-19. The earlier note gave 2016-11-16 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "c8764d7990852fee12e4c3fb7d04a0f72bc7d24c20b4958630d9da285ab96e88",
-                  "page": 17
+                  "page": 20
                 },
                 {
                   "title": "US9941011B2 · Index Status Check",
@@ -4596,7 +4596,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/e4/2f/33/63170820a9637a/US9941011.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US8941167B2",
@@ -23446,9 +23446,9 @@
               "inventors": "Harry Luan; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9812454B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 32+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "When vertical thyristors are arranged in a cross-point array, the isolation trenches keep getting narrower. Minority carriers from a cell in the on state can diffuse along the shared cathode line into a neighboring off cell and disturb writing, reading or retention. The publication notes that deeper or wider trenches are harder to etch or enlarge the cell.",
+              "mechanism": "A cathode line made of a conductor, such as a metal silicide, is embedded in the array. Minority carriers have a short lifetime in this material and recombine before reaching the next cell. The publication also proposes forming a potential well in the cathode line to confine the carriers, or a one-sided potential barrier to divert them to a substrate contact.",
+              "claimFocus": "Claim 1 covers volatile memory cells with two silicon thyristors whose cathodes are formed from a first material. A first cathode line made of a conductor material connects the two cathodes, and the minority carrier lifetime is shorter in the conductor material than in the first material. A first isolation insulator region separates a portion of one thyristor from a portion of the other. Claim 1 does not specify which conductor material is used, and does not recite a potential well or barrier.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -23465,9 +23465,9 @@
                   "url": "https://patentimages.storage.googleapis.com/00/4b/ed/6cfd27250e14ec/US9812454.pdf",
                   "date": "2017-11-07",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 32). Priority date: 2016-02-08. The earlier note gave 2016-06-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 35 (column 26). This is a reading guide, not a full claim chart; the earlier note pointed to page 32. Priority date: 2016-02-08. The earlier note gave 2016-06-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "b5499ebe0b66bd22c638124cb332948cbc12e0dbaa270c00f2c003ca2a677819",
-                  "page": 32
+                  "page": 35
                 },
                 {
                   "title": "US9812454B2 · Index Status Check",
@@ -23534,7 +23534,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/00/4b/ed/6cfd27250e14ec/US9812454.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9899389B2",
@@ -23547,9 +23547,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng; Christophe J. Chevallier",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9899389B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 65+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that leakage and device variation in CMOS SRAM become harder to control as processes shrink. Its background example is a 32 MB cache: at 0.9 V and 25 nA of leakage per cell, the memory array alone consumes about 7 A.",
+              "mechanism": "A thyristor replaces the CMOS latch; it is equivalent to one PNP and one NPN bipolar transistor coupled to each other. Both are formed in one silicon region surrounded by isolation. A shallow N-well serves as both the PNP base and the NPN collector, and the buried layer below serves as the NPN emitter. The two-transistor cell in the publication adds field effect transistors that short the bipolar transistors during writing. The cell can be made with standard CMOS process technology and keeps its data only while powered.",
+              "claimFocus": "Claim 1 covers a semiconductor structure for a pair of cross-coupled PNP and NPN transistors. An isolation region defines a pocket in a substrate of a first conductivity type, with a buried layer of the opposite type at its bottom. A shallow well of the opposite type occupies a first portion of the pocket without reaching the buried layer. Three field effect transistor gates lie on the surface: two at least partly over the first portion and one at least partly over a second portion. Two regions of the first conductivity type and two of the opposite type are arranged in sequence beside the gates, each with its own electrical connection. Claim 1 does not recite read or write methods or voltages.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -23566,9 +23566,9 @@
                   "url": "https://patentimages.storage.googleapis.com/1f/be/53/8561ad114a4ec8/US9899389.pdf",
                   "date": "2018-02-20",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 65). Priority date: 2014-09-25. The earlier note gave 2017-02-07 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 68 (column 28, continuing in column 29 on page 69). This is a reading guide, not a full claim chart; the earlier note pointed to page 65. Priority date: 2014-09-25. The earlier note gave 2017-02-07 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "8e65675fc2621e05713b0b30b781cbf188db8333fc4512ecbe8d9fbf37371b39",
-                  "page": 65
+                  "page": 68
                 },
                 {
                   "title": "US9899389B2 · Index Status Check",
@@ -23635,7 +23635,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/1f/be/53/8561ad114a4ec8/US9899389.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9837418B2",
@@ -23648,9 +23648,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9837418B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 24+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that as DRAM cells shrink, it becomes hard to maintain capacitance and limit leakage. Some earlier thyristor cells are large because of their lateral structure, and others need epitaxial layers added at the back end of the CMOS process, which adds thermal cycles and can reduce yield.",
+              "mechanism": "An array of vertical thyristors is made in a standard silicon substrate. An N-type buried layer is formed first as the cathode, and a P-type epitaxial layer is grown on it. Trenches are then etched in two directions and filled with insulator: deep ones pass through the buried layer, and shallow ones stop at it. Doping the upper part of the epitaxial layer forms the N-type base and the P-type anode. The memory is volatile, and data are represented by whether the thyristor is on or off.",
+              "claimFocus": "Claim 1 is a method of making a volatile memory array with row lines, column lines and vertical thyristors. Opposite-type dopants are introduced into a first-type substrate to form a buried layer that serves as the cathodes, and a first-type epitaxial layer is formed on it. Parallel regions in a first direction are removed through the epitaxial and buried layers to form deep trenches, which are filled with insulator. Parallel regions in a second direction are removed down to the buried layer to form shallow trenches, which are also filled. Opposite-type regions are formed in the upper part of the epitaxial layer, separated from the buried layer by its lower part, and first-type anodes are formed in their top portion. Claim 1 does not recite read or write operations or sidewall gates.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -23667,9 +23667,9 @@
                   "url": "https://patentimages.storage.googleapis.com/f7/e5/2c/cb8f1127d10968/US9837418.pdf",
                   "date": "2017-12-05",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 24). Priority date: 2014-09-25. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 24. Priority date: 2014-09-25. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "29f5c5a965cf9a00b8023363ccc13d6493ad5e94a34dd1ede7496d79fcb70951",
-                  "page": 24
+                  "page": 26
                 },
                 {
                   "title": "US9837418B2 · Index Status Check",
@@ -23736,7 +23736,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/f7/e5/2c/cb8f1127d10968/US9837418.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9971376B2",
@@ -23850,9 +23850,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9741413B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 67+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication addresses the read speed and power of thyristor-based SRAM: reading quickly while limiting current in the selected cell, and avoiding an indeterminate state when a cell leaves standby.",
+              "mechanism": "The cell has two cross-coupled thyristors and a pair of bipolar select transistors. For a read, the cell supply is first raised from its standby voltage, and the word line is raised slightly later. The publication says that keeping the cell supply below the raised word line voltage reduces the thyristor current and the voltage drop across the buried layer resistance, which increases the read current and speeds up the read.",
+              "claimFocus": "Claim 1 is a read method. It applies to an SRAM array in which each cell has a pair of cross-coupled thyristors and a pair of bipolar select transistors; each select transistor has its collector on a bit line, its emitter on an intermediate region of a thyristor and its base on the word line. A cell is selected, the first supply voltage is raised from its standby voltage, and the word line voltage is raised after a delay. The state is then read through the complementary bit line pair. Claim 1 does not state the length of the delay or any voltage values.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -23869,9 +23869,9 @@
                   "url": "https://patentimages.storage.googleapis.com/31/89/a9/6d03c95a99a834/US9741413.pdf",
                   "date": "2017-08-22",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 67). Priority date: 2014-09-25. The earlier note gave 2016-07-21 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 70 (column 30, continuing in column 31 on page 71). This is a reading guide, not a full claim chart; the earlier note pointed to page 67. Priority date: 2014-09-25. The earlier note gave 2016-07-21 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "a29507ad61c60238e117b7b2e0dd7d817dd589455f98797d1999b432219fd473",
-                  "page": 67
+                  "page": 70
                 },
                 {
                   "title": "US9741413B2 · Index Status Check",
@@ -23938,7 +23938,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/31/89/a9/6d03c95a99a834/US9741413.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9748223B2",
@@ -23951,9 +23951,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng; Christophe J. Chevallier",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9748223B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 65+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that leakage and device variation in CMOS SRAM become harder to control as processes shrink, and seeks an SRAM cell that uses bipolar devices but can be made with CMOS process technology.",
+              "mechanism": "A thyristor is equivalent to one PNP and one NPN bipolar transistor coupled to each other. It is formed in a silicon region surrounded by isolation, and an access transistor in the adjoining region connects it to the bit line. The three-transistor embodiment uses an MOS access transistor: its gate connects to the word line, one electrode to the bit line and the other to the PNP base. The title says six-transistor and the abstract says two-transistor; claim 1 uses neither term.",
+              "claimFocus": "Claim 1 covers a semiconductor structure with two adjoining pockets, each extending to a buried layer of the opposite conductivity type. The first pocket holds the cross-coupled PNP and NPN transistors. Its opposite-type shallow well covers only a portion and does not reach the buried layer. A first gate lies over parts of both portions, a second gate only over the shallow well portion, and two first-type regions and one opposite-type region lie beside the gates, each with an electrical connection. The second pocket holds an access transistor coupled to the pair. Claim 1 does not limit the access transistor to an MOS or bipolar device.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -23970,9 +23970,9 @@
                   "url": "https://patentimages.storage.googleapis.com/c1/f8/6f/ac3b4b4fb12569/US9748223.pdf",
                   "date": "2017-08-29",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 65). Priority date: 2014-09-25. The earlier note gave 2017-02-07 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 68 (column 28, continuing in column 29 on page 69). This is a reading guide, not a full claim chart; the earlier note pointed to page 65. Priority date: 2014-09-25. The earlier note gave 2017-02-07 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "3fe952044537af9015ea784a0b004776ab0c623c7c06ba0eb51a5b274d92bf01",
-                  "page": 65
+                  "page": 68
                 },
                 {
                   "title": "US9748223B2 · Index Status Check",
@@ -24039,7 +24039,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/c1/f8/6f/ac3b4b4fb12569/US9748223.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US7586787B2",
@@ -24456,9 +24456,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng; Christophe J. Chevallier",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US10056389B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 67+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that leakage and device variation in CMOS SRAM become harder to control as processes shrink. Bipolar devices have typically been limited to SRAM driver circuits, and even there they require a more complicated BiCMOS process that adds thermal cycles and cost.",
+              "mechanism": "Thyristor memory cells and field effect transistors are made together in a conventional CMOS process. While gates for the field effect transistors are formed, gate patterns are also formed over the cell area and used as a doping mask, so the emitters and collectors of the bipolar transistors are self-aligned. In the cell these patterns serve mainly for positioning and need not operate as transistor gates. The abstract also mentions circuitry that lowers standby power, which claim 1 does not recite.",
+              "claimFocus": "Claim 1 is a process for forming a first pair of cross-coupled bipolar transistors. A first tub is isolated in a first-type substrate. Doping forms an opposite-type buried layer, a first-type well that extends to it, and an opposite-type shallow well in a smaller second portion that does not reach it. While gates for field effect transistors are formed, first and second gates are also formed over the tub: the first over part of the first portion, the second over some of both portions. Dopants of both types are introduced using these two gates as the mask, and electrical connections are provided. Claim 1 does not recite read, write or standby circuitry.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -24475,9 +24475,9 @@
                   "url": "https://patentimages.storage.googleapis.com/d1/f4/a9/83175e8e0606eb/US10056389.pdf",
                   "date": "2018-08-21",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 67). Priority date: 2014-09-25. The earlier note gave 2016-01-29 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 69 (column 28, continuing in column 29 on page 70). This is a reading guide, not a full claim chart; the earlier note pointed to page 67. Priority date: 2014-09-25. The earlier note gave 2016-01-29 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "37a4b8e3a42a65cf7e08c384553572bf7473ae0d12929d29566f1fa8700cdac3",
-                  "page": 67
+                  "page": 69
                 },
                 {
                   "title": "US10056389B2 · Index Status Check",
@@ -24544,7 +24544,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/d1/f4/a9/83175e8e0606eb/US10056389.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9548131B1",
@@ -24759,9 +24759,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US10020308B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 6+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that keeping capacitance up and leakage down in ever smaller DRAM cells may significantly limit further scaling. It calls for a smaller cell that scales below 20 nm and uses less power.",
+              "mechanism": "An assist gate is added in the isolation trench beside the vertical thyristor to increase write speed and possibly reduce write voltage. The publication specifies where the gate sits relative to the upper and lower edges of the base: its entire height lies within the height of the base. The gate can be a PMOS type beside the n-base or an NMOS type beside the p-base.",
+              "claimFocus": "Claim 1 covers a vertical thyristor memory array whose cell has, from top to bottom, a p+ anode, an n-base, a p-base and an n+ cathode, surrounded by an isolation trench. An assist gate in the trench lies around the n-base, and its entire vertical height is within that of the n-base. The corresponding structure at the p-base is in claim 7. Claim 1 gives no dimensions and does not recite a write voltage.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -24778,9 +24778,9 @@
                   "url": "https://patentimages.storage.googleapis.com/6e/e6/51/fce6168a532715/US10020308.pdf",
                   "date": "2018-07-10",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 6). Priority date: 2016-06-03. The earlier note gave 2016-11-11 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 10 (column 4). This is a reading guide, not a full claim chart; the earlier note pointed to page 6. Priority date: 2016-06-03. The earlier note gave 2016-11-11 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "4141784bcf23f895a41c6de0edddbd0a7ef36352b99539366b246ada2f2b9855",
-                  "page": 6
+                  "page": 10
                 },
                 {
                   "title": "US10020308B2 · Index Status Check",
@@ -24847,7 +24847,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/6e/e6/51/fce6168a532715/US10020308.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9564199B2",
@@ -24860,9 +24860,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9564199B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 23+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "Conventional DRAM stores data in a capacitor. Here the data are represented by whether the thyristor is on or off, so a read has to determine its state. The publication describes how to apply voltages in a cross-point array to read and write a selected cell without affecting the others.",
+              "mechanism": "One read technique in the publication uses a dummy column for comparison. One input of the sense amplifier connects to the column of the selected cell and the other to a column of dummy cells, and both columns are first precharged to 0 V. During a read, a current source raises the dummy column at half the rate of the selected column. If the cell stores a 0 (on), the selected column rises faster than the dummy column; if it stores a 1 (off), the dummy column is higher. The sense amplifier compares the two to read the data.",
+              "claimFocus": "Claim 1 is a method of reading a volatile memory array. Data storing thyristors connect to a first cathode line and dummy vertical thyristors to a second cathode line; the two lines go to the two inputs of a sense amplifier. Both cathode lines are precharged to zero volts, a current source is applied to the second terminal of the sense amplifier, and the method determines which cathode line rose above the other. Claim 1 covers reading only and has no write step, and the condition that the current is about one half is not in claim 1.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -24879,9 +24879,9 @@
                   "url": "https://patentimages.storage.googleapis.com/77/ee/cf/310d98706b205e/US9564199.pdf",
                   "date": "2017-02-07",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 23). Priority date: 2014-09-25. The earlier note gave 2015-08-31 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 23. Priority date: 2014-09-25. The earlier note gave 2015-08-31 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "6d54e3c139041cedefcab10b495a5f8cc751bb6ac2f592fa8aa499ec1c7c9c0a",
-                  "page": 23
+                  "page": 26
                 },
                 {
                   "title": "US9564199B2 · Index Status Check",
@@ -24948,7 +24948,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/77/ee/cf/310d98706b205e/US9564199.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9496020B2",
@@ -24961,9 +24961,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng; Christophe J. Chevallier",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9496020B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 65+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that leakage and device variation in CMOS SRAM worsen as processes shrink. Bipolar transistors of comparable size show less current variation, but if the cell operates above the core logic voltage, the word and bit lines need voltage translation.",
+              "mechanism": "Two cross-coupled thyristors store the data, and a pair of select transistors connects them to complementary bit lines. The publication places the cell in a P-type tub and biases the tub negatively, so the word lines can use standard core logic voltages without a translation circuit in between. The select transistors can be bipolar or field effect devices, and data are kept only while the cell is powered.",
+              "claimFocus": "Claim 1 covers an integrated circuit with a logic circuit and a memory cell array. Each cell has a pair of cross-coupled thyristors, with anodes on a first supply voltage and cathodes on a second, and a pair of select transistors that connect the complementary bit line pair to intermediate regions of the thyristors and have control terminals on the word line. Regions of the cell are biased so that voltage swings on the bit line pair and word line within the MOSFET logic circuit range are sufficient to read and write. Claim 1 does not limit the type of select transistor or give voltage values.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -24980,9 +24980,9 @@
                   "url": "https://patentimages.storage.googleapis.com/de/ee/79/4d8355ce1e55e1/US9496020.pdf",
                   "date": "2016-11-15",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 65). Priority date: 2014-09-25. The earlier note gave 2015-06-15 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 68 (column 28, continuing in column 29 on page 69). This is a reading guide, not a full claim chart; the earlier note pointed to page 65. Priority date: 2014-09-25. The earlier note gave 2015-06-15 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "0e91612dd1fba8af87995409380d12a7e67c125bafe307e26fe76a3aaddc0d4b",
-                  "page": 65
+                  "page": 68
                 },
                 {
                   "title": "US9496020B2 · Index Status Check",
@@ -25049,7 +25049,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/de/ee/79/4d8355ce1e55e1/US9496020.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US10032500B2",
@@ -25365,9 +25365,9 @@
               "inventors": "Colin Stewart Bill; Harry Luan",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9761295B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 40+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "The publication notes that when MTP cells scale to 40 nm or smaller, oxides get thinner, stored charge decreases and device variation grows. With charge trapped in a sidewall, the threshold voltage difference between the programmed and erased states also shrinks, which makes fast and accurate reading harder.",
+              "mechanism": "Each cell combines an MTP transistor with a thyristor. The charge stored in the MTP transistor sets its threshold voltage, and so the gate voltage at which it triggers the thyristor to turn on. For a read, the gates of the data cell and a reference cell are ramped together and the circuit detects which one turns on first; an erased cell has a lower threshold and turns on first. Data remain in the MTP transistor without power. Once on, the thyristor allows a high bit line current, so smaller threshold differences can still be read quickly.",
+              "claimFocus": "Claim 1 is a method of reading a cell in an array whose cells combine a thyristor with an MTP device that has a gate and a charge storage region. A data cell is selected and voltages are initialized. The MTP gate voltages of the data cell and its reference cell are ramped simultaneously and equivalently, while a first differential sense amplifier monitors the output of the data cell. When the reference cell output reaches a first predetermined voltage, a signal is generated and the sense amplifier output is latched. Claim 1 has no program or erase step.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -25384,9 +25384,9 @@
                   "url": "https://patentimages.storage.googleapis.com/62/3d/40/2431bf9a74b57d/US9761295.pdf",
                   "date": "2017-09-12",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 40). Priority date: 2015-02-17. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 42 (column 21, continuing in column 22). This is a reading guide, not a full claim chart; the earlier note pointed to page 40. Priority date: 2015-02-17. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "7d99731f743243df79c5d7a20f25b7642c22352bdcc523884e627e85d4f81732",
-                  "page": 40
+                  "page": 42
                 },
                 {
                   "title": "US9761295B2 · Index Status Check",
@@ -25453,7 +25453,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/62/3d/40/2431bf9a74b57d/US9761295.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US10090037B2",
@@ -25466,9 +25466,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "TC Lab, Inc.",
               "url": "https://patents.google.com/patent/US10090037B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 23+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "Data in a thyristor cell are gradually lost through leakage. Supplying a hold voltage keeps the data but consumes power continuously; otherwise the array must be refreshed periodically. The publication describes this trade-off.",
+              "mechanism": "In standby, all anode lines are held at about 0.5 to 0.7 V and all cathode lines are grounded, so thyristors that are on stay charged and those that are off are unaffected. Alternatively, the cells are allowed to discharge and the array is refreshed periodically; in the preferred implementation the whole array is refreshed 1 to 10 times per second, which the publication says is far less often than conventional DRAM. The publication also describes lowering the hold current to a level that cannot keep the data indefinitely and raising it briefly to refresh one sector at a time.",
+              "claimFocus": "Claim 1 is a method of retaining the data in all thyristors of a vertical thyristor array. The structure recited includes a substrate, a buried layer, two base layers, an anode, and cathode and anode lines in two orthogonal directions. A deep insulating region separates columns, extends through the buried layer to the substrate, and forms an interface with the substrate having a “simple angle” at its side and bottom. A shallow insulating region separates rows and extends to the buried layer. A first potential is applied to all anode lines and a second to all cathode lines; they differ by 0.5 to 0.7 volts, enough to keep thyristors that are on turned on. Claim 1 does not recite periodic refresh.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -25485,9 +25485,9 @@
                   "url": "https://patentimages.storage.googleapis.com/59/33/b3/49ae426ceb6511/US10090037.pdf",
                   "date": "2018-10-02",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 23). Priority date: 2014-09-25. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 23. Priority date: 2014-09-25. The earlier note gave 2016-09-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "4c561f2190ad2c9babb24abbb3340e4f3d8d4d42399fd080d7e083e456e42ff8",
-                  "page": 23
+                  "page": 26
                 },
                 {
                   "title": "US10090037B2 · Index Status Check",
@@ -25554,7 +25554,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/59/33/b3/49ae426ceb6511/US10090037.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9496021B2",
@@ -25567,9 +25567,9 @@
               "inventors": "Harry Luan; Bruce L. Bateman; Valery Axelrad; Charlie Cheng",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US9496021B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 23+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "A thyristor cell conducts current when it is on. Accessing every cell on an anode line at once draws a large current in that line, and the standby current also varies with how many cells in the array are on.",
+              "mechanism": "Cells on one anode line are divided into groups. Only one group is accessed at a time while the others stay in the hold state, and the groups take turns. In the publication’s example, dividing 128 columns into 8 groups lowers the anode line current from 1.28 mA to about 160 µA, an 88% reduction, but accessing the full row takes 8 accesses. The publication also proposes encoding the data so that about half the cells store each value, which controls standby current.",
+              "claimFocus": "Claim 1 is a method of reducing current in a selected anode line. The N cells on the line are divided into M groups of k cells, with k greater than 1. A first voltage is applied to the cathode lines of the first group and a second voltage to those of all other cells; the operation is performed and then repeated for a second group. Claim 1 states that the second voltage is less than the first, and the summary also keeps the other lines at a lower potential. The worked example in the description instead states that the hold voltage is higher than the selected voltage. Claim 1 does not recite data encoding.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -25586,9 +25586,9 @@
                   "url": "https://patentimages.storage.googleapis.com/bd/1d/49/aa803e0a847ab3/US9496021.pdf",
                   "date": "2016-11-15",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 23). Priority date: 2014-09-25. The earlier note gave 2015-08-31 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 23. Priority date: 2014-09-25. The earlier note gave 2015-08-31 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "82dc0e88d4ce125762466d3d148a2faecbfce62a7ee1670d2fc69382b836fd01",
-                  "page": 23
+                  "page": 26
                 },
                 {
                   "title": "US9496021B2 · Index Status Check",
@@ -25655,7 +25655,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/bd/1d/49/aa803e0a847ab3/US9496021.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US11282840B2",
@@ -25668,9 +25668,9 @@
               "inventors": "Harry Luan; Valery Axelrad",
               "assignee": "Kilopass Technology, Inc.",
               "url": "https://patents.google.com/patent/US11282840B2/en",
-              "coreProblem": "Conventional 6T SRAM scaling has stalled in advanced nodes with surging leakage currents, limiting high-density cache integration.",
-              "mechanism": "Integrates a bi-stable negative differential resistance micro-thyristor (T-RAM) achieving ultra-compact cell footprint with dynamic refresh and non-volatile latching.",
-              "claimFocus": "Claim 1 (Page 11+): Defines a thyristor memory cell comprising alternating doped anode, cathode, and control gate regions operating under avalanche breakdown for bi-stable charge storage.",
+              "coreProblem": "As vertical thyristor cells shrink, the isolation between them narrows. When adjoining cells are biased differently, they can interfere through capacitive coupling, and in extreme cases one cell can change state.",
+              "mechanism": "In the trench between cells, insulating material encloses an isolating core. The core can be a tube of air or a conducting rod, and reduces interference between adjoining cells. The insulator is deposited non-conformally so that it closes over the trench and leaves the core inside.",
+              "claimFocus": "Claim 1 is a method of manufacturing an array of vertical thyristor memory cells in a semiconductor substrate. A trench is etched between cells, and insulating material is deposited non-conformally to cover an electrically isolating core in the trench. The insulator and the core together occupy the entire trench and isolate the cells on its two sides. Claim 1 does not say whether the core is air or a conductor, and does not recite read or write operations.",
               "patentCategory": "記憶體陣列結構項",
               "patentCategoryEn": "Memory Array Structure",
               "generation": "依公報結構選錄",
@@ -25687,9 +25687,9 @@
                   "url": "https://patentimages.storage.googleapis.com/94/82/3e/91d71b1a24e61c/US11282840.pdf",
                   "date": "2022-03-22",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 11). Priority date: 2016-08-22. The earlier note gave 2019-12-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 15 (column 7). This is a reading guide, not a full claim chart; the earlier note pointed to page 11. Priority date: 2016-08-22. The earlier note gave 2019-12-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "94abe94dcd65ea310acecc2e1f258de607b69c1b471db8f6ff1d3b9739d69116",
-                  "page": 11
+                  "page": 15
                 },
                 {
                   "title": "US11282840B2 · Index Status Check",
@@ -25756,7 +25756,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/94/82/3e/91d71b1a24e61c/US11282840.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9842639B1",
@@ -43276,9 +43276,9 @@
               "inventors": "Shine C. Chung",
               "assignee": "Attopsemi Technology Co. LTD.",
               "url": "https://patents.google.com/patent/US9881970B2/en",
-              "coreProblem": "In wide-bandgap (SiC/GaN) or 3D FinFET processes, conventional planar fuse breakdown models fail, and thermal expansion mismatch induces dielectric delamination.",
-              "mechanism": "Designs non-destructive micro-fuse geometries matched to 3D fins or wide-bandgap epitaxial stacks, regulating electro-migration without physical ruptures.",
-              "claimFocus": "Claim 1 (Page 71+): Defines a 3D/wide-bandgap programmable resistive cell comprising fin channels and self-aligned contact resistors undergoing solid-state phase changes under programming bias.",
+              "coreProblem": "The publication notes that programming a silicided polysilicon fuse takes from a few milliamps to about 20 mA, so a conventional NMOS selector must be large and the cell area grows. The tall, narrow fins of a FinFET also conduct heat poorly, unlike planar transistors.",
+              "mechanism": "The selector is made from fins in a standard FinFET process, with an MOS gate dividing the active region in two. If the two parts have different dopant types the selector is a diode; if the same, an MOS device. The publication says no additional masks or process steps are needed. The resistive element can be a one-time fuse or anti-fuse, or a material that can be programmed repeatedly. The publication also describes using a fin itself as the OTP element, since it dissipates heat poorly.",
+              "claimFocus": "Claim 1 covers a programmable resistive memory with a plurality of cells, at least one of which has a programmable resistive element and a selector. The selector is built in at least one fin structure, where at least one MOS gate divides the active region into first and second active regions that form two terminals; the gate is the third terminal, and the first terminal connects to the resistive element. The first and/or second active regions are made from sources or drains of CMOS devices and reside in a common CMOS well or an isolated substrate. Current flowing through the resistive element and the selector programs the element. Claim 1 does not limit the type of resistive element or recite wide-bandgap materials.",
               "patentCategory": "裝置結構項",
               "patentCategoryEn": "Device Structure",
               "generation": "依公報結構選錄",
@@ -43295,9 +43295,9 @@
                   "url": "https://patentimages.storage.googleapis.com/91/d7/7f/35ea1047c71b0a/US9881970.pdf",
                   "date": "2018-01-30",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 71). Priority date: 2011-02-14. The earlier note gave 2016-11-30 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 74 (column 39). This is a reading guide, not a full claim chart; the earlier note pointed to page 71. Priority date: 2011-02-14. The earlier note gave 2016-11-30 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "65fac78d0ac4a74a65e63183de118122e5a2f3b1c92d9f715f9458dbcfa6c7c7",
-                  "page": 71
+                  "page": 74
                 },
                 {
                   "title": "US9881970B2 · Index Status Check",
@@ -43364,7 +43364,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/91/d7/7f/35ea1047c71b0a/US9881970.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9496033B2",
@@ -43680,9 +43680,9 @@
               "inventors": "Shine C. Chung",
               "assignee": "Attopsemi Technology Co., Ltd",
               "url": "https://patents.google.com/patent/US9754679B2/en",
-              "coreProblem": "In wide-bandgap (SiC/GaN) or 3D FinFET processes, conventional planar fuse breakdown models fail, and thermal expansion mismatch induces dielectric delamination.",
-              "mechanism": "Designs non-destructive micro-fuse geometries matched to 3D fins or wide-bandgap epitaxial stacks, regulating electro-migration without physical ruptures.",
-              "claimFocus": "Claim 1 (Page 85+): Defines a 3D/wide-bandgap programmable resistive cell comprising fin channels and self-aligned contact resistors undergoing solid-state phase changes under programming bias.",
+              "coreProblem": "The publication notes that programming a silicided polysilicon fuse takes from a few milliamps to about 20 mA, so a conventional NMOS selector must be large and the cell area grows.",
+              "mechanism": "OTP elements and selectors are integrated in a CMOS FinFET process. The selector is built on a fin, and a CMOS gate divides it into two active regions. Changing the source and drain implants makes it an MOS device, a dummy-gate diode or a Schottky diode. The OTP element can be polysilicon, silicided polysilicon, a metal gate, metal interconnect or an active region, and in some embodiments it shares the same fin as the selector.",
+              "claimFocus": "Claim 1 covers an OTP memory with a plurality of cells, at least one of which has an OTP element and a selector. The selector has first and second active regions built on at least one fin structure divided by at least one MOS gate, and both regions reside in a common CMOS well or isolated substrate. The OTP element connects to a first supply voltage line and to the second active region; the first active region connects to a second supply voltage line, and the gate to a third. Applying voltages to the three lines and turning on the selector changes the logic state of the OTP element. Claim 1 does not limit the OTP element to a fuse or an anti-fuse.",
               "patentCategory": "裝置結構項",
               "patentCategoryEn": "Device Structure",
               "generation": "依公報結構選錄",
@@ -43699,9 +43699,9 @@
                   "url": "https://patentimages.storage.googleapis.com/48/34/07/d4ec4eaf867105/US9754679.pdf",
                   "date": "2017-09-05",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 85). Priority date: 2010-08-20. The earlier note gave 2016-09-20 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 88 (column 58, continuing in column 59 on page 89). This is a reading guide, not a full claim chart; the earlier note pointed to page 85. Priority date: 2010-08-20. The earlier note gave 2016-09-20 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "ee049f75cc389a81e00e24d588682c20b92c16ce172a0ed63e7940ab4f61156c",
-                  "page": 85
+                  "page": 88
                 },
                 {
                   "title": "US9754679B2 · Index Status Check",
@@ -43768,7 +43768,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/48/34/07/d4ec4eaf867105/US9754679.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US9236141B2",
@@ -46249,9 +46249,9 @@
               "inventors": "Shine C. Chung",
               "assignee": "Attopsemi Technology Co., LTD",
               "url": "https://patents.google.com/patent/US12002527B2/en",
-              "coreProblem": "In wide-bandgap (SiC/GaN) or 3D FinFET processes, conventional planar fuse breakdown models fail, and thermal expansion mismatch induces dielectric delamination.",
-              "mechanism": "Designs non-destructive micro-fuse geometries matched to 3D fins or wide-bandgap epitaxial stacks, regulating electro-migration without physical ruptures.",
-              "claimFocus": "Claim 1 (Page 95+): Defines a 3D/wide-bandgap programmable resistive cell comprising fin channels and self-aligned contact resistors undergoing solid-state phase changes under programming bias.",
+              "coreProblem": "The publication notes that wide-bandgap semiconductors such as silicon carbide (SiC) and gallium nitride (GaN) withstand higher voltages and temperatures and suit power, photoelectronic and high-frequency uses. Memory can be integrated on such chips to hold a chip ID, security key, device trimming values and parameters.",
+              "mechanism": "Programmable resistive memory and wide-bandgap devices are made together on a wide-bandgap semiconductor, silicon or insulator substrate. A cell consists of a resistive element and a selector, and the selector can be an MOS device or diode made of wide-bandgap semiconductor. The resistive element can be a phase-change, resistive, magnetic tunnel junction or OTP element; an OTP element can be metal, polysilicon or thermally isolated wide-bandgap semiconductor.",
+              "claimFocus": "Claim 1 covers a programmable resistive memory integrated with wide-bandgap devices. The resistive element has one end on a first supply voltage line. The selector has two active regions: the first connects to the resistive element and the second to a second supply voltage line. A gate over the semiconductor layer, with a dielectric in between, connects to a third supply voltage line and divides the two active regions. The semiconductor is a group IV-IV, III-V or II-VI material with a bandgap significantly wider than silicon. The resistive element includes at least one of a phase-change film, a resistive thin film or a magnetic tunnel junction. OTP elements are recited in other claims, such as claims 6 and 13, not in claim 1, and claim 1 does not recite a fin.",
               "patentCategory": "裝置結構項",
               "patentCategoryEn": "Device Structure",
               "generation": "依公報結構選錄",
@@ -46268,9 +46268,9 @@
                   "url": "https://patentimages.storage.googleapis.com/24/5a/ae/ec4910ab05d6bf/US12002527.pdf",
                   "date": "2024-06-04",
                   "dateKind": "published",
-                  "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 95). Priority date: 2021-01-26. The earlier note gave 2022-01-25 (the filing date); corrected on 2026-12-29.",
+                  "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 98 (column 76). This is a reading guide, not a full claim chart; the earlier note pointed to page 95. Priority date: 2021-01-26. The earlier note gave 2022-01-25 (the filing date); corrected on 2026-12-29.",
                   "pdfSHA256": "6669d186a97f50fd9c6a7069c26486260978d8340c8ee63922181d36698820a5",
-                  "page": 95
+                  "page": 98
                 },
                 {
                   "title": "US12002527B2 · Index Status Check",
@@ -46337,7 +46337,7 @@
                 "sourceUrl": "https://patentimages.storage.googleapis.com/24/5a/ae/ec4910ab05d6bf/US12002527.pdf",
                 "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
               },
-              "summaryReviewStatus": "shared-template"
+              "summaryReviewedOn": "2027-01-02"
             },
             {
               "id": "US11062786B2",

@@ -2,9 +2,349 @@
   "schemaVersion": 1,
   "scope": "targeted",
   "project": "SamHuang68/nvm-knowledge-hub",
-  "baseCommit": "401c0a985db152a111eca530917f69682c3c17b9",
+  "baseCommit": "8d76235f9fe6b9c77eb616c62812f94556b9415f",
   "documentation": [
+    "docs/專利地圖修訂紀錄.md",
     "docs/網站分階段優化紀錄-20261008.md"
   ],
-  "cases": []
+  "cases": [
+    {
+      "id": "內容完整性",
+      "kind": "command",
+      "command": [
+        "python",
+        "tests/test_hub_integrity.py"
+      ],
+      "targets": [
+        "tests/test_hub_integrity.py"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "tests/test_hub_integrity.py"
+      ],
+      "reason": "頁面既有內容與元件維持完整。",
+      "prepare": [],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "已撤回說法",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "targets": [
+        "scripts/check-retired-claims.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/check-retired-claims.mjs"
+      ],
+      "reason": "改過的內容沒有帶回已撤回的說法。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "雙語純度",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "targets": [
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/check-bilingual-purity.mjs"
+      ],
+      "reason": "改過的頁面維持中英文分離。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "快速無障礙",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "targets": [
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/quick-a11y-check.mjs"
+      ],
+      "reason": "改過的頁面維持基本無障礙結構。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "專利地圖產生結果",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-nvm-atlas.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-nvm-atlas.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-nvm-atlas.mjs",
+        "scripts/nvm-vendor-patent-maps-ui.mjs"
+      ],
+      "reason": "專利地圖頁面與說明資料和來源資料一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "專利地圖內容完整性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "targets": [
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "changes": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/test-server.mjs",
+        "scripts/verify-patent-map-completion.mjs"
+      ],
+      "reason": "案卷標示、中英文對應與卡片內容維持完整。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "專利地圖互動（Chromium）",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/專利地圖驗證.mjs",
+        "--engine=chromium"
+      ],
+      "targets": [
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "changes": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "nvm-technology-atlas.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/nvm-vendor-patent-maps-ui.mjs",
+        "scripts/test-server.mjs",
+        "scripts/專利地圖驗證.mjs"
+      ],
+      "reason": "專利地圖的篩選、搜尋與直達連結維持可用。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 600
+    },
+    {
+      "id": "站內路由與連結",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-site-ia.mjs"
+      ],
+      "targets": [
+        "scripts/check-site-ia.mjs"
+      ],
+      "changes": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "package-lock.json",
+        "package.json",
+        "scripts/check-site-ia.mjs",
+        "scripts/test-server.mjs"
+      ],
+      "reason": "站內連結與錨點維持有效。",
+      "prepare": [
+        "node",
+        "browser"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "離線清單一致性",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-offline-manifest.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "changes": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "data/offline-manifest.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html"
+      ],
+      "inputs": [
+        "data/nvm-knowledge-data-en.json",
+        "data/nvm-knowledge-data.json",
+        "data/nvm-technology-topics-en.md",
+        "data/nvm-technology-topics.md",
+        "data/nvm-vendor-patent-maps-en.json",
+        "data/nvm-vendor-patent-maps.json",
+        "data/offline-manifest.js",
+        "nvm-patent-maps-zh.html",
+        "nvm-patent-maps.html",
+        "scripts/build-offline-manifest.mjs"
+      ],
+      "reason": "離線資源與內容版本一致。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "發布檢查",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/check-release-gates.mjs"
+      ],
+      "targets": [
+        "scripts/check-release-gates.mjs"
+      ],
+      "changes": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "inputs": [
+        "package-lock.json",
+        "package.json",
+        "scripts/check-release-gates.mjs"
+      ],
+      "reason": "版本欄位一致且發布條件維持。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "發布來源紀錄",
+      "kind": "command",
+      "command": [
+        "node",
+        "scripts/build-release-lineage.mjs",
+        "--check"
+      ],
+      "targets": [
+        "scripts/build-release-lineage.mjs"
+      ],
+      "changes": [
+        "data/release-lineage.json"
+      ],
+      "inputs": [
+        "data/release-lineage.json",
+        "scripts/build-release-lineage.mjs"
+      ],
+      "reason": "發布來源紀錄對應內容提交。",
+      "prepare": [
+        "node"
+      ],
+      "timeoutSeconds": 180
+    }
+  ]
 }
