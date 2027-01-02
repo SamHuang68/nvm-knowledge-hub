@@ -94004,9 +94004,9 @@
                 "inventors": "Wei Lu",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8374018B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The publication notes a problem with resistive memory that uses amorphous silicon as the switching layer. If the bottom electrode is polysilicon, its high deposition temperature can damage finished CMOS structures. A CMOS backend process should preferably stay within a thermal budget of 450°C, but polysilicon deposited at that temperature crystallizes poorly, has high resistance and grows slowly.",
+                "mechanism": "The bottom electrode uses polycrystalline silicon-germanium instead. It changes from amorphous to polycrystalline at a lower temperature than silicon, so it can be deposited at 450°C or less, for example 400°C. The switching layer is amorphous silicon and the top electrode contains silver. A program voltage drives silver ions into the amorphous silicon to form a conductive filament and lower the resistance; a reverse voltage retracts the filament and raises it again.",
+                "claimFocus": "Claim 1 covers a memory device with a crossbar array. An array of first electrodes and an array of second electrodes extend in different directions, and each intersection is a two-terminal resistive memory cell with a non-crystalline silicon structure in between. The first electrodes are above and include silver, the switching structure includes amorphous silicon, and the second electrodes are below and include polycrystalline silicon-germanium. Claim 1 does not recite a deposition temperature or program and erase voltages.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94023,7 +94023,7 @@
                     "url": "https://patentimages.storage.googleapis.com/f0/22/23/8b716f6c653c23/US8374018.pdf",
                     "date": "2013-02-12",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 15). The front page prints no priority date; the earlier note gave 2013-02-12.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 15 (column 9, continuing in column 10). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2013-02-12.",
                     "pdfSHA256": "150da79ca701c0616fe560ce8c4328bdd2f6be02673f7f2cd4f6f67f8ccc40be",
                     "page": 15
                   },
@@ -94092,7 +94092,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/f0/22/23/8b716f6c653c23/US8374018.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8404553B2",
@@ -94105,9 +94105,9 @@
                 "inventors": "Scott Brad Herner; Hagop Nazarian",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8404553B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "In a crossbar array, if neighboring cells along one direction share a continuous amorphous silicon switching layer, a parasitic leakage path can form during read, write or erase, and adjacent cells disturb each other.",
+                "mechanism": "The switching layer is patterned and etched twice. The first step cuts the amorphous silicon into strips. The second, in another direction, etches the strips together with the contact material and first wiring below, so each switching element is separated. Dielectric fills the gaps and blocks leakage through the amorphous silicon. The contact material is doped polysilicon, and the embodiments use silver as the metal on top.",
+                "claimFocus": "Claim 1 is a method of making a memory device. A first dielectric, a first wiring material, a contact material comprising doped polysilicon and a switching material comprising amorphous silicon are formed over a substrate. A first patterning and etching process separates the switching material into two strips along a first direction. A second patterning and etching process is applied to the strips, the contact material and the first wiring material together, forming at least two switching elements and a first wiring structure that runs at an angle to the first direction. Claim 1 does not recite filling the gaps between switching elements with dielectric, and does not recite the top metal or silver.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94124,7 +94124,7 @@
                     "url": "https://patentimages.storage.googleapis.com/e4/a6/5a/966ba9d4f1764c/US8404553.pdf",
                     "date": "2013-03-26",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 18). The front page prints no priority date; the earlier note gave 2013-03-26.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 18 (column 7). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2013-03-26.",
                     "pdfSHA256": "19b3e7b6ab39d8d767de1be90caf78302b2fd0ef3fecd86635b6004d1fc3297f",
                     "page": 18
                   },
@@ -94193,7 +94193,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e4/a6/5a/966ba9d4f1764c/US8404553.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8492195B2",
@@ -94206,9 +94206,9 @@
                 "inventors": "Scott Brad Herner",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8492195B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The publication notes that charge-based nonvolatile memories face scaling limits, and gives cell sizes of about 10 F² for NOR and 4.5 F² for NAND, where F is the smallest feature size.",
+                "mechanism": "Crossbar arrays of resistive memory cells are stacked one above another, with dielectric between the layers. The publication says this can bring the effective cell size below 4 F² and is compatible with current CMOS processes. Vias can connect the arrays to read, write and erase circuits on the substrate.",
+                "claimFocus": "Claim 1 is a method for forming a memory device stack. A first dielectric is formed on a semiconductor substrate, followed by a first plurality of cells: top and bottom metal wirings run orthogonal to each other, and a switching element is sandwiched where they intersect, forming a first crossbar array. A second dielectric is formed, and a second crossbar array is made over it in the same way, isolated from the first by that dielectric. The switching elements in both layers comprise amorphous silicon. Claim 1 does not recite a cell size or vias to circuits on the substrate.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94225,7 +94225,7 @@
                     "url": "https://patentimages.storage.googleapis.com/f9/73/d4/f43fde0396a0c9/US8492195.pdf",
                     "date": "2013-07-23",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 21). The front page prints no priority date; the earlier note gave 2013-07-23.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 21 (column 7, continuing in column 8). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2013-07-23.",
                     "pdfSHA256": "a0c868c7d08975c2e79a69a5134f36de5a1a7ba2e21f46320e9197650f80787a",
                     "page": 21
                   },
@@ -94294,7 +94294,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/f9/73/d4/f43fde0396a0c9/US8492195.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8558212B2",
@@ -94307,9 +94307,9 @@
                 "inventors": "Sung Hyun Jo",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8558212B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "Amorphous silicon resistive memory must be electroformed before first use, so that metal from an electrode diffuses into the switching layer and forms a metal region. The publication notes that this region forms mainly by metal diffusion, that its size depends at least on the contact area between the electrode and the switching layer, and that the diffusion cannot be controlled. If the region keeps growing during cycling and finally touches the bottom electrode, the device fails.",
+                "mechanism": "A thin dielectric is placed between the metal electrode and the amorphous silicon and at first separates them completely. Under the forming voltage the dielectric breaks down only locally, so metal can enter the amorphous silicon only through this small opening and the metal region is smaller. The publication says this lowers the forming voltage and the off-state leakage current. The abstract gives a dielectric thickness of 5 to 10 nm and a metal region of less than about 10 nm by 10 nm.",
+                "claimFocus": "Claim 1 covers a memory device with a first electrode, a second electrode comprising a metal, a switching material comprising amorphous silicon over the first electrode, and a dielectric between the second electrode and the switching layer. The dielectric initially separates the two completely. Its thickness is set so that a region breaks down electrically when a first voltage is applied to the second electrode, which allows a metal region to form there and extend into the switching material. Claim 1 gives no numerical value for the dielectric thickness or the metal region diameter, and does not specify the metal.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94326,7 +94326,7 @@
                     "url": "https://patentimages.storage.googleapis.com/6c/7f/17/c041a0f1c55737/US8558212.pdf",
                     "date": "2013-10-15",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 18). The front page prints no priority date; the earlier note gave 2013-10-15.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 18 (column 8). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2013-10-15.",
                     "pdfSHA256": "fff4413ec5ee5596743118008831ce03aaddeb46e5c5361c14b7ba7a1ccc8f37",
                     "page": 18
                   },
@@ -94395,7 +94395,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/6c/7f/17/c041a0f1c55737/US8558212.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8765566B2",
@@ -94408,9 +94408,9 @@
                 "inventors": "Steven Patrick Maxwell",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8765566B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The publication notes that as resistive switching elements shrink, printing and etching small isolated features directly is difficult and tends to cause defects and yield loss. The switching elements may also use materials not normally found in CMOS processes.",
+                "mechanism": "Instead of etching small isolated pillars, the method uses two line patterns in different directions, for example at right angles. The first etch cuts the first wiring, junction material, switching material and active metal together into long strips, and the gaps are filled with dielectric and planarized. The second etch runs in the other direction and cuts the second wiring together with the stack below. The switching elements are what remains where the two sets of lines cross, so no high-aspect-ratio structure is needed.",
+                "claimFocus": "Claim 1 is a method of forming a memory device. A first dielectric, a first wiring material, a junction material comprising p+ or p++ polysilicon, a resistive switching material, an active conductive material and a masking layer are formed over a substrate. A first patterning and etching process forms structures elongated in a first direction; a second dielectric fills the gaps and is planarized to expose the top of the active conductive material. A second wiring material is then formed, and a second patterning and etching process makes second wiring structures elongated in a second direction, with switching devices at the intersections. Claim 1 does not specify that the switching material is amorphous silicon, or that the active conductive material is a metal such as silver.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94427,9 +94427,9 @@
                     "url": "https://patentimages.storage.googleapis.com/66/7c/50/5ed937816b8a8a/US8765566.pdf",
                     "date": "2014-07-01",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 17). The front page prints no priority date; the earlier note gave 2014-07-01.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 18 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 17. The front page prints no priority date; the earlier note gave 2014-07-01.",
                     "pdfSHA256": "1808fa6d17166dd1f577a293e630021445ea1a1cafcb202da77f316340915412",
-                    "page": 17
+                    "page": 18
                   },
                   {
                     "title": "US8765566B2 · Index Status Check",
@@ -94496,7 +94496,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/66/7c/50/5ed937816b8a8a/US8765566.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8947908B2",
@@ -94509,9 +94509,9 @@
                 "inventors": "Sung Hyun Jo",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8947908B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "In a crossbar array, leakage from unselected cells can form sneak paths that disturb reading, writing and erasing. A rectifier can suppress the leakage, but it complicates the device and is hard to integrate in the array. The publication also notes that some cells have a low on-state current and retain data poorly.",
+                "mechanism": "Each cell stacks two switching materials. The first stores the data; the second suppresses leakage and switches at a lower voltage. During a read, the read voltage keeps the second material in at least one of the unselected cells in a high resistance state, which blocks leakage into the selected cell. As examples, the first material can be amorphous silicon or a silicon sub-oxide, and the second a solid electrolyte based on a chalcogenide or a metal oxide.",
+                "claimFocus": "Claim 1 covers a memory structure with first electrodes comprising a conductive silicon-containing material, stacks of switching material over them, and second electrodes comprising a metal. In each stack the second switching material overlies the first electrode, and the first switching material overlies and contacts the second. The switching voltage of the second material has a smaller amplitude than that of the first. Claim 1 does not specify the composition of either material, voltage values or read and write steps.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94528,7 +94528,7 @@
                     "url": "https://patentimages.storage.googleapis.com/b0/51/04/16ae7af05494dd/US8947908.pdf",
                     "date": "2015-02-03",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 25). Priority date: 2010-11-04. The earlier note gave 2015-02-03; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 25 (column 16). This is a reading guide, not a full claim chart. Priority date: 2010-11-04. The earlier note gave 2015-02-03; corrected on 2026-12-29.",
                     "pdfSHA256": "cdebfe326b17578d6a4c574d825af3a0c74dafb190041713deb63dd61270bf47",
                     "page": 25
                   },
@@ -94597,7 +94597,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/b0/51/04/16ae7af05494dd/US8947908.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8982647B2",
@@ -94610,9 +94610,9 @@
                 "inventors": "Hagop Nazarian; Sang Nguyen",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8982647B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "In a crossbar array, any voltage difference between bitlines drives sneak path current through other cells. This current adds to the read current and reduces sensing margin. Driving all bitlines at one common voltage helps, but the publication notes that the voltage on the selected bitline varies slightly with the state of the cell, so a difference remains.",
+                "mechanism": "A voltage mimicking circuit tracks the voltage on the selected bitline in real time and applies the same voltage to unselected bitlines. The two then move together, which reduces the voltage difference and the sneak path current. The publication also describes an input/output-based architecture, for example with one I/O contact connected to bitlines in different blocks, reducing leakage between bitlines within a block.",
+                "claimFocus": "Claim 1 covers a semiconductor memory with a set of two-terminal memory devices, a set of bitlines and a bias voltage replication circuit. Each bitline connects to the first terminals of a subset of the devices and activates or deactivates them by a bias voltage. The replication circuit dynamically tracks the voltage observed on the selected bitline when the bias is applied and applies that voltage to a non-selected bitline. Claim 1 is not limited to resistive memory and does not recite the input/output-based architecture.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94629,7 +94629,7 @@
                     "url": "https://patentimages.storage.googleapis.com/52/8a/84/ae2d7c1c42ad57/US8982647.pdf",
                     "date": "2015-03-17",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 26). The front page prints no priority date; the earlier note gave 2015-03-17.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 20). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2015-03-17.",
                     "pdfSHA256": "7c64c5ac4f5f0848a5073dbafb84703c060ba2d570660ad9a11b12b830386f41",
                     "page": 26
                   },
@@ -94698,7 +94698,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/52/8a/84/ae2d7c1c42ad57/US8982647.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9012307B2",
@@ -94711,9 +94711,9 @@
                 "inventors": "Sung Hyun Jo; Scott Brad Herner",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US9012307B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "Some resistive switching devices use inert metals such as silver or platinum as electrodes. These metals are difficult or impossible to etch chemically, so a physical process such as sputter etching is used. The publication notes that if the top wiring and switching layer are etched together, removed metal can deposit on the sidewall of the switching layer, shorting the top and bottom wiring and reducing yield.",
+                "mechanism": "The bottom wiring and switching material are etched together first and then covered, sidewalls included, with dielectric. An opening in the dielectric exposes only part of the top of the switching element, and the conductive metal and top wiring are deposited and etched. The sidewall of the switching element is not exposed during the top metal etch, so conductive residue does not reach it.",
+                "claimFocus": "Claim 1 is a method for forming a two-terminal switching device. Bottom wiring, contact and switching materials are deposited, and a first etch forms a first structure. A second dielectric is deposited with a planarized surface, and an opening exposes part of the top of the switching element while its side stays covered. A conductive material in direct contact with the switching element and a top wiring material are deposited; particles of the conductive material form within the switching element in response to an electric signal applied to the device. A second etch forms the top wiring while the side stays free of conductive contaminants, reducing electrical connection between top and bottom wiring. Claim 1 does not specify the type of switching material or conductive material.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94730,7 +94730,7 @@
                     "url": "https://patentimages.storage.googleapis.com/ca/b2/42/fdedd6a3db0904/US9012307.pdf",
                     "date": "2015-04-21",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 26). The front page prints no priority date; the earlier note gave 2015-04-21.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 26 (column 9, continuing in column 10). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2015-04-21.",
                     "pdfSHA256": "d657af6c865148007616b22accde7f160f23d933f47aeb392b51930ae1fff4c8",
                     "page": 26
                   },
@@ -94799,7 +94799,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/ca/b2/42/fdedd6a3db0904/US9012307.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9312483B2",
@@ -94812,9 +94812,9 @@
                 "inventors": "Steven Patrick Maxwell",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9312483B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "In resistive devices that use silver as the active metal, silver is hard to deposit into small openings and may not be removable by reactive ion etching. The publication instead etches the whole stack together, aiming to keep the layers attached and to leave fewer contaminants, undercuts and gaps on the sidewall.",
+                "mechanism": "An adhesion layer containing tungsten is placed between the active metal and the diffusion barrier. The barrier is etched first into a hard mask, which is used together with the photoresist to etch the adhesion layer, active metal, switching layer and junction layer together into a stack. During the etch the adhesion layer keeps the barrier attached to the active metal, leaving a sidewall with fewer undercuts and gaps. In the embodiments the switching layer is amorphous silicon, the active metal is silver and the barrier is titanium nitride.",
+                "claimFocus": "Claim 1 covers the structure of the switching device. Over a substrate are a first dielectric layer, a first wiring structure, a junction layer, a resistive switching layer, an active metal layer, an adhesion layer comprising tungsten, a diffusion barrier layer that does not include tungsten, and a second wiring structure. The adhesion layer is in contact with the active metal layer, and the barrier is in contact with the adhesion layer. The stack from the junction layer to the adhesion layer has a side wall with a reduced gap region between the barrier and the switching layer. Claim 1 does not specify silver as the active metal and does not recite etching steps.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94831,9 +94831,9 @@
                     "url": "https://patentimages.storage.googleapis.com/51/1a/9a/3965f7fa70a7ac/US9312483.pdf",
                     "date": "2016-04-12",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 18). The front page prints no priority date; the earlier note gave 2016-04-12.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 19 (column 11, continuing in column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 18. The front page prints no priority date; the earlier note gave 2016-04-12.",
                     "pdfSHA256": "5b15193241204fae8601a1cc24eed41b2914e4956c765cf3a84d984747e79143",
-                    "page": 18
+                    "page": 19
                   },
                   {
                     "title": "US9312483B2 · Index Status Check",
@@ -94900,7 +94900,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/51/1a/9a/3965f7fa70a7ac/US9312483.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9406379B2",
@@ -94913,9 +94913,9 @@
                 "inventors": "Sung Hyun Jo; Kuk-Hwan Kim",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9406379B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "In a large crossbar array without an isolation device in each cell, current can flow through neighboring cells along sneak paths. It adds to the read current and reduces sensing margin, and the effect is stronger when neighboring cells are in the on state.",
+                "mechanism": "The cell itself is given a non-linear current-voltage relationship, so that as the voltage is reduced the current falls by a larger proportion, which reduces sneak path current. A lightly doped semiconductor layer is placed between the switching layer and the bottom metal, and a highly doped semiconductor layer makes ohmic contact with the metal. The publication says the resistivity of the lightly doped layer can be chosen for the desired on-state resistance.",
+                "claimFocus": "Claim 1 covers a resistive switching memory cell comprising five layers: a first metal layer, a second metal layer, a switching material layer between them that is an electrical insulator, a lightly doped first semiconductor layer in contact with the switching layer, and a highly doped second semiconductor layer between the first semiconductor layer and the first metal layer. The first semiconductor layer has a resistivity of about 0.2 to 20 ohm-centimeter. The second is 5 to 100 nm thick and comprises silicon, silicon germanium or a derivative of silicon germanium in a polycrystalline phase. Claim 1 does not use the term non-linear and does not specify the metals.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94932,7 +94932,7 @@
                     "url": "https://patentimages.storage.googleapis.com/62/0e/a8/980623d6985db0/US9406379.pdf",
                     "date": "2016-08-02",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 25). The front page prints no priority date; the earlier note gave 2016-08-02.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 25 (column 18, continuing in column 19 on page 26). This is a reading guide, not a full claim chart. The front page prints no priority date; the earlier note gave 2016-08-02.",
                     "pdfSHA256": "97ce9996979095f30fccc1691b740ff3facb282edacc219ae43917cf432541dc",
                     "page": 25
                   },
@@ -95001,7 +95001,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/62/0e/a8/980623d6985db0/US9406379.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9576616B2",
@@ -95014,9 +95014,9 @@
                 "inventors": "Hagop Nazarian; Sang Nguyen",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9576616B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "NAND flash generally has to be erased before it can be rewritten, so changing a small amount of data can involve a whole block. The controller also performs garbage collection, wear leveling and address mapping, so one host write command often takes several controller writes. The publication says NAND flash often has a write amplification between three and four.",
+                "mechanism": "Two-terminal memory cells that can be overwritten directly are used instead. The page or block containing them does not have to be erased first, and write amplification can be as low as one. The array is divided into blocks and sub-blocks, and in one arrangement a multiplexer picks one bitline from each of several sub-blocks so that the cells of one piece of data do not share a local wordline, which reduces sneak path current.",
+                "claimFocus": "Claim 1 covers a solid state non-volatile storage drive that can be connected to a computing device. It has an array of two-terminal memory elements with wordlines and bitlines, and a memory controller that accesses a page or less of the elements. The controller writes a set of data and overwrites it without erasing the physical address that stores it, giving the drive a write amplification equal to 1. Claim 1 is not limited to resistive memory and does not recite the multiplexer or sub-blocks.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95033,7 +95033,7 @@
                     "url": "https://patentimages.storage.googleapis.com/71/39/e2/7eec556a6d7668/US9576616.pdf",
                     "date": "2017-02-21",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 33). Priority date: 2012-10-10. The earlier note gave 2017-02-21; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 33 (column 26). This is a reading guide, not a full claim chart. Priority date: 2012-10-10. The earlier note gave 2017-02-21; corrected on 2026-12-29.",
                     "pdfSHA256": "5069d84e9483933ff1bc5645491b9e71155064cbfc5e2845f00e5d0f1f9bcd00",
                     "page": 33
                   },
@@ -95102,7 +95102,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/71/39/e2/7eec556a6d7668/US9576616.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9620206B2",
@@ -95216,9 +95216,9 @@
                 "inventors": "Sung Hyun Jo; Joanna Bettinger; Xianliang Liu",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9627443B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The publication aims to build two-terminal memory as a three-dimensional array while improving operating voltage and switching speed. In other monolithic stacks proposed by the inventors, the layers are stacked along the normal of the substrate.",
+                "mechanism": "The cell is placed on the side surface of the bottom electrode. Moving outward from this side come the switching layer and then the top electrode, in a direction at an angle to the normal of the substrate. If the side meets the bottom at a non-right angle, for example less than 90 degrees, the corner can concentrate the electric field or current density, which the publication says lowers the operating voltage and shortens program and erase times. The bottom electrode also serves as the bitline and the top electrode as the wordline.",
+                "claimFocus": "Claim 1 covers a memory device with a semiconductor stack whose layers are arranged substantially along a first dimension. The memory cell comprises a patterned top electrode, a resistive switching layer and a patterned bottom electrode arranged along a direction that forms an angle of 45 degrees or more to the first dimension. Besides its top surface, the bottom electrode layer has an additional surface at that angle, where the cell is located. The bottom electrode layer forms a bitline and the top electrode layer a wordline, and each is shared with at least one other cell. Claim 1 does not recite field enhancement and does not specify the switching material.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95235,7 +95235,7 @@
                     "url": "https://patentimages.storage.googleapis.com/e0/fc/13/736bf1dd876220/US9627443.pdf",
                     "date": "2017-04-18",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 39). Priority date: 2011-06-30. The earlier note gave 2017-04-18; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 39 (column 31). This is a reading guide, not a full claim chart. Priority date: 2011-06-30. The earlier note gave 2017-04-18; corrected on 2026-12-29.",
                     "pdfSHA256": "cfad53d3592e1928312fd54a266af32f4b4ca38e0acf17fcb90b3385b37491ed",
                     "page": 39
                   },
@@ -95304,7 +95304,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e0/fc/13/736bf1dd876220/US9627443.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9685608B2",
@@ -95317,9 +95317,9 @@
                 "inventors": "Steven Patrick Maxwell; Sung Hyun Jo",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9685608B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "The top electrode of a two-terminal memory can be permeable to reactive substances such as oxygen. Once they reach the switching layer, they can oxidize or contaminate it and degrade the cell. In the experiments described, if a wafer is left in ordinary atmosphere after the top electrode is made and the next layer follows about 24 hours later, the switching layer may already have undesirable properties.",
+                "mechanism": "A diffusion mitigating material is added above the top electrode to reduce the gas that enters the top electrode and switching layer. The publication also suggests controlling the process environment, for example by keeping the wafer in vacuum or an inert environment or by shortening the time between the two depositions.",
+                "claimFocus": "Claim 1 covers a memory cell formed as a monolithic stack. From bottom to top it has an electrically conductive bottom electrode layer, a resistive switching medium layer, a top electrode layer comprising a noble metal, and a passivation layer comprising a non-noble metal. Under an electric field the noble metal produces ions at the boundary with the switching layer, which is at least partly permeable to them. The passivation layer reduces diffusion of atmospheric gases from above into the top electrode and switching layers. Claim 1 distinguishes only noble and non-noble metals without naming particular ones, and does not recite a process environment or waiting time.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95336,7 +95336,7 @@
                     "url": "https://patentimages.storage.googleapis.com/78/f7/01/eca9cfc2d60b5d/US9685608.pdf",
                     "date": "2017-06-20",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 28). Priority date: 2012-04-13. The earlier note gave 2017-06-20; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 28 (column 20). This is a reading guide, not a full claim chart. Priority date: 2012-04-13. The earlier note gave 2017-06-20; corrected on 2026-12-29.",
                     "pdfSHA256": "0a97c95c37c23c06a50c65a8e0e623155dbac26e9fe4772db5667bbd774e2457",
                     "page": 28
                   },
@@ -95405,7 +95405,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/78/f7/01/eca9cfc2d60b5d/US9685608.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US10096653B2",
@@ -95418,9 +95418,9 @@
                 "inventors": "Sundar Narayanan; Steve Maxwell; Natividad Vasquez, Jr.; Harry Yue Gee",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US10096653B2/en",
-                "coreProblem": "Random filament growth in ReRAM causes broad resistance dispersion, while sneak-path leakage plagues selector-less 3D arrays.",
-                "mechanism": "Controls silver electrochemical filament formation/dissolution in a-Si, leveraging built-in non-linear I-V rectifying to stifle sneak currents.",
-                "claimFocus": "Claim 1 requires an active metal electrode, amorphous switching dielectric, interfacial barrier layer, and bipolar switching characteristics.",
+                "coreProblem": "Building resistive memory directly above CMOS circuits faces several limits. High process temperatures can damage the circuits below, making the memory on a separate wafer and bonding it adds cost, plasma processes can cause damage, and altering the backend process, for example the dielectric thickness, can change the RC delay of the wiring and invalidate the electrical models.",
+                "mechanism": "The memory device is built in the insulator between two metal layers with existing foundry backend processes, at temperatures the CMOS devices can tolerate; the publication gives 450°C or lower as an example. It can be made as a pillar device or a via device. In some embodiments the distance between metal layers is unchanged, so the insulator thickness does not have to be altered for the memory.",
+                "claimFocus": "Claim 1 covers a memory device with a substrate that includes CMOS devices, a first insulator layer on the substrate, and a multilayer stack made over it in a monolithic process, including a first metal layer, a second insulator layer and a second metal layer. The resistive memory structure is formed in the second insulator layer within the thermal budget of the CMOS devices and is implemented as a pillar device. The first metal layer is electrically connected to at least a portion of the second metal layer by a conductor. Claim 1 does not state a temperature and does not recite a via-type memory or the switching material.",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95437,7 +95437,7 @@
                     "url": "https://patentimages.storage.googleapis.com/c0/d9/8b/a800afd01076c8/US10096653.pdf",
                     "date": "2018-10-09",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 37). Priority date: 2014-02-07. The earlier note gave 2018-10-09; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 37 (column 32). This is a reading guide, not a full claim chart. Priority date: 2014-02-07. The earlier note gave 2018-10-09; corrected on 2026-12-29.",
                     "pdfSHA256": "082bb6d7f8286bb5d6f2517cc6f28845c6296e5e79284eff59c6ee7d87957663",
                     "page": 37
                   },
@@ -95506,7 +95506,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/c0/d9/8b/a800afd01076c8/US10096653.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8441835B2",
@@ -104737,9 +104737,9 @@
                 "inventors": "Brent M. Segal; Darren K. Brock; Thomas Rueckes",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6643165B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "Earlier proposals for nanotube crossbar memories relied on directed growth or chemical self-assembly to make individual nanotubes. The publication considers these techniques difficult to use at commercial scale, and says that the length that can be grown reliably may be limited and the variation in geometry may be hard to control.",
+                "mechanism": "Ribbons made from a nanotube fabric are used instead and suspended over conductive traces. When voltage is applied, a ribbon is attracted to the trace below and stays in contact, which represents one state; separation represents the other. The state is kept without power. The publication applies the same crossbar junctions to the address decoder, so the decoder can be built on the same circuit component as the cell array.",
+                "claimFocus": "Claim 1 covers a memory system with two parts: an array of electromechanical memory cells and a decoder circuit for selecting them. Each cell is a crossbar junction in which at least one element is a nanotube or a nanotube ribbon, and the decoder circuit is also built from such junctions. Claim 1 does not recite how a ribbon is suspended or van der Waals force, and it is not limited to carbon nanotubes.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104756,9 +104756,9 @@
                     "url": "https://patentimages.storage.googleapis.com/06/a8/ae/2a37d2ff459812/US6643165.pdf",
                     "date": "2003-11-04",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 30). The front page prints no priority date; the earlier note gave 2003-11-04.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 31 (column 12). This is a reading guide, not a full claim chart; the earlier note pointed to page 30. The front page prints no priority date; the earlier note gave 2003-11-04.",
                     "pdfSHA256": "245c66781adab4db9739d47e4a14501c6cd4cf0e0382f53e647ba29ace98cec6",
-                    "page": 30
+                    "page": 31
                   },
                   {
                     "title": "US6643165B2 · Index Status Check",
@@ -104825,7 +104825,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/06/a8/ae/2a37d2ff459812/US6643165.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -104839,9 +104839,9 @@
                 "inventors": "Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6706402B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "The background problem and the claims concern conductors rather than memory cells, although much of the description covers nanotube ribbon crossbar memories. Metal films below 10 nm are often discontinuous and easily damaged by the heat from current, and metal can diffuse into other circuit elements. These problems become more pronounced as dimensions shrink.",
+                "mechanism": "Conductors are made from a nanotube fabric, in which many nanotubes touch one another and form an electrical network. Current has many alternate paths, so a break in one nanotube does not make the trace fail. The publication says nanotubes can carry very high current densities and conduct heat well. The fabric can be grown on a substrate with a catalyst or deposited by spin coating, dipping or spraying, and then patterned into the required shape.",
+                "claimFocus": "Claim 1 is short: a conductive article comprising a non-woven aggregate of nanotube segments that contact one another to define a plurality of conductive pathways along the article. Claim 1 is not limited to carbon nanotubes, and does not recite a substrate, a manufacturing method, a memory or electromechanical switching.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104858,9 +104858,9 @@
                     "url": "https://patentimages.storage.googleapis.com/a7/84/5a/641bc822e97c5f/US6706402.pdf",
                     "date": "2004-03-16",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 40). The front page prints no priority date; the earlier note gave 2004-03-16.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 38 (column 16). This is a reading guide, not a full claim chart; the earlier note pointed to page 40. The front page prints no priority date; the earlier note gave 2004-03-16.",
                     "pdfSHA256": "544aa04f34f63bdecb5feeea04158388866240aac32a70a302085d1efe707504",
-                    "page": 40
+                    "page": 38
                   },
                   {
                     "title": "US6706402B2 · Index Status Check",
@@ -104927,7 +104927,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/a7/84/5a/641bc822e97c5f/US6706402.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -104941,9 +104941,9 @@
                 "inventors": "Bernhard Vögeli; Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6759693B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "This publication is about a transistor, not a memory. A permeable base transistor embeds a metal base layer with openings in a semiconductor and was predicted to outperform field effect transistors in speed and high-frequency gain. Poisoning by metal electromigration, insufficient heat dissipation and complex epitaxial overgrowth of the metal layer have prevented mass production.",
+                "mechanism": "A thin layer including metallic nanotubes replaces the metal base. It lies between the emitter and collector and forms a Schottky barrier with the semiconductor on each side. The nanotubes cover only a small part of the semiconductor below, so an epitaxial layer can grow through the gaps and seal itself, and fine base fingers need not be patterned. The publication also says the nanotubes conduct heat well, which helps heat dissipation.",
+                "claimFocus": "Claim 1 covers a permeable base transistor with a semiconductor emitter, a semiconductor collector and a permeable base in contact with both. The base includes a layer of nanotubes that includes metallic nanotubes. All three are formed as layers, with the base between the emitter and collector. Claim 1 is not limited to carbon nanotubes, and does not recite a Schottky barrier or a memory use.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104960,9 +104960,9 @@
                     "url": "https://patentimages.storage.googleapis.com/de/c7/ee/3b7e9c153c21c9/US6759693.pdf",
                     "date": "2004-07-06",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 8). The front page prints no priority date; the earlier note gave 2004-07-06.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 9 (column 6). This is a reading guide, not a full claim chart; the earlier note pointed to page 8. The front page prints no priority date; the earlier note gave 2004-07-06.",
                     "pdfSHA256": "ed4a9f09d39b90bb2ceb0fc2d314bb857fa330a28472c487f2d6c27d459000fb",
-                    "page": 8
+                    "page": 9
                   },
                   {
                     "title": "US6759693B2 · Index Status Check",
@@ -105029,7 +105029,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/de/c7/ee/3b7e9c153c21c9/US6759693.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105043,9 +105043,9 @@
                 "inventors": "Bernhard Vögeli; Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6774052B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "This publication has largely the same description as US6759693B2 and covers a method of making a transistor, not a memory. A conventional permeable base transistor needs an epitaxial layer grown over a metal base. The process is complex, and metal electromigration and insufficient heat dissipation have also prevented mass production.",
+                "mechanism": "A base layer including metallic nanotubes is formed on a semiconductor substrate, and a semiconductor layer is grown over it. The nanotubes are very thin and cover only a small part of the area, so they perturb the epitaxial layer less than an ordinary metal layer does. The nanotube layer can be grown on the substrate with a catalyst or deposited by spin coating, dipping or spraying.",
+                "claimFocus": "Claim 1 is a method with three steps: providing a semiconductor substrate; providing on it a base layer that includes metallic nanotubes and serves as the base of the transistor; and growing a semiconductor layer over the base layer. One of the substrate and the semiconductor layer is the emitter and the other is the collector. Claim 1 does not limit whether the nanotube layer is grown or deposited, and does not recite a memory use.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105062,9 +105062,9 @@
                     "url": "https://patentimages.storage.googleapis.com/fb/ed/b7/6e0a7d8d358694/US6774052.pdf",
                     "date": "2004-08-10",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 8). The front page prints no priority date; the earlier note gave 2004-08-10.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 9 (column 6). This is a reading guide, not a full claim chart; the earlier note pointed to page 8. The front page prints no priority date; the earlier note gave 2004-08-10.",
                     "pdfSHA256": "b2c9f9a89face819f77e9d3ff230b0b2681d2f6870c701c6225399b32d329f90",
-                    "page": 8
+                    "page": 9
                   },
                   {
                     "title": "US6774052B2 · Index Status Check",
@@ -105131,7 +105131,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/fb/ed/b7/6e0a7d8d358694/US6774052.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105145,9 +105145,9 @@
                 "inventors": "Claude L. Bertin",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US7405605B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "Ordinary digital logic loses its internal state when power is removed. Keeping it requires added nonvolatile memory with circuits to save the state before power is lost and restore it afterwards, or battery backup, all of which add cost and complexity.",
+                "mechanism": "Nanotube switching elements form the storage cells of latches and master-slave flip-flops, which can be volatile or nonvolatile. Each switch has a control electrode and a release electrode that attract the nanotube element from opposite sides. In the store state, an equilibration device keeps the two electrodes at the same potential, so the opposing forces balance and noise on the inputs does not change the data. The equilibration device can be a nanotube switch or an MOS device.",
+                "claimFocus": "Claim 1 covers a storage device with two parts: a storage element constructed with at least one nanotube switching element that has a control electrode and a release electrode, and an equilibration device that, when activated by a control signal, keeps the two electrodes at the same potential. Claim 1 is not limited to nonvolatile storage, does not recite a latch or flip-flop, and does not limit the type of equilibration device.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105164,9 +105164,9 @@
                     "url": "https://patentimages.storage.googleapis.com/ba/b1/85/1041ea722d719a/US7405605.pdf",
                     "date": "2008-07-29",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 33). Priority date: 2004-06-18. The earlier note gave 2008-07-29; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 34 (column 18). This is a reading guide, not a full claim chart; the earlier note pointed to page 33. Priority date: 2004-06-18. The earlier note gave 2008-07-29; corrected on 2026-12-29.",
                     "pdfSHA256": "652142a63a444538cac251c9ad384d52fe37211dd5f08d0f2f3d3d899552a066",
-                    "page": 33
+                    "page": 34
                   },
                   {
                     "title": "US7405605B2 · Index Status Check",
@@ -105233,7 +105233,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/ba/b1/85/1041ea722d719a/US7405605.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105247,9 +105247,9 @@
                 "inventors": "Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US7745810B2/en",
-                "coreProblem": "Extreme radiation and high temperatures corrupt charge-based NVM, while existing memories fail to match DRAM speeds non-volatily.",
-                "mechanism": "Exploits electrostatic deflection and van der Waals bonding between carbon nanotubes within suspended fabrics to store non-volatile states.",
-                "claimFocus": "Claim 1 requires an entangled carbon nanotube fabric layer, first/second conductive terminals, and van der Waals bistable electromechanical switching.",
+                "coreProblem": "This is a divisional of US6706402B2 and addresses the same problem with on-chip conductors: very thin metal lines tend to be discontinuous and are damaged by heat, and metal can diffuse into other circuit elements.",
+                "mechanism": "Conductive traces are made from a nanotube fabric. The nanotubes touch one another and form an electrical network, so other paths remain if one nanotube breaks. The fabric can be grown on the substrate or deposited by spin coating, dipping or spraying, and then patterned to the required width and shape. The claims of this patent focus on traces on a substrate and on wafer structures.",
+                "claimFocus": "Claim 1 covers an assembly of a substrate and a conductive trace on it. The trace has at least two sides that are substantially parallel to each other and includes a plurality of unaligned nanotubes that provide a plurality of conductive pathways along it. Claim 1 is not limited to carbon nanotubes, and does not recite that the nanotubes touch one another, a manufacturing method, a memory or electromechanical switching.",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105266,7 +105266,7 @@
                     "url": "https://patentimages.storage.googleapis.com/53/b9/9f/f5fa90764dbe31/US7745810.pdf",
                     "date": "2010-06-29",
                     "dateKind": "published",
-                    "note": "Page 1 verifies inventors and assignee; the claim reading is shared text for similar patents, and Claim 1 of this patent has not been read individually (the earlier note pointed to PDF page 39). Priority date: 2001-07-25. The earlier note gave 2010-06-29; corrected on 2026-12-29.",
+                    "note": "Page 1 verifies inventors and assignee; claim 1 was reread on 2027-01-02 on PDF page 39 (column 16). This is a reading guide, not a full claim chart. Priority date: 2001-07-25. The earlier note gave 2010-06-29; corrected on 2026-12-29.",
                     "pdfSHA256": "1b73f644f324a344a5f165e1ec86473bbc8861c7b712d647fbbdd2bf4e76c198",
                     "page": 39
                   },
@@ -105335,7 +105335,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/53/b9/9f/f5fa90764dbe31/US7745810.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {

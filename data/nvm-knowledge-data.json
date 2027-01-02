@@ -94004,9 +94004,9 @@
                 "inventors": "Wei Lu",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8374018B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "公報指出，以非晶矽為切換層的電阻式記憶體，底電極若用多晶矽，沉積溫度偏高，可能損壞已完成的 CMOS 結構。CMOS 後段製程的熱預算最好不超過 450°C；把多晶矽降到這個溫度沉積，又會不易結晶、電阻偏高，沉積也變慢。",
+                "mechanism": "底電極改用多晶矽鍺。矽鍺由非晶轉為多晶所需的溫度比矽低，沉積可控制在 450°C 以下，例如 400°C。切換層是非晶矽，頂電極含銀：加寫入電壓時銀離子進入非晶矽形成導電絲，電阻下降；加反向電壓時導電絲縮回，電阻回升。",
+                "claimFocus": "權利項 1 是交叉陣列記憶體。第一電極陣列與第二電極陣列沿不同方向延伸，每個交叉點是一個二端子電阻式記憶胞，中間夾非晶體的矽結構。第一電極在上方，含銀；切換層含非晶矽；第二電極在下方，含多晶矽鍺。權利項 1 沒有寫沉積溫度，也沒有寫寫入或抹除電壓。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94023,7 +94023,7 @@
                     "url": "https://patentimages.storage.googleapis.com/f0/22/23/8b716f6c653c23/US8374018.pdf",
                     "date": "2013-02-12",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 15 頁）。首頁未印載優先權日；舊註記曾列 2013-02-12。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 15 頁（第 9 欄，續至第 10 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2013-02-12。",
                     "pdfSHA256": "150da79ca701c0616fe560ce8c4328bdd2f6be02673f7f2cd4f6f67f8ccc40be",
                     "page": 15
                   },
@@ -94092,7 +94092,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/f0/22/23/8b716f6c653c23/US8374018.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8404553B2",
@@ -94105,9 +94105,9 @@
                 "inventors": "Scott Brad Herner; Hagop Nazarian",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8404553B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "在交叉陣列裡，如果同一方向上相鄰記憶胞的非晶矽切換層連在一起，讀取、寫入或抹除時可能形成寄生漏電路徑，讓相鄰記憶胞互相干擾。",
+                "mechanism": "把切換層分兩次圖形化與蝕刻。第一次先把非晶矽切成一條條，第二次沿另一個方向連同下方的接觸材料與第一配線一起蝕刻，讓每個切換元件各自分開，中間再填入介電材料，阻斷經由非晶矽的漏電。接觸材料是摻雜多晶矽，實施例的頂端金屬使用銀。",
+                "claimFocus": "權利項 1 是製造方法。在基板上依序形成第一介電材料、第一配線材料、含摻雜多晶矽的接觸材料與含非晶矽的切換材料；第一次圖形化與蝕刻把切換材料分成沿第一方向的兩條；第二次圖形化與蝕刻把這兩條、接觸材料與第一配線材料一起加工，形成至少兩個切換元件與第一配線結構，配線方向與第一方向成一角度。權利項 1 沒有寫在切換元件之間填入介電材料，也沒有寫頂端金屬或銀。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94124,7 +94124,7 @@
                     "url": "https://patentimages.storage.googleapis.com/e4/a6/5a/966ba9d4f1764c/US8404553.pdf",
                     "date": "2013-03-26",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 18 頁）。首頁未印載優先權日；舊註記曾列 2013-03-26。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 18 頁（第 7 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2013-03-26。",
                     "pdfSHA256": "19b3e7b6ab39d8d767de1be90caf78302b2fd0ef3fecd86635b6004d1fc3297f",
                     "page": 18
                   },
@@ -94193,7 +94193,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e4/a6/5a/966ba9d4f1764c/US8404553.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8492195B2",
@@ -94206,9 +94206,9 @@
                 "inventors": "Scott Brad Herner",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8492195B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "公報指出，以電荷儲存為主的非揮發性記憶體微縮受限，NOR 與 NAND 的記憶胞面積大約是 10 F² 與 4.5 F²（F 是最小線寬）。",
+                "mechanism": "把交叉陣列的電阻式記憶胞一層一層往上疊，層與層之間用介電材料隔開。公報說，這樣可讓等效記憶胞面積小於 4 F²，並與現有 CMOS 製程相容。各層陣列可經由導通孔連到基板上的讀取、寫入與抹除電路。",
+                "claimFocus": "權利項 1 是製造記憶體堆疊的方法。先在半導體基板上形成第一介電材料，再做第一組記憶胞：上、下金屬配線互相垂直，切換元件夾在交會處，構成第一個交叉陣列。接著形成第二介電材料，再以同樣方式做第二個交叉陣列，兩層由第二介電材料隔離。兩層的切換元件都含非晶矽。權利項 1 沒有寫記憶胞面積，也沒有寫連到基板電路的導通孔。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94225,7 +94225,7 @@
                     "url": "https://patentimages.storage.googleapis.com/f9/73/d4/f43fde0396a0c9/US8492195.pdf",
                     "date": "2013-07-23",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 21 頁）。首頁未印載優先權日；舊註記曾列 2013-07-23。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 21 頁（第 7 欄，續至第 8 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2013-07-23。",
                     "pdfSHA256": "a0c868c7d08975c2e79a69a5134f36de5a1a7ba2e21f46320e9197650f80787a",
                     "page": 21
                   },
@@ -94294,7 +94294,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/f9/73/d4/f43fde0396a0c9/US8492195.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8558212B2",
@@ -94307,9 +94307,9 @@
                 "inventors": "Sung Hyun Jo",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8558212B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "非晶矽電阻式記憶體第一次使用前要先「形成」（electroforming），讓電極的金屬擴散進切換層，形成金屬區。公報指出，金屬區主要靠金屬擴散形成，大小至少與電極和切換層的接觸面積有關，而這種擴散無法控制；反覆操作時若繼續擴大，最後碰到底電極，元件就會失效。",
+                "mechanism": "在金屬電極與非晶矽之間加一層薄介電材料，原本完全隔開兩者。加上形成電壓後，介電層只在局部擊穿，金屬只能從這個小開口進入非晶矽，金屬區因此變小。公報說，這樣可以降低形成電壓，也能減少關閉狀態的漏電流。摘要寫介電層厚度為 5～10 nm，金屬區小於約 10 nm × 10 nm。",
+                "claimFocus": "權利項 1 的記憶體元件包含第一電極、含金屬的第二電極、位於第一電極上方且含非晶矽的切換材料，以及第二電極與切換層之間的介電材料。介電材料起初把兩者完全隔開；它的厚度設定成在對第二電極加第一電壓時，會有某個區域發生電擊穿，金屬區由此形成並伸入切換材料。權利項 1 沒有列出介電層厚度或金屬區直徑的數值，也沒有指定金屬種類。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94326,7 +94326,7 @@
                     "url": "https://patentimages.storage.googleapis.com/6c/7f/17/c041a0f1c55737/US8558212.pdf",
                     "date": "2013-10-15",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 18 頁）。首頁未印載優先權日；舊註記曾列 2013-10-15。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 18 頁（第 8 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2013-10-15。",
                     "pdfSHA256": "fff4413ec5ee5596743118008831ce03aaddeb46e5c5361c14b7ba7a1ccc8f37",
                     "page": 18
                   },
@@ -94395,7 +94395,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/6c/7f/17/c041a0f1c55737/US8558212.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8765566B2",
@@ -94408,9 +94408,9 @@
                 "inventors": "Steven Patrick Maxwell",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8765566B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "公報指出，電阻式切換元件愈做愈小，用傳統的微影與蝕刻直接做出獨立的小圖形很困難，容易產生缺陷、降低良率；切換元件使用的材料也可能不是 CMOS 製程常用的材料。",
+                "mechanism": "不直接蝕刻獨立的小柱，改用兩次方向不同的線條圖形，例如互相垂直。第一次把第一配線、接面材料、切換材料與主動金屬一起蝕刻成長條，填入介電材料並磨平；第二次沿另一方向把第二配線與下方堆疊一起蝕刻。兩組線條交會處留下的就是切換元件，不必做高深寬比的結構。",
+                "claimFocus": "權利項 1 是製造方法。在基板上依序形成第一介電材料、第一配線材料、含 p+ 或 p++ 多晶矽的接面材料、電阻切換材料、主動導電材料與遮罩層。第一次圖形化與蝕刻形成沿第一方向延伸的多個結構，中間填入第二介電材料並平坦化，露出主動導電材料的頂面。再形成第二配線材料，第二次圖形化與蝕刻做出沿第二方向延伸的第二配線結構，切換元件位於兩組配線的交會處。權利項 1 沒有指定切換材料是非晶矽，也沒有指定主動導電材料是金屬或銀。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94427,9 +94427,9 @@
                     "url": "https://patentimages.storage.googleapis.com/66/7c/50/5ed937816b8a8a/US8765566.pdf",
                     "date": "2014-07-01",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 17 頁）。首頁未印載優先權日；舊註記曾列 2014-07-01。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 18 頁（第 11 欄，續至第 12 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 17 頁。首頁未印載優先權日；舊註記曾列 2014-07-01。",
                     "pdfSHA256": "1808fa6d17166dd1f577a293e630021445ea1a1cafcb202da77f316340915412",
-                    "page": 17
+                    "page": 18
                   },
                   {
                     "title": "US8765566B2 · 索引狀態查閱",
@@ -94496,7 +94496,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/66/7c/50/5ed937816b8a8a/US8765566.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8947908B2",
@@ -94509,9 +94509,9 @@
                 "inventors": "Sung Hyun Jo",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8947908B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "交叉陣列裡，未選取記憶胞的漏電流會形成潛行路徑，干擾讀取、寫入與抹除。加整流元件可以抑制漏電，但會讓元件更複雜，也不易整合進交叉陣列。公報還指出，有些記憶胞導通電流太低，資料保存能力較差。",
+                "mechanism": "每個記憶胞堆疊兩種切換材料：第一種負責儲存資料，第二種用來抑制漏電，切換電壓較低。讀取時，讀取電壓讓至少一個未選取記憶胞的第二種材料留在高電阻狀態，擋住流向選定記憶胞的漏電流。公報舉例，第一種可用非晶矽或矽的次氧化物，第二種可用硫屬化物或金屬氧化物的固態電解質。",
+                "claimFocus": "權利項 1 的記憶體結構包含多個採用導電性含矽材料的第一電極、疊在上面的多個切換材料堆疊，以及含金屬的第二電極。每個堆疊中，第二切換材料位於第一電極上方，第一切換材料疊在第二切換材料上並與它接觸；第二切換材料的切換電壓幅度小於第一切換材料。權利項 1 沒有指定兩種材料的成分，也沒有列出電壓數值或讀寫步驟。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94528,7 +94528,7 @@
                     "url": "https://patentimages.storage.googleapis.com/b0/51/04/16ae7af05494dd/US8947908.pdf",
                     "date": "2015-02-03",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 25 頁）。優先權日為 2010-11-04；舊註記曾寫 2015-02-03，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 25 頁（第 16 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2010-11-04；舊註記曾寫 2015-02-03，2026-12-29 更正。",
                     "pdfSHA256": "cdebfe326b17578d6a4c574d825af3a0c74dafb190041713deb63dd61270bf47",
                     "page": 25
                   },
@@ -94597,7 +94597,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/b0/51/04/16ae7af05494dd/US8947908.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8982647B2",
@@ -94610,9 +94610,9 @@
                 "inventors": "Hagop Nazarian; Sang Nguyen",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US8982647B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "在交叉陣列中，位元線之間只要有電壓差，就會經由其他記憶胞產生潛行電流，混進讀取電流，壓縮感測裕度。把所有位元線固定在同一電壓可以緩解，但公報指出，選定位元線的電壓會隨記憶胞狀態略有變化，仍會產生電壓差。",
+                "mechanism": "用電壓跟隨電路即時追蹤選定位元線上的電壓，再把同樣的電壓加到未選取的位元線，讓兩者同步變化，減少彼此的電壓差與潛行電流。公報另外提出以輸入輸出接點分組的架構，例如把同一個接點連到不同區塊的位元線，降低同一區塊內位元線之間的漏電。",
+                "claimFocus": "權利項 1 的半導體記憶體包含一組二端子記憶元件、一組位元線，以及偏壓複製電路。每條位元線接到一部分記憶元件的第一端，以偏壓啟動或關閉它們。偏壓複製電路動態追蹤選定位元線在加偏壓後的實際電壓，並把這個電壓加到一條未選取的位元線。權利項 1 沒有限定是電阻式記憶體，也沒有寫輸入輸出分組架構。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94629,7 +94629,7 @@
                     "url": "https://patentimages.storage.googleapis.com/52/8a/84/ae2d7c1c42ad57/US8982647.pdf",
                     "date": "2015-03-17",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 26 頁）。首頁未印載優先權日；舊註記曾列 2015-03-17。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 26 頁（第 20 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2015-03-17。",
                     "pdfSHA256": "7c64c5ac4f5f0848a5073dbafb84703c060ba2d570660ad9a11b12b830386f41",
                     "page": 26
                   },
@@ -94698,7 +94698,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/52/8a/84/ae2d7c1c42ad57/US8982647.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9012307B2",
@@ -94711,9 +94711,9 @@
                 "inventors": "Sung Hyun Jo; Scott Brad Herner",
                 "assignee": "Crossbar, Inc.",
                 "url": "https://patents.google.com/patent/US9012307B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "有些電阻式切換元件用銀、鉑等惰性金屬作電極。這類金屬很難、甚至無法用化學方式蝕刻，因此改用濺擊等物理方式；公報指出，若上層配線與切換層一起蝕刻，被打掉的金屬可能附著在切換層側壁，造成上、下配線短路，影響良率。",
+                "mechanism": "先把下層配線與切換材料一起蝕刻成形，再用介電材料包住，側壁也蓋住；接著在介電層開孔，只露出切換元件頂面的一部分，再沉積導電金屬與上層配線並蝕刻。蝕刻上層金屬時，切換元件的側壁沒有外露，不會沾上導電殘留物。",
+                "claimFocus": "權利項 1 是製造二端子切換元件的方法。依序沉積下層配線、接觸材料與切換材料，第一次蝕刻形成第一結構；沉積第二介電材料並平坦化，再開孔露出切換元件的部分頂面，側面仍被覆蓋。沉積與切換元件直接接觸的導電材料及上層配線材料；元件加上電訊號時，這種導電材料的粒子會在切換元件內形成。第二次蝕刻做出上層配線，過程中側面保持沒有導電汙染物，以減少上、下配線短路。權利項 1 沒有指定切換材料或導電材料的種類。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94730,7 +94730,7 @@
                     "url": "https://patentimages.storage.googleapis.com/ca/b2/42/fdedd6a3db0904/US9012307.pdf",
                     "date": "2015-04-21",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 26 頁）。首頁未印載優先權日；舊註記曾列 2015-04-21。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 26 頁（第 9 欄，續至第 10 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2015-04-21。",
                     "pdfSHA256": "d657af6c865148007616b22accde7f160f23d933f47aeb392b51930ae1fff4c8",
                     "page": 26
                   },
@@ -94799,7 +94799,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/ca/b2/42/fdedd6a3db0904/US9012307.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9312483B2",
@@ -94812,9 +94812,9 @@
                 "inventors": "Steven Patrick Maxwell",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9312483B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "以銀作主動金屬的電阻式元件，銀不易沉積進小開口，也可能無法用反應離子蝕刻。公報改以整疊材料一起蝕刻，目標是讓各層保持附著，並減少側壁的汙染物、底切與間隙。",
+                "mechanism": "在主動金屬與擴散阻擋層之間加一層含鎢的附著層。阻擋層先蝕刻成硬遮罩，再連同光阻一起作遮罩，把附著層、主動金屬、切換層與接面層蝕刻成柱狀堆疊。蝕刻時附著層讓阻擋層與主動金屬保持附著，側壁的底切與間隙較少。實施例的切換層是非晶矽，主動金屬是銀，阻擋層是氮化鈦。",
+                "claimFocus": "權利項 1 是切換元件的結構。基板上依序有第一介電層、第一配線、接面層、電阻切換層、主動金屬層、含鎢的附著層、不含鎢的擴散阻擋層，以及第二配線。附著層直接接觸主動金屬層，阻擋層直接接觸附著層。由接面層到附著層的堆疊，側壁在阻擋層與切換層之間的間隙較小。權利項 1 沒有指定主動金屬是銀，也沒有寫蝕刻步驟。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94831,9 +94831,9 @@
                     "url": "https://patentimages.storage.googleapis.com/51/1a/9a/3965f7fa70a7ac/US9312483.pdf",
                     "date": "2016-04-12",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 18 頁）。首頁未印載優先權日；舊註記曾列 2016-04-12。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 19 頁（第 11 欄，續至第 12 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 18 頁。首頁未印載優先權日；舊註記曾列 2016-04-12。",
                     "pdfSHA256": "5b15193241204fae8601a1cc24eed41b2914e4956c765cf3a84d984747e79143",
-                    "page": 18
+                    "page": 19
                   },
                   {
                     "title": "US9312483B2 · 索引狀態查閱",
@@ -94900,7 +94900,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/51/1a/9a/3965f7fa70a7ac/US9312483.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9406379B2",
@@ -94913,9 +94913,9 @@
                 "inventors": "Sung Hyun Jo; Kuk-Hwan Kim",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9406379B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "大型交叉陣列沒有為每個記憶胞配置隔離元件時，電流會經由鄰近的記憶胞流動，形成潛行路徑，混進讀取電流並壓縮感測裕度，鄰近記憶胞處於導通狀態時更明顯。",
+                "mechanism": "讓記憶胞本身的電流與電壓呈非線性關係，電壓降低時，電流下降的比例更大，以減少潛行電流。做法是在切換層與底部金屬之間加一層輕摻雜半導體，再以一層高摻雜半導體與金屬形成歐姆接觸。公報說，輕摻雜層的電阻率可依導通時需要的電阻選擇。",
+                "claimFocus": "權利項 1 的電阻切換記憶胞包含下列五層：第一金屬層、第二金屬層、兩者之間屬於電絕緣體的切換材料層、與切換層接觸的輕摻雜第一半導體層，以及位於第一半導體層與第一金屬層之間的高摻雜第二半導體層。第一半導體層的電阻率約 0.2～20 Ω·cm；第二半導體層厚 5～100 nm，含多晶的矽、矽鍺或矽鍺衍生物。權利項 1 沒有寫「非線性」，也沒有指定金屬種類。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -94932,7 +94932,7 @@
                     "url": "https://patentimages.storage.googleapis.com/62/0e/a8/980623d6985db0/US9406379.pdf",
                     "date": "2016-08-02",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 25 頁）。首頁未印載優先權日；舊註記曾列 2016-08-02。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 25 頁（第 18 欄，續至第 26 頁第 19 欄）的權利項 1，這是導讀，不是完整權利項對照表。首頁未印載優先權日；舊註記曾列 2016-08-02。",
                     "pdfSHA256": "97ce9996979095f30fccc1691b740ff3facb282edacc219ae43917cf432541dc",
                     "page": 25
                   },
@@ -95001,7 +95001,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/62/0e/a8/980623d6985db0/US9406379.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9576616B2",
@@ -95014,9 +95014,9 @@
                 "inventors": "Hagop Nazarian; Sang Nguyen",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9576616B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "NAND 快閃記憶體通常要先抹除才能改寫，改寫少量資料也會牽動整個區塊。控制器還要做垃圾回收、平均磨損與位址對映，主機下一次寫入命令，控制器往往要執行好幾次寫入。公報說，NAND 的寫入放大值常在 3 到 4 之間。",
+                "mechanism": "改用可以直接覆寫的二端子記憶胞，不必先抹除所在的頁或區塊，寫入放大值最低可到 1。公報的陣列分成區塊與子區塊；其中一種配置用多工器從不同子區塊各選一條位元線，讓同一筆資料的記憶胞不共用同一條區域字元線，降低潛行電流。",
+                "claimFocus": "權利項 1 是固態非揮發性儲存裝置，可與計算裝置連接。它包含二端子記憶元件陣列，以及多條字元線與位元線；記憶體控制器可存取等於或小於一頁的記憶元件，寫入一組資料後，不必抹除該實體位址就能直接覆寫，使儲存裝置的寫入放大值等於 1。權利項 1 沒有限定是電阻式記憶體，也沒有寫多工器或子區塊。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95033,7 +95033,7 @@
                     "url": "https://patentimages.storage.googleapis.com/71/39/e2/7eec556a6d7668/US9576616.pdf",
                     "date": "2017-02-21",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 33 頁）。優先權日為 2012-10-10；舊註記曾寫 2017-02-21，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 33 頁（第 26 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2012-10-10；舊註記曾寫 2017-02-21，2026-12-29 更正。",
                     "pdfSHA256": "5069d84e9483933ff1bc5645491b9e71155064cbfc5e2845f00e5d0f1f9bcd00",
                     "page": 33
                   },
@@ -95102,7 +95102,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/71/39/e2/7eec556a6d7668/US9576616.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9620206B2",
@@ -95216,9 +95216,9 @@
                 "inventors": "Sung Hyun Jo; Joanna Bettinger; Xianliang Liu",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9627443B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "公報希望把二端子記憶體做成三維陣列，同時改善操作電壓與切換速度。發明人先前提出的單片堆疊，各層是沿基板法線方向往上疊。",
+                "mechanism": "讓記憶胞位在底電極的側面：從這個側面往外依序是切換層與頂電極，排列方向與基板法線成一角度。側面若與底面不成直角，例如夾角小於 90 度，這個角落可集中電場或電流密度，公報說這樣能降低操作電壓，縮短寫入與抹除時間。底電極同時當位元線，頂電極同時當字元線。",
+                "claimFocus": "權利項 1 的記憶體元件有一個多層半導體堆疊，各層大致沿第一維度排列。記憶胞包含圖形化的頂電極、電阻切換層與圖形化的底電極，三者排列的方向與第一維度成 45 度以上的角。底電極層除了頂面，還有一個成相同角度的附加表面，記憶胞就位在這裡。底電極層作為位元線、頂電極層作為字元線，兩者都與至少一個其他記憶胞共用。權利項 1 沒有寫電場增強，也沒有指定切換材料。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95235,7 +95235,7 @@
                     "url": "https://patentimages.storage.googleapis.com/e0/fc/13/736bf1dd876220/US9627443.pdf",
                     "date": "2017-04-18",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 39 頁）。優先權日為 2011-06-30；舊註記曾寫 2017-04-18，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 39 頁（第 31 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2011-06-30；舊註記曾寫 2017-04-18，2026-12-29 更正。",
                     "pdfSHA256": "cfad53d3592e1928312fd54a266af32f4b4ca38e0acf17fcb90b3385b37491ed",
                     "page": 39
                   },
@@ -95304,7 +95304,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/e0/fc/13/736bf1dd876220/US9627443.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US9685608B2",
@@ -95317,9 +95317,9 @@
                 "inventors": "Steven Patrick Maxwell; Sung Hyun Jo",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US9685608B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "二端子記憶體的頂電極可能讓氧等活性物質穿透，進入切換層後造成氧化或汙染，使記憶胞劣化。公報的實驗提到，晶圓做完頂電極後若留在一般大氣中，約 24 小時後再做下一層，切換層可能已出現不良特性。",
+                "mechanism": "在頂電極上方加一層阻擋擴散的材料，減少外界氣體進入頂電極與切換層。公報同時建議控制製程環境，例如把晶圓放在真空或惰性氣體中，或縮短兩道沉積之間的時間。",
+                "claimFocus": "權利項 1 的記憶胞是單片堆疊，由下往上為：導電的底電極層、電阻性的切換介質層、含貴金屬的頂電極層，以及含非貴金屬的鈍化層。加電場時，貴金屬在頂電極與切換層的交界產生離子，切換層至少有一部分可讓離子通過。鈍化層減少上方的大氣氣體擴散進頂電極與切換層。權利項 1 只分貴金屬與非貴金屬，沒有指名是哪些元素，也沒有寫製程環境或等待時間。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95336,7 +95336,7 @@
                     "url": "https://patentimages.storage.googleapis.com/78/f7/01/eca9cfc2d60b5d/US9685608.pdf",
                     "date": "2017-06-20",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 28 頁）。優先權日為 2012-04-13；舊註記曾寫 2017-06-20，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 28 頁（第 20 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2012-04-13；舊註記曾寫 2017-06-20，2026-12-29 更正。",
                     "pdfSHA256": "0a97c95c37c23c06a50c65a8e0e623155dbac26e9fe4772db5667bbd774e2457",
                     "page": 28
                   },
@@ -95405,7 +95405,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/78/f7/01/eca9cfc2d60b5d/US9685608.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US10096653B2",
@@ -95418,9 +95418,9 @@
                 "inventors": "Sundar Narayanan; Steve Maxwell; Natividad Vasquez, Jr.; Harry Yue Gee",
                 "assignee": "CROSSBAR, INC.",
                 "url": "https://patents.google.com/patent/US10096653B2/en",
-                "coreProblem": "阻變記憶體金屬導電絲生長隨機性導致阻值分佈離散，且無選通器 3D 交叉陣列存在嚴重潛紅漏電（Sneak Path）。",
-                "mechanism": "利用非晶矽中奈米銀絲受控電化學析出與破壞機制，搭配內建自整流非線性 I-V 特性阻斷寄生漏電。",
-                "claimFocus": "權利項 1 要求主動金屬電極、非晶切換介質層、接觸界面阻擋層與雙極性電阻切換操作特徵。",
+                "coreProblem": "把電阻式記憶體直接做在 CMOS 電路上方，要面對幾個限制：製程溫度過高會損傷下方電路；另做一片記憶體晶圓再接合會增加成本；電漿製程可能造成損傷；更動後段製程，例如改變介電層厚度，也可能改變導線的 RC 延遲，使原有的電性模型不再適用。",
+                "mechanism": "把記憶體元件做在兩層金屬之間的絕緣層裡，使用晶圓廠既有的後段製程，溫度控制在 CMOS 可承受的範圍，公報舉例為 450°C 以下。做法有柱狀與導通孔兩種。部分實施例讓金屬層之間的距離維持不變，不必為記憶體更改絕緣層厚度。",
+                "claimFocus": "權利項 1 的記憶體元件包含：含 CMOS 元件的基板、基板上的第一絕緣層，以及以單片製程做在上面的多層堆疊，包括第一金屬層、第二絕緣層與第二金屬層。電阻式記憶體結構位於第二絕緣層內，在 CMOS 元件的熱預算內形成，並採用柱狀結構。第一金屬層以導電材料與第二金屬層的至少一部分電性連接。權利項 1 沒有列出溫度，也沒有寫導通孔形式的記憶體或切換材料。",
                 "patentCategory": "電阻切換結構項",
                 "patentCategoryEn": "Resistive Switching Structure",
                 "generation": "依公報結構選錄",
@@ -95437,7 +95437,7 @@
                     "url": "https://patentimages.storage.googleapis.com/c0/d9/8b/a800afd01076c8/US10096653.pdf",
                     "date": "2018-10-09",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 37 頁）。優先權日為 2014-02-07；舊註記曾寫 2018-10-09，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 37 頁（第 32 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2014-02-07；舊註記曾寫 2018-10-09，2026-12-29 更正。",
                     "pdfSHA256": "082bb6d7f8286bb5d6f2517cc6f28845c6296e5e79284eff59c6ee7d87957663",
                     "page": 37
                   },
@@ -95506,7 +95506,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/c0/d9/8b/a800afd01076c8/US10096653.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template"
+                "summaryReviewedOn": "2027-01-02"
               },
               {
                 "id": "US8441835B2",
@@ -104737,9 +104737,9 @@
                 "inventors": "Brent M. Segal; Darren K. Brock; Thomas Rueckes",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6643165B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "先前提出的奈米管交叉記憶體，要靠定向成長或化學自組裝做出一根根奈米管。公報認為這些方法難以用於商業量產，能可靠長成的長度可能有限，幾何變異也可能不易控制。",
+                "mechanism": "改用奈米管織物做成的細帶，懸空架在導線上方。加電壓時，奈米管帶被吸向下方導線並保持接觸，代表一種狀態；分開則代表另一種狀態，斷電後仍能保持。公報把同樣的交叉接面用在位址解碼器，讓解碼器可以和記憶胞陣列做在同一個電路元件上。",
+                "claimFocus": "權利項 1 的記憶體系統有兩部分：機電式記憶胞陣列，以及選取記憶胞的解碼器電路。每個記憶胞是一個交叉接面，至少有一個元件是奈米管或奈米管帶；解碼器電路也由這種交叉接面構成。權利項 1 沒有寫奈米管帶如何懸空，沒有寫凡得瓦力，也沒有限定是碳奈米管。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104756,9 +104756,9 @@
                     "url": "https://patentimages.storage.googleapis.com/06/a8/ae/2a37d2ff459812/US6643165.pdf",
                     "date": "2003-11-04",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 30 頁）。首頁未印載優先權日；舊註記曾列 2003-11-04。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 31 頁（第 12 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 30 頁。首頁未印載優先權日；舊註記曾列 2003-11-04。",
                     "pdfSHA256": "245c66781adab4db9739d47e4a14501c6cd4cf0e0382f53e647ba29ace98cec6",
-                    "page": 30
+                    "page": 31
                   },
                   {
                     "title": "US6643165B2 · 索引狀態查閱",
@@ -104825,7 +104825,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/06/a8/ae/2a37d2ff459812/US6643165.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -104839,9 +104839,9 @@
                 "inventors": "Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6706402B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "這件的背景問題與權利項談的是導線，不是記憶胞；說明書另有大篇幅介紹奈米管帶交叉記憶體。10 nm 以下的金屬薄膜往往不連續，也容易被電流產生的熱損壞；金屬還可能擴散，影響其他元件。這些問題隨線寬縮小更加明顯。",
+                "mechanism": "用奈米管織物做導線：許多奈米管互相接觸，形成電性網路。電流有多條路徑可走，個別奈米管斷裂也不會使整條導線失效。公報說，奈米管能承受很高的電流密度，導熱也好。織物可在基板上以催化劑成長，也可用旋塗、浸塗或噴塗沉積，再以圖形化做出需要的形狀。",
+                "claimFocus": "權利項 1 很短：導電製品包含由奈米管段組成的不織布狀集合體，各段互相接觸，沿著製品形成多條導電路徑。權利項 1 沒有限定是碳奈米管，沒有寫基板或製造方法，也沒有寫記憶體或機電切換。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104858,9 +104858,9 @@
                     "url": "https://patentimages.storage.googleapis.com/a7/84/5a/641bc822e97c5f/US6706402.pdf",
                     "date": "2004-03-16",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 40 頁）。首頁未印載優先權日；舊註記曾列 2004-03-16。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 38 頁（第 16 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 40 頁。首頁未印載優先權日；舊註記曾列 2004-03-16。",
                     "pdfSHA256": "544aa04f34f63bdecb5feeea04158388866240aac32a70a302085d1efe707504",
-                    "page": 40
+                    "page": 38
                   },
                   {
                     "title": "US6706402B2 · 索引狀態查閱",
@@ -104927,7 +104927,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/a7/84/5a/641bc822e97c5f/US6706402.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -104941,9 +104941,9 @@
                 "inventors": "Bernhard Vögeli; Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6759693B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "這件公報講的是電晶體，不是記憶體。穿透式基極電晶體把有開口的金屬基極層埋在半導體內，預期速度與高頻增益優於場效電晶體；但金屬電遷移汙染、散熱不足，以及磊晶覆蓋金屬層太複雜，讓它難以量產。",
+                "mechanism": "用含金屬性奈米管的薄層取代金屬基極。奈米管層夾在射極與集極之間，與兩側半導體形成蕭特基能障。奈米管只占底下半導體的一小部分面積，空隙可讓磊晶層長過去並自行封合，不必另外刻出細小的基極圖形。公報也說，奈米管導熱好，有助散熱。",
+                "claimFocus": "權利項 1 的穿透式基極電晶體包含半導體射極、半導體集極，以及與兩者接觸的穿透式基極。基極包含一層奈米管，其中有金屬性奈米管；三者都做成層狀，基極位於射極與集極之間。權利項 1 沒有限定是碳奈米管，沒有寫蕭特基能障，也沒有寫記憶體用途。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -104960,9 +104960,9 @@
                     "url": "https://patentimages.storage.googleapis.com/de/c7/ee/3b7e9c153c21c9/US6759693.pdf",
                     "date": "2004-07-06",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 8 頁）。首頁未印載優先權日；舊註記曾列 2004-07-06。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 9 頁（第 6 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 8 頁。首頁未印載優先權日；舊註記曾列 2004-07-06。",
                     "pdfSHA256": "ed4a9f09d39b90bb2ceb0fc2d314bb857fa330a28472c487f2d6c27d459000fb",
-                    "page": 8
+                    "page": 9
                   },
                   {
                     "title": "US6759693B2 · 索引狀態查閱",
@@ -105029,7 +105029,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/de/c7/ee/3b7e9c153c21c9/US6759693.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105043,9 +105043,9 @@
                 "inventors": "Bernhard Vögeli; Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US6774052B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "這件公報與 US6759693B2 的說明書大致相同，講的是電晶體的製造方法，不是記憶體。傳統穿透式基極電晶體要在金屬基極上長磊晶層，製程複雜，還有金屬電遷移汙染與散熱不足的問題，難以量產。",
+                "mechanism": "先在半導體基板上做出含金屬性奈米管的基極層，再在上面長半導體層。奈米管很細，又只占一小部分面積，對磊晶的干擾比一般金屬層小。奈米管層可以用催化劑在基板上成長，也可以用旋塗、浸塗或噴塗沉積。",
+                "claimFocus": "權利項 1 是製造方法，分三步：提供半導體基板；在基板上提供含金屬性奈米管的基極層，作為電晶體的基極；在基極層上長出半導體層。基板與這層半導體，一個是射極，另一個是集極。權利項 1 沒有限定奈米管層是成長或沉積而成，也沒有寫記憶體用途。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105062,9 +105062,9 @@
                     "url": "https://patentimages.storage.googleapis.com/fb/ed/b7/6e0a7d8d358694/US6774052.pdf",
                     "date": "2004-08-10",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 8 頁）。首頁未印載優先權日；舊註記曾列 2004-08-10。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 9 頁（第 6 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 8 頁。首頁未印載優先權日；舊註記曾列 2004-08-10。",
                     "pdfSHA256": "b2c9f9a89face819f77e9d3ff230b0b2681d2f6870c701c6225399b32d329f90",
-                    "page": 8
+                    "page": 9
                   },
                   {
                     "title": "US6774052B2 · 索引狀態查閱",
@@ -105131,7 +105131,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/fb/ed/b7/6e0a7d8d358694/US6774052.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105145,9 +105145,9 @@
                 "inventors": "Claude L. Bertin",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US7405605B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "一般數位邏輯電路斷電後會失去內部狀態。若要保留，需要另外加非揮發性記憶體，以及斷電前存入、復電後取回的電路，或改用電池備援，都會增加成本與複雜度。",
+                "mechanism": "用奈米管開關元件組成鎖存器與主從式正反器的儲存單元，可以設計成揮發性或非揮發性。每個開關有控制電極與釋放電極，分別從兩側吸引奈米管。儲存期間，等化元件讓兩個電極保持同電位，兩側的作用力互相抵銷，輸入端的雜訊就不會誤改資料。等化元件可以是奈米管開關或 MOS 元件。",
+                "claimFocus": "權利項 1 的儲存裝置有兩部分：儲存單元，含至少一個具有控制電極與釋放電極的奈米管開關元件；等化元件，受控制信號啟動時，讓這兩個電極保持同電位。權利項 1 沒有限定是非揮發性，沒有寫鎖存器或正反器，也沒有限定等化元件的種類。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105164,9 +105164,9 @@
                     "url": "https://patentimages.storage.googleapis.com/ba/b1/85/1041ea722d719a/US7405605.pdf",
                     "date": "2008-07-29",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 33 頁）。優先權日為 2004-06-18；舊註記曾寫 2008-07-29，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 34 頁（第 18 欄）的權利項 1，這是導讀，不是完整權利項對照表；舊註記曾指向第 33 頁。優先權日為 2004-06-18；舊註記曾寫 2008-07-29，2026-12-29 更正。",
                     "pdfSHA256": "652142a63a444538cac251c9ad384d52fe37211dd5f08d0f2f3d3d899552a066",
-                    "page": 33
+                    "page": 34
                   },
                   {
                     "title": "US7405605B2 · 索引狀態查閱",
@@ -105233,7 +105233,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/ba/b1/85/1041ea722d719a/US7405605.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
@@ -105247,9 +105247,9 @@
                 "inventors": "Thomas Rueckes; Brent M. Segal",
                 "assignee": "Nantero, Inc.",
                 "url": "https://patents.google.com/patent/US7745810B2/en",
-                "coreProblem": "極端輻射與超高溫環境下傳統半導體電荷儲存失效，且現有記憶體難以兼具 DRAM 級高速與非揮發性。",
-                "mechanism": "利用單壁碳奈米管（CNT）網狀織物在微米腔體中的凡得瓦力物理接觸（導通）與靜電排斥分開（斷開）儲存資訊。",
-                "claimFocus": "權利項 1 要求交織碳奈米管織物層、第一/第二導電控制端子與凡得瓦力雙穩態機電切換特徵。",
+                "coreProblem": "這件是 US6706402B2 的分割案，同樣處理晶片導線的問題：極薄的金屬導線容易不連續、受熱損壞，金屬也可能擴散到其他元件。",
+                "mechanism": "以奈米管織物做成導線，奈米管互相接觸形成電性網路，個別奈米管斷裂時仍有其他路徑。織物可在基板上成長，也可用旋塗、浸塗或噴塗沉積，再圖形化成需要的寬度與形狀。這件的權利項著重於基板上的導線與晶圓結構。",
+                "claimFocus": "權利項 1 是基板與導線的組合：導線位於基板上，至少有兩個大致平行的側邊，內含多根沒有對齊排列的奈米管，沿著導線提供多條導電路徑。權利項 1 沒有限定是碳奈米管，沒有寫奈米管互相接觸或製造方法，也沒有寫記憶體或機電切換。",
                 "patentCategory": "機電切換結構項",
                 "patentCategoryEn": "Electromechanical Switching Structure",
                 "generation": "依公報結構選錄",
@@ -105266,7 +105266,7 @@
                     "url": "https://patentimages.storage.googleapis.com/53/b9/9f/f5fa90764dbe31/US7745810.pdf",
                     "date": "2010-06-29",
                     "dateKind": "published",
-                    "note": "首頁第 1 頁核對發明人及受讓人；權利項導讀是同類專利共用的說明，尚未逐件閱讀權利項 1（舊註記指向 PDF 第 39 頁）。優先權日為 2001-07-25；舊註記曾寫 2010-06-29，2026-12-29 更正。",
+                    "note": "首頁第 1 頁核對發明人及受讓人；2027-01-02 重讀 PDF 第 39 頁（第 16 欄）的權利項 1，這是導讀，不是完整權利項對照表。優先權日為 2001-07-25；舊註記曾寫 2010-06-29，2026-12-29 更正。",
                     "pdfSHA256": "1b73f644f324a344a5f165e1ec86473bbc8861c7b712d647fbbdd2bf4e76c198",
                     "page": 39
                   },
@@ -105335,7 +105335,7 @@
                   "sourceUrl": "https://patentimages.storage.googleapis.com/53/b9/9f/f5fa90764dbe31/US7745810.pdf",
                   "note": "Round-7 API reading and an independent blind reading were compared against the original publication front page (PDF page 1): document number and kind, title, date of patent, application number and filing date, all inventors, printed assignee and the related or priority dates printed there. The PDF was downloaded by AGY, copied byte for byte by Claude root, and fingerprinted by root. No Claim 1, current ownership, legal status, complete family or product mapping is established."
                 },
-                "summaryReviewStatus": "shared-template",
+                "summaryReviewedOn": "2027-01-02",
                 "termBasis": "front-page-computation"
               },
               {
